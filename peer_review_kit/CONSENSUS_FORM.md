@@ -1,4 +1,10 @@
-# Consensus Form — Peer Review Ground Rules (v1)
+# Consensus Form — Peer Review Ground Rules (v2)
+
+> **Supersedes v1.** v1 was written for the earlier 22-column workbook
+> (`peer_review.xlsx`), which has been removed. This form now describes
+> `census_peer_review.xlsx`. Verdict vocabulary and the DI definitions are
+> unchanged; only the column references and the reliability rule were updated.
+> Keep this page open while reviewing. Point both reviewers here before starting.
 
 ## Purpose
 Two independent reviewers confirm the LLM-generated DI verdicts for the 327-repo
@@ -6,7 +12,10 @@ stratified sample. This form defines what a verdict means and how disagreements
 are resolved, so the two reviewers work to the same standard.
 
 ## Verdict vocabulary
-Exactly two verdicts may be chosen in the `MY_VERDICT` / `PEER_VERDICT` columns:
+Exactly two verdicts may be chosen in the `MY_VERDICT` / `PEER_VERDICT` columns
+of the `review` sheet (Reviewer #1 fills `MY_VERDICT`, Reviewer #2 fills
+`PEER_VERDICT`; each works their own column only, and the two are not compared
+until both are complete):
 
 | Verdict | Meaning |
 |---|---|
@@ -32,9 +41,11 @@ exact *spelling* of a C1–C4 occurrence — a finer view showing all the varian
 four constructs, **not** extra categories. A fingerprint is still C1/C2/C3/C4; the panel's
 `known / variant / novel / false_pos / external_di` label judges that spelling.
 
-## No-DI repos (25 of 327)
-- `llm_no_di_reason` already carries the model's stated basis (AST counts:
-  `depends_total`, `annotated_depends_total`, `yield_dep_total` = 0 + explanation).
+## No-DI repos
+- The workbook's `evidence` column reads `(none recorded)` for repos the model
+  found no DI in — 159 of the 327 rows in the current sample. The model's stated
+  basis for each (AST counts: `depends_total`, `annotated_depends_total`,
+  `yield_dep_total` = 0 + explanation) is preserved in `LLM_verdicts.tsv`.
 - Reviewer check: confirm no C1–C4 construct exists anywhere (see gallery for
   the shapes). If the model supplied no reason, that is acceptable — no rerun.
 - If you find DI that the model said was absent → **Override**, cite the file:line.
@@ -53,15 +64,20 @@ four constructs, **not** extra categories. A fingerprint is still C1/C2/C3/C4; t
 
 ## Inter-rater reliability
 - κ computed on all paired rows (327 if both review everything).
+- **Preregistered pass rule: raw agreement `po ≥ 0.90` AND `κ ≥ 0.40`
+  (moderate).** This replaces v1's aspirational `κ ≥ 0.61` target.
+- **Gwet's AC1 is reported as the pre-registered robustness check.** Because the
+  verdict split is dominated by "Agree with LLM", Cohen's κ is mechanically
+  deflated by that prevalence skew (`1 − pe` grows with the dominant category).
+  A "moderate κ + high AC1" pair is the expected outcome, not a failure —
+  report `po`, `κ`, and `AC1` together.
 - Landis & Koch (1977) bands: <0 poor · 0–0.20 slight · 0.21–0.40 fair ·
   0.41–0.60 moderate · 0.61–0.80 substantial · 0.81–1.00 almost perfect.
-- **Target: κ ≥ 0.61 (substantial)** before reporting agreement; report the
-  achieved band either way, with the matrix.
 
 ## Reporting
-Report: total rows, # agree / # override / # conflicted, the 2×2 matrix, κ with
-z/p, and the band. List all Override and CONFLICTED rows with their reason in
-the paper's appendix.
+Report: total rows, # agree / # override / # conflicted, the 2×2 matrix, `po`,
+κ with z/p, the band, and AC1. List all Override and CONFLICTED rows with their
+reason in the paper's appendix.
 
 ---
 *Keep this page open while reviewing. Point both reviewers here before starting.*

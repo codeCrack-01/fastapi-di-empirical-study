@@ -9,7 +9,7 @@ stays robust. Both are reported alongside po, plus the Landis & Koch (1977)
 interpretation band for kappa.
 
 Usage:
-    .venv/bin/python scripts/cohens_kappa.py [--xlsx analysis/out/review/peer_review.xlsx]
+    .venv/bin/python scripts/cohens_kappa.py
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ except ImportError:  # pragma: no cover
     raise SystemExit("openpyxl required: .venv/bin/pip install openpyxl")
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT = ROOT / "analysis" / "out" / "review" / "peer_review.xlsx"
+DEFAULT = ROOT / "census_peer_review.xlsx"
 
 BANDS = [
     (0.81, 1.0, "almost perfect"),
@@ -37,7 +37,7 @@ BANDS = [
 
 def read_verdicts(path: Path) -> list[tuple[str, str]]:
     wb = load_workbook(path, data_only=False)
-    ws = wb["repos"]
+    ws = wb["review"]
     hdr = [c.value for c in ws[1]]
     my = hdr.index("MY_VERDICT") + 1
     peer = hdr.index("PEER_VERDICT") + 1
@@ -96,6 +96,7 @@ def main() -> int:
         print("No paired verdicts yet — fill MY_VERDICT and PEER_VERDICT in the workbook.")
         return 1
     r = kappa(pairs)
+    print(f"workbook: {args.xlsx}")
     print(f"paired rows reviewed by both: {r['n']}")
     print("agreement matrix (reviewer A rows x reviewer B cols):")
     for a, row in r["table"].items():

@@ -1,69 +1,104 @@
 # Peer-Review Kit — FastAPI DI empirical study (327-repo stratified sample)
 
-This folder is the full evidence package for the human peer-review pass.
-Two reviewers independently confirm the LLM verdict per repo; disagreements are
-resolved via the FINAL column and a re-check.
+The full evidence package for the human peer-review pass. Two reviewers
+independently confirm the LLM's DI-strategy attribution for each repo;
+disagreements are resolved via the `FINAL_VERDICT` column and a re-check.
 
-## What's inside
+## Start here
+
+**`census_peer_review.xlsx` is the only workbook — there is no second one.**
+It has three sheets:
+
+| Sheet | What it is |
+|---|---|
+| `instructions` | The rules, in plain English. Read this first. |
+| `review` | The work: 327 sample repos, one row each. |
+| `anchors` | 8 repos with **known ground truth** (3× S4, 2× S1, 3× S2) for calibration. |
+
+The same file lives at `analysis/out/review/census_peer_review.xlsx` (regenerate
+with `scripts/build_census_workbook.py`). The copy in this kit is the one to
+hand to reviewers.
+
+## What's in this kit
 
 | File / dir | What it is |
 |---|---|
-| `peer_review.xlsx` | **The workbook you work in.** One row per repo (327). Columns: repo metadata, LLM verdict summary, example & evidence links, LLM "no DI" reason, `MY_VERDICT` / `PEER_VERDICT` dropdowns, `FINAL_VERDICT` (auto: matches → shown, differs → **CONFLICTED**), `NOTES`. |
-| `LLM_verdicts.xlsx` / `.tsv` | Read-only copy of the model's per-repo verdict table (same data as the workbook's LLM columns, for reference). |
-| `DI_pattern_gallery.md` | **Shared "what am I confirming?" reference.** Real source code showing each DI type (C1 `Depends`, C2 `Security`, C3 `Annotated`, C4 generator/yield) and the three catalog types (Swappable / Context-bound / Over-capture). |
-| `evidence_pages/` | 327 per-repo evidence pages (`Q* / owner__repo / review.md`) — pass-1 observations, pass-2 reconciliations/overturns, missed-by-inventory, fingerprint labels, citation links. The `evidence` column in the workbook points here. |
-| `scripts/cohens_kappa.py` | After both reviewers finish, computes agreement matrix + Cohen's κ + Landis & Koch band. |
+| `census_peer_review.xlsx` | **The workbook reviewers work in.** Columns: `repo, stratum, stars, github_url, commit_sha, LLM attribution, evidence, weight, MY_VERDICT, PEER_VERDICT, FINAL_VERDICT, NOTES`. |
+| `CONSENSUS_FORM.md` | **Ground rules** — verdict vocabulary, what counts as DI, no-DI handling, override + conflict procedure. Keep it open while reviewing. |
+| `DI_pattern_gallery.md` | **The adjudication reference.** Real source code for each DI construct (C1 `Depends`, C2 `Security`, C3 `Annotated`, C4 generator/yield) and the three catalogue types (Swappable / Context-bound / Over-capture). Use this to decide what you are confirming. |
+| `evidence_pages/` | 327 per-repo evidence pages (`Q1–Q4 / owner__repo / review.md`) from the inventory pass: observations, reconciliations, overturns, fingerprint labels, cited file:line. Deeper than the `evidence` snippet in the workbook. |
+| `LLM_verdicts.tsv` | Read-only copy of the model's raw per-repo verdict table (fingerprints, pass-1 observations, pass-2 reconciliation, no-DI reasons). Reference only — do not edit. |
+| `scripts/cohens_kappa.py` | Run after both reviewers finish: 2×2 matrix, observed agreement, Cohen's κ, Gwet's AC1, Landis & Koch band. |
+| `scripts/build_census_workbook.py` | Regenerates the workbook from the frozen sample + census output. |
 
-## How to work the review (ground rules)
+## How to work the review
 
-1. Open `peer_review.xlsx`. Freeze panes are on thumb; an autofilter is applied.
-2. For each row, look at the **LLM summary columns**, open the linked **example**
-   or the **evidence page** under `evidence_pages/`, and — when unsure — the
-   repo on GitHub at its pinned commit (`github_url`).
-3. Pick a verdict from the dropdown:
-   - **Agree with LLM** — the model's verdict matches what you see.
-   - **Override** — you disagree. **You must write a short reason in `NOTES`.**
-4. `FINAL_VERDICT` is a formula: both filled + same → verdict; both filled +
-   different → **CONFLICTED** (red). Conflicts are re-checked together, then a
-   mutual final verdict is typed into `NOTES` (recognised convention: leave
-   `FINAL_VERDICT` showing the agreed value, or note `RESOLVED:` in `NOTES`).
-5. For **no-DI repos** (`llm_n_di` is empty/0): the `llm_no_di_reason` column
-   carries the model's stated reason (AST counts + explanation). Verify no
-   C1–C4 pattern exists per the gallery; if the model did not supply a reason,
-   that is fine — no rerun needed, just check the code.
-6. The two reviewers do **not** compare notes until both have finished their
-   column. Only then run `scripts/cohens_kappa.py`.
+1. **Calibrate first.** Fill `MY_VERDICT` / `PEER_VERDICT` on the 8 `anchors`
+   rows. They have known ground truth — if you disagree with an anchor, your
+   criteria are miscalibrated, so stop and agree on the standard first.
+2. Open the `review` sheet. Panes are frozen and an autofilter is applied.
+3. Work the rows. For each: read the `LLM attribution` and `evidence`, open the
+   repo on GitHub **at the pinned `commit_sha`** (column 4), and — when unsure —
+   consult `DI_pattern_gallery.md` for what the pattern should look like, and
+   the repo's page under `evidence_pages/`.
+4. Pick a verdict from the dropdown on **your own column only**:
+   - Reviewer #1 fills `MY_VERDICT`.
+   - Reviewer #2 fills `PEER_VERDICT`.
+   - `Agree with LLM` — the attribution matches what you see.
+   - `Override` — it does not. **You must write a short reason in `NOTES`**
+     (ideally with a `file:line`).
+5. **Do not compare columns until both reviewers have finished.** Comparing early
+   destroys the independence that the agreement statistic depends on.
+6. `FINAL_VERDICT` is a live formula — never type into it. Both filled and equal
+   → that verdict; both filled and different → **CONFLICTED** (red); either empty
+   → blank (still pending). Resolve conflicts by re-reading the code together,
+   then record the mutual verdict in `NOTES` prefixed `RESOLVED:`.
+
+### The four strategies
+
+| | Strategy | Meaning |
+|---|---|---|
+| **S1** | Direct construction | No DI framework, no dependency container |
+| **S2** | Framework-native DI | FastAPI `Depends` machinery |
+| **S3** | Manual Python DI | Hand-rolled context / explicit wiring |
+| **S4** | External DI container | `dependency-injector` or similar |
+
+### No-DI rows
+
+For repos the LLM called DI-free, the `evidence` column reads `(none recorded)`.
+Your check is simply: confirm no C1–C4 construct exists anywhere in the repo,
+using the gallery for the shapes. If the model supplied no reason, that is
+acceptable — no rerun needed. If you find real DI the model missed → `Override`,
+with the `file:line`.
 
 ## After both reviewers finish
 
 ```bash
-.venv/bin/python peer_review_kit/scripts/cohens_kappa.py --xlsx peer_review_kit/peer_review.xlsx
+cd /path/to/research_fastapi
+.venv/bin/python peer_review_kit/scripts/cohens_kappa.py
 ```
 
-Reports the 2×2 agreement matrix, observed agreement po, **both** Cohen's κ and
-**Gwet's AC1** (with z/p), and the Landis & Koch (1977) band. **Landis & Koch
-bands:** <0 poor · 0–0.20 slight · 0.21–0.40 fair · 0.41–0.60 moderate ·
-0.61–0.80 substantial · 0.81–1.00 almost perfect.
+Defaults to the kit's `census_peer_review.xlsx`; override with
+`--xlsx <path>` if needed.
 
-AC1 is reported because the verdict split is dominated by "Agree with LLM" —
-a prevalence skew that mechanically deflates Cohen's κ (1−pe in the
-denominator grows with the dominant category). **Preregistered pass rule:** raw
-agreement po ≥ 0.90 **and** κ ≥ 0.40 (moderate). AC1 is the robustness check:
-a "moderate κ + high AC1" pair is the *expected* outcome under a dominant
-agree-majority, not a failure.
+**Preregistered pass rule: raw agreement `po ≥ 0.90` *and* Cohen's `κ ≥ 0.40`.**
+
+**Landis & Koch (1977) bands:** <0 poor · 0–0.20 slight · 0.21–0.40 fair ·
+0.41–0.60 moderate · 0.61–0.80 substantial · 0.81–1.00 almost perfect.
+
+**On AC1:** the verdict split is dominated by "Agree with LLM", a prevalence skew
+that mechanically deflates Cohen's κ (the `1 − pe` term grows with the dominant
+category). **AC1 is reported as the pre-registered robustness check.** A
+"moderate κ + high AC1" pair is the *expected* outcome under a dominant
+agree-majority, not a failure — report both alongside `po`.
 
 ## Method note (for the methods section)
 
-Judge = qwen3:14b (temperature 0, fixed seed), two passes: blind pass-1
-observations + pass-2 confrontation against the fingerprint inventory
-(agree/overturn/missed). Prompts are pinned in the repo at
-`analysis/novelty/prompt.py` (byte-stable); model *reasoning traces* were not
-captured (Ollama `think` not enabled) — structured evidence and cited
-file:line were required of the model in its output schema instead. Human
+Judge = `qwen3:14b` (temperature 0, fixed seed), two passes: blind pass-1
+observations, then pass-2 confrontation against the fingerprint inventory
+(agree / overturn / missed). Prompts are pinned byte-stably in the repo at
+`analysis/novelty/prompt.py`; render them with
+`analysis/novelty/prompt.py` + the dump script rather than editing copies — model
+*reasoning traces* were not captured (Ollama `think` not enabled), so the output
+schema required structured evidence and cited `file:line` instead. Human
 peer-review + Cohen's κ is the trust layer.
-
-## Regenerating the workbook
-
-```bash
-.venv/bin/python scripts/build_review_workbook.py   # builds analysis/out/review/peer_review.xlsx
-```

@@ -157,9 +157,13 @@ qwen3:14b, 7 stages, 36/36 journaled chunks):
   repos (25 zero-DI); 841 pass-1 observations; 794 pass-2 reconciliations;
   **0 novel fingerprints** (nothing beyond the 27-shape taxonomy).
 - Hardcopy compiled locally: `scripts/compile_review.py --results
-  pod_results/remote/results` wrote `analysis/out/review/review.tsv`,
-  `review.xlsx`, and 327 per-repo `Q*/<owner__repo>/review.md` evidence pages
-  (label sums: 147 known / 69 variant / 644 false_pos / 0 external / 0 novel).
+  pod_results/remote/results` wrote the per-sample verdict table and 327
+  per-repo `Q*/<owner__repo>/review.md` evidence pages (label sums: 147 known /
+  69 variant / 644 false_pos / 0 external / 0 novel). These now live in the
+  reviewer kit as `peer_review_kit/LLM_verdicts.tsv` and
+  `peer_review_kit/evidence_pages/` (the intermediate
+  `analysis/out/review/review.{tsv,xlsx}` and `Q1–Q4/` copies were removed as
+  byte-identical duplicates).
 
 ## 7. Swappable-pattern catalog (observed interchangeability of C1–C4)
 
@@ -208,7 +212,14 @@ repos. Outputs: `analysis/swappable/out/catalog.json`,
   `experiment_proposal.md` §3.1 (the strategy-attribution census is complete —
   S1 1,188 / S2 712 / S3 268 / S4 11, `methodology_journal.md` §3.2 — and 58
   S3/S4 repos fall inside the 327-review sample).
-- **Reviewer-facing artifacts** (peer-review kit): `pattern_gallery.md` (real
-  DI code exemplars per type), `peer_review.xlsx` (327-row verdict workbook with
-  MY/PEER/FINAL columns), `rendered_prompts.md` (verbatim prompts), and
-  `scripts/cohens_kappa.py` (Landis–Koch agreement).
+- **Reviewer-facing artifacts** (peer-review kit, `peer_review_kit/`):
+  `census_peer_review.xlsx` (the 327-row verdict workbook with
+  MY/PEER/FINAL columns, plus calibration anchors),
+  `DI_pattern_gallery.md` (real DI code exemplars per type),
+  `CONSENSUS_FORM.md` (ground rules), `evidence_pages/` (per-repo evidence),
+  `LLM_verdicts.tsv` (read-only model verdict table),
+  `rendered_prompts.md` (verbatim prompts, at
+  `analysis/out/review/rendered_prompts.md`), and
+  `peer_review_kit/scripts/cohens_kappa.py` (Landis–Koch agreement + Gwet's
+  AC1). The earlier 22-column `peer_review.xlsx` and its builder have been
+  removed; `census_peer_review.xlsx` is the single workbook.
