@@ -23,7 +23,7 @@ hand to reviewers.
 
 | File / dir | What it is |
 |---|---|
-| `census_peer_review.xlsx` | **The workbook reviewers work in.** Columns: `repo, stratum, stars, github_url, commit_sha, LLM attribution, evidence, weight, MY_VERDICT, PEER_VERDICT, FINAL_VERDICT, NOTES`. |
+| `census_peer_review.xlsx` | **The workbook reviewers work in.** Columns: `repo, stratum, stars, github_url, commit_sha, example_url, LLM attribution, evidence, weight, MY_VERDICT, PEER_VERDICT, FINAL_VERDICT, NOTES`. `example_url` is a clickable deep link to the exact line at the pinned commit. |
 | `CONSENSUS_FORM.md` | **Ground rules** — verdict vocabulary, what counts as DI, no-DI handling, override + conflict procedure. Keep it open while reviewing. |
 | `DI_pattern_gallery.md` | **The adjudication reference.** Real source code for each DI construct (C1 `Depends`, C2 `Security`, C3 `Annotated`, C4 generator/yield) and the three catalogue types (Swappable / Context-bound / Over-capture). Use this to decide what you are confirming. |
 | `evidence_pages/` | 327 per-repo evidence pages (`Q1–Q4 / owner__repo / review.md`) from the inventory pass: observations, reconciliations, overturns, fingerprint labels, cited file:line. Deeper than the `evidence` snippet in the workbook. |
@@ -37,10 +37,30 @@ hand to reviewers.
    rows. They have known ground truth — if you disagree with an anchor, your
    criteria are miscalibrated, so stop and agree on the standard first.
 2. Open the `review` sheet. Panes are frozen and an autofilter is applied.
-3. Work the rows. For each: read the `LLM attribution` and `evidence`, open the
-   repo on GitHub **at the pinned `commit_sha`** (column 4), and — when unsure —
-   consult `DI_pattern_gallery.md` for what the pattern should look like, and
-   the repo's page under `evidence_pages/`.
+3. Work the rows. For each: read the `LLM attribution` and `evidence`, then open
+   **`example_url`** — it deep-links to the exact `file:line` at the pinned
+   `commit_sha`, so you read the same code the model judged. When unsure, consult
+   `DI_pattern_gallery.md` for what the pattern should look like, and the repo's
+   page under `evidence_pages/`.
+
+   What each kind of row needs from you:
+
+   | `evidence` looks like | meaning | your job |
+   |---|---|---|
+   | model text + `example_url` | model cited its own evidence | confirm the citation supports the attribution |
+   | `[inventory] path.py:NN …` | model asserted a DI strategy but cited nothing; the line came from the fingerprint inventory | judge the **attribution**, not the citation source |
+   | `(none recorded)` | no DI found anywhere — normal for S1 | you are confirming an **absence**; fetch the pinned tree and grep |
+   | `… no inventory support for Sx` | model claimed DI, inventory found none | **flagged at build time — read these first** |
+
+   For the absence checks, one command per repo (no git, exact pinned tree):
+
+   ```bash
+   curl -sL -o r.tgz https://github.com/OWNER/REPO/archive/COMMIT_SHA.tar.gz && tar xzf r.tgz
+   grep -rnE 'Depends\(|Security\(|Annotated\[|yield ' r-SHA/ --include=*.py
+   ```
+
+   Empty grep → the no-DI attribution holds. Any hit → **Override**, cite the
+   `file:line`. Most rows that carry a citation need no download at all.
 4. Pick a verdict from the dropdown on **your own column only**:
    - Reviewer #1 fills `MY_VERDICT`.
    - Reviewer #2 fills `PEER_VERDICT`.
