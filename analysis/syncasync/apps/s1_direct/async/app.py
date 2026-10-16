@@ -24,7 +24,7 @@ async def lifespan(app: FastAPI):
 
 # docs_url/redoc_url/openapi_url are off so the exposed surface is exactly
 # the 12 read routes and nothing else -- verified by smoke.py
-app = FastAPI(title='ReviewGate-R-P1-async', lifespan=lifespan,
+app = FastAPI(title='ReviewGate-R-S1-async', lifespan=lifespan,
               docs_url=None, redoc_url=None, openapi_url=None)
 
 

@@ -1,13 +1,87 @@
 \section{Introduction}
 
-Modern software frameworks rely heavily on Dependency Injection (DI) to decouple components, improve testability, and streamline configuration management. Despite its widespread adoption across major software ecosystems, how developers leverage DI mechanisms in practice---and the architectural trade-offs that emerge across large-scale codebases---remains under-examined. One such web framework that provides built-in dependency injection used extensively with Python is FastAPI.
+Python's asynchronous web ecosystem has changed substantially over the last five
+years. Among the frameworks that drove this shift, FastAPI has grown into one of
+the most widely deployed options for production Python services, distinguished by
+its type-annotated parameter model and native \texttt{async def} support. Its
+defining feature is a per-request dependency injection (DI) resolver: a route
+handler declares what it needs, and the framework constructs those objects,
+opens their resources, and tears them down around each request.
 
-According to the Stack Overflow Developer Survey 2025~\cite{so2025}, FastAPI has become the leading web framework for Python, surpassing Django and Flask. Its high throughput, low boilerplate asynchronous stack has made it ideal for the recent surge in AI development. The built-in async function makes I/O operations easier, which is used to implement agent skills through the use of MCP to assist the agent. This, alongside great DX through auto OpenAI specification, interactive Swagger documentation and containerized deployment, has made FastAPI the most relevant Python framework as of 2025.
+This mechanism is not an optional convenience layered on top of request handling.
+It \emph{is} how a FastAPI application acquires its dependencies. There is no
+manual-wiring default to fall back on. A developer who wants a database session in
+a handler does not construct one --- they name a provider function, and FastAPI
+builds a dependency graph, resolves it, and manages the lifecycle. Consequently,
+the DI strategy a project adopts on its first day becomes the strategy that
+project ships, and it propagates to every handler written afterwards.
 
-Despite this, there has been no major study on the different methods of dependency injection within the FastAPI community, the complexity of the relationships these methods form, or the effects they play. In this paper we address the following questions:
+Surprisingly, this practice has not been studied. The available guidance is
+documentation and tutorial content, which by construction presents the
+\emph{intended} patterns rather than the ones practitioners converge on. The
+consequences of that gap are practical for framework maintainers, who have no
+empirical basis for knowing which documented features are used, and for
+practitioners, who have no evidence about whether the richer mechanisms justify
+their cost.
+
+Establishing an empirical answer is difficult for four reasons. First, one must
+identify projects that \emph{genuinely} use FastAPI: topic-based search returns
+tutorials and student coursework, which are shaped very differently from
+production code. Second, dependencies must be resolved \emph{statically}, since
+executing untrusted repositories is not an acceptable analysis technique, which
+means the extractor must tolerate incomplete resolution. Third, the notion of
+``uses DI'' is ambiguous --- importing a container library is not the same as
+using it --- so classification requires evidence of use, not evidence of
+availability. Fourth, any performance claim requires a controlled experiment
+rather than anecdote, and the relevant comparison is between mechanisms that are
+usually never used side by side in the same application.
+
+This paper addresses these challenges with a static-analysis study over a
+frozen corpus, followed by a controlled runtime experiment. We make the
+following contributions.
 
 \begin{itemize}
-    \item \textbf{RQ1:} Which FastAPI DI constructs are used, and how frequently, across open-source projects? To address this question, we extract 402 repositories from a general selection of 5,009 repositories through a series of filters, yielding open-source, dependency-based real-world applications of FastAPI. Using this dataset, we evaluate the different patterns that form due to the multitude of approaches used for dependency injection.
-    \item \textbf{RQ2:} What dynamic dependency relationships do real FastAPI projects form, and what idiomatic roles do dependencies play?
-    \item \textbf{RQ3:} How complex are the resulting dependency graphs?
+    \item \textbf{A corpus of 2{,}179 real FastAPI applications} built from
+    GitHub's dependency graph, with an explicit and reproducible acceptance
+    funnel, a frozen commit SHA per repository, and an extractor whose call-site
+    precision is measured at \textbf{98.42\%} (95\% CI 97.80--98.86) by
+    hand-validated sampling.
+    \item \textbf{RQ1 --- Prevalence.} A four-way classification of how projects
+    resolve dependencies, with the S1/S2 boundary resolved against evidence
+    rather than assumption. We find that \textbf{34.8\% of projects use no DI
+    construct at all}, and that adoption rises sharply with project size: the
+    no-DI share falls from 62.7\% in the smallest quartile to 9.3\% in the
+    largest.
+    \item \textbf{RQ2 --- Structure.} A census of DI construct usage and a
+    recovered dependency graph per repository. \textbf{96.6\% of all
+    \texttt{Depends} call sites pass a plain function}, chains are short
+    (median depth 2) but converge hard on shared hub providers, and
+    lifetime-managing generator dependencies are present in a third of
+    repositories while contributing under 1\% of call sites.
+    \item \textbf{RQ3 --- Cost.} A controlled benchmark implementing one
+    identical application five ways, under a load generator that held
+    offered-rate fidelity at a median of 0.9999 with \textbf{0.0\% measurement
+    drift} across 14.13 hours. \textbf{Our first result from this experiment is
+    withdrawn}: an equivalence check found that three of the five arms acquired
+    the pooled database connection twice per request where two acquired it once,
+    producing an apparent result --- a container matching hand-rolled resolution
+    at $0.94\times$ --- that measured our scaffolding rather than resolution
+    cost. We report the defect, the corrected design, and the gate that now
+    prevents it, and leave the relative cost of the strategies an open question.
 \end{itemize}
+
+The most consequential result of this paper is what RQ2 establishes about the
+ecosystem, and what RQ3 reveals about how to measure it. FastAPI applications
+resolve dependencies with plain functions, keep their chains shallow, and
+manage resource lifetime almost entirely outside the resolver. RQ3 then shows
+that establishing the cost of these strategies requires first establishing that
+the arms under comparison are doing the same work --- and that a plausible,
+well-instrumented, 960-cell benchmark can fail that check while passing every
+functional and fidelity check we had built. A benchmark that cannot detect its
+own confounds is not evidence about the thing it claims to measure, and we treat
+that as our main methodological result rather than as a footnote to a
+performance number.
+
+Synthetic results of this kind cannot establish the cost of dependency
+management in deployed applications, and we do not claim they do; we discuss
+that boundary in Limitations and Threats to Validity.

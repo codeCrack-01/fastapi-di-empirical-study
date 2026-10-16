@@ -26,7 +26,7 @@ async def lifespan(app: FastAPI):
 
 # docs_url/redoc_url/openapi_url are off so the exposed surface is exactly
 # the 12 read routes and nothing else -- verified by smoke.py
-app = FastAPI(title='ReviewGate-R-P4-async', lifespan=lifespan,
+app = FastAPI(title='ReviewGate-R-S4-async', lifespan=lifespan,
               docs_url=None, redoc_url=None, openapi_url=None)
 
 from dependency_injector import containers, providers
@@ -81,7 +81,6 @@ async def export_reviews(request: Request):
     async with conn_ctx() as conn:
         user = await c.user_service().current_user(conn, request)
         c.user_service().require_role(user, ROLES["admin"])
-    async with conn_ctx() as conn:
         return await services.export_reviews(conn)
 
 
@@ -91,7 +90,6 @@ async def my_profile(request: Request):
     async with conn_ctx() as conn:
         user = await c.user_service().current_user(conn, request)
         c.user_service().require_role(user, ROLES["user"])
-    async with conn_ctx() as conn:
         return await services.me(conn, user)
 
 
@@ -101,7 +99,6 @@ async def list_admins(request: Request):
     async with conn_ctx() as conn:
         user = await c.user_service().current_user(conn, request)
         c.user_service().require_role(user, ROLES["user"])
-    async with conn_ctx() as conn:
         return await services.list_admins(conn)
 
 
@@ -111,7 +108,6 @@ async def admin_dashboard(request: Request):
     async with conn_ctx() as conn:
         user = await c.user_service().current_user(conn, request)
         c.user_service().require_role(user, ROLES["admin"])
-    async with conn_ctx() as conn:
         return await services.admin_dashboard(conn)
 
 
@@ -121,7 +117,6 @@ async def get_config(request: Request):
     async with conn_ctx() as conn:
         user = await c.user_service().current_user(conn, request)
         c.user_service().require_role(user, ROLES["admin"])
-    async with conn_ctx() as conn:
         return await services.get_config(conn)
 
 
@@ -145,5 +140,4 @@ async def audit_trail(request: Request, uid: str):
     async with conn_ctx() as conn:
         user = await c.user_service().current_user(conn, request)
         c.user_service().require_role(user, ROLES["admin"])
-    async with conn_ctx() as conn:
         return await services.audit_trail(conn, uid)

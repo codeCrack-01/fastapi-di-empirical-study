@@ -4,6 +4,35 @@ Extracted from the Vultr box `voc-c-8c-16gb-150s-amd` (Ord) immediately before
 the instance was destroyed. Captured under commit `9522d0d`
 ("Amendment 5: integer rate derivation; refuse an unrunnable rate").
 
+## Arm-name rename (2026-09-29, Amendment 7)
+
+The pattern arms were renamed from `pN_` to `sN_` prefixes to match the
+published S1–S4 taxonomy. This archive was renamed with them, filenames and
+structured content alike:
+
+| was | now | taxonomy |
+|---|---|---|
+| `p1_direct` | `s1_direct` | S1 direct / zero-DI |
+| `p2_depends` | `s2_depends` | S2 framework-native |
+| `p3_middleware` | `s3_middleware` | S3 manual Python DI |
+| `p4_container` | `s4_container` | S4 external container |
+
+**Two classes of file in this archive are deliberately NOT identical, and the
+difference is intentional:**
+
+- **Renamed in content:** filenames, structured data (`cells.csv`, `rates.json`,
+  `*.summary.json`, `knee_*.json`), executable scripts, and prose in this file
+  and `semaphore_fix/README.md`.
+- **Left verbatim in content:** raw terminal captures `repro5.log`,
+  `semaphore_fix/stress20.log`, and `semaphore_fix/soak2x.log`. These are
+  byte-for-byte records of what the shell printed on the box at the time. They
+  still contain `pN_` strings because that is what the run emitted, and editing
+  a captured log to match a later rename would falsify the record. **Any `pN_`
+  string remaining in this archive is a captured log line, not a live reference.**
+
+No measurement, rate, count, or verdict in this archive was altered by the
+rename. Git retains the pre-rename paths in history regardless.
+
 ## Provenance
 
 | check | value |
@@ -19,7 +48,7 @@ actually recorded.
 ## What is here
 
 - **`smoke/cells.csv`** — the 85-cell smoke grid: 80 study cells + 5 host-drift
-  reference cells. **76 valid, 9 null** (all `p2_depends/sync`). This is the
+  reference cells. **76 valid, 9 null** (all `s2_depends/sync`). This is the
   central artifact.
 - **`smoke/rates.json`** — the rate actually used per cell, including the
   `rate_exact` values that Amendment 5 added.
@@ -40,7 +69,7 @@ actually recorded.
 Do not compute latencies or throughput from `smoke/cells.csv` and present them
 as results. Two independent reasons:
 
-1. **9 null cells.** `p2_depends/sync` deadlocked and served zero requests in 9
+1. **9 null cells.** `s2_depends/sync` deadlocked and served zero requests in 9
    of its 10 cells. Those cells have no measurement, and the arm is incomplete.
 2. **Host drift controls never ran.** All 5 drift cells failed on the fractional
    rate bug before the integer-rate fix, and the run was not repeated after
@@ -54,14 +83,14 @@ artefact of harness bugs, not a measurement of the thing under test.
 
 ## Why the run was abandoned
 
-`p2_depends/sync` intermittently froze — the process stayed alive, the socket
+`s2_depends/sync` intermittently froze — the process stayed alive, the socket
 stayed open, the log stayed empty, and `/health` stopped answering. Diagnosis
 (see the `wedge*.log` files and `diag_app.py`):
 
 - **Threadpool-starvation deadlock, not a connection leak.** At the moment of
   the freeze: `pool_free=0`, `in_body_now=8`, `unreturned=8`, and 40 threads
   parked in `core_read.py:148` (`queue.get`). No connection was orphaned.
-- **Cause.** `p2_depends/sync` is the only arm whose routes take
+- **Cause.** `s2_depends/sync` is the only arm whose routes take
   `conn=Depends(get_db)`, a *generator* dependency that holds a pooled
   connection across the `yield` for the whole request. FastAPI suspends the
   generator at the yield and releases the worker thread, but returning the
@@ -69,14 +98,14 @@ stayed open, the log stayed empty, and `/health` stopped answering. Diagnosis
   `queue.get()` **while holding** worker tokens. Exhaust the tokens with waiters
   and cleanup can never be scheduled, so the 8 connections are never returned
   and every later request blocks forever.
-- **Why it is confined to one arm.** `p1_direct/sync` and `p3_middleware/sync`
+- **Why it is confined to one arm.** `s1_direct/sync` and `s3_middleware/sync`
   open the connection with a plain `with conn_ctx()` inside the handler, so no
   generator is suspended; both ran 3/3 clean. The async arms are unaffected:
   their pool is an `asyncio.Queue`, so waiting holds no thread token.
-- **Correction re: `p4_container/sync`.** An earlier note here reported 1/3
+- **Correction re: `s4_container/sync`.** An earlier note here reported 1/3
   partial failures (`reqs=381`, `checkFailures=1364`) and called them
   unexplained. That claim does not survive checking and is withdrawn. The
-  `smoke/cells.csv` in this directory shows `p4_container/sync` **10/10 clean**:
+  `smoke/cells.csv` in this directory shows `s4_container/sync` **10/10 clean**:
   `check_fails=0` and `window_errors=0` in every cell, with overload cells
   reaching achieved rates of 0.64-0.76, which is the expected shape for an
   overload condition. The 381/1364 figures appear nowhere in this archive -- not
@@ -84,7 +113,7 @@ stayed open, the log stayed empty, and `/health` stopped answering. Diagnosis
   files here. They came from an isolation run that was never archived, so they
   cannot be reproduced or refuted from the evidence, and they may be an
   artifact of the pre-`9522d0d` fractional-rate bug rather than a property of
-  this arm. There is no evidence that `p4_container` shares the p2 deadlock
+  this arm. There is no evidence that `s4_container` shares the p2 deadlock
   mechanism, and it must not be described as having one.
 
 ### The limiter finding (important, and counter-intuitive)

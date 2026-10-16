@@ -2,26 +2,78 @@
 
 \subsection{Construct Validity}
 
-The top concern is defining what a ``meaningfully real'' FastAPI application means. The current criteria use observable source-level indicators, including FastAPI imports and application instantiation. These provide reproducible inclusion criteria but cannot perfectly capture the semantic importance of FastAPI within every application. For this reason, we propose that for future work, we can use a more broader filter than E5 to check if the results we propose are affected in a significant way and whether or not our results apply to the broader, more general corpus of the Python space.
+Inclusion is defined by observable source-level evidence: production files that
+import FastAPI and instantiate an application. This is reproducible from pinned
+commits and every screening decision is logged, but it cannot establish how
+load-bearing FastAPI is in a given project. A single \texttt{Depends} call in an
+otherwise unrelated service is admitted on the same footing as a fully
+decomposed application. We read E4 (fewer than two production files importing
+FastAPI) as a necessary condition, not a sufficient one.
 
-Similarly, the AST analyzer identifies dependency-injection constructs through syntactic patterns. Different source-level forms may represent similar dependency-management behavior, while similar syntax may have different runtime semantics. The census should therefore be understood as a characterization of detectable source-level DI usage, rather than a complete representation of all runtime dependency-management behavior.
+The constructs are detected syntactically, so equivalent spellings of the same
+idea may be split across strategies and one spelling may be split across
+strategies. Two specific gaps bound our claims. First, \texttt{Security()}\texttt{scopes}
+arguments are not recorded by the extractor, so we report no prevalence estimate
+for them: a measured zero would be an artifact of the extractor rather than
+evidence of absence. Second, runtime-assembled resolution is invisible, which
+disproportionately affects the S3 stratum; this is why S3 is reported as a range
+of 168--176 and validated by hand-audit rather than asserted as a point estimate.
 
 \subsection{Internal Validity}
 
-The planned comparative experiment introduces additional threats to internal validity. Runtime performance can be influenced by hardware, operating-system scheduling, Python version, FastAPI version, database configuration, workload characteristics, concurrency, and other environmental factors.
+\paragraph{A withdrawn performance result.} Our initial five-arm benchmark
+appeared to show that a third-party container matched a hand-rolled resolver
+($0.94\times$, 95\% CI $[0.74, 1.07]$). An equivalence harness built to verify
+that result found it invalid: three of the five arms leased the pooled database
+connection twice per request where the other two leased it once, with identical
+SQL statements and byte-identical responses. Because the pool is saturated at
+this load, holding a connection for less time queues less work, so the arms that
+released earlier appeared faster --- and the container's apparent parity with no
+DI at all measured our scaffolding rather than resolution cost. We withdraw the
+result. The harness, the corrected design (one lease per request in every arm),
+and the gate that now fails unless checkouts, SQL statements, rows returned, and
+authorisation work are identical are reported in full, because a benchmark that
+cannot detect its own confounds is not evidence about anything.
 
-The controlled experiment will mitigate these factors by keeping the application logic, workload, execution environment, and benchmark configuration constant while changing the dependency-management strategy. Measurements will be repeated across multiple trials, with appropriate summary statistics and statistical comparisons used instead of relying on individual benchmark runs.
+\paragraph{Normalisation is itself a threat.} Equalising the lease buys internal
+validity at the cost of ecological validity. Real middleware and container code
+commonly opens separate scopes for authentication and for business logic; a
+request-scoped connection spanning both is a plausible but not the idiomatic
+form. The corrected arms therefore do not measure the scaffolding a typical
+project would write, and no corrected result should be read as the cost of a
+strategy as deployed.
 
-For the real-project evaluation, an additional threat is that replacing a project's dependency-management strategy may inadvertently alter its behavior. Existing project tests and additional behavioral checks will therefore be used where possible to establish functional equivalence before performance measurements are taken.
+\paragraph{Remaining confounds in the pending run.} The workload is a 36\,KB
+page-cached SQLite file, so the contended resource is the connection pool rather
+than the CPU or the disk; conclusions about CPU-bound regimes do not follow. The
+synchronous \texttt{Depends} arm admits requests through a semaphore sized to the
+pool, which mixes admission behaviour with resolution cost unless decomposed by
+the attribution arms. Thread-pool sizing interacts with the generator teardown in
+a version-dependent way, having deadlocked at a specific limiter setting in an
+earlier configuration. Bootstrap intervals are computed within a single run on a
+single host, so they quantify measurement noise but not between-host variance.
+Benchmark package versions are recorded but not pinned in a lockfile, so a
+re-run may resolve different versions.
 
 \subsection{External Validity}
 
-The corpus consists exclusively of publicly accessible GitHub repositories and may not represent private, proprietary, or internally hosted FastAPI applications.
-
-Similarly, a controlled benchmark necessarily simplifies real-world applications. Results from the synthetic experiment should therefore not be generalized directly to all FastAPI systems. This motivates the second experimental stage, in which alternative dependency-management strategies will be evaluated on a small sample of real applications from the accepted corpus.
+The corpus is limited to publicly accessible GitHub repositories and excludes
+private and internally hosted applications. It is also strongly skewed toward
+recent work: 86.3\% of accepted repositories are younger than twelve months, so
+our results describe the current FastAPI population rather than long-lived
+production systems, many of which predate the framework's current idioms. The
+S4 stratum contains seven repositories, split five/two across two libraries;
+splitting it further would leave single-repository cells, so we report S4 as a
+stratum and never as per-library performance claims. The controlled benchmark
+further simplifies real applications and should not be generalised directly to
+deployed systems.
 
 \subsection{Conclusion Validity}
 
-Several constructs and idioms occur at very low frequencies. These observations are insufficient to support strong population-level conclusions and will therefore remain descriptive. In the future, we plan to expand the corpus used in this paper in order to establish a more meaningful relationship between the observations and the conclusions by including projects that may not necessarily have the majority of their code in Python (E2) but still use FastAPI in a meaningful way.
-
-The comparative experiment will also require appropriate statistical treatment. Small measured differences should not automatically be interpreted as practically meaningful, even where statistical significance is observed. Effect sizes and variability should therefore be reported alongside point estimates.
+Low-frequency findings remain descriptive. With seven repositories adopting
+third-party containers, and a hand-audited S3 stratum of 168--176, we do not make
+population-level claims about those strategies; we report their existence,
+prevalence, and construction. Statistical significance is not the binding
+constraint on this paper's performance claims --- after the withdrawal above,
+those claims are absent rather than weak --- and effect sizes are reported
+alongside point estimates wherever a performance claim is made in future.

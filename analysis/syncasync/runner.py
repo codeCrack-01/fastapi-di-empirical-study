@@ -9,7 +9,7 @@ core pinning, warmup/window/cooldown lengths, the k6 script, and the hash
 check. If any of these drifts, the cells are not comparable, so they are
 constants in code rather than arguments at the call site.
 
-Run:  python runner.py --pattern p1_direct --model sync --rate 100
+Run:  python runner.py --pattern s1_direct --model sync --rate 100
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ WORKERS = 1
 #
 # The server, the load generator, and the resource sampler must not share physical
 # cores: k6 competing with the process it measures inflates latency and steals CPU,
-# and the earlier sanity run demonstrated it (p4_container at 1 ms p50 while every
+# and the earlier sanity run demonstrated it (s4_container at 1 ms p50 while every
 # other arm sat at 2-3 ms, with 40% lower CPU/req -- an artefact of k6 running on
 # the server's cores, not a finding).
 #
@@ -72,6 +72,19 @@ PLAN_TYPE = os.environ.get("REVIEWGATE_PLAN_TYPE", "voc-c-8c-16gb-150s-amd")
 WARMUP_S = 10
 WINDOW_S = 30
 COOLDOWN_S = 12
+
+# Hard wall-clock cap on one k6 cell, in seconds. Nominal cell time is
+# WARMUP_S + WINDOW_S + COOLDOWN_S = 52s, so this is ~3.5x headroom for a healthy
+# run while still bounding a pathological one. See run_k6().
+CELL_TIMEOUT_S = float(os.environ.get("REVIEWGATE_CELL_TIMEOUT_S", "180"))
+
+# Load-fidelity floor: the fraction of offered requests an arm must actually
+# serve in the measured window for that cell's latency to count as a latency
+# measurement at all. Below it, the arm did not keep up with the offered load
+# and its percentiles describe only the fast requests that got through, so the
+# cell is saturation evidence, not a latency data point. Primary floor is 95%;
+# 90% and 98% are reported as sensitivity (Amendment 7).
+LOAD_FIDELITY_FLOOR = float(os.environ.get("REVIEWGATE_LOAD_FIDELITY_FLOOR", "0.95"))
 
 
 def expand_cores(spec: str) -> set[int]:
@@ -229,16 +242,26 @@ def take_siblings_offline() -> dict:
     return result
 
 
+# Canonical /proc/stat aggregate-cpu field order, after the leading "cpu" token.
+# Indexed by NAME rather than position: the original implementation read
+# line[7], which is softirq, while its own docstring said "line 8". On a box with
+# zero steal that reports ~145,000 jiffies of phantom steal and would have
+# condemned a healthy host. Naming the fields makes the next off-by-one
+# impossible to write.
+_PROC_STAT_CPU_FIELDS = ("user", "nice", "system", "idle", "iowait", "irq",
+                         "softirq", "steal", "guest", "guest_nice")
+
+
 def steal_from_proc_stat() -> int | None:
-    """Steal time (jiffies) from /proc/stat line 8, or None if unavailable.
+    """Steal time (jiffies) from the /proc/stat aggregate cpu line, or None.
 
     Recorded per cell as a threat to validity rather than filtered out. It is
     recorded whether or not the plan is dedicated, so the data can falsify the
     dedicated claim in the pre-registration.
     """
     try:
-        line = Path("/proc/stat").read_text().splitlines()[0].split()
-        return int(line[7])
+        parts = Path("/proc/stat").read_text().splitlines()[0].split()
+        return int(parts[_PROC_STAT_CPU_FIELDS.index("steal") + 1])
     except (OSError, IndexError, ValueError):
         return None
 
@@ -307,9 +330,16 @@ def assert_disjoint() -> None:
     sibs = sibling_groups()
 
     def physical(cpus: set[int]) -> set[int]:
+        # Physical core ID, not the sibling group. thread_siblings_list gives the
+        # full sibling set (cpu0 -> [0, 1]), so unioning it yields the sibling
+        # CPUS: printing that as "physical cores" claimed server=[0,1,2,3,4,5],
+        # i.e. six physical cores on a four-core box. Overlap detection is
+        # unaffected either way -- two cpus share a core iff their sibling sets
+        # intersect, iff their core ids are equal -- but the label must be true.
         phys = set()
         for c in cpus:
-            phys.update(sibs.get(c, [c]))
+            group = sibs.get(c, [c])
+            phys.add(min(group))
         return phys
 
     for name, other in (("k6", k6), ("sampler", sampler)):
@@ -355,8 +385,12 @@ def assert_disjoint() -> None:
     print(f"physical cores: server={sorted(physical(server))} "
           f"k6={sorted(physical(k6))}", file=sys.stderr)
 
-# cells per condition, fixed in advance
-REPS = 40
+# Reps are no longer a single global. Amendment 7 allocates them per band of
+# the shared offered-load ladder (flat 2, graded 12, saturated 5), because the
+# bands are not equally informative; see run_matrix.REPS_BY_BAND. The old value
+# of 40 applied to the retired knee-relative design and is retained only so that
+# archived evidence scripts importing it keep resolving.
+REPS_LEGACY_KNEE_RELATIVE = 40
 
 # The sync arm's handlers are plain `def`, so Starlette dispatches them to the
 # anyio threadpool. That pool size is framework default and is recorded as fixed
@@ -382,6 +416,20 @@ def sha256_db(path=None) -> str:
 class RampResult:
     rate: float
     window: dict | None = None
+    # lat_cell percentiles: every request in the cell, no window bucketing.
+    # Primary latency under Amendment 7 s4g.5.1, because a severe stall cannot
+    # move a sample between windows the way completion-time bucketing can.
+    cell: dict | None = None
+    # http: k6's own http_req_duration percentiles. Same request population as
+    # `cell` (every request, no window bucketing) but measured with k6's Go
+    # timer, which has sub-millisecond resolution. `cell` is built from
+    # Date.now() deltas, which k6 reports as whole milliseconds, so `cell` is
+    # quantized to 1 ms and cannot resolve effects below that. Amendment 11
+    # makes `http` the PRIMARY latency source for this reason.
+    http: dict | None = None
+    load_fidelity: float | None = None
+    dropped_iterations: int | None = None
+    timed_out: bool = False
     achieved: float = 0.0
     http_error_rate: float | None = None
     window_error_rate: float | None = None
@@ -401,7 +449,8 @@ class RampResult:
 
 def ARM(pattern: str, model: str) -> str:
     """Module path of a generated app."""
-    if pattern not in ("p1_direct", "p2_depends", "p3_middleware", "p4_container"):
+    if pattern not in ("s1_direct", "s2_depends", "s3_middleware",
+                       "s4_container", "s4_dishka"):
         raise ValueError(f"unknown pattern {pattern}")
     if model not in ("sync", "async"):
         raise ValueError(f"unknown model {model}")
@@ -427,9 +476,9 @@ def start_server(module: str, port: int, log: Path) -> subprocess.Popen:
         "--log-level", "warning",
         "--no-access-log",
     ]
-    # Cell log names come from a caller-supplied tag, e.g. "smoke-p4_container/
+    # Cell log names come from a caller-supplied tag, e.g. "smoke-s4_container/
     # sync@capacity". That tag contains a slash, so the slash lands in the log
-    # path's PARENT component ("results/cells/smoke-p4_container/sync@...log"),
+    # path's PARENT component ("results/cells/smoke-s4_container/sync@...log"),
     # where sanitising only the filename cannot reach it. An earlier fix did
     # exactly that and dropped the parent entirely, scattering 909 MB of cell
     # logs into the working directory; the version before it crashed on cell 1.
@@ -459,22 +508,60 @@ def start_server(module: str, port: int, log: Path) -> subprocess.Popen:
     raise RuntimeError(f"server not ready within 30s; see {log}")
 
 
-def stop_server(proc: subprocess.Popen) -> float:
-    """SIGTERM then SIGKILL, returning wall seconds. ru_maxrss gives peak RSS."""
-    usage_before = resource.getrusage(resource.RUSAGE_CHILDREN)
+def proc_peak_rss_mb(pid: int) -> float | None:
+    """Peak RSS (MB) of ONE live process, from /proc/<pid>/status VmHWM.
+
+    VmHWM is the kernel's own high-water mark for that PID, so it is exact and
+    per-process. It must be read while the process is still alive: once the
+    process is reaped, the only remaining source is
+    getrusage(RUSAGE_CHILDREN).ru_maxrss, which is a running maximum across
+    EVERY child this process has ever reaped and is never reset.
+
+    That is why the 965-cell dataset's rss_peak_mb was monotonically
+    non-decreasing across all 964 transitions (99.9 -> 240.3 MB): it was a
+    14-hour cumulative maximum, not a per-cell measurement. Reading VmHWM before
+    the signal makes the column mean what its name says.
+    """
+    try:
+        for line in Path(f"/proc/{pid}/status").read_text().splitlines():
+            if line.startswith("VmHWM:"):
+                return int(line.split()[1]) / 1024.0  # kB -> MB
+    except (OSError, ValueError, IndexError):
+        return None
+    return None
+
+
+def stop_server(proc: subprocess.Popen) -> float | None:
+    """SIGTERM then SIGKILL, returning the server's own peak RSS in MB.
+
+    Read from VmHWM *before* signalling, while the PID is still alive. See
+    proc_peak_rss_mb for why getrusage(RUSAGE_CHILDREN) cannot be used here.
+    """
+    rss_mb = proc_peak_rss_mb(proc.pid)
     proc.send_signal(signal.SIGTERM)
     try:
         proc.wait(timeout=15)
     except subprocess.TimeoutExpired:
         proc.kill()
         proc.wait(timeout=10)
-    usage_after = resource.getrusage(resource.RUSAGE_CHILDREN)
-    return usage_after.ru_maxrss / 1024.0  # kB -> MB
+    return rss_mb
 
 
 def run_k6(port: int, rate: float, window_s: int, warmup_s: int, cooldown_s: int,
             ramp: bool, ramp_max: float, ramp_ms: int, summary: Path,
-            errlog: Path) -> tuple[dict, int]:
+            errlog: Path, timeout_s: float | None = None) -> tuple[dict, int]:
+    """Run one k6 cell. `timeout_s` is a HARD wall-clock cap on the k6 process.
+
+    The nominal cell is warmup + window + cooldown (52s by default). This cap
+    exists because that is not a bound: k6 waits on in-flight requests, so one
+    wedged request can hold the process indefinitely. An unbounded k6 subprocess
+    is what produced a 2,377s cell whose single worst request ran 2,326,881ms,
+    while its window p50 read 2ms and p95 3ms -- i.e. a stall that the reported
+    latencies did not show. On timeout the process group is killed and the cell
+    is recorded as a FAILED cell, never as a slow one.
+    """
+    if timeout_s is None:
+        timeout_s = CELL_TIMEOUT_S
     env = _env()
     env.update({
         "TARGET_URL": f"http://127.0.0.1:{port}",
@@ -496,17 +583,39 @@ def run_k6(port: int, rate: float, window_s: int, warmup_s: int, cooldown_s: int
     if shutil.which("taskset"):
         cmd += ["taskset", "-c", K6_CORES]
     cmd += ["k6", "run", "--quiet", "k6/harness.js"]
-    proc = subprocess.run(
-        cmd, cwd=str(HERE), env=env, capture_output=True, text=True,
+    timed_out = False
+    proc = subprocess.Popen(
+        cmd, cwd=str(HERE), env=env, stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE, text=True, start_new_session=True,
     )
-    if proc.returncode != 0:
-        errlog.write_text(proc.stderr or "")
+    try:
+        out, err = proc.communicate(timeout=timeout_s)
+    except subprocess.TimeoutExpired:
+        timed_out = True
+        # kill the whole group: k6 spawns no children of its own, but the
+        # taskset wrapper does, and a partial kill would leak a run that can
+        # still write its summary file over the next cell's.
+        try:
+            os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            proc.kill()
+        try:
+            out, err = proc.communicate(timeout=15)
+        except subprocess.TimeoutExpired:
+            out, err = "", ""
+    if proc.returncode != 0 or timed_out:
+        errlog.write_text(err or "")
     data = {}
     if summary.exists():
         try:
             data = json.loads(summary.read_text())
         except json.JSONDecodeError:
             data = {}
+    if timed_out:
+        # Explicit marker. Downstream analysis must treat this as a FAILED cell,
+        # never as a slow one -- see Amendment 7 saturation handling.
+        data["timed_out"] = True
+        data["cell_timeout_s"] = timeout_s
     return data, proc.returncode
 
 
@@ -527,12 +636,13 @@ def run_ramp(module: str, port: int, rate: float, window_s: int = WINDOW_S,
     proc = start_server(module, port, log)
     startup_ms = (time.time() - t0) * 1000.0
 
+    rss_mb: float | None = None
     try:
         data, rc = run_k6(port, rate, window_s, warmup_s, cooldown_s,
                           ramp, ramp_max if ramp_max is not None else rate, ramp_ms,
                           summary, out / f"{stamp}.k6.err")
     finally:
-        stop_server(proc)
+        rss_mb = stop_server(proc)
 
     usage1 = resource.getrusage(resource.RUSAGE_CHILDREN)
     after = sha256_db()
@@ -546,12 +656,17 @@ def run_ramp(module: str, port: int, rate: float, window_s: int = WINDOW_S,
     res = RampResult(
         rate=rate,
         window=(data or {}).get("window"),
+        cell=(data or {}).get("cell"),
+        http=(data or {}).get("http_req_duration"),
+        load_fidelity=(data or {}).get("load_fidelity"),
+        dropped_iterations=(data or {}).get("dropped_iterations"),
+        timed_out=bool((data or {}).get("timed_out")),
         http_error_rate=(data or {}).get("httpErrors"),
         checks={"passes": (data or {}).get("checks"), "fails": (data or {}).get("checkFailures")},
         returncode=rc,
         startup_ms=round(startup_ms, 1),
         cpu_seconds=round(cpu_seconds, 3),
-        rss_peak_mb=round(usage1.ru_maxrss / 1024.0, 1),
+        rss_peak_mb=round(rss_mb, 1) if rss_mb is not None else None,
         db_sha256_before=before,
         db_sha256_after=after,
     )
@@ -562,12 +677,28 @@ def run_ramp(module: str, port: int, rate: float, window_s: int = WINDOW_S,
         "window_error_rate": (win_errs / win_reqs) if win_reqs else None,
         "cpu_seconds_per_req": round(cpu_seconds / win_reqs, 6) if win_reqs else None,
         "http_req_duration": (data or {}).get("http_req_duration"),
+        # lat_cell: every request in the cell, no window bucketing, so no stall
+        # can move a sample between windows. Amendment 11 makes `http` (k6's
+        # sub-ms timer, same population) the PRIMARY latency source; `cell`
+        # is retained as a coarse diagnostic only.
+        "cell": (data or {}).get("cell"),
+        "load_fidelity": (data or {}).get("load_fidelity"),
+        "dropped_iterations": (data or {}).get("dropped_iterations"),
+        "timed_out": bool((data or {}).get("timed_out")),
+        "cell_timeout_s": (data or {}).get("cell_timeout_s"),
     }
     # achieved throughput and error rate come from the window-scoped counters,
     # not from the Trend sample count, which is a latency-sample count
     if win_reqs and rate:
         res.achieved = (win_reqs / window_s) / rate
         res.window_error_rate = win_errs / win_reqs
+    # Keep the raw handleSummary payload when asked. Every metric this study
+    # depends on travels through this one JSON file, and k6 DROPS keys it never
+    # computed rather than erroring -- so a missing percentile is invisible
+    # unless the raw file survives. Set REVIEWGATE_KEEP_SUMMARIES=1 to retain
+    # them for inspection; they are never read back by the analysis.
+    if os.environ.get("REVIEWGATE_KEEP_SUMMARIES") == "1":
+        return res
     summary.unlink(missing_ok=True)
     return res
 

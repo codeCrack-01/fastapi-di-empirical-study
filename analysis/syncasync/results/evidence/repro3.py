@@ -3,7 +3,7 @@ sys.path.insert(0, "/root/study")
 import runner
 
 port = 8900
-module = "apps.p2_depends.sync.app:app"
+module = "apps.s2_depends.sync.app:app"
 RATE = 750
 N = 10
 

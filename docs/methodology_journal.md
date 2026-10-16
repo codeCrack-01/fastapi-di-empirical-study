@@ -219,17 +219,23 @@ repositories one wiring strategy. Driver `analysis/llm_census.py`; raw responses
 **What replaces it.** A pre-registered, LLM-free audit
 (`docs/audit_preregistration.md`), committed before any rating occurred:
 
-- **Arm 1** — 80 repositories drawn from the 804 detected-zero-DI frame, each
+- **Arm 1** — 80 repositories drawn from the 803 detected-zero-DI frame, each
   independently rated for whether *any* DI mechanism is present. Bounds the
   extractor's false-negative rate. A gate of ≥ 4 misses in 80 stops all headline
   reporting until the detector is extended.
 - **Arm 2a** — targeted characterisation of repositories carrying a manual- or
   external-DI signal; produces a rubric and a lower bound.
-- **Arm 2b** — 200 repositories drawn from the 1,375 detected-has-DI frame, rated
+- **Arm 2b** — 200 repositories drawn from the 1,376 detected-has-DI frame, rated
   S2/S3/S4, giving a prevalence estimate with a Wilson 95% interval.
 
-**Current defensible census statement.** By construct presence: 804 repositories
-(36.9%) have no detected DI construct; 1,375 do; 7 carry a detected external
+*Frame sizes above are as amended on 2026-09-29 (Amendment 2, §10 of the
+pre-registration): the DI-container vocabulary was unified from two drifted lists
+into one, which moved `dzhalaevd/Donatello` out of the zero-DI frame because it
+imports `dishka`. Both registered draws are unchanged, so no rating work is
+invalidated. The instrument was revised mid-field and the paper says so.*
+
+**Current defensible census statement.** By construct presence: 803 repositories
+(36.9%) have no detected DI construct; 1,376 do; 9 carry a detected external
 container import. **The S3 and S4 strategy populations are currently unquantified**
 and remain so until Arms 2a and 2b report. Any document citing the withdrawn
 1,188 / 712 / 268 / 11 split as a current result is wrong.

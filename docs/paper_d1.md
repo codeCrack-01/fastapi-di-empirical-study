@@ -367,7 +367,13 @@ Across the 2,179-repository census:
 |-----------|-------|-------------|-------------|----------------------|
 | C1 `Depends` | 1,371 | 62.9% | 98,243 | 22 |
 | C2 `Security` | 104 | 4.8% | 620 | 1 |
-| C3 `Annotated[..., Depends]` | 384 | 17.6% | 23,241 | 10 |
+| C3 `Annotated[..., Depends]` | 384 | 17.6% | 12,478 | 7 |
+
+> **Correction.** The C3 row previously read `23,241 | 10`. Parameter-annotation
+> sites were double-counted by `extractor/visitor.py`; the fixed counts and a
+> full blast-radius analysis are in `analysis/out/c3_correction.md`. Repository
+> prevalence (384, 17.6%) was never affected, and 0 of 2,179 repositories change
+> S1–S4 verdict.
 | C4 Generator/yield dependency | 759 | 34.8% | 1,003 | 1 |
 
 > **Figure 2 — Construct prevalence.** Horizontal bar chart of the table above

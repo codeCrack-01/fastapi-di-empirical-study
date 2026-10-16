@@ -8,7 +8,7 @@ results/smoke_knees/, and run_matrix.py is pointed at that directory with
 --knee-dir, so a single-probe rate can never be substituted for a study knee.
 
     python smoke_knees.py                 # all 8 arms
-    python smoke_knees.py --only p1_direct
+    python smoke_knees.py --only s1_direct
 
 Then:
     python run_matrix.py --smoke --knee-dir results/smoke_knees
@@ -27,7 +27,7 @@ sys.path.insert(0, str(HERE))
 import knee  # noqa: E402
 from runner import assert_disjoint, sibling_groups  # noqa: E402
 
-PATTERNS = ["p1_direct", "p2_depends", "p3_middleware", "p4_container"]
+PATTERNS = ["s1_direct", "s2_depends", "s3_middleware", "s4_container"]
 MODELS = ["sync", "async"]
 
 

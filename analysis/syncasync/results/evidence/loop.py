@@ -3,7 +3,7 @@ sys.path.insert(0, "/root/study")
 import runner
 
 port = 8900
-module = os.environ.get("MOD", "apps.p2_depends.sync.app:app")
+module = os.environ.get("MOD", "apps.s2_depends.sync.app:app")
 RATE = int(os.environ.get("RATE", "750"))
 N = int(os.environ.get("N", "12"))
 CELLS = runner.HERE / "results" / "cells"

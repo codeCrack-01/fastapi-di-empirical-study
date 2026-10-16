@@ -41,6 +41,14 @@ ARMS = {
         "options": ("yes", "no", "unclear"),
         "positive": "yes",
         "n": 80,
+        # Arm 1 also carries Q2: the narrower "does it use FastAPI's OWN DI"
+        # question in columns H/I. It is scored separately and is deliberately
+        # NOT folded into the gate estimator above, because the two questions
+        # have different denominators and different meanings: Q1 measures the
+        # scanner's false-negative rate on the zero-DI cohort, while Q2 feeds
+        # RQ2's strategy split. A Q1=yes / Q2=no row is a real finding (DI
+        # present, but not native), not a contradiction to be resolved.
+        "native_cols": ("H", "I"),
     },
     "arm2b": {
         "file": KIT / "S3S4_200.xlsx",
@@ -140,6 +148,86 @@ def read(path: Path, sheet: str) -> list[dict]:
     return rows
 
 
+def report_native(
+    path: Path, sheet: str, q1_rows: list[dict], col_a: str, col_b: str
+) -> None:
+    """Score Arm 1's Q2 columns: does the repo use FastAPI's OWN DI?
+
+    Separate from the Q1 gate on purpose. Q1 and Q2 have different
+    denominators and different meanings, and conflating them would either
+    weaken the gate or bias RQ2's strategy split.
+    """
+    from openpyxl import load_workbook
+    from openpyxl.utils import column_index_from_string
+
+    ws = load_workbook(path)[sheet]
+    hdr = [c.value for c in ws[1]]
+    by_row = {r["row"]: r for r in q1_rows}
+    ia, ib = column_index_from_string(col_a), column_index_from_string(col_b)
+
+    labelled = [
+        (r["row"], (ws.cell(row=r["row"], column=ia).value or "").strip() or None,
+         (ws.cell(row=r["row"], column=ib).value or "").strip() or None)
+        for r in q1_rows
+    ]
+    filled = [(row, a, b) for row, a, b in labelled if a or b]
+    print(f"\n  --- ARM 1 Q2: FastAPI-native DI (cols {col_a}/{col_b}) ---")
+    if not filled:
+        print("  no Q2 ratings yet (these are optional; the Q1 gate is unaffected)")
+        return
+
+    pairs = [(a, b) for _, a, b in filled if a and b]
+    print(f"  rows with any Q2 rating : {len(filled)}/{len(labelled)}")
+    print(f"  rows rated by both      : {len(pairs)}")
+    if not pairs:
+        print("  no Q2 rows rated by both raters yet")
+        return
+
+    opts = ("yes", "no", "unclear")
+    dis = [(row, a, b) for row, a, b in filled
+           if a and b and a != b]
+    native = [(row, a, b) for row, a, b in filled if a == b == "yes"]
+    non_native = [(row, a, b) for row, a, b in filled if a == b == "no"]
+    unclear = [(row, a, b) for row, a, b in filled
+               if (a and "unclear" in a) or (b and "unclear" in b)]
+    # The strategy-relevant case: DI of some kind, but not FastAPI-native.
+    any_di_not_native = [
+        (row, a, b) for row, a, b in filled
+        if a and b and a == b and row in by_row
+        and by_row[row]["a"] == by_row[row]["b"] == "yes" and a == "no"
+    ]
+    bad = sorted({v for _, a, b in filled for v in (a, b) if v and v not in opts})
+    if bad:
+        print(f"  UNEXPECTED Q2 VALUES (not in {list(opts)}): {bad}")
+
+    print(f"  agreed 'yes' (FastAPI-native) : {len(native)}")
+    print(f"  agreed 'no'                    : {len(non_native)}")
+    print(f"  Q2 disagreements               : {len(dis)}")
+    for row, a, b in dis[:20]:
+        print(f"    row {row:<4} {by_row[row]['repo']:<44} {a} / {b}")
+    if len(dis) > 20:
+        print(f"    ... and {len(dis) - 20} more")
+    print(f"  'unclear' by either rater      : {len(unclear)} "
+          f"(excluded from kappa)")
+
+    kbase = [(a, b) for a, b in pairs if a in opts and b in opts
+             and "unclear" not in (a, b)]
+    if kbase:
+        kp = cohens_kappa(kbase, opts)
+        print(f"  Cohen's kappa (Q2) : {kp['kappa']:.3f}  ({kp['band']})")
+
+    n_native = len(native)
+    n_denom = len([1 for _, a, b in filled if a and b and a == b]) or 1
+    print(f"  native share of resolved rows : {n_native}/{n_denom} "
+          f"({100 * n_native / n_denom:.1f}%)")
+    if any_di_not_native:
+        print(f"\n  DI but NOT FastAPI-native (Q1=yes, Q2=no): {len(any_di_not_native)}")
+        for row, _, _ in any_di_not_native:
+            print(f"    row {row:<4} {by_row[row]['repo']}")
+        print("  These are the S3/S4-shaped cases RQ2 needs. They are not errors:")
+        print("  a container library or a hand-rolled equivalent is a real strategy.")
+
+
 def report(arm: str) -> None:
     cfg = ARMS[arm]
     if not cfg["file"].exists():
@@ -173,6 +261,11 @@ def report(arm: str) -> None:
     pairs = [(r["a"], r["b"]) for r in rows if r["a"] and r["b"]]
     if not pairs:
         print("  no rows rated by both raters yet")
+        # Still surface Q2 if a rater has started on it, so partial progress on
+        # the narrower question is not invisible.
+        na, nb = cfg.get("native_cols", (None, None))
+        if na and nb:
+            report_native(cfg["file"], cfg["sheet"], rows, na, nb)
         return
     disagree = [r for r in rows if r["a"] and r["b"] and r["a"] != r["b"]]
     unclear = [r for r in rows if r["a"] and r["b"] and "unclear" in (r["a"], r["b"])]
@@ -232,6 +325,14 @@ def report(arm: str) -> None:
             print("  GATE: 0-1 misses  ->  proceed; the upper bound is reportable as it stands.")
         print(f"  reference bounds: " + "  ".join(
             f"{i}:{100 * v:.1f}%" for i, v in GATE.items()))
+
+        # ---- Q2: FastAPI-native DI (Arm 1 only) -------------------------
+        # Reported for RQ2's strategy split. It does NOT feed the gate above,
+        # and it is not a subset count of Q1: a repo can be Q1=yes / Q2=no,
+        # which is the interesting "uses DI, but not FastAPI's" case.
+        na, nb = cfg.get("native_cols", (None, None))
+        if na and nb:
+            report_native(cfg["file"], cfg["sheet"], rows, na, nb)
     else:
         s3 = [r for r in rows if r["a"] == r["b"] == "S3"]
         s4 = [r for r in rows if r["a"] == r["b"] == "S4"]

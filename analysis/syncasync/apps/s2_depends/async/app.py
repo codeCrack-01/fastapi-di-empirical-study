@@ -24,7 +24,7 @@ async def lifespan(app: FastAPI):
 
 # docs_url/redoc_url/openapi_url are off so the exposed surface is exactly
 # the 12 read routes and nothing else -- verified by smoke.py
-app = FastAPI(title='ReviewGate-R-P2-async', lifespan=lifespan,
+app = FastAPI(title='ReviewGate-R-S2-async', lifespan=lifespan,
               docs_url=None, redoc_url=None, openapi_url=None)
 
 async def get_db():
@@ -34,6 +34,10 @@ async def get_db():
 
 async def get_current_user(request: Request, conn=Depends(get_db)) -> dict:
     return await current_user(conn, request)
+
+
+async def require_user(user: dict = Depends(get_current_user)) -> dict:
+    return require_role(user, ROLES['user'])
 
 
 async def require_editor(user: dict = Depends(get_current_user)) -> dict:
@@ -70,12 +74,12 @@ async def export_reviews(conn=Depends(get_db), user=Depends(require_admin)):
 
 
 @app.get('/users/me')
-async def my_profile(conn=Depends(get_db), user=Depends(get_current_user)):
+async def my_profile(conn=Depends(get_db), user=Depends(require_user)):
     return await services.me(conn, user)
 
 
 @app.get('/users/admins')
-async def list_admins(conn=Depends(get_db), user=Depends(get_current_user)):
+async def list_admins(conn=Depends(get_db), user=Depends(require_user)):
     return await services.list_admins(conn)
 
 

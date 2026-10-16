@@ -1,19 +1,58 @@
 {
+  "_note": "Machine-readable copy of docs/audit_preregistration.md section 9. Pre-amendment values retained under 'pre_amendment_2' for audit. See Amendment 2 (2026-09-29) in section 10.",
+  "amended": "2026-09-29",
+  "amendment": 2,
+  "kit_version": "v2",
   "seed": 20260928,
   "arm1": {
-    "frame_size": 804,
-    "frame_sha256_16": "fb466c1883a28fb7",
+    "frame_size": 803,
+    "frame_sha256_16": "7184095c4739c117",
     "n": 80,
-    "draw_sha256_16": "3763e311dad256e2"
+    "draw_sha256_16": "3763e311dad256e2",
+    "gate": {
+      "rule": "STOP if E3_conservative >= 4",
+      "estimators": {
+        "E1_consensus_yes": "both raters answered yes; reported only",
+        "E2_union_yes": "at least one rater answered yes; reported only",
+        "E3_conservative": "either rater answered yes or unclear; decides the gate"
+      }
+    }
   },
   "arm2a": {
     "frame_size": 23,
     "frame_sha256_16": "e1f34ea893fb2cde"
   },
   "arm2b": {
-    "frame_size": 1375,
-    "frame_sha256_16": "fc7c5c6295899972",
+    "frame_size": 1376,
+    "frame_sha256_16": "30224b8acfb944a8",
     "n": 200,
-    "draw_sha256_16": "d497401503766ea6"
+    "draw_sha256_16": "d497401503766ea6",
+    "deviation": "draw is a uniform sample of the pre-amendment 1375 frame; dzhalaevd/Donatello is a known S4 case not sampled. Not retro-fitted, because adding a known positive inflates the prevalence rate. Arm 2b must not be the sole basis for S4 prevalence."
+  },
+  "frame_movers": {
+    "dzhalaevd/Donatello": {
+      "from": "arm1",
+      "to": "arm2b",
+      "reason": "imports dishka.integrations.fastapi with zero FastAPI Depends constructs; was a false member of the zero-DI frame",
+      "in_registered_draws": false
+    }
+  },
+  "pre_amendment_2": {
+    "arm1": {
+      "frame_size": 804,
+      "frame_sha256_16": "fb466c1883a28fb7",
+      "n": 80,
+      "draw_sha256_16": "3763e311dad256e2"
+    },
+    "arm2a": {
+      "frame_size": 23,
+      "frame_sha256_16": "e1f34ea893fb2cde"
+    },
+    "arm2b": {
+      "frame_size": 1375,
+      "frame_sha256_16": "fc7c5c6295899972",
+      "n": 200,
+      "draw_sha256_16": "d497401503766ea6"
+    }
   }
 }

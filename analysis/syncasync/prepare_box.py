@@ -93,8 +93,13 @@ def main() -> int:
 
     print("== 5. re-verify against the cached topology ==")
     runner.assert_disjoint()
-    online = sorted(int(c) for c, v in state["online_after"].items() if v == "1")
-    print(f"   online after offlining: {online}")
+    # Read cpu_online() per cpu rather than the recorded online_after map: cpu0
+    # has no /sys/.../cpu0/online file (the kernel cannot offline the boot cpu),
+    # so a filter on that map silently drops cpu0 and prints "online: [2,4,6]".
+    # That reads as though the boot core were offline, which would put the
+    # server on 2 physical cores instead of the preregistered 3.
+    online = sorted(c for c in runner.all_cpu_ids() if runner.cpu_online(c))
+    print(f"   online after offlining: {online}  (nproc={len(online)})")
     print("\nBOX READY. Do not edit runner.py core constants without re-running this.")
     return 0
 

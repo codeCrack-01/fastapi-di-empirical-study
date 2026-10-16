@@ -1,7 +1,7 @@
 import anyio.to_thread
 import threading
 import core_read
-from apps.p2_depends.sync.app import app
+from apps.s2_depends.sync.app import app
 
 
 @app.get("/__diag")

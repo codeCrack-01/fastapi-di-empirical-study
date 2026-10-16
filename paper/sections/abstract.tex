@@ -1,7 +1,32 @@
 \begin{abstract}
-FastAPI provides built-in dependency injection (DI) widely adopted across Python web applications, yet how developers use its DI mechanisms in practice remains under-examined. In this paper, we present a census of FastAPI dependency-injection usage across 402 open-source repositories, filtered from 5,009 candidates identified through GitHub's dependency graph. Using static AST analysis, we measure the prevalence of four core DI constructs, characterize the dependency graphs they form, and examine these findings across repository stars and age. \texttt{Depends()} is the dominant construct (75.4\% of repositories), while 24.4\% of repositories use no core DI call at all. Extracted dependency graphs contain 16,494 function nodes and 23,223 edges, with a median maximum dependency depth of two. We then analyze the architectural and validity implications of these patterns, proposing directions for comparative and runtime evaluation.
-\end{abstract}
+FastAPI has become one of the most widely adopted Python web frameworks, and its
+per-request dependency injection (DI) resolver is how every route handler acquires
+its collaborators --- database sessions, authentication guards, the current user.
+Despite being load-bearing infrastructure in essentially every FastAPI
+application, how developers actually use this mechanism has not been studied
+empirically. We built a static-analysis corpus of \textbf{2{,}179 repositories} that
+genuinely depend on FastAPI, recovered from GitHub's dependency graph rather than
+topic tags, and classified each project's dependency-resolution strategy from
+source alone. We answer three research questions. \emph{RQ1}: prevalence of four
+resolution strategies and how it varies with project size. \emph{RQ2}: the
+construct-level shape and dependency-graph structure of DI usage inside FastAPI.
+\emph{RQ3}: the runtime cost of each prevalent pattern, measured in a controlled
+five-arm experiment. We find that \textbf{34.8\% of FastAPI projects use no DI
+construct at all} and that adoption rises steeply with project size
+($r = +0.58$). Among users, \textbf{96.6\% pass a plain function} to
+\texttt{Depends}, and dependency injection is nearly always introduced for
+authentication rather than for business logic.
 
-\begin{IEEEkeywords}
-dependency injection, FastAPI, static analysis, dependency graphs, open-source software
-\end{IEEEkeywords}
+\emph{Our RQ3 performance result is withdrawn pending corrected measurement.} An
+initial five-arm benchmark appeared to show that a third-party container matched
+a hand-rolled resolver ($0.94\times$, 95\% CI [0.74, 1.07]) while FastAPI's own
+resolver cost $2.3\times$. An equivalence harness we built to verify that result
+showed the comparison was invalid: three of the five arms leased the pooled
+database connection twice per request where the other two leased it once, doing
+identical SQL and returning byte-identical responses. Holding a connection for
+less time queues less under a saturated pool, so the faster arms were those that
+released earlier, and the apparent win measured our scaffolding rather than
+resolution cost. We report this as a methodological result in its own right,
+give the corrected design, and treat the relative cost of the resolution
+strategies as an open question.
+\end{abstract}

@@ -1,7 +1,45 @@
 \section{Analysis}
 
-\subsection{Analysis of the Current Results}
+\subsection{What the Corpus Shows}
 
-The dataset provides us with an in-depth view of the different patterns of dependency injection across the 402 repositories. It demonstrates the variance in the usage of different FastAPI dependency mechanisms, the underlying characteristics of the repository involved and the resulting dependency graphs formed.
+Across the 2,179 accepted repositories the picture is of a framework whose
+dominant resolution mechanism is also its least semantically loaded one. Plain
+function passing to \texttt{Depends} accounts for 87.4\% of all core construct
+sites, and the generator idiom --- the construct that actually models resource
+lifetime --- is used by a third of repositories while contributing 0.9\% of
+sites. Where FastAPI applications do manage lifetime, they overwhelmingly do it
+outside the resolver, through ambient request state.
 
-Nevertheless, the motives about why such patterns occur are relatively unexplored (ground for future work), questioning whether the difference in usage of the different structures for dependency injection really is due to better power consumption, less run-time, better developer experience or just developer preference. Also, 114 repositories (28.3\% of corpus) contained at least one unresolved dependency reference. Although the current AST analysis provides a way to test untrusted repositories through static analysis, it introduces limitations in resolving dynamic behavior and other run-time mechanisms hindering its constructor from reproducing every dependency relationship leading to a less accurate dependency graph.
+Dependency graphs were recovered for 1,338 repositories (61.4\%). These graphs are
+shallow: median maximum depth is 2 and the deepest observed chain is 7, so
+resolution chains are rarely more than two levels deep. 521 of the 1,338 graphs
+(38.9\%) contain at least one unresolved reference, 6,414 edges in total; we
+report those as detected rather than silently dropping them, but graph statistics
+should be read as describing the 1,338 repositories where extraction succeeded,
+not the corpus.
+
+\subsection{Why These Patterns Occur Remains Open}
+
+We can characterize what FastAPI applications do to their dependencies. We cannot
+explain why. Whether projects adopt \texttt{Depends} over a container because of
+perceived performance, developer experience, familiarity, or simple inertia is not
+answerable from static analysis, and we do not claim otherwise.
+
+This matters for how the RQ3 result should be read, and it constrains the claim
+in both directions. We withdraw the performance finding because it was
+methodologically invalid, and we note that even a corrected measurement would
+speak only to the cost of resolution, not to the reasons for adoption: a
+strategy can be adopted despite being slower, and a codebase can retain a
+strategy it would not choose today. Performance is therefore not available as an
+explanation of the prevalence figures in this paper.
+
+\subsection{Static Analysis Bounds}
+
+Static extraction cannot observe runtime dependency management. A provider
+resolved through a factory called indirectly, wired by a plugin system, or
+assembled from ambient state at runtime is invisible to us, and is systematically
+more likely to appear in the S3 stratum than in S2 --- which is why the S3 count
+is reported as a range and audited by hand rather than asserted. The dependency
+graph inherits the same limit: unresolved references are concentrated in code
+that resolves names dynamically, so the 38.9\% of graphs with unresolved edges are
+unlikely to be missing references at random.

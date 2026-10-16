@@ -23,7 +23,7 @@ async def lifespan(app: FastAPI):
 
 # docs_url/redoc_url/openapi_url are off so the exposed surface is exactly
 # the 12 read routes and nothing else -- verified by smoke.py
-app = FastAPI(title='ReviewGate-R-P3-sync', lifespan=lifespan,
+app = FastAPI(title='ReviewGate-R-S3-sync', lifespan=lifespan,
               docs_url=None, redoc_url=None, openapi_url=None)
 
 class _Ctx:
@@ -32,127 +32,159 @@ class _Ctx:
         self.user = user
 
 
-def _resolve_user(request: Request):
+import asyncio
+
+_slots = None
+
+
+def _get_slots() -> asyncio.Semaphore:
+    global _slots
+    if _slots is None:
+        _slots = asyncio.Semaphore(POOL)
+    return _slots
+
+
+class _HeldConn:
+    __slots__ = ('cm', 'conn')
+    def __init__(self):
+        self.cm = conn_ctx()
+        self.conn = None
+
+
+@asynccontextmanager
+async def request_conn():
+    held = _HeldConn()
+    held.conn = await anyio.to_thread.run_sync(held.cm.__enter__)
+    try:
+        yield held.conn
+    finally:
+        # non-blocking; safe on the event loop, unlike s2's teardown
+        held.cm.__exit__(None, None, None)
+
+
+def _resolve_user(conn, request: Request):
     token = bearer_token(request.headers)
     if not token:
         return None
-    with conn_ctx() as conn:
-        u = resolve(lookup_user(conn, token))
-        # a suspended user is unauthenticated, matching current_user()
-        return None if (u and u['suspended']) else u
+    u = resolve(lookup_user(conn, token))
+    # a suspended user is unauthenticated, matching current_user()
+    return None if (u and u['suspended']) else u
 
 
 @app.middleware('http')
 async def build_ctx(request: Request, call_next):
-    request.state.ctx = _Ctx(
-        await anyio.to_thread.run_sync(_resolve_user, request)
-    )
-    return await call_next(request)
+    async with _get_slots():
+        async with request_conn() as conn:
+            request.state.conn = conn
+            request.state.ctx = _Ctx(
+                await anyio.to_thread.run_sync(_resolve_user, conn, request)
+            )
+            return await call_next(request)
 
 
 @app.get('/health')
 def health_check(request: Request):
     ctx = request.state.ctx
-    with conn_ctx() as conn:
-        return resolve(services.health_check(conn))
+    conn = request.state.conn
+    return resolve(services.health_check(conn))
 
 
 @app.get('/reviews')
 def list_reviews(request: Request, limit: int = 20, offset: int = 0):
     ctx = request.state.ctx
-    with conn_ctx() as conn:
-        return resolve(services.list_reviews(conn, limit, offset))
+    conn = request.state.conn
+    return resolve(services.list_reviews(conn, limit, offset))
 
 
 @app.get('/reviews/search')
 def search_reviews(request: Request, q: str, limit: int = 20):
     ctx = request.state.ctx
-    with conn_ctx() as conn:
-        return resolve(services.search_reviews(conn, q, limit))
+    conn = request.state.conn
+    return resolve(services.search_reviews(conn, q, limit))
 
 
 @app.get('/reviews/stats')
 def review_stats(request: Request):
     ctx = request.state.ctx
-    with conn_ctx() as conn:
-        return resolve(services.review_stats(conn))
+    conn = request.state.conn
+    return resolve(services.review_stats(conn))
 
 
 @app.get('/reviews/export')
 def export_reviews(request: Request):
     ctx = request.state.ctx
+    conn = request.state.conn
     if ctx.user is None:
         raise HTTPException(status_code=401, detail="Not authenticated")
     user = ctx.user
     require_role(user, ROLES["admin"])
-    with conn_ctx() as conn:
-        return resolve(services.export_reviews(conn))
+    return resolve(services.export_reviews(conn))
 
 
 @app.get('/users/me')
 def my_profile(request: Request):
     ctx = request.state.ctx
+    conn = request.state.conn
     if ctx.user is None:
         raise HTTPException(status_code=401, detail="Not authenticated")
     user = ctx.user
     require_role(user, ROLES["user"])
-    with conn_ctx() as conn:
-        return resolve(services.me(conn, user))
+    return resolve(services.me(conn, user))
 
 
 @app.get('/users/admins')
 def list_admins(request: Request):
     ctx = request.state.ctx
+    conn = request.state.conn
     if ctx.user is None:
         raise HTTPException(status_code=401, detail="Not authenticated")
     user = ctx.user
     require_role(user, ROLES["user"])
-    with conn_ctx() as conn:
-        return resolve(services.list_admins(conn))
+    return resolve(services.list_admins(conn))
 
 
 @app.get('/admin/dashboard')
 def admin_dashboard(request: Request):
     ctx = request.state.ctx
+    conn = request.state.conn
     if ctx.user is None:
         raise HTTPException(status_code=401, detail="Not authenticated")
     user = ctx.user
     require_role(user, ROLES["admin"])
-    with conn_ctx() as conn:
-        return resolve(services.admin_dashboard(conn))
+    return resolve(services.admin_dashboard(conn))
 
 
 @app.get('/admin/config')
 def get_config(request: Request):
     ctx = request.state.ctx
+    conn = request.state.conn
     if ctx.user is None:
         raise HTTPException(status_code=401, detail="Not authenticated")
     user = ctx.user
     require_role(user, ROLES["admin"])
-    with conn_ctx() as conn:
-        return resolve(services.get_config(conn))
+    return resolve(services.get_config(conn))
 
 
 @app.get('/reviews/{rid}')
 def get_review(request: Request, rid: int):
     ctx = request.state.ctx
-    with conn_ctx() as conn:
-        return resolve(services.get_review(conn, rid))
+    conn = request.state.conn
+    return resolve(services.get_review(conn, rid))
 
 
 @app.get('/reviews/{rid}/comments')
 def list_comments(request: Request, rid: int):
     ctx = request.state.ctx
-    with conn_ctx() as conn:
-        return resolve(services.list_comments(conn, rid))
+    conn = request.state.conn
+    return resolve(services.list_comments(conn, rid))
 
 
 @app.get('/users/{uid}/audit')
 def audit_trail(request: Request, uid: str):
     ctx = request.state.ctx
+    conn = request.state.conn
     if ctx.user is None:
         raise HTTPException(status_code=401, detail="Not authenticated")
     user = ctx.user
     require_role(user, ROLES["admin"])
-    with conn_ctx() as conn:
-        return resolve(services.audit_trail(conn, uid))
+    return resolve(services.audit_trail(conn, uid))

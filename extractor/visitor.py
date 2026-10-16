@@ -162,7 +162,6 @@ class FastAPIVisitor(ast.NodeVisitor):
         defaults = node.args.defaults
         offset = len(all_positional) - len(defaults)
         for i, arg in enumerate(all_positional):
-            self._check_annotation_for_annotated_depends(arg)
             idx = i - offset
             if 0 <= idx < len(defaults):
                 dep = self._process_default_as_depends(arg, defaults[idx])
@@ -170,7 +169,6 @@ class FastAPIVisitor(ast.NodeVisitor):
                     dep.in_signature = True
                     results.append(dep)
         for i, arg in enumerate(node.args.kwonlyargs):
-            self._check_annotation_for_annotated_depends(arg)
             if i < len(node.args.kw_defaults):
                 dep = self._process_default_as_depends(arg, node.args.kw_defaults[i])
                 if dep:
@@ -199,13 +197,6 @@ class FastAPIVisitor(ast.NodeVisitor):
                         context_function=dc.context_function,
                     )
                 )
-
-    def _check_annotation_for_annotated_depends(self, arg: ast.arg):
-        if arg.annotation and isinstance(arg.annotation, ast.Subscript):
-            sub = arg.annotation
-            anno_dep = self._check_annotated_subscript(sub)
-            if anno_dep:
-                self.report.annotated_depends.append(anno_dep)
 
     def _process_default_as_depends(self, arg: ast.arg, default_node: ast.expr) -> Optional[DependsCall]:
         if not isinstance(default_node, ast.Call):

@@ -1,4 +1,4 @@
-# Semaphore fix — p2_depends/sync deadlock
+# Semaphore fix — s2_depends/sync deadlock
 
 Evidence for the 20-run deadlock gate run on a fresh box after the fix in
 commit `60e5804`. **These are stress-test results, not study data.** Nothing
@@ -9,7 +9,7 @@ such; there is still no valid smoke or main-run dataset.
 
 | file | what it is |
 |---|---|
-| `stress20.log` | **the gate.** 20 consecutive runs, `loop.py`, real `apps.p2_depends.sync.app:app`, rate 750 (= the p2 capacity knee from the discarded smoke), limiter 8 |
+| `stress20.log` | **the gate.** 20 consecutive runs, `loop.py`, real `apps.s2_depends.sync.app:app`, rate 750 (= the p2 capacity knee from the discarded smoke), limiter 8 |
 | `diag5.log` | 5 runs through `diag_app:app`, same rate, for the `/__diag` counters |
 | `soak2x.log` | 5 runs at rate 1500 (2x), real app — a measurement, **no** pass/fail verdict attached |
 | `diagcap.py` | the counter sampler used for the two captures below |

@@ -5,7 +5,7 @@ import runner
 # Replicate run_k6 EXACTLY, but keep stdout (run_k6 discards it) so we can see
 # what k6 actually did. Server start/pin/env all come from runner itself.
 port = 8900
-module = "apps.p2_depends.sync.app:app"
+module = "apps.s2_depends.sync.app:app"
 RATE = int(os.environ.get("REPRO_RATE", "750"))
 
 for attempt in range(1, 4):

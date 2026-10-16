@@ -132,8 +132,15 @@ def build() -> Path:
          "to fill the cell, and do not default to \"no\" because you did not find anything."),
         ("Record the evidence. ", "If you mark a repository as having manual or external "
          "DI, write down the file and roughly where in it you saw the mechanism."),
-        ("Do not edit the analyser column. ", "The columns marked S1, S2, and TRIAGE are "
-         "the machine's output. They are locked on purpose — they are what we are testing."),
+        ("The machine's label is on an open sheet. ", "Each workbook has a sheet called "
+         "\"machine\" holding the analyser's own per-row verdict and the signals it saw. "
+         "It is visible, and you are meant to read it. The task is to audit that label: "
+         "check it against the code, then confirm it or override it. Overriding is the "
+         "expected outcome when the label is wrong, and these arms exist because it often "
+         "is. Do not rubber-stamp a label you have not checked."),
+        ("You cannot edit anything but your own columns. ", "The sheets are protected. If "
+         "Excel will not let you type somewhere, that is working correctly. To add a note, "
+         "put it in the NOTE column."),
     ])
 
     doc.add_page_break()
@@ -160,8 +167,11 @@ def build() -> Path:
              "locator, or a context object assembled in app.state / request.state and "
              "passed to the handler explicitly."],
             ["S4", "External container",
-             "Imports a third-party DI container such as dependency_injector, injector, "
-             "punq, or dishka. The import alone is enough to make it S4."],
+             "Uses a third-party DI container such as dependency_injector, dishka, "
+             "injector, or punq. The library must actually wire up dependencies on a "
+             "request path. An import that is never used, or that only appears in "
+             "tests or in unrelated code, is not S4 — say so in your note, because that "
+             "is exactly the case a machine import-scan gets wrong."],
         ],
         widths=[0.6, 1.7, 4.2],
     )
@@ -188,7 +198,7 @@ def build() -> Path:
     para(doc, "Two people, both doing all 80 rows. This is the most important workbook.", bold=True)
     para(
         doc,
-        "These 80 were drawn at random from the 804 repositories the analyser called S1 — "
+        "These 80 were drawn at random from the 803 repositories the analyser called S1 — "
         "the ones it found no DI constructs in. Your job is to find out whether that was right.",
     )
     doc.add_heading("The question", level=3)
@@ -211,12 +221,50 @@ def build() -> Path:
         ("yes ", "— some DI mechanism is present, even if the analyser found nothing."),
         ("no ", "— no DI mechanism is present."),
         ("unclear ", "— you cannot tell."),
-        ("TRIAGE HINT ", "lists things the analyser already noticed (a non-FastAPI Depends, "
-         "a callable class used as a dependency, an interesting import). It is a place to "
-         "start looking, not an answer. Most repos have no signal and most are genuinely clean."),
+        ("WHAT KIND ", "— a new column. If you answered yes, say what you found. A bare "
+         "\"yes\" is useful but not actionable, and this arm exists to characterise what "
+         "the analyser missed. Leave it blank where you answered no or unclear. The full "
+         "list of options is below."),
         ("NOTE ", "— use it to record the file and line where you found a mechanism, or to "
          "explain an unclear."),
+        ("The machine sheet ", "— open it. It carries the analyser's per-row label and the "
+         "signals behind it, and both of you were shown the same one. Audit it; see the "
+         "rules at the front."),
     ])
+    doc.add_heading("The mechanism options", level=3)
+    para(
+        doc,
+        "Part 1's WHAT KIND and Part 3's MECHANISM are the same instrument and offer "
+        "the same list, because Part 1's answers are what get tallied. Pick the one "
+        "that fits; if two apply, choose the more specific.",
+    )
+    table(
+        doc,
+        ["Option", "Means"],
+        [
+            ("external container",
+             "A DI library: dependency_injector, dishka, injector, punq, lagom, svcs "
+             "or similar. The import must be wired on a request path to count."),
+            ("hand-rolled Depends",
+             "A hand-written function that assembles and passes dependencies the way "
+             "Depends does."),
+            ("service locator",
+             "A registry or container object that callers look dependencies up in."),
+            ("request-scoped context",
+             "Dependencies assembled per request in app.state or request.state and "
+             "passed to the handler explicitly."),
+            ("callable class",
+             "A class that takes its dependencies in __init__ and is built per request."),
+            ("DI framework",
+             "A framework or library that provides injection but is not a container "
+             "from the list above. Name it in the LIBRARY column."),
+            ("Starlette/other framework",
+             "Injection is real but comes from Starlette, or from a framework other "
+             "than FastAPI. Say which."),
+            ("not DI", "The signal was a false lead. This is a useful answer."),
+            ("unclear", "You cannot tell from the code. A real answer, not a failure."),
+        ],
+    )
     doc.add_heading("The FINAL column fills itself in", level=3)
     para(
         doc,
@@ -249,6 +297,46 @@ def build() -> Path:
         "we see the answers.",
         italic=True,
     )
+    doc.add_heading("How your two columns become one number", level=3)
+    para(
+        doc,
+        "Somehow we have to turn two columns of yes / no / unclear into a single count, and "
+        "the rule has to be written down before we see the answers rather than chosen "
+        "afterwards to suit them. Three counts are computed from the finished sheet:",
+    )
+    table(
+        doc,
+        ["Count", "Definition", "Role"],
+        [
+            ["E1", "Both raters said yes.", "Reported. Never used to clear the gate."],
+            ["E2", "At least one rater said yes.", "Reported. Never used to clear the gate."],
+            ["E3", "Either rater said yes, or said unclear.",
+             "This is the one the gate is judged on."],
+        ],
+        widths=[0.7, 3.0, 3.3],
+    )
+    para(doc, "")
+    para(
+        doc,
+        "So: if E3 reaches 4 or more, the project stops. An \"unclear\" counts against us, "
+        "and that is on purpose — it is a perfectly good answer from you, but it does not "
+        "confirm the analyser's S1 either, and the arm only works if uncertainty is charged "
+        "rather than quietly dropped. If it turns out the stop is driven by a pile of "
+        "unclear rows, the answer is to go back and settle those rows, not to change the "
+        "rule afterwards.",
+        italic=True,
+    )
+    para(doc, "")
+    para(
+        doc,
+        "One consequence worth knowing, so a partially filled sheet does not mislead you. "
+        "E3 can only go up as rows are rated, so the script will not report a pass on an "
+        "incomplete sheet — it says HOLD until every row carries an answer from both of "
+        "you. A sheet that has already reached 4 still stops, because that count cannot "
+        "fall. And please use the dropdown values exactly: \"y\", \"maybe\" or a note typed "
+        "into the cell does not match any verdict, and the script holds the sheet rather "
+        "than scoring it, because an unread cell is not evidence of a clean row.",
+    )
 
     doc.add_page_break()
 
@@ -258,7 +346,7 @@ def build() -> Path:
     para(doc, f"Same split as Part 1: {RATER_A} and {RATER_B} each fill their own column.", italic=True)
     para(
         doc,
-        "These 200 were drawn at random from the 1,375 repositories the analyser found "
+        "These 200 were drawn at random from the 1,376 repositories the analyser found "
         "FastAPI DI in. All of them already use Depends. The question is whether any of "
         "them do something else as well — a container, or hand-rolled wiring.",
     )
@@ -266,7 +354,10 @@ def build() -> Path:
         ("S2 ", "— FastAPI DI and nothing else. Expect this to be the large majority."),
         ("S3 ", "— also has manual DI: a hand-rolled Depends equivalent, a service "
          "locator, or a request-scoped context object passed to handlers explicitly."),
-        ("S4 ", "— also imports an external container library. An import on its own is enough."),
+        ("S4 ", "— also uses an external container library. The library has to actually "
+         "wire dependencies on a request path; an import that sits unused, or that only "
+         "turns up in tests, is not S4. Write that down in NOTE when you see it, because "
+         "a plain import-scan cannot tell the difference and counts it wrong."),
         ("unclear ", "— you cannot tell from the code."),
     ])
     para(
@@ -276,10 +367,22 @@ def build() -> Path:
     )
     para(
         doc,
-        "Why 200 rows: this is the part that produces an actual percentage with a "
-        "confidence range attached, rather than a bare list of examples. If manual DI is "
-        "genuinely 5% of these repositories, 200 rows pins it down to somewhere between "
-        "2.7% and 9.0%. That is the difference between a claim and a guess.",
+        "Why 200 rows: for manual DI (S3) this is the part that produces an actual "
+        "percentage with a confidence range attached, rather than a bare list of "
+        "examples. If manual DI is genuinely 5% of these repositories, 200 rows pins it "
+        "down to somewhere between 2.7% and 9.0%. That is the difference between a claim "
+        "and a guess.",
+        italic=True,
+    )
+    para(
+        doc,
+        "One honest caveat: for external containers (S4) this arm is not able to give a "
+        "percentage at all. Only nine repositories in the entire 2,179-repository corpus "
+        "import a DI container library, so we would expect well under one of them in a "
+        "random 200. If you find a few, that is a real result, but it is a small "
+        "absolute number in a known frame rather than a prevalence rate. Do not worry "
+        "about finding S4 — an honest \"no\" on a repository you checked properly is the "
+        "valuable answer here.",
         italic=True,
     )
 
@@ -319,9 +422,11 @@ def build() -> Path:
     bullets(doc, [
         "We compare the two columns in each workbook and report how often the raters "
         "agreed with each other.",
-        "We count the Arm 1 misses and read the answer off the fixed gate table. Four or "
-        "more means we stop and fix the analyser before writing anything.",
-        "Part 2 gives the manual and external DI percentages with confidence intervals.",
+        "We count the Arm 1 misses using E3, read the answer off the fixed gate table. "
+        "Four or more means we stop and fix the analyser before writing anything.",
+        "Part 2 bounds the manual DI rate, and gives an honest lower bound for external "
+        "DI — for S4 specifically, a bound rather than a percentage, for the reason given "
+        "in Part 2.",
         "Part 3 gives a worked definition of what manual DI actually looks like, plus a "
         "floor on how much of it exists.",
     ])
@@ -346,6 +451,69 @@ def build() -> Path:
         "If a row is ambiguous, or a repository has been deleted, or you cannot get the "
         "code to load — write that down and move on. A recorded \"unclear\" is a data "
         "point. A quiet blank is not.",
+    )
+
+    doc.add_page_break()
+
+    # ------------------------------------------------------- v2 changelog
+    doc.add_heading("If you started on kit v1 — what changed", level=1)
+    para(
+        doc,
+        "These workbooks are kit v2, dated 2026-09-29. An independent review of v1 found "
+        "a real defect, and the workbooks were rebuilt. The short version: your rows did "
+        "not change. The same 80, 200 and 23 repositories are in there, because both "
+        "registered random draws were reproduced exactly. Only the columns moved.",
+        bold=True,
+    )
+    para(
+        doc,
+        "The defect was that the analyser recognised DI container libraries using two "
+        "different lists of library names that had drifted apart, and one of them was "
+        "missing dishka. A repository called Donatello, which wires up its dependencies "
+        "with dishka and contains no FastAPI Depends calls at all, was therefore treated "
+        "as a confirmed non-DI project and placed in Part 1 — the part whose entire job is "
+        "to catch exactly that mistake. It happened not to be drawn, so no row in your "
+        "workbook was wrong. But it is the same bug that would have produced a wrong "
+        "answer, and it has been fixed.",
+    )
+    para(doc, "What is different on the page:", bold=True)
+    bullets(doc, [
+        "The machine sheet is now open rather than hidden, and both raters are shown the "
+        "same label. Part of the v1 work was already collected that way, so the first rater "
+        "is now shown the same thing. Otherwise agreement between the two of you would be "
+        "measuring agreement about two different questions.",
+        "The machine sheet keeps the v1 label text exactly as it was, in a column headed "
+        "\"TRIAGE HINT (v1 text)\", and adds the corrected text beside it. Use the v1 "
+        "column. The corrected columns are there so you can see what the fixed version "
+        "would have said, and so the paper can report both.",
+        "The S2 column is back in Part 2, reading S2 on all 200 rows as it did in v1. That "
+        "is a false claim — the analyser cannot detect manual DI at all — and it is exactly "
+        "what makes the arm worth doing. The corrected statement of what it did see sits "
+        "in the column beside it.",
+        "Part 1 has a new column, WHAT KIND, for when you answer yes. A bare yes does not "
+        "tell us what we found.",
+        "The sheets are genuinely protected now, so you can only type in your own columns, "
+        "WHAT KIND, and NOTE. If Excel refuses somewhere, that is correct behaviour.",
+        "The gate now says exactly how the two of you become one number, instead of only "
+        "stating the threshold.",
+    ])
+    para(
+        doc,
+        "If you have already filled in a v1 file, keep it and hand it over as it is. The "
+        "merge matches rows by repository name, so your answers come across intact, and "
+        "each row is tagged with which version of the kit it was rated on so the record is "
+        "honest about it. You do not need to start again.",
+        bold=True,
+    )
+    para(
+        doc,
+        "Because the merge checks that both files really were shown the same label, the "
+        "v1 hint text has been reproduced byte for byte rather than tidied up. If you "
+        "notice the wording is wrong — in one of them the analyser prints the name of the "
+        "construct where it meant to print which module that construct came from, and it "
+        "counts contextvars as a DI signal — you are not being asked to work around it. "
+        "The merge will refuse if the two labels ever drift apart.",
+        bold=True,
     )
 
     OUT.parent.mkdir(parents=True, exist_ok=True)

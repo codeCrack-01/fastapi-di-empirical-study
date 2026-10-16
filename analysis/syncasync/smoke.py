@@ -1,4 +1,4 @@
-"""smoke.py — functional equivalence gate for the 8 ReviewGate-R apps.
+"""smoke.py — functional equivalence gate for every ReviewGate-R app.
 
 Two assertions, both hard failures:
 
@@ -8,9 +8,9 @@ Two assertions, both hard failures:
      that the read-only design is real rather than aspirational.
 
   2. IDENTITY. Every app returns byte-identical (status, body) for all 12
-     routes plus the 401 probe. Since all 8 are generated from one route table
-     and one service layer, any divergence is a generator bug, and this is where
-     it gets caught -- before any performance number is produced.
+      routes plus the 401 probe. Since every arm is generated from one route
+      table and one service layer, any divergence is a generator bug, and this is
+      where it gets caught -- before any performance number is produced.
 
 Plus one measurement, recorded because it must be disclosed rather than assumed:
 
@@ -40,11 +40,11 @@ import httpx
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import gen_apps  # noqa: E402
 from core_read import resolve, sync_conn  # noqa: E402
 from routes_read import ROUTES_READ  # noqa: E402
 
-ARMS = [(p, m) for p in ("p1_direct", "p2_depends", "p3_middleware", "p4_container")
-        for m in ("sync", "async")]
+ARMS = [(p, m) for p in gen_apps.PATTERNS for m in gen_apps.MODELS]
 
 ADMIN = {"Authorization": "Bearer admin-token"}
 USER = {"Authorization": "Bearer user-token"}
@@ -260,7 +260,9 @@ async def main() -> int:
 
     print("-" * 74)
     off = measure_coroutine_offset()
-    print("coroutine offset (sync arm only, uniform across all 4 sync patterns):")
+    n_sync = sum(1 for p, m in ARMS if m == "sync")
+    print(f"coroutine offset (sync arm only, uniform across all {n_sync} "
+          f"sync patterns):")
     print(f"  plain def service     {off['plain_def_us']:.4f} us/call")
     print(f"  via resolve(async def){off['resolve_async_def_us']:>9.4f} us/call")
     print(f"  offset                {off['offset_us']:.4f} us/call")

@@ -18,7 +18,7 @@ The ramp runs one process and one k6 invocation, so all requests in a probe go
 to the same fresh server process. `ramp.js` reports per-stage aggregates;
 `knee.py` reads them back.
 
-Run:  python knee.py --pattern p1_direct --model sync
+Run:  python knee.py --pattern s1_direct --model sync
 """
 
 from __future__ import annotations

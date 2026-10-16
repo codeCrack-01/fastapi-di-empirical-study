@@ -192,8 +192,30 @@ one repo** (an *observed swap instance*), 933 of them as pure `C1|C3` pairs.
 |----|-----------|---------------|-------------|-------------|----------------|-------------|-----|
 | C1 | `Depends` | 1,371 | 62.9% | 98,243 | 22.0 | 7.0–66.0 | 1,940 |
 | C2 | `Security` | 104 | 4.8% | 620 | 1 | 1.0–2.8 | 305 |
-| C3 | `Annotated[..., Depends]` | 384 | 17.6% | 23,241 | 10.0 | 4.0–44.8 | 3,880 |
+| C3 | `Annotated[..., Depends]` | 384 | 17.6% | 12,478 | 7.0 | 3.0–25.0 | 1,940 |
 | C4 | Generator/yield dep | 759 | 34.8% | 1,003 | 1.0 | 1.0–1.0 | 14 |
+
+> **Correction (C3 call counts).** The C3 row previously read
+> `23,241 | 10.0 | 4.0–44.8 | 3,880`. `extractor/visitor.py` recorded every
+> `Annotated[..., Depends]` used as a *function parameter annotation* twice: the
+> per-argument path `_check_annotation_for_annotated_depends` and the generic
+> `visit_Subscript` both appended the same AST node, and
+> `extractor/extract.py:205` accumulates `annotated_depends_total` from that
+> list. 10,763 of 23,241 recorded sites (46%) were duplicates. The type-alias
+> form (`Dep = Annotated[X, Depends(g)]`) was never affected, because only
+> `visit_Subscript` fires for it.
+>
+> The defect is **fixed** (`extractor/visitor.py`) and pinned by 7 regression
+> tests in `tests/extractor/test_visitor_annotated.py`, verified to fail 5/7
+> against the pre-fix code. The table above is the corrected row, regenerated
+> read-only by `analysis/c3_correction.py`; the frozen `corpus/reports/` are
+> deliberately left unmodified so the substrate the human audit rates against
+> does not change mid-audit. See `analysis/out/c3_correction.md`.
+>
+> **Blast radius:** repository-level prevalence is *unchanged* (384, 17.6%), and
+> **0 of 2,179 repositories cross the `core > 0` boundary**, so no S1–S4 verdict
+> and neither audit sampling frame is affected. Only the C3 *volume*
+> statistics were wrong.
 
 > **Note (derived, non-construct placements).** Router-level wiring
 > (`APIRouter(dependencies=...)`), app-level wiring (`FastAPI(dependencies=...)`),
