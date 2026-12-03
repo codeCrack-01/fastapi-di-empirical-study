@@ -1,8 +1,9 @@
-"""Section 5: fetch the 100-thread pilot and write the blind rater artifact.
+"""Section 5: fetch the 60-thread pilot and write the blind rater artifact.
 
-Only the pilot rows (50 GitHub, 50 Stack Overflow) are fetched. Output keeps
+Only the pilot rows (30 GitHub, 30 Stack Overflow) are fetched. Output keeps
 code blocks, drops usernames, and carries no theme, detector, or benchmark
-information.
+information. The round column only marks the Amendment 2 boundary: Round 0
+is the first 10 per source, Round 1 the next 20 per source.
 """
 from __future__ import annotations
 
@@ -98,7 +99,10 @@ def so_questions(ids: list[str]) -> tuple[dict[str, dict], dict[str, list[dict]]
     cache = RAW_PILOT / "so_questions.json"
     answers_cache = RAW_PILOT / "so_answers.json"
     if cache.exists() and answers_cache.exists():
-        return json.loads(cache.read_text(encoding="utf-8")), json.loads(answers_cache.read_text(encoding="utf-8"))
+        cached_q = json.loads(cache.read_text(encoding="utf-8"))
+        cached_a = json.loads(answers_cache.read_text(encoding="utf-8"))
+        if all(i in cached_q for i in ids) and all(i in cached_a for i in ids):
+            return cached_q, cached_a
     joined = ";".join(ids)
     q = requests.get(
         "https://api.stackexchange.com/2.3/questions/" + joined,
@@ -200,6 +204,7 @@ def main() -> int:
             "date": date,
             "fastapi_version": fastapi_version(title + "\n" + body),
             "body_len": len(body),
+            "round": int(r["round"]),
         }
         out.append(record)
 

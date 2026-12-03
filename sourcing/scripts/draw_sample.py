@@ -1,7 +1,9 @@
 """Section 4: draw the seeded sample and hash the frozen ID list.
 
 The full list (150 per source) is drawn and hashed now; the pilot is the
-first 50 per source. Nothing is redrawn after the hash is written.
+first 30 per source, with the first 10 per source marked Round 0 and the
+next 20 per source marked Round 1. Nothing is redrawn after the hash is
+written.
 """
 from __future__ import annotations
 
@@ -12,11 +14,11 @@ import subprocess
 from datetime import datetime, timezone
 
 from common import (
-    FULL_PER_SOURCE, PILOT_PER_SOURCE, SEED, SRC,
+    FULL_PER_SOURCE, PILOT_PER_SOURCE, ROUND0_PER_SOURCE, SEED, SRC,
     read_csv, sha256_text, write_csv, log,
 )
 
-COLS = ["source", "draw_index", "thread_id", "url", "title", "created", "pilot"]
+COLS = ["source", "draw_index", "thread_id", "url", "title", "created", "pilot", "round"]
 
 
 def load_frames() -> dict[str, list[dict]]:
@@ -50,8 +52,9 @@ def draw() -> tuple[list[dict], dict]:
                 "source": platform_name, "draw_index": idx, "thread_id": row["id"],
                 "url": row["url"], "title": row["title"], "created": row["created"],
                 "pilot": 1 if idx < PILOT_PER_SOURCE else 0,
+                "round": (0 if idx < ROUND0_PER_SOURCE else 1) if idx < PILOT_PER_SOURCE else "",
             })
-    # Interleave by draw index so the first 100 rows are 50 per platform.
+    # Interleave by draw index so the first 60 rows are 30 per platform.
     rows.sort(key=lambda r: (r["draw_index"], r["source"]))
     return rows, meta
 
@@ -82,7 +85,8 @@ def main() -> int:
         encoding="utf-8",
     )
     meta.update({"generated": stamp, "ids_sha256": ids_hash, "sample_csv_sha256": csv_hash,
-                 "pilot_rows": sum(1 for r in rows if r["pilot"] == 1)})
+                 "pilot_rows": sum(1 for r in rows if r["pilot"] == 1),
+                 "round_rows": {str(k): sum(1 for r in rows if r["round"] == k) for k in (0, 1)}})
     (SRC / "sample_meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     log(f"sample rows {len(rows)}; pilot {meta['pilot_rows']}; ids {ids_hash[:16]}")
     print(json.dumps(meta, indent=1))

@@ -9,13 +9,13 @@ from common import SRC, read_csv
 from draw_sample import canonical_ids, draw
 
 RATER_COLS = [
-    "primary_theme", "secondary_themes", "performance_related",
+    "related", "primary_theme", "secondary_themes", "performance_related",
     "sync_async_related", "lifecycle_related", "testing_related",
     "ast_expressible", "notes",
 ]
 ALLOWED_THREAD_KEYS = {
     "thread_id", "source", "title", "body", "replies", "tags", "date",
-    "fastapi_version", "body_len",
+    "fastapi_version", "body_len", "round",
 }
 
 fails: list[str] = []
@@ -58,9 +58,14 @@ def main() -> int:
 
     pilot = [r for r in sample if r["pilot"] == "1"]
     by_source = {s: sum(1 for r in pilot if r["source"] == s) for s in ("github", "stackoverflow")}
-    check(len(pilot) == 100, f"pilot has 100 rows ({len(pilot)})")
-    check(by_source["github"] == 50 and by_source["stackoverflow"] == 50,
-          f"pilot split is 50/50 ({by_source})")
+    check(len(pilot) == 60, f"pilot has 60 rows ({len(pilot)})")
+    check(by_source["github"] == 30 and by_source["stackoverflow"] == 30,
+          f"pilot split is 30/30 ({by_source})")
+    for rnd in ("0", "1"):
+        for src in ("github", "stackoverflow"):
+            n = sum(1 for r in pilot if r["round"] == rnd and r["source"] == src)
+            want = 10 if rnd == "0" else 20
+            check(n == want, f"round {rnd} {src} has {want} threads ({n})")
 
     threads = [json.loads(l) for l in (SRC / "threads.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     tids = [t["thread_id"] for t in threads]

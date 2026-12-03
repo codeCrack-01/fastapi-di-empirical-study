@@ -29,10 +29,26 @@ WINDOW_END_DATE = "2026-11-30"
 WINDOW_START_TS = 1546300800  # 2019-01-01T00:00:00Z
 WINDOW_END_TS = 1795996800    # 2026-11-30T23:59:59Z
 SEED = 42
-PILOT_PER_SOURCE = 50
 FULL_PER_SOURCE = 150
+# Amendment 2 (2026-12-04): pilot is 60 threads, 30 per source.
+# Round 0 is the first 10 per source (20 total); Round 1 is the next 20 per
+# source (40 total).
+PILOT_PER_SOURCE = 30
+ROUND0_PER_SOURCE = 10
 
-MATCH_RE = re.compile(r"\bdepends\b|\bdependenc(y|ies)\b", re.I)
+# Amendment 1 (2026-12-04): strict frame precision rule.
+# Case-sensitive code tokens, plus the case-insensitive phrase.
+MATCH_RE = re.compile(
+    r"\bDepends\b"            # case-sensitive
+    r"|\bSecurity\("          # case-sensitive
+    r"|\bdependency_overrides\b"  # case-sensitive
+    r"|(?i:dependency\s+injection)"
+)
+MATCH_DESCRIPTION = (
+    "title or first post contains `Depends` (case-sensitive), `Security(` "
+    "(case-sensitive), `dependency_overrides` (case-sensitive), or the phrase "
+    "\"dependency injection\" (case-insensitive)"
+)
 BOT_RE = re.compile(r"(\[bot\]$|[-_ ]bot$|^bot[-_]|^bot$|bot$)", re.I)
 VERSION_RE = re.compile(r"fastapi[^\n]{0,25}?v?(\d+\.\d+(?:\.\d+)?)", re.I)
 USER_MENTION_RE = re.compile(r"(?<![\w/])@[A-Za-z0-9_.-]{2,}")
