@@ -1,0 +1,293 @@
+{
+  "full_name": "steven-streller/BaseAlert",
+  "commit_sha": "bc3746d8510d69de9cd423705d559b67173339e5",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 19,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 19,
+  "coverage": {
+    "files_total": 24,
+    "files_production": 9,
+    "files_test": 15,
+    "pct_production": 0.375
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 24,
+    "py_loc": 2778,
+    "import_table": {
+      "app": 50,
+      "sqlmodel": 17,
+      "fastapi": 10,
+      "datetime": 8,
+      "tests": 5,
+      "logging": 4,
+      "requests": 3,
+      "pathlib": 3,
+      "os": 2,
+      "apscheduler": 2,
+      "json": 2,
+      "secrets": 1,
+      "starlette": 1,
+      "typing": 1,
+      "smtplib": 1,
+      "email": 1,
+      "re": 1,
+      "zoneinfo": 1,
+      "bs4": 1,
+      "bcrypt": 1,
+      "pytest": 1,
+      "time": 1,
+      "urllib": 1
+    },
+    "hits": [
+      {
+        "file": "app/db.py",
+        "line": 47,
+        "token": "settings",
+        "text": "# the source of truth and is toggled live from the admin settings page,"
+      },
+      {
+        "file": "app/db.py",
+        "line": 182,
+        "token": "settings",
+        "text": "def get_user_settings(session: Session, user_id: int) -> dict[str, str]:"
+      },
+      {
+        "file": "app/db.py",
+        "line": 183,
+        "token": "settings",
+        "text": "\"\"\"Loads all of a user's settings in a single query, merged over the defaults."
+      },
+      {
+        "file": "app/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "get_user_settings,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 61,
+        "token": "add_middleware",
+        "text": "# add_middleware() raises once that's built. So the DB has to be ready and"
+      },
+      {
+        "file": "app/main.py",
+        "line": 71,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 416,
+        "token": "settings",
+        "text": "# checkbox settings keys that are absent from form data when unchecked"
+      },
+      {
+        "file": "app/main.py",
+        "line": 425,
+        "token": "settings",
+        "text": "def _safe_settings_anchor(value: str) -> str:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 437,
+        "token": "settings",
+        "text": "@app.get(\"/settings\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 438,
+        "token": "settings",
+        "text": "def settings_page("
+      },
+      {
+        "file": "app/main.py",
+        "line": 446,
+        "token": "settings",
+        "text": "settings = get_user_settings(session, current_user.id)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 461,
+        "token": "settings",
+        "text": "\"settings.html\","
+      },
+      {
+        "file": "app/main.py",
+        "line": 463,
+        "token": "settings",
+        "text": "\"active\": \"settings\","
+      },
+      {
+        "file": "app/main.py",
+        "line": 465,
+        "token": "settings",
+        "text": "\"settings\": settings,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 472,
+        "token": "settings",
+        "text": "@app.post(\"/settings\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 473,
+        "token": "settings",
+        "text": "async def save_settings(request: Request, current_user: User = Depends(require_user)):"
+      },
+      {
+        "file": "app/main.py",
+        "line": 494,
+        "token": "settings",
+        "text": "anchor = _safe_settings_anchor(section)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 495,
+        "token": "settings",
+        "text": "return RedirectResponse(url=f\"/settings?saved={anchor}#{anchor}\", status_code=303)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 498,
+        "token": "settings",
+        "text": "@app.post(\"/settings/test/{channel}\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 501,
+        "token": "settings",
+        "text": "return RedirectResponse(url=\"/settings?tested=fail\", status_code=303)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 506,
+        "token": "settings",
+        "text": "anchor = _safe_settings_anchor(channel)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 507,
+        "token": "settings",
+        "text": "return RedirectResponse(url=f\"/settings?tested={'ok' if ok else 'fail'}#{anchor}\", status_code=303)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 513,
+        "token": "settings",
+        "text": "return RedirectResponse(url=\"/settings?scraped=1\", status_code=303)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 619,
+        "token": "settings",
+        "text": "@app.get(\"/admin/settings\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 620,
+        "token": "settings",
+        "text": "def admin_settings_page("
+      },
+      {
+        "file": "app/main.py",
+        "line": 638,
+        "token": "settings",
+        "text": "\"admin_settings.html\","
+      },
+      {
+        "file": "app/main.py",
+        "line": 641,
+        "token": "settings",
+        "text": "\"admin_active\": \"settings\","
+      },
+      {
+        "file": "app/main.py",
+        "line": 650,
+        "token": "settings",
+        "text": "@app.post(\"/admin/settings\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 651,
+        "token": "settings",
+        "text": "async def admin_save_settings(request: Request, current_user: User = Depends(require_admin)):"
+      },
+      {
+        "file": "app/main.py",
+        "line": 655,
+        "token": "settings",
+        "text": "return RedirectResponse(url=\"/admin/settings?saved=1\", status_code=303)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 658,
+        "token": "settings",
+        "text": "@app.post(\"/admin/settings/regenerate-secret\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 662,
+        "token": "settings",
+        "text": "return RedirectResponse(url=\"/admin/settings?rotated=1\", status_code=303)"
+      },
+      {
+        "file": "app/models.py",
+        "line": 78,
+        "token": "settings",
+        "text": "\"\"\"Global settings shared by all users (currently just the scrape interval).\"\"\""
+      },
+      {
+        "file": "app/models.py",
+        "line": 85,
+        "token": "settings",
+        "text": "\"\"\"Per-user settings: notification channel config + notify lead time.\"\"\""
+      },
+      {
+        "file": "app/notifications.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.db import get_user_settings"
+      },
+      {
+        "file": "app/notifications.py",
+        "line": 134,
+        "token": "settings",
+        "text": "# Each channel declares its settings fields as (key, label, input_type, placeholder)."
+      },
+      {
+        "file": "app/notifications.py",
+        "line": 135,
+        "token": "settings",
+        "text": "# The settings GUI renders these generically, so a new channel only needs an entry here."
+      },
+      {
+        "file": "app/notifications.py",
+        "line": 190,
+        "token": "settings",
+        "text": "def _channel_config_from_settings(settings: dict[str, str], channel: str) -> dict:"
+      },
+      {
+        "file": "app/notifications.py",
+        "line": 191,
+        "token": "settings",
+        "text": "return {key: settings.get(key, \"\") for key in CHANNELS[channel][\"keys\"]}"
+      },
+      {
+        "file": "app/notifications.py",
+        "line": 195,
+        "token": "settings",
+        "text": "return _channel_config_from_settings(get_user_settings(session, user_id), channel)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

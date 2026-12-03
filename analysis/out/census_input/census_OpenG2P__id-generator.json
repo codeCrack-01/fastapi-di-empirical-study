@@ -1,0 +1,281 @@
+{
+  "full_name": "OpenG2P/id-generator",
+  "commit_sha": "6afff1cbaabc679c371cd66b3ebd7f3211a0bd3e",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 27,
+    "files_production": 17,
+    "files_test": 10,
+    "pct_production": 0.6296
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 27,
+    "py_loc": 3664,
+    "import_table": {
+      "pytest": 7,
+      "os": 6,
+      "sqlalchemy": 6,
+      "asyncio": 5,
+      "helpers": 5,
+      "logging": 3,
+      "fastapi": 3,
+      "re": 2,
+      "datetime": 2,
+      "secrets": 2,
+      "httpx": 2,
+      "json": 1,
+      "sys": 1,
+      "id_generator": 1,
+      "random": 1,
+      "functools": 1,
+      "pathlib": 1,
+      "yaml": 1,
+      "pydantic": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "importlib": 1,
+      "typing": 1,
+      "zlib": 1,
+      "pytest_asyncio": 1,
+      "pytest_metadata": 1,
+      "math": 1,
+      "statistics": 1,
+      "time": 1
+    },
+    "hits": [
+      {
+        "file": "src/id_generator/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "Loads settings from YAML config file with environment variable overrides."
+      },
+      {
+        "file": "src/id_generator/config.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "src/id_generator/config.py",
+        "line": 60,
+        "token": "settings",
+        "text": "\"\"\"Top-level settings.\"\"\""
+      },
+      {
+        "file": "src/id_generator/config.py",
+        "line": 90,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/id_generator/config.py",
+        "line": 91,
+        "token": "settings",
+        "text": "\"\"\"Load and cache settings from YAML + environment overrides.\"\"\""
+      },
+      {
+        "file": "src/id_generator/main.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "src/id_generator/main.py",
+        "line": 41,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/id_generator/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "for id_type, type_config in settings.id_generator.id_types.items():"
+      },
+      {
+        "file": "src/id_generator/main.py",
+        "line": 59,
+        "token": "settings",
+        "text": "await ensure_minimum_pool(id_type, settings)"
+      },
+      {
+        "file": "src/id_generator/main.py",
+        "line": 67,
+        "token": "settings",
+        "text": "pool_replenishment_loop(settings)"
+      },
+      {
+        "file": "src/id_generator/main.py",
+        "line": 71,
+        "token": "settings",
+        "text": "settings.id_generator.pool_check_interval_seconds,"
+      },
+      {
+        "file": "src/id_generator/main.py",
+        "line": 99,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "src/id_generator/api/router.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "from ..config import get_settings"
+      },
+      {
+        "file": "src/id_generator/api/router.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/id_generator/api/router.py",
+        "line": 34,
+        "token": "settings",
+        "text": "return settings.id_generator.id_types.get(id_type)"
+      },
+      {
+        "file": "src/id_generator/api/router.py",
+        "line": 65,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/id_generator/api/router.py",
+        "line": 66,
+        "token": "settings",
+        "text": "replenished = await try_immediate_replenish(id_type, settings)"
+      },
+      {
+        "file": "src/id_generator/api/router.py",
+        "line": 114,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/id_generator/api/router.py",
+        "line": 115,
+        "token": "settings",
+        "text": "filter_config = settings.id_generator.get_filter_config()"
+      },
+      {
+        "file": "src/id_generator/api/router.py",
+        "line": 197,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/id_generator/api/router.py",
+        "line": 198,
+        "token": "settings",
+        "text": "cfg = settings.id_generator"
+      },
+      {
+        "file": "src/id_generator/pool/manager.py",
+        "line": 87,
+        "token": "settings",
+        "text": "async def fill_pool(id_type: str, settings: Settings) -> None:"
+      },
+      {
+        "file": "src/id_generator/pool/manager.py",
+        "line": 95,
+        "token": "settings",
+        "text": "settings: Application settings."
+      },
+      {
+        "file": "src/id_generator/pool/manager.py",
+        "line": 97,
+        "token": "settings",
+        "text": "cfg = settings.id_generator"
+      },
+      {
+        "file": "src/id_generator/pool/manager.py",
+        "line": 141,
+        "token": "settings",
+        "text": "async def try_immediate_replenish(id_type: str, settings: Settings) -> bool:"
+      },
+      {
+        "file": "src/id_generator/pool/manager.py",
+        "line": 147,
+        "token": "settings",
+        "text": "settings: Application settings."
+      },
+      {
+        "file": "src/id_generator/pool/manager.py",
+        "line": 156,
+        "token": "settings",
+        "text": "cfg = settings.id_generator"
+      },
+      {
+        "file": "src/id_generator/pool/manager.py",
+        "line": 188,
+        "token": "settings",
+        "text": "async def ensure_minimum_pool(id_type: str, settings: Settings) -> None:"
+      },
+      {
+        "file": "src/id_generator/pool/manager.py",
+        "line": 194,
+        "token": "settings",
+        "text": "cfg = settings.id_generator"
+      },
+      {
+        "file": "src/id_generator/pool/manager.py",
+        "line": 206,
+        "token": "settings",
+        "text": "await fill_pool(id_type, settings)"
+      },
+      {
+        "file": "src/id_generator/pool/manager.py",
+        "line": 225,
+        "token": "settings",
+        "text": "async def check_and_replenish(id_type: str, settings: Settings) -> None:"
+      },
+      {
+        "file": "src/id_generator/pool/manager.py",
+        "line": 235,
+        "token": "settings",
+        "text": "cfg = settings.id_generator"
+      },
+      {
+        "file": "src/id_generator/pool/manager.py",
+        "line": 268,
+        "token": "settings",
+        "text": "await fill_pool(id_type, settings)"
+      },
+      {
+        "file": "src/id_generator/pool/manager.py",
+        "line": 276,
+        "token": "settings",
+        "text": "async def pool_replenishment_loop(settings: Settings) -> None:"
+      },
+      {
+        "file": "src/id_generator/pool/manager.py",
+        "line": 282,
+        "token": "settings",
+        "text": "interval = settings.id_generator.pool_check_interval_seconds"
+      },
+      {
+        "file": "src/id_generator/pool/manager.py",
+        "line": 287,
+        "token": "settings",
+        "text": "for id_type in settings.id_generator.id_types:"
+      },
+      {
+        "file": "src/id_generator/pool/manager.py",
+        "line": 289,
+        "token": "settings",
+        "text": "await check_and_replenish(id_type, settings)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 37
+}

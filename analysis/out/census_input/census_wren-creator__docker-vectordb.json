@@ -1,0 +1,200 @@
+{
+  "full_name": "wren-creator/docker-vectordb",
+  "commit_sha": "2688fe6de5ef10aedac722c20c694a18cf86335d",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 15,
+    "files_production": 15,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 15,
+    "py_loc": 769,
+    "import_table": {
+      "app": 21,
+      "os": 5,
+      "langchain": 4,
+      "pathlib": 3,
+      "datetime": 3,
+      "langchain_community": 3,
+      "fastapi": 2,
+      "yaml": 2,
+      "json": 2,
+      "redis": 2,
+      "qdrant_client": 2,
+      "time": 1,
+      "apscheduler": 1,
+      "pydantic_settings": 1,
+      "pydantic": 1,
+      "ollama": 1,
+      "fnmatch": 1,
+      "subprocess": 1,
+      "git": 1,
+      "langchain_qdrant": 1
+    },
+    "hits": [
+      {
+        "file": "ai-assistant/app/main.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "ai-assistant/app/scheduler.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "ai-assistant/app/scheduler.py",
+        "line": 24,
+        "token": "settings",
+        "text": "interval = global_cfg.get(\"sync_interval_minutes\", settings.sync_interval_minutes)"
+      },
+      {
+        "file": "ai-assistant/app/core/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "ai-assistant/app/core/config.py",
+        "line": 29,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "ai-assistant/app/routers/api.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "ai-assistant/app/routers/api.py",
+        "line": 134,
+        "token": "settings",
+        "text": "model=settings.llm_model,"
+      },
+      {
+        "file": "ai-assistant/app/services/code_ingest.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "ai-assistant/app/services/embeddings.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "ai-assistant/app/services/embeddings.py",
+        "line": 6,
+        "token": "settings",
+        "text": "base_url=settings.ollama_host,"
+      },
+      {
+        "file": "ai-assistant/app/services/embeddings.py",
+        "line": 7,
+        "token": "settings",
+        "text": "model=settings.embed_model,"
+      },
+      {
+        "file": "ai-assistant/app/services/memory.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "ai-assistant/app/services/memory.py",
+        "line": 12,
+        "token": "settings",
+        "text": "host=settings.redis_host,"
+      },
+      {
+        "file": "ai-assistant/app/services/memory.py",
+        "line": 13,
+        "token": "settings",
+        "text": "port=settings.redis_port,"
+      },
+      {
+        "file": "ai-assistant/app/services/memory.py",
+        "line": 40,
+        "token": "settings",
+        "text": "r.setex(key, settings.conversation_ttl, json.dumps(history))"
+      },
+      {
+        "file": "ai-assistant/app/services/repo_manager.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "ai-assistant/app/services/repo_manager.py",
+        "line": 16,
+        "token": "settings",
+        "text": "host=settings.redis_host,"
+      },
+      {
+        "file": "ai-assistant/app/services/repo_manager.py",
+        "line": 17,
+        "token": "settings",
+        "text": "port=settings.redis_port,"
+      },
+      {
+        "file": "ai-assistant/app/services/repo_manager.py",
+        "line": 23,
+        "token": "settings",
+        "text": "with open(settings.repos_config) as f:"
+      },
+      {
+        "file": "ai-assistant/app/services/repo_manager.py",
+        "line": 67,
+        "token": "settings",
+        "text": "local_path = os.path.join(settings.repos_cache, name)"
+      },
+      {
+        "file": "ai-assistant/app/services/vectorstore.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "ai-assistant/app/services/vectorstore.py",
+        "line": 11,
+        "token": "settings",
+        "text": "return QdrantClient(host=settings.qdrant_host, port=settings.qdrant_port)"
+      },
+      {
+        "file": "ai-assistant/app/services/vectorstore.py",
+        "line": 35,
+        "token": "settings",
+        "text": "return get_vectorstore(settings.code_collection)"
+      },
+      {
+        "file": "ai-assistant/app/services/vectorstore.py",
+        "line": 39,
+        "token": "settings",
+        "text": "return get_vectorstore(settings.docs_collection)"
+      },
+      {
+        "file": "ai-assistant/app/services/vectorstore.py",
+        "line": 45,
+        "token": "settings",
+        "text": "for name in [settings.code_collection, settings.docs_collection]:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 25
+}

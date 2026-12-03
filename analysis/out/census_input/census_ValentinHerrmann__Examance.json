@@ -1,0 +1,322 @@
+{
+  "full_name": "ValentinHerrmann/Examance",
+  "commit_sha": "a21f3d600b06940bf59ad97b3688eac47de03b8b",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 134,
+    "security_total": 0,
+    "annotated_depends_total": 16,
+    "yield_dep_total": 1
+  },
+  "depends_total": 134,
+  "coverage": {
+    "files_total": 113,
+    "files_production": 95,
+    "files_test": 18,
+    "pct_production": 0.8407
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 113,
+    "py_loc": 15939,
+    "import_table": {
+      "app": 314,
+      "sqlalchemy": 123,
+      "__future__": 101,
+      "uuid": 43,
+      "datetime": 41,
+      "typing": 36,
+      "alembic": 22,
+      "fastapi": 19,
+      "pytest": 16,
+      "base64": 15,
+      "httpx": 15,
+      "pydantic": 12,
+      "starlette": 11,
+      "re": 9,
+      "pathlib": 9,
+      "unittest": 9,
+      "secrets": 8,
+      "logging": 7,
+      "asyncio": 7,
+      "hashlib": 7,
+      "json": 6,
+      "collections": 6,
+      "tempfile": 6,
+      "time": 5,
+      "jwt": 4,
+      "slowapi": 4,
+      "hmac": 4,
+      "pytest_asyncio": 4,
+      "urllib": 3,
+      "os": 3,
+      "webauthn": 3,
+      "click": 2,
+      "binascii": 2,
+      "argon2": 2,
+      "email": 2,
+      "redis": 2,
+      "shutil": 2,
+      "cryptography": 2,
+      "configparser": 1,
+      "pydantic_settings": 1,
+      "dataclasses": 1,
+      "contextlib": 1,
+      "functools": 1,
+      "math": 1,
+      "unreadable": 1,
+      "smtplib": 1,
+      "struct": 1,
+      "argparse": 1,
+      "sys": 1,
+      "dotenv": 1,
+      "types": 1,
+      "tests": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 14,
+        "token": "settings",
+        "text": "# Use runtime DB config from environment-backed settings."
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 15,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.DATABASE_URL_SYNC)"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from app.config import settings  # noqa: F401 — validates config at import"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 34,
+        "token": "settings",
+        "text": "f\"Current DATABASE_URL: {settings.DATABASE_URL}\\n\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from environment variables.\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 309,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 16,
+        "token": "settings",
+        "text": "is_sqlite = settings.DATABASE_URL.startswith(\"sqlite\")"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 17,
+        "token": "settings",
+        "text": "engine_kwargs: dict[str, Any] = {\"echo\": settings.is_dev}"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 21,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.DATABASE_URL, **engine_kwargs)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "level=getattr(logging, settings.LOG_LEVEL.upper(), logging.INFO),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "if not settings.SMTP_HOST:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "if not settings.is_dev:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "settings.ENVIRONMENT,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 66,
+        "token": "settings",
+        "text": "\"Ephemeral store: Redis reachable at %s\", settings.RATE_LIMIT_STORAGE_URI"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 74,
+        "token": "settings",
+        "text": "settings.RATE_LIMIT_STORAGE_URI,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 187,
+        "token": "settings",
+        "text": "version=settings.APP_VERSION,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 193,
+        "token": "settings",
+        "text": "docs_url=\"/api/docs\" if settings.is_dev else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 194,
+        "token": "settings",
+        "text": "redoc_url=\"/api/redoc\" if settings.is_dev else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 195,
+        "token": "settings",
+        "text": "openapi_url=\"/api/openapi.json\" if settings.is_dev else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 200,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 227,
+        "token": "add_middleware",
+        "text": "app.add_middleware(BodyLimitMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 228,
+        "token": "settings",
+        "text": "if settings.ALLOWED_HOSTS:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 231,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.ALLOWED_HOSTS)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 232,
+        "token": "add_middleware",
+        "text": "app.add_middleware(OriginGuardMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 233,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CSPMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 238,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 239,
+        "token": "include_router",
+        "text": "app.include_router(compile.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 240,
+        "token": "include_router",
+        "text": "app.include_router(exams.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 241,
+        "token": "include_router",
+        "text": "app.include_router(exercises.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 242,
+        "token": "include_router",
+        "text": "app.include_router(students.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 243,
+        "token": "include_router",
+        "text": "app.include_router(submissions.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 244,
+        "token": "include_router",
+        "text": "app.include_router(admin.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 245,
+        "token": "include_router",
+        "text": "app.include_router(user.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 246,
+        "token": "include_router",
+        "text": "app.include_router(keys.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 247,
+        "token": "include_router",
+        "text": "app.include_router(mfa.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 248,
+        "token": "include_router",
+        "text": "app.include_router(webauthn.router, prefix=API_PREFIX)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

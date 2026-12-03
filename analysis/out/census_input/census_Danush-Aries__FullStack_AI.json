@@ -1,0 +1,123 @@
+{
+  "full_name": "Danush-Aries/FullStack_AI",
+  "commit_sha": "45b5a7e2c13db104c7c2aaa8d6225e286b0578a4",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 9,
+    "files_production": 9,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 9,
+    "py_loc": 207,
+    "import_table": {
+      "fastapi": 9,
+      "app": 4,
+      "uvicorn": 1,
+      "pydantic_settings": 1,
+      "pathlib": 1,
+      "pydantic": 1,
+      "typing": 1,
+      "json": 1,
+      "openai": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 21,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(health.router, prefix=\"/api\", tags=[\"health\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "app.include_router(chat.router, prefix=\"/api\", tags=[\"chat\"])"
+      },
+      {
+        "file": "backend/app/routers/chat.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/routers/chat.py",
+        "line": 18,
+        "token": "settings",
+        "text": "if not settings.openai_api_key:"
+      },
+      {
+        "file": "backend/app/routers/chat.py",
+        "line": 23,
+        "token": "settings",
+        "text": "return AsyncOpenAI(api_key=settings.openai_api_key)"
+      },
+      {
+        "file": "backend/app/routers/chat.py",
+        "line": 34,
+        "token": "settings",
+        "text": "model=request.model or settings.openai_model,"
+      },
+      {
+        "file": "backend/app/routers/chat.py",
+        "line": 36,
+        "token": "settings",
+        "text": "temperature=request.temperature or settings.temperature,"
+      },
+      {
+        "file": "backend/app/routers/chat.py",
+        "line": 37,
+        "token": "settings",
+        "text": "max_tokens=request.max_tokens or settings.max_tokens,"
+      },
+      {
+        "file": "backend/app/routers/chat.py",
+        "line": 59,
+        "token": "settings",
+        "text": "model=request.model or settings.openai_model,"
+      },
+      {
+        "file": "backend/app/routers/chat.py",
+        "line": 61,
+        "token": "settings",
+        "text": "temperature=request.temperature or settings.temperature,"
+      },
+      {
+        "file": "backend/app/routers/chat.py",
+        "line": 62,
+        "token": "settings",
+        "text": "max_tokens=request.max_tokens or settings.max_tokens,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 14
+}

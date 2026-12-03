@@ -1,0 +1,189 @@
+{
+  "full_name": "Inward17/3D-City",
+  "commit_sha": "2e6ff6f0fff9568879a1ea0972eb008331db9c59",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 9,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 9,
+  "coverage": {
+    "files_total": 21,
+    "files_production": 21,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 21,
+    "py_loc": 1072,
+    "import_table": {
+      "app": 25,
+      "typing": 9,
+      "fastapi": 6,
+      "datetime": 5,
+      "pydantic": 4,
+      "beanie": 3,
+      "uvicorn": 2,
+      "contextlib": 1,
+      "pydantic_settings": 1,
+      "jose": 1,
+      "passlib": 1,
+      "motor": 1,
+      "enum": 1,
+      "math": 1,
+      "uuid": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "title=settings.APP_NAME,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "version=settings.APP_VERSION,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=\"/api/auth\", tags=[\"Authentication\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(projects.router, prefix=\"/api/v1/projects\", tags=[\"Projects\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "\"message\": f\"Welcome to {settings.APP_NAME} API\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "\"version\": settings.APP_VERSION,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 59,
+        "token": "settings",
+        "text": "reload=settings.DEBUG"
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 67,
+        "token": "settings",
+        "text": "access_token_expires = timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from environment variables\"\"\""
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 25,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 24,
+        "token": "settings",
+        "text": "expire = datetime.utcnow() + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 27,
+        "token": "settings",
+        "text": "encoded_jwt = jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 33,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 11,
+        "token": "settings",
+        "text": "mongo_client = AsyncIOMotorClient(settings.MONGODB_URL)"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 12,
+        "token": "settings",
+        "text": "print(f\"✅ Connected to MongoDB at {settings.MONGODB_URL}\")"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 29,
+        "token": "settings",
+        "text": "database=mongo_client[settings.DATABASE_NAME],"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 32,
+        "token": "settings",
+        "text": "print(f\"✅ Beanie initialized with database: {settings.DATABASE_NAME}\")"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 36,
+        "token": "settings",
+        "text": "return mongo_client[settings.DATABASE_NAME]"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 24
+}

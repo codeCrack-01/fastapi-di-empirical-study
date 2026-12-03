@@ -1,0 +1,305 @@
+{
+  "full_name": "al-fara-bi/lens-api",
+  "commit_sha": "51e47883ae068b4a9b6d34573963d71afd446e8c",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 7,
+    "security_total": 0,
+    "annotated_depends_total": 3,
+    "yield_dep_total": 1
+  },
+  "depends_total": 7,
+  "coverage": {
+    "files_total": 42,
+    "files_production": 36,
+    "files_test": 6,
+    "pct_production": 0.8571
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 42,
+    "py_loc": 2663,
+    "import_table": {
+      "app": 72,
+      "sqlalchemy": 20,
+      "logging": 14,
+      "fastapi": 12,
+      "datetime": 7,
+      "asyncio": 6,
+      "typing": 4,
+      "pathlib": 4,
+      "httpx": 4,
+      "pydantic": 3,
+      "json": 3,
+      "time": 3,
+      "uuid": 3,
+      "pytest": 3,
+      "alembic": 2,
+      "collections": 2,
+      "starlette": 2,
+      "importlib": 2,
+      "contextlib": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "enum": 1,
+      "re": 1,
+      "unicodedata": 1,
+      "email": 1,
+      "aiosmtplib": 1,
+      "jinja2": 1,
+      "anthropic": 1,
+      "google.": 1,
+      "google.genai": 1,
+      "OpenAICompatibleAnalyzer": 1,
+      "openai": 1,
+      "os": 1,
+      "tempfile": 1,
+      "pytest_asyncio": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 3,
+        "token": "settings",
+        "text": "The database URL is read from application settings rather than alembic.ini, so"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 28,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 29,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 36,
+        "token": "settings",
+        "text": "IS_SQLITE = settings.database_url.startswith(\"sqlite\")"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 42,
+        "token": "settings",
+        "text": "url=settings.database_url,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "setup_logging(settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "logger.info(\"Starting %s (%s)\", settings.app_name, settings.environment)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "max_requests=settings.rate_limit_max_requests,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "window_seconds=settings.rate_limit_window_seconds,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "state_path=settings.rate_limit_state_path,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 43,
+        "token": "settings",
+        "text": "ai_service = build_ai_service(settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "mail_service = MailService(settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 46,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 47,
+        "token": "app.state",
+        "text": "app.state.rate_limiter = rate_limiter"
+      },
+      {
+        "file": "app/main.py",
+        "line": 48,
+        "token": "app.state",
+        "text": "app.state.ai_service = ai_service"
+      },
+      {
+        "file": "app/main.py",
+        "line": 49,
+        "token": "app.state",
+        "text": "app.state.mail_service = mail_service"
+      },
+      {
+        "file": "app/main.py",
+        "line": 50,
+        "token": "app.state",
+        "text": "app.state.contact_service = ContactService(ai_service, mail_service)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "logger.info(\"SMTP configured: %s\", settings.mail_configured)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 64,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 67,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 68,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 81,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestLoggingMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 82,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 84,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 91,
+        "token": "settings",
+        "text": "register_exception_handlers(app, debug=settings.debug)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 94,
+        "token": "include_router",
+        "text": "api.include_router(contact.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 95,
+        "token": "include_router",
+        "text": "api.include_router(health.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 96,
+        "token": "include_router",
+        "text": "api.include_router(metrics.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 97,
+        "token": "include_router",
+        "text": "app.include_router(api)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 102,
+        "token": "settings",
+        "text": "\"service\": settings.app_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 103,
+        "token": "settings",
+        "text": "\"version\": settings.app_version,"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 4,
+        "token": "app.state",
+        "text": "startup and stored on ``app.state``; these functions just hand them to routes."
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "SettingsDep = Annotated[Settings, Depends(get_settings)]"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 23,
+        "token": "app.state",
+        "text": "return request.app.state.contact_service"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 27,
+        "token": "app.state",
+        "text": "return request.app.state.rate_limiter"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 40,
+        "token": "app.state",
+        "text": "limiter: RateLimiter = request.app.state.rate_limiter"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

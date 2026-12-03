@@ -1,0 +1,302 @@
+{
+  "full_name": "WonChung/beatfit",
+  "commit_sha": "a50434b05691cc9d35ac4bb26a7f5e351dc9be5e",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 30,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 30,
+  "coverage": {
+    "files_total": 37,
+    "files_production": 26,
+    "files_test": 11,
+    "pct_production": 0.7027
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 37,
+    "py_loc": 5820,
+    "import_table": {
+      "app": 80,
+      "sqlalchemy": 34,
+      "fastapi": 19,
+      "collections": 10,
+      "typing": 9,
+      "datetime": 8,
+      "uuid": 7,
+      "jwt": 7,
+      "pytest": 7,
+      "os": 5,
+      "dataclasses": 5,
+      "__future__": 4,
+      "logging": 4,
+      "starlette": 4,
+      "alembic": 4,
+      "functools": 3,
+      "re": 3,
+      "pydantic": 2,
+      "time": 2,
+      "json": 2,
+      "cryptography": 2,
+      "tests": 2,
+      "pathlib": 1,
+      "httpx": 1,
+      "urllib": 1,
+      "enum": 1,
+      "random": 1,
+      "contextvars": 1,
+      "sys": 1,
+      "ipaddress": 1,
+      "itertools": 1,
+      "asyncio": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/apple_music.py",
+        "line": 33,
+        "token": "settings",
+        "text": "def load_apple_music_settings() -> AppleMusicSettings:"
+      },
+      {
+        "file": "backend/app/apple_music.py",
+        "line": 70,
+        "token": "settings",
+        "text": "def __init__(self, settings: AppleMusicSettings):"
+      },
+      {
+        "file": "backend/app/apple_music.py",
+        "line": 71,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "backend/app/apple_music.py",
+        "line": 76,
+        "token": "settings",
+        "text": "if normalized_origin and normalized_origin not in self.settings.web_origins:"
+      },
+      {
+        "file": "backend/app/apple_music.py",
+        "line": 82,
+        "token": "settings",
+        "text": "expires_at = now + self.settings.token_ttl_seconds"
+      },
+      {
+        "file": "backend/app/apple_music.py",
+        "line": 83,
+        "token": "settings",
+        "text": "claims: dict[str, Any] = {\"iss\": self.settings.team_id, \"iat\": now, \"exp\": expires_at}"
+      },
+      {
+        "file": "backend/app/apple_music.py",
+        "line": 88,
+        "token": "settings",
+        "text": "self.settings.private_key,"
+      },
+      {
+        "file": "backend/app/apple_music.py",
+        "line": 90,
+        "token": "settings",
+        "text": "headers={\"kid\": self.settings.key_id},"
+      },
+      {
+        "file": "backend/app/apple_music.py",
+        "line": 101,
+        "token": "settings",
+        "text": "def __init__(self, settings: AppleMusicSettings, tokens: DeveloperTokenService):"
+      },
+      {
+        "file": "backend/app/apple_music.py",
+        "line": 102,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "backend/app/apple_music.py",
+        "line": 109,
+        "token": "settings",
+        "text": "f\"{self.settings.api_base_url}/v1/catalog/{storefront}/search\","
+      },
+      {
+        "file": "backend/app/apple_music.py",
+        "line": 124,
+        "token": "settings",
+        "text": "return DeveloperTokenService(load_apple_music_settings())"
+      },
+      {
+        "file": "backend/app/apple_music.py",
+        "line": 129,
+        "token": "settings",
+        "text": "settings = load_apple_music_settings()"
+      },
+      {
+        "file": "backend/app/apple_music.py",
+        "line": 130,
+        "token": "settings",
+        "text": "return HttpAppleMusicCatalog(settings, get_developer_token_service())"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 35,
+        "token": "settings",
+        "text": "def __init__(self, settings: AuthSettings):"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 36,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 37,
+        "token": "settings",
+        "text": "self.jwks_client = PyJWKClient(settings.jwks_url, cache_jwk_set=True, lifespan=600)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 45,
+        "token": "settings",
+        "text": "audience=self.settings.audience,"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 46,
+        "token": "settings",
+        "text": "issuer=self.settings.issuer,"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 55,
+        "token": "settings",
+        "text": "def get_auth_settings() -> AuthSettings:"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 66,
+        "token": "settings",
+        "text": "return SupabaseTokenVerifier(get_auth_settings())"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 50,
+        "token": "settings",
+        "text": "def get_runtime_settings() -> RuntimeSettings:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 72,
+        "token": "settings",
+        "text": "settings = RuntimeSettings("
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 78,
+        "token": "settings",
+        "text": "validate_runtime_settings(settings)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 79,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 82,
+        "token": "settings",
+        "text": "def validate_runtime_settings(settings: RuntimeSettings) -> None:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 85,
+        "token": "settings",
+        "text": "for origin in settings.cors_allowed_origins:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 86,
+        "token": "settings",
+        "text": "_validate_origin(origin, require_https=settings.is_production)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 88,
+        "token": "settings",
+        "text": "if \"*\" in settings.cors_allowed_origins and settings.cors_allow_credentials:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 93,
+        "token": "settings",
+        "text": "if not settings.is_production:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 96,
+        "token": "settings",
+        "text": "if not settings.cors_allowed_origins:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 118,
+        "token": "settings",
+        "text": "\"\"\"Parse the public Supabase settings used to verify access tokens.\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 232,
+        "token": "settings",
+        "text": "def log_level_number(settings: RuntimeSettings) -> int:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 233,
+        "token": "settings",
+        "text": "return getattr(logging, settings.log_level)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import RuntimeSettings, get_runtime_settings, validate_runtime_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 7,
+        "token": "RequestContext",
+        "text": "RequestContextMiddleware,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "def create_app(settings: RuntimeSettings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "runtime_settings = settings or get_runtime_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "validate_runtime_settings(runtime_settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "configure_logging(runtime_settings)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

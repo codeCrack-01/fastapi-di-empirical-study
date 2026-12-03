@@ -1,0 +1,324 @@
+{
+  "full_name": "haidar-boop/Memecoin-copytrader",
+  "commit_sha": "b537232d53ca3769832b6828e5057aa1df09e3c6",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 48,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 48,
+  "coverage": {
+    "files_total": 149,
+    "files_production": 107,
+    "files_test": 42,
+    "pct_production": 0.7181
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 149,
+    "py_loc": 24926,
+    "import_table": {
+      "app": 508,
+      "__future__": 136,
+      "sqlalchemy": 130,
+      "datetime": 77,
+      "decimal": 59,
+      "typing": 41,
+      "pytest": 20,
+      "fastapi": 19,
+      "json": 19,
+      "collections": 16,
+      "httpx": 14,
+      "numpy": 13,
+      "pydantic": 11,
+      "redis": 10,
+      "asyncio": 9,
+      "telegram_bot": 8,
+      "alembic": 7,
+      "sklearn": 7,
+      "workers": 7,
+      "solders": 5,
+      "aiogram": 5,
+      "tests": 5,
+      "math": 4,
+      "dataclasses": 4,
+      "pathlib": 4,
+      "base64": 3,
+      "hashlib": 3,
+      "types": 3,
+      "logging": 2,
+      "functools": 2,
+      "sys": 2,
+      "prometheus_client": 2,
+      "statistics": 2,
+      "bisect": 2,
+      "re": 2,
+      "struct": 2,
+      "random": 2,
+      "importlib": 2,
+      "copy": 2,
+      "pydantic_settings": 1,
+      "structlog": 1,
+      "contextlib": 1,
+      "starlette": 1,
+      "a": 1,
+      "joblib": 1,
+      "bcrypt": 1,
+      "jwt": 1,
+      "enum": 1,
+      "websockets": 1,
+      "abc": 1,
+      "time": 1,
+      "itertools": 1,
+      "signal": 1,
+      "os": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url_sync)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 248,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "engine = build_engine(settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "app.state",
+        "text": "app.state.engine = engine"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "app.state",
+        "text": "app.state.session_factory = build_session_factory(engine)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "app.state",
+        "text": "app.state.redis = create_redis(settings.redis_url)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "log.info(\"api_started\", env=settings.app_env)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 46,
+        "token": "app.state",
+        "text": "await app.state.redis.aclose()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level, settings.log_json)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 59,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(wallets.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 68,
+        "token": "include_router",
+        "text": "app.include_router(tokens.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 69,
+        "token": "include_router",
+        "text": "app.include_router(trades.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 70,
+        "token": "include_router",
+        "text": "app.include_router(stats.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 71,
+        "token": "include_router",
+        "text": "app.include_router(analytics.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 72,
+        "token": "include_router",
+        "text": "app.include_router(copytrading.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 73,
+        "token": "include_router",
+        "text": "app.include_router(reports.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 74,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(system.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "app.include_router(ws.router)"
+      },
+      {
+        "file": "backend/app/analytics/follow_lane.py",
+        "line": 27,
+        "token": "settings",
+        "text": "session: AsyncSession, redis: Any, settings: Settings"
+      },
+      {
+        "file": "backend/app/analytics/follow_lane.py",
+        "line": 35,
+        "token": "settings",
+        "text": "if not settings.follow_lane_enabled:"
+      },
+      {
+        "file": "backend/app/analytics/follow_lane.py",
+        "line": 46,
+        "token": "settings",
+        "text": ">= settings.copy_min_wallet_confidence,"
+      },
+      {
+        "file": "backend/app/analytics/follow_lane.py",
+        "line": 60,
+        "token": "settings",
+        "text": "remaining = max(settings.follow_lane_max - len(tracked), 0)"
+      },
+      {
+        "file": "backend/app/analytics/follow_lane.py",
+        "line": 62,
+        "token": "settings",
+        "text": "addresses = addresses[: settings.follow_lane_max]"
+      },
+      {
+        "file": "backend/app/analytics/funding.py",
+        "line": 103,
+        "token": "settings",
+        "text": "async def trace_funder(rpc, settings, address: str) -> FundingInfo:"
+      },
+      {
+        "file": "backend/app/analytics/funding.py",
+        "line": 117,
+        "token": "settings",
+        "text": "for _ in range(max(1, int(settings.vetting_funding_max_pages))):"
+      },
+      {
+        "file": "backend/app/analytics/risk_learning.py",
+        "line": 77,
+        "token": "settings",
+        "text": "settings: Any,"
+      },
+      {
+        "file": "backend/app/analytics/risk_learning.py",
+        "line": 86,
+        "token": "settings",
+        "text": "cutoff = now - timedelta(hours=settings.rug_outcome_min_age_hours)"
+      },
+      {
+        "file": "backend/app/analytics/risk_learning.py",
+        "line": 184,
+        "token": "settings",
+        "text": "settings: Any,"
+      },
+      {
+        "file": "backend/app/analytics/risk_learning.py",
+        "line": 193,
+        "token": "settings",
+        "text": "if not settings.rug_learning_enabled:"
+      },
+      {
+        "file": "backend/app/analytics/risk_learning.py",
+        "line": 207,
+        "token": "settings",
+        "text": "if total < settings.rug_learning_min_samples or len(rug_rows) < _MIN_RUGS:"
+      },
+      {
+        "file": "backend/app/analytics/runner.py",
+        "line": 25,
+        "token": "settings",
+        "text": "settings: Settings,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

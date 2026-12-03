@@ -1,0 +1,297 @@
+{
+  "full_name": "Mohamed-Syed/borderwatch",
+  "commit_sha": "969609d4ca563f0d7ab8ba7b8dd671747cdb7dfd",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 36,
+    "files_production": 30,
+    "files_test": 6,
+    "pct_production": 0.8333
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 36,
+    "py_loc": 5824,
+    "import_table": {
+      "borderwatch": 96,
+      "__future__": 26,
+      "typing": 16,
+      "logging": 14,
+      "fastapi": 6,
+      "asyncio": 5,
+      "datetime": 5,
+      "collections": 5,
+      "pytest": 5,
+      "json": 4,
+      "pathlib": 3,
+      "time": 3,
+      "httpx": 3,
+      "pydantic": 3,
+      "os": 2,
+      "sys": 2,
+      "re": 2,
+      "abc": 2,
+      "random": 2,
+      "the": 2,
+      "enum": 2,
+      "argparse": 1,
+      "uvicorn": 1,
+      "math": 1,
+      "types": 1,
+      "yaml": 1,
+      "contextlib": 1
+    },
+    "hits": [
+      {
+        "file": "src/borderwatch/__init__.py",
+        "line": 11,
+        "token": "settings",
+        "text": "- :func:`borderwatch.config.load_settings` resolves configuration from file and environment."
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 26,
+        "token": "settings",
+        "text": "from borderwatch.config import load_settings"
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 104,
+        "token": "settings",
+        "text": "async def _run_test_connection(settings: Settings) -> int:"
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 106,
+        "token": "settings",
+        "text": "service = MonitorService(settings)"
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 136,
+        "token": "settings",
+        "text": "async def _run_collect_once(settings: Settings, names: list[str] | None) -> int:"
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 139,
+        "token": "settings",
+        "text": "settings = settings.model_copy("
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 140,
+        "token": "settings",
+        "text": "update={\"polling\": settings.polling.model_copy(update={\"enabled_collectors\": names})}"
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 142,
+        "token": "settings",
+        "text": "service = MonitorService(settings)"
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 160,
+        "token": "settings",
+        "text": "def _run_collectors(settings: Settings) -> int:"
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 167,
+        "token": "settings",
+        "text": "interval = settings.polling.interval_for(name)"
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 173,
+        "token": "settings",
+        "text": "def _run_serve(settings: Settings, reload: bool) -> int:"
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 182,
+        "token": "settings",
+        "text": "app = create_app(settings)"
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 183,
+        "token": "settings",
+        "text": "print(f\"Borderwatch {__version__} listening on http://{settings.app.host}:{settings.app.port}\")"
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 186,
+        "token": "settings",
+        "text": "host=settings.app.host,"
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 187,
+        "token": "settings",
+        "text": "port=settings.app.port,"
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 208,
+        "token": "settings",
+        "text": "settings = load_settings(args.config, environ=_cli_environ(args))"
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 214,
+        "token": "settings",
+        "text": "configure_logging(settings.app)"
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 218,
+        "token": "settings",
+        "text": "return _run_serve(settings, reload=getattr(args, \"reload\", False))"
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 220,
+        "token": "settings",
+        "text": "return asyncio.run(_run_test_connection(settings))"
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 222,
+        "token": "settings",
+        "text": "return asyncio.run(_run_collect_once(settings, getattr(args, \"collector\", None)))"
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 224,
+        "token": "settings",
+        "text": "return _run_collectors(settings)"
+      },
+      {
+        "file": "src/borderwatch/cli.py",
+        "line": 226,
+        "token": "settings",
+        "text": "print(json.dumps(settings.redacted_dict(), indent=2, default=str))"
+      },
+      {
+        "file": "src/borderwatch/logging_setup.py",
+        "line": 86,
+        "token": "settings",
+        "text": "def configure_logging(settings: AppSettings) -> None:"
+      },
+      {
+        "file": "src/borderwatch/logging_setup.py",
+        "line": 93,
+        "token": "settings",
+        "text": "settings: Application settings carrying level, format and optional file target."
+      },
+      {
+        "file": "src/borderwatch/logging_setup.py",
+        "line": 96,
+        "token": "settings",
+        "text": "root.setLevel(settings.log_level)"
+      },
+      {
+        "file": "src/borderwatch/logging_setup.py",
+        "line": 102,
+        "token": "settings",
+        "text": "if settings.log_format is LogFormat.JSON:"
+      },
+      {
+        "file": "src/borderwatch/logging_setup.py",
+        "line": 117,
+        "token": "settings",
+        "text": "if settings.log_file:"
+      },
+      {
+        "file": "src/borderwatch/logging_setup.py",
+        "line": 118,
+        "token": "settings",
+        "text": "path = Path(settings.log_file).expanduser()"
+      },
+      {
+        "file": "src/borderwatch/logging_setup.py",
+        "line": 122,
+        "token": "settings",
+        "text": "maxBytes=settings.log_max_bytes,"
+      },
+      {
+        "file": "src/borderwatch/logging_setup.py",
+        "line": 123,
+        "token": "settings",
+        "text": "backupCount=settings.log_backup_count,"
+      },
+      {
+        "file": "src/borderwatch/collectors/demo.py",
+        "line": 106,
+        "token": "settings",
+        "text": "ep.CMDB_VPN_SSL_SETTINGS: self._ssl_settings,"
+      },
+      {
+        "file": "src/borderwatch/collectors/demo.py",
+        "line": 215,
+        "token": "settings",
+        "text": "def _ssl_settings(self, _params: dict[str, Any]) -> dict[str, Any]:"
+      },
+      {
+        "file": "src/borderwatch/collectors/fortios/client.py",
+        "line": 46,
+        "token": "settings",
+        "text": ">>> async with FortiOSClient(settings) as client:  # doctest: +SKIP"
+      },
+      {
+        "file": "src/borderwatch/collectors/fortios/client.py",
+        "line": 50,
+        "token": "settings",
+        "text": "def __init__(self, settings: DeviceSettings) -> None:"
+      },
+      {
+        "file": "src/borderwatch/collectors/fortios/client.py",
+        "line": 54,
+        "token": "settings",
+        "text": "settings: Device connection settings including host, token and TLS options."
+      },
+      {
+        "file": "src/borderwatch/collectors/fortios/client.py",
+        "line": 56,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "src/borderwatch/collectors/fortios/client.py",
+        "line": 63,
+        "token": "settings",
+        "text": "token = self._settings.token.get_secret_value() if self._settings.token else \"\""
+      },
+      {
+        "file": "src/borderwatch/collectors/fortios/client.py",
+        "line": 71,
+        "token": "settings",
+        "text": "verify: bool | str = self._settings.ca_bundle or self._settings.verify_ssl"
+      },
+      {
+        "file": "src/borderwatch/collectors/fortios/client.py",
+        "line": 72,
+        "token": "settings",
+        "text": "if not self._settings.verify_ssl and not self._settings.ca_bundle:"
+      },
+      {
+        "file": "src/borderwatch/collectors/fortios/client.py",
+        "line": 76,
+        "token": "settings",
+        "text": "self._settings.host,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

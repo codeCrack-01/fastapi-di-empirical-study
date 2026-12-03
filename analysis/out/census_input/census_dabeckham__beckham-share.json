@@ -1,0 +1,302 @@
+{
+  "full_name": "dabeckham/beckham-share",
+  "commit_sha": "c2236ddc19a77ef6ad8b36d4c640b442706282e4",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 9,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 9,
+  "coverage": {
+    "files_total": 22,
+    "files_production": 11,
+    "files_test": 11,
+    "pct_production": 0.5
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 22,
+    "py_loc": 1705,
+    "import_table": {
+      "app": 11,
+      "__future__": 9,
+      "fastapi": 8,
+      "sqlalchemy": 8,
+      "authentik": 6,
+      "datetime": 4,
+      "os": 4,
+      "logging": 3,
+      "json": 3,
+      "pytest": 3,
+      "hashlib": 2,
+      "urllib": 2,
+      "starlette": 2,
+      "playwright": 2,
+      "authlib": 1,
+      "functools": 1,
+      "pydantic": 1,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "smtplib": 1,
+      "email": 1,
+      "ipaddress": 1,
+      "socket": 1,
+      "time": 1,
+      "ua_parser": 1,
+      "contextlib": 1,
+      "uuid": 1,
+      "pathlib": 1,
+      "traceback": 1,
+      "tempfile": 1,
+      "base64": 1,
+      "itsdangerous": 1
+    },
+    "hits": [
+      {
+        "file": "app/auth.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 20,
+        "token": "settings",
+        "text": "if settings.oidc_configured:"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 23,
+        "token": "settings",
+        "text": "server_metadata_url=settings.oidc_discovery_url,"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 24,
+        "token": "settings",
+        "text": "client_id=settings.oidc_client_id,"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 25,
+        "token": "settings",
+        "text": "client_secret=settings.oidc_client_secret,"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 26,
+        "token": "settings",
+        "text": "client_kwargs={\"scope\": settings.oidc_scopes},"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 42,
+        "token": "settings",
+        "text": "return settings.required_group in self.groups"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 50,
+        "token": "settings",
+        "text": "if settings.allow_missing_groups_claim:"
+      },
+      {
+        "file": "app/config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 94,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/config.py",
+        "line": 98,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/db.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "app/db.py",
+        "line": 12,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "app/emailer.py",
+        "line": 3,
+        "token": "settings",
+        "text": "Disabled until SMTP credentials are configured (see ``settings.email_enabled``)."
+      },
+      {
+        "file": "app/emailer.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "app/emailer.py",
+        "line": 20,
+        "token": "settings",
+        "text": "if not settings.email_enabled:"
+      },
+      {
+        "file": "app/emailer.py",
+        "line": 25,
+        "token": "settings",
+        "text": "msg[\"Subject\"] = f\"{who} shared a file with you via {settings.app_name}\""
+      },
+      {
+        "file": "app/emailer.py",
+        "line": 26,
+        "token": "settings",
+        "text": "msg[\"From\"] = settings.smtp_from"
+      },
+      {
+        "file": "app/emailer.py",
+        "line": 31,
+        "token": "settings",
+        "text": "f\"This link may expire. Sent via {settings.app_name} ({settings.brand_domain}).\""
+      },
+      {
+        "file": "app/emailer.py",
+        "line": 40,
+        "token": "settings",
+        "text": "Sent via {settings.app_name} ({settings.brand_domain}).</p>"
+      },
+      {
+        "file": "app/emailer.py",
+        "line": 45,
+        "token": "settings",
+        "text": "with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=20) as server:"
+      },
+      {
+        "file": "app/emailer.py",
+        "line": 46,
+        "token": "settings",
+        "text": "if settings.smtp_use_tls:"
+      },
+      {
+        "file": "app/emailer.py",
+        "line": 48,
+        "token": "settings",
+        "text": "server.login(settings.smtp_user, settings.smtp_password)"
+      },
+      {
+        "file": "app/fingerprint.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "app/fingerprint.py",
+        "line": 33,
+        "token": "settings",
+        "text": "configured = settings.trusted_proxies"
+      },
+      {
+        "file": "app/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "settings.app_name, settings.oidc_configured, settings.email_enabled)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "if settings.allow_missing_groups_claim:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name, lifespan=lifespan, docs_url=None, redoc_url=None)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 49,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "secret_key=settings.secret_key,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 74,
+        "token": "settings",
+        "text": "return f\"{settings.base_url.rstrip('/')}/s/{token}\""
+      },
+      {
+        "file": "app/main.py",
+        "line": 80,
+        "token": "settings",
+        "text": "CANONICAL_HOST = urlsplit(settings.base_url).hostname"
+      },
+      {
+        "file": "app/main.py",
+        "line": 100,
+        "token": "settings",
+        "text": "\"settings\": settings,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 102,
+        "token": "settings",
+        "text": "\"expiry_options\": settings.expiry_options,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 103,
+        "token": "settings",
+        "text": "\"default_expiry\": settings.default_share_expiry_hours,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 176,
+        "token": "settings",
+        "text": "expires_at=expiry_from_hours(settings.anon_share_expiry_hours),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 182,
+        "token": "settings",
+        "text": "size, sha = await storage.save_upload(file, record.id, settings.anon_max_upload_bytes)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 215,
+        "token": "settings",
+        "text": "if not settings.oidc_configured:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 217,
+        "token": "settings",
+        "text": "redirect_uri = f\"{settings.base_url.rstrip('/')}/auth/callback\""
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

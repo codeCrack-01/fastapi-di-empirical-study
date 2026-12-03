@@ -1,0 +1,296 @@
+{
+  "full_name": "urianf/epi-climanuvem",
+  "commit_sha": "9469af71534b329ce6bcef2e2e25d6f86679f43d",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 13,
+    "security_total": 0,
+    "annotated_depends_total": 26,
+    "yield_dep_total": 1
+  },
+  "depends_total": 13,
+  "coverage": {
+    "files_total": 30,
+    "files_production": 16,
+    "files_test": 14,
+    "pct_production": 0.5333
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 31,
+    "py_loc": 2213,
+    "import_table": {
+      "app": 52,
+      "fastapi": 12,
+      "sqlalchemy": 9,
+      "os": 8,
+      "logging": 8,
+      "pytest": 6,
+      "asyncio": 5,
+      "alembic": 4,
+      "firebase_admin": 3,
+      "dataclasses": 3,
+      "datetime": 3,
+      "typing": 3,
+      "anyio": 2,
+      "unittest": 2,
+      "importlib": 2,
+      "contextlib": 1,
+      "base64": 1,
+      "functools": 1,
+      "dotenv": 1,
+      "httpx": 1,
+      "json": 1,
+      "jinja2": 1,
+      "uuid": 1,
+      "types": 1,
+      "sys": 1,
+      "sphinx": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.infrastructure.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "if settings.disable_worker:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "get_settings",
+        "text": "allow_origins=get_settings().cors_allow_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "get_settings",
+        "text": "if get_settings().test_mode:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(test_routes.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(analysis_routes.router, prefix=\"/analysis\", tags=[\"Analysis\"])"
+      },
+      {
+        "file": "backend/app/business/auth_service.py",
+        "line": 1,
+        "token": "get_settings",
+        "text": "from app.infrastructure.config import get_settings"
+      },
+      {
+        "file": "backend/app/business/auth_service.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/business/auth_service.py",
+        "line": 11,
+        "token": "settings",
+        "text": "if settings.test_mode and token:"
+      },
+      {
+        "file": "backend/app/business/auth_service.py",
+        "line": 13,
+        "token": "settings",
+        "text": "\"uid\": settings.test_user_uid,"
+      },
+      {
+        "file": "backend/app/business/auth_service.py",
+        "line": 15,
+        "token": "settings",
+        "text": "\"sign_in_provider\": \"anonymous\" if token != settings.test_token else \"custom\""
+      },
+      {
+        "file": "backend/app/infrastructure/config.py",
+        "line": 45,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/infrastructure/config.py",
+        "line": 61,
+        "token": "settings",
+        "text": "def reset_settings_cache():"
+      },
+      {
+        "file": "backend/app/infrastructure/config.py",
+        "line": 62,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      },
+      {
+        "file": "backend/app/infrastructure/firebase_service.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from app.infrastructure.config import get_settings"
+      },
+      {
+        "file": "backend/app/infrastructure/firebase_service.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/infrastructure/firebase_service.py",
+        "line": 8,
+        "token": "settings",
+        "text": "_firebase_enabled = bool(settings.firebase_key_path) and not settings.test_mode"
+      },
+      {
+        "file": "backend/app/infrastructure/firebase_service.py",
+        "line": 11,
+        "token": "settings",
+        "text": "cred = credentials.Certificate(settings.firebase_key_path)"
+      },
+      {
+        "file": "backend/app/infrastructure/firebase_service.py",
+        "line": 13,
+        "token": "settings",
+        "text": "elif settings.test_mode:"
+      },
+      {
+        "file": "backend/app/infrastructure/firebase_service.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "clock_skew_seconds=get_settings().firebase_clock_skew_seconds,"
+      },
+      {
+        "file": "backend/app/infrastructure/logging_config.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from app.infrastructure.config import get_settings"
+      },
+      {
+        "file": "backend/app/infrastructure/logging_config.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "level_name = (get_settings().log_level or \"INFO\").upper()"
+      },
+      {
+        "file": "backend/app/infrastructure/ollama_client.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.infrastructure.config import get_settings"
+      },
+      {
+        "file": "backend/app/infrastructure/ollama_client.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/infrastructure/ollama_client.py",
+        "line": 17,
+        "token": "settings",
+        "text": "self.url = settings.ollama_url"
+      },
+      {
+        "file": "backend/app/infrastructure/ollama_client.py",
+        "line": 18,
+        "token": "settings",
+        "text": "self.model = settings.ollama_model"
+      },
+      {
+        "file": "backend/app/infrastructure/database/database.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from app.infrastructure.config import get_settings"
+      },
+      {
+        "file": "backend/app/infrastructure/database/database.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "engine = create_engine(get_settings().database_url)"
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 10,
+        "token": "settings",
+        "text": "def reset_settings_between_tests():"
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.infrastructure.config import reset_settings_cache"
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 13,
+        "token": "settings",
+        "text": "reset_settings_cache()"
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 15,
+        "token": "settings",
+        "text": "reset_settings_cache()"
+      },
+      {
+        "file": "backend/tests/test_analysis_routes_integration.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(analysis_routes.router, prefix=\"/analysis\")"
+      },
+      {
+        "file": "backend/tests/test_auth_service.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.infrastructure.config import reset_settings_cache"
+      },
+      {
+        "file": "backend/tests/test_auth_service.py",
+        "line": 9,
+        "token": "settings",
+        "text": "reset_settings_cache()"
+      },
+      {
+        "file": "backend/tests/test_auth_service.py",
+        "line": 23,
+        "token": "settings",
+        "text": "reset_settings_cache()"
+      },
+      {
+        "file": "backend/tests/test_auth_service.py",
+        "line": 35,
+        "token": "settings",
+        "text": "reset_settings_cache()"
+      },
+      {
+        "file": "backend/tests/test_firebase_service.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.infrastructure.config import reset_settings_cache"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

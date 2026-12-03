@@ -1,0 +1,268 @@
+{
+  "full_name": "SulaksanaPutra/classify-kit",
+  "commit_sha": "d332ecf26936827c6a61b25a6f876badcee2c4e6",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 23,
+    "files_production": 20,
+    "files_test": 3,
+    "pct_production": 0.8696
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 23,
+    "py_loc": 1102,
+    "import_table": {
+      "app": 35,
+      "os": 11,
+      "typing": 10,
+      "sqlalchemy": 7,
+      "fastapi": 7,
+      "json": 6,
+      "training": 6,
+      "datetime": 4,
+      "sklearn": 4,
+      "threading": 3,
+      "torch": 3,
+      "joblib": 2,
+      "transformers": 2,
+      "sys": 2,
+      "shutil": 2,
+      "pytest": 2,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "pydantic": 1,
+      "uuid": 1,
+      "subprocess": 1,
+      "concurrent": 1,
+      "csv": 1,
+      "tempfile": 1,
+      "pandas": 1,
+      "argparse": 1,
+      "traceback": 1,
+      "datasets": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 39,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "title=settings.APP_NAME,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "origins = [o.strip() for o in settings.ALLOWED_ORIGINS.split(\",\") if o.strip()]"
+      },
+      {
+        "file": "app/main.py",
+        "line": 29,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "app.include_router(classify.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(data.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(retrain.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(jobs.router)"
+      },
+      {
+        "file": "app/services/inference.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/inference.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/inference.py",
+        "line": 133,
+        "token": "settings",
+        "text": "inputs = tok(text, return_tensors=\"pt\", truncation=True, max_length=settings.MAX_SEQ_LENGTH)"
+      },
+      {
+        "file": "app/services/job_runner.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/job_runner.py",
+        "line": 22,
+        "token": "settings",
+        "text": "self.executor.submit(self._run_training_task, job_id, dataset_version, base_model or settings.DEFAULT_BASE_MODEL, engine)"
+      },
+      {
+        "file": "app/services/job_runner.py",
+        "line": 45,
+        "token": "settings",
+        "text": "\"--batch-size\", str(settings.TRAIN_BATCH_SIZE),"
+      },
+      {
+        "file": "app/services/job_runner.py",
+        "line": 46,
+        "token": "settings",
+        "text": "\"--epochs\", str(settings.TRAIN_EPOCHS),"
+      },
+      {
+        "file": "app/services/job_runner.py",
+        "line": 47,
+        "token": "settings",
+        "text": "\"--learning-rate\", str(settings.LEARNING_RATE),"
+      },
+      {
+        "file": "app/services/job_runner.py",
+        "line": 48,
+        "token": "settings",
+        "text": "\"--max-length\", str(settings.MAX_SEQ_LENGTH),"
+      },
+      {
+        "file": "app/services/job_runner.py",
+        "line": 49,
+        "token": "settings",
+        "text": "\"--test-split\", str(settings.TEST_SPLIT_RATIO)"
+      },
+      {
+        "file": "app/services/job_runner.py",
+        "line": 76,
+        "token": "settings",
+        "text": "should_promote = candidate_f1 >= settings.AUTO_PROMOTE_F1_THRESHOLD and candidate_f1 >= active_f1"
+      },
+      {
+        "file": "app/services/model_registry.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/model_registry.py",
+        "line": 9,
+        "token": "settings",
+        "text": "self.registry_dir = registry_dir or settings.MODEL_REGISTRY_DIR"
+      },
+      {
+        "file": "app/services/model_registry.py",
+        "line": 44,
+        "token": "settings",
+        "text": "default_dir = self.get_version_dir(settings.ACTIVE_MODEL_VERSION)"
+      },
+      {
+        "file": "app/services/storage.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/storage.py",
+        "line": 47,
+        "token": "settings",
+        "text": "settings.DATABASE_URL,"
+      },
+      {
+        "file": "app/services/storage.py",
+        "line": 48,
+        "token": "settings",
+        "text": "connect_args={\"check_same_thread\": False} if settings.DATABASE_URL.startswith(\"sqlite\") else {}"
+      },
+      {
+        "file": "training/train.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "training/train.py",
+        "line": 106,
+        "token": "settings",
+        "text": "parser.add_argument(\"--engine\", type=str, default=settings.DEFAULT_ENGINE, choices=[\"sklearn\", \"transformer\"], help=\"Training engine\")"
+      },
+      {
+        "file": "training/train.py",
+        "line": 107,
+        "token": "settings",
+        "text": "parser.add_argument(\"--base-model\", type=str, default=settings.DEFAULT_BASE_MODEL, help=\"Base transformer model name\")"
+      },
+      {
+        "file": "training/train.py",
+        "line": 110,
+        "token": "settings",
+        "text": "parser.add_argument(\"--batch-size\", type=int, default=settings.TRAIN_BATCH_SIZE, help=\"Training batch size\")"
+      },
+      {
+        "file": "training/train.py",
+        "line": 111,
+        "token": "settings",
+        "text": "parser.add_argument(\"--epochs\", type=int, default=settings.TRAIN_EPOCHS, help=\"Number of training epochs\")"
+      },
+      {
+        "file": "training/train.py",
+        "line": 112,
+        "token": "settings",
+        "text": "parser.add_argument(\"--learning-rate\", type=float, default=settings.LEARNING_RATE, help=\"Learning rate\")"
+      },
+      {
+        "file": "training/train.py",
+        "line": 113,
+        "token": "settings",
+        "text": "parser.add_argument(\"--max-length\", type=int, default=settings.MAX_SEQ_LENGTH, help=\"Max token length\")"
+      },
+      {
+        "file": "training/train.py",
+        "line": 114,
+        "token": "settings",
+        "text": "parser.add_argument(\"--test-split\", type=float, default=settings.TEST_SPLIT_RATIO, help=\"Validation split ratio\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 35
+}

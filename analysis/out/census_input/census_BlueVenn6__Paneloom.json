@@ -1,0 +1,317 @@
+{
+  "full_name": "BlueVenn6/Paneloom",
+  "commit_sha": "af0aafbf4e3909eaa423fc4666526965c7c83ba2",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 49,
+    "files_production": 38,
+    "files_test": 11,
+    "pct_production": 0.7755
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 49,
+    "py_loc": 14394,
+    "import_table": {
+      "backend": 101,
+      "pathlib": 31,
+      "json": 27,
+      "os": 15,
+      "sys": 14,
+      "fastapi": 13,
+      "re": 13,
+      "uuid": 12,
+      "time": 10,
+      "typing": 10,
+      "shutil": 9,
+      "threading": 9,
+      "api": 9,
+      "tempfile": 8,
+      "unittest": 8,
+      "base64": 7,
+      "ctypes": 7,
+      "datetime": 7,
+      "PIL": 7,
+      "csv": 6,
+      "zipfile": 6,
+      "urllib": 6,
+      "subprocess": 6,
+      "webview": 5,
+      "__future__": 5,
+      "io": 5,
+      "argparse": 5,
+      "concurrent": 4,
+      "desktop": 4,
+      "requests": 3,
+      "openpyxl": 3,
+      "docx": 3,
+      "hashlib": 3,
+      "socket": 3,
+      "mimetypes": 2,
+      "html": 2,
+      "pypdf": 2,
+      "functools": 2,
+      "collections": 2,
+      "System": 2,
+      "packaging": 2,
+      "http": 2,
+      "pydantic": 1,
+      "math": 1,
+      "uvicorn": 1,
+      "importlib": 1,
+      "acceptance_active_shutdown": 1
+    },
+    "hits": [
+      {
+        "file": "backend/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "from backend.app.routes import exports, generation, imports, projects, schedule, settings, shots  # noqa: E402"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 43,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 72,
+        "token": "include_router",
+        "text": "app.include_router(projects.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 73,
+        "token": "include_router",
+        "text": "app.include_router(shots.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 74,
+        "token": "include_router",
+        "text": "app.include_router(generation.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(settings.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "app.include_router(exports.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 77,
+        "token": "include_router",
+        "text": "app.include_router(schedule.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 78,
+        "token": "include_router",
+        "text": "app.include_router(imports.router)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 37,
+        "token": "settings",
+        "text": "LEGACY_SETTINGS_PATH = DB_DIR / \"settings.json\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 38,
+        "token": "settings",
+        "text": "DEFAULT_SETTINGS_PATH = APP_CONFIG_DIR / \"settings.json\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 76,
+        "token": "settings",
+        "text": "def _read_settings_file() -> dict[str, Any]:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 91,
+        "token": "settings",
+        "text": "raise ValueError(\"Local settings JSON is invalid; it was not overwritten.\") from exc"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 108,
+        "token": "settings",
+        "text": "_write_settings_file(normalize_settings(data))"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 110,
+        "token": "settings",
+        "text": "_replace_legacy_settings_with_migration_marker()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 114,
+        "token": "settings",
+        "text": "def _settings_for_storage(settings: dict[str, Any]) -> dict[str, Any]:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 117,
+        "token": "settings",
+        "text": "for key, value in settings.items()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 121,
+        "token": "settings",
+        "text": "if settings.get(\"api_key\"):"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 122,
+        "token": "settings",
+        "text": "stored[\"api_key_encrypted\"] = protect_secret(str(settings[\"api_key\"]))"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 123,
+        "token": "settings",
+        "text": "if settings.get(\"text_api_key\"):"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 124,
+        "token": "settings",
+        "text": "stored[\"text_api_key_encrypted\"] = protect_secret(str(settings[\"text_api_key\"]))"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 128,
+        "token": "settings",
+        "text": "def _write_settings_file(settings: dict[str, Any]) -> None:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 132,
+        "token": "settings",
+        "text": "json.dumps(_settings_for_storage(settings), ensure_ascii=False, indent=2),"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 140,
+        "token": "settings",
+        "text": "def _replace_legacy_settings_with_migration_marker() -> None:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 144,
+        "token": "settings",
+        "text": "\"settings_location\": \"%LOCALAPPDATA%/Paneloom/config/settings.json\","
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 153,
+        "token": "settings",
+        "text": "def _settings_has_saved_credentials(settings: dict[str, Any]) -> bool:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 154,
+        "token": "settings",
+        "text": "return bool(settings.get(\"api_key\") or settings.get(\"base_url\"))"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 157,
+        "token": "settings",
+        "text": "def get_env_settings() -> dict[str, Any]:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 177,
+        "token": "settings",
+        "text": "def normalize_settings(settings: dict[str, Any]) -> dict[str, Any]:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 178,
+        "token": "settings",
+        "text": "provider_type = settings.get(\"provider_type\") or \"custom\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 182,
+        "token": "settings",
+        "text": "base_url = (settings.get(\"base_url\") or \"\").strip()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 185,
+        "token": "settings",
+        "text": "image_result_mode = settings.get(\"image_result_mode\") or DEFAULT_IMAGE_RESULT_MODE"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 188,
+        "token": "settings",
+        "text": "text_provider = settings.get(\"text_provider\") or \"gpt\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 191,
+        "token": "settings",
+        "text": "text_provider_mode = settings.get(\"text_provider_mode\") or \"native\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 194,
+        "token": "settings",
+        "text": "text_base_url = (settings.get(\"text_base_url\") or \"\").strip()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 195,
+        "token": "settings",
+        "text": "text_model = settings.get(\"text_model\") or _default_text_model(text_provider)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 200,
+        "token": "settings",
+        "text": "\"api_key\": settings.get(\"api_key\") or \"\","
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 204,
+        "token": "settings",
+        "text": "\"text_api_key\": settings.get(\"text_api_key\") or settings.get(\"api_key\") or \"\","
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 206,
+        "token": "settings",
+        "text": "\"image_model\": settings.get(\"image_model\") or DEFAULT_IMAGE_MODEL,"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 207,
+        "token": "settings",
+        "text": "\"image_quality\": settings.get(\"image_quality\") or DEFAULT_IMAGE_QUALITY,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

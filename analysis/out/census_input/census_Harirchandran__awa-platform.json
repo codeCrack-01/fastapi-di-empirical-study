@@ -1,0 +1,344 @@
+{
+  "full_name": "Harirchandran/awa-platform",
+  "commit_sha": "df48a970f42d0da7984069b2137a1f4b723e22ea",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 158,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 158,
+  "coverage": {
+    "files_total": 452,
+    "files_production": 243,
+    "files_test": 209,
+    "pct_production": 0.5376
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 453,
+    "py_loc": 127012,
+    "import_table": {
+      "backend": 2326,
+      "uuid": 273,
+      "typing": 197,
+      "pytest": 187,
+      "json": 151,
+      "datetime": 148,
+      "unittest": 123,
+      "__future__": 107,
+      "fastapi": 107,
+      "pydantic": 71,
+      "asyncio": 67,
+      "re": 65,
+      "langchain_core": 50,
+      "types": 50,
+      "dataclasses": 38,
+      "os": 26,
+      "pathlib": 25,
+      "time": 22,
+      "asyncpg": 20,
+      "hashlib": 19,
+      "inspect": 18,
+      "copy": 16,
+      "httpx": 15,
+      "redis": 15,
+      "zoneinfo": 15,
+      "enum": 12,
+      "hmac": 11,
+      "sys": 9,
+      "ast": 9,
+      "contextlib": 8,
+      "logging": 8,
+      "math": 7,
+      "langchain_openai": 6,
+      "io": 6,
+      "urllib": 6,
+      "contextvars": 5,
+      "slowapi": 5,
+      "secrets": 5,
+      "decimal": 5,
+      "dateutil": 5,
+      "signal": 5,
+      "qrcode": 4,
+      "socket": 4,
+      "ipaddress": 4,
+      "openai": 3,
+      "abc": 3,
+      "razorpay": 3,
+      "difflib": 3,
+      "collections": 2,
+      "threading": 2,
+      "starlette": 2,
+      "base64": 2,
+      "html": 2,
+      "pypdf": 2,
+      "PIL": 2,
+      "unicodedata": 2,
+      "importlib": 2,
+      "dotenv": 2,
+      "google.generativeai": 1,
+      "string": 1,
+      "argparse": 1,
+      "getpass": 1,
+      "pydantic_settings": 1,
+      "http": 1,
+      "the": 1,
+      "operator": 1,
+      "langgraph": 1,
+      "langchain_groq": 1,
+      "pkgutil": 1,
+      "random": 1,
+      "jwt": 1,
+      "bcrypt": 1,
+      "cryptography": 1,
+      "reportlab": 1
+    },
+    "hits": [
+      {
+        "file": "backend/ai/client.py",
+        "line": 122,
+        "token": "settings",
+        "text": "from backend.core.config import settings"
+      },
+      {
+        "file": "backend/ai/client.py",
+        "line": 123,
+        "token": "settings",
+        "text": "self.provider = LLMFactory.create_provider(settings.ROUTING_LLM_PROVIDER)"
+      },
+      {
+        "file": "backend/ai/client.py",
+        "line": 124,
+        "token": "get_provider",
+        "text": "logger.info(f\"AI Client Initialized with Routing Provider: {self.provider.get_provider_name()}\")"
+      },
+      {
+        "file": "backend/ai/factory.py",
+        "line": 17,
+        "token": "get_provider",
+        "text": "def get_provider_name(self) -> str:"
+      },
+      {
+        "file": "backend/ai/factory.py",
+        "line": 18,
+        "token": "get_provider",
+        "text": "return self.inner.get_provider_name()"
+      },
+      {
+        "file": "backend/ai/factory.py",
+        "line": 42,
+        "token": "settings",
+        "text": "from backend.core.config import settings"
+      },
+      {
+        "file": "backend/ai/factory.py",
+        "line": 45,
+        "token": "get_provider",
+        "text": "provider_name = self.get_provider_name()"
+      },
+      {
+        "file": "backend/ai/factory.py",
+        "line": 61,
+        "token": "settings",
+        "text": "max_wait_ms=settings.PROVIDER_RATE_LIMIT_MAX_WAIT_MS,"
+      },
+      {
+        "file": "backend/ai/rag_service.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from backend.core.config import settings"
+      },
+      {
+        "file": "backend/ai/rag_service.py",
+        "line": 52,
+        "token": "settings",
+        "text": "if (settings.AGENT_LLM_PROVIDER or \"\").strip().lower() == \"ollama\" or (settings.ROUTING_LLM_PROVIDER or \"\").strip().lower() == \"ollama\":"
+      },
+      {
+        "file": "backend/ai/rag_service.py",
+        "line": 54,
+        "token": "settings",
+        "text": "api_key = (settings.OPENAI_API_KEY or \"\").strip()"
+      },
+      {
+        "file": "backend/ai/rag_service.py",
+        "line": 62,
+        "token": "settings",
+        "text": "model=getattr(settings, \"OPENAI_EMBEDDING_MODEL\", \"text-embedding-3-small\"),"
+      },
+      {
+        "file": "backend/ai/gateway/builder.py",
+        "line": 14,
+        "token": "get_config",
+        "text": "get_configured_llm_telemetry_recorder,"
+      },
+      {
+        "file": "backend/ai/gateway/builder.py",
+        "line": 27,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "backend/ai/gateway/builder.py",
+        "line": 35,
+        "token": "settings",
+        "text": "real_required = settings.ENV == \"production\" or settings.AWA_INTEGRATION_MODE == \"live\" or settings.AWA_REAL_PROVIDER_REQUIRED"
+      },
+      {
+        "file": "backend/ai/gateway/builder.py",
+        "line": 40,
+        "token": "settings",
+        "text": "for provider in settings.llm_gateway_fallback_order:"
+      },
+      {
+        "file": "backend/ai/gateway/builder.py",
+        "line": 43,
+        "token": "settings",
+        "text": "resolved = resolve_provider_config(settings, provider)"
+      },
+      {
+        "file": "backend/ai/gateway/builder.py",
+        "line": 46,
+        "token": "settings",
+        "text": "api_key=provider_api_key(settings, provider),"
+      },
+      {
+        "file": "backend/ai/gateway/builder.py",
+        "line": 53,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "backend/ai/gateway/builder.py",
+        "line": 58,
+        "token": "get_config",
+        "text": "effective_recorder = recorder or get_configured_llm_telemetry_recorder(settings)"
+      },
+      {
+        "file": "backend/ai/gateway/builder.py",
+        "line": 60,
+        "token": "settings",
+        "text": "build_gateway_registry(settings, adapter_overrides=adapter_overrides),"
+      },
+      {
+        "file": "backend/ai/gateway/builder.py",
+        "line": 61,
+        "token": "settings",
+        "text": "provider_order=settings.llm_gateway_fallback_order,"
+      },
+      {
+        "file": "backend/ai/gateway/builder.py",
+        "line": 63,
+        "token": "settings",
+        "text": "telemetry_enabled=settings.LLM_TELEMETRY_ENABLED,"
+      },
+      {
+        "file": "backend/ai/gateway/builder.py",
+        "line": 64,
+        "token": "settings",
+        "text": "telemetry_sample_rate=settings.LLM_TELEMETRY_SAMPLE_RATE,"
+      },
+      {
+        "file": "backend/ai/gateway/builder.py",
+        "line": 65,
+        "token": "settings",
+        "text": "telemetry_include_usage=settings.LLM_TELEMETRY_INCLUDE_USAGE,"
+      },
+      {
+        "file": "backend/ai/gateway/builder.py",
+        "line": 66,
+        "token": "settings",
+        "text": "telemetry_correlation_key=settings.LLM_TELEMETRY_CORRELATION_KEY,"
+      },
+      {
+        "file": "backend/ai/gateway/configuration.py",
+        "line": 37,
+        "token": "settings",
+        "text": "def resolve_provider_config(settings: Settings, provider: str) -> ResolvedProviderConfig:"
+      },
+      {
+        "file": "backend/ai/gateway/configuration.py",
+        "line": 42,
+        "token": "settings",
+        "text": "gateway_model = str(getattr(settings, f\"LLM_GATEWAY_{name.upper()}_MODEL\", \"\") or \"\").strip()"
+      },
+      {
+        "file": "backend/ai/gateway/configuration.py",
+        "line": 45,
+        "token": "settings",
+        "text": "agent_model = str(settings.AGENT_LLM_MODEL or \"\").strip()"
+      },
+      {
+        "file": "backend/ai/gateway/configuration.py",
+        "line": 47,
+        "token": "settings",
+        "text": "legacy_model = str(getattr(settings, legacy_field, \"\") or \"\").strip()"
+      },
+      {
+        "file": "backend/ai/gateway/configuration.py",
+        "line": 54,
+        "token": "settings",
+        "text": "key = getattr(settings, f\"{name.upper()}_API_KEY\", None)"
+      },
+      {
+        "file": "backend/ai/gateway/configuration.py",
+        "line": 68,
+        "token": "settings",
+        "text": "def provider_api_key(settings: Settings, provider: str) -> str | None:"
+      },
+      {
+        "file": "backend/ai/gateway/configuration.py",
+        "line": 70,
+        "token": "settings",
+        "text": "value = getattr(settings, f\"{provider.upper()}_API_KEY\", None)"
+      },
+      {
+        "file": "backend/ai/gateway/runtime.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from backend.core.config import settings"
+      },
+      {
+        "file": "backend/ai/gateway/runtime.py",
+        "line": 20,
+        "token": "settings",
+        "text": "_gateway = build_llm_gateway(settings)"
+      },
+      {
+        "file": "backend/ai/gateway/telemetry.py",
+        "line": 356,
+        "token": "get_config",
+        "text": "def get_configured_llm_telemetry_recorder(settings) -> LLMGatewayTelemetryRecorder:"
+      },
+      {
+        "file": "backend/ai/gateway/telemetry.py",
+        "line": 363,
+        "token": "settings",
+        "text": "if settings.LLM_TELEMETRY_ENABLED"
+      },
+      {
+        "file": "backend/ai/gateway/telemetry.py",
+        "line": 375,
+        "token": "settings",
+        "text": "def emit_configured_event(event: LLMTelemetryEvent, settings) -> None:"
+      },
+      {
+        "file": "backend/ai/gateway/telemetry.py",
+        "line": 377,
+        "token": "settings",
+        "text": "if not settings.LLM_TELEMETRY_ENABLED:"
+      },
+      {
+        "file": "backend/ai/gateway/telemetry.py",
+        "line": 380,
+        "token": "settings",
+        "text": "if not deterministic_sample(sampling_id, settings.LLM_TELEMETRY_SAMPLE_RATE):"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

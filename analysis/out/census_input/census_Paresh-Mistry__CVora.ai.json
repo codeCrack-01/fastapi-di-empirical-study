@@ -1,0 +1,296 @@
+{
+  "full_name": "Paresh-Mistry/CVora.ai",
+  "commit_sha": "8870c37fb1ddbf5d60209ddba0345283eef71672",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 12,
+    "security_total": 0,
+    "annotated_depends_total": 15,
+    "yield_dep_total": 1
+  },
+  "depends_total": 12,
+  "coverage": {
+    "files_total": 34,
+    "files_production": 34,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 34,
+    "py_loc": 2091,
+    "import_table": {
+      "app": 61,
+      "sqlalchemy": 43,
+      "typing": 23,
+      "fastapi": 14,
+      "alembic": 11,
+      "datetime": 6,
+      "uuid": 4,
+      "pydantic": 3,
+      "asyncio": 2,
+      "json": 2,
+      "cloudinary": 2,
+      "logging": 1,
+      "contextlib": 1,
+      "prometheus_fastapi_instrumentator": 1,
+      "prometheus_client": 1,
+      "pydantic_settings": 1,
+      "os": 1,
+      "sys": 1,
+      "pathlib": 1,
+      "loguru": 1,
+      "jwt": 1,
+      "pwdlib": 1,
+      "redis": 1,
+      "__future__": 1,
+      "google.": 1,
+      "supabase": 1
+    },
+    "hits": [
+      {
+        "file": "server/alembic/env.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "server/alembic/env.py",
+        "line": 32,
+        "token": "settings",
+        "text": "sync_url = settings.DATABASE_URL.replace(\"+asyncpg\", \"\")  # falls back to psycopg2"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from .core.security import settings"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "title=settings.APP_NAME,"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 28,
+        "token": "add_middleware",
+        "text": "app.add_middleware(GZipMiddleware, minimum_size=1000)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 29,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "allow_origins=settings.ALLOWED_ORIGINS,"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "server/app/api/v1/router.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router)"
+      },
+      {
+        "file": "server/app/api/v1/router.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "api_router.include_router(resume.router)"
+      },
+      {
+        "file": "server/app/api/v1/router.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "api_router.include_router(ai.router)"
+      },
+      {
+        "file": "server/app/api/v1/router.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "api_router.include_router(templates.router)"
+      },
+      {
+        "file": "server/app/api/v1/router.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "api_router.include_router(user.router)"
+      },
+      {
+        "file": "server/app/api/v1/endpoints/auth.py",
+        "line": 26,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "server/app/api/v1/endpoints/auth.py",
+        "line": 51,
+        "token": "settings",
+        "text": "logger.info(f\"Cloudinary config: {settings.CLOUDINARY_CLOUD_NAME}, {settings.CLOUDINARY_API_KEY}, {settings.CLOUDINARY_API_SECRET}\")"
+      },
+      {
+        "file": "server/app/api/v1/endpoints/auth.py",
+        "line": 125,
+        "token": "settings",
+        "text": "ttl = settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60"
+      },
+      {
+        "file": "server/app/core/cloudinary_config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "server/app/core/cloudinary_config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "cloud_name=settings.CLOUDINARY_CLOUD_NAME,"
+      },
+      {
+        "file": "server/app/core/cloudinary_config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "api_key=settings.CLOUDINARY_API_KEY,"
+      },
+      {
+        "file": "server/app/core/cloudinary_config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "api_secret=settings.CLOUDINARY_API_SECRET,"
+      },
+      {
+        "file": "server/app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "server/app/core/config.py",
+        "line": 37,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "server/app/core/security.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "server/app/core/security.py",
+        "line": 19,
+        "token": "settings",
+        "text": "expire = datetime.now(timezone.utc) + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "server/app/core/security.py",
+        "line": 22,
+        "token": "settings",
+        "text": "settings.SECRET_KEY,"
+      },
+      {
+        "file": "server/app/core/security.py",
+        "line": 23,
+        "token": "settings",
+        "text": "algorithm=settings.ALGORITHM,"
+      },
+      {
+        "file": "server/app/core/security.py",
+        "line": 28,
+        "token": "settings",
+        "text": "expire = datetime.now(timezone.utc) + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)"
+      },
+      {
+        "file": "server/app/core/security.py",
+        "line": 31,
+        "token": "settings",
+        "text": "settings.SECRET_KEY,"
+      },
+      {
+        "file": "server/app/core/security.py",
+        "line": 32,
+        "token": "settings",
+        "text": "algorithm=settings.ALGORITHM,"
+      },
+      {
+        "file": "server/app/core/security.py",
+        "line": 38,
+        "token": "settings",
+        "text": "return jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])"
+      },
+      {
+        "file": "server/app/db/redis_client.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "server/app/db/redis_client.py",
+        "line": 9,
+        "token": "settings",
+        "text": "_redis = await aioredis.from_url(settings.REDIS_URL, decode_responses=True)"
+      },
+      {
+        "file": "server/app/db/session.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "server/app/db/session.py",
+        "line": 6,
+        "token": "settings",
+        "text": "logger.info(settings.DATABASE_URL)"
+      },
+      {
+        "file": "server/app/db/session.py",
+        "line": 9,
+        "token": "settings",
+        "text": "settings.DATABASE_URL,"
+      },
+      {
+        "file": "server/app/db/session.py",
+        "line": 10,
+        "token": "settings",
+        "text": "echo=settings.DEBUG,"
+      },
+      {
+        "file": "server/app/services/ai_services.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "server/app/services/ai_services.py",
+        "line": 7,
+        "token": "settings",
+        "text": "client = genai.Client(api_key=settings.GEMINI_API_KEY)"
+      },
+      {
+        "file": "server/app/services/ai_services.py",
+        "line": 58,
+        "token": "settings",
+        "text": "settings.GEMINI_MODEL_PREMIUM"
+      },
+      {
+        "file": "server/app/services/ai_services.py",
+        "line": 60,
+        "token": "settings",
+        "text": "else settings.GEMINI_MODEL"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

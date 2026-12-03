@@ -1,0 +1,323 @@
+{
+  "full_name": "inDivyanshu/ai_automation_platform",
+  "commit_sha": "d6910534063c2a16232257d88546e1b4c23248c7",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 376,
+    "files_production": 234,
+    "files_test": 142,
+    "pct_production": 0.6223
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 385,
+    "py_loc": 31679,
+    "import_table": {
+      "aios": 1034,
+      "__future__": 262,
+      "typing": 116,
+      "pathlib": 97,
+      "pytest": 91,
+      "asyncio": 42,
+      "logging": 42,
+      "datetime": 42,
+      "pydantic": 42,
+      "collections": 28,
+      "unittest": 27,
+      "httpx": 19,
+      "json": 15,
+      "enum": 13,
+      "fastapi": 12,
+      "respx": 12,
+      "hashlib": 7,
+      "packaging": 7,
+      "yaml": 6,
+      "uuid": 6,
+      "os": 5,
+      "types": 5,
+      "sys": 4,
+      "inspect": 4,
+      "contextlib": 4,
+      "re": 4,
+      "importlib": 4,
+      "base64": 4,
+      "starlette": 4,
+      "tests": 4,
+      "shutil": 3,
+      "time": 3,
+      "math": 3,
+      "watchdog": 3,
+      "typer": 3,
+      "tarfile": 2,
+      "asyncssh": 2,
+      "signal": 2,
+      "rich": 2,
+      "pydantic_settings": 1,
+      "pythonjsonlogger": 1,
+      "io": 1,
+      "tempfile": 1,
+      "copy": 1,
+      "platform": 1,
+      "string": 1,
+      "dataclasses": 1,
+      "abc": 1,
+      "email": 1,
+      "sqlite3": 1,
+      "psutil": 1,
+      "threading": 1,
+      "uvicorn": 1
+    },
+    "hits": [
+      {
+        "file": "examples/bootstrap_example.py",
+        "line": 11,
+        "token": "settings",
+        "text": "settings = container.resolve(AiosSettings)"
+      },
+      {
+        "file": "examples/bootstrap_example.py",
+        "line": 13,
+        "token": "settings",
+        "text": "print(f\"Project: {settings.project_name}\")"
+      },
+      {
+        "file": "examples/plugin_example.py",
+        "line": 15,
+        "token": "settings",
+        "text": "settings = AiosSettings("
+      },
+      {
+        "file": "examples/plugin_example.py",
+        "line": 20,
+        "token": "settings",
+        "text": "container = bootstrap(settings)"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 124,
+        "token": "settings",
+        "text": "def bootstrap(settings: AiosSettings | None = None) -> DIContainer:  # noqa: PLR0915"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 128,
+        "token": "settings",
+        "text": "settings: Optional pre-built settings. When omitted, settings are"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 134,
+        "token": "Container(",
+        "text": "container = DIContainer()"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 136,
+        "token": "settings",
+        "text": "if settings is None:"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 137,
+        "token": "settings",
+        "text": "settings = AiosSettings()"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 139,
+        "token": "settings",
+        "text": "LoggingConfigurator.configure(settings.log_level, json_format=settings.log_json)"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 141,
+        "token": "settings",
+        "text": "config_loader = ConfigLoader(settings)"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 146,
+        "token": "settings",
+        "text": "sources = [FileSystemPluginSource([settings.plugin_dir])]"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 155,
+        "token": "settings",
+        "text": "context_manager = ContextManager(settings.data_dir / \"contexts\" / \"context-state.json\")"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 161,
+        "token": "settings",
+        "text": "workspace_loader = WorkspaceLoader(settings.workspace_dir)"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 163,
+        "token": "settings",
+        "text": "settings.profile_dir,"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 168,
+        "token": "settings",
+        "text": "settings.data_dir,"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 180,
+        "token": "settings",
+        "text": "mcp_sources: list[McpSource] = [ConfigMcpSource(config_loader), FileMcpSource(settings.mcp_dir)]"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 193,
+        "token": "settings",
+        "text": "docker_search_paths = [settings.data_dir / \"docker\"]"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 199,
+        "token": "settings",
+        "text": "knowledge_manager = _build_knowledge_manager(config_loader, settings, context_manager)"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 200,
+        "token": "settings",
+        "text": "knowledge_graph_store = KnowledgeGraphStore(context_manager, settings.data_dir / \"knowledge\")"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 204,
+        "token": "settings",
+        "text": "settings.data_dir / \"knowledge\","
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 206,
+        "token": "settings",
+        "text": "prompt_library = PromptLibrary(context_manager, settings.data_dir / \"knowledge\")"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 271,
+        "token": "settings",
+        "text": "lambda: LocalFileStorageProvider(settings.data_dir),"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 292,
+        "token": "settings",
+        "text": "container.register_instance(AiosSettings, settings)"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 339,
+        "token": "settings",
+        "text": "log_store.install(level=logging.getLevelName(settings.log_level.upper()))"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 342,
+        "token": "settings",
+        "text": "backup_service = BackupService(settings)"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 441,
+        "token": "settings",
+        "text": "settings: AiosSettings,"
+      },
+      {
+        "file": "src/aios/bootstrap.py",
+        "line": 447,
+        "token": "settings",
+        "text": "data_dir = Path(knowledge_config.get(\"data_dir\") or settings.data_dir / \"knowledge\")"
+      },
+      {
+        "file": "src/aios/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings with environment variable support.\"\"\""
+      },
+      {
+        "file": "src/aios/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/aios/config.py",
+        "line": 9,
+        "token": "settings",
+        "text": "\"\"\"Pydantic settings loaded from environment and optional `.env` file.\"\"\""
+      },
+      {
+        "file": "src/aios/config.py",
+        "line": 30,
+        "token": "settings",
+        "text": "# Security settings"
+      },
+      {
+        "file": "src/aios/application/backup_service.py",
+        "line": 38,
+        "token": "settings",
+        "text": "def __init__(self, settings: AiosSettings) -> None:"
+      },
+      {
+        "file": "src/aios/application/backup_service.py",
+        "line": 39,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "src/aios/application/backup_service.py",
+        "line": 57,
+        "token": "settings",
+        "text": "(\"data\", self._settings.data_dir),"
+      },
+      {
+        "file": "src/aios/application/backup_service.py",
+        "line": 58,
+        "token": "settings",
+        "text": "(\"profiles\", self._settings.profile_dir),"
+      },
+      {
+        "file": "src/aios/application/backup_service.py",
+        "line": 59,
+        "token": "settings",
+        "text": "(\"workspaces\", self._settings.workspace_dir),"
+      },
+      {
+        "file": "src/aios/application/backup_service.py",
+        "line": 64,
+        "token": "settings",
+        "text": "config_path = self._settings.config_file"
+      },
+      {
+        "file": "src/aios/application/backup_service.py",
+        "line": 79,
+        "token": "settings",
+        "text": "project_name=self._settings.project_name,"
+      },
+      {
+        "file": "src/aios/application/backup_service.py",
+        "line": 131,
+        "token": "settings",
+        "text": "(\"data\", self._settings.data_dir),"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

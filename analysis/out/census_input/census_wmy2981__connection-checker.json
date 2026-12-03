@@ -1,0 +1,310 @@
+{
+  "full_name": "wmy2981/connection-checker",
+  "commit_sha": "2ee673ace5e0c6bf55a0dca8e7abd0e9e4c3f3d8",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 11,
+    "security_total": 0,
+    "annotated_depends_total": 4,
+    "yield_dep_total": 0
+  },
+  "depends_total": 11,
+  "coverage": {
+    "files_total": 44,
+    "files_production": 31,
+    "files_test": 13,
+    "pct_production": 0.7045
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 44,
+    "py_loc": 7449,
+    "import_table": {
+      "app": 122,
+      "logging": 29,
+      "fastapi": 25,
+      "datetime": 18,
+      "pathlib": 13,
+      "asyncio": 13,
+      "typing": 7,
+      "json": 7,
+      "re": 5,
+      "time": 5,
+      "pytest": 5,
+      "base64": 4,
+      "struct": 4,
+      "httpx": 4,
+      "pydantic": 4,
+      "secrets": 3,
+      "io": 3,
+      "os": 3,
+      "ping3": 3,
+      "threading": 3,
+      "argon2": 2,
+      "zipfile": 2,
+      "importlib": 2,
+      "minio": 2,
+      "urllib": 2,
+      "socket": 2,
+      "jwt": 1,
+      "pydantic_settings": 1,
+      "xml": 1,
+      "sys": 1,
+      "contextlib": 1,
+      "uuid": 1,
+      "collections": 1,
+      "fnmatch": 1,
+      "tempfile": 1,
+      "csv": 1,
+      "abc": 1,
+      "dataclasses": 1,
+      "http": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/auth.py",
+        "line": 23,
+        "token": "settings",
+        "text": "def __init__(self, secrets_store: SecretsStore, settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 25,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 28,
+        "token": "settings",
+        "text": "self.auth_enabled = bool(settings.access_code)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 33,
+        "token": "settings",
+        "text": "if self.settings.jwt_secret:"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 34,
+        "token": "settings",
+        "text": "self.secrets.jwt_secret = self.settings.jwt_secret"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 38,
+        "token": "settings",
+        "text": "code = self.settings.access_code"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 68,
+        "token": "settings",
+        "text": "\"exp\": int((now + timedelta(minutes=self.settings.jwt_expire_minutes)).timestamp()),"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 83,
+        "token": "settings",
+        "text": "max_age=self.settings.jwt_expire_minutes * 60,"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 85,
+        "token": "settings",
+        "text": "secure=self.settings.cookie_secure,"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 95,
+        "token": "app.state",
+        "text": "return request.app.state.security"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 114,
+        "token": "app.state",
+        "text": "api_token = request.app.state.secrets_store.api_token"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 37,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/data_transfer.py",
+        "line": 95,
+        "token": "settings",
+        "text": "request, zip_path: Path, *, records: bool, targets: bool, settings: bool"
+      },
+      {
+        "file": "backend/app/data_transfer.py",
+        "line": 97,
+        "token": "settings",
+        "text": "\"\"\"执行导入（zip 已通过校验）。records/targets/settings 至少一项为 True。"
+      },
+      {
+        "file": "backend/app/data_transfer.py",
+        "line": 99,
+        "token": "settings",
+        "text": "返回统计 {\"records\": int, \"targets\": int, \"settings\": bool}。"
+      },
+      {
+        "file": "backend/app/data_transfer.py",
+        "line": 102,
+        "token": "app.state",
+        "text": "store = request.app.state.config_store"
+      },
+      {
+        "file": "backend/app/data_transfer.py",
+        "line": 103,
+        "token": "app.state",
+        "text": "result_store = request.app.state.result_store"
+      },
+      {
+        "file": "backend/app/data_transfer.py",
+        "line": 104,
+        "token": "settings",
+        "text": "stats = {\"records\": 0, \"targets\": 0, \"settings\": False}"
+      },
+      {
+        "file": "backend/app/data_transfer.py",
+        "line": 108,
+        "token": "settings",
+        "text": "if (targets or settings) and \"config.json\" in names:"
+      },
+      {
+        "file": "backend/app/data_transfer.py",
+        "line": 134,
+        "token": "settings",
+        "text": "if settings and \"config.json\" in names:"
+      },
+      {
+        "file": "backend/app/data_transfer.py",
+        "line": 136,
+        "token": "settings",
+        "text": "AppSettings, await store.get_app_settings(), zip_cfg.get(\"app\", {})"
+      },
+      {
+        "file": "backend/app/data_transfer.py",
+        "line": 144,
+        "token": "app.state",
+        "text": "secrets = request.app.state.secrets_store"
+      },
+      {
+        "file": "backend/app/data_transfer.py",
+        "line": 149,
+        "token": "settings",
+        "text": "\"S3 enabled in imported settings but credentials missing; s3 disabled\""
+      },
+      {
+        "file": "backend/app/data_transfer.py",
+        "line": 151,
+        "token": "settings",
+        "text": "await store.update_app_settings(app)"
+      },
+      {
+        "file": "backend/app/data_transfer.py",
+        "line": 157,
+        "token": "settings",
+        "text": "stats[\"settings\"] = True"
+      },
+      {
+        "file": "backend/app/log_cleaner.py",
+        "line": 27,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "backend/app/log_cleaner.py",
+        "line": 31,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "backend/app/log_cleaner.py",
+        "line": 63,
+        "token": "settings",
+        "text": "app_cfg = await self.config_store.get_app_settings()"
+      },
+      {
+        "file": "backend/app/log_cleaner.py",
+        "line": 68,
+        "token": "settings",
+        "text": "log_dir = self.settings.data_dir / \"logs\""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 26,
+        "token": "app.state",
+        "text": "cfg: Settings = app.state.settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "app_cfg = await config_store.get_app_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 76,
+        "token": "app.state",
+        "text": "app.state.config_store = config_store"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 77,
+        "token": "app.state",
+        "text": "app.state.result_store = result_store"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 78,
+        "token": "app.state",
+        "text": "app.state.secrets_store = secrets_store"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 79,
+        "token": "app.state",
+        "text": "app.state.security = security"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 80,
+        "token": "app.state",
+        "text": "app.state.notifier = notifier"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 81,
+        "token": "app.state",
+        "text": "app.state.scheduler = scheduler"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 96,
+        "token": "settings",
+        "text": "def create_app(settings: Settings) -> FastAPI:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 102,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

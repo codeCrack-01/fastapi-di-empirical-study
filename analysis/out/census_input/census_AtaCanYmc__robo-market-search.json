@@ -1,0 +1,309 @@
+{
+  "full_name": "AtaCanYmc/robo-market-search",
+  "commit_sha": "f7c506c162707a037f6d91d0399203741c420173",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 9,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 9,
+  "coverage": {
+    "files_total": 108,
+    "files_production": 97,
+    "files_test": 11,
+    "pct_production": 0.8981
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 108,
+    "py_loc": 6238,
+    "import_table": {
+      "robo_market_search": 68,
+      "robo_market_agent": 63,
+      "robo_market_api": 55,
+      "typing": 42,
+      "robo_market_service": 18,
+      "fastapi": 16,
+      "sys": 12,
+      "pydantic": 12,
+      "pathlib": 11,
+      "logging": 11,
+      "rich": 10,
+      "__future__": 9,
+      "time": 7,
+      "asyncio": 6,
+      "mcp": 5,
+      "json": 5,
+      "curl_cffi": 5,
+      "openai": 4,
+      "aiogram": 4,
+      "re": 4,
+      "typer": 3,
+      "abc": 3,
+      "starlette": 3,
+      "demo": 2,
+      "os": 2,
+      "enum": 2,
+      "difflib": 2,
+      "anthropic": 2,
+      "google.": 2,
+      "google.genai": 2,
+      "groq": 2,
+      "ollama": 2,
+      "uuid": 2,
+      "sqlite3": 2,
+      "dataclasses": 2,
+      "pytest": 2,
+      "unittest": 2,
+      "main": 1,
+      "uvicorn": 1,
+      "pydantic_settings": 1,
+      "argparse": 1,
+      "csv": 1,
+      "anyio": 1,
+      "urllib": 1,
+      "concurrent": 1
+    },
+    "hits": [
+      {
+        "file": "robo_market_agent/cli.py",
+        "line": 79,
+        "token": "get_provider",
+        "text": "def _get_provider(provider_name: str, api_key: str, model_name: Optional[str]):"
+      },
+      {
+        "file": "robo_market_agent/cli.py",
+        "line": 195,
+        "token": "get_provider",
+        "text": "llm_provider = _get_provider(selected_provider, api_key, model)"
+      },
+      {
+        "file": "robo_market_api/app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from robo_market_api.app.core.config import settings"
+      },
+      {
+        "file": "robo_market_api/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "title=settings.API_TITLE,"
+      },
+      {
+        "file": "robo_market_api/app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "description=settings.API_DESCRIPTION,"
+      },
+      {
+        "file": "robo_market_api/app/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "version=settings.API_VERSION,"
+      },
+      {
+        "file": "robo_market_api/app/main.py",
+        "line": 32,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "robo_market_api/app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "allow_origins=settings.CORS_ORIGINS,"
+      },
+      {
+        "file": "robo_market_api/app/main.py",
+        "line": 41,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestLoggingMiddleware)"
+      },
+      {
+        "file": "robo_market_api/app/main.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "app.include_router(root_health_router)"
+      },
+      {
+        "file": "robo_market_api/app/main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "robo_market_api/app/main.py",
+        "line": 67,
+        "token": "settings",
+        "text": "host=settings.HOST,"
+      },
+      {
+        "file": "robo_market_api/app/main.py",
+        "line": 68,
+        "token": "settings",
+        "text": "port=settings.PORT,"
+      },
+      {
+        "file": "robo_market_api/app/main.py",
+        "line": 69,
+        "token": "settings",
+        "text": "reload=settings.DEBUG,"
+      },
+      {
+        "file": "robo_market_api/app/main.py",
+        "line": 70,
+        "token": "settings",
+        "text": "log_level=settings.LOG_LEVEL.lower(),"
+      },
+      {
+        "file": "robo_market_api/app/api/router.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from robo_market_api.app.core.config import settings"
+      },
+      {
+        "file": "robo_market_api/app/api/router.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "api_router.include_router(v1_router, prefix=settings.API_V1_PREFIX)"
+      },
+      {
+        "file": "robo_market_api/app/api/v1/__init__.py",
+        "line": 14,
+        "token": "include_router",
+        "text": "v1_router.include_router(health_router)"
+      },
+      {
+        "file": "robo_market_api/app/api/v1/__init__.py",
+        "line": 15,
+        "token": "include_router",
+        "text": "v1_router.include_router(search_router)"
+      },
+      {
+        "file": "robo_market_api/app/api/v1/__init__.py",
+        "line": 16,
+        "token": "include_router",
+        "text": "v1_router.include_router(providers_router)"
+      },
+      {
+        "file": "robo_market_api/app/api/v1/__init__.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "v1_router.include_router(optimize_router)"
+      },
+      {
+        "file": "robo_market_api/app/api/v1/__init__.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "v1_router.include_router(agent_router)"
+      },
+      {
+        "file": "robo_market_api/app/api/v1/health.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from robo_market_api.app.core.config import settings"
+      },
+      {
+        "file": "robo_market_api/app/api/v1/health.py",
+        "line": 23,
+        "token": "settings",
+        "text": "return HealthResponse(status=\"ok\", version=settings.API_VERSION)"
+      },
+      {
+        "file": "robo_market_api/app/api/v1/providers.py",
+        "line": 28,
+        "token": "get_provider",
+        "text": "providers = service.get_providers()"
+      },
+      {
+        "file": "robo_market_api/app/api/v1/providers.py",
+        "line": 47,
+        "token": "get_provider",
+        "text": "valid_providers = [p.name for p in service.get_providers()]"
+      },
+      {
+        "file": "robo_market_api/app/core/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "robo_market_api/app/core/config.py",
+        "line": 10,
+        "token": "settings",
+        "text": "# Fallback if pydantic_settings is not installed directly"
+      },
+      {
+        "file": "robo_market_api/app/core/config.py",
+        "line": 18,
+        "token": "settings",
+        "text": "Application settings loaded from environment variables."
+      },
+      {
+        "file": "robo_market_api/app/core/config.py",
+        "line": 45,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "robo_market_api/app/core/logging.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from robo_market_api.app.core.config import settings"
+      },
+      {
+        "file": "robo_market_api/app/core/logging.py",
+        "line": 15,
+        "token": "settings",
+        "text": "log_level = getattr(logging, settings.LOG_LEVEL.upper(), logging.INFO)"
+      },
+      {
+        "file": "robo_market_api/app/dependencies/__init__.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "get_settings,"
+      },
+      {
+        "file": "robo_market_api/app/dependencies/__init__.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "__all__ = [\"get_agent_service\", \"get_search_service\", \"get_settings\"]"
+      },
+      {
+        "file": "robo_market_api/app/dependencies/services.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from robo_market_api.app.core.config import Settings, settings"
+      },
+      {
+        "file": "robo_market_api/app/dependencies/services.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "robo_market_api/app/dependencies/services.py",
+        "line": 16,
+        "token": "settings",
+        "text": "Dependency provider for application settings."
+      },
+      {
+        "file": "robo_market_api/app/dependencies/services.py",
+        "line": 18,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "robo_market_api/app/services/search_service.py",
+        "line": 107,
+        "token": "get_provider",
+        "text": "def get_providers(self) -> List[ProviderInfo]:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 39
+}

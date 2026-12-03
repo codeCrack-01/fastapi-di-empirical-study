@@ -1,0 +1,311 @@
+{
+  "full_name": "lucianoon/forgehand",
+  "commit_sha": "59f76883c30e0df051982fb7feaa6050fd31d0e4",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 8,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 8,
+  "coverage": {
+    "files_total": 67,
+    "files_production": 43,
+    "files_test": 24,
+    "pct_production": 0.6418
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 67,
+    "py_loc": 12771,
+    "import_table": {
+      "app": 172,
+      "__future__": 39,
+      "typing": 33,
+      "pytest": 16,
+      "pydantic": 15,
+      "asyncio": 14,
+      "json": 14,
+      "langgraph": 14,
+      "httpx": 12,
+      "os": 9,
+      "pathlib": 8,
+      "uuid": 8,
+      "fastapi": 8,
+      "datetime": 8,
+      "opentelemetry": 8,
+      "time": 7,
+      "contextlib": 6,
+      "dataclasses": 6,
+      "anthropic": 6,
+      "sys": 6,
+      "collections": 5,
+      "enum": 4,
+      "hashlib": 3,
+      "logging": 2,
+      "argparse": 2,
+      "base64": 2,
+      "hmac": 2,
+      "psycopg": 2,
+      "shlex": 2,
+      "signal": 1,
+      "secrets": 1,
+      "operator": 1,
+      "neo4j": 1,
+      "re": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "difflib": 1,
+      "random": 1,
+      "abc": 1,
+      "types": 1,
+      "subprocess": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "from app.infrastructure.settings import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 30,
+        "token": "app.state",
+        "text": "settings = app.state.settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "async with checkpointer_context(settings) as checkpointer:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "async with workflow_queue_context(settings) as job_queue:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "async with project_memory_context(settings) as memory:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "async with tracing_context(settings) as tracer:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 35,
+        "token": "app.state",
+        "text": "app.state.container = build_container("
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "run_workers=settings.run_embedded_workflow_workers,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 43,
+        "token": "app.state",
+        "text": "app.state.container.workflow_service.start_workers()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 47,
+        "token": "app.state",
+        "text": "await app.state.container.workflow_service.shutdown()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 51,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 53,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 54,
+        "token": "app.state",
+        "text": "app.state.http_metrics = HttpMetrics()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 66,
+        "token": "app.state",
+        "text": "app.state.http_metrics.record("
+      },
+      {
+        "file": "app/main.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "app.include_router(operations_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 77,
+        "token": "include_router",
+        "text": "app.include_router(workflows_router)"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.infrastructure.settings import get_settings"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 15,
+        "token": "settings",
+        "text": "async with checkpointer_context(settings) as checkpointer:"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 16,
+        "token": "settings",
+        "text": "async with workflow_queue_context(settings) as job_queue:"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 17,
+        "token": "settings",
+        "text": "async with project_memory_context(settings) as memory:"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 18,
+        "token": "settings",
+        "text": "async with tracing_context(settings) as tracer:"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 20,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.infrastructure.settings import Settings"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 36,
+        "token": "get_settings",
+        "text": "def get_settings_from_request(request: Request) -> Settings:"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 37,
+        "token": "app.state",
+        "text": "return cast(Settings, request.app.state.settings)"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 40,
+        "token": "get_container",
+        "text": "def get_container_from_request(request: Request) -> Container:"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 41,
+        "token": "app.state",
+        "text": "return cast(Container, request.app.state.container)"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 55,
+        "token": "get_container",
+        "text": "container = get_container_from_request(request)"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 73,
+        "token": "get_settings",
+        "text": "settings = get_settings_from_request(request)"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 76,
+        "token": "app.state",
+        "text": "container = getattr(request.app.state, \"container\", None)"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 89,
+        "token": "settings",
+        "text": "for configured_key, config in settings.api_keys.items():"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 91,
+        "token": "app.state",
+        "text": "container = getattr(request.app.state, \"container\", None)"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 105,
+        "token": "app.state",
+        "text": "container = getattr(request.app.state, \"container\", None)"
+      },
+      {
+        "file": "app/api/container.py",
+        "line": 28,
+        "token": "settings",
+        "text": "from app.infrastructure.settings import Settings"
+      },
+      {
+        "file": "app/api/container.py",
+        "line": 44,
+        "token": "settings",
+        "text": "async def checkpointer_context(settings: Settings) -> AsyncGenerator[Any, None]:"
+      },
+      {
+        "file": "app/api/container.py",
+        "line": 48,
+        "token": "settings",
+        "text": "if settings.checkpointer_backend == \"postgres\":"
+      },
+      {
+        "file": "app/api/container.py",
+        "line": 53,
+        "token": "settings",
+        "text": "settings.database_url, serde=build_serde()"
+      },
+      {
+        "file": "app/api/container.py",
+        "line": 71,
+        "token": "settings",
+        "text": "settings: Settings,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

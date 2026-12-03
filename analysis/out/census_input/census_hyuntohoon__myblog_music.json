@@ -1,0 +1,300 @@
+{
+  "full_name": "hyuntohoon/myblog_music",
+  "commit_sha": "0ca8444678b0e5ee1284001fa60b506ac2aa70b6",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 14,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 14,
+  "coverage": {
+    "files_total": 51,
+    "files_production": 35,
+    "files_test": 16,
+    "pct_production": 0.6863
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 51,
+    "py_loc": 6621,
+    "import_table": {
+      "app": 157,
+      "sqlalchemy": 32,
+      "datetime": 29,
+      "__future__": 28,
+      "fastapi": 27,
+      "typing": 18,
+      "os": 14,
+      "pytest": 10,
+      "unittest": 9,
+      "logging": 8,
+      "uuid": 8,
+      "json": 5,
+      "myblog_shared_db": 5,
+      "functools": 3,
+      "boto3": 3,
+      "base64": 2,
+      "httpx": 2,
+      "mangum": 1,
+      "calendar": 1,
+      "urllib": 1,
+      "jose": 1,
+      "pydantic_settings": 1,
+      "zoneinfo": 1,
+      "threading": 1,
+      "pydantic": 1,
+      "re": 1,
+      "cachetools": 1,
+      "sys": 1,
+      "pathlib": 1,
+      "yaml": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "if settings.ENV in (\"local\", \"dev\"):"
+      },
+      {
+        "file": "app/main.py",
+        "line": 22,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(search.router, prefix=\"/api/music/search\", tags=[\"Search\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(albums.router, prefix=\"/api/music/albums\", tags=[\"Albums\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(artists.router, prefix=\"/api/music/artists\", tags=[\"Artists\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(feed.router, prefix=\"/api/music/feed\", tags=[\"Feed\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(releases.router, prefix=\"/api/music/releases\", tags=[\"Releases\"])"
+      },
+      {
+        "file": "app/clients/spotify_client.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/clients/spotify_client.py",
+        "line": 17,
+        "token": "settings",
+        "text": "auth = f\"{settings.SPOTIFY_CLIENT_ID}:{settings.SPOTIFY_CLIENT_SECRET}\".encode()"
+      },
+      {
+        "file": "app/clients/spotify_client.py",
+        "line": 24,
+        "token": "settings",
+        "text": "r = httpx.post(settings.SPOTIFY_TOKEN_URL, headers=headers, data=data, timeout=20)"
+      },
+      {
+        "file": "app/clients/spotify_client.py",
+        "line": 53,
+        "token": "settings",
+        "text": "mkt = market or getattr(settings, \"SPOTIFY_DEFAULT_MARKET\", None)"
+      },
+      {
+        "file": "app/clients/spotify_client.py",
+        "line": 61,
+        "token": "settings",
+        "text": "r = httpx.get(f\"{settings.SPOTIFY_API_BASE}/search\", headers=self._headers(), params=params, timeout=20)"
+      },
+      {
+        "file": "app/clients/spotify_client.py",
+        "line": 71,
+        "token": "settings",
+        "text": "if market or settings.SPOTIFY_DEFAULT_MARKET:"
+      },
+      {
+        "file": "app/clients/spotify_client.py",
+        "line": 72,
+        "token": "settings",
+        "text": "params[\"market\"] = market or settings.SPOTIFY_DEFAULT_MARKET"
+      },
+      {
+        "file": "app/clients/spotify_client.py",
+        "line": 73,
+        "token": "settings",
+        "text": "r = httpx.get(f\"{settings.SPOTIFY_API_BASE}/search\", headers=self._headers(), params=params, timeout=20)"
+      },
+      {
+        "file": "app/clients/spotify_client.py",
+        "line": 79,
+        "token": "settings",
+        "text": "mkt = market or getattr(settings, \"SPOTIFY_DEFAULT_MARKET\", None)"
+      },
+      {
+        "file": "app/clients/spotify_client.py",
+        "line": 82,
+        "token": "settings",
+        "text": "r = httpx.get(f\"{settings.SPOTIFY_API_BASE}/albums/{album_id}\", headers=self._headers(), params=params, timeout=20)"
+      },
+      {
+        "file": "app/clients/spotify_client.py",
+        "line": 89,
+        "token": "settings",
+        "text": "mkt = market or getattr(settings, \"SPOTIFY_DEFAULT_MARKET\", None)"
+      },
+      {
+        "file": "app/clients/spotify_client.py",
+        "line": 93,
+        "token": "settings",
+        "text": "url = f\"{settings.SPOTIFY_API_BASE}/albums/{album_id}/tracks\""
+      },
+      {
+        "file": "app/clients/spotify_client.py",
+        "line": 113,
+        "token": "settings",
+        "text": "f\"{settings.SPOTIFY_API_BASE}/artists\","
+      },
+      {
+        "file": "app/clients/sqs_client.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/clients/sqs_client.py",
+        "line": 26,
+        "token": "settings",
+        "text": "# --- 기본 환경 설정: 전부 settings 기반 ---"
+      },
+      {
+        "file": "app/clients/sqs_client.py",
+        "line": 27,
+        "token": "settings",
+        "text": "self.region = region or settings.AWS_DEFAULT_REGION"
+      },
+      {
+        "file": "app/clients/sqs_client.py",
+        "line": 28,
+        "token": "settings",
+        "text": "self.endpoint_url = (endpoint_url or (settings.LOCALSTACK_ENDPOINT or \"\")).rstrip(\"/\") or None"
+      },
+      {
+        "file": "app/clients/sqs_client.py",
+        "line": 29,
+        "token": "settings",
+        "text": "self.queue_name = queue_name or settings.QUEUE_NAME"
+      },
+      {
+        "file": "app/clients/sqs_client.py",
+        "line": 30,
+        "token": "settings",
+        "text": "self.account_id = account_id or (settings.AWS_ACCOUNT_ID or \"000000000000\")"
+      },
+      {
+        "file": "app/clients/sqs_client.py",
+        "line": 33,
+        "token": "settings",
+        "text": "self.queue_url = queue_url or settings.SQS_QUEUE_URL"
+      },
+      {
+        "file": "app/core/auth.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/auth.py",
+        "line": 22,
+        "token": "settings",
+        "text": "f\"https://cognito-idp.{settings.COGNITO_REGION}.amazonaws.com\""
+      },
+      {
+        "file": "app/core/auth.py",
+        "line": 23,
+        "token": "settings",
+        "text": "f\"/{settings.COGNITO_USER_POOL_ID}/.well-known/jwks.json\""
+      },
+      {
+        "file": "app/core/auth.py",
+        "line": 33,
+        "token": "settings",
+        "text": "if settings.ENV in (\"local\", \"dev\"):"
+      },
+      {
+        "file": "app/core/auth.py",
+        "line": 41,
+        "token": "settings",
+        "text": "if not settings.COGNITO_USER_POOL_ID:"
+      },
+      {
+        "file": "app/core/auth.py",
+        "line": 44,
+        "token": "settings",
+        "text": "settings.ENV,"
+      },
+      {
+        "file": "app/core/auth.py",
+        "line": 79,
+        "token": "settings",
+        "text": "f\"https://cognito-idp.{settings.COGNITO_REGION}.amazonaws.com\""
+      },
+      {
+        "file": "app/core/auth.py",
+        "line": 80,
+        "token": "settings",
+        "text": "f\"/{settings.COGNITO_USER_POOL_ID}\""
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 99,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 119,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/core/db.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

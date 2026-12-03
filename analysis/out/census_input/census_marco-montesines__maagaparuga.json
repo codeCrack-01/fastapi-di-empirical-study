@@ -1,0 +1,317 @@
+{
+  "full_name": "marco-montesines/maagaparuga",
+  "commit_sha": "2bb77c832b8fb2a9d7b689b98291b1fec9817b84",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 5,
+    "security_total": 0,
+    "annotated_depends_total": 5,
+    "yield_dep_total": 0
+  },
+  "depends_total": 5,
+  "coverage": {
+    "files_total": 60,
+    "files_production": 45,
+    "files_test": 15,
+    "pct_production": 0.75
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 60,
+    "py_loc": 4542,
+    "import_table": {
+      "__future__": 45,
+      "typing": 18,
+      "assessment": 18,
+      "media": 16,
+      "collections": 10,
+      "datetime": 10,
+      "google.protobuf": 7,
+      "pytest": 7,
+      "fastapi": 6,
+      "dataclasses": 5,
+      "asyncio": 5,
+      "pathlib": 4,
+      "tests": 4,
+      "grpc": 3,
+      "io": 3,
+      "logging": 3,
+      "uuid": 3,
+      "nats": 3,
+      "pydantic": 2,
+      "pydantic_settings": 2,
+      "enum": 2,
+      "skfuzzy": 2,
+      "psycopg": 2,
+      "sys": 2,
+      "jwt": 2,
+      "httpx": 2,
+      "subprocess": 2,
+      "tempfile": 2,
+      "argparse": 2,
+      "opensearchpy": 2,
+      "json": 2,
+      "functools": 1,
+      "numpy": 1,
+      "warnings": 1,
+      "clickhouse_connect": 1,
+      "uvicorn": 1,
+      "contextlib": 1,
+      "lazily": 1,
+      "signal": 1,
+      "threading": 1,
+      "time": 1,
+      "http": 1,
+      "sentence_transformers": 1,
+      "boto3": 1,
+      "faster_whisper": 1,
+      "os": 1,
+      "urllib": 1
+    },
+    "hits": [
+      {
+        "file": "services/assessment/src/assessment/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Runtime configuration (environment-driven, pydantic-settings)."
+      },
+      {
+        "file": "services/assessment/src/assessment/config.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "services/assessment/src/assessment/wiring.py",
+        "line": 12,
+        "token": "settings",
+        "text": "def build_service(settings: Settings | None = None) -> AssessmentService:"
+      },
+      {
+        "file": "services/assessment/src/assessment/wiring.py",
+        "line": 13,
+        "token": "settings",
+        "text": "settings = settings or Settings()"
+      },
+      {
+        "file": "services/assessment/src/assessment/wiring.py",
+        "line": 15,
+        "token": "settings",
+        "text": "_reader(settings),"
+      },
+      {
+        "file": "services/assessment/src/assessment/wiring.py",
+        "line": 16,
+        "token": "settings",
+        "text": "_store(settings),"
+      },
+      {
+        "file": "services/assessment/src/assessment/wiring.py",
+        "line": 17,
+        "token": "settings",
+        "text": "window_minutes=settings.window_minutes,"
+      },
+      {
+        "file": "services/assessment/src/assessment/wiring.py",
+        "line": 18,
+        "token": "settings",
+        "text": "window_limit=settings.window_limit,"
+      },
+      {
+        "file": "services/assessment/src/assessment/wiring.py",
+        "line": 22,
+        "token": "settings",
+        "text": "def _reader(settings: Settings) -> VitalsReader:"
+      },
+      {
+        "file": "services/assessment/src/assessment/wiring.py",
+        "line": 23,
+        "token": "settings",
+        "text": "if settings.vitals_reader == \"clickhouse\":"
+      },
+      {
+        "file": "services/assessment/src/assessment/wiring.py",
+        "line": 27,
+        "token": "settings",
+        "text": "host=settings.clickhouse_host,"
+      },
+      {
+        "file": "services/assessment/src/assessment/wiring.py",
+        "line": 28,
+        "token": "settings",
+        "text": "port=settings.clickhouse_port,"
+      },
+      {
+        "file": "services/assessment/src/assessment/wiring.py",
+        "line": 29,
+        "token": "settings",
+        "text": "database=settings.clickhouse_db,"
+      },
+      {
+        "file": "services/assessment/src/assessment/wiring.py",
+        "line": 30,
+        "token": "settings",
+        "text": "user=settings.clickhouse_user,"
+      },
+      {
+        "file": "services/assessment/src/assessment/wiring.py",
+        "line": 31,
+        "token": "settings",
+        "text": "password=settings.clickhouse_password,"
+      },
+      {
+        "file": "services/assessment/src/assessment/wiring.py",
+        "line": 33,
+        "token": "settings",
+        "text": "if settings.vitals_reader == \"grpc\":"
+      },
+      {
+        "file": "services/assessment/src/assessment/wiring.py",
+        "line": 36,
+        "token": "settings",
+        "text": "return GrpcVitalsReader(target=settings.telemetry_grpc, token=settings.telemetry_token)"
+      },
+      {
+        "file": "services/assessment/src/assessment/wiring.py",
+        "line": 38,
+        "token": "settings",
+        "text": "f\"unknown VITALS_READER {settings.vitals_reader!r} (want 'clickhouse' or 'grpc')\""
+      },
+      {
+        "file": "services/assessment/src/assessment/wiring.py",
+        "line": 42,
+        "token": "settings",
+        "text": "def _store(settings: Settings) -> AssessmentStore:"
+      },
+      {
+        "file": "services/assessment/src/assessment/wiring.py",
+        "line": 45,
+        "token": "settings",
+        "text": "return PgRepository(settings.dsn())"
+      },
+      {
+        "file": "services/media/src/media/api.py",
+        "line": 68,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "services/media/src/media/api.py",
+        "line": 82,
+        "token": "get_settings",
+        "text": "SettingsDep = Annotated[Settings, Depends(get_settings)]"
+      },
+      {
+        "file": "services/media/src/media/api.py",
+        "line": 86,
+        "token": "settings",
+        "text": "async def caller_subject(request: Request, settings: SettingsDep) -> str | None:"
+      },
+      {
+        "file": "services/media/src/media/api.py",
+        "line": 88,
+        "token": "settings",
+        "text": "if settings.auth_mode != \"jwt\":"
+      },
+      {
+        "file": "services/media/src/media/api.py",
+        "line": 94,
+        "token": "settings",
+        "text": "return verify_subject(token, settings)"
+      },
+      {
+        "file": "services/media/src/media/api.py",
+        "line": 103,
+        "token": "settings",
+        "text": "sub: str | None, relation: str, recipient_id: int, checker: AccessChecker, settings: Settings"
+      },
+      {
+        "file": "services/media/src/media/api.py",
+        "line": 105,
+        "token": "settings",
+        "text": "if settings.auth_mode != \"jwt\":"
+      },
+      {
+        "file": "services/media/src/media/api.py",
+        "line": 167,
+        "token": "settings",
+        "text": "settings: SettingsDep,"
+      },
+      {
+        "file": "services/media/src/media/api.py",
+        "line": 174,
+        "token": "settings",
+        "text": "if not _authorized(caller, RELATION_WRITE, care_recipient_id, checker, settings):"
+      },
+      {
+        "file": "services/media/src/media/api.py",
+        "line": 183,
+        "token": "settings",
+        "text": "if total > settings.max_upload_bytes:"
+      },
+      {
+        "file": "services/media/src/media/api.py",
+        "line": 186,
+        "token": "settings",
+        "text": "detail=f\"file exceeds {settings.max_upload_bytes} bytes; \""
+      },
+      {
+        "file": "services/media/src/media/api.py",
+        "line": 209,
+        "token": "settings",
+        "text": "settings: SettingsDep,"
+      },
+      {
+        "file": "services/media/src/media/api.py",
+        "line": 221,
+        "token": "settings",
+        "text": "caller, RELATION_READ, asset.care_recipient_id, checker, settings"
+      },
+      {
+        "file": "services/media/src/media/api.py",
+        "line": 230,
+        "token": "settings",
+        "text": "settings: SettingsDep,"
+      },
+      {
+        "file": "services/media/src/media/api.py",
+        "line": 239,
+        "token": "settings",
+        "text": "if not _authorized(caller, RELATION_READ, care_recipient_id, checker, settings):"
+      },
+      {
+        "file": "services/media/src/media/auth.py",
+        "line": 22,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "services/media/src/media/auth.py",
+        "line": 23,
+        "token": "settings",
+        "text": "self._s = settings"
+      },
+      {
+        "file": "services/media/src/media/auth.py",
+        "line": 59,
+        "token": "settings",
+        "text": "def verify_subject(token: str, settings: Settings) -> str:"
+      },
+      {
+        "file": "services/media/src/media/auth.py",
+        "line": 63,
+        "token": "settings",
+        "text": "_verifier = _Verifier(settings)"
+      },
+      {
+        "file": "services/media/src/media/authz.py",
+        "line": 25,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings | None = None) -> None:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

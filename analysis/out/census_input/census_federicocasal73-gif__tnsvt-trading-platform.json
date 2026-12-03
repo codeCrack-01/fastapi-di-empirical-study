@@ -1,0 +1,390 @@
+{
+  "full_name": "federicocasal73-gif/tnsvt-trading-platform",
+  "commit_sha": "82b7de8e674363e4eec8d323f814edeaef965c61",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 213,
+    "files_production": 194,
+    "files_test": 19,
+    "pct_production": 0.9108
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 213,
+    "py_loc": 35685,
+    "import_table": {
+      "logging": 99,
+      "urllib": 98,
+      "datetime": 86,
+      "bot": 74,
+      "json": 70,
+      "typing": 64,
+      "app": 62,
+      "asyncio": 55,
+      "time": 47,
+      "telegram": 47,
+      "__future__": 43,
+      "sys": 43,
+      "os": 41,
+      "config": 36,
+      "pathlib": 31,
+      "requests": 26,
+      "signal_copier": 21,
+      "ssl": 21,
+      "nats": 18,
+      "MetaTrader5": 18,
+      "threading": 17,
+      "pandas": 17,
+      "fastapi": 16,
+      "server": 15,
+      "httpx": 12,
+      "sqlite3": 12,
+      "services": 11,
+      "pydantic": 11,
+      "re": 10,
+      "contextlib": 10,
+      "pytest": 10,
+      "math": 10,
+      "dataclasses": 10,
+      "pytz": 10,
+      "dateutil": 10,
+      "uuid": 8,
+      "collections": 7,
+      "numpy": 7,
+      "itertools": 7,
+      "structlog": 6,
+      "pydantic_settings": 6,
+      "uvicorn": 6,
+      "aiohttp": 5,
+      "telethon": 5,
+      "hashlib": 4,
+      "bs4": 4,
+      "tempfile": 4,
+      "database": 4,
+      "docx": 3,
+      "handlers": 3,
+      "prometheus_client": 3,
+      "functools": 3,
+      "dotenv": 3,
+      "mt5_pool": 3,
+      "unittest": 3,
+      "psycopg2": 3,
+      "fpdf": 2,
+      "signal": 2,
+      "redis": 2,
+      "asyncpg": 2,
+      "jwt": 2,
+      "random": 2,
+      "outbox": 2,
+      "db": 2,
+      "argparse": 2,
+      "importlib": 2,
+      "tnsvt_client": 2,
+      "tradingeconomics": 2,
+      "yaml": 2,
+      "email": 1,
+      "scipy": 1,
+      "statsmodels": 1,
+      "hmac": 1,
+      "publisher": 1,
+      "syncer": 1,
+      "config_manager": 1,
+      "community_db": 1,
+      "admin_db": 1,
+      "http": 1,
+      "io": 1,
+      "main": 1,
+      "mcp": 1,
+      "enum": 1,
+      "MetaTrader": 1,
+      "warnings": 1,
+      "google.": 1,
+      "traceback": 1,
+      "telegram_scan": 1,
+      "ctypes": 1,
+      "atexit": 1,
+      "notify_dedup": 1,
+      "parser": 1,
+      "historicalDB": 1,
+      "historical": 1,
+      "calendar": 1,
+      "forecasts": 1,
+      "indicators": 1,
+      "markets": 1,
+      "historicalMarkets": 1,
+      "glob": 1,
+      "stream": 1,
+      "earnings": 1,
+      "news": 1,
+      "worldBank": 1,
+      "comtrade": 1,
+      "federalReserve": 1,
+      "eurostat": 1,
+      "historicalEurostat": 1,
+      "financials": 1,
+      "historicalFinancials": 1,
+      "search": 1,
+      "dividends": 1,
+      "credit_ratings": 1,
+      "ipo": 1,
+      "stock_splits": 1,
+      "websocket": 1,
+      "pprint": 1,
+      "pg8000": 1,
+      "subprocess": 1,
+      "statistics": 1
+    },
+    "hits": [
+      {
+        "file": "apps/ai/ai-core/app/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "apps/ai/ai-core/app/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "deps = Dependencies(settings)"
+      },
+      {
+        "file": "apps/ai/ai-core/app/main.py",
+        "line": 58,
+        "token": "settings",
+        "text": "log.info(\"ai-core.starting\", port=settings.port, env=settings.env, ollama_model=settings.ollama_model)"
+      },
+      {
+        "file": "apps/ai/ai-core/app/main.py",
+        "line": 78,
+        "token": "include_router",
+        "text": "app.include_router(HealthRouter(deps))"
+      },
+      {
+        "file": "apps/ai/ai-core/app/main.py",
+        "line": 79,
+        "token": "include_router",
+        "text": "app.include_router(ScoringRouter(deps), prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/ai/ai-core/app/main.py",
+        "line": 80,
+        "token": "include_router",
+        "text": "app.include_router(SignalsRouter(deps), prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/ai/ai-core/app/handlers/signals.py",
+        "line": 25,
+        "token": "settings",
+        "text": "FROM \"{deps.settings.postgres_schema}\".scored_signals"
+      },
+      {
+        "file": "apps/ai/ai-core/app/handlers/signals.py",
+        "line": 40,
+        "token": "settings",
+        "text": "total = await conn.fetchval(f'SELECT COUNT(*) FROM \"{deps.settings.postgres_schema}\".scored_signals')"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/config.py",
+        "line": 58,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 24,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 25,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 30,
+        "token": "settings",
+        "text": "self.ollama = OllamaClient(settings)"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 31,
+        "token": "settings",
+        "text": "self.scorer = SignalScorer(settings, self.ollama)"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 38,
+        "token": "settings",
+        "text": "self.settings.redis_url(),"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 45,
+        "token": "settings",
+        "text": "log.info(\"deps.redis_connected\", url=self.settings.redis_url())"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 55,
+        "token": "settings",
+        "text": "dsn=self.settings.postgres_dsn(),"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 61,
+        "token": "settings",
+        "text": "await conn.execute(f'CREATE SCHEMA IF NOT EXISTS \"{self.settings.postgres_schema}\"')"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 63,
+        "token": "settings",
+        "text": "log.info(\"deps.postgres_connected\", dsn=self.settings.postgres_dsn())"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 71,
+        "token": "settings",
+        "text": "nats.connect(self.settings.nats_url, connect_timeout=5, max_reconnect_attempts=3),"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 76,
+        "token": "settings",
+        "text": "log.info(\"deps.nats_connected\", url=self.settings.nats_url)"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 87,
+        "token": "settings",
+        "text": "name=self.settings.nats_stream,"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 97,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS \"{self.settings.postgres_schema}\".scored_signals ("
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 114,
+        "token": "settings",
+        "text": "f'CREATE INDEX IF NOT EXISTS idx_scored_tenant_time ON \"{self.settings.postgres_schema}\".scored_signals (tenant_id, scored_at DESC);'"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 117,
+        "token": "settings",
+        "text": "f'CREATE INDEX IF NOT EXISTS idx_scored_source ON \"{self.settings.postgres_schema}\".scored_signals (source_signal_id);'"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 129,
+        "token": "settings",
+        "text": "subject=self.settings.nats_subject_in,"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 130,
+        "token": "settings",
+        "text": "durable=self.settings.nats_consumer,"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 131,
+        "token": "settings",
+        "text": "stream=self.settings.nats_stream,"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 133,
+        "token": "settings",
+        "text": "log.info(\"deps.subscriber_started\", subject=self.settings.nats_subject_in)"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 161,
+        "token": "settings",
+        "text": "self.settings.nats_subject_out,"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/dependencies.py",
+        "line": 174,
+        "token": "settings",
+        "text": "INSERT INTO \"{self.settings.postgres_schema}\".scored_signals"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/ollama_client.py",
+        "line": 21,
+        "token": "settings",
+        "text": "def __init__(self, settings) -> None:"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/ollama_client.py",
+        "line": 22,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/ollama_client.py",
+        "line": 24,
+        "token": "settings",
+        "text": "base_url=settings.ollama_url,"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/ollama_client.py",
+        "line": 25,
+        "token": "settings",
+        "text": "timeout=httpx.Timeout(settings.ollama_timeout_sec, connect=5.0),"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/ollama_client.py",
+        "line": 30,
+        "token": "settings",
+        "text": "if not self._settings.ollama_enabled:"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/ollama_client.py",
+        "line": 33,
+        "token": "settings",
+        "text": "body = {**_DEFAULT_GENERATE_BODY, \"model\": model or self._settings.ollama_model, \"prompt\": prompt, \"stream\": False}"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/scorer.py",
+        "line": 25,
+        "token": "settings",
+        "text": "def __init__(self, settings, ollama) -> None:"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/scorer.py",
+        "line": 26,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "apps/ai/ai-core/app/services/scorer.py",
+        "line": 28,
+        "token": "settings",
+        "text": "self._model_version = f\"{settings.ollama_model}-scorer-v1\""
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

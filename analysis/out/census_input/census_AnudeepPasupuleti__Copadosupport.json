@@ -1,0 +1,227 @@
+{
+  "full_name": "AnudeepPasupuleti/Copadosupport",
+  "commit_sha": "a567646dffa4b9db1702a5db8c692d074f2a97ed",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 121,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 121,
+  "coverage": {
+    "files_total": 26,
+    "files_production": 24,
+    "files_test": 2,
+    "pct_production": 0.9231
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 26,
+    "py_loc": 5665,
+    "import_table": {
+      "backend": 21,
+      "sqlalchemy": 20,
+      "fastapi": 16,
+      "json": 13,
+      "typing": 13,
+      "datetime": 13,
+      "__future__": 10,
+      "pathlib": 8,
+      "pydantic": 6,
+      "argparse": 4,
+      "httpx": 3,
+      "os": 3,
+      "asyncio": 3,
+      "uuid": 2,
+      "collections": 2,
+      "urllib": 1,
+      "authlib": 1,
+      "dotenv": 1,
+      "starlette": 1,
+      "copy": 1,
+      "passlib": 1,
+      "time": 1,
+      "logging": 1,
+      "alembic": 1,
+      "sqlite3": 1,
+      "sys": 1,
+      "pytest": 1,
+      "importlib": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "backend/admin.py",
+        "line": 61,
+        "token": "settings",
+        "text": "def _settings_payload(db: Session) -> dict:"
+      },
+      {
+        "file": "backend/admin.py",
+        "line": 72,
+        "token": "settings",
+        "text": "@router.get(\"/settings\")"
+      },
+      {
+        "file": "backend/admin.py",
+        "line": 73,
+        "token": "get_settings",
+        "text": "def get_settings(db: Session = Depends(get_db), _admin: User = Depends(require_admin)):"
+      },
+      {
+        "file": "backend/admin.py",
+        "line": 74,
+        "token": "settings",
+        "text": "return _settings_payload(db)"
+      },
+      {
+        "file": "backend/admin.py",
+        "line": 77,
+        "token": "settings",
+        "text": "@router.put(\"/settings\")"
+      },
+      {
+        "file": "backend/admin.py",
+        "line": 78,
+        "token": "settings",
+        "text": "def update_settings("
+      },
+      {
+        "file": "backend/admin.py",
+        "line": 88,
+        "token": "settings",
+        "text": "return _settings_payload(db)"
+      },
+      {
+        "file": "backend/admin.py",
+        "line": 455,
+        "token": "settings",
+        "text": "\"app_settings\": rows(AppSetting),"
+      },
+      {
+        "file": "backend/db.py",
+        "line": 67,
+        "token": "settings",
+        "text": "__tablename__ = \"app_settings\""
+      },
+      {
+        "file": "backend/main.py",
+        "line": 26,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(admin_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(queue_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(org_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(sse_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(bridge_router)"
+      },
+      {
+        "file": "backend/seed.py",
+        "line": 47,
+        "token": "settings",
+        "text": "def seed_settings(db: Session) -> None:"
+      },
+      {
+        "file": "backend/seed.py",
+        "line": 56,
+        "token": "settings",
+        "text": "seed_settings(db)"
+      },
+      {
+        "file": "scripts/dump_sqlite.py",
+        "line": 15,
+        "token": "settings",
+        "text": "\"app_settings\","
+      },
+      {
+        "file": "scripts/pull_live_api.py",
+        "line": 53,
+        "token": "settings",
+        "text": "settings = _get(client, f\"{base}/api/admin/settings\")"
+      },
+      {
+        "file": "scripts/pull_live_api.py",
+        "line": 125,
+        "token": "settings",
+        "text": "settings_rows = ["
+      },
+      {
+        "file": "scripts/pull_live_api.py",
+        "line": 128,
+        "token": "settings",
+        "text": "\"value\": \"true\" if settings.get(\"google_login_enabled\") else \"false\","
+      },
+      {
+        "file": "scripts/pull_live_api.py",
+        "line": 132,
+        "token": "settings",
+        "text": "\"value\": \"true\" if settings.get(\"github_login_enabled\") else \"false\","
+      },
+      {
+        "file": "scripts/pull_live_api.py",
+        "line": 144,
+        "token": "settings",
+        "text": "settings_rows.append({\"key\": \"team_case_counter\", \"value\": str(max_n)})"
+      },
+      {
+        "file": "scripts/pull_live_api.py",
+        "line": 157,
+        "token": "settings",
+        "text": "\"app_settings\": settings_rows,"
+      },
+      {
+        "file": "scripts/restore_backup.py",
+        "line": 144,
+        "token": "settings",
+        "text": "def _merge_settings(db: Session, rows: list[dict]) -> None:"
+      },
+      {
+        "file": "scripts/restore_backup.py",
+        "line": 320,
+        "token": "settings",
+        "text": "_merge_settings(db, tables.get(\"app_settings\") or [])"
+      },
+      {
+        "file": "tests/test_smoke.py",
+        "line": 137,
+        "token": "settings",
+        "text": "assert client.get(\"/api/admin/settings\").status_code == 401"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 28
+}

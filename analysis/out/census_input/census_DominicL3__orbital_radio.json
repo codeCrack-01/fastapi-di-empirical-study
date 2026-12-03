@@ -1,0 +1,302 @@
+{
+  "full_name": "DominicL3/orbital_radio",
+  "commit_sha": "cb8312564f2cf6628a6708027d49c91697aee3ff",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 8,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 8,
+  "coverage": {
+    "files_total": 39,
+    "files_production": 23,
+    "files_test": 16,
+    "pct_production": 0.5897
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 39,
+    "py_loc": 7693,
+    "import_table": {
+      "src": 138,
+      "typing": 17,
+      "datetime": 15,
+      "pytest": 14,
+      "fastapi": 12,
+      "unittest": 11,
+      "collections": 8,
+      "pydantic": 6,
+      "shapely": 6,
+      "pathlib": 5,
+      "__future__": 5,
+      "json": 5,
+      "logging": 4,
+      "math": 3,
+      "httpx": 3,
+      "os": 2,
+      "sqlite3": 2,
+      "contextlib": 2,
+      "apscheduler": 2,
+      "functools": 2,
+      "inspect": 2,
+      "urllib": 2,
+      "threading": 2,
+      "dotenv": 1,
+      "uuid": 1,
+      "asyncio": 1,
+      "random": 1,
+      "socket": 1,
+      "re": 1,
+      "time": 1,
+      "dataclasses": 1,
+      "tempfile": 1
+    },
+    "hits": [
+      {
+        "file": "backend/src/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Configuration settings for the Orbital Radio backend."
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 36,
+        "token": "settings",
+        "text": "\"\"\"Load application settings from environment variables.\"\"\""
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 53,
+        "token": "settings",
+        "text": "# include station audio settings: audio goes directly from a selected"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 102,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 103,
+        "token": "settings",
+        "text": "\"\"\"Get the current global settings instance."
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 106,
+        "token": "settings",
+        "text": "Settings: Application configuration settings."
+      },
+      {
+        "file": "backend/src/database.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from src.config import get_settings"
+      },
+      {
+        "file": "backend/src/database.py",
+        "line": 14,
+        "token": "settings",
+        "text": "\"\"\"Resolve database path from settings."
+      },
+      {
+        "file": "backend/src/database.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/src/database.py",
+        "line": 20,
+        "token": "settings",
+        "text": "path = Path(settings.database_path)"
+      },
+      {
+        "file": "backend/src/database.py",
+        "line": 139,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/src/database.py",
+        "line": 148,
+        "token": "settings",
+        "text": "for sat_key, sat_data in settings.satellite_catalog.items()"
+      },
+      {
+        "file": "backend/src/database.py",
+        "line": 185,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/src/database.py",
+        "line": 186,
+        "token": "settings",
+        "text": "if satellite_id in settings.satellite_catalog:"
+      },
+      {
+        "file": "backend/src/database.py",
+        "line": 187,
+        "token": "settings",
+        "text": "cat_entry = settings.satellite_catalog[satellite_id]"
+      },
+      {
+        "file": "backend/src/database.py",
+        "line": 199,
+        "token": "settings",
+        "text": "\"tle_line1\": settings.iss_fallback_tle_line1,"
+      },
+      {
+        "file": "backend/src/database.py",
+        "line": 200,
+        "token": "settings",
+        "text": "\"tle_line2\": settings.iss_fallback_tle_line2,"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from src.config import get_settings"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 37,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "allow_origins=get_settings().cors_origins,"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 45,
+        "token": "include_router",
+        "text": "app.include_router(satellites_router)"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "app.include_router(geography_router)"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "app.include_router(radio_router)"
+      },
+      {
+        "file": "backend/src/scheduler.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from src.config import get_settings"
+      },
+      {
+        "file": "backend/src/scheduler.py",
+        "line": 40,
+        "token": "get_settings",
+        "text": "hours=get_settings().tle_refresh_hours,"
+      },
+      {
+        "file": "backend/src/core/geographic_mapper.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "from src.config import PROJECT_ROOT, get_settings"
+      },
+      {
+        "file": "backend/src/core/geographic_mapper.py",
+        "line": 41,
+        "token": "get_settings",
+        "text": "configured_path = boundaries_file or get_settings().country_boundaries_file"
+      },
+      {
+        "file": "backend/src/core/radio_browser_client.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "from src.config import get_settings"
+      },
+      {
+        "file": "backend/src/core/radio_browser_client.py",
+        "line": 167,
+        "token": "settings",
+        "text": "settings: Any | None = None,"
+      },
+      {
+        "file": "backend/src/core/radio_browser_client.py",
+        "line": 171,
+        "token": "get_settings",
+        "text": "self.settings = settings or get_settings()"
+      },
+      {
+        "file": "backend/src/core/radio_browser_client.py",
+        "line": 176,
+        "token": "settings",
+        "text": "getattr(self.settings, \"radio_browser_user_agent\", DEFAULT_USER_AGENT)"
+      },
+      {
+        "file": "backend/src/core/radio_browser_client.py",
+        "line": 197,
+        "token": "settings",
+        "text": "value = int(getattr(self.settings, name, default))"
+      },
+      {
+        "file": "backend/src/core/radio_browser_client.py",
+        "line": 205,
+        "token": "settings",
+        "text": "\"\"\"Read a bounded float setting from the injected settings object.\"\"\""
+      },
+      {
+        "file": "backend/src/core/radio_browser_client.py",
+        "line": 207,
+        "token": "settings",
+        "text": "value = float(getattr(self.settings, name, default))"
+      },
+      {
+        "file": "backend/src/core/satellite_tracker.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from src.config import get_settings"
+      },
+      {
+        "file": "backend/src/core/satellite_tracker.py",
+        "line": 46,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/src/core/satellite_tracker.py",
+        "line": 47,
+        "token": "settings",
+        "text": "catalog = settings.satellite_catalog"
+      },
+      {
+        "file": "backend/src/core/satellite_tracker.py",
+        "line": 249,
+        "token": "settings",
+        "text": "\"\"\"Check if TLE data for satellite is missing or stale according to settings.\"\"\""
+      },
+      {
+        "file": "backend/src/core/satellite_tracker.py",
+        "line": 256,
+        "token": "get_settings",
+        "text": "stale_seconds = get_settings().tle_stale_hours * 3600"
+      },
+      {
+        "file": "backend/src/core/satellite_tracker.py",
+        "line": 274,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

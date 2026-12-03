@@ -1,0 +1,340 @@
+{
+  "full_name": "felzab/frankfurtleague",
+  "commit_sha": "1581f0fb086a354c85187ac68c62e839cec6592c",
+  "catalog_baseline": "C1; C2; C3; C4",
+  "aggregate": {
+    "depends_total": 111,
+    "security_total": 2,
+    "annotated_depends_total": 17,
+    "yield_dep_total": 3
+  },
+  "depends_total": 111,
+  "coverage": {
+    "files_total": 251,
+    "files_production": 97,
+    "files_test": 154,
+    "pct_production": 0.3865
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 251,
+    "py_loc": 101287,
+    "import_table": {
+      "app": 971,
+      "typing": 205,
+      "pymongo": 160,
+      "collections": 137,
+      "tests": 123,
+      "pytest": 105,
+      "bson": 72,
+      "pathlib": 72,
+      "__future__": 70,
+      "pydantic": 54,
+      "fastapi": 50,
+      "re": 50,
+      "sys": 48,
+      "dataclasses": 42,
+      "datetime": 31,
+      "conftest": 30,
+      "asyncio": 27,
+      "json": 27,
+      "ast": 23,
+      "importlib": 20,
+      "checker_kernel": 20,
+      "shutil": 17,
+      "argparse": 15,
+      "contextlib": 15,
+      "subprocess": 15,
+      "functools": 14,
+      "os": 13,
+      "zoneinfo": 11,
+      "tempfile": 11,
+      "itertools": 10,
+      "httpx2": 10,
+      "inspect": 10,
+      "docs_gate": 10,
+      "logging": 7,
+      "testcontainers": 6,
+      "io": 6,
+      "secrets": 5,
+      "copy": 5,
+      "types": 5,
+      "time": 4,
+      "starlette": 4,
+      "concurrent": 4,
+      "math": 3,
+      "textwrap": 3,
+      "hashlib": 2,
+      "a": 2,
+      "enum": 2,
+      "pydantic_core": 2,
+      "pydantic_settings": 2,
+      "contextvars": 2,
+      "string": 2,
+      "tomllib": 2,
+      "bisect": 2,
+      "stat": 2,
+      "unittest": 2,
+      "test_check_docs": 2,
+      "urllib": 1,
+      "atexit": 1,
+      "codecs": 1,
+      "of": 1,
+      "posixpath": 1,
+      "check_pr_body": 1,
+      "tokenize": 1,
+      "signal": 1,
+      "threading": 1,
+      "traceback": 1,
+      "check_csp_identity": 1,
+      "its": 1,
+      "difflib": 1,
+      "the": 1
+    },
+    "hits": [
+      {
+        "file": "fl_backend/app/main.py",
+        "line": 29,
+        "token": "get_config",
+        "text": "from app.core.config import API_VERSION, BackendConfig, get_config"
+      },
+      {
+        "file": "fl_backend/app/main.py",
+        "line": 77,
+        "token": "include_router",
+        "text": "# `include_router` appends a wrapper holding the original router rather than copying its"
+      },
+      {
+        "file": "fl_backend/app/main.py",
+        "line": 100,
+        "token": "get_config",
+        "text": "`config` also substitutes it for the request-scoped `Depends(get_config)`."
+      },
+      {
+        "file": "fl_backend/app/main.py",
+        "line": 103,
+        "token": "get_config",
+        "text": "config = config or get_config()"
+      },
+      {
+        "file": "fl_backend/app/main.py",
+        "line": 112,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "fl_backend/app/main.py",
+        "line": 120,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware, allowed_hosts=config.api_trusted_hosts_list)"
+      },
+      {
+        "file": "fl_backend/app/main.py",
+        "line": 121,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TraceContextMiddleware)"
+      },
+      {
+        "file": "fl_backend/app/main.py",
+        "line": 123,
+        "token": "include_router",
+        "text": "app.include_router(system_router)"
+      },
+      {
+        "file": "fl_backend/app/main.py",
+        "line": 125,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "fl_backend/app/main.py",
+        "line": 141,
+        "token": "settings",
+        "text": "# Only when a caller supplied settings: installing this unconditionally would leave a test"
+      },
+      {
+        "file": "fl_backend/app/main.py",
+        "line": 144,
+        "token": "get_config",
+        "text": "app.dependency_overrides[get_config] = lambda: config"
+      },
+      {
+        "file": "fl_backend/app/core/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "fl_backend/app/core/config.py",
+        "line": 71,
+        "token": "settings",
+        "text": "A model-level issue's `input_value` is the WHOLE settings mapping, so this path never widens."
+      },
+      {
+        "file": "fl_backend/app/core/config.py",
+        "line": 176,
+        "token": "get_config",
+        "text": "def get_config() -> BackendConfig:"
+      },
+      {
+        "file": "fl_backend/app/core/config.py",
+        "line": 177,
+        "token": "settings",
+        "text": "\"\"\"The settings, built once and reused."
+      },
+      {
+        "file": "fl_backend/app/core/constraints.py",
+        "line": 1262,
+        "token": "get_config",
+        "text": "from app.core.config import get_config"
+      },
+      {
+        "file": "fl_backend/app/core/constraints.py",
+        "line": 1265,
+        "token": "get_config",
+        "text": "host=get_config().mongodb_uri.get_secret_value(),"
+      },
+      {
+        "file": "fl_backend/app/core/constraints.py",
+        "line": 1266,
+        "token": "get_config",
+        "text": "serverSelectionTimeoutMS=get_config().db_server_selection_timeout,"
+      },
+      {
+        "file": "fl_backend/app/core/constraints.py",
+        "line": 1268,
+        "token": "get_config",
+        "text": "database = client[get_config().db_base_name]"
+      },
+      {
+        "file": "fl_backend/app/core/constraints.py",
+        "line": 1276,
+        "token": "get_config",
+        "text": "f\"to '{get_config().db_base_name}'.\""
+      },
+      {
+        "file": "fl_backend/app/core/constraints.py",
+        "line": 1280,
+        "token": "get_config",
+        "text": "print(f\"Database '{get_config().db_base_name}', checked against {len(COLLECTION_VALIDATORS)} validators. Nothing is written.\\n\")"
+      },
+      {
+        "file": "fl_backend/app/core/db.py",
+        "line": 11,
+        "token": "get_config",
+        "text": "from app.core.config import BackendConfig, get_config"
+      },
+      {
+        "file": "fl_backend/app/core/db.py",
+        "line": 62,
+        "token": "get_config",
+        "text": "config = get_config()"
+      },
+      {
+        "file": "fl_backend/app/core/db.py",
+        "line": 77,
+        "token": "app.state",
+        "text": "app.state.db_client = client"
+      },
+      {
+        "file": "fl_backend/app/core/db.py",
+        "line": 88,
+        "token": "app.state",
+        "text": "constraints = await apply_constraints(app.state.db_client[config.db_base_name])"
+      },
+      {
+        "file": "fl_backend/app/core/db.py",
+        "line": 106,
+        "token": "app.state",
+        "text": "# The local rather than `app.state`, which the construction above may not have reached: a"
+      },
+      {
+        "file": "fl_backend/app/core/db.py",
+        "line": 113,
+        "token": "app.state",
+        "text": "if not hasattr(request.app.state, \"db_client\"):"
+      },
+      {
+        "file": "fl_backend/app/core/db.py",
+        "line": 115,
+        "token": "app.state",
+        "text": "return request.app.state.db_client"
+      },
+      {
+        "file": "fl_backend/app/core/db.py",
+        "line": 120,
+        "token": "get_config",
+        "text": "config: BackendConfig = Depends(get_config),"
+      },
+      {
+        "file": "fl_backend/app/core/db.py",
+        "line": 122,
+        "token": "get_config",
+        "text": "# Through `Depends`, not `get_config()`: reading the global would resolve every collection"
+      },
+      {
+        "file": "fl_backend/app/core/db.py",
+        "line": 124,
+        "token": "app.state",
+        "text": "if not hasattr(request.app.state, \"db_client\"):"
+      },
+      {
+        "file": "fl_backend/app/core/db.py",
+        "line": 126,
+        "token": "app.state",
+        "text": "return request.app.state.db_client[config.db_base_name]"
+      },
+      {
+        "file": "fl_backend/app/core/security.py",
+        "line": 10,
+        "token": "get_config",
+        "text": "from app.core.config import BackendConfig, get_config"
+      },
+      {
+        "file": "fl_backend/app/core/security.py",
+        "line": 28,
+        "token": "settings",
+        "text": "# A lookup on the settings, not the value: taking the `SecretStr` out only inside `dependency`"
+      },
+      {
+        "file": "fl_backend/app/core/security.py",
+        "line": 42,
+        "token": "get_config",
+        "text": "config: Annotated[BackendConfig, Depends(get_config)],"
+      },
+      {
+        "file": "fl_backend/tests/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import SettingsConfigDict"
+      },
+      {
+        "file": "fl_backend/tests/config.py",
+        "line": 30,
+        "token": "settings",
+        "text": "\"\"\"The suite's settings, reading no dotenv file: a machine's own `.env` is not a fixture."
+      },
+      {
+        "file": "fl_backend/tests/conftest.py",
+        "line": 339,
+        "token": "Container(",
+        "text": "with MongoDbContainer(\"mongo:8\").with_tmpfs_mount(TMPFS_DATA_PATH, TMPFS_DATA_OPTIONS) as container:"
+      },
+      {
+        "file": "fl_backend/tests/conftest.py",
+        "line": 351,
+        "token": "Container(",
+        "text": "DockerContainer(\"mongo:8\")"
+      },
+      {
+        "file": "fl_backend/tests/conftest.py",
+        "line": 362,
+        "token": "get_container",
+        "text": "url = f\"mongodb://{container.get_container_host_ip()}:{container.get_exposed_port(27017)}/?directConnection=true\""
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

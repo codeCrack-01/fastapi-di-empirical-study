@@ -1,0 +1,317 @@
+{
+  "full_name": "roleroz/3d_printer_debugger",
+  "commit_sha": "55de1f1764f78c191d52b193903ecc01a5a32f5d",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 92,
+    "files_production": 92,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 92,
+    "py_loc": 12760,
+    "import_table": {
+      "printer_debugger": 140,
+      "__future__": 84,
+      "pathlib": 34,
+      "unittest": 29,
+      "typing": 26,
+      "dataclasses": 22,
+      "tempfile": 18,
+      "asyncio": 12,
+      "io": 9,
+      "re": 9,
+      "json": 9,
+      "collections": 7,
+      "os": 7,
+      "logging": 5,
+      "urllib": 5,
+      "fastapi": 5,
+      "numpy": 5,
+      "claude_agent_sdk": 5,
+      "cryptography": 5,
+      "uuid": 4,
+      "enum": 4,
+      "sqlite3": 4,
+      "threading": 3,
+      "sys": 2,
+      "hashlib": 2,
+      "time": 2,
+      "base64": 2,
+      "shutil": 2,
+      "contextlib": 2,
+      "datetime": 2,
+      "starlette": 2,
+      "ipaddress": 2,
+      "argparse": 1,
+      "uvicorn": 1,
+      "statistics": 1,
+      "inspect": 1,
+      "struct": 1,
+      "zlib": 1,
+      "xml": 1,
+      "zipfile": 1,
+      "anthropic": 1,
+      "yaml": 1,
+      "abc": 1,
+      "google.cloud": 1,
+      "socket": 1,
+      "html": 1,
+      "faster_whisper": 1
+    },
+    "hits": [
+      {
+        "file": "printer_debugger/composition.py",
+        "line": 190,
+        "token": "settings",
+        "text": "value = identity.get(\"printer_settings_id\")"
+      },
+      {
+        "file": "printer_debugger/composition.py",
+        "line": 192,
+        "token": "get_settings",
+        "text": "value = tools.get_settings(key=\"printer_settings_id\").get(\"value\")"
+      },
+      {
+        "file": "printer_debugger/composition_test.py",
+        "line": 35,
+        "token": "AppContext",
+        "text": "from printer_debugger.web.app import AppContext, create_app"
+      },
+      {
+        "file": "printer_debugger/composition_test.py",
+        "line": 107,
+        "token": "AppContext",
+        "text": "context = AppContext("
+      },
+      {
+        "file": "printer_debugger/composition_test.py",
+        "line": 135,
+        "token": "AppContext",
+        "text": "context = AppContext("
+      },
+      {
+        "file": "printer_debugger/composition_test.py",
+        "line": 200,
+        "token": "settings",
+        "text": "\"\"\"An uploaded .3mf yields tools whose settings and dimensions answer sensibly.\"\"\""
+      },
+      {
+        "file": "printer_debugger/composition_test.py",
+        "line": 205,
+        "token": "get_settings",
+        "text": "settings = tools.get_settings()"
+      },
+      {
+        "file": "printer_debugger/composition_test.py",
+        "line": 206,
+        "token": "settings",
+        "text": "self.assertIn(\"keys\", settings)"
+      },
+      {
+        "file": "printer_debugger/composition_test.py",
+        "line": 207,
+        "token": "settings",
+        "text": "self.assertTrue(settings[\"keys\"])"
+      },
+      {
+        "file": "printer_debugger/main.py",
+        "line": 24,
+        "token": "AppContext",
+        "text": "from printer_debugger.web.app import AppContext, create_app"
+      },
+      {
+        "file": "printer_debugger/main.py",
+        "line": 44,
+        "token": "AppContext",
+        "text": "def build(data_dir: str) -> tuple[AppContext, StructuredStore]:"
+      },
+      {
+        "file": "printer_debugger/main.py",
+        "line": 76,
+        "token": "AppContext",
+        "text": "context = AppContext("
+      },
+      {
+        "file": "printer_debugger/indexing/project_server.py",
+        "line": 28,
+        "token": "get_settings",
+        "text": "def get_settings(self, group: str | None = None, key: str | None = None) -> dict[str, Any]:"
+      },
+      {
+        "file": "printer_debugger/indexing/project_server.py",
+        "line": 29,
+        "token": "settings",
+        "text": "\"\"\"Process, filament, or printer settings, whole or by key.\"\"\""
+      },
+      {
+        "file": "printer_debugger/indexing/project_server.py",
+        "line": 30,
+        "token": "settings",
+        "text": "settings = self._project.settings()"
+      },
+      {
+        "file": "printer_debugger/indexing/project_server.py",
+        "line": 32,
+        "token": "settings",
+        "text": "return bounded({\"key\": key, \"value\": settings.get(key)})"
+      },
+      {
+        "file": "printer_debugger/indexing/project_server.py",
+        "line": 34,
+        "token": "settings",
+        "text": "subset = {k: v for k, v in settings.items() if k.startswith(group)}"
+      },
+      {
+        "file": "printer_debugger/indexing/project_server.py",
+        "line": 35,
+        "token": "settings",
+        "text": "return bounded({\"group\": group, \"settings\": subset})"
+      },
+      {
+        "file": "printer_debugger/indexing/project_server.py",
+        "line": 36,
+        "token": "settings",
+        "text": "# The whole settings map is large; return the keys and require a group or key to drill in."
+      },
+      {
+        "file": "printer_debugger/indexing/project_server.py",
+        "line": 38,
+        "token": "settings",
+        "text": "{\"keys\": sorted(settings.keys()), \"note\": \"request a key or group for values\"}"
+      },
+      {
+        "file": "printer_debugger/indexing/project_server.py",
+        "line": 41,
+        "token": "settings",
+        "text": "def get_modified_settings(self) -> dict[str, Any]:"
+      },
+      {
+        "file": "printer_debugger/indexing/servers_test.py",
+        "line": 33,
+        "token": "settings",
+        "text": "def test_settings_by_key(self) -> None:"
+      },
+      {
+        "file": "printer_debugger/indexing/servers_test.py",
+        "line": 34,
+        "token": "settings",
+        "text": "\"\"\"A settings value is returned by key with the bounded marker.\"\"\""
+      },
+      {
+        "file": "printer_debugger/indexing/servers_test.py",
+        "line": 35,
+        "token": "get_settings",
+        "text": "result = self.tools.get_settings(key=\"printer_settings_id\")"
+      },
+      {
+        "file": "printer_debugger/indexing/servers_test.py",
+        "line": 39,
+        "token": "settings",
+        "text": "def test_modified_settings_reports_unavailable(self) -> None:"
+      },
+      {
+        "file": "printer_debugger/indexing/servers_test.py",
+        "line": 40,
+        "token": "settings",
+        "text": "\"\"\"get_modified_settings reports the diff unavailable and gives the preset names.\"\"\""
+      },
+      {
+        "file": "printer_debugger/indexing/servers_test.py",
+        "line": 41,
+        "token": "settings",
+        "text": "result = self.tools.get_modified_settings()"
+      },
+      {
+        "file": "printer_debugger/indexing/threemf.py",
+        "line": 6,
+        "token": "settings",
+        "text": "not record which settings were overridden and names its presets without embedding them, so this"
+      },
+      {
+        "file": "printer_debugger/indexing/threemf.py",
+        "line": 20,
+        "token": "settings",
+        "text": "_SETTINGS = \"Metadata/project_settings.config\""
+      },
+      {
+        "file": "printer_debugger/indexing/threemf.py",
+        "line": 21,
+        "token": "settings",
+        "text": "_MODEL_SETTINGS = \"Metadata/model_settings.config\""
+      },
+      {
+        "file": "printer_debugger/indexing/threemf.py",
+        "line": 37,
+        "token": "settings",
+        "text": "\"\"\"Read access to a ``.3mf`` project's settings, metadata, thumbnails, and meshes.\"\"\""
+      },
+      {
+        "file": "printer_debugger/indexing/threemf.py",
+        "line": 42,
+        "token": "settings",
+        "text": "self._settings_cache: dict | None = None"
+      },
+      {
+        "file": "printer_debugger/indexing/threemf.py",
+        "line": 55,
+        "token": "settings",
+        "text": "project._settings_cache = None"
+      },
+      {
+        "file": "printer_debugger/indexing/threemf.py",
+        "line": 69,
+        "token": "settings",
+        "text": "# -- settings --------------------------------------------------------------------------"
+      },
+      {
+        "file": "printer_debugger/indexing/threemf.py",
+        "line": 71,
+        "token": "settings",
+        "text": "def settings(self) -> dict:"
+      },
+      {
+        "file": "printer_debugger/indexing/threemf.py",
+        "line": 72,
+        "token": "settings",
+        "text": "\"\"\"The full resolved settings map from ``project_settings.config``.\"\"\""
+      },
+      {
+        "file": "printer_debugger/indexing/threemf.py",
+        "line": 73,
+        "token": "settings",
+        "text": "if self._settings_cache is None:"
+      },
+      {
+        "file": "printer_debugger/indexing/threemf.py",
+        "line": 74,
+        "token": "settings",
+        "text": "self._settings_cache = json.loads(self._zip.read(_SETTINGS))"
+      },
+      {
+        "file": "printer_debugger/indexing/threemf.py",
+        "line": 75,
+        "token": "settings",
+        "text": "return self._settings_cache"
+      },
+      {
+        "file": "printer_debugger/indexing/threemf.py",
+        "line": 79,
+        "token": "settings",
+        "text": "settings = self.settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

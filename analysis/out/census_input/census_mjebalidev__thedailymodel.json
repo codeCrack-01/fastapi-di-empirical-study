@@ -1,0 +1,301 @@
+{
+  "full_name": "mjebalidev/thedailymodel",
+  "commit_sha": "bdb485ca4074212cea7449ea7a3024c02d8794e0",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 29,
+    "files_production": 23,
+    "files_test": 6,
+    "pct_production": 0.7931
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 29,
+    "py_loc": 2267,
+    "import_table": {
+      "__future__": 19,
+      "logging": 12,
+      "app": 9,
+      "sqlmodel": 8,
+      "pydantic": 7,
+      "datetime": 6,
+      "json": 5,
+      "fastapi": 5,
+      "pytest": 4,
+      "google.": 2,
+      "typing": 2,
+      "apscheduler": 2,
+      "re": 2,
+      "tenacity": 2,
+      "tests": 2,
+      "argparse": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "sqlalchemy": 1,
+      "contextlib": 1,
+      "threading": 1,
+      "secrets": 1,
+      "urllib": 1,
+      "feedparser": 1,
+      "ddgs": 1,
+      "httpx": 1,
+      "trafilatura": 1,
+      "os": 1,
+      "tempfile": 1,
+      "sys": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/cli.py",
+        "line": 97,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 101,
+        "token": "settings",
+        "text": "days = settings.retention_days if args.days is None else args.days"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 112,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 114,
+        "token": "settings",
+        "text": "if not settings.gemini_api_key:"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 120,
+        "token": "settings",
+        "text": "client = genai.Client(api_key=settings.gemini_api_key)"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 121,
+        "token": "settings",
+        "text": "print(\"Configured fallback chain :\", \", \".join(settings.gemini_model_list))"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 134,
+        "token": "settings",
+        "text": "missing = [m for m in settings.gemini_model_list if m not in available]"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 87,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 91,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 13,
+        "token": "settings",
+        "text": "connect_args = {\"check_same_thread\": False} if settings.database_url.startswith(\"sqlite\") else {}"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 14,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, echo=False, connect_args=connect_args)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(editions.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(pipeline.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "\"llm\": \"gemini\" if settings.llm_is_live else \"mock\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "\"models\": settings.gemini_model_list if settings.llm_is_live else [\"mock\"],"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "\"languages\": settings.language_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "\"scheduler\": settings.enable_scheduler,"
+      },
+      {
+        "file": "backend/app/scheduler.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/scheduler.py",
+        "line": 19,
+        "token": "settings",
+        "text": "if not settings.enable_scheduler:"
+      },
+      {
+        "file": "backend/app/scheduler.py",
+        "line": 28,
+        "token": "settings",
+        "text": "CronTrigger(hour=settings.daily_cron_hour, minute=settings.daily_cron_minute),"
+      },
+      {
+        "file": "backend/app/scheduler.py",
+        "line": 35,
+        "token": "settings",
+        "text": "settings.daily_cron_hour,"
+      },
+      {
+        "file": "backend/app/scheduler.py",
+        "line": 36,
+        "token": "settings",
+        "text": "settings.daily_cron_minute,"
+      },
+      {
+        "file": "backend/app/api/editions.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/api/editions.py",
+        "line": 21,
+        "token": "settings",
+        "text": "return [settings.base_language, *_edition_i18n(e).keys()]"
+      },
+      {
+        "file": "backend/app/api/editions.py",
+        "line": 66,
+        "token": "settings",
+        "text": "lang = (lang or settings.base_language).lower()"
+      },
+      {
+        "file": "backend/app/api/editions.py",
+        "line": 83,
+        "token": "settings",
+        "text": "lang = (lang or settings.base_language).lower()"
+      },
+      {
+        "file": "backend/app/api/editions.py",
+        "line": 96,
+        "token": "settings",
+        "text": "lang = (lang or settings.base_language).lower()"
+      },
+      {
+        "file": "backend/app/api/pipeline.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/api/pipeline.py",
+        "line": 19,
+        "token": "settings",
+        "text": "expected = settings.trigger_secret"
+      },
+      {
+        "file": "backend/app/pipeline/analysis.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/pipeline/analysis.py",
+        "line": 69,
+        "token": "settings",
+        "text": "if len(stories) >= settings.max_articles:"
+      },
+      {
+        "file": "backend/app/pipeline/analysis.py",
+        "line": 79,
+        "token": "settings",
+        "text": "f\"stories (at most {settings.max_articles}). Cluster articles that cover the\","
+      },
+      {
+        "file": "backend/app/pipeline/analysis.py",
+        "line": 114,
+        "token": "settings",
+        "text": "stories = stories[: settings.max_articles]"
+      },
+      {
+        "file": "backend/app/pipeline/discovery.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/pipeline/discovery.py",
+        "line": 84,
+        "token": "settings",
+        "text": "backends = settings.web_search_backends"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

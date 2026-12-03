@@ -1,0 +1,327 @@
+{
+  "full_name": "NumeroQuadro/money-keeper-public",
+  "commit_sha": "7f51762c6d89a1ff0d539cbd738758fee7472929",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 42,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 42,
+  "coverage": {
+    "files_total": 71,
+    "files_production": 44,
+    "files_test": 27,
+    "pct_production": 0.6197
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 71,
+    "py_loc": 23889,
+    "import_table": {
+      "app": 82,
+      "__future__": 64,
+      "sqlalchemy": 50,
+      "datetime": 36,
+      "typing": 29,
+      "unittest": 29,
+      "decimal": 20,
+      "fastapi": 19,
+      "pathlib": 17,
+      "public": 14,
+      "re": 13,
+      "os": 12,
+      "psycopg": 12,
+      "dataclasses": 11,
+      "hashlib": 8,
+      "transactions": 7,
+      "logging": 6,
+      "collections": 5,
+      "importlib": 5,
+      "argparse": 5,
+      "json": 5,
+      "sys": 5,
+      "urllib": 4,
+      "uuid": 4,
+      "scoped_tx": 3,
+      "scoped_links": 3,
+      "pydantic": 2,
+      "transfer_links": 2,
+      "flagged": 2,
+      "time": 2,
+      "contextlib": 2,
+      "io": 2,
+      "tempfile": 2,
+      "asyncio": 2,
+      "telegram": 2,
+      "csv": 2,
+      "scoped_rows": 2,
+      "scoped": 2,
+      "pydantic_settings": 1,
+      "secrets": 1,
+      "threading": 1,
+      "enum": 1,
+      "statements": 1,
+      "transaction_statement_links": 1,
+      "statement_rows": 1,
+      "pg_class": 1,
+      "pg_proc": 1,
+      "pg_depend": 1,
+      "unnest": 1,
+      "functools": 1,
+      "shutil": 1,
+      "pypdf": 1,
+      "yaml": 1,
+      "types": 1,
+      "random": 1,
+      "requests": 1,
+      "bot": 1
+    },
+    "hits": [
+      {
+        "file": "api/app/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "api/app/config.py",
+        "line": 17,
+        "token": "settings",
+        "text": "\"settings\","
+      },
+      {
+        "file": "api/app/config.py",
+        "line": 73,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "api/app/db.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "api/app/db.py",
+        "line": 61,
+        "token": "settings",
+        "text": "url = validate_database_url(settings.database_url)"
+      },
+      {
+        "file": "api/app/db.py",
+        "line": 71,
+        "token": "settings",
+        "text": "pool_size=settings.db_pool_size,"
+      },
+      {
+        "file": "api/app/db.py",
+        "line": 72,
+        "token": "settings",
+        "text": "max_overflow=settings.db_max_overflow,"
+      },
+      {
+        "file": "api/app/db.py",
+        "line": 73,
+        "token": "settings",
+        "text": "pool_timeout=settings.db_pool_timeout_seconds,"
+      },
+      {
+        "file": "api/app/db.py",
+        "line": 82,
+        "token": "settings",
+        "text": "search_path = settings.db_search_path"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "cors_origins, cors_allow_credentials = build_cors_options(settings.cors_allowed_origins)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "settings.ensure_paths()"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 88,
+        "token": "settings",
+        "text": "token = settings.api_admin_token"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 99,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 113,
+        "token": "include_router",
+        "text": "app.include_router(accounts_router, prefix=\"/api\")"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 114,
+        "token": "include_router",
+        "text": "app.include_router(analytics_router, prefix=\"/api\")"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 115,
+        "token": "include_router",
+        "text": "app.include_router(transactions_router, prefix=\"/api\")"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 116,
+        "token": "include_router",
+        "text": "app.include_router(statements_router, prefix=\"/api\")"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 117,
+        "token": "include_router",
+        "text": "app.include_router(imports_router, prefix=\"/api\")"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 118,
+        "token": "include_router",
+        "text": "app.include_router(exceptions_router, prefix=\"/api\")"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 119,
+        "token": "include_router",
+        "text": "app.include_router(rules_router, prefix=\"/api\")"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 120,
+        "token": "include_router",
+        "text": "app.include_router(metrics_router, prefix=\"/api\")"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 121,
+        "token": "include_router",
+        "text": "app.include_router(net_worth_router, prefix=\"/api\")"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 122,
+        "token": "include_router",
+        "text": "app.include_router(transfers_router, prefix=\"/api\")"
+      },
+      {
+        "file": "api/app/api/imports.py",
+        "line": 28,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "api/app/api/imports.py",
+        "line": 44,
+        "token": "settings",
+        "text": "uploads_root = Path(settings.uploads_dir).resolve()"
+      },
+      {
+        "file": "api/app/api/imports.py",
+        "line": 177,
+        "token": "settings",
+        "text": "file_path, file_hash = save_upload(upload, settings.uploads_dir)"
+      },
+      {
+        "file": "api/app/api/imports.py",
+        "line": 322,
+        "token": "settings",
+        "text": "uploads_root = Path(settings.uploads_dir).resolve()"
+      },
+      {
+        "file": "api/app/api/imports.py",
+        "line": 330,
+        "token": "settings",
+        "text": "settings.uploads_dir,"
+      },
+      {
+        "file": "api/app/tests/test_config_guards.py",
+        "line": 36,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "api/app/tests/test_config_guards.py",
+        "line": 37,
+        "token": "settings",
+        "text": "self.assertEqual(settings.database_url, \"postgresql://localhost/test_db\")"
+      },
+      {
+        "file": "api/app/tests/test_config_guards.py",
+        "line": 53,
+        "token": "settings",
+        "text": "def test_shared_validation_matches_settings(self) -> None:"
+      },
+      {
+        "file": "api/app/tests/test_config_guards.py",
+        "line": 74,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "api/app/tests/test_config_guards.py",
+        "line": 75,
+        "token": "settings",
+        "text": "self.assertEqual(settings.db_search_path, \"public, analytics\")"
+      },
+      {
+        "file": "api/app/tests/test_imports_api.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "api/app/tests/test_imports_api.py",
+        "line": 27,
+        "token": "settings",
+        "text": "self._previous_uploads_dir = settings.uploads_dir"
+      },
+      {
+        "file": "api/app/tests/test_imports_api.py",
+        "line": 28,
+        "token": "settings",
+        "text": "settings.uploads_dir = self._tmpdir.name"
+      },
+      {
+        "file": "api/app/tests/test_imports_api.py",
+        "line": 31,
+        "token": "settings",
+        "text": "settings.uploads_dir = self._previous_uploads_dir"
+      },
+      {
+        "file": "api/app/tests/test_imports_api.py",
+        "line": 68,
+        "token": "settings",
+        "text": "files_on_disk = list(Path(settings.uploads_dir).glob(\"*.pdf\"))"
+      },
+      {
+        "file": "api/app/tests/test_imports_api.py",
+        "line": 101,
+        "token": "settings",
+        "text": "files_on_disk = list(Path(settings.uploads_dir).glob(\"*.pdf\"))"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,309 @@
+{
+  "full_name": "misterberns/kidschores",
+  "commit_sha": "99768f7d3c70f256a257a8eaeee0c47170d04356",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 200,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 200,
+  "coverage": {
+    "files_total": 61,
+    "files_production": 45,
+    "files_test": 16,
+    "pct_production": 0.7377
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 61,
+    "py_loc": 10843,
+    "import_table": {
+      "app": 48,
+      "sqlalchemy": 37,
+      "datetime": 30,
+      "typing": 27,
+      "logging": 24,
+      "fastapi": 24,
+      "pydantic": 12,
+      "conftest": 12,
+      "os": 10,
+      "uuid": 9,
+      "time": 6,
+      "pathlib": 5,
+      "asyncio": 5,
+      "sys": 4,
+      "alembic": 4,
+      "email": 4,
+      "apscheduler": 3,
+      "hashlib": 3,
+      "jwt": 3,
+      "collections": 3,
+      "pytest": 3,
+      "contextlib": 2,
+      "json": 2,
+      "starlette": 2,
+      "secrets": 2,
+      "html": 2,
+      "unittest": 2,
+      "pydantic_settings": 1,
+      "contextvars": 1,
+      "sentry_sdk": 1,
+      "bcrypt": 1,
+      "sqlite3": 1,
+      "httpx": 1,
+      "io": 1,
+      "csv": 1,
+      "aiosmtplib": 1,
+      "pywebpush": 1,
+      "base64": 1,
+      "tempfile": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application configuration settings.\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from environment variables.\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 47,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "_secret = (settings.jwt_secret_key or \"\").strip()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 79,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestIdMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 82,
+        "token": "settings",
+        "text": "_cors_origins = [o.strip() for o in settings.cors_origins.split(\",\") if o.strip()]"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 83,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 92,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=\"/api/auth\", tags=[\"Authentication\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 93,
+        "token": "include_router",
+        "text": "app.include_router(api_tokens.router, prefix=\"/api/tokens\", tags=[\"API Tokens\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 94,
+        "token": "include_router",
+        "text": "app.include_router(kids.router, prefix=\"/api/kids\", tags=[\"Kids\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 95,
+        "token": "include_router",
+        "text": "app.include_router(parents.router, prefix=\"/api/parents\", tags=[\"Parents\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 96,
+        "token": "include_router",
+        "text": "app.include_router(chores.router, prefix=\"/api/chores\", tags=[\"Chores\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 97,
+        "token": "include_router",
+        "text": "app.include_router(rewards.router, prefix=\"/api/rewards\", tags=[\"Rewards\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 98,
+        "token": "include_router",
+        "text": "app.include_router(approvals.router, prefix=\"/api/approvals\", tags=[\"Approvals\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 99,
+        "token": "include_router",
+        "text": "app.include_router(notifications.router, prefix=\"/api\", tags=[\"Notifications\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 100,
+        "token": "include_router",
+        "text": "app.include_router(categories.router, prefix=\"/api/categories\", tags=[\"Categories\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 101,
+        "token": "include_router",
+        "text": "app.include_router(allowance.router, prefix=\"/api/allowance\", tags=[\"Allowance\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 102,
+        "token": "include_router",
+        "text": "app.include_router(history.router, prefix=\"/api/history\", tags=[\"History\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 103,
+        "token": "include_router",
+        "text": "app.include_router(badges.router, prefix=\"/api/badges\", tags=[\"Badges\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 104,
+        "token": "include_router",
+        "text": "app.include_router(challenges.router, prefix=\"/api/challenges\", tags=[\"Challenges\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 105,
+        "token": "include_router",
+        "text": "app.include_router(goals.router, prefix=\"/api/goals\", tags=[\"Savings Goals\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 106,
+        "token": "include_router",
+        "text": "app.include_router(feedback.router, prefix=\"/api/feedback\", tags=[\"Feedback\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 114,
+        "token": "include_router",
+        "text": "app.include_router(test_router.router, prefix=\"/api/test\", tags=[\"Testing\"])"
+      },
+      {
+        "file": "backend/app/models.py",
+        "line": 487,
+        "token": "settings",
+        "text": "__tablename__ = \"allowance_settings\""
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 62,
+        "token": "settings",
+        "text": "expire = datetime.now(timezone.utc) + timedelta(minutes=settings.access_token_expire_minutes)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 64,
+        "token": "settings",
+        "text": "return jwt.encode(to_encode, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 80,
+        "token": "settings",
+        "text": "expire = datetime.now(timezone.utc) + timedelta(days=settings.refresh_token_expire_days)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 83,
+        "token": "settings",
+        "text": "return jwt.encode(to_encode, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 91,
+        "token": "settings",
+        "text": "settings.jwt_secret_key,"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 92,
+        "token": "settings",
+        "text": "algorithms=[settings.jwt_algorithm]"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 107,
+        "token": "settings",
+        "text": "full_token = f\"{settings.api_token_prefix}{random_part}\""
+      },
+      {
+        "file": "backend/app/migrations/migrate_auth.py",
+        "line": 22,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/migrations/migrate_auth.py",
+        "line": 30,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url)"
+      },
+      {
+        "file": "backend/app/migrations/v2_features.py",
+        "line": 208,
+        "token": "settings",
+        "text": "if not table_exists(cursor, \"allowance_settings\"):"
+      },
+      {
+        "file": "backend/app/migrations/v2_features.py",
+        "line": 209,
+        "token": "settings",
+        "text": "print(\"  Creating table: allowance_settings\")"
+      },
+      {
+        "file": "backend/app/migrations/v2_features.py",
+        "line": 211,
+        "token": "settings",
+        "text": "CREATE TABLE allowance_settings ("
+      },
+      {
+        "file": "backend/app/migrations/v2_features.py",
+        "line": 225,
+        "token": "settings",
+        "text": "print(\"  Table exists: allowance_settings\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

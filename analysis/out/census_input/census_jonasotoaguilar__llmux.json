@@ -1,0 +1,289 @@
+{
+  "full_name": "jonasotoaguilar/llmux",
+  "commit_sha": "4d610359f2a936a55277afd81d640577241cae5f",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 21,
+    "files_production": 17,
+    "files_test": 4,
+    "pct_production": 0.8095
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 21,
+    "py_loc": 5353,
+    "import_table": {
+      "llmux": 56,
+      "opentelemetry": 21,
+      "__future__": 15,
+      "fastapi": 11,
+      "collections": 9,
+      "typing": 8,
+      "pydantic": 6,
+      "json": 4,
+      "httpx": 4,
+      "pytest": 4,
+      "contextlib": 3,
+      "urllib": 2,
+      "dataclasses": 2,
+      "pydantic_settings": 1,
+      "time": 1,
+      "types": 1,
+      "asyncio": 1,
+      "starlette": 1,
+      "inspect": 1
+    },
+    "hits": [
+      {
+        "file": "src/llmux/config.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict"
+      },
+      {
+        "file": "src/llmux/config.py",
+        "line": 48,
+        "token": "settings",
+        "text": "# OpenAI provider settings (provider-routing-functional-slice / PR1)."
+      },
+      {
+        "file": "src/llmux/config.py",
+        "line": 64,
+        "token": "settings",
+        "text": "# Anthropic provider settings (anthropic-provider-adapter-slice / PR1)."
+      },
+      {
+        "file": "src/llmux/main.py",
+        "line": 11,
+        "token": "app.state",
+        "text": "is only on ``app.state`` when complete) holds."
+      },
+      {
+        "file": "src/llmux/main.py",
+        "line": 14,
+        "token": "app.state",
+        "text": "``app.state.telemetry`` so the chat handler can pick it up. The"
+      },
+      {
+        "file": "src/llmux/main.py",
+        "line": 21,
+        "token": "app.state",
+        "text": "own its clients — the registry is only assigned to ``app.state`` after"
+      },
+      {
+        "file": "src/llmux/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "src/llmux/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "resolved = settings if settings is not None else Settings()  # type: ignore[call-arg]"
+      },
+      {
+        "file": "src/llmux/main.py",
+        "line": 63,
+        "token": "app.state",
+        "text": "_app.state.telemetry = build_chat_telemetry(tracer=tracer, meter=meter)"
+      },
+      {
+        "file": "src/llmux/main.py",
+        "line": 77,
+        "token": "app.state",
+        "text": "_app.state.providers = registry"
+      },
+      {
+        "file": "src/llmux/main.py",
+        "line": 93,
+        "token": "app.state",
+        "text": "app.state.settings = resolved"
+      },
+      {
+        "file": "src/llmux/main.py",
+        "line": 94,
+        "token": "include_router",
+        "text": "app.include_router(health_router, prefix=\"/v1\")"
+      },
+      {
+        "file": "src/llmux/main.py",
+        "line": 95,
+        "token": "include_router",
+        "text": "app.include_router(models_router, prefix=\"/v1\")"
+      },
+      {
+        "file": "src/llmux/main.py",
+        "line": 96,
+        "token": "include_router",
+        "text": "app.include_router(chat_router, prefix=\"/v1\")"
+      },
+      {
+        "file": "src/llmux/api/chat.py",
+        "line": 155,
+        "token": "app.state",
+        "text": "request.app.state, \"telemetry\", _NOOP_TELEMETRY"
+      },
+      {
+        "file": "src/llmux/api/chat.py",
+        "line": 157,
+        "token": "app.state",
+        "text": "registry: ProviderRegistry | None = getattr(request.app.state, \"providers\", None)"
+      },
+      {
+        "file": "src/llmux/api/health.py",
+        "line": 12,
+        "token": "app.state",
+        "text": "settings = request.app.state.settings"
+      },
+      {
+        "file": "src/llmux/api/health.py",
+        "line": 15,
+        "token": "settings",
+        "text": "\"version\": settings.llmux_version,"
+      },
+      {
+        "file": "src/llmux/api/health.py",
+        "line": 16,
+        "token": "settings",
+        "text": "\"providers_configured\": list(settings.llmux_providers_configured),"
+      },
+      {
+        "file": "src/llmux/api/models.py",
+        "line": 4,
+        "token": "app.state",
+        "text": ":class:`ProviderRegistry` stored on ``app.state.providers``. When no"
+      },
+      {
+        "file": "src/llmux/api/models.py",
+        "line": 29,
+        "token": "app.state",
+        "text": "``app.state.providers`` is missing the response is an empty list,"
+      },
+      {
+        "file": "src/llmux/api/models.py",
+        "line": 32,
+        "token": "app.state",
+        "text": "registry: ProviderRegistry | None = getattr(request.app.state, \"providers\", None)"
+      },
+      {
+        "file": "src/llmux/core/providers/registry.py",
+        "line": 87,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "src/llmux/core/providers/registry.py",
+        "line": 97,
+        "token": "settings",
+        "text": "if settings.openai_api_key is None:"
+      },
+      {
+        "file": "src/llmux/core/providers/registry.py",
+        "line": 107,
+        "token": "settings",
+        "text": "api_key=settings.openai_api_key,"
+      },
+      {
+        "file": "src/llmux/core/providers/registry.py",
+        "line": 108,
+        "token": "settings",
+        "text": "base_url=settings.openai_base_url,"
+      },
+      {
+        "file": "src/llmux/core/providers/registry.py",
+        "line": 109,
+        "token": "settings",
+        "text": "models=tuple(settings.openai_models),"
+      },
+      {
+        "file": "src/llmux/core/providers/registry.py",
+        "line": 110,
+        "token": "settings",
+        "text": "timeout_s=settings.openai_timeout_s,"
+      },
+      {
+        "file": "src/llmux/core/providers/registry.py",
+        "line": 116,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "src/llmux/core/providers/registry.py",
+        "line": 123,
+        "token": "settings",
+        "text": "registry-owned client, and the ``ANTHROPIC_*`` settings wiring."
+      },
+      {
+        "file": "src/llmux/core/providers/registry.py",
+        "line": 125,
+        "token": "settings",
+        "text": "if settings.anthropic_api_key is None:"
+      },
+      {
+        "file": "src/llmux/core/providers/registry.py",
+        "line": 135,
+        "token": "settings",
+        "text": "api_key=settings.anthropic_api_key,"
+      },
+      {
+        "file": "src/llmux/core/providers/registry.py",
+        "line": 136,
+        "token": "settings",
+        "text": "base_url=settings.anthropic_base_url,"
+      },
+      {
+        "file": "src/llmux/core/providers/registry.py",
+        "line": 137,
+        "token": "settings",
+        "text": "version=settings.anthropic_version,"
+      },
+      {
+        "file": "src/llmux/core/providers/registry.py",
+        "line": 138,
+        "token": "settings",
+        "text": "models=tuple(settings.anthropic_models),"
+      },
+      {
+        "file": "src/llmux/core/providers/registry.py",
+        "line": 139,
+        "token": "settings",
+        "text": "timeout_s=settings.anthropic_timeout_s,"
+      },
+      {
+        "file": "src/llmux/core/providers/registry.py",
+        "line": 145,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "src/llmux/core/providers/registry.py",
+        "line": 162,
+        "token": "settings",
+        "text": "for slug in settings.llmux_providers_configured:"
+      },
+      {
+        "file": "src/llmux/core/providers/registry.py",
+        "line": 170,
+        "token": "settings",
+        "text": "entries.append(_build_openai(settings, client_factory, created_clients))"
+      },
+      {
+        "file": "src/llmux/core/providers/registry.py",
+        "line": 173,
+        "token": "settings",
+        "text": "_build_anthropic(settings, client_factory, created_clients)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

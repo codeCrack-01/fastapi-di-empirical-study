@@ -1,0 +1,322 @@
+{
+  "full_name": "kevindraai/exitlane",
+  "commit_sha": "c5f0d8614eb1bdbf0f55c3714ff39d6144aea2b3",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 55,
+    "files_production": 28,
+    "files_test": 27,
+    "pct_production": 0.5091
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 55,
+    "py_loc": 17343,
+    "import_table": {
+      "exitlane": 100,
+      "asyncio": 29,
+      "__future__": 27,
+      "pathlib": 27,
+      "sqlite3": 22,
+      "pytest": 20,
+      "fastapi": 18,
+      "collections": 14,
+      "datetime": 14,
+      "os": 12,
+      "ipaddress": 11,
+      "json": 11,
+      "re": 11,
+      "dataclasses": 8,
+      "time": 7,
+      "urllib": 7,
+      "shutil": 6,
+      "hashlib": 5,
+      "logging": 4,
+      "typing": 4,
+      "pydantic": 4,
+      "uuid": 4,
+      "contextlib": 4,
+      "cryptography": 4,
+      "pyotp": 4,
+      "sys": 3,
+      "io": 3,
+      "tempfile": 3,
+      "platform": 3,
+      "getpass": 2,
+      "stat": 2,
+      "hmac": 2,
+      "base64": 2,
+      "secrets": 2,
+      "tarfile": 2,
+      "socket": 2,
+      "html": 2,
+      "subprocess": 2,
+      "types": 2,
+      "argparse": 1,
+      "posixpath": 1,
+      "fcntl": 1,
+      "struct": 1,
+      "segno": 1,
+      "abc": 1,
+      "enum": 1,
+      "http": 1,
+      "termios": 1,
+      "zoneinfo": 1,
+      "statistics": 1,
+      "starlette": 1,
+      "itertools": 1
+    },
+    "hits": [
+      {
+        "file": "backend/exitlane/cli.py",
+        "line": 194,
+        "token": "settings",
+        "text": "\"network.security_settings_updated\","
+      },
+      {
+        "file": "backend/exitlane/cli.py",
+        "line": 195,
+        "token": "settings",
+        "text": "metadata=network_security.settings_updated_event_metadata(updated, changed),"
+      },
+      {
+        "file": "backend/exitlane/cli.py",
+        "line": 198,
+        "token": "settings",
+        "text": "print(\"No database settings changed; environment overrides remain effective.\")"
+      },
+      {
+        "file": "backend/exitlane/cli.py",
+        "line": 219,
+        "token": "settings",
+        "text": "record_event(\"network.security_settings_reset_locally\")"
+      },
+      {
+        "file": "backend/exitlane/cli.py",
+        "line": 220,
+        "token": "settings",
+        "text": "print(\"Stored proxy settings removed. All sessions were revoked.\")"
+      },
+      {
+        "file": "backend/exitlane/cli.py",
+        "line": 382,
+        "token": "settings",
+        "text": "subcommands.add_parser(\"network-status\", help=\"show effective network security settings\")"
+      },
+      {
+        "file": "backend/exitlane/cli.py",
+        "line": 385,
+        "token": "settings",
+        "text": "help=\"reset database network security settings and revoke every session\","
+      },
+      {
+        "file": "backend/exitlane/cli.py",
+        "line": 392,
+        "token": "settings",
+        "text": "proxy_set = proxy_commands.add_parser(\"set\", help=\"store one or more proxy settings\")"
+      },
+      {
+        "file": "backend/exitlane/cli.py",
+        "line": 402,
+        "token": "settings",
+        "text": "proxy_commands.add_parser(\"reset\", help=\"remove all stored proxy settings\")"
+      },
+      {
+        "file": "backend/exitlane/core.py",
+        "line": 19,
+        "token": "settings",
+        "text": "\"\"\"Raised when a transactional settings write cannot be completed.\"\"\""
+      },
+      {
+        "file": "backend/exitlane/core.py",
+        "line": 38,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS settings("
+      },
+      {
+        "file": "backend/exitlane/core.py",
+        "line": 171,
+        "token": "settings",
+        "text": "row = c.execute(\"SELECT value FROM settings WHERE key=?\", (key,)).fetchone()"
+      },
+      {
+        "file": "backend/exitlane/core.py",
+        "line": 175,
+        "token": "settings",
+        "text": "def stored_settings(keys: tuple[str, ...]) -> dict[str, object]:"
+      },
+      {
+        "file": "backend/exitlane/core.py",
+        "line": 176,
+        "token": "settings",
+        "text": "\"\"\"Return only explicitly stored settings from an internal key allowlist.\"\"\""
+      },
+      {
+        "file": "backend/exitlane/core.py",
+        "line": 183,
+        "token": "settings",
+        "text": "\"SELECT key,value FROM settings WHERE key=?\", (key,)"
+      },
+      {
+        "file": "backend/exitlane/core.py",
+        "line": 193,
+        "token": "settings",
+        "text": "\"INSERT INTO settings VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value\","
+      },
+      {
+        "file": "backend/exitlane/core.py",
+        "line": 198,
+        "token": "settings",
+        "text": "def set_settings(values: dict[str, object]) -> None:"
+      },
+      {
+        "file": "backend/exitlane/core.py",
+        "line": 199,
+        "token": "settings",
+        "text": "\"\"\"Persist a validated group of settings in one transaction.\"\"\""
+      },
+      {
+        "file": "backend/exitlane/core.py",
+        "line": 205,
+        "token": "settings",
+        "text": "\"\"\"INSERT INTO settings(key, value) VALUES(?, ?)"
+      },
+      {
+        "file": "backend/exitlane/core.py",
+        "line": 213,
+        "token": "settings",
+        "text": "def delete_settings(keys: tuple[str, ...]) -> None:"
+      },
+      {
+        "file": "backend/exitlane/core.py",
+        "line": 214,
+        "token": "settings",
+        "text": "\"\"\"Delete a validated group of internal settings in one transaction.\"\"\""
+      },
+      {
+        "file": "backend/exitlane/core.py",
+        "line": 220,
+        "token": "settings",
+        "text": "connection.executemany(\"DELETE FROM settings WHERE key=?\", ((key,) for key in keys))"
+      },
+      {
+        "file": "backend/exitlane/events.py",
+        "line": 38,
+        "token": "settings",
+        "text": "\"settings.updated\": (\"settings\", \"info\", {\"fields\"}),"
+      },
+      {
+        "file": "backend/exitlane/events.py",
+        "line": 39,
+        "token": "settings",
+        "text": "\"settings.timezone_changed\": ("
+      },
+      {
+        "file": "backend/exitlane/events.py",
+        "line": 40,
+        "token": "settings",
+        "text": "\"settings\","
+      },
+      {
+        "file": "backend/exitlane/events.py",
+        "line": 44,
+        "token": "settings",
+        "text": "\"settings.timezone_reconciled\": ("
+      },
+      {
+        "file": "backend/exitlane/events.py",
+        "line": 45,
+        "token": "settings",
+        "text": "\"settings\","
+      },
+      {
+        "file": "backend/exitlane/events.py",
+        "line": 49,
+        "token": "settings",
+        "text": "\"settings.timezone_change_failed\": (\"settings\", \"error\", {\"reason\"}),"
+      },
+      {
+        "file": "backend/exitlane/events.py",
+        "line": 50,
+        "token": "settings",
+        "text": "\"settings.timezone_rolled_back\": (\"settings\", \"warning\", set()),"
+      },
+      {
+        "file": "backend/exitlane/events.py",
+        "line": 51,
+        "token": "settings",
+        "text": "\"network.security_settings_updated\": ("
+      },
+      {
+        "file": "backend/exitlane/events.py",
+        "line": 52,
+        "token": "settings",
+        "text": "\"settings\","
+      },
+      {
+        "file": "backend/exitlane/events.py",
+        "line": 56,
+        "token": "settings",
+        "text": "\"network.security_settings_reset_locally\": (\"settings\", \"warning\", set()),"
+      },
+      {
+        "file": "backend/exitlane/events.py",
+        "line": 119,
+        "token": "settings",
+        "text": "\"settings_storage_failed\","
+      },
+      {
+        "file": "backend/exitlane/html.py",
+        "line": 23,
+        "token": "settings",
+        "text": "\"views/settings\": \"partials/views/settings.html\","
+      },
+      {
+        "file": "backend/exitlane/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "set_settings,"
+      },
+      {
+        "file": "backend/exitlane/main.py",
+        "line": 96,
+        "token": "settings",
+        "text": "from exitlane.settings import ("
+      },
+      {
+        "file": "backend/exitlane/main.py",
+        "line": 99,
+        "token": "settings",
+        "text": "current_general_settings,"
+      },
+      {
+        "file": "backend/exitlane/main.py",
+        "line": 101,
+        "token": "settings",
+        "text": "settings_response,"
+      },
+      {
+        "file": "backend/exitlane/main.py",
+        "line": 102,
+        "token": "settings",
+        "text": "update_settings,"
+      },
+      {
+        "file": "backend/exitlane/main.py",
+        "line": 283,
+        "token": "settings",
+        "text": "record_event(\"settings.timezone_change_failed\", metadata={\"reason\": error.code})"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

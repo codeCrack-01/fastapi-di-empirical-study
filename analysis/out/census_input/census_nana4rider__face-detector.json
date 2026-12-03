@@ -1,0 +1,174 @@
+{
+  "full_name": "nana4rider/face-detector",
+  "commit_sha": "c2483503b4668aae598aad6bed16cbe90db3143d",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 1,
+    "yield_dep_total": 0
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 9,
+    "files_production": 6,
+    "files_test": 3,
+    "pct_production": 0.6667
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 9,
+    "py_loc": 604,
+    "import_table": {
+      "face_detector": 11,
+      "fastapi": 8,
+      "cv2": 4,
+      "numpy": 4,
+      "typing": 3,
+      "dataclasses": 3,
+      "pathlib": 3,
+      "mediapipe": 2,
+      "os": 1,
+      "threading": 1,
+      "collections": 1,
+      "contextlib": 1,
+      "importlib": 1,
+      "json": 1,
+      "sys": 1,
+      "io": 1,
+      "pytest": 1,
+      "starlette": 1
+    },
+    "hits": [
+      {
+        "file": "face_detector/api.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from face_detector.config import settings"
+      },
+      {
+        "file": "face_detector/api.py",
+        "line": 37,
+        "token": "app.state",
+        "text": "return cast(FaceDetector, request.app.state.face_detector)"
+      },
+      {
+        "file": "face_detector/api.py",
+        "line": 79,
+        "token": "settings",
+        "text": "settings.model_min_confidence"
+      },
+      {
+        "file": "face_detector/api.py",
+        "line": 138,
+        "token": "settings",
+        "text": "return FileResponse(settings.static_dir / \"index.html\", media_type=\"text/html\")"
+      },
+      {
+        "file": "face_detector/api.py",
+        "line": 148,
+        "token": "settings",
+        "text": "return FileResponse(settings.static_dir / \"icon.png\", media_type=\"image/png\")"
+      },
+      {
+        "file": "face_detector/config.py",
+        "line": 20,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "face_detector/main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from face_detector.config import settings"
+      },
+      {
+        "file": "face_detector/main.py",
+        "line": 19,
+        "token": "app.state",
+        "text": "app.state.face_detector = FaceDetector("
+      },
+      {
+        "file": "face_detector/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "settings.model_path,"
+      },
+      {
+        "file": "face_detector/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "settings.model_min_confidence,"
+      },
+      {
+        "file": "face_detector/main.py",
+        "line": 24,
+        "token": "app.state",
+        "text": "app.state.face_detector.close()"
+      },
+      {
+        "file": "face_detector/main.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "application.include_router(router)"
+      },
+      {
+        "file": "face_detector/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "StaticFiles(directory=settings.static_dir),"
+      },
+      {
+        "file": "tests/test_api.py",
+        "line": 50,
+        "token": "settings",
+        "text": "assert response.path == api.settings.static_dir / \"icon.png\""
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from face_detector.config import settings"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "def test_default_settings_are_valid() -> None:"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "assert settings.model_path.is_file()"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "assert settings.static_dir.joinpath(\"index.html\").is_file()"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "assert settings.static_dir.joinpath(\"app.js\").is_file()"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "assert settings.static_dir.joinpath(\"icon.png\").is_file()"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 9,
+        "token": "settings",
+        "text": "assert 0 <= settings.model_min_confidence <= 1"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 21
+}

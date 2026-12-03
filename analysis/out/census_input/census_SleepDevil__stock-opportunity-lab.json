@@ -1,0 +1,324 @@
+{
+  "full_name": "SleepDevil/stock-opportunity-lab",
+  "commit_sha": "36dd4f9288671722922cab00d884e52819d1acab",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 9,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 9,
+  "coverage": {
+    "files_total": 58,
+    "files_production": 46,
+    "files_test": 12,
+    "pct_production": 0.7931
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 58,
+    "py_loc": 27857,
+    "import_table": {
+      "app": 337,
+      "__future__": 56,
+      "pandas": 41,
+      "typing": 38,
+      "datetime": 29,
+      "json": 23,
+      "dataclasses": 21,
+      "urllib": 20,
+      "pathlib": 15,
+      "math": 15,
+      "re": 14,
+      "akshare": 11,
+      "os": 10,
+      "fastapi": 10,
+      "threading": 9,
+      "hashlib": 8,
+      "time": 8,
+      "logging": 7,
+      "concurrent": 7,
+      "zoneinfo": 7,
+      "pytest": 7,
+      "io": 4,
+      "importlib": 4,
+      "contextlib": 3,
+      "curl_cffi": 3,
+      "html": 3,
+      "sys": 2,
+      "secrets": 2,
+      "pydantic": 2,
+      "subprocess": 2,
+      "hmac": 2,
+      "psycopg": 2,
+      "functools": 2,
+      "ssl": 2,
+      "certifi": 2,
+      "http": 2,
+      "dotenv": 1,
+      "shlex": 1,
+      "base64": 1,
+      "ipaddress": 1,
+      "copy": 1,
+      "collections": 1,
+      "queue": 1,
+      "sqlite3": 1,
+      "ast": 1,
+      "requests": 1,
+      "pypinyin": 1,
+      "decimal": 1,
+      "statistics": 1,
+      "csv": 1,
+      "email": 1,
+      "xml": 1,
+      "types": 1,
+      "uvicorn": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 84,
+        "token": "settings",
+        "text": "from app.services.notification_settings import load_notification_settings, normalize_user_email, save_notification_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 130,
+        "token": "include_router",
+        "text": "app.include_router(watchlist_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 140,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 236,
+        "token": "get_config",
+        "text": "def get_config():"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 266,
+        "token": "settings",
+        "text": "@app.get(\"/api/notification-settings\", response_model=NotificationSettings, dependencies=[Depends(require_frontend_client)])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 267,
+        "token": "settings",
+        "text": "def get_notification_settings(user_email: str | None = None) -> NotificationSettings:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 269,
+        "token": "settings",
+        "text": "return load_notification_settings(CONFIG, user_email)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 274,
+        "token": "settings",
+        "text": "@app.put(\"/api/notification-settings\", response_model=NotificationSettings, dependencies=[Depends(require_frontend_client)])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 275,
+        "token": "settings",
+        "text": "def put_notification_settings(request: NotificationSettingsUpdate) -> NotificationSettings:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 277,
+        "token": "settings",
+        "text": "return save_notification_settings("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 290,
+        "token": "settings",
+        "text": "@app.post(\"/api/notification-settings/test\", response_model=ApiMessage, dependencies=[Depends(require_frontend_client)])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 292,
+        "token": "settings",
+        "text": "settings = load_notification_settings(CONFIG, request.user_email if request else None)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 293,
+        "token": "settings",
+        "text": "if not settings.user_email:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 295,
+        "token": "settings",
+        "text": "ok = send_feishu_tip(\"Stock Opportunity Lab 测试通知：飞书机器人已经打通。\", settings.user_email)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 300,
+        "token": "settings",
+        "text": "\"/api/notification-settings/watchlist-commentary/test\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 307,
+        "token": "settings",
+        "text": "settings = load_notification_settings(CONFIG, request.user_email if request else None)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 308,
+        "token": "settings",
+        "text": "if not settings.user_email:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 310,
+        "token": "settings",
+        "text": "if not settings.watchlist_commentary_feishu_chat_id or not settings.watchlist_commentary_platform_url:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 328,
+        "token": "settings",
+        "text": "card = build_watchlist_commentary_card(result, settings.watchlist_commentary_platform_url)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 329,
+        "token": "settings",
+        "text": "ok = send_feishu_card(card, settings.watchlist_commentary_feishu_chat_id, config=CONFIG)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 712,
+        "token": "settings",
+        "text": "settings = load_notification_settings(CONFIG, request.user_email)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 713,
+        "token": "settings",
+        "text": "if not settings.watchlist_commentary_feishu_enabled:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 715,
+        "token": "settings",
+        "text": "if not settings.watchlist_commentary_feishu_chat_id or not settings.watchlist_commentary_platform_url:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 717,
+        "token": "settings",
+        "text": "card = build_watchlist_commentary_card(result, settings.watchlist_commentary_platform_url)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 718,
+        "token": "settings",
+        "text": "sent = send_feishu_card(card, settings.watchlist_commentary_feishu_chat_id, config=CONFIG)"
+      },
+      {
+        "file": "backend/app/services/daily_screen_schedule.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from app.services.notification_settings import load_notification_settings"
+      },
+      {
+        "file": "backend/app/services/daily_screen_schedule.py",
+        "line": 196,
+        "token": "settings",
+        "text": "settings = load_notification_settings(config, target.user_email)"
+      },
+      {
+        "file": "backend/app/services/daily_screen_schedule.py",
+        "line": 197,
+        "token": "settings",
+        "text": "if settings.board_exclusion_enabled:"
+      },
+      {
+        "file": "backend/app/services/daily_screen_schedule.py",
+        "line": 198,
+        "token": "settings",
+        "text": "return list(settings.excluded_boards)"
+      },
+      {
+        "file": "backend/app/services/daily_screen_schedule.py",
+        "line": 218,
+        "token": "settings",
+        "text": "defaults = load_notification_settings(config, None)"
+      },
+      {
+        "file": "backend/app/services/learning_store.py",
+        "line": 35,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS user_settings ("
+      },
+      {
+        "file": "backend/app/services/learning_store.py",
+        "line": 43,
+        "token": "settings",
+        "text": "\"CREATE INDEX IF NOT EXISTS idx_user_settings_updated_at ON user_settings(updated_at)\","
+      },
+      {
+        "file": "backend/app/services/learning_store.py",
+        "line": 286,
+        "token": "settings",
+        "text": "def get_user_settings(config: AppConfig, user_email: str) -> dict[str, Any]:"
+      },
+      {
+        "file": "backend/app/services/learning_store.py",
+        "line": 289,
+        "token": "settings",
+        "text": "row = execute(conn, \"SELECT * FROM user_settings WHERE user_email = ?\", (user_email,)).fetchone()"
+      },
+      {
+        "file": "backend/app/services/learning_store.py",
+        "line": 290,
+        "token": "settings",
+        "text": "return user_settings_row(row) if row else {}"
+      },
+      {
+        "file": "backend/app/services/learning_store.py",
+        "line": 293,
+        "token": "settings",
+        "text": "def save_user_settings(config: AppConfig, payload: dict[str, Any]) -> dict[str, Any]:"
+      },
+      {
+        "file": "backend/app/services/learning_store.py",
+        "line": 297,
+        "token": "settings",
+        "text": "existing = get_user_settings(config, user_email)"
+      },
+      {
+        "file": "backend/app/services/learning_store.py",
+        "line": 304,
+        "token": "settings",
+        "text": "INSERT INTO user_settings ("
+      },
+      {
+        "file": "backend/app/services/learning_store.py",
+        "line": 321,
+        "token": "settings",
+        "text": "return get_user_settings(config, user_email)"
+      },
+      {
+        "file": "backend/app/services/learning_store.py",
+        "line": 640,
+        "token": "settings",
+        "text": "def user_settings_row(row: Any) -> dict[str, Any]:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

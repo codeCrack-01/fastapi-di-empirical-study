@@ -1,0 +1,282 @@
+{
+  "full_name": "Career-Forge/n8n",
+  "commit_sha": "8529d79f542d266d8751130ccb3f9e5d267e0817",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 14,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 14,
+  "coverage": {
+    "files_total": 19,
+    "files_production": 19,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 19,
+    "py_loc": 1091,
+    "import_table": {
+      "fastapi": 13,
+      "json": 6,
+      "time": 5,
+      "datetime": 4,
+      "urllib": 3,
+      "os": 3,
+      "pathlib": 3,
+      "hashlib": 2,
+      "hmac": 2,
+      "httpx": 2,
+      "pydantic": 2,
+      "subprocess": 2,
+      "asyncpg": 1,
+      "contextlib": 1,
+      "argparse": 1,
+      "flask": 1,
+      "tempfile": 1,
+      "logging": 1
+    },
+    "hits": [
+      {
+        "file": "miniapp/api/app/auth.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "miniapp/api/app/auth.py",
+        "line": 65,
+        "token": "settings",
+        "text": "if settings.dev_mode and not x_tg_init_data:"
+      },
+      {
+        "file": "miniapp/api/app/auth.py",
+        "line": 66,
+        "token": "settings",
+        "text": "return {\"id\": settings.owner_tg_user_id, \"first_name\": \"Dev\"}"
+      },
+      {
+        "file": "miniapp/api/app/auth.py",
+        "line": 68,
+        "token": "settings",
+        "text": "return validate_init_data(x_tg_init_data or \"\", settings.telegram_bot_token, settings.owner_tg_user_id)"
+      },
+      {
+        "file": "miniapp/api/app/bridge.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "miniapp/api/app/bridge.py",
+        "line": 27,
+        "token": "settings",
+        "text": "url = f\"{settings.n8n_internal_url}/webhook/miniapp-bridge\""
+      },
+      {
+        "file": "miniapp/api/app/bridge.py",
+        "line": 28,
+        "token": "settings",
+        "text": "headers = {\"X-Miniapp-Secret\": settings.bridge_secret, \"Content-Type\": \"application/json\"}"
+      },
+      {
+        "file": "miniapp/api/app/config.py",
+        "line": 40,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "miniapp/api/app/db.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "miniapp/api/app/db.py",
+        "line": 13,
+        "token": "settings",
+        "text": "_pool = await asyncpg.create_pool(settings.database_url, min_size=1, max_size=5)"
+      },
+      {
+        "file": "miniapp/api/app/inject.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "miniapp/api/app/inject.py",
+        "line": 39,
+        "token": "settings",
+        "text": "owner = settings.owner_tg_user_id"
+      },
+      {
+        "file": "miniapp/api/app/inject.py",
+        "line": 57,
+        "token": "settings",
+        "text": "url = f\"{settings.n8n_internal_url}/webhook/careerforge-telegram/webhook\""
+      },
+      {
+        "file": "miniapp/api/app/inject.py",
+        "line": 60,
+        "token": "settings",
+        "text": "\"X-Telegram-Bot-Api-Secret-Token\": settings.n8n_tg_webhook_secret,"
+      },
+      {
+        "file": "miniapp/api/app/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from .routers import actions, admin, applications, jobs, resume, settings as settings_router, snapshot"
+      },
+      {
+        "file": "miniapp/api/app/main.py",
+        "line": 23,
+        "token": "include_router",
+        "text": "app.include_router(snapshot.router, prefix=\"/api\")"
+      },
+      {
+        "file": "miniapp/api/app/main.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "app.include_router(jobs.router, prefix=\"/api\")"
+      },
+      {
+        "file": "miniapp/api/app/main.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "app.include_router(applications.router, prefix=\"/api\")"
+      },
+      {
+        "file": "miniapp/api/app/main.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "app.include_router(actions.router, prefix=\"/api\")"
+      },
+      {
+        "file": "miniapp/api/app/main.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "app.include_router(resume.router, prefix=\"/api\")"
+      },
+      {
+        "file": "miniapp/api/app/main.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "app.include_router(settings_router.router, prefix=\"/api\")"
+      },
+      {
+        "file": "miniapp/api/app/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(admin.router, prefix=\"/api\")"
+      },
+      {
+        "file": "miniapp/api/app/routers/admin.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "miniapp/api/app/routers/admin.py",
+        "line": 33,
+        "token": "settings",
+        "text": "settings.owner_tg_user_id, job_id, entry.get(\"job_title\") or \"\", entry.get(\"company\") or \"\","
+      },
+      {
+        "file": "miniapp/api/app/routers/applications.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "miniapp/api/app/routers/applications.py",
+        "line": 37,
+        "token": "settings",
+        "text": "settings.owner_tg_user_id, status,"
+      },
+      {
+        "file": "miniapp/api/app/routers/applications.py",
+        "line": 42,
+        "token": "settings",
+        "text": "settings.owner_tg_user_id,"
+      },
+      {
+        "file": "miniapp/api/app/routers/applications.py",
+        "line": 46,
+        "token": "settings",
+        "text": "settings.owner_tg_user_id,"
+      },
+      {
+        "file": "miniapp/api/app/routers/applications.py",
+        "line": 78,
+        "token": "settings",
+        "text": "settings.owner_tg_user_id, norm,"
+      },
+      {
+        "file": "miniapp/api/app/routers/applications.py",
+        "line": 89,
+        "token": "settings",
+        "text": "settings.owner_tg_user_id, body.job_title, body.company, body.url, norm,"
+      },
+      {
+        "file": "miniapp/api/app/routers/applications.py",
+        "line": 115,
+        "token": "settings",
+        "text": "settings.owner_tg_user_id, job[\"job_id\"],"
+      },
+      {
+        "file": "miniapp/api/app/routers/applications.py",
+        "line": 120,
+        "token": "settings",
+        "text": "settings.owner_tg_user_id, norm,"
+      },
+      {
+        "file": "miniapp/api/app/routers/applications.py",
+        "line": 143,
+        "token": "settings",
+        "text": "settings.owner_tg_user_id, job.get(\"job_id\"), job.get(\"url\"), norm,"
+      },
+      {
+        "file": "miniapp/api/app/routers/applications.py",
+        "line": 163,
+        "token": "settings",
+        "text": "\"SELECT * FROM applications WHERE id = $1 AND user_id = $2\", app_id, settings.owner_tg_user_id,"
+      },
+      {
+        "file": "miniapp/api/app/routers/applications.py",
+        "line": 196,
+        "token": "settings",
+        "text": "\"DELETE FROM applications WHERE id = $1 AND user_id = $2\", app_id, settings.owner_tg_user_id,"
+      },
+      {
+        "file": "miniapp/api/app/routers/jobs.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "miniapp/api/app/routers/jobs.py",
+        "line": 16,
+        "token": "settings",
+        "text": "settings.owner_tg_user_id,"
+      },
+      {
+        "file": "miniapp/api/app/routers/settings.py",
+        "line": 12,
+        "token": "settings",
+        "text": "@router.get(\"/settings\")"
+      },
+      {
+        "file": "miniapp/api/app/routers/settings.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "async def get_settings(_user: dict = Depends(require_owner)) -> dict:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 39
+}

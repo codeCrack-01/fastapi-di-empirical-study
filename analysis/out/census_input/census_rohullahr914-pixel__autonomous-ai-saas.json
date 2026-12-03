@@ -1,0 +1,311 @@
+{
+  "full_name": "rohullahr914-pixel/autonomous-ai-saas",
+  "commit_sha": "0bdc839fdcd7cea418da96122b49e37a42f791e4",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 33,
+    "security_total": 0,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 1
+  },
+  "depends_total": 33,
+  "coverage": {
+    "files_total": 60,
+    "files_production": 54,
+    "files_test": 6,
+    "pct_production": 0.9
+  },
+  "stars_gh": 4,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 60,
+    "py_loc": 3211,
+    "import_table": {
+      "packages": 116,
+      "__future__": 49,
+      "sqlalchemy": 37,
+      "fastapi": 22,
+      "uuid": 19,
+      "apps": 13,
+      "typing": 11,
+      "datetime": 10,
+      "structlog": 6,
+      "collections": 4,
+      "starlette": 4,
+      "pydantic": 3,
+      "dataclasses": 3,
+      "asyncio": 3,
+      "hashlib": 3,
+      "prometheus_fastapi_instrumentator": 2,
+      "json": 2,
+      "logging": 2,
+      "alembic": 2,
+      "pgvector": 2,
+      "base64": 2,
+      "functools": 2,
+      "math": 2,
+      "httpx": 2,
+      "pytest": 2,
+      "apscheduler": 1,
+      "pydantic_settings": 1,
+      "enum": 1,
+      "redis": 1,
+      "hmac": 1,
+      "secrets": 1,
+      "cryptography": 1,
+      "jose": 1,
+      "passlib": 1,
+      "re": 1,
+      "abc": 1,
+      "sys": 1,
+      "urllib": 1,
+      "jinja2": 1,
+      "croniter": 1,
+      "locust": 1
+    },
+    "hits": [
+      {
+        "file": "apps/agent_service/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from packages.core.config import get_settings"
+      },
+      {
+        "file": "apps/agent_service/main.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/agent_service/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "settings.assert_production_ready()"
+      },
+      {
+        "file": "apps/agent_service/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "if x_internal_token != settings.secret_key.get_secret_value():"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from packages.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "settings.assert_production_ready()"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 42,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 49,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CSRFMiddleware)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 50,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 51,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RateLimitMiddleware)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=api_prefix)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(users.router, prefix=api_prefix)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(apikeys.router, prefix=api_prefix)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(secrets.router, prefix=api_prefix)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(memory.router, prefix=api_prefix)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(agents.router, prefix=api_prefix)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(workflows.router, prefix=api_prefix)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 64,
+        "token": "include_router",
+        "text": "app.include_router(jobs.router, prefix=api_prefix)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 65,
+        "token": "include_router",
+        "text": "app.include_router(analytics.router, prefix=api_prefix)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(audit.router, prefix=api_prefix)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(system.router)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 68,
+        "token": "include_router",
+        "text": "app.include_router(ws.router)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 77,
+        "token": "settings",
+        "text": "{\"request\": request, \"app_name\": settings.app_name, \"api_prefix\": api_prefix},"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from packages.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 56,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 60,
+        "token": "settings",
+        "text": "settings.access_cookie_name,"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 63,
+        "token": "settings",
+        "text": "secure=settings.is_production,"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 65,
+        "token": "settings",
+        "text": "max_age=settings.access_token_expire_minutes * 60,"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 68,
+        "token": "settings",
+        "text": "settings.csrf_cookie_name,"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 71,
+        "token": "settings",
+        "text": "secure=settings.is_production,"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 73,
+        "token": "settings",
+        "text": "max_age=settings.access_token_expire_minutes * 60,"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 87,
+        "token": "settings",
+        "text": "expires_in=settings.access_token_expire_minutes * 60,"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 95,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 96,
+        "token": "settings",
+        "text": "response.delete_cookie(settings.access_cookie_name)"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 97,
+        "token": "settings",
+        "text": "response.delete_cookie(settings.csrf_cookie_name)"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 108,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 111,
+        "token": "settings",
+        "text": "settings.csrf_cookie_name,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

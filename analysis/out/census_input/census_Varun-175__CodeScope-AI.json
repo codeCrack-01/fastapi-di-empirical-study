@@ -1,0 +1,298 @@
+{
+  "full_name": "Varun-175/CodeScope-AI",
+  "commit_sha": "2cb0764cb44824ec6d73d3b1a4852c1df5b6460b",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 18,
+    "files_production": 18,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 18,
+    "py_loc": 1886,
+    "import_table": {
+      "app": 8,
+      "__future__": 4,
+      "os": 4,
+      "typing": 4,
+      "langchain_core": 4,
+      "fastapi": 3,
+      "git": 3,
+      "tempfile": 3,
+      "logging": 2,
+      "json": 2,
+      "pathlib": 2,
+      "ast": 2,
+      "re": 2,
+      "shutil": 2,
+      "collections": 2,
+      "langchain_community": 2,
+      "pydantic": 1,
+      "stat": 1,
+      "warnings": 1,
+      "dataclasses": 1,
+      "langchain_google_genai": 1,
+      "langchain_huggingface": 1,
+      "langchain_groq": 1,
+      "langchain_openai": 1,
+      "langchain_anthropic": 1,
+      "tree_sitter_languages": 1,
+      "time": 1,
+      "urllib": 1
+    },
+    "hits": [
+      {
+        "file": "server/app/main.py",
+        "line": 10,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "server/app/api/routes.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.core.config import load_settings, reset_settings, save_settings"
+      },
+      {
+        "file": "server/app/api/routes.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.services.rag_service import answer_question, get_rag_state, index_repository, reindex_repository, reload_chain_from_settings"
+      },
+      {
+        "file": "server/app/api/routes.py",
+        "line": 52,
+        "token": "settings",
+        "text": "@router.get(\"/settings\")"
+      },
+      {
+        "file": "server/app/api/routes.py",
+        "line": 53,
+        "token": "get_settings",
+        "text": "def get_settings() -> dict:"
+      },
+      {
+        "file": "server/app/api/routes.py",
+        "line": 54,
+        "token": "settings",
+        "text": "\"\"\"Return persisted user settings.\"\"\""
+      },
+      {
+        "file": "server/app/api/routes.py",
+        "line": 55,
+        "token": "settings",
+        "text": "return load_settings()"
+      },
+      {
+        "file": "server/app/api/routes.py",
+        "line": 58,
+        "token": "settings",
+        "text": "@router.put(\"/settings\")"
+      },
+      {
+        "file": "server/app/api/routes.py",
+        "line": 59,
+        "token": "settings",
+        "text": "def update_settings(payload: SettingsRequest) -> dict:"
+      },
+      {
+        "file": "server/app/api/routes.py",
+        "line": 60,
+        "token": "settings",
+        "text": "\"\"\"Persist user-configurable settings.\"\"\""
+      },
+      {
+        "file": "server/app/api/routes.py",
+        "line": 62,
+        "token": "settings",
+        "text": "return save_settings(updates)"
+      },
+      {
+        "file": "server/app/api/routes.py",
+        "line": 65,
+        "token": "settings",
+        "text": "@router.post(\"/settings/test-provider\")"
+      },
+      {
+        "file": "server/app/api/routes.py",
+        "line": 69,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "server/app/api/routes.py",
+        "line": 71,
+        "token": "settings",
+        "text": "\"groq\": settings.get(\"groq_api_key\", \"\"),"
+      },
+      {
+        "file": "server/app/api/routes.py",
+        "line": 72,
+        "token": "settings",
+        "text": "\"gemini\": settings.get(\"gemini_api_key\", \"\"),"
+      },
+      {
+        "file": "server/app/api/routes.py",
+        "line": 73,
+        "token": "settings",
+        "text": "\"huggingface\": settings.get(\"huggingface_api_key\", \"\"),"
+      },
+      {
+        "file": "server/app/api/routes.py",
+        "line": 74,
+        "token": "settings",
+        "text": "\"openai\": settings.get(\"openai_api_key\", \"\"),"
+      },
+      {
+        "file": "server/app/api/routes.py",
+        "line": 75,
+        "token": "settings",
+        "text": "\"anthropic\": settings.get(\"anthropic_api_key\", \"\"),"
+      },
+      {
+        "file": "server/app/api/routes.py",
+        "line": 76,
+        "token": "settings",
+        "text": "\"openrouter\": settings.get(\"openrouter_api_key\", \"\"),"
+      },
+      {
+        "file": "server/app/api/routes.py",
+        "line": 77,
+        "token": "settings",
+        "text": "\"ollama\": settings.get(\"ollama_url\", \"\"),"
+      },
+      {
+        "file": "server/app/core/config.py",
+        "line": 10,
+        "token": "settings",
+        "text": "SETTINGS_FILE = Path(__file__).resolve().parent.parent / \"data\" / \"settings.json\""
+      },
+      {
+        "file": "server/app/core/config.py",
+        "line": 77,
+        "token": "settings",
+        "text": "def _ensure_settings_file() -> None:"
+      },
+      {
+        "file": "server/app/core/config.py",
+        "line": 83,
+        "token": "settings",
+        "text": "def load_settings() -> dict[str, Any]:"
+      },
+      {
+        "file": "server/app/core/config.py",
+        "line": 84,
+        "token": "settings",
+        "text": "_ensure_settings_file()"
+      },
+      {
+        "file": "server/app/core/config.py",
+        "line": 104,
+        "token": "settings",
+        "text": "def save_settings(partial: dict[str, Any]) -> dict[str, Any]:"
+      },
+      {
+        "file": "server/app/core/config.py",
+        "line": 105,
+        "token": "settings",
+        "text": "_ensure_settings_file()"
+      },
+      {
+        "file": "server/app/core/config.py",
+        "line": 106,
+        "token": "settings",
+        "text": "current = load_settings()"
+      },
+      {
+        "file": "server/app/core/config.py",
+        "line": 112,
+        "token": "settings",
+        "text": "def reset_settings() -> dict[str, Any]:"
+      },
+      {
+        "file": "server/app/engines/rag_engine.py",
+        "line": 56,
+        "token": "settings",
+        "text": "from app.core.config import load_settings"
+      },
+      {
+        "file": "server/app/engines/rag_engine.py",
+        "line": 57,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "server/app/engines/rag_engine.py",
+        "line": 58,
+        "token": "settings",
+        "text": "hf_key = str(settings.get(\"huggingface_api_key\") or \"\").strip()"
+      },
+      {
+        "file": "server/app/engines/rag_engine.py",
+        "line": 676,
+        "token": "settings",
+        "text": "\"\"\"Rebuild the RAG chain using the existing retriever and new LLM settings.\"\"\""
+      },
+      {
+        "file": "server/app/services/analysis_service.py",
+        "line": 521,
+        "token": "settings",
+        "text": "if (repo_path / \"build.gradle\").exists() or (repo_path / \"settings.gradle\").exists():"
+      },
+      {
+        "file": "server/app/services/rag_service.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.core.config import load_settings"
+      },
+      {
+        "file": "server/app/services/rag_service.py",
+        "line": 31,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "server/app/services/rag_service.py",
+        "line": 32,
+        "token": "settings",
+        "text": "provider = str(settings.get(\"llm_provider\") or \"groq\").strip().lower()"
+      },
+      {
+        "file": "server/app/services/rag_service.py",
+        "line": 33,
+        "token": "settings",
+        "text": "api_key = _resolve_api_key(provider, settings)"
+      },
+      {
+        "file": "server/app/services/rag_service.py",
+        "line": 34,
+        "token": "settings",
+        "text": "model = _resolve_model(provider, settings)"
+      },
+      {
+        "file": "server/app/services/rag_service.py",
+        "line": 36,
+        "token": "settings",
+        "text": "os.environ[\"CODESCOPE_OLLAMA_URL\"] = str(settings.get(\"ollama_url\") or \"http://localhost:11434\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

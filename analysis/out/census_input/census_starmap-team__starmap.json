@@ -1,0 +1,358 @@
+{
+  "full_name": "starmap-team/starmap",
+  "commit_sha": "5d1dc49236a91bd54500f77ebaa90dbd4eeda36f",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 247,
+    "security_total": 0,
+    "annotated_depends_total": 326,
+    "yield_dep_total": 2
+  },
+  "depends_total": 247,
+  "coverage": {
+    "files_total": 587,
+    "files_production": 361,
+    "files_test": 226,
+    "pct_production": 0.615
+  },
+  "stars_gh": 7,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 602,
+    "py_loc": 115824,
+    "import_table": {
+      "app": 1485,
+      "__future__": 463,
+      "sqlalchemy": 350,
+      "typing": 182,
+      "pytest": 148,
+      "crawler": 145,
+      "datetime": 145,
+      "unittest": 117,
+      "json": 107,
+      "fastapi": 103,
+      "pathlib": 101,
+      "loguru": 101,
+      "asyncio": 93,
+      "uuid": 93,
+      "sys": 83,
+      "time": 58,
+      "collections": 48,
+      "os": 46,
+      "alembic": 44,
+      "argparse": 41,
+      "urllib": 38,
+      "pydantic": 38,
+      "logging": 31,
+      "re": 31,
+      "neo4j": 29,
+      "dataclasses": 29,
+      "hashlib": 26,
+      "types": 25,
+      "playwright": 21,
+      "e2e_creds": 15,
+      "httpx": 14,
+      "enum": 11,
+      "contextlib": 10,
+      "redis": 9,
+      "random": 9,
+      "inspect": 9,
+      "jwt": 8,
+      "math": 7,
+      "yaml": 7,
+      "subprocess": 7,
+      "apify_client": 7,
+      "threading": 6,
+      "starlette": 5,
+      "csv": 5,
+      "io": 5,
+      "importlib": 5,
+      "dotenv": 4,
+      "chromadb": 4,
+      "celery": 4,
+      "judge_eval": 4,
+      "functools": 3,
+      "ipaddress": 3,
+      "bcrypt": 3,
+      "requests": 3,
+      "tenacity": 2,
+      "the": 2,
+      "statistics": 2,
+      "docx": 2,
+      "concurrent": 2,
+      "ast": 2,
+      "ingestion_consistency": 2,
+      "kpi_audit": 2,
+      "scrapy": 2,
+      "xml": 2,
+      "pydantic_settings": 1,
+      "sentence_transformers": 1,
+      "string": 1,
+      "difflib": 1,
+      "croniter": 1,
+      "an": 1,
+      "secrets": 1,
+      "tempfile": 1,
+      "pdfplumber": 1,
+      "from": 1,
+      "scripts": 1,
+      "glob": 1,
+      "ensure_data_consistency": 1,
+      "run_baseline": 1,
+      "test_stage4_api": 1,
+      "builtins": 1,
+      "copy": 1,
+      "pkgutil": 1,
+      "playwright_stealth": 1,
+      "bs4": 1,
+      "evaluation": 1,
+      "match_service": 1,
+      "asyncpg": 1,
+      "traceback": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.config import settings  # noqa: E402"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 29,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.postgres_uri)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"集中配置管理（基于 pydantic-settings，从环境变量/.env 读取）。\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 71,
+        "token": "settings",
+        "text": "# 注意：pydantic-settings 对 list 字段的 env 值先按 JSON 解析，因此"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 640,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 645,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 26,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 37,
+        "token": "app.state",
+        "text": "res = getattr(request.app.state, \"resources\", None)"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 44,
+        "token": "app.state",
+        "text": "res = getattr(request.app.state, \"resources\", None)"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 107,
+        "token": "settings",
+        "text": "# 生产环境永远强制鉴权；不论 settings.dev_anon_admin 为何值"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 108,
+        "token": "settings",
+        "text": "if settings.app_env == \"production\" and credentials is None:"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 126,
+        "token": "settings",
+        "text": "if settings.dev_anon_admin:"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 136,
+        "token": "settings",
+        "text": "# `settings.app_env != \"production\"` 二元判定误放行 staging/testing)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "if _is_prod := (settings.app_env == \"production\"):"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "level=settings.app_log_level,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "settings",
+        "text": "level=settings.app_log_level,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "logger.info(\"StarMap 启动中... env={}\", settings.app_env)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "app.state",
+        "text": "app.state.resources = await init_resources()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 58,
+        "token": "app.state",
+        "text": "\"redis\" if getattr(app.state.resources, \"redis_client\", None) is not None"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "getattr(settings, \"rate_limit_max\", \"n/a\"),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "getattr(settings, \"rate_limit_window\", \"n/a\"),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 86,
+        "token": "settings",
+        "text": "# Phase 27 (qwen-plus 资源包优化): 启动时按 settings 注入每 model 每日成本 cap,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 91,
+        "token": "settings",
+        "text": "cap = float(getattr(settings, \"llm_cost_cap_cny_per_day\", 0.0) or 0.0)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 93,
+        "token": "settings",
+        "text": "tracker.set_model_cap(settings.dashscope_model, cap)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 95,
+        "token": "settings",
+        "text": "settings.dashscope_model, cap)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 98,
+        "token": "settings",
+        "text": "# Phase 27: 把 settings.llm_response_cache_ttl_seconds 注入到 response_cache 单例"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 103,
+        "token": "settings",
+        "text": "int(getattr(settings, \"llm_response_cache_ttl_seconds\", 0) or 0),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 145,
+        "token": "settings",
+        "text": "_is_prod = settings.app_env == \"production\""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 164,
+        "token": "settings",
+        "text": "if _ALLOW_CREDENTIALS and settings.cors_origins == [\"*\"]:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 172,
+        "token": "settings",
+        "text": "len(settings.cors_origins),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 173,
+        "token": "settings",
+        "text": "settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 175,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 177,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 185,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_hosts)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 188,
+        "token": "settings",
+        "text": "len(settings.allowed_hosts),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 189,
+        "token": "settings",
+        "text": "settings.allowed_hosts,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 221,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 226,
+        "token": "settings",
+        "text": "# 窗口/阈值来自 settings（rate_limit_window / rate_limit_max），支持运行时调整。"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

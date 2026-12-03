@@ -1,0 +1,308 @@
+{
+  "full_name": "chenxl6822/FitLoop",
+  "commit_sha": "ca93f532834a55ab6ee3e5768e426e2488327665",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 53,
+    "files_production": 42,
+    "files_test": 11,
+    "pct_production": 0.7925
+  },
+  "stars_gh": 7,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 53,
+    "py_loc": 4674,
+    "import_table": {
+      "xtu_ems": 57,
+      "fitloop_agent": 19,
+      "datetime": 13,
+      "__future__": 11,
+      "typing": 11,
+      "json": 10,
+      "pytest": 8,
+      "logging": 7,
+      "opentelemetry": 7,
+      "httpx": 6,
+      "pydantic": 6,
+      "dataclasses": 6,
+      "asyncio": 5,
+      "contextlib": 4,
+      "fastapi": 4,
+      "time": 4,
+      "agents": 3,
+      "openai": 3,
+      "types": 3,
+      "aiohttp": 3,
+      "pydantic_settings": 2,
+      "sys": 2,
+      "pathlib": 2,
+      "prometheus_client": 2,
+      "redis": 2,
+      "re": 2,
+      "base64": 2,
+      "bs4": 2,
+      "functools": 1,
+      "argparse": 1,
+      "unittest": 1,
+      "fitloop_campus": 1,
+      "hashlib": 1,
+      "abc": 1,
+      "http": 1,
+      "urllib": 1,
+      "io": 1,
+      "pdfplumber": 1
+    },
+    "hits": [
+      {
+        "file": "agent-service/src/fitloop_agent/backend.py",
+        "line": 13,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, client: httpx.AsyncClient | None = None) -> None:"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/backend.py",
+        "line": 14,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/backend.py",
+        "line": 16,
+        "token": "settings",
+        "text": "base_url=settings.backend_base_url.rstrip(\"/\"),"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/backend.py",
+        "line": 17,
+        "token": "settings",
+        "text": "timeout=settings.backend_timeout_seconds,"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/backend.py",
+        "line": 26,
+        "token": "settings",
+        "text": "headers={\"X-Agent-Service-Key\": self.settings.agent_service_key.get_secret_value()},"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/config.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/demo.py",
+        "line": 179,
+        "token": "settings",
+        "text": "async def _run_coach_demo(provider: DeepSeekProvider, settings: Settings) -> dict[str, Any]:"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/demo.py",
+        "line": 195,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/demo.py",
+        "line": 200,
+        "token": "settings",
+        "text": "\"model\": settings.deepseek_coach_model,"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/demo.py",
+        "line": 207,
+        "token": "settings",
+        "text": "async def _run_appeal_demo(provider: DeepSeekProvider, settings: Settings) -> dict[str, Any]:"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/demo.py",
+        "line": 223,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/demo.py",
+        "line": 228,
+        "token": "settings",
+        "text": "\"model\": settings.deepseek_appeal_model,"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/demo.py",
+        "line": 235,
+        "token": "settings",
+        "text": "async def run_live_demo(settings: Settings, mode: DemoMode = \"all\") -> list[dict[str, Any]]:"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/demo.py",
+        "line": 236,
+        "token": "settings",
+        "text": "provider = DeepSeekProvider(settings)"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/demo.py",
+        "line": 240,
+        "token": "settings",
+        "text": "results.append(await _run_coach_demo(provider, settings))"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/demo.py",
+        "line": 242,
+        "token": "settings",
+        "text": "results.append(await _run_appeal_demo(provider, settings))"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/demo.py",
+        "line": 253,
+        "token": "settings",
+        "text": "def _load_settings(env_file: Path | None) -> Settings:"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/demo.py",
+        "line": 280,
+        "token": "settings",
+        "text": "settings = _load_settings(env_file)"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/demo.py",
+        "line": 281,
+        "token": "settings",
+        "text": "results = asyncio.run(run_live_demo(settings, args.mode))"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/main.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/main.py",
+        "line": 41,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "provider = TracerProvider(resource=Resource.create({\"service.name\": settings.otel_service_name}))"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/main.py",
+        "line": 43,
+        "token": "settings",
+        "text": "if settings.otel_exporter_otlp_endpoint:"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "endpoint = settings.otel_exporter_otlp_endpoint.rstrip(\"/\") + \"/v1/traces\""
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/main.py",
+        "line": 52,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "if settings.agent_worker_enabled:"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "worker = AgentWorker(settings)"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/main.py",
+        "line": 57,
+        "token": "app.state",
+        "text": "app.state.worker = worker"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/main.py",
+        "line": 84,
+        "token": "app.state",
+        "text": "worker: AgentWorker | None = getattr(app.state, \"worker\", None)"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/provider.py",
+        "line": 18,
+        "token": "settings",
+        "text": "model_settings: ModelSettings,"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/provider.py",
+        "line": 40,
+        "token": "settings",
+        "text": "extra_args = dict(model_settings.extra_args or {})"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/provider.py",
+        "line": 42,
+        "token": "settings",
+        "text": "model_settings = replace(model_settings, extra_args=extra_args)"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/provider.py",
+        "line": 51,
+        "token": "settings",
+        "text": "model_settings=model_settings,"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/provider.py",
+        "line": 65,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/provider.py",
+        "line": 67,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/provider.py",
+        "line": 69,
+        "token": "settings",
+        "text": "api_key=settings.deepseek_api_key.get_secret_value(),"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/provider.py",
+        "line": 70,
+        "token": "settings",
+        "text": "base_url=settings.deepseek_base_url,"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/provider.py",
+        "line": 71,
+        "token": "settings",
+        "text": "timeout=settings.deepseek_timeout_seconds,"
+      },
+      {
+        "file": "agent-service/src/fitloop_agent/provider.py",
+        "line": 75,
+        "token": "settings",
+        "text": "model=settings.deepseek_coach_model,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

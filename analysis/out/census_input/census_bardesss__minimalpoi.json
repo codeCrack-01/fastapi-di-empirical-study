@@ -1,0 +1,318 @@
+{
+  "full_name": "bardesss/minimalpoi",
+  "commit_sha": "2d42a574f32e9d6255a7d735a989e5628b68c141",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 4,
+    "security_total": 0,
+    "annotated_depends_total": 3,
+    "yield_dep_total": 1
+  },
+  "depends_total": 4,
+  "coverage": {
+    "files_total": 120,
+    "files_production": 55,
+    "files_test": 65,
+    "pct_production": 0.4583
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 120,
+    "py_loc": 11350,
+    "import_table": {
+      "app": 213,
+      "sqlmodel": 64,
+      "fastapi": 28,
+      "pytest": 26,
+      "httpx": 18,
+      "pathlib": 13,
+      "datetime": 11,
+      "sqlalchemy": 11,
+      "json": 10,
+      "starlette": 9,
+      "io": 7,
+      "os": 7,
+      "mcp": 6,
+      "secrets": 5,
+      "asyncio": 5,
+      "slowapi": 4,
+      "PIL": 4,
+      "hashlib": 3,
+      "typing": 3,
+      "zipfile": 3,
+      "math": 3,
+      "re": 3,
+      "queue": 3,
+      "enum": 2,
+      "logging": 2,
+      "collections": 2,
+      "contextlib": 2,
+      "jwt": 2,
+      "urllib": 2,
+      "importlib": 2,
+      "__future__": 1,
+      "functools": 1,
+      "base64": 1,
+      "cryptography": 1,
+      "unicodedata": 1,
+      "sys": 1,
+      "phonenumbers": 1,
+      "csv": 1,
+      "xml": 1,
+      "pydantic": 1,
+      "bcrypt": 1,
+      "html": 1,
+      "ipaddress": 1,
+      "socket": 1,
+      "time": 1,
+      "dataclasses": 1,
+      "tomllib": 1,
+      "shutil": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/backup.py",
+        "line": 4,
+        "token": "settings",
+        "text": "(users, teams, categories, places, visits, comments, settings) plus the image"
+      },
+      {
+        "file": "backend/app/backup.py",
+        "line": 10,
+        "token": "settings",
+        "text": "same-host restore is complete; the encrypted settings only decrypt if"
+      },
+      {
+        "file": "backend/app/backup.py",
+        "line": 54,
+        "token": "settings",
+        "text": "settings_row = session.get(Settings, 1)"
+      },
+      {
+        "file": "backend/app/backup.py",
+        "line": 55,
+        "token": "settings",
+        "text": "data[\"settings\"] = settings_row.model_dump(mode=\"json\") if settings_row else None"
+      },
+      {
+        "file": "backend/app/backup.py",
+        "line": 98,
+        "token": "settings",
+        "text": "instance wholesale (including its users + settings)."
+      },
+      {
+        "file": "backend/app/backup.py",
+        "line": 108,
+        "token": "settings",
+        "text": "settings_obj = _build_row(Settings, data[\"settings\"]) if data.get(\"settings\") else None"
+      },
+      {
+        "file": "backend/app/backup.py",
+        "line": 123,
+        "token": "settings",
+        "text": "if settings_obj is not None:"
+      },
+      {
+        "file": "backend/app/backup.py",
+        "line": 124,
+        "token": "settings",
+        "text": "session.add(settings_obj)"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 174,
+        "token": "settings",
+        "text": "\"settings\": (\"trip_base_url\", \"trip_username\", \"trip_password_enc\", \"trip_sync_enabled\","
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 232,
+        "token": "settings",
+        "text": "settings.trip_sync_enabled, settings.trip_sync_interval_seconds,"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 233,
+        "token": "settings",
+        "text": "settings.trip_conflict_policy) are NOT NULL with no server default, so on"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from .routers import auth, backup, categories, comments, enrich, images, me, places, pois, public, routes, settings, tags, teams, users, version, visits"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 27,
+        "token": "app.state",
+        "text": "app.state.route_hub = RouteEventHub()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(users.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(teams.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "app.include_router(categories.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(pois.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(visits.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(me.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "app.include_router(api_tokens_module.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(backup.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(comments.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "include_router",
+        "text": "app.include_router(settings.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "app.include_router(enrich.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "app.include_router(places.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "app.include_router(images.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(tags.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(routes.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "app.include_router(public.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(version.router)"
+      },
+      {
+        "file": "backend/app/models.py",
+        "line": 229,
+        "token": "settings",
+        "text": "def get_or_create_settings(session) -> \"Settings\":"
+      },
+      {
+        "file": "backend/app/ratelimit.py",
+        "line": 7,
+        "token": "app.state",
+        "text": "``app.state`` in ``main.py``; tests disable it via ``app.state.limiter.enabled``."
+      },
+      {
+        "file": "backend/app/enrich/service.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from ..models import get_or_create_settings"
+      },
+      {
+        "file": "backend/app/enrich/service.py",
+        "line": 20,
+        "token": "settings",
+        "text": "def _google_key(settings) -> str | None:"
+      },
+      {
+        "file": "backend/app/enrich/service.py",
+        "line": 23,
+        "token": "settings",
+        "text": "if not settings.google_api_key_enc:"
+      },
+      {
+        "file": "backend/app/enrich/service.py",
+        "line": 26,
+        "token": "settings",
+        "text": "return decrypt(settings.google_api_key_enc)"
+      },
+      {
+        "file": "backend/app/enrich/service.py",
+        "line": 33,
+        "token": "settings",
+        "text": "settings = get_or_create_settings(session)"
+      },
+      {
+        "file": "backend/app/enrich/service.py",
+        "line": 34,
+        "token": "settings",
+        "text": "google_key = _google_key(settings)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

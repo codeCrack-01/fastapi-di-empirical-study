@@ -1,0 +1,248 @@
+{
+  "full_name": "kibretmulugeta/Fulllstack-personal-platform",
+  "commit_sha": "ece63777dca3813b51c162f77b8c6f3e9bfcf1e2",
+  "catalog_baseline": "C1; C2",
+  "aggregate": {
+    "depends_total": 9,
+    "security_total": 1,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 9,
+  "coverage": {
+    "files_total": 15,
+    "files_production": 15,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 15,
+    "py_loc": 1046,
+    "import_table": {
+      "app": 31,
+      "fastapi": 11,
+      "typing": 6,
+      "logging": 4,
+      "datetime": 2,
+      "httpx": 2,
+      "os": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "jwt": 1,
+      "passlib": 1,
+      "motor": 1,
+      "pydantic": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 28,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "title=settings.APP_NAME,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "app.include_router(projects.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(skills.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(blogs.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(contact.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "app.include_router(chat.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(analytics.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "uvicorn.run(\"app.main:app\", host=\"0.0.0.0\", port=settings.PORT, reload=True)"
+      },
+      {
+        "file": "backend/app/seed.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/seed.py",
+        "line": 165,
+        "token": "settings",
+        "text": "admin_user = await users_coll.find_one({\"email\": settings.ADMIN_EMAIL})"
+      },
+      {
+        "file": "backend/app/seed.py",
+        "line": 168,
+        "token": "settings",
+        "text": "\"email\": settings.ADMIN_EMAIL,"
+      },
+      {
+        "file": "backend/app/seed.py",
+        "line": 169,
+        "token": "settings",
+        "text": "\"password_hash\": hash_password(settings.ADMIN_PASSWORD),"
+      },
+      {
+        "file": "backend/app/authentication/jwt_handler.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/authentication/jwt_handler.py",
+        "line": 23,
+        "token": "settings",
+        "text": "expire = datetime.utcnow() + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "backend/app/authentication/jwt_handler.py",
+        "line": 25,
+        "token": "settings",
+        "text": "encoded_jwt = jwt.encode(to_encode, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)"
+      },
+      {
+        "file": "backend/app/authentication/jwt_handler.py",
+        "line": 30,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM])"
+      },
+      {
+        "file": "backend/app/database/connection.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database/connection.py",
+        "line": 133,
+        "token": "settings",
+        "text": "if \"localhost\" in settings.MONGODB_URL and not settings.MONGODB_URL.startswith(\"mongodb+srv\"):"
+      },
+      {
+        "file": "backend/app/database/connection.py",
+        "line": 136,
+        "token": "settings",
+        "text": "db_client = AsyncIOMotorClient(settings.MONGODB_URL, serverSelectionTimeoutMS=2000)"
+      },
+      {
+        "file": "backend/app/database/connection.py",
+        "line": 138,
+        "token": "settings",
+        "text": "db = db_client[settings.DB_NAME]"
+      },
+      {
+        "file": "backend/app/database/connection.py",
+        "line": 143,
+        "token": "settings",
+        "text": "logger.warning(f\"MongoDB not available at {settings.MONGODB_URL} ({e}). Falling back to high-performance in-memory state engine.\")"
+      },
+      {
+        "file": "backend/app/database/connection.py",
+        "line": 149,
+        "token": "settings",
+        "text": "db_client = AsyncIOMotorClient(settings.MONGODB_URL, serverSelectionTimeoutMS=5000)"
+      },
+      {
+        "file": "backend/app/database/connection.py",
+        "line": 150,
+        "token": "settings",
+        "text": "db = db_client[settings.DB_NAME]"
+      },
+      {
+        "file": "backend/app/routes/auth.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/routes/auth.py",
+        "line": 17,
+        "token": "settings",
+        "text": "if credentials.email == settings.ADMIN_EMAIL and credentials.password == settings.ADMIN_PASSWORD:"
+      },
+      {
+        "file": "backend/app/routes/auth.py",
+        "line": 56,
+        "token": "settings",
+        "text": "role = \"admin\" if email == settings.ADMIN_EMAIL else \"user\""
+      },
+      {
+        "file": "backend/app/services/ai_service.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/services/ai_service.py",
+        "line": 31,
+        "token": "settings",
+        "text": "if settings.GEMINI_API_KEY:"
+      },
+      {
+        "file": "backend/app/services/ai_service.py",
+        "line": 46,
+        "token": "settings",
+        "text": "url = f\"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={settings.GEMINI_API_KEY}\""
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 34
+}

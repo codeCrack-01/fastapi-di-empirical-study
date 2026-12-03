@@ -1,0 +1,279 @@
+{
+  "full_name": "trghcj/TaskFlow",
+  "commit_sha": "4c9577aae52bf74c50995a292db84acf73bb98ef",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 35,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 35,
+  "coverage": {
+    "files_total": 18,
+    "files_production": 18,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 18,
+    "py_loc": 1461,
+    "import_table": {
+      "sqlalchemy": 21,
+      "alembic": 10,
+      "typing": 9,
+      "os": 8,
+      "database": 7,
+      "fastapi": 6,
+      "models": 6,
+      "datetime": 5,
+      "dotenv": 4,
+      "json": 2,
+      "firebase_admin": 2,
+      "cloudinary": 2,
+      "google.generativeai": 1,
+      "resend": 1,
+      "google.oauth2": 1,
+      "googleapiclient": 1,
+      "httplib2": 1,
+      "schemas": 1,
+      "auth": 1,
+      "scheduler": 1,
+      "contextlib": 1,
+      "google_auth_oauthlib": 1,
+      "google_calendar": 1,
+      "ai_service": 1,
+      "traceback": 1,
+      "enum": 1,
+      "uuid": 1,
+      "apscheduler": 1,
+      "zoneinfo": 1,
+      "email_service": 1,
+      "pydantic": 1,
+      "logging": 1,
+      "sys": 1
+    },
+    "hits": [
+      {
+        "file": "backend/google_calendar.py",
+        "line": 47,
+        "token": "settings",
+        "text": "'timeZone': user.settings.timezone.split('(')[0].strip() if user.settings else 'America/Los_Angeles',"
+      },
+      {
+        "file": "backend/google_calendar.py",
+        "line": 51,
+        "token": "settings",
+        "text": "'timeZone': user.settings.timezone.split('(')[0].strip() if user.settings else 'America/Los_Angeles',"
+      },
+      {
+        "file": "backend/google_calendar.py",
+        "line": 89,
+        "token": "settings",
+        "text": "'timeZone': user.settings.timezone.split('(')[0].strip() if user.settings else 'America/Los_Angeles',"
+      },
+      {
+        "file": "backend/google_calendar.py",
+        "line": 93,
+        "token": "settings",
+        "text": "'timeZone': user.settings.timezone.split('(')[0].strip() if user.settings else 'America/Los_Angeles',"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 42,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 179,
+        "token": "settings",
+        "text": "@app.get(\"/settings\", response_model=schemas.UserSettingsResponse)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 180,
+        "token": "get_settings",
+        "text": "def get_settings(current_user: models.User = Depends(get_current_user), db: Session = Depends(get_db)):"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 181,
+        "token": "settings",
+        "text": "settings = db.query(models.UserSettings).filter(models.UserSettings.user_id == current_user.id).first()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 182,
+        "token": "settings",
+        "text": "if not settings:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 183,
+        "token": "settings",
+        "text": "settings = models.UserSettings(user_id=current_user.id)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 184,
+        "token": "settings",
+        "text": "db.add(settings)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 186,
+        "token": "settings",
+        "text": "db.refresh(settings)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 187,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 189,
+        "token": "settings",
+        "text": "@app.patch(\"/settings\", response_model=schemas.UserSettingsResponse)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 190,
+        "token": "settings",
+        "text": "def update_settings(settings_update: schemas.UserSettingsUpdate, current_user: models.User = Depends(get_current_user), db: Session = Depends(get_db)):"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 191,
+        "token": "settings",
+        "text": "settings = db.query(models.UserSettings).filter(models.UserSettings.user_id == current_user.id).first()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 192,
+        "token": "settings",
+        "text": "if not settings:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 193,
+        "token": "settings",
+        "text": "settings = models.UserSettings(user_id=current_user.id)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 194,
+        "token": "settings",
+        "text": "db.add(settings)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 196,
+        "token": "settings",
+        "text": "update_data = settings_update.model_dump(exclude_unset=True)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 198,
+        "token": "settings",
+        "text": "setattr(settings, key, value)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 201,
+        "token": "settings",
+        "text": "db.refresh(settings)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 202,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "backend/models.py",
+        "line": 32,
+        "token": "settings",
+        "text": "settings = relationship(\"UserSettings\", back_populates=\"user\", uselist=False)"
+      },
+      {
+        "file": "backend/models.py",
+        "line": 36,
+        "token": "settings",
+        "text": "__tablename__ = \"taskflow_user_settings\""
+      },
+      {
+        "file": "backend/models.py",
+        "line": 47,
+        "token": "settings",
+        "text": "user = relationship(\"User\", back_populates=\"settings\")"
+      },
+      {
+        "file": "backend/scheduler.py",
+        "line": 22,
+        "token": "settings",
+        "text": "settings = db.query(models.UserSettings).filter(models.UserSettings.due_date_reminders == True).all()"
+      },
+      {
+        "file": "backend/scheduler.py",
+        "line": 26,
+        "token": "settings",
+        "text": "for user_setting in settings:"
+      },
+      {
+        "file": "backend/alembic/versions/15ed5db05772_add_language_and_timezone_to_.py",
+        "line": 22,
+        "token": "settings",
+        "text": "op.add_column('taskflow_user_settings', sa.Column('language', sa.String(), nullable=True))"
+      },
+      {
+        "file": "backend/alembic/versions/15ed5db05772_add_language_and_timezone_to_.py",
+        "line": 23,
+        "token": "settings",
+        "text": "op.add_column('taskflow_user_settings', sa.Column('timezone', sa.String(), nullable=True))"
+      },
+      {
+        "file": "backend/alembic/versions/15ed5db05772_add_language_and_timezone_to_.py",
+        "line": 27,
+        "token": "settings",
+        "text": "op.drop_column('taskflow_user_settings', 'timezone')"
+      },
+      {
+        "file": "backend/alembic/versions/15ed5db05772_add_language_and_timezone_to_.py",
+        "line": 28,
+        "token": "settings",
+        "text": "op.drop_column('taskflow_user_settings', 'language')"
+      },
+      {
+        "file": "backend/alembic/versions/a0d46e0d0757_add_usersettings_table.py",
+        "line": 22,
+        "token": "settings",
+        "text": "op.create_table('taskflow_user_settings',"
+      },
+      {
+        "file": "backend/alembic/versions/a0d46e0d0757_add_usersettings_table.py",
+        "line": 33,
+        "token": "settings",
+        "text": "op.create_index(op.f('ix_taskflow_user_settings_id'), 'taskflow_user_settings', ['id'], unique=False)"
+      },
+      {
+        "file": "backend/alembic/versions/a0d46e0d0757_add_usersettings_table.py",
+        "line": 37,
+        "token": "settings",
+        "text": "op.drop_index(op.f('ix_taskflow_user_settings_id'), table_name='taskflow_user_settings')"
+      },
+      {
+        "file": "backend/alembic/versions/a0d46e0d0757_add_usersettings_table.py",
+        "line": 38,
+        "token": "settings",
+        "text": "op.drop_table('taskflow_user_settings')"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 36
+}

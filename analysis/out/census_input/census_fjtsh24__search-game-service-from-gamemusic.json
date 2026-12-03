@@ -1,0 +1,291 @@
+{
+  "full_name": "fjtsh24/search-game-service-from-gamemusic",
+  "commit_sha": "800132b2a804ee6e4b7849fabb07bafbb1f2480d",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 7,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 7,
+  "coverage": {
+    "files_total": 37,
+    "files_production": 25,
+    "files_test": 12,
+    "pct_production": 0.6757
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 37,
+    "py_loc": 5870,
+    "import_table": {
+      "app": 36,
+      "unittest": 14,
+      "fastapi": 11,
+      "json": 8,
+      "supabase": 7,
+      "argparse": 6,
+      "os": 6,
+      "time": 6,
+      "requests": 6,
+      "dotenv": 6,
+      "re": 6,
+      "pathlib": 5,
+      "datetime": 5,
+      "tests": 4,
+      "tag_attempts": 4,
+      "sys": 4,
+      "httpx": 3,
+      "pytest": 3,
+      "music_text_tags": 3,
+      "sentry_sdk": 2,
+      "pydantic": 2,
+      "collections": 2,
+      "composer_matching": 2,
+      "html": 2,
+      "youtube_video_validation": 2,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "secrets": 1,
+      "uuid": 1,
+      "urllib": 1,
+      "random": 1,
+      "bs4": 1,
+      "logging": 1
+    },
+    "hits": [
+      {
+        "file": "api/app/cache.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "api/app/cache.py",
+        "line": 24,
+        "token": "settings",
+        "text": "base_url=settings.upstash_redis_url,"
+      },
+      {
+        "file": "api/app/cache.py",
+        "line": 25,
+        "token": "settings",
+        "text": "headers={\"Authorization\": f\"Bearer {settings.upstash_redis_token}\"},"
+      },
+      {
+        "file": "api/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "api/app/config.py",
+        "line": 35,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "api/app/db.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "api/app/db.py",
+        "line": 11,
+        "token": "settings",
+        "text": "_client = create_client(settings.supabase_url, settings.supabase_service_role_key)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "if settings.sentry_dsn:"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "dsn=settings.sentry_dsn,"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "environment=settings.environment,"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "_allow_origins = list({settings.frontend_url, \"http://localhost:3000\"})"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 31,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(search.router,    prefix=\"/search\",    tags=[\"search\"])"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(games.router,     prefix=\"/games\",     tags=[\"games\"])"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(composers.router, prefix=\"/composers\", tags=[\"composers\"])"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "app.include_router(tags.router,      prefix=\"/tags\",      tags=[\"tags\"])"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(users.router,     prefix=\"/users\",     tags=[\"users\"])"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(auth.router,      prefix=\"/auth\",      tags=[\"auth\"])"
+      },
+      {
+        "file": "api/app/routers/auth.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "api/app/routers/auth.py",
+        "line": 24,
+        "token": "settings",
+        "text": "if not settings.steam_openid_return_url:"
+      },
+      {
+        "file": "api/app/routers/auth.py",
+        "line": 29,
+        "token": "settings",
+        "text": "\"openid.return_to\":  settings.steam_openid_return_url,"
+      },
+      {
+        "file": "api/app/routers/auth.py",
+        "line": 30,
+        "token": "settings",
+        "text": "\"openid.realm\":      settings.steam_openid_return_url.split(\"/auth/\")[0] + \"/\","
+      },
+      {
+        "file": "api/app/routers/auth.py",
+        "line": 57,
+        "token": "settings",
+        "text": "if settings.steam_api_key:"
+      },
+      {
+        "file": "api/app/routers/auth.py",
+        "line": 62,
+        "token": "settings",
+        "text": "params={\"key\": settings.steam_api_key, \"steamids\": steam_id},"
+      },
+      {
+        "file": "api/app/routers/auth.py",
+        "line": 95,
+        "token": "settings",
+        "text": "is_prod = settings.environment == \"production\""
+      },
+      {
+        "file": "api/app/routers/auth.py",
+        "line": 96,
+        "token": "settings",
+        "text": "response = RedirectResponse(url=f\"{settings.frontend_url}/library\", status_code=302)"
+      },
+      {
+        "file": "api/app/routers/users.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "api/app/routers/users.py",
+        "line": 67,
+        "token": "settings",
+        "text": "if not settings.steam_api_key:"
+      },
+      {
+        "file": "api/app/routers/users.py",
+        "line": 75,
+        "token": "settings",
+        "text": "\"key\": settings.steam_api_key,"
+      },
+      {
+        "file": "api/tests/test_auth.py",
+        "line": 59,
+        "token": "settings",
+        "text": "with patch(\"app.routers.auth.settings\") as mock_settings:"
+      },
+      {
+        "file": "api/tests/test_auth.py",
+        "line": 60,
+        "token": "settings",
+        "text": "mock_settings.steam_openid_return_url = \"http://localhost:8000/auth/steam/callback\""
+      },
+      {
+        "file": "api/tests/test_auth.py",
+        "line": 66,
+        "token": "settings",
+        "text": "with patch(\"app.routers.auth.settings\") as mock_settings:"
+      },
+      {
+        "file": "api/tests/test_auth.py",
+        "line": 67,
+        "token": "settings",
+        "text": "mock_settings.steam_openid_return_url = None"
+      },
+      {
+        "file": "scripts/import_steam_soundtracks.py",
+        "line": 303,
+        "token": "settings",
+        "text": "rows = db.table(\"system_settings\").select(\"value\").eq(\"key\", \"steam_scan_offset\").execute().data"
+      },
+      {
+        "file": "scripts/import_steam_soundtracks.py",
+        "line": 312,
+        "token": "settings",
+        "text": "db.table(\"system_settings\").upsert("
+      },
+      {
+        "file": "scripts/import_steam_tag_search.py",
+        "line": 255,
+        "token": "settings",
+        "text": "rows = db.table(\"system_settings\").select(\"value\").eq(\"key\", SCAN_OFFSET_KEY).execute().data"
+      },
+      {
+        "file": "scripts/import_steam_tag_search.py",
+        "line": 264,
+        "token": "settings",
+        "text": "db.table(\"system_settings\").upsert("
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 38
+}

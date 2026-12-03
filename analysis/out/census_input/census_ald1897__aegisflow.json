@@ -1,0 +1,306 @@
+{
+  "full_name": "ald1897/aegisflow",
+  "commit_sha": "a44e540dc091bf75e84be3ca0414c15ec72a1b17",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 41,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 3
+  },
+  "depends_total": 41,
+  "coverage": {
+    "files_total": 134,
+    "files_production": 110,
+    "files_test": 24,
+    "pct_production": 0.8209
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 134,
+    "py_loc": 20093,
+    "import_table": {
+      "aegisflow_gateway": 89,
+      "sqlalchemy": 88,
+      "opentelemetry": 72,
+      "aegisflow_workflow_engine": 67,
+      "aegisflow_evaluation_service": 48,
+      "datetime": 39,
+      "aegisflow_agent_runtime": 31,
+      "collections": 30,
+      "uuid": 29,
+      "typing": 27,
+      "logging": 23,
+      "aegisflow_audit_service": 22,
+      "time": 21,
+      "starlette": 21,
+      "temporalio": 20,
+      "aegisflow_tool_runtime": 19,
+      "json": 18,
+      "pydantic": 17,
+      "aegisflow_policy_engine": 15,
+      "pytest": 14,
+      "httpx": 13,
+      "pathlib": 12,
+      "fastapi": 11,
+      "dataclasses": 11,
+      "alembic": 9,
+      "functools": 8,
+      "pydantic_settings": 7,
+      "contextlib": 7,
+      "contextvars": 7,
+      "prometheus_client": 7,
+      "enum": 7,
+      "os": 6,
+      "aiokafka": 2,
+      "asyncio": 2,
+      "langgraph": 1,
+      "hashlib": 1
+    },
+    "hits": [
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/config.py",
+        "line": 40,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/logging.py",
+        "line": 56,
+        "token": "settings",
+        "text": "def configure_logging(settings: Settings) -> None:"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/logging.py",
+        "line": 59,
+        "token": "settings",
+        "text": "root_logger.setLevel(settings.log_level.upper())"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/logging.py",
+        "line": 62,
+        "token": "settings",
+        "text": "handler.setFormatter(JsonFormatter(service_name=settings.service_name, environment=settings.environment))"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/main.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from aegisflow_agent_runtime.config import Settings, get_settings"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/main.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "def get_agent_runtime(settings: Settings = Depends(get_settings)) -> AgentRuntime:"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "PromptRegistry(settings.prompts_path),"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "ToolRuntimeClient(settings.tool_runtime_url, enabled=settings.enable_tool_runtime),"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/main.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "configure_logging(settings)"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "configure_telemetry(settings)"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/main.py",
+        "line": 34,
+        "token": "add_middleware",
+        "text": "app.add_middleware(AgentRuntimeTelemetryMiddleware)"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "\"service\": settings.service_name,"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "\"environment\": settings.environment,"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "if settings.enable_tool_runtime:"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "async with httpx.AsyncClient(base_url=settings.tool_runtime_url.rstrip(\"/\"), timeout=2.0) as client:"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/main.py",
+        "line": 67,
+        "token": "settings",
+        "text": "\"service\": settings.service_name,"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/telemetry.py",
+        "line": 22,
+        "token": "settings",
+        "text": "def configure_telemetry(settings: Settings) -> None:"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/telemetry.py",
+        "line": 24,
+        "token": "settings",
+        "text": "if _configured or not settings.enable_telemetry:"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/telemetry.py",
+        "line": 29,
+        "token": "settings",
+        "text": "\"service.name\": settings.service_name,"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/telemetry.py",
+        "line": 30,
+        "token": "settings",
+        "text": "\"deployment.environment\": settings.environment,"
+      },
+      {
+        "file": "apps/agent-runtime/src/aegisflow_agent_runtime/telemetry.py",
+        "line": 36,
+        "token": "settings",
+        "text": "OTLPSpanExporter(endpoint=_traces_endpoint(settings.otel_exporter_otlp_endpoint))"
+      },
+      {
+        "file": "apps/agent-runtime/tests/test_agent_runtime.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from aegisflow_agent_runtime.config import get_settings"
+      },
+      {
+        "file": "apps/agent-runtime/tests/test_agent_runtime.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      },
+      {
+        "file": "apps/agent-runtime/tests/test_agent_runtime.py",
+        "line": 116,
+        "token": "get_settings",
+        "text": "runtime = AgentRuntime(PromptRegistry(Path(get_settings().prompts_path)), FakeToolClient())"
+      },
+      {
+        "file": "apps/agent-runtime/tests/test_agent_runtime.py",
+        "line": 136,
+        "token": "get_settings",
+        "text": "runtime = AgentRuntime(PromptRegistry(Path(get_settings().prompts_path)), FakeToolClient())"
+      },
+      {
+        "file": "apps/audit-service/src/aegisflow_audit_service/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "apps/audit-service/src/aegisflow_audit_service/config.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "apps/audit-service/src/aegisflow_audit_service/database.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from aegisflow_audit_service.config import get_settings"
+      },
+      {
+        "file": "apps/audit-service/src/aegisflow_audit_service/database.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "_engine = create_async_engine(get_settings().database_url, pool_pre_ping=True)"
+      },
+      {
+        "file": "apps/audit-service/src/aegisflow_audit_service/logging.py",
+        "line": 57,
+        "token": "settings",
+        "text": "def configure_logging(settings: Settings) -> None:"
+      },
+      {
+        "file": "apps/audit-service/src/aegisflow_audit_service/logging.py",
+        "line": 60,
+        "token": "settings",
+        "text": "root_logger.setLevel(settings.log_level.upper())"
+      },
+      {
+        "file": "apps/audit-service/src/aegisflow_audit_service/logging.py",
+        "line": 63,
+        "token": "settings",
+        "text": "handler.setFormatter(JsonFormatter(service_name=settings.service_name, environment=settings.environment))"
+      },
+      {
+        "file": "apps/audit-service/src/aegisflow_audit_service/main.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from aegisflow_audit_service.config import get_settings"
+      },
+      {
+        "file": "apps/audit-service/src/aegisflow_audit_service/main.py",
+        "line": 45,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/audit-service/src/aegisflow_audit_service/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "configure_logging(settings)"
+      },
+      {
+        "file": "apps/audit-service/src/aegisflow_audit_service/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "configure_telemetry(settings)"
+      },
+      {
+        "file": "apps/audit-service/src/aegisflow_audit_service/main.py",
+        "line": 49,
+        "token": "add_middleware",
+        "text": "app.add_middleware(AuditServiceTelemetryMiddleware)"
+      },
+      {
+        "file": "apps/audit-service/src/aegisflow_audit_service/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "\"service\": settings.service_name,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

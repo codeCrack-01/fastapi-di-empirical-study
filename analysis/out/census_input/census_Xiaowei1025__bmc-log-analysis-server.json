@@ -1,0 +1,309 @@
+{
+  "full_name": "Xiaowei1025/bmc-log-analysis-server",
+  "commit_sha": "ead67c5e3db32e42971dd1a68a1c83d4a02c6c7a",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 36,
+    "files_production": 18,
+    "files_test": 18,
+    "pct_production": 0.5
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 38,
+    "py_loc": 8333,
+    "import_table": {
+      "pathlib": 27,
+      "app": 27,
+      "unittest": 22,
+      "fastapi": 15,
+      "tempfile": 12,
+      "urllib": 12,
+      "os": 11,
+      "json": 9,
+      "starlette": 8,
+      "reportlab": 8,
+      "docx": 7,
+      "re": 4,
+      "zipfile": 4,
+      "__future__": 4,
+      "types": 4,
+      "typing": 3,
+      "io": 3,
+      "secrets": 3,
+      "hashlib": 3,
+      "datetime": 3,
+      "tests": 3,
+      "sqlite3": 2,
+      "base64": 2,
+      "time": 2,
+      "argparse": 2,
+      "sys": 2,
+      "asyncio": 2,
+      "importlib": 1,
+      "shutil": 1,
+      "subprocess": 1,
+      "xml": 1,
+      "fnmatch": 1,
+      "gzip": 1,
+      "tarfile": 1,
+      "markupsafe": 1,
+      "dataclasses": 1,
+      "hmac": 1,
+      "getpass": 1,
+      "inspect": 1
+    },
+    "hits": [
+      {
+        "file": "app/database.py",
+        "line": 284,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS app_settings ("
+      },
+      {
+        "file": "app/database.py",
+        "line": 476,
+        "token": "settings",
+        "text": "\"INSERT OR IGNORE INTO welink_schedules (group_id,enabled,schedule_time,updated_by) SELECT ?, value='1', COALESCE((SELECT value FROM app_settings WHERE key='wel"
+      },
+      {
+        "file": "app/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "from .runtime_settings import get_setting, set_setting"
+      },
+      {
+        "file": "app/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "\"\"\"Load local deployment settings without requiring an extra dependency."
+      },
+      {
+        "file": "app/main.py",
+        "line": 102,
+        "token": "settings",
+        "text": "\"model_settings.html\": (\"模型配置帮助\", \"管理员可在已由服务器环境配置好的模型档案之间切换。页面不会显示、保存或修改任何 API Key。\"),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 361,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CSRFSecurityMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 362,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 626,
+        "token": "settings",
+        "text": "def _oidc_role(identity: dict, settings: OAuth2Settings) -> str:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 627,
+        "token": "settings",
+        "text": "if _is_configured_super_admin_identity(identity, settings):"
+      },
+      {
+        "file": "app/main.py",
+        "line": 630,
+        "token": "settings",
+        "text": "if groups.intersection({item.casefold() for item in settings.admin_groups}):"
+      },
+      {
+        "file": "app/main.py",
+        "line": 632,
+        "token": "settings",
+        "text": "if groups.intersection({item.casefold() for item in settings.reviewer_groups}):"
+      },
+      {
+        "file": "app/main.py",
+        "line": 637,
+        "token": "settings",
+        "text": "def _is_configured_super_admin_identity(identity: dict, settings: OAuth2Settings) -> bool:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 638,
+        "token": "settings",
+        "text": "configured_super_admins = {item.casefold() for item in settings.super_admin_employee_ids}"
+      },
+      {
+        "file": "app/main.py",
+        "line": 652,
+        "token": "settings",
+        "text": "def provision_oidc_user(db, identity: dict, settings: OAuth2Settings):"
+      },
+      {
+        "file": "app/main.py",
+        "line": 659,
+        "token": "settings",
+        "text": "provider = settings.provider_id"
+      },
+      {
+        "file": "app/main.py",
+        "line": 665,
+        "token": "settings",
+        "text": "desired_role = _oidc_role(identity, settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 671,
+        "token": "settings",
+        "text": "allow_super_admin_link = candidate.casefold() in {item.casefold() for item in settings.super_admin_employee_ids}"
+      },
+      {
+        "file": "app/main.py",
+        "line": 672,
+        "token": "settings",
+        "text": "if user is None and (settings.auto_link_local or allow_super_admin_link):"
+      },
+      {
+        "file": "app/main.py",
+        "line": 680,
+        "token": "settings",
+        "text": "if not settings.auto_provision:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 705,
+        "token": "settings",
+        "text": "role = \"admin\" if _is_configured_super_admin_identity(identity, settings) else (desired_role if settings.sync_roles else user[\"role\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 714,
+        "token": "settings",
+        "text": "settings = OAuth2Settings.from_env()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 720,
+        "token": "settings",
+        "text": "url = OAuth2Client(settings).authorization_url("
+      },
+      {
+        "file": "app/main.py",
+        "line": 723,
+        "token": "settings",
+        "text": "redirect_uri=settings.redirect_uri,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 758,
+        "token": "settings",
+        "text": "settings = OAuth2Settings.from_env()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 759,
+        "token": "settings",
+        "text": "identity = OAuth2Client(settings).identity_from_code(query.get(\"code\", \"\"), verifier, redirect_uri=settings.redirect_uri)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 762,
+        "token": "settings",
+        "text": "user_id = provision_oidc_user(db, identity, settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 771,
+        "token": "settings",
+        "text": "request.session[\"auth_provider\"] = settings.provider_id"
+      },
+      {
+        "file": "app/main.py",
+        "line": 1459,
+        "token": "settings",
+        "text": "@app.get(\"/settings/models\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 1460,
+        "token": "settings",
+        "text": "def model_settings(request: Request):"
+      },
+      {
+        "file": "app/main.py",
+        "line": 1466,
+        "token": "settings",
+        "text": "return page(request, \"model_settings.html\", profiles=profiles, active_id=active[\"id\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 1525,
+        "token": "settings",
+        "text": "@app.post(\"/settings/models\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 1534,
+        "token": "settings",
+        "text": "return redirect(\"/settings/models?notice=saved\")"
+      },
+      {
+        "file": "app/oidc_auth.py",
+        "line": 109,
+        "token": "settings",
+        "text": "# These two fields are retained only so old callers can inspect settings;"
+      },
+      {
+        "file": "app/oidc_auth.py",
+        "line": 251,
+        "token": "settings",
+        "text": "def normalize_identity(claims: dict[str, Any], settings: OAuth2Settings) -> dict[str, Any]:"
+      },
+      {
+        "file": "app/oidc_auth.py",
+        "line": 253,
+        "token": "settings",
+        "text": "subject = _claim_value(claims, settings.subject_claims)"
+      },
+      {
+        "file": "app/oidc_auth.py",
+        "line": 254,
+        "token": "settings",
+        "text": "username = _claim_value(claims, settings.username_claims, subject)"
+      },
+      {
+        "file": "app/oidc_auth.py",
+        "line": 262,
+        "token": "settings",
+        "text": "str(claims.get(\"iss\", settings.issuer or settings.provider_id)).strip().rstrip(\"/\")"
+      },
+      {
+        "file": "app/oidc_auth.py",
+        "line": 263,
+        "token": "settings",
+        "text": "if settings.legacy_env"
+      },
+      {
+        "file": "app/oidc_auth.py",
+        "line": 264,
+        "token": "settings",
+        "text": "else (settings.issuer or settings.provider_id).strip().rstrip(\"/\")"
+      },
+      {
+        "file": "app/oidc_auth.py",
+        "line": 266,
+        "token": "settings",
+        "text": "groups = _claim_values(claims, settings.group_claims)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

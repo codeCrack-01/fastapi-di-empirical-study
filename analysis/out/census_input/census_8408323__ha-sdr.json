@@ -1,0 +1,213 @@
+{
+  "full_name": "8408323/ha-sdr",
+  "commit_sha": "f14328a8feeb4869c4173226581b842ebf9965dc",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 13,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 13,
+  "coverage": {
+    "files_total": 21,
+    "files_production": 21,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 21,
+    "py_loc": 4419,
+    "import_table": {
+      "homeassistant": 26,
+      "__future__": 21,
+      "logging": 14,
+      "fastapi": 8,
+      "typing": 8,
+      "constants": 7,
+      "math": 7,
+      "asyncio": 6,
+      "uuid": 4,
+      "dataclasses": 4,
+      "pathlib": 3,
+      "collections": 3,
+      "models": 3,
+      "scanner": 3,
+      "SoapySDR": 3,
+      "time": 3,
+      "voluptuous": 3,
+      "decode": 2,
+      "threading": 2,
+      "auth": 2,
+      "broadcaster": 2,
+      "device_manager": 2,
+      "datetime": 2,
+      "secrets": 1,
+      "json": 1,
+      "re": 1,
+      "devices": 1,
+      "discovery": 1,
+      "itertools": 1,
+      "os": 1,
+      "contextlib": 1,
+      "routes": 1,
+      "sweep_stats": 1,
+      "Rtl433Decoder": 1,
+      "enum": 1,
+      "pydantic": 1,
+      "warnings": 1,
+      "numpy": 1,
+      "aiohttp": 1
+    },
+    "hits": [
+      {
+        "file": "addon/sdr_hub/app/auth.py",
+        "line": 29,
+        "token": "app.state",
+        "text": "if credentials.credentials != request.app.state.api_token:"
+      },
+      {
+        "file": "addon/sdr_hub/app/main.py",
+        "line": 206,
+        "token": "app.state",
+        "text": "app.state.api_token = token"
+      },
+      {
+        "file": "addon/sdr_hub/app/main.py",
+        "line": 210,
+        "token": "app.state",
+        "text": "app.state.broadcaster = broadcaster"
+      },
+      {
+        "file": "addon/sdr_hub/app/main.py",
+        "line": 234,
+        "token": "app.state",
+        "text": "manager = getattr(app.state, \"manager\", None)"
+      },
+      {
+        "file": "addon/sdr_hub/app/main.py",
+        "line": 329,
+        "token": "app.state",
+        "text": "app.state.forget_sweep_stats = forget_sweep_stats"
+      },
+      {
+        "file": "addon/sdr_hub/app/main.py",
+        "line": 330,
+        "token": "app.state",
+        "text": "app.state.reset_sweep_stats = reset_sweep_stats"
+      },
+      {
+        "file": "addon/sdr_hub/app/main.py",
+        "line": 331,
+        "token": "app.state",
+        "text": "app.state.manager = DeviceManager("
+      },
+      {
+        "file": "addon/sdr_hub/app/main.py",
+        "line": 337,
+        "token": "app.state",
+        "text": "await app.state.manager.shutdown()"
+      },
+      {
+        "file": "addon/sdr_hub/app/main.py",
+        "line": 375,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "addon/sdr_hub/app/routes.py",
+        "line": 36,
+        "token": "app.state",
+        "text": "return [DongleInfo(**d) for d in request.app.state.manager.list_dongles()]"
+      },
+      {
+        "file": "addon/sdr_hub/app/routes.py",
+        "line": 41,
+        "token": "app.state",
+        "text": "return request.app.state.manager.list_receivers()"
+      },
+      {
+        "file": "addon/sdr_hub/app/routes.py",
+        "line": 47,
+        "token": "app.state",
+        "text": "return await request.app.state.manager.add_receiver(cfg)"
+      },
+      {
+        "file": "addon/sdr_hub/app/routes.py",
+        "line": 60,
+        "token": "app.state",
+        "text": "return request.app.state.manager.list_discoveries()"
+      },
+      {
+        "file": "addon/sdr_hub/app/routes.py",
+        "line": 67,
+        "token": "app.state",
+        "text": "run = await request.app.state.manager.start_discovery(payload)"
+      },
+      {
+        "file": "addon/sdr_hub/app/routes.py",
+        "line": 87,
+        "token": "app.state",
+        "text": "run = await request.app.state.manager.stop_discovery(discovery_id)"
+      },
+      {
+        "file": "addon/sdr_hub/app/routes.py",
+        "line": 98,
+        "token": "app.state",
+        "text": "if not await request.app.state.manager.forget_discovery(discovery_id):"
+      },
+      {
+        "file": "addon/sdr_hub/app/routes.py",
+        "line": 104,
+        "token": "app.state",
+        "text": "await request.app.state.manager.remove_receiver(receiver_id)"
+      },
+      {
+        "file": "addon/sdr_hub/app/routes.py",
+        "line": 109,
+        "token": "app.state",
+        "text": "return request.app.state.manager.list_sweeps()"
+      },
+      {
+        "file": "addon/sdr_hub/app/routes.py",
+        "line": 115,
+        "token": "app.state",
+        "text": "return await request.app.state.manager.add_sweep(cfg)"
+      },
+      {
+        "file": "addon/sdr_hub/app/routes.py",
+        "line": 133,
+        "token": "app.state",
+        "text": "if not request.app.state.reset_sweep_stats(sweep_id):"
+      },
+      {
+        "file": "addon/sdr_hub/app/routes.py",
+        "line": 148,
+        "token": "app.state",
+        "text": "await request.app.state.manager.remove_sweep(sweep_id)"
+      },
+      {
+        "file": "addon/sdr_hub/app/routes.py",
+        "line": 151,
+        "token": "app.state",
+        "text": "request.app.state.forget_sweep_stats(sweep_id)"
+      },
+      {
+        "file": "addon/sdr_hub/app/routes.py",
+        "line": 170,
+        "token": "app.state",
+        "text": "if websocket.headers.get(\"authorization\") != f\"Bearer {websocket.app.state.api_token}\":"
+      },
+      {
+        "file": "addon/sdr_hub/app/routes.py",
+        "line": 174,
+        "token": "app.state",
+        "text": "broadcaster: Broadcaster = websocket.app.state.broadcaster"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 24
+}

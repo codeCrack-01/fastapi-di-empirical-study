@@ -1,0 +1,191 @@
+{
+  "full_name": "jacklvd/agentshelf",
+  "commit_sha": "390cd25b42f4d3c06d118fdbd7d1b7ef941840ab",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 5,
+    "security_total": 0,
+    "annotated_depends_total": 10,
+    "yield_dep_total": 1
+  },
+  "depends_total": 5,
+  "coverage": {
+    "files_total": 36,
+    "files_production": 24,
+    "files_test": 12,
+    "pct_production": 0.6667
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 36,
+    "py_loc": 2416,
+    "import_table": {
+      "app": 89,
+      "sqlalchemy": 35,
+      "typing": 12,
+      "fastapi": 10,
+      "pytest": 8,
+      "pydantic": 6,
+      "json": 4,
+      "collections": 3,
+      "types": 3,
+      "unittest": 3,
+      "logging": 2,
+      "pathlib": 2,
+      "openai": 2,
+      "pydantic_settings": 1,
+      "dataclasses": 1,
+      "re": 1,
+      "asyncio": 1
+    },
+    "hits": [
+      {
+        "file": "server/app/main.py",
+        "line": 22,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "app.include_router(products_router)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(runs_router)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "app.include_router(optimization_router)"
+      },
+      {
+        "file": "server/app/core/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "server/app/core/config.py",
+        "line": 37,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "server/app/core/database.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "server/app/core/database.py",
+        "line": 10,
+        "token": "settings",
+        "text": "_connect_args = {\"check_same_thread\": False} if settings.database_url.startswith(\"sqlite\") else {}"
+      },
+      {
+        "file": "server/app/core/database.py",
+        "line": 11,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, connect_args=_connect_args)"
+      },
+      {
+        "file": "server/app/features/optimization/service.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.core.config import ProviderConfigurationError, Settings, settings"
+      },
+      {
+        "file": "server/app/features/optimization/service.py",
+        "line": 20,
+        "token": "settings",
+        "text": "provider_settings: Settings = settings,"
+      },
+      {
+        "file": "server/app/features/optimization/service.py",
+        "line": 25,
+        "token": "settings",
+        "text": "if not provider_settings.openai_api_key:"
+      },
+      {
+        "file": "server/app/features/optimization/service.py",
+        "line": 28,
+        "token": "settings",
+        "text": "client=OpenAI(api_key=provider_settings.openai_api_key),"
+      },
+      {
+        "file": "server/app/features/optimization/service.py",
+        "line": 29,
+        "token": "settings",
+        "text": "model=provider_settings.openai_model,"
+      },
+      {
+        "file": "server/app/features/simulation/service.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.core.config import ProviderConfigurationError, Settings, settings"
+      },
+      {
+        "file": "server/app/features/simulation/service.py",
+        "line": 13,
+        "token": "settings",
+        "text": "provider_settings: Settings = settings,"
+      },
+      {
+        "file": "server/app/features/simulation/service.py",
+        "line": 18,
+        "token": "settings",
+        "text": "if not provider_settings.openai_api_key:"
+      },
+      {
+        "file": "server/app/features/simulation/service.py",
+        "line": 21,
+        "token": "settings",
+        "text": "client=OpenAI(api_key=provider_settings.openai_api_key),"
+      },
+      {
+        "file": "server/app/features/simulation/service.py",
+        "line": 22,
+        "token": "settings",
+        "text": "model=provider_settings.openai_model,"
+      },
+      {
+        "file": "server/tests/api/test_vertical_slice.py",
+        "line": 88,
+        "token": "settings",
+        "text": "missing_key_settings = Settings(openai_api_key=None)"
+      },
+      {
+        "file": "server/tests/api/test_vertical_slice.py",
+        "line": 94,
+        "token": "settings",
+        "text": "lambda name: original_simulation_provider(name, missing_key_settings),"
+      },
+      {
+        "file": "server/tests/api/test_vertical_slice.py",
+        "line": 99,
+        "token": "settings",
+        "text": "lambda name: original_optimization_provider(name, missing_key_settings),"
+      },
+      {
+        "file": "server/tests/core/test_config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "def test_settings_load_root_style_production_file_and_process_env_wins(tmp_path, monkeypatch):"
+      },
+      {
+        "file": "server/tests/core/test_config.py",
+        "line": 21,
+        "token": "settings",
+        "text": "def test_default_settings_include_an_absolute_root_production_file():"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 24
+}

@@ -1,0 +1,319 @@
+{
+  "full_name": "GoLukeEnviro/numerology-analyst-agent",
+  "commit_sha": "ba4c9121866a8c05b1ccfea076e0c26db9c25758",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 124,
+    "files_production": 81,
+    "files_test": 43,
+    "pct_production": 0.6532
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 124,
+    "py_loc": 15373,
+    "import_table": {
+      "numerology_domain": 112,
+      "__future__": 108,
+      "numerology_engine": 96,
+      "numerology_agent": 53,
+      "numerology_api": 36,
+      "pytest": 35,
+      "typing": 32,
+      "datetime": 26,
+      "pydantic": 26,
+      "fastapi": 23,
+      "json": 21,
+      "numerology_knowledge": 19,
+      "pathlib": 17,
+      "numerology_interpretation": 14,
+      "sys": 10,
+      "numerology_safety": 8,
+      "os": 7,
+      "importlib": 7,
+      "hashlib": 7,
+      "logging": 6,
+      "hypothesis": 6,
+      "httpx": 5,
+      "re": 5,
+      "uuid": 4,
+      "collections": 4,
+      "yaml": 4,
+      "unittest": 4,
+      "asyncio": 3,
+      "time": 3,
+      "dataclasses": 3,
+      "random": 3,
+      "functools": 3,
+      "hmac": 3,
+      "enum": 3,
+      "starlette": 3,
+      "argparse": 2,
+      "subprocess": 2,
+      "typer": 2,
+      "unicodedata": 2,
+      "platform": 2,
+      "inspect": 1,
+      "statistics": 1,
+      "copy": 1,
+      "redis": 1,
+      "stat": 1,
+      "tests": 1,
+      "numerology_cli": 1,
+      "zipfile": 1,
+      "tempfile": 1
+    },
+    "hits": [
+      {
+        "file": "scripts/eval_deepseek_config.py",
+        "line": 185,
+        "token": "settings",
+        "text": "settings: DeepSeekSettings,"
+      },
+      {
+        "file": "scripts/eval_deepseek_config.py",
+        "line": 188,
+        "token": "settings",
+        "text": "provider = DeepSeekProviderV3(settings)"
+      },
+      {
+        "file": "scripts/eval_deepseek_config.py",
+        "line": 264,
+        "token": "settings",
+        "text": "base_settings = DeepSeekSettings("
+      },
+      {
+        "file": "scripts/eval_deepseek_config.py",
+        "line": 278,
+        "token": "settings",
+        "text": "h1_settings = base_settings.model_copy(update={\"thinking_enabled\": True, \"reasoning_effort\": \"high\"})"
+      },
+      {
+        "file": "scripts/eval_deepseek_config.py",
+        "line": 279,
+        "token": "settings",
+        "text": "h1 = await evaluate_config(h1_settings, \"H1-thinking\")"
+      },
+      {
+        "file": "scripts/eval_deepseek_config.py",
+        "line": 283,
+        "token": "settings",
+        "text": "h2_settings = base_settings.model_copy(update={\"thinking_enabled\": False})"
+      },
+      {
+        "file": "scripts/eval_deepseek_config.py",
+        "line": 284,
+        "token": "settings",
+        "text": "h2 = await evaluate_config(h2_settings, \"H2-non-thinking\")"
+      },
+      {
+        "file": "src/numerology_agent/deepseek.py",
+        "line": 105,
+        "token": "settings",
+        "text": "settings: DeepSeekSettings,"
+      },
+      {
+        "file": "src/numerology_agent/deepseek.py",
+        "line": 111,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "src/numerology_agent/deepseek.py",
+        "line": 127,
+        "token": "settings",
+        "text": "\"model\": self._settings.model,"
+      },
+      {
+        "file": "src/numerology_agent/deepseek.py",
+        "line": 144,
+        "token": "settings",
+        "text": "\"max_tokens\": self._settings.max_output_tokens,"
+      },
+      {
+        "file": "src/numerology_agent/deepseek.py",
+        "line": 147,
+        "token": "settings",
+        "text": "if self._settings.thinking_enabled:"
+      },
+      {
+        "file": "src/numerology_agent/deepseek.py",
+        "line": 149,
+        "token": "settings",
+        "text": "body[\"reasoning_effort\"] = self._settings.reasoning_effort"
+      },
+      {
+        "file": "src/numerology_agent/deepseek.py",
+        "line": 154,
+        "token": "settings",
+        "text": "url = f\"{self._settings.base_url.rstrip('/')}/chat/completions\""
+      },
+      {
+        "file": "src/numerology_agent/deepseek.py",
+        "line": 156,
+        "token": "settings",
+        "text": "\"Authorization\": f\"Bearer {self._settings.api_key.get_secret_value()}\","
+      },
+      {
+        "file": "src/numerology_agent/deepseek.py",
+        "line": 159,
+        "token": "settings",
+        "text": "timeout = self._settings.timeout_seconds"
+      },
+      {
+        "file": "src/numerology_agent/deepseek.py",
+        "line": 180,
+        "token": "settings",
+        "text": "for attempt in range(self._settings.max_retries + 1):"
+      },
+      {
+        "file": "src/numerology_agent/deepseek.py",
+        "line": 188,
+        "token": "settings",
+        "text": "model=str(body.get(\"model\", self._settings.model)),"
+      },
+      {
+        "file": "src/numerology_agent/deepseek.py",
+        "line": 201,
+        "token": "settings",
+        "text": "remaining = self._settings.max_retries - attempt"
+      },
+      {
+        "file": "src/numerology_agent/deepseek_v3.py",
+        "line": 36,
+        "token": "settings",
+        "text": "settings: DeepSeekSettings,"
+      },
+      {
+        "file": "src/numerology_agent/deepseek_v3.py",
+        "line": 42,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "src/numerology_agent/deepseek_v3.py",
+        "line": 51,
+        "token": "settings",
+        "text": "\"model\": self._settings.model,"
+      },
+      {
+        "file": "src/numerology_agent/deepseek_v3.py",
+        "line": 65,
+        "token": "settings",
+        "text": "\"max_tokens\": self._settings.max_output_tokens,"
+      },
+      {
+        "file": "src/numerology_agent/deepseek_v3.py",
+        "line": 68,
+        "token": "settings",
+        "text": "if self._settings.thinking_enabled:"
+      },
+      {
+        "file": "src/numerology_agent/deepseek_v3.py",
+        "line": 70,
+        "token": "settings",
+        "text": "body[\"reasoning_effort\"] = self._settings.reasoning_effort"
+      },
+      {
+        "file": "src/numerology_agent/deepseek_v3.py",
+        "line": 74,
+        "token": "settings",
+        "text": "url = f\"{self._settings.base_url.rstrip('/')}/chat/completions\""
+      },
+      {
+        "file": "src/numerology_agent/deepseek_v3.py",
+        "line": 76,
+        "token": "settings",
+        "text": "\"Authorization\": f\"Bearer {self._settings.api_key.get_secret_value()}\","
+      },
+      {
+        "file": "src/numerology_agent/deepseek_v3.py",
+        "line": 79,
+        "token": "settings",
+        "text": "timeout = self._settings.timeout_seconds"
+      },
+      {
+        "file": "src/numerology_agent/deepseek_v3.py",
+        "line": 102,
+        "token": "settings",
+        "text": "for attempt in range(self._settings.max_retries + 1):"
+      },
+      {
+        "file": "src/numerology_agent/deepseek_v3.py",
+        "line": 115,
+        "token": "settings",
+        "text": "model=str(body.get(\"model\", self._settings.model)),"
+      },
+      {
+        "file": "src/numerology_agent/deepseek_v3.py",
+        "line": 128,
+        "token": "settings",
+        "text": "if attempt < self._settings.max_retries:"
+      },
+      {
+        "file": "src/numerology_agent/deepseek_v3.py",
+        "line": 133,
+        "token": "settings",
+        "text": "self._settings.max_retries,"
+      },
+      {
+        "file": "src/numerology_api/analysis_runtime.py",
+        "line": 80,
+        "token": "settings",
+        "text": "settings: ApiSettings,"
+      },
+      {
+        "file": "src/numerology_api/analysis_runtime.py",
+        "line": 91,
+        "token": "settings",
+        "text": "assert settings.rate_limit_hmac_secret is not None"
+      },
+      {
+        "file": "src/numerology_api/analysis_runtime.py",
+        "line": 92,
+        "token": "settings",
+        "text": "secret = settings.rate_limit_hmac_secret.get_secret_value().encode()"
+      },
+      {
+        "file": "src/numerology_api/analysis_runtime.py",
+        "line": 147,
+        "token": "settings",
+        "text": "settings: ApiSettings,"
+      },
+      {
+        "file": "src/numerology_api/analysis_runtime.py",
+        "line": 151,
+        "token": "settings",
+        "text": "assert settings.rate_limit_hmac_secret is not None"
+      },
+      {
+        "file": "src/numerology_api/analysis_runtime.py",
+        "line": 154,
+        "token": "settings",
+        "text": "context_secret=settings.rate_limit_hmac_secret.get_secret_value().encode(),"
+      },
+      {
+        "file": "src/numerology_api/app.py",
+        "line": 3,
+        "token": "settings",
+        "text": "This module only wires the application: settings resolution, dependency"
+      },
+      {
+        "file": "src/numerology_api/app.py",
+        "line": 28,
+        "token": "settings",
+        "text": "settings_from_environment,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -11,6 +11,8 @@ class DependsCall(BaseModel):
     context_function: Optional[str] = None
     context_class: Optional[str] = None
     in_signature: bool = False
+    is_cached: bool = False
+    is_async_target: Optional[bool] = None
 
 
 class SecurityCall(BaseModel):
@@ -34,6 +36,17 @@ class YieldFunction(BaseModel):
     col: int
     name: str
     used_as_dependency: bool = False
+
+
+class RouteHandler(BaseModel):
+    line: int
+    col: int = 0
+    name: str
+    is_async: bool = False
+    collaborator_count: int = 0
+    dependency_names: list[str] = Field(default_factory=list)
+    collaborator_is_async: list[Optional[bool]] = Field(default_factory=list)
+    http_methods: list[str] = Field(default_factory=list)
 
 
 class RouterDepCall(BaseModel):
@@ -82,6 +95,7 @@ class FileReport(BaseModel):
     security_calls: list[SecurityCall] = Field(default_factory=list)
     annotated_depends: list[AnnotatedDepends] = Field(default_factory=list)
     yield_functions: list[YieldFunction] = Field(default_factory=list)
+    route_handlers: list[RouteHandler] = Field(default_factory=list)
     router_dep_calls: list[RouterDepCall] = Field(default_factory=list)
     app_dep_calls: list[AppDepCall] = Field(default_factory=list)
     override_calls: list[OverrideCall] = Field(default_factory=list)
@@ -141,6 +155,16 @@ class RepoAggregate(BaseModel):
     app_dep_total: int = 0
     override_total: int = 0
     callable_class_dep_total: int = 0
+    route_handler_total: int = 0
+    route_handler_sync_total: int = 0
+    route_handler_async_total: int = 0
+    route_collaborator_total: int = 0
+    cached_dependency_total: int = 0
+    shared_dependency_total: int = 0
+    handlers_with_sync_dep: int = 0
+    handlers_with_sync_dep_async_handler: int = 0
+    handlers_with_sync_dep_sync_handler: int = 0
+    handlers_with_any_dep: int = 0
 
 
 class RepoReport(BaseModel):

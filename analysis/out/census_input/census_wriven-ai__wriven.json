@@ -1,0 +1,272 @@
+{
+  "full_name": "wriven-ai/wriven",
+  "commit_sha": "51ad6f30da8c3b1e84d2898bda642f1caa00a30d",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 23,
+    "files_production": 14,
+    "files_test": 9,
+    "pct_production": 0.6087
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 23,
+    "py_loc": 3024,
+    "import_table": {
+      "app": 55,
+      "fastapi": 12,
+      "unittest": 11,
+      "logging": 6,
+      "openai": 5,
+      "asyncio": 5,
+      "pydantic": 4,
+      "time": 4,
+      "re": 3,
+      "json": 2,
+      "main": 2,
+      "uvicorn": 1,
+      "pydantic_settings": 1,
+      "contextvars": 1,
+      "uuid": 1,
+      "starlette": 1,
+      "typing": 1,
+      "hmac": 1,
+      "types": 1,
+      "pathlib": 1
+    },
+    "hits": [
+      {
+        "file": "apps/ai-service/main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "apps/ai-service/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "prod = settings.environment == \"production\""
+      },
+      {
+        "file": "apps/ai-service/main.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "apps/ai-service/main.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(generate.router)"
+      },
+      {
+        "file": "apps/ai-service/main.py",
+        "line": 72,
+        "token": "settings",
+        "text": "uvicorn.run(\"main:app\", host=\"0.0.0.0\", port=settings.port)"
+      },
+      {
+        "file": "apps/ai-service/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "One `settings` singleton is constructed at import time and consumed everywhere"
+      },
+      {
+        "file": "apps/ai-service/app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "else. `pydantic-settings` `BaseSettings` maps each attr to its SCREAMING_SNAKE"
+      },
+      {
+        "file": "apps/ai-service/app/config.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "apps/ai-service/app/config.py",
+        "line": 44,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "apps/ai-service/app/exceptions.py",
+        "line": 220,
+        "token": "request.state",
+        "text": "started_at = getattr(request.state, \"started_at\", None)"
+      },
+      {
+        "file": "apps/ai-service/app/generator.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "apps/ai-service/app/generator.py",
+        "line": 101,
+        "token": "settings",
+        "text": "return settings.ai_generation_deadline_ms / 1000 - (time.perf_counter() - started_at)"
+      },
+      {
+        "file": "apps/ai-service/app/generator.py",
+        "line": 202,
+        "token": "settings",
+        "text": "if req.input_chars() > settings.ai_max_input_chars + _WRAPPER_ALLOWANCE_CHARS:"
+      },
+      {
+        "file": "apps/ai-service/app/generator.py",
+        "line": 207,
+        "token": "settings",
+        "text": "settings.ai_max_input_chars,"
+      },
+      {
+        "file": "apps/ai-service/app/llm.py",
+        "line": 3,
+        "token": "settings",
+        "text": "`LlmClient` wraps `AsyncOpenAI` configured from `settings` (any OpenAI-compatible"
+      },
+      {
+        "file": "apps/ai-service/app/llm.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "apps/ai-service/app/llm.py",
+        "line": 57,
+        "token": "settings",
+        "text": "self._model = settings.ai_model"
+      },
+      {
+        "file": "apps/ai-service/app/llm.py",
+        "line": 60,
+        "token": "settings",
+        "text": "api_key=settings.ai_api_key,"
+      },
+      {
+        "file": "apps/ai-service/app/llm.py",
+        "line": 61,
+        "token": "settings",
+        "text": "base_url=settings.ai_base_url or None,"
+      },
+      {
+        "file": "apps/ai-service/app/llm.py",
+        "line": 62,
+        "token": "settings",
+        "text": "timeout=settings.ai_timeout_ms / 1000,"
+      },
+      {
+        "file": "apps/ai-service/app/llm.py",
+        "line": 67,
+        "token": "settings",
+        "text": "default_headers=_parse_headers(settings.ai_headers),"
+      },
+      {
+        "file": "apps/ai-service/app/llm.py",
+        "line": 69,
+        "token": "settings",
+        "text": "if settings.ai_api_key"
+      },
+      {
+        "file": "apps/ai-service/app/llm.py",
+        "line": 103,
+        "token": "settings",
+        "text": "settings.ai_max_output_tokens,"
+      },
+      {
+        "file": "apps/ai-service/app/llm.py",
+        "line": 107,
+        "token": "settings",
+        "text": "operation, settings.ai_max_output_tokens"
+      },
+      {
+        "file": "apps/ai-service/app/observability.py",
+        "line": 122,
+        "token": "request.state",
+        "text": "request.state.started_at = started_at"
+      },
+      {
+        "file": "apps/ai-service/app/security.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "apps/ai-service/app/security.py",
+        "line": 21,
+        "token": "settings",
+        "text": "if not settings.internal_secret or not x_internal_secret:"
+      },
+      {
+        "file": "apps/ai-service/app/security.py",
+        "line": 27,
+        "token": "settings",
+        "text": "x_internal_secret.encode(\"utf-8\"), settings.internal_secret.encode(\"utf-8\")"
+      },
+      {
+        "file": "apps/ai-service/tests/test_generate_route.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "apps/ai-service/tests/test_generate_route.py",
+        "line": 77,
+        "token": "settings",
+        "text": "patch = mock.patch.object(settings, \"internal_secret\", SECRET)"
+      },
+      {
+        "file": "apps/ai-service/tests/test_generate_route.py",
+        "line": 209,
+        "token": "settings",
+        "text": "budget = mock.patch.object(settings, \"ai_max_input_chars\", 1_000)"
+      },
+      {
+        "file": "apps/ai-service/tests/test_generator.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "apps/ai-service/tests/test_generator.py",
+        "line": 112,
+        "token": "settings",
+        "text": "with patch.object(settings, \"ai_generation_deadline_ms\", 0):"
+      },
+      {
+        "file": "apps/ai-service/tests/test_generator.py",
+        "line": 131,
+        "token": "settings",
+        "text": "with patch.object(settings, \"ai_generation_deadline_ms\", 0):"
+      },
+      {
+        "file": "apps/ai-service/tests/test_generator.py",
+        "line": 149,
+        "token": "settings",
+        "text": "with patch.object(settings, \"ai_generation_deadline_ms\", 0):"
+      },
+      {
+        "file": "apps/ai-service/tests/test_http_boundary.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(boom)"
+      },
+      {
+        "file": "apps/ai-service/tests/test_llm_client.py",
+        "line": 21,
+        "token": "settings",
+        "text": "client = LlmClient.__new__(LlmClient)  # skip __init__ (settings/SDK build)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 37
+}

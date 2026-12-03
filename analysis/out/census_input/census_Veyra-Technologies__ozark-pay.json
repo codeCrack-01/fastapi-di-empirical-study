@@ -1,0 +1,318 @@
+{
+  "full_name": "Veyra-Technologies/ozark-pay",
+  "commit_sha": "e09776d82093a53cb08a3079cf116f466a7d6599",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 183,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 183,
+  "coverage": {
+    "files_total": 74,
+    "files_production": 74,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 75,
+    "py_loc": 16504,
+    "import_table": {
+      "app": 258,
+      "sqlalchemy": 86,
+      "datetime": 25,
+      "decimal": 23,
+      "uuid": 21,
+      "fastapi": 17,
+      "alembic": 14,
+      "__future__": 14,
+      "logging": 11,
+      "dataclasses": 10,
+      "time": 8,
+      "starlette": 7,
+      "secrets": 7,
+      "re": 7,
+      "typing": 6,
+      "redis": 5,
+      "urllib": 5,
+      "json": 5,
+      "pathlib": 4,
+      "hashlib": 4,
+      "pyotp": 4,
+      "functools": 3,
+      "pydantic": 3,
+      "ipaddress": 3,
+      "cryptography": 3,
+      "collections": 3,
+      "asyncio": 3,
+      "io": 2,
+      "sys": 2,
+      "os": 2,
+      "hmac": 2,
+      "argon2": 2,
+      "base64": 2,
+      "socket": 2,
+      "orjson": 1,
+      "csv": 1,
+      "pydantic_settings": 1,
+      "enum": 1,
+      "threading": 1,
+      "jose": 1,
+      "binascii": 1,
+      "copy": 1,
+      "itsdangerous": 1,
+      "httpx": 1,
+      "ssl": 1,
+      "markupsafe": 1,
+      "qrcode": 1,
+      "celery": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 8,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.SYNC_DATABASE_URL)"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 14,
+        "token": "settings",
+        "text": "context.configure(url=settings.SYNC_DATABASE_URL, target_metadata=target_metadata, literal_binds=True)"
+      },
+      {
+        "file": "alembic/versions/0008_antiscam_risk_control.py",
+        "line": 39,
+        "token": "settings",
+        "text": "'antiscam_global_settings',"
+      },
+      {
+        "file": "alembic/versions/0008_antiscam_risk_control.py",
+        "line": 65,
+        "token": "settings",
+        "text": "'trader_antiscam_settings',"
+      },
+      {
+        "file": "alembic/versions/0008_antiscam_risk_control.py",
+        "line": 68,
+        "token": "settings",
+        "text": "sa.Column('use_global_antiscam_settings', sa.Boolean(), nullable=False, server_default=sa.true()),"
+      },
+      {
+        "file": "alembic/versions/0008_antiscam_risk_control.py",
+        "line": 83,
+        "token": "settings",
+        "text": "sa.UniqueConstraint('trader_id', name='uq_trader_antiscam_settings_trader_id'),"
+      },
+      {
+        "file": "alembic/versions/0008_antiscam_risk_control.py",
+        "line": 85,
+        "token": "settings",
+        "text": "op.create_index('ix_trader_antiscam_settings_trader_id', 'trader_antiscam_settings', ['trader_id'])"
+      },
+      {
+        "file": "alembic/versions/0008_antiscam_risk_control.py",
+        "line": 88,
+        "token": "settings",
+        "text": "'requisite_antiscam_settings',"
+      },
+      {
+        "file": "alembic/versions/0008_antiscam_risk_control.py",
+        "line": 91,
+        "token": "settings",
+        "text": "sa.Column('use_global_antiscam_settings', sa.Boolean(), nullable=False, server_default=sa.true()),"
+      },
+      {
+        "file": "alembic/versions/0008_antiscam_risk_control.py",
+        "line": 102,
+        "token": "settings",
+        "text": "sa.UniqueConstraint('requisite_id', name='uq_requisite_antiscam_settings_requisite_id'),"
+      },
+      {
+        "file": "alembic/versions/0008_antiscam_risk_control.py",
+        "line": 104,
+        "token": "settings",
+        "text": "op.create_index('ix_requisite_antiscam_settings_requisite_id', 'requisite_antiscam_settings', ['requisite_id'])"
+      },
+      {
+        "file": "alembic/versions/0008_antiscam_risk_control.py",
+        "line": 228,
+        "token": "settings",
+        "text": "op.drop_index('ix_requisite_antiscam_settings_requisite_id', table_name='requisite_antiscam_settings')"
+      },
+      {
+        "file": "alembic/versions/0008_antiscam_risk_control.py",
+        "line": 229,
+        "token": "settings",
+        "text": "op.drop_table('requisite_antiscam_settings')"
+      },
+      {
+        "file": "alembic/versions/0008_antiscam_risk_control.py",
+        "line": 230,
+        "token": "settings",
+        "text": "op.drop_index('ix_trader_antiscam_settings_trader_id', table_name='trader_antiscam_settings')"
+      },
+      {
+        "file": "alembic/versions/0008_antiscam_risk_control.py",
+        "line": 231,
+        "token": "settings",
+        "text": "op.drop_table('trader_antiscam_settings')"
+      },
+      {
+        "file": "alembic/versions/0008_antiscam_risk_control.py",
+        "line": 232,
+        "token": "settings",
+        "text": "op.drop_table('antiscam_global_settings')"
+      },
+      {
+        "file": "app/main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "if settings.trusted_hosts and '*' not in settings.trusted_hosts:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.trusted_hosts)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 40,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CORSMiddleware, allow_origins=settings.cors_list, allow_credentials=True, allow_methods=['GET','POST','PUT','PATCH','DELETE'], allow_headers="
+      },
+      {
+        "file": "app/main.py",
+        "line": 41,
+        "token": "add_middleware",
+        "text": "app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.MAX_REQUEST_BODY_BYTES)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 42,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CSRFOriginMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 43,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "secret_key=settings.SECRET_KEY,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "https_only=not settings.DEBUG,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "max_age=settings.SESSION_COOKIE_MAX_AGE_SECONDS,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "legacy_session_cookie=settings.SESSION_COOKIE_NAME,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 51,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SuspiciousInputMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 52,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SimpleRedisRateLimitMiddleware, limit=120, window=60)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 53,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 54,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestObservabilityMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(web_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 72,
+        "token": "settings",
+        "text": "if not settings.DOCS_ENABLED:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 85,
+        "token": "settings",
+        "text": "if not settings.DOCS_ENABLED:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 93,
+        "token": "settings",
+        "text": "if not settings.OPENAPI_ENABLED:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 112,
+        "token": "settings",
+        "text": "redis = Redis.from_url(settings.REDIS_URL, decode_responses=True)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 126,
+        "token": "settings",
+        "text": "if not settings.METRICS_ENABLED:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 128,
+        "token": "settings",
+        "text": "if settings.is_production and not settings.METRICS_TOKEN:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

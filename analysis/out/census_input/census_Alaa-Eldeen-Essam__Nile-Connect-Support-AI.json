@@ -1,0 +1,297 @@
+{
+  "full_name": "Alaa-Eldeen-Essam/Nile-Connect-Support-AI",
+  "commit_sha": "eaeef862401a19516cd7568b5120e34cf4a9ad54",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 22,
+    "files_production": 20,
+    "files_test": 2,
+    "pct_production": 0.9091
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 22,
+    "py_loc": 780,
+    "import_table": {
+      "app": 34,
+      "fastapi": 11,
+      "__future__": 10,
+      "langchain_core": 3,
+      "dataclasses": 2,
+      "pathlib": 2,
+      "secrets": 2,
+      "typing": 2,
+      "cryptography": 2,
+      "langchain_huggingface": 2,
+      "langchain_qdrant": 2,
+      "qdrant_client": 2,
+      "os": 1,
+      "contextlib": 1,
+      "logging": 1,
+      "uuid": 1,
+      "pydantic": 1,
+      "certifi": 1,
+      "pymongo": 1,
+      "sqlite3": 1,
+      "json": 1,
+      "datetime": 1,
+      "langchain_classic": 1,
+      "langchain_google_genai": 1,
+      "langchain_mongodb": 1,
+      "langchain": 1,
+      "langchain_text_splitters": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 23,
+        "token": "settings",
+        "text": "settings_encryption_key: str"
+      },
+      {
+        "file": "app/config.py",
+        "line": 24,
+        "token": "settings",
+        "text": "settings_admin_token: str"
+      },
+      {
+        "file": "app/config.py",
+        "line": 40,
+        "token": "settings",
+        "text": "settings_encryption_key=os.getenv(\"SETTINGS_ENCRYPTION_KEY\", \"\"),"
+      },
+      {
+        "file": "app/config.py",
+        "line": 41,
+        "token": "settings",
+        "text": "settings_admin_token=os.getenv(\"SETTINGS_ADMIN_TOKEN\", \"\"),"
+      },
+      {
+        "file": "app/dependencies.py",
+        "line": 7,
+        "token": "app.state",
+        "text": "return request.app.state.services"
+      },
+      {
+        "file": "app/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.controllers import chat, health, pages, settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 15,
+        "token": "app.state",
+        "text": "app.state.services = ApplicationServices(AppConfig.from_env())"
+      },
+      {
+        "file": "app/main.py",
+        "line": 16,
+        "token": "app.state",
+        "text": "app.state.services.load_runtime_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 18,
+        "token": "app.state",
+        "text": "app.state.services.close()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "app.include_router(pages.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "app.include_router(chat.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(settings.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "app/controllers/settings.py",
+        "line": 12,
+        "token": "settings",
+        "text": "router = APIRouter(tags=[\"settings\"])"
+      },
+      {
+        "file": "app/controllers/settings.py",
+        "line": 21,
+        "token": "settings",
+        "text": "expected = app_services.config.settings_admin_token"
+      },
+      {
+        "file": "app/controllers/settings.py",
+        "line": 26,
+        "token": "settings",
+        "text": "detail=\"Invalid settings credentials.\","
+      },
+      {
+        "file": "app/controllers/settings.py",
+        "line": 31,
+        "token": "settings",
+        "text": "def masked_settings(app_services: ApplicationServices) -> dict[str, str]:"
+      },
+      {
+        "file": "app/controllers/settings.py",
+        "line": 37,
+        "token": "settings",
+        "text": "return app_services.settings.masked(values)"
+      },
+      {
+        "file": "app/controllers/settings.py",
+        "line": 40,
+        "token": "settings",
+        "text": "@router.get(\"/api/admin/settings\")"
+      },
+      {
+        "file": "app/controllers/settings.py",
+        "line": 41,
+        "token": "get_settings",
+        "text": "def get_settings("
+      },
+      {
+        "file": "app/controllers/settings.py",
+        "line": 44,
+        "token": "settings",
+        "text": "return {\"settings\": masked_settings(app_services)}"
+      },
+      {
+        "file": "app/controllers/settings.py",
+        "line": 47,
+        "token": "settings",
+        "text": "@router.put(\"/api/admin/settings\")"
+      },
+      {
+        "file": "app/controllers/settings.py",
+        "line": 48,
+        "token": "settings",
+        "text": "def update_settings("
+      },
+      {
+        "file": "app/controllers/settings.py",
+        "line": 53,
+        "token": "settings",
+        "text": "app_services.update_runtime_settings(update.present_values())"
+      },
+      {
+        "file": "app/controllers/settings.py",
+        "line": 56,
+        "token": "settings",
+        "text": "return {\"settings\": masked_settings(app_services)}"
+      },
+      {
+        "file": "app/repositories/runtime_settings.py",
+        "line": 14,
+        "token": "settings",
+        "text": "document_id = \"runtime-settings\""
+      },
+      {
+        "file": "app/repositories/runtime_settings.py",
+        "line": 22,
+        "token": "settings",
+        "text": "return bool(self.config.settings_encryption_key and self.config.settings_admin_token)"
+      },
+      {
+        "file": "app/repositories/runtime_settings.py",
+        "line": 27,
+        "token": "settings",
+        "text": "document = self.mongo.database[\"app_settings\"].find_one({\"_id\": self.document_id})"
+      },
+      {
+        "file": "app/repositories/runtime_settings.py",
+        "line": 30,
+        "token": "settings",
+        "text": "cipher = Fernet(self.config.settings_encryption_key.encode())"
+      },
+      {
+        "file": "app/repositories/runtime_settings.py",
+        "line": 37,
+        "token": "settings",
+        "text": "\"Runtime settings require SETTINGS_ENCRYPTION_KEY and SETTINGS_ADMIN_TOKEN.\""
+      },
+      {
+        "file": "app/repositories/runtime_settings.py",
+        "line": 39,
+        "token": "settings",
+        "text": "cipher = Fernet(self.config.settings_encryption_key.encode())"
+      },
+      {
+        "file": "app/repositories/runtime_settings.py",
+        "line": 41,
+        "token": "settings",
+        "text": "self.mongo.database[\"app_settings\"].replace_one("
+      },
+      {
+        "file": "app/services/agent_service.py",
+        "line": 33,
+        "token": "get_config",
+        "text": "get_config: Callable[[], AppConfig],"
+      },
+      {
+        "file": "app/services/agent_service.py",
+        "line": 37,
+        "token": "get_config",
+        "text": "self.get_config = get_config"
+      },
+      {
+        "file": "app/services/agent_service.py",
+        "line": 65,
+        "token": "get_config",
+        "text": "config = self.get_config()"
+      },
+      {
+        "file": "app/services/application.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.repositories.runtime_settings import RuntimeSettingsStore"
+      },
+      {
+        "file": "app/services/application.py",
+        "line": 15,
+        "token": "settings",
+        "text": "self.settings = RuntimeSettingsStore(config, self.mongo)"
+      },
+      {
+        "file": "app/services/application.py",
+        "line": 18,
+        "token": "settings",
+        "text": "def load_runtime_settings(self) -> None:"
+      },
+      {
+        "file": "app/services/application.py",
+        "line": 20,
+        "token": "settings",
+        "text": "values = self.settings.load()"
+      },
+      {
+        "file": "app/services/application.py",
+        "line": 31,
+        "token": "settings",
+        "text": "def update_runtime_settings(self, values: dict[str, str]) -> None:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

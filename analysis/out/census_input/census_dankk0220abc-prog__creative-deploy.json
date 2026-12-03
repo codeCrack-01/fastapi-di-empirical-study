@@ -1,0 +1,336 @@
+{
+  "full_name": "dankk0220abc-prog/creative-deploy",
+  "commit_sha": "2d7a120f89288e21998f16c04e9aa56c96050f1e",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 17,
+    "security_total": 0,
+    "annotated_depends_total": 18,
+    "yield_dep_total": 1
+  },
+  "depends_total": 17,
+  "coverage": {
+    "files_total": 167,
+    "files_production": 127,
+    "files_test": 40,
+    "pct_production": 0.7605
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 167,
+    "py_loc": 68822,
+    "import_table": {
+      "creativedeploy_api": 467,
+      "sqlalchemy": 147,
+      "uuid": 81,
+      "typing": 71,
+      "datetime": 49,
+      "collections": 46,
+      "__future__": 45,
+      "fastapi": 42,
+      "pathlib": 40,
+      "pytest": 37,
+      "hashlib": 32,
+      "json": 31,
+      "pydantic": 31,
+      "dataclasses": 28,
+      "asyncio": 25,
+      "psycopg": 21,
+      "os": 20,
+      "types": 17,
+      "alembic": 14,
+      "logging": 13,
+      "urllib": 12,
+      "subprocess": 12,
+      "re": 11,
+      "sys": 11,
+      "io": 10,
+      "time": 8,
+      "argparse": 8,
+      "contextlib": 7,
+      "stat": 7,
+      "PIL": 7,
+      "base64": 6,
+      "hmac": 6,
+      "concurrent": 6,
+      "secrets": 5,
+      "jwt": 5,
+      "httpx": 5,
+      "starlette": 5,
+      "botocore": 5,
+      "cryptography": 4,
+      "math": 4,
+      "unicodedata": 4,
+      "decimal": 4,
+      "importlib": 4,
+      "ipaddress": 3,
+      "shutil": 3,
+      "threading": 3,
+      "socket": 3,
+      "pydantic_settings": 2,
+      "errno": 2,
+      "boto3": 2,
+      "runpy": 2,
+      "unittest": 2,
+      "ast": 2,
+      "html": 1,
+      "struct": 1,
+      "functools": 1,
+      "enum": 1,
+      "random": 1,
+      "warnings": 1,
+      "fractions": 1,
+      "csv": 1,
+      "tempfile": 1,
+      "copy": 1,
+      "operator": 1,
+      "textwrap": 1,
+      "yaml": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/migrations/env.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from creativedeploy_api.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/migrations/env.py",
+        "line": 36,
+        "token": "get_settings",
+        "text": "engine: AsyncEngine = create_database_engine(get_settings())"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "from creativedeploy_api.core.config import Settings, get_settings"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 33,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 34,
+        "token": "settings",
+        "text": "\"\"\"Create a FastAPI application with explicitly injectable settings.\"\"\""
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 35,
+        "token": "get_settings",
+        "text": "resolved_settings = settings or get_settings()"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 36,
+        "token": "settings",
+        "text": "if resolved_settings.structured_logs:"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 41,
+        "token": "settings",
+        "text": "if resolved_settings.identity_provider == \"configured_demo\":"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 42,
+        "token": "settings",
+        "text": "principal_adapter = ConfiguredDemoPrincipalAdapter.from_settings(resolved_settings)"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 46,
+        "token": "settings",
+        "text": "resolved_settings.require_oidc_client()"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 55,
+        "token": "settings",
+        "text": "timeout_seconds=resolved_settings.oidc_http_timeout_seconds,"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 56,
+        "token": "settings",
+        "text": "id_token_max_age_seconds=(resolved_settings.oidc_id_token_max_age_seconds),"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 57,
+        "token": "settings",
+        "text": "clock_skew_seconds=resolved_settings.oidc_clock_skew_seconds,"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 58,
+        "token": "settings",
+        "text": "backchannel_base_url=resolved_settings.oidc_backchannel_base_url,"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 61,
+        "token": "settings",
+        "text": "if resolved_settings.image_storage_provider == \"local_filesystem\":"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 63,
+        "token": "settings",
+        "text": "resolved_settings.require_local_image_storage()"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 67,
+        "token": "settings",
+        "text": "resolved_settings.require_s3_image_storage()"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 75,
+        "token": "settings",
+        "text": "force_path_style=resolved_settings.s3_force_path_style,"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 77,
+        "token": "settings",
+        "text": "create_bucket=resolved_settings.s3_create_bucket,"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 81,
+        "token": "settings",
+        "text": "if resolved_settings.phase3a_fixture_enabled:"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 82,
+        "token": "settings",
+        "text": "assert resolved_settings.credential_fixture_root_key_file is not None"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 83,
+        "token": "settings",
+        "text": "assert resolved_settings.app_env is not None"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 85,
+        "token": "settings",
+        "text": "resolved_settings.credential_fixture_root_key_file,"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 86,
+        "token": "settings",
+        "text": "app_env=resolved_settings.app_env,"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 87,
+        "token": "settings",
+        "text": "staging_run_id=resolved_settings.staging_run_id,"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 94,
+        "token": "settings",
+        "text": "engine = create_database_engine(resolved_settings)"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 95,
+        "token": "app.state",
+        "text": "app.state.database_engine = engine"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 96,
+        "token": "app.state",
+        "text": "app.state.database_session_factory = create_database_session_factory(engine)"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 101,
+        "token": "settings",
+        "text": "\"storage_provider\": resolved_settings.image_storage_provider,"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 111,
+        "token": "settings",
+        "text": "title=resolved_settings.app_name,"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 112,
+        "token": "settings",
+        "text": "version=resolved_settings.app_version,"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 115,
+        "token": "app.state",
+        "text": "app.state.settings = resolved_settings"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 116,
+        "token": "app.state",
+        "text": "app.state.image_storage = image_storage"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 117,
+        "token": "app.state",
+        "text": "app.state.principal_adapter = principal_adapter"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 118,
+        "token": "app.state",
+        "text": "app.state.oidc_client = oidc_client"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 119,
+        "token": "app.state",
+        "text": "app.state.ai_cipher = ai_cipher"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 120,
+        "token": "app.state",
+        "text": "app.state.fixture_provider_adapter = fixture_provider_adapter"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 121,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 123,
+        "token": "settings",
+        "text": "allowed_hosts=list(resolved_settings.trusted_hosts),"
+      },
+      {
+        "file": "apps/api/src/creativedeploy_api/app_factory.py",
+        "line": 125,
+        "token": "settings",
+        "text": "if resolved_settings.public_origin is not None:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

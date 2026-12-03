@@ -1,0 +1,316 @@
+{
+  "full_name": "sitara2007/CivicOs",
+  "commit_sha": "3fe5f961431a39e25704473958d30f438114dae5",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 93,
+    "files_production": 82,
+    "files_test": 11,
+    "pct_production": 0.8817
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 93,
+    "py_loc": 2735,
+    "import_table": {
+      "app": 68,
+      "__future__": 35,
+      "logging": 13,
+      "uuid": 9,
+      "datetime": 7,
+      "typing": 7,
+      "fastapi": 6,
+      "sqlalchemy": 6,
+      "collections": 5,
+      "sys": 5,
+      "pytest": 5,
+      "json": 4,
+      "dataclasses": 4,
+      "openai": 4,
+      "unittest": 4,
+      "time": 3,
+      "os": 3,
+      "re": 3,
+      "qdrant_client": 3,
+      "pathlib": 3,
+      "argparse": 3,
+      "httpx": 3,
+      "importlib": 2,
+      "enum": 2,
+      "pybreaker": 2,
+      "pydantic": 2,
+      "presidio_analyzer": 2,
+      "hashlib": 2,
+      "sentence_transformers": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "uuid6": 1,
+      "sysconfig": 1,
+      "tenacity": 1,
+      "presidio_anonymizer": 1,
+      "pypdf": 1,
+      "celery": 1,
+      "difflib": 1,
+      "base64": 1,
+      "zlib": 1,
+      "markdown": 1,
+      "requests": 1,
+      "xhtml2pdf": 1,
+      "statistics": 1,
+      "types": 1,
+      "asyncio": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Backward-compatible settings import."
+      },
+      {
+        "file": "app/config.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "New code should import ``get_settings`` from ``app.core.config``."
+      },
+      {
+        "file": "app/config.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/config.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "settings: Settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "if settings.database_enabled and not settings.database_url.strip():"
+      },
+      {
+        "file": "app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "if not settings.use_mock_llm and not settings.openai_api_key.strip():"
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 43,
+        "token": "settings",
+        "text": "\"service\": settings.service_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "\"version\": settings.service_version,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "\"environment\": settings.environment,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 48,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "logger.info(\"application_stopping\", extra={\"service\": settings.service_name})"
+      },
+      {
+        "file": "app/main.py",
+        "line": 59,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 63,
+        "token": "settings",
+        "text": "title=settings.service_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "version=settings.service_version,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 69,
+        "token": "add_middleware",
+        "text": "application.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 85,
+        "token": "include_router",
+        "text": "application.include_router(api_router)"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "if not get_settings().database_enabled:"
+      },
+      {
+        "file": "app/api/router.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "api_router.include_router(health_router)"
+      },
+      {
+        "file": "app/api/router.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "api_router.include_router(process_router)"
+      },
+      {
+        "file": "app/api/v1/process.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/api/v1/process.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/api/v1/process.py",
+        "line": 47,
+        "token": "settings",
+        "text": "if settings.sync_mode:"
+      },
+      {
+        "file": "app/api/v1/endpoints/health.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/api/v1/endpoints/health.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/api/v1/endpoints/health.py",
+        "line": 18,
+        "token": "settings",
+        "text": "\"service\": settings.service_name,"
+      },
+      {
+        "file": "app/api/v1/endpoints/health.py",
+        "line": 19,
+        "token": "settings",
+        "text": "\"version\": settings.service_version,"
+      },
+      {
+        "file": "app/api/v1/endpoints/health.py",
+        "line": 20,
+        "token": "settings",
+        "text": "\"environment\": settings.environment,"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from environment variables.\"\"\""
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 19,
+        "token": "settings",
+        "text": "def settings_customise_sources("
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 21,
+        "token": "settings",
+        "text": "settings_cls,"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 22,
+        "token": "settings",
+        "text": "init_settings,"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 23,
+        "token": "settings",
+        "text": "env_settings,"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 24,
+        "token": "settings",
+        "text": "dotenv_settings,"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 25,
+        "token": "settings",
+        "text": "file_secret_settings,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

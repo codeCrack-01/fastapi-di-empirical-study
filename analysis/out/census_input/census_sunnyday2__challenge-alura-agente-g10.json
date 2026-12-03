@@ -1,0 +1,302 @@
+{
+  "full_name": "sunnyday2/challenge-alura-agente-g10",
+  "commit_sha": "ca8e209ae138210612ca346a2e485ada55b518ad",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 4,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 4,
+  "coverage": {
+    "files_total": 50,
+    "files_production": 38,
+    "files_test": 12,
+    "pct_production": 0.76
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 50,
+    "py_loc": 2803,
+    "import_table": {
+      "app": 98,
+      "typing": 9,
+      "pytest": 7,
+      "os": 6,
+      "io": 6,
+      "pydantic": 5,
+      "fastapi": 5,
+      "dataclasses": 4,
+      "json": 4,
+      "re": 3,
+      "langchain_google_genai": 3,
+      "chromadb": 3,
+      "__future__": 2,
+      "csv": 2,
+      "time": 2,
+      "langchain": 2,
+      "unittest": 2,
+      "requests": 1,
+      "streamlit": 1,
+      "pydantic_settings": 1,
+      "sys": 1,
+      "abc": 1,
+      "docx": 1,
+      "bs4": 1,
+      "fitz": 1,
+      "pptx": 1,
+      "openpyxl": 1,
+      "google.": 1,
+      "hashlib": 1,
+      "uuid": 1,
+      "datetime": 1,
+      "langchain_ollama": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "app/config.py",
+        "line": 37,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "os.makedirs(settings.upload_path, exist_ok=True)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "os.makedirs(settings.chroma_path, exist_ok=True)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "os.makedirs(os.path.dirname(settings.log_path) or \"data\", exist_ok=True)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 31,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(documents_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(chat_router)"
+      },
+      {
+        "file": "app/services/embedding_provider.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/embedding_provider.py",
+        "line": 16,
+        "token": "settings",
+        "text": "MODEL = settings.gemini_embedding_model"
+      },
+      {
+        "file": "app/services/indexing_service.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/indexing_service.py",
+        "line": 31,
+        "token": "settings",
+        "text": "api_key=settings.gemini_api_key"
+      },
+      {
+        "file": "app/services/indexing_service.py",
+        "line": 34,
+        "token": "settings",
+        "text": "path=settings.chroma_path"
+      },
+      {
+        "file": "app/services/ingestion_service.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/ingestion_service.py",
+        "line": 26,
+        "token": "settings",
+        "text": "chunk_size=settings.chunk_size,"
+      },
+      {
+        "file": "app/services/ingestion_service.py",
+        "line": 27,
+        "token": "settings",
+        "text": "chunk_overlap=settings.chunk_overlap,"
+      },
+      {
+        "file": "app/services/ingestion_service.py",
+        "line": 31,
+        "token": "settings",
+        "text": "model=f\"models/{settings.gemini_embedding_model}\","
+      },
+      {
+        "file": "app/services/ingestion_service.py",
+        "line": 32,
+        "token": "settings",
+        "text": "google_api_key=settings.gemini_api_key,"
+      },
+      {
+        "file": "app/services/ingestion_service.py",
+        "line": 34,
+        "token": "settings",
+        "text": "os.makedirs(settings.chroma_path, exist_ok=True)"
+      },
+      {
+        "file": "app/services/ingestion_service.py",
+        "line": 35,
+        "token": "settings",
+        "text": "os.makedirs(settings.upload_path, exist_ok=True)"
+      },
+      {
+        "file": "app/services/ingestion_service.py",
+        "line": 37,
+        "token": "settings",
+        "text": "self._chroma = chromadb.PersistentClient(path=settings.chroma_path)"
+      },
+      {
+        "file": "app/services/ingestion_service.py",
+        "line": 39,
+        "token": "settings",
+        "text": "name=settings.chroma_collection,"
+      },
+      {
+        "file": "app/services/ingestion_service.py",
+        "line": 103,
+        "token": "settings",
+        "text": "dest = os.path.join(settings.upload_path, filename)"
+      },
+      {
+        "file": "app/services/rag_service.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/rag_service.py",
+        "line": 44,
+        "token": "settings",
+        "text": "base_url=settings.ollama_base_url,"
+      },
+      {
+        "file": "app/services/rag_service.py",
+        "line": 45,
+        "token": "settings",
+        "text": "model=settings.ollama_model,"
+      },
+      {
+        "file": "app/services/rag_service.py",
+        "line": 49,
+        "token": "settings",
+        "text": "#    model=settings.gemini_model_id,"
+      },
+      {
+        "file": "app/services/rag_service.py",
+        "line": 52,
+        "token": "settings",
+        "text": "os.makedirs(os.path.dirname(settings.log_path) or \".\", exist_ok=True)"
+      },
+      {
+        "file": "app/services/rag_service.py",
+        "line": 114,
+        "token": "settings",
+        "text": "model=settings.ollama_model,"
+      },
+      {
+        "file": "app/services/rag_service.py",
+        "line": 180,
+        "token": "settings",
+        "text": "\"model\": settings.ollama_model,"
+      },
+      {
+        "file": "app/services/rag_service.py",
+        "line": 184,
+        "token": "settings",
+        "text": "with open(settings.log_path, \"a\", encoding=\"utf-8\") as f:"
+      },
+      {
+        "file": "app/services/retrieval_service.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/retrieval_service.py",
+        "line": 20,
+        "token": "settings",
+        "text": "model=f\"models/{settings.gemini_embedding_model}\","
+      },
+      {
+        "file": "app/services/retrieval_service.py",
+        "line": 21,
+        "token": "settings",
+        "text": "google_api_key=settings.gemini_api_key,"
+      },
+      {
+        "file": "app/services/retrieval_service.py",
+        "line": 23,
+        "token": "settings",
+        "text": "os.makedirs(settings.chroma_path, exist_ok=True)"
+      },
+      {
+        "file": "app/services/retrieval_service.py",
+        "line": 24,
+        "token": "settings",
+        "text": "self._chroma = chromadb.PersistentClient(path=settings.chroma_path)"
+      },
+      {
+        "file": "app/services/retrieval_service.py",
+        "line": 26,
+        "token": "settings",
+        "text": "name=settings.chroma_collection,"
+      },
+      {
+        "file": "app/services/retrieval_service.py",
+        "line": 36,
+        "token": "settings",
+        "text": "top_k: número de resultados; usa settings.retrieval_top_k por defecto."
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

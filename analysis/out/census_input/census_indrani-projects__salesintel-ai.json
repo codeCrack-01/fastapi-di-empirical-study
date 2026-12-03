@@ -1,0 +1,310 @@
+{
+  "full_name": "indrani-projects/salesintel-ai",
+  "commit_sha": "6d34b4119935e6d9ab3912325d42b1295545176e",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 12,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 12,
+  "coverage": {
+    "files_total": 51,
+    "files_production": 34,
+    "files_test": 17,
+    "pct_production": 0.6667
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 51,
+    "py_loc": 6752,
+    "import_table": {
+      "app": 123,
+      "__future__": 30,
+      "typing": 26,
+      "re": 15,
+      "sqlmodel": 10,
+      "datetime": 9,
+      "fastapi": 8,
+      "json": 7,
+      "pathlib": 6,
+      "time": 5,
+      "dataclasses": 4,
+      "googleapiclient": 4,
+      "logging": 3,
+      "html": 3,
+      "hashlib": 3,
+      "sqlalchemy": 2,
+      "threading": 2,
+      "urllib": 2,
+      "email": 2,
+      "os": 2,
+      "httpx": 2,
+      "sys": 2,
+      "pytest": 2,
+      "pydantic_settings": 1,
+      "enum": 1,
+      "pydantic": 1,
+      "smtplib": 1,
+      "io": 1,
+      "xhtml2pdf": 1,
+      "base64": 1,
+      "hmac": 1,
+      "secrets": 1,
+      "google_auth_oauthlib": 1,
+      "google.auth": 1,
+      "google.oauth2": 1,
+      "fitz": 1,
+      "openai": 1,
+      "trafilatura": 1,
+      "argparse": 1,
+      "inspect": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "App settings (Phase-0, Lead-authored — SHARED, read-only for agents)."
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "Both the Backend Agent and AI-Engine Agent import `settings` from here."
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 130,
+        "token": "settings",
+        "text": "\"\"\"True when enough SMTP settings exist to attempt a real send.\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 157,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 12,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.expose_docs else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "redoc_url=\"/redoc\" if settings.expose_docs else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "openapi_url=\"/openapi.json\" if settings.expose_docs else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 25,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(meetings.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(briefs.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(chat.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(google.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 71,
+        "token": "settings",
+        "text": "if settings.sync_on_startup:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 75,
+        "token": "settings",
+        "text": "if settings.auto_email_enabled:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 80,
+        "token": "settings",
+        "text": "if settings.calendar_sync_enabled:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 88,
+        "token": "settings",
+        "text": "return HealthResponse(status=\"ok\", llm_configured=settings.llm_configured)"
+      },
+      {
+        "file": "backend/app/schemas.py",
+        "line": 305,
+        "token": "settings",
+        "text": "\"\"\"Read-only view of the auto-email settings, for the Settings page.\"\"\""
+      },
+      {
+        "file": "backend/app/api/briefs.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/api/briefs.py",
+        "line": 101,
+        "token": "settings",
+        "text": "recipient_default=settings.default_recipient,"
+      },
+      {
+        "file": "backend/app/api/briefs.py",
+        "line": 102,
+        "token": "settings",
+        "text": "email_configured=settings.email_configured and not settings.mock_email,"
+      },
+      {
+        "file": "backend/app/api/briefs.py",
+        "line": 121,
+        "token": "settings",
+        "text": "\"\"\"Read-only view of the auto-email settings (on-ready + reminder) for Settings.\"\"\""
+      },
+      {
+        "file": "backend/app/api/google.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/api/google.py",
+        "line": 35,
+        "token": "settings",
+        "text": "if not settings.google_configured:"
+      },
+      {
+        "file": "backend/app/api/google.py",
+        "line": 50,
+        "token": "settings",
+        "text": "dest = settings.frontend_url.rstrip(\"/\") + \"/settings\""
+      },
+      {
+        "file": "backend/app/api/google.py",
+        "line": 317,
+        "token": "settings",
+        "text": "interval = max(5, settings.calendar_sync_seconds)"
+      },
+      {
+        "file": "backend/app/api/meetings.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/api/meetings.py",
+        "line": 90,
+        "token": "settings",
+        "text": "if became_ready and settings.auto_email_enabled:"
+      },
+      {
+        "file": "backend/app/services/brief_engine.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/services/brief_engine.py",
+        "line": 536,
+        "token": "settings",
+        "text": "if settings.mock_llm:"
+      },
+      {
+        "file": "backend/app/services/chat_service.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/services/chat_service.py",
+        "line": 77,
+        "token": "settings",
+        "text": "if settings.mock_llm:"
+      },
+      {
+        "file": "backend/app/services/email_service.py",
+        "line": 8,
+        "token": "settings",
+        "text": "sent only when SMTP is configured AND settings.mock_email is off. Otherwise it's a"
+      },
+      {
+        "file": "backend/app/services/email_service.py",
+        "line": 22,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/services/email_service.py",
+        "line": 242,
+        "token": "settings",
+        "text": "use_gmail = google_service.is_connected() and not settings.mock_email"
+      },
+      {
+        "file": "backend/app/services/email_service.py",
+        "line": 243,
+        "token": "settings",
+        "text": "use_smtp = settings.email_configured and not settings.mock_email"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

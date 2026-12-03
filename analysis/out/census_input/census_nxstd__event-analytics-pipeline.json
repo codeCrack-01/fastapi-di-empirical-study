@@ -1,0 +1,297 @@
+{
+  "full_name": "nxstd/event-analytics-pipeline",
+  "commit_sha": "bba8735e0f583169ea3b1dfdb6b5b4cf6044286e",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 4,
+    "security_total": 0,
+    "annotated_depends_total": 4,
+    "yield_dep_total": 0
+  },
+  "depends_total": 4,
+  "coverage": {
+    "files_total": 23,
+    "files_production": 19,
+    "files_test": 4,
+    "pct_production": 0.8261
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 23,
+    "py_loc": 1181,
+    "import_table": {
+      "app": 31,
+      "fastapi": 5,
+      "datetime": 5,
+      "decimal": 5,
+      "typing": 5,
+      "asyncio": 4,
+      "logging": 4,
+      "uuid": 4,
+      "pytest": 4,
+      "time": 3,
+      "collections": 3,
+      "prometheus_client": 3,
+      "aiokafka": 3,
+      "redis": 3,
+      "json": 3,
+      "urllib": 3,
+      "enum": 2,
+      "pydantic": 2,
+      "clickhouse_connect": 2,
+      "unittest": 2,
+      "contextlib": 1,
+      "signal": 1,
+      "dataclasses": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "sys": 1,
+      "httpx": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "for attempt in range(1, settings.dependency_retry_attempts + 1):"
+      },
+      {
+        "file": "app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "if attempt == settings.dependency_retry_attempts:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "settings.dependency_retry_attempts,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "await asyncio.sleep(settings.dependency_retry_delay_seconds)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 50,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 59,
+        "token": "settings",
+        "text": "redis_client = create_redis(settings.redis_url)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "settings.clickhouse_host,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "settings.clickhouse_port,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 66,
+        "token": "settings",
+        "text": "settings.clickhouse_database,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 67,
+        "token": "settings",
+        "text": "settings.clickhouse_username,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 68,
+        "token": "settings",
+        "text": "settings.clickhouse_password,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 76,
+        "token": "settings",
+        "text": "settings.kafka_bootstrap_servers, settings.kafka_topic"
+      },
+      {
+        "file": "app/main.py",
+        "line": 86,
+        "token": "app.state",
+        "text": "app.state.redis = redis_client"
+      },
+      {
+        "file": "app/main.py",
+        "line": 87,
+        "token": "app.state",
+        "text": "app.state.clickhouse = clickhouse_store"
+      },
+      {
+        "file": "app/main.py",
+        "line": 88,
+        "token": "app.state",
+        "text": "app.state.producer = kafka_producer"
+      },
+      {
+        "file": "app/main.py",
+        "line": 90,
+        "token": "settings",
+        "text": "await retry_start(\"Application dependencies\", start_dependencies, settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 94,
+        "token": "app.state",
+        "text": "await app.state.producer.stop()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 95,
+        "token": "app.state",
+        "text": "await app.state.redis.aclose()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 96,
+        "token": "app.state",
+        "text": "await app.state.clickhouse.close()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 131,
+        "token": "include_router",
+        "text": "application.include_router(events.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 132,
+        "token": "include_router",
+        "text": "application.include_router(stats.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 133,
+        "token": "include_router",
+        "text": "application.include_router(health.router)"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 46,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 60,
+        "token": "settings",
+        "text": "lock_key, lock_token, ex=settings.idempotency_lock_ttl_seconds, nx=True"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 73,
+        "token": "settings",
+        "text": "await redis.set(processed_key, \"1\", ex=settings.idempotency_ttl_seconds)"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 90,
+        "token": "settings",
+        "text": "async def create_resources(settings: Settings) -> WorkerResources:"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 91,
+        "token": "settings",
+        "text": "redis = create_redis(settings.redis_url)"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 94,
+        "token": "settings",
+        "text": "settings.kafka_topic,"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 95,
+        "token": "settings",
+        "text": "bootstrap_servers=settings.kafka_bootstrap_servers,"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 96,
+        "token": "settings",
+        "text": "group_id=settings.kafka_consumer_group,"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 103,
+        "token": "settings",
+        "text": "settings.clickhouse_host,"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 104,
+        "token": "settings",
+        "text": "settings.clickhouse_port,"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 105,
+        "token": "settings",
+        "text": "settings.clickhouse_database,"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 106,
+        "token": "settings",
+        "text": "settings.clickhouse_username,"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 107,
+        "token": "settings",
+        "text": "settings.clickhouse_password,"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 126,
+        "token": "settings",
+        "text": "async def start_resources_with_retry(settings: Settings) -> WorkerResources:"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 128,
+        "token": "settings",
+        "text": "for attempt in range(1, settings.dependency_retry_attempts + 1):"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

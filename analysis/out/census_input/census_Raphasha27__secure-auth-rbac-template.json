@@ -1,0 +1,146 @@
+{
+  "full_name": "Raphasha27/secure-auth-rbac-template",
+  "commit_sha": "7f9bf84314167fe5b79fb1836abc698f149bb024",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 16,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 16,
+  "coverage": {
+    "files_total": 14,
+    "files_production": 9,
+    "files_test": 5,
+    "pct_production": 0.6429
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 14,
+    "py_loc": 670,
+    "import_table": {
+      "app": 17,
+      "fastapi": 11,
+      "sqlalchemy": 11,
+      "pydantic": 3,
+      "datetime": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "collections": 1,
+      "typing": 1,
+      "jose": 1,
+      "bcrypt": 1,
+      "os": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 9,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from environment variables or .env file.\"\"\""
+      },
+      {
+        "file": "app/config.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/config.py",
+        "line": 26,
+        "token": "settings",
+        "text": "\"\"\"Return cached settings instance.\"\"\""
+      },
+      {
+        "file": "app/main.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.DATABASE_URL, echo=False)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 58,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 68,
+        "token": "include_router",
+        "text": "app.include_router(content.router)"
+      },
+      {
+        "file": "app/dependencies/__init__.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/dependencies/__init__.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/dependencies/__init__.py",
+        "line": 28,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.DATABASE_URL, echo=False)"
+      },
+      {
+        "file": "app/dependencies/__init__.py",
+        "line": 41,
+        "token": "settings",
+        "text": "expire = datetime.utcnow() + (expires_delta or timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES))"
+      },
+      {
+        "file": "app/dependencies/__init__.py",
+        "line": 43,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.SECRET_KEY, algorithm=settings.JWT_ALGORITHM)"
+      },
+      {
+        "file": "app/dependencies/__init__.py",
+        "line": 58,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.JWT_ALGORITHM])"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 17
+}

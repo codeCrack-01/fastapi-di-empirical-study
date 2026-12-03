@@ -1,0 +1,335 @@
+{
+  "full_name": "radicdavor/ASTRA-Clinic-Core",
+  "commit_sha": "633d077a064ac0db471fff7e0d37f550a40a3c52",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 564,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 564,
+  "coverage": {
+    "files_total": 312,
+    "files_production": 209,
+    "files_test": 103,
+    "pct_production": 0.6699
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 312,
+    "py_loc": 55579,
+    "import_table": {
+      "app": 563,
+      "sqlalchemy": 235,
+      "datetime": 119,
+      "tests": 91,
+      "fastapi": 79,
+      "alembic": 77,
+      "__future__": 62,
+      "pytest": 46,
+      "pathlib": 39,
+      "pydantic": 30,
+      "decimal": 30,
+      "sandbox": 29,
+      "json": 28,
+      "dataclasses": 18,
+      "argparse": 17,
+      "hashlib": 16,
+      "typing": 16,
+      "os": 16,
+      "re": 12,
+      "contextlib": 11,
+      "sys": 10,
+      "unittest": 10,
+      "uuid": 9,
+      "subprocess": 9,
+      "io": 8,
+      "psycopg": 7,
+      "recovery_common": 6,
+      "collections": 5,
+      "shutil": 5,
+      "concurrent": 4,
+      "scripts": 4,
+      "logging": 3,
+      "urllib": 3,
+      "zoneinfo": 3,
+      "threading": 3,
+      "secrets": 2,
+      "ipaddress": 2,
+      "jose": 2,
+      "functools": 2,
+      "importlib": 2,
+      "restore_postgres": 2,
+      "run_recovery_integration": 2,
+      "ast": 2,
+      "tempfile": 2,
+      "copy": 2,
+      "yaml": 2,
+      "pydantic_settings": 1,
+      "passlib": 1,
+      "enum": 1,
+      "unicodedata": 1,
+      "httpx": 1,
+      "hmac": 1,
+      "starlette": 1,
+      "runpy": 1,
+      "queue": 1,
+      "math": 1,
+      "statistics": 1,
+      "time": 1,
+      "difflib": 1,
+      "stat": 1,
+      "validate_pr3_remediation_closure": 1,
+      "backup_postgres": 1,
+      "test_release_evidence": 1,
+      "shlex": 1,
+      "validate_recovery_evidence": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "context.configure(url=get_settings().database_url, target_metadata=target_metadata, literal_binds=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "settings.validate_production_safety()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 24,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "allow_origin_regex=settings.cors_origin_regex,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(system.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(clinical_documents.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(clinical_forms.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(document_ingestion.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "app.include_router(patient_clinical_summary.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(patients.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(appointments.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(reception.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "app.include_router(episodes.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(workflow.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(knowledge.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "include_router",
+        "text": "app.include_router(laboratory.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "app.include_router(pathology.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "app.include_router(reports.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "app.include_router(therapies.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(patient_journeys.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(journey_activities.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "app.include_router(intake.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(journey_preparation.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(journey_timeline.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "app.include_router(daily_dashboard.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "app.include_router(journey_check_in.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "app.include_router(journey_encounter.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(journey_closure.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(catalog.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(catalog_governance.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(audit.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(search.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(inventory.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(readiness.router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

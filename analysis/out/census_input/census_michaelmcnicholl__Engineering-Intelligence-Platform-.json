@@ -1,0 +1,311 @@
+{
+  "full_name": "michaelmcnicholl/Engineering-Intelligence-Platform-",
+  "commit_sha": "8b493a808d7bca6a583f78f94ad6fd6fbe99c096",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 22,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 22,
+  "coverage": {
+    "files_total": 124,
+    "files_production": 109,
+    "files_test": 15,
+    "pct_production": 0.879
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 124,
+    "py_loc": 9158,
+    "import_table": {
+      "engineering_intelligence": 227,
+      "__future__": 47,
+      "datetime": 23,
+      "json": 19,
+      "hashlib": 17,
+      "re": 15,
+      "pathlib": 14,
+      "typing": 10,
+      "collections": 9,
+      "fastapi": 8,
+      "hmac": 6,
+      "uuid": 6,
+      "httpx": 5,
+      "sqlite3": 4,
+      "time": 4,
+      "pydantic": 3,
+      "os": 3,
+      "math": 3,
+      "argparse": 3,
+      "sys": 3,
+      "subprocess": 3,
+      "dataclasses": 3,
+      "gzip": 2,
+      "threading": 2,
+      "shutil": 2,
+      "jwt": 2,
+      "base64": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "an": 1,
+      "urllib": 1,
+      "html": 1,
+      "statistics": 1,
+      "networkx": 1,
+      "mcp": 1,
+      "tomllib": 1,
+      "ast": 1,
+      "tempfile": 1,
+      "zipapp": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "engineering_intelligence/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "engineering_intelligence/config.py",
+        "line": 61,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "engineering_intelligence/config.py",
+        "line": 62,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "engineering_intelligence/config.py",
+        "line": 63,
+        "token": "settings",
+        "text": "settings.ensure_directories()"
+      },
+      {
+        "file": "engineering_intelligence/config.py",
+        "line": 64,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "engineering_intelligence/api/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from engineering_intelligence.config import get_settings"
+      },
+      {
+        "file": "engineering_intelligence/api/main.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "get_settings().ensure_directories()"
+      },
+      {
+        "file": "engineering_intelligence/api/main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(context_router)"
+      },
+      {
+        "file": "engineering_intelligence/api/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(graph_router)"
+      },
+      {
+        "file": "engineering_intelligence/api/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(webhook_router)"
+      },
+      {
+        "file": "engineering_intelligence/api/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(repository_router)"
+      },
+      {
+        "file": "engineering_intelligence/api/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(memory_router)"
+      },
+      {
+        "file": "engineering_intelligence/api/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(skills_router)"
+      },
+      {
+        "file": "engineering_intelligence/api/memory.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from engineering_intelligence.config import get_settings"
+      },
+      {
+        "file": "engineering_intelligence/api/memory.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "return MemoryService(get_store(), get_settings()).observe(payload, principal)"
+      },
+      {
+        "file": "engineering_intelligence/api/memory.py",
+        "line": 53,
+        "token": "get_settings",
+        "text": "return MemoryService(get_store(), get_settings()).consolidate(payload, principal)"
+      },
+      {
+        "file": "engineering_intelligence/api/memory.py",
+        "line": 60,
+        "token": "get_settings",
+        "text": "return MemoryService(get_store(), get_settings()).create(payload, principal)"
+      },
+      {
+        "file": "engineering_intelligence/api/repositories.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from engineering_intelligence.config import get_settings"
+      },
+      {
+        "file": "engineering_intelligence/api/repositories.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "engineering_intelligence/api/repositories.py",
+        "line": 29,
+        "token": "settings",
+        "text": "if len(payload) > settings.scanner_max_bundle_bytes:"
+      },
+      {
+        "file": "engineering_intelligence/api/repositories.py",
+        "line": 41,
+        "token": "settings",
+        "text": "keys_json=settings.scanner_hmac_keys_json,"
+      },
+      {
+        "file": "engineering_intelligence/api/repositories.py",
+        "line": 42,
+        "token": "settings",
+        "text": "max_age_seconds=settings.scanner_max_clock_skew_seconds,"
+      },
+      {
+        "file": "engineering_intelligence/api/repositories.py",
+        "line": 45,
+        "token": "settings",
+        "text": "if not verified and settings.app_env != \"development\":"
+      },
+      {
+        "file": "engineering_intelligence/api/repositories.py",
+        "line": 56,
+        "token": "settings",
+        "text": "repository_policy = json.loads(settings.repository_policy_json)"
+      },
+      {
+        "file": "engineering_intelligence/api/repositories.py",
+        "line": 63,
+        "token": "settings",
+        "text": "max_chunks=settings.scanner_max_chunks,"
+      },
+      {
+        "file": "engineering_intelligence/api/repositories.py",
+        "line": 65,
+        "token": "settings",
+        "text": "require_registered_repository=settings.scanner_require_registered_repository,"
+      },
+      {
+        "file": "engineering_intelligence/api/repositories.py",
+        "line": 66,
+        "token": "settings",
+        "text": "queue_remote_enrichment=settings.auto_queue_remote_enrichment,"
+      },
+      {
+        "file": "engineering_intelligence/api/repositories.py",
+        "line": 67,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "engineering_intelligence/api/webhooks.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from engineering_intelligence.config import get_settings"
+      },
+      {
+        "file": "engineering_intelligence/api/webhooks.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "engineering_intelligence/api/webhooks.py",
+        "line": 28,
+        "token": "settings",
+        "text": "if settings.gitlab_webhook_signing_token and webhook_id and webhook_timestamp and webhook_signature:"
+      },
+      {
+        "file": "engineering_intelligence/api/webhooks.py",
+        "line": 30,
+        "token": "settings",
+        "text": "settings.gitlab_webhook_signing_token,"
+      },
+      {
+        "file": "engineering_intelligence/api/webhooks.py",
+        "line": 35,
+        "token": "settings",
+        "text": "settings.webhook_max_age_seconds,"
+      },
+      {
+        "file": "engineering_intelligence/api/webhooks.py",
+        "line": 37,
+        "token": "settings",
+        "text": "elif settings.gitlab_webhook_secret_token and x_gitlab_token:"
+      },
+      {
+        "file": "engineering_intelligence/api/webhooks.py",
+        "line": 38,
+        "token": "settings",
+        "text": "verified = hmac.compare_digest(settings.gitlab_webhook_secret_token, x_gitlab_token)"
+      },
+      {
+        "file": "engineering_intelligence/api/webhooks.py",
+        "line": 40,
+        "token": "settings",
+        "text": "if not verified and settings.app_env != \"development\":"
+      },
+      {
+        "file": "engineering_intelligence/context/engine.py",
+        "line": 49,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "engineering_intelligence/context/engine.py",
+        "line": 57,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "engineering_intelligence/context/engine.py",
+        "line": 297,
+        "token": "settings",
+        "text": "self.settings.audit_hmac_key,"
+      },
+      {
+        "file": "engineering_intelligence/ingestion/enrichment.py",
+        "line": 24,
+        "token": "settings",
+        "text": "settings: Settings,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

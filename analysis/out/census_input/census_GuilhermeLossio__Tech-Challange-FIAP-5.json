@@ -1,0 +1,328 @@
+{
+  "full_name": "GuilhermeLossio/Tech-Challange-FIAP-5",
+  "commit_sha": "f2901038945e8a551a7ba00c80e1f68573a19313",
+  "catalog_baseline": "C1; C2; C3",
+  "aggregate": {
+    "depends_total": 17,
+    "security_total": 1,
+    "annotated_depends_total": 34,
+    "yield_dep_total": 0
+  },
+  "depends_total": 17,
+  "coverage": {
+    "files_total": 88,
+    "files_production": 67,
+    "files_test": 21,
+    "pct_production": 0.7614
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 88,
+    "py_loc": 10039,
+    "import_table": {
+      "src": 179,
+      "__future__": 70,
+      "typing": 31,
+      "pathlib": 26,
+      "sqlalchemy": 26,
+      "json": 23,
+      "dataclasses": 20,
+      "fastapi": 18,
+      "datetime": 12,
+      "argparse": 11,
+      "scripts": 9,
+      "pandas": 9,
+      "uuid": 8,
+      "azure.identity": 7,
+      "os": 7,
+      "hashlib": 7,
+      "pytest": 7,
+      "opentelemetry": 6,
+      "pydantic": 6,
+      "sys": 5,
+      "werkzeug": 5,
+      "csv": 4,
+      "secrets": 4,
+      "logging": 4,
+      "enum": 4,
+      "azure.cosmos": 3,
+      "azure.storage": 3,
+      "starlette": 3,
+      "re": 2,
+      "struct": 2,
+      "asyncio": 2,
+      "collections": 2,
+      "time": 2,
+      "hmac": 2,
+      "jwt": 2,
+      "math": 2,
+      "random": 2,
+      "flask": 2,
+      "subprocess": 2,
+      "pyodbc": 1,
+      "mimetypes": 1,
+      "html": 1,
+      "string": 1,
+      "zipfile": 1,
+      "xml": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "azure.monitor": 1,
+      "importlib": 1,
+      "dotenv": 1,
+      "kaggle": 1,
+      "functools": 1,
+      "copy": 1,
+      "abc": 1,
+      "platform": 1,
+      "threading": 1,
+      "shutil": 1,
+      "tests": 1
+    },
+    "hits": [
+      {
+        "file": "scripts/export_cosmos_events_for_training.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from src.core.config import Settings, load_settings"
+      },
+      {
+        "file": "scripts/export_cosmos_events_for_training.py",
+        "line": 30,
+        "token": "settings",
+        "text": "def _cosmos_credential(settings: Settings) -> Any:"
+      },
+      {
+        "file": "scripts/export_cosmos_events_for_training.py",
+        "line": 31,
+        "token": "settings",
+        "text": "if settings.azure_cosmos_auth_mode == \"managed_identity\":"
+      },
+      {
+        "file": "scripts/export_cosmos_events_for_training.py",
+        "line": 40,
+        "token": "settings",
+        "text": "if settings.azure_cosmos_key:"
+      },
+      {
+        "file": "scripts/export_cosmos_events_for_training.py",
+        "line": 41,
+        "token": "settings",
+        "text": "return settings.azure_cosmos_key"
+      },
+      {
+        "file": "scripts/export_cosmos_events_for_training.py",
+        "line": 46,
+        "token": "settings",
+        "text": "def _read_cosmos_items(settings: Settings) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:"
+      },
+      {
+        "file": "scripts/export_cosmos_events_for_training.py",
+        "line": 52,
+        "token": "settings",
+        "text": "client = CosmosClient(settings.azure_cosmos_endpoint, credential=_cosmos_credential(settings))"
+      },
+      {
+        "file": "scripts/export_cosmos_events_for_training.py",
+        "line": 53,
+        "token": "settings",
+        "text": "database = client.get_database_client(settings.azure_cosmos_database)"
+      },
+      {
+        "file": "scripts/export_cosmos_events_for_training.py",
+        "line": 54,
+        "token": "get_container",
+        "text": "decisions = database.get_container_client(settings.azure_cosmos_container_decisions)"
+      },
+      {
+        "file": "scripts/export_cosmos_events_for_training.py",
+        "line": 55,
+        "token": "get_container",
+        "text": "rewards = database.get_container_client(settings.azure_cosmos_container_rewards)"
+      },
+      {
+        "file": "scripts/export_cosmos_events_for_training.py",
+        "line": 184,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "scripts/export_cosmos_events_for_training.py",
+        "line": 185,
+        "token": "settings",
+        "text": "decisions, rewards = _read_cosmos_items(settings)"
+      },
+      {
+        "file": "scripts/export_cosmos_events_for_training.py",
+        "line": 186,
+        "token": "settings",
+        "text": "source = settings.azure_cosmos_endpoint"
+      },
+      {
+        "file": "scripts/init_ecloe_pay_sql.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from src.core.config import load_settings"
+      },
+      {
+        "file": "scripts/init_ecloe_pay_sql.py",
+        "line": 84,
+        "token": "settings",
+        "text": "def _engine_with_entra_token(settings: Any, access_token: str) -> Any:"
+      },
+      {
+        "file": "scripts/init_ecloe_pay_sql.py",
+        "line": 94,
+        "token": "settings",
+        "text": "host=settings.ecloe_pay_sql_server,"
+      },
+      {
+        "file": "scripts/init_ecloe_pay_sql.py",
+        "line": 95,
+        "token": "settings",
+        "text": "database=settings.ecloe_pay_sql_database,"
+      },
+      {
+        "file": "scripts/init_ecloe_pay_sql.py",
+        "line": 97,
+        "token": "settings",
+        "text": "\"driver\": settings.ecloe_pay_sql_driver,"
+      },
+      {
+        "file": "scripts/init_ecloe_pay_sql.py",
+        "line": 291,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "scripts/init_ecloe_pay_sql.py",
+        "line": 293,
+        "token": "settings",
+        "text": "password = \"\" if seed_xlsx else _require_explicit_demo_password(settings.ecloe_pay_demo_user_password)"
+      },
+      {
+        "file": "scripts/init_ecloe_pay_sql.py",
+        "line": 294,
+        "token": "settings",
+        "text": "_validate_odbc_driver(settings.ecloe_pay_sql_driver)"
+      },
+      {
+        "file": "scripts/init_ecloe_pay_sql.py",
+        "line": 295,
+        "token": "settings",
+        "text": "access_token = _entra_access_token(settings.ecloe_pay_sql_auth_mode)"
+      },
+      {
+        "file": "scripts/init_ecloe_pay_sql.py",
+        "line": 296,
+        "token": "settings",
+        "text": "engine = _engine_with_entra_token(settings, access_token)"
+      },
+      {
+        "file": "scripts/init_ecloe_pay_sql.py",
+        "line": 322,
+        "token": "settings",
+        "text": "for email in demo_identity_emails(settings.ecloe_pay_demo_user_email):"
+      },
+      {
+        "file": "scripts/init_ecloe_pay_sql.py",
+        "line": 329,
+        "token": "settings",
+        "text": "validation_email = settings.ecloe_pay_demo_user_email"
+      },
+      {
+        "file": "scripts/publish_artifacts_to_blob.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from src.core.config import load_settings"
+      },
+      {
+        "file": "scripts/publish_artifacts_to_blob.py",
+        "line": 21,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "scripts/publish_artifacts_to_blob.py",
+        "line": 22,
+        "token": "settings",
+        "text": "if settings.azure_storage_connection_string and not allow_connection_string:"
+      },
+      {
+        "file": "scripts/publish_artifacts_to_blob.py",
+        "line": 32,
+        "token": "settings",
+        "text": "seed=settings.random_seed,"
+      },
+      {
+        "file": "scripts/publish_artifacts_to_blob.py",
+        "line": 34,
+        "token": "settings",
+        "text": "container = _artifact_container(settings)"
+      },
+      {
+        "file": "scripts/publish_artifacts_to_blob.py",
+        "line": 51,
+        "token": "settings",
+        "text": "source = settings.reports_dir / \"data_validation.json\""
+      },
+      {
+        "file": "scripts/publish_artifacts_to_blob.py",
+        "line": 62,
+        "token": "settings",
+        "text": "promoted_blob = settings.azure_artifact_promotion_blob"
+      },
+      {
+        "file": "scripts/publish_artifacts_to_blob.py",
+        "line": 72,
+        "token": "settings",
+        "text": "content_settings=_content_settings(\"current.json\"),"
+      },
+      {
+        "file": "scripts/publish_artifacts_to_blob.py",
+        "line": 77,
+        "token": "settings",
+        "text": "\"container\": settings.azure_blob_container_artifacts,"
+      },
+      {
+        "file": "scripts/publish_artifacts_to_blob.py",
+        "line": 83,
+        "token": "settings",
+        "text": "def _artifact_container(settings):"
+      },
+      {
+        "file": "scripts/publish_artifacts_to_blob.py",
+        "line": 89,
+        "token": "settings",
+        "text": "if settings.azure_storage_connection_string:"
+      },
+      {
+        "file": "scripts/publish_artifacts_to_blob.py",
+        "line": 90,
+        "token": "settings",
+        "text": "service = BlobServiceClient.from_connection_string(settings.azure_storage_connection_string)"
+      },
+      {
+        "file": "scripts/publish_artifacts_to_blob.py",
+        "line": 92,
+        "token": "settings",
+        "text": "if not settings.azure_storage_account_url:"
+      },
+      {
+        "file": "scripts/publish_artifacts_to_blob.py",
+        "line": 99,
+        "token": "settings",
+        "text": "account_url=settings.azure_storage_account_url,"
+      },
+      {
+        "file": "scripts/publish_artifacts_to_blob.py",
+        "line": 102,
+        "token": "get_container",
+        "text": "return service.get_container_client(settings.azure_blob_container_artifacts)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

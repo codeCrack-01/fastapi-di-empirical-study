@@ -1,0 +1,294 @@
+{
+  "full_name": "doctum-consilium/market_screener",
+  "commit_sha": "ec2457910a73a1a32080f10c16f8d4f48f3aaa75",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 14,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 14,
+  "coverage": {
+    "files_total": 18,
+    "files_production": 18,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 18,
+    "py_loc": 4298,
+    "import_table": {
+      "app": 37,
+      "sqlalchemy": 16,
+      "logging": 8,
+      "__future__": 6,
+      "datetime": 5,
+      "asyncio": 5,
+      "airflow": 4,
+      "typing": 4,
+      "requests": 3,
+      "concurrent": 3,
+      "fastapi": 3,
+      "os": 2,
+      "yfinance": 2,
+      "math": 2,
+      "httpx": 1,
+      "urllib": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "time": 1,
+      "collections": 1,
+      "json": 1,
+      "pydantic": 1,
+      "enum": 1,
+      "pandas": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/alpaca_finance.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/alpaca_finance.py",
+        "line": 185,
+        "token": "settings",
+        "text": "if not settings.alpaca_api_key or not settings.alpaca_secret_key:"
+      },
+      {
+        "file": "backend/app/alpaca_finance.py",
+        "line": 200,
+        "token": "settings",
+        "text": "\"APCA-API-KEY-ID\": settings.alpaca_api_key,"
+      },
+      {
+        "file": "backend/app/alpaca_finance.py",
+        "line": 201,
+        "token": "settings",
+        "text": "\"APCA-API-SECRET-KEY\": settings.alpaca_secret_key,"
+      },
+      {
+        "file": "backend/app/alpaca_finance.py",
+        "line": 221,
+        "token": "settings",
+        "text": "f\"{settings.alpaca_data_base_url.rstrip('/')}/v2/stocks/bars\","
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "Handles environment variables and application settings."
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 12,
+        "token": "settings",
+        "text": "Application settings loaded from environment variables."
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 80,
+        "token": "settings",
+        "text": "# Load settings once at module import"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 81,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 15,
+        "token": "settings",
+        "text": "settings.database_url_resolved,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "app.state",
+        "text": "app.state.startup_topup_task = None"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "app.state",
+        "text": "app.state.fundamentals_task = None"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "min_required=settings.startup_min_required,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "fetch_min_valid=settings.startup_fetch_min_valid,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "include_alpaca_fallback=settings.startup_include_alpaca_fallback,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "provider_retries=settings.startup_provider_retries,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "provider_retry_delay_seconds=settings.startup_provider_retry_delay_seconds,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "enable_technical_fallback=settings.startup_enable_technical_fallback,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 84,
+        "token": "settings",
+        "text": "for round_idx in range(1, settings.startup_topup_rounds + 1):"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 85,
+        "token": "settings",
+        "text": "await asyncio.sleep(settings.startup_topup_interval_seconds)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 90,
+        "token": "settings",
+        "text": "min_required=settings.startup_min_required,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 91,
+        "token": "settings",
+        "text": "fetch_min_valid=settings.startup_fetch_min_valid,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 93,
+        "token": "settings",
+        "text": "include_alpaca_fallback=settings.startup_include_alpaca_fallback,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 94,
+        "token": "settings",
+        "text": "provider_retries=settings.startup_provider_retries,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 95,
+        "token": "settings",
+        "text": "provider_retry_delay_seconds=settings.startup_provider_retry_delay_seconds,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 96,
+        "token": "settings",
+        "text": "enable_technical_fallback=settings.startup_enable_technical_fallback,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 102,
+        "token": "settings",
+        "text": "settings.startup_topup_rounds,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 108,
+        "token": "settings",
+        "text": "if bg_count >= settings.startup_fetch_min_valid:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 114,
+        "token": "settings",
+        "text": "if count < settings.startup_fetch_min_valid and settings.startup_topup_rounds > 0:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 117,
+        "token": "settings",
+        "text": "settings.startup_topup_rounds,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 118,
+        "token": "settings",
+        "text": "settings.startup_topup_interval_seconds,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 119,
+        "token": "settings",
+        "text": "settings.startup_fetch_min_valid,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 121,
+        "token": "app.state",
+        "text": "app.state.startup_topup_task = asyncio.create_task(_startup_topup())"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 125,
+        "token": "settings",
+        "text": "if settings.fundamentals_bootstrap_initial_delay_seconds > 0:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 126,
+        "token": "settings",
+        "text": "await asyncio.sleep(settings.fundamentals_bootstrap_initial_delay_seconds)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 129,
+        "token": "settings",
+        "text": "for round_idx in range(1, settings.fundamentals_bootstrap_rounds + 1):"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 131,
+        "token": "settings",
+        "text": "await asyncio.sleep(settings.fundamentals_bootstrap_interval_seconds)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

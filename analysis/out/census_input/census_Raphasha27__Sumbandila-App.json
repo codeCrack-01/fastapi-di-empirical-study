@@ -1,0 +1,197 @@
+{
+  "full_name": "Raphasha27/Sumbandila-App",
+  "commit_sha": "7606e810244b917c28f84b7aba6e246c28e2fc34",
+  "catalog_baseline": "C1; C2; C4",
+  "aggregate": {
+    "depends_total": 17,
+    "security_total": 1,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 17,
+  "coverage": {
+    "files_total": 47,
+    "files_production": 43,
+    "files_test": 4,
+    "pct_production": 0.9149
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 48,
+    "py_loc": 2768,
+    "import_table": {
+      "app": 23,
+      "os": 15,
+      "fastapi": 14,
+      "sqlalchemy": 14,
+      "datetime": 8,
+      "json": 7,
+      "uuid": 7,
+      "pathlib": 7,
+      "opentelemetry": 6,
+      "typing": 6,
+      "subprocess": 5,
+      "asyncio": 5,
+      "pydantic": 5,
+      "re": 4,
+      "uvicorn": 3,
+      "enum": 3,
+      "pandas": 2,
+      "sys": 2,
+      "playwright": 2,
+      "requests": 2,
+      "sklearn": 2,
+      "contextlib": 2,
+      "shared_events": 2,
+      "shared_otel": 2,
+      "pytest": 2,
+      "unittest": 2,
+      "main": 2,
+      "redis": 1,
+      "pdfplumber": 1,
+      "csv": 1,
+      "random": 1,
+      "time": 1,
+      "joblib": 1,
+      "fraud_model": 1,
+      "shutil": 1,
+      "pydantic_settings": 1,
+      "jose": 1,
+      "passlib": 1,
+      "dataclasses": 1,
+      "__future__": 1,
+      "hashlib": 1
+    },
+    "hits": [
+      {
+        "file": "services/core/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "services/core/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "title=settings.APP_NAME,"
+      },
+      {
+        "file": "services/core/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "version=settings.VERSION,"
+      },
+      {
+        "file": "services/core/main.py",
+        "line": 50,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "services/core/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "allowed_hosts=[\"*\"] if settings.DEBUG else [\"localhost\"],"
+      },
+      {
+        "file": "services/core/main.py",
+        "line": 55,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "services/core/main.py",
+        "line": 64,
+        "token": "include_router",
+        "text": "app.include_router(verify_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "services/core/main.py",
+        "line": 65,
+        "token": "include_router",
+        "text": "app.include_router(institutions_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "services/core/main.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(professionals_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "services/core/main.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(reports_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "services/core/main.py",
+        "line": 74,
+        "token": "settings",
+        "text": "\"version\": settings.VERSION,"
+      },
+      {
+        "file": "services/core/main.py",
+        "line": 82,
+        "token": "settings",
+        "text": "return {\"status\": \"healthy\", \"environment\": settings.ENVIRONMENT}"
+      },
+      {
+        "file": "services/core/app/core/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "services/core/app/core/config.py",
+        "line": 40,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "services/core/app/core/security.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "services/core/app/core/security.py",
+        "line": 26,
+        "token": "settings",
+        "text": "expires_delta or timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "services/core/app/core/security.py",
+        "line": 29,
+        "token": "settings",
+        "text": "return jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)"
+      },
+      {
+        "file": "services/core/app/core/security.py",
+        "line": 34,
+        "token": "settings",
+        "text": "return jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])"
+      },
+      {
+        "file": "services/core/app/database/session.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from ..core.config import settings"
+      },
+      {
+        "file": "services/core/app/database/session.py",
+        "line": 6,
+        "token": "settings",
+        "text": "settings.DATABASE_URL,"
+      },
+      {
+        "file": "services/core/app/database/session.py",
+        "line": 10,
+        "token": "settings",
+        "text": "echo=settings.DEBUG,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 21
+}

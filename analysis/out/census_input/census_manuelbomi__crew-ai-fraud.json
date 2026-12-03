@@ -1,0 +1,285 @@
+{
+  "full_name": "manuelbomi/crew-ai-fraud",
+  "commit_sha": "f19e0810a5a6565d8193495fbacec84fe75cace6",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 42,
+    "files_production": 33,
+    "files_test": 9,
+    "pct_production": 0.7857
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 42,
+    "py_loc": 2860,
+    "import_table": {
+      "fraud_crew": 77,
+      "__future__": 24,
+      "pydantic": 10,
+      "crewai": 9,
+      "datetime": 7,
+      "fastapi": 4,
+      "dataclasses": 3,
+      "enum": 3,
+      "typing": 3,
+      "os": 2,
+      "threading": 2,
+      "contextlib": 2,
+      "re": 2,
+      "json": 2,
+      "pytest": 2,
+      "completes": 1,
+      "each": 1,
+      "pathlib": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "tenacity": 1,
+      "contextvars": 1,
+      "logging": 1,
+      "sys": 1,
+      "time": 1,
+      "collections": 1,
+      "difflib": 1
+    },
+    "hits": [
+      {
+        "file": "src/fraud_crew/api/main.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "from fraud_crew.infrastructure.config import get_settings"
+      },
+      {
+        "file": "src/fraud_crew/api/main.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/fraud_crew/api/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level)"
+      },
+      {
+        "file": "src/fraud_crew/api/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "\"app_env\": settings.app_env,"
+      },
+      {
+        "file": "src/fraud_crew/api/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "\"using_mock_llm\": not settings.has_real_llm_credentials,"
+      },
+      {
+        "file": "src/fraud_crew/api/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "src/fraud_crew/api/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "# though the process is alive: settings load fine and seed data is"
+      },
+      {
+        "file": "src/fraud_crew/api/main.py",
+        "line": 70,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/fraud_crew/api/main.py",
+        "line": 76,
+        "token": "settings",
+        "text": "\"using_mock_llm\": not settings.has_real_llm_credentials,"
+      },
+      {
+        "file": "src/fraud_crew/crew/crew_definition.py",
+        "line": 31,
+        "token": "get_settings",
+        "text": "from fraud_crew.infrastructure.config import Settings, get_settings"
+      },
+      {
+        "file": "src/fraud_crew/crew/crew_definition.py",
+        "line": 88,
+        "token": "settings",
+        "text": "def run_investigation(case_id: str, settings: Settings | None = None) -> CaseReport:"
+      },
+      {
+        "file": "src/fraud_crew/crew/crew_definition.py",
+        "line": 94,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "src/fraud_crew/crew/crew_definition.py",
+        "line": 104,
+        "token": "settings",
+        "text": "llm = get_llm(settings)"
+      },
+      {
+        "file": "src/fraud_crew/crew/crew_definition.py",
+        "line": 176,
+        "token": "settings",
+        "text": "max_iterations=settings.max_compliance_iterations,"
+      },
+      {
+        "file": "src/fraud_crew/infrastructure/__init__.py",
+        "line": 5,
+        "token": "settings",
+        "text": "logging framework, settings source, or LLM client directly -- they should"
+      },
+      {
+        "file": "src/fraud_crew/infrastructure/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application configuration via pydantic-settings."
+      },
+      {
+        "file": "src/fraud_crew/infrastructure/config.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/fraud_crew/infrastructure/config.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "\"\"\"Central settings object. Instantiate via `get_settings()`, not directly,"
+      },
+      {
+        "file": "src/fraud_crew/infrastructure/config.py",
+        "line": 74,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/fraud_crew/infrastructure/config.py",
+        "line": 75,
+        "token": "settings",
+        "text": "\"\"\"Process-wide cached settings accessor."
+      },
+      {
+        "file": "src/fraud_crew/infrastructure/config.py",
+        "line": 78,
+        "token": "get_settings",
+        "text": "trivial to bust the cache in tests via `get_settings.cache_clear()` when"
+      },
+      {
+        "file": "src/fraud_crew/infrastructure/llm.py",
+        "line": 261,
+        "token": "settings",
+        "text": "def _resolve_model_string(settings: Settings) -> str:"
+      },
+      {
+        "file": "src/fraud_crew/infrastructure/llm.py",
+        "line": 269,
+        "token": "settings",
+        "text": "if settings.openai_api_key:"
+      },
+      {
+        "file": "src/fraud_crew/infrastructure/llm.py",
+        "line": 270,
+        "token": "settings",
+        "text": "return settings.model_name"
+      },
+      {
+        "file": "src/fraud_crew/infrastructure/llm.py",
+        "line": 271,
+        "token": "settings",
+        "text": "if settings.anthropic_api_key and \"/\" not in settings.model_name:"
+      },
+      {
+        "file": "src/fraud_crew/infrastructure/llm.py",
+        "line": 272,
+        "token": "settings",
+        "text": "return f\"anthropic/{settings.model_name}\""
+      },
+      {
+        "file": "src/fraud_crew/infrastructure/llm.py",
+        "line": 273,
+        "token": "settings",
+        "text": "return settings.model_name"
+      },
+      {
+        "file": "src/fraud_crew/infrastructure/llm.py",
+        "line": 276,
+        "token": "settings",
+        "text": "def get_llm(settings: Settings) -> BaseLLM:"
+      },
+      {
+        "file": "src/fraud_crew/infrastructure/llm.py",
+        "line": 284,
+        "token": "settings",
+        "text": "if settings.has_real_llm_credentials:"
+      },
+      {
+        "file": "src/fraud_crew/infrastructure/llm.py",
+        "line": 285,
+        "token": "settings",
+        "text": "logger.info(\"llm.factory.using_real_provider\", extra={\"model\": settings.model_name})"
+      },
+      {
+        "file": "src/fraud_crew/infrastructure/llm.py",
+        "line": 287,
+        "token": "settings",
+        "text": "model=_resolve_model_string(settings),"
+      },
+      {
+        "file": "src/fraud_crew/infrastructure/llm.py",
+        "line": 288,
+        "token": "settings",
+        "text": "api_key=settings.openai_api_key or settings.anthropic_api_key,"
+      },
+      {
+        "file": "src/fraud_crew/infrastructure/llm.py",
+        "line": 289,
+        "token": "settings",
+        "text": "timeout=settings.llm_request_timeout_seconds,"
+      },
+      {
+        "file": "src/fraud_crew/infrastructure/llm.py",
+        "line": 291,
+        "token": "settings",
+        "text": "return ResilientLLM(inner=inner, max_retries=settings.llm_max_retries)"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 21,
+        "token": "settings",
+        "text": "def offline_settings(monkeypatch):"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "from fraud_crew.infrastructure.config import get_settings"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 38
+}

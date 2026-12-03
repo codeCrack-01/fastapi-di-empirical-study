@@ -1,0 +1,132 @@
+{
+  "full_name": "ItShinyy/SWP391_GroupC",
+  "commit_sha": "9cd968e9780ecceb59a02d799255647506a15736",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 11,
+    "files_production": 11,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 11,
+    "py_loc": 949,
+    "import_table": {
+      "app": 14,
+      "__future__": 9,
+      "pathlib": 6,
+      "numpy": 6,
+      "json": 4,
+      "typing": 4,
+      "cv2": 4,
+      "fastapi": 3,
+      "ultralytics": 3,
+      "hmac": 2,
+      "time": 2,
+      "dataclasses": 2,
+      "onnxruntime": 2,
+      "logging": 2,
+      "pydantic": 2,
+      "base64": 2,
+      "hashlib": 2,
+      "argparse": 2,
+      "torch": 2,
+      "os": 1,
+      "threading": 1,
+      "platform": 1,
+      "onnx": 1,
+      "exporter": 1
+    },
+    "hits": [
+      {
+        "file": "DermAI/ai-service/app/config.py",
+        "line": 75,
+        "token": "settings",
+        "text": "def load_settings() -> Settings:"
+      },
+      {
+        "file": "DermAI/ai-service/app/main.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import load_settings"
+      },
+      {
+        "file": "DermAI/ai-service/app/main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "DermAI/ai-service/app/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "runtime = ActivePackageRuntime(settings)"
+      },
+      {
+        "file": "DermAI/ai-service/app/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "auth = InternalAuth(settings.api_key)"
+      },
+      {
+        "file": "DermAI/ai-service/app/main.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "app.include_router(build_router(settings, runtime, auth))"
+      },
+      {
+        "file": "DermAI/ai-service/app/onnx_backend.py",
+        "line": 39,
+        "token": "get_provider",
+        "text": "if self._session.get_providers() != [\"CPUExecutionProvider\"]:"
+      },
+      {
+        "file": "DermAI/ai-service/app/package_runtime.py",
+        "line": 100,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "DermAI/ai-service/app/package_runtime.py",
+        "line": 101,
+        "token": "settings",
+        "text": "self.models_root = settings.models_root"
+      },
+      {
+        "file": "DermAI/ai-service/app/package_runtime.py",
+        "line": 103,
+        "token": "settings",
+        "text": "self.lock = threading.Semaphore(settings.max_ai_concurrency)"
+      },
+      {
+        "file": "DermAI/ai-service/app/routes.py",
+        "line": 33,
+        "token": "settings",
+        "text": "def build_router(settings: Settings, runtime: ActivePackageRuntime, auth: InternalAuth) -> APIRouter:"
+      },
+      {
+        "file": "DermAI/ai-service/app/routes.py",
+        "line": 49,
+        "token": "settings",
+        "text": "if settings.models_root not in package_dir.parents and package_dir != settings.models_root:"
+      },
+      {
+        "file": "DermAI/ai-service/app/routes.py",
+        "line": 75,
+        "token": "settings",
+        "text": "if not raw or len(raw) > settings.max_input_bytes or not hmac.compare_digest("
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 13
+}

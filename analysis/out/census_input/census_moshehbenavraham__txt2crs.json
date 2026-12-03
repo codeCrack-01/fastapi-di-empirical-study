@@ -1,0 +1,363 @@
+{
+  "full_name": "moshehbenavraham/txt2crs",
+  "commit_sha": "97c7b481b6a3bf337a6697d90924302e165826d5",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 7,
+    "security_total": 0,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 0
+  },
+  "depends_total": 7,
+  "coverage": {
+    "files_total": 269,
+    "files_production": 141,
+    "files_test": 128,
+    "pct_production": 0.5242
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 273,
+    "py_loc": 65425,
+    "import_table": {
+      "txt2crs": 551,
+      "app": 290,
+      "typing": 112,
+      "pytest": 83,
+      "collections": 69,
+      "pydantic": 66,
+      "pathlib": 60,
+      "datetime": 42,
+      "fastapi": 41,
+      "tests": 39,
+      "dataclasses": 32,
+      "sqlmodel": 28,
+      "threading": 28,
+      "json": 28,
+      "enum": 23,
+      "re": 23,
+      "os": 22,
+      "sqlalchemy": 20,
+      "hashlib": 20,
+      "contextlib": 18,
+      "starlette": 15,
+      "importlib": 15,
+      "docx": 14,
+      "alembic": 13,
+      "types": 13,
+      "time": 12,
+      "urllib": 12,
+      "uuid": 11,
+      "opentelemetry": 11,
+      "logging": 10,
+      "unittest": 9,
+      "io": 8,
+      "fitz": 7,
+      "__future__": 7,
+      "stat": 7,
+      "sys": 6,
+      "concurrent": 6,
+      "asyncio": 6,
+      "hypothesis": 6,
+      "jwt": 5,
+      "ipaddress": 5,
+      "pwdlib": 5,
+      "tempfile": 5,
+      "sqlite3": 5,
+      "httpx": 4,
+      "subprocess": 4,
+      "openai_codex": 4,
+      "tomllib": 4,
+      "hmac": 3,
+      "slowapi": 3,
+      "argparse": 3,
+      "shutil": 3,
+      "socket": 3,
+      "tenacity": 2,
+      "traceback": 2,
+      "functools": 2,
+      "mcp": 2,
+      "zipfile": 2,
+      "random": 2,
+      "weakref": 2,
+      "pptx": 2,
+      "base64": 2,
+      "binascii": 2,
+      "html": 2,
+      "copy": 2,
+      "tarfile": 2,
+      "ast": 2,
+      "user_create": 1,
+      "sentry_sdk": 1,
+      "emails": 1,
+      "jinja2": 1,
+      "anyio": 1,
+      "secrets": 1,
+      "pydantic_settings": 1,
+      "environment": 1,
+      "contextvars": 1,
+      "webbrowser": 1,
+      "decimal": 1,
+      "unvalidated": 1,
+      "PIL": 1,
+      "math": 1,
+      "the": 1,
+      "unicodedata": 1,
+      "textwrap": 1,
+      "uvicorn": 1,
+      "posixpath": 1,
+      "gc": 1,
+      "httpx2": 1,
+      "inspect": 1,
+      "struct": 1,
+      "string": 1,
+      "path": 1,
+      "release_contract": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.core.config import Settings, settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "log_format = \"text\" if settings.ENVIRONMENT == \"local\" else \"json\""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "if settings.SENTRY_DSN and settings.ENVIRONMENT != \"local\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "sentry_sdk.init(dsn=str(settings.SENTRY_DSN), enable_tracing=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 75,
+        "token": "settings",
+        "text": "application_settings: Settings,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 79,
+        "token": "settings",
+        "text": "return Txt2CrsApplicationLifecycle(settings=application_settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 84,
+        "token": "settings",
+        "text": "application_settings: Settings,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 87,
+        "token": "settings",
+        "text": "\"\"\"Build the one-process serial worker from finite shell settings.\"\"\""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 91,
+        "token": "settings",
+        "text": "poll_interval_seconds=application_settings.TXT2CRS_WORKER_POLL_SECONDS,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 93,
+        "token": "settings",
+        "text": "application_settings.TXT2CRS_WORKER_HEARTBEAT_SECONDS"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 96,
+        "token": "settings",
+        "text": "application_settings.TXT2CRS_WORKER_SHUTDOWN_TIMEOUT_SECONDS"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 106,
+        "token": "settings",
+        "text": "application_settings: Settings,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 115,
+        "token": "settings",
+        "text": "application_settings.TXT2CRS_READINESS_REFRESH_SECONDS"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 118,
+        "token": "settings",
+        "text": "application_settings.TXT2CRS_READINESS_STALE_AFTER_SECONDS"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 121,
+        "token": "settings",
+        "text": "application_settings.TXT2CRS_READINESS_SHUTDOWN_TIMEOUT_SECONDS"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 123,
+        "token": "settings",
+        "text": "configured_model_id=application_settings.TXT2CRS_MODEL_ID,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 130,
+        "token": "settings",
+        "text": "application_settings: Settings,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 137,
+        "token": "settings",
+        "text": "monitor_poll_seconds=(application_settings.TXT2CRS_AUTH_MONITOR_POLL_SECONDS),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 139,
+        "token": "settings",
+        "text": "application_settings.TXT2CRS_AUTH_SHUTDOWN_TIMEOUT_SECONDS"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 146,
+        "token": "settings",
+        "text": "application_settings: Settings = settings,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 172,
+        "token": "settings",
+        "text": "txt2crs_lifecycle = txt2crs_lifecycle_factory(application_settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 173,
+        "token": "app.state",
+        "text": "fastapi_app.state.txt2crs_lifecycle = txt2crs_lifecycle"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 174,
+        "token": "app.state",
+        "text": "fastapi_app.state.txt2crs_worker = None"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 175,
+        "token": "app.state",
+        "text": "fastapi_app.state.txt2crs_readiness = None"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 176,
+        "token": "app.state",
+        "text": "fastapi_app.state.txt2crs_authentication = None"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 177,
+        "token": "app.state",
+        "text": "fastapi_app.state.txt2crs_submission = None"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 179,
+        "token": "app.state",
+        "text": "fastapi_app.state.txt2crs_runtime_ownership = runtime_ownership"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 190,
+        "token": "settings",
+        "text": "application_settings,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 193,
+        "token": "app.state",
+        "text": "fastapi_app.state.txt2crs_worker = txt2crs_worker"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 200,
+        "token": "settings",
+        "text": "application_settings,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 202,
+        "token": "app.state",
+        "text": "fastapi_app.state.txt2crs_authentication = txt2crs_authentication"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 211,
+        "token": "settings",
+        "text": "application_settings,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 213,
+        "token": "app.state",
+        "text": "fastapi_app.state.txt2crs_readiness = txt2crs_readiness"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 219,
+        "token": "app.state",
+        "text": "fastapi_app.state.txt2crs_submission = Txt2CrsSubmissionService("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 224,
+        "token": "settings",
+        "text": "application_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 263,
+        "token": "app.state",
+        "text": "fastapi_app.state.txt2crs_worker = None"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 264,
+        "token": "app.state",
+        "text": "fastapi_app.state.txt2crs_readiness = None"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 265,
+        "token": "app.state",
+        "text": "fastapi_app.state.txt2crs_authentication = None"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 266,
+        "token": "app.state",
+        "text": "fastapi_app.state.txt2crs_submission = None"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 267,
+        "token": "app.state",
+        "text": "fastapi_app.state.txt2crs_runtime_ownership = None"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

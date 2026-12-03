@@ -1,0 +1,287 @@
+{
+  "full_name": "erdncyz/rag_agent_projects_poc",
+  "commit_sha": "1b3215dabbfc5d9a1bb6ac1ce1248114f51513f5",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 13,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 13,
+  "coverage": {
+    "files_total": 26,
+    "files_production": 24,
+    "files_test": 2,
+    "pct_production": 0.9231
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 26,
+    "py_loc": 1801,
+    "import_table": {
+      "app": 37,
+      "pathlib": 9,
+      "fastapi": 6,
+      "__future__": 6,
+      "logging": 3,
+      "typing": 3,
+      "dataclasses": 2,
+      "chromadb": 2,
+      "json": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "pydantic": 1,
+      "pypdf": 1,
+      "httpx": 1,
+      "re": 1,
+      "collections": 1,
+      "sys": 1
+    },
+    "hits": [
+      {
+        "file": "evaluation_runner.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "evaluation_runner.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "evaluation_runner.py",
+        "line": 8,
+        "token": "settings",
+        "text": "service = RagService(settings)"
+      },
+      {
+        "file": "multi_doc_smoke_test.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "multi_doc_smoke_test.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "multi_doc_smoke_test.py",
+        "line": 7,
+        "token": "settings",
+        "text": "service = RagService(settings)"
+      },
+      {
+        "file": "scratch_test.py",
+        "line": 1,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "scratch_test.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "client = OllamaClient(get_settings())"
+      },
+      {
+        "file": "smoke_test.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "smoke_test.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "smoke_test.py",
+        "line": 7,
+        "token": "settings",
+        "text": "service = RagService(settings)"
+      },
+      {
+        "file": "app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 41,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/config.py",
+        "line": 42,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/config.py",
+        "line": 43,
+        "token": "settings",
+        "text": "settings.chroma_dir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "app/config.py",
+        "line": 44,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 13,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "app/security.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/security.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/security.py",
+        "line": 9,
+        "token": "settings",
+        "text": "if not settings.admin_api_key:"
+      },
+      {
+        "file": "app/security.py",
+        "line": 12,
+        "token": "settings",
+        "text": "if x_api_key != settings.admin_api_key:"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "def get_service(settings: Settings = Depends(get_settings)) -> RagService:"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 33,
+        "token": "settings",
+        "text": "return RagService(settings)"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 34,
+        "token": "get_settings",
+        "text": "def get_agent_service(settings: Settings = Depends(get_settings)) -> AgentService:"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 35,
+        "token": "settings",
+        "text": "return AgentService(settings)"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 51,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 56,
+        "token": "settings",
+        "text": "collection_name=settings.chroma_collection,"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 58,
+        "token": "settings",
+        "text": "ollama_base_url=settings.ollama_base_url,"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 59,
+        "token": "settings",
+        "text": "chat_model=settings.ollama_chat_model,"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 60,
+        "token": "settings",
+        "text": "embedding_model=settings.ollama_embed_model,"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 61,
+        "token": "settings",
+        "text": "app_env=settings.app_env,"
+      },
+      {
+        "file": "app/services/agent_planner.py",
+        "line": 21,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings):"
+      },
+      {
+        "file": "app/services/agent_planner.py",
+        "line": 22,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "app/services/agent_planner.py",
+        "line": 46,
+        "token": "settings",
+        "text": "selected = matched_sources or available_sources[: self.settings.agent_max_sources_to_probe]"
+      },
+      {
+        "file": "app/services/agent_planner.py",
+        "line": 55,
+        "token": "settings",
+        "text": "selected = matched_sources or available_sources[: self.settings.agent_max_sources_to_probe]"
+      },
+      {
+        "file": "app/services/agent_planner.py",
+        "line": 94,
+        "token": "settings",
+        "text": "return [item[1] for item in scored[: self.settings.agent_max_sources_to_probe]]"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

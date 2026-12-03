@@ -1,0 +1,287 @@
+{
+  "full_name": "InvoZone/schedule-agent",
+  "commit_sha": "0b24f809dd17c7f75a026f6728a86a339ae8b072",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 33,
+    "files_production": 33,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 33,
+    "py_loc": 3224,
+    "import_table": {
+      "__future__": 28,
+      "typing": 20,
+      "fastapi": 7,
+      "datetime": 5,
+      "re": 5,
+      "json": 3,
+      "functools": 3,
+      "pathlib": 3,
+      "dataclasses": 2,
+      "urllib": 2,
+      "pydantic": 2,
+      "argparse": 1,
+      "sys": 1,
+      "os": 1,
+      "dotenv": 1,
+      "copy": 1,
+      "zoneinfo": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/cli.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "from .config import get_settings, reload_settings"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 41,
+        "token": "settings",
+        "text": "reload_settings()"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 70,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 75,
+        "token": "settings",
+        "text": "\"providers\": settings.provider_status(),"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Environment-driven settings for mock vs live integrations."
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 34,
+        "token": "settings",
+        "text": "\"\"\"Integration mode settings."
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 155,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 197,
+        "token": "settings",
+        "text": "def reload_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 198,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 199,
+        "token": "get_settings",
+        "text": "return get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 13,
+        "token": "get_provider",
+        "text": "from .providers.factory import get_providers, reset_providers"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 24,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(agent.router, prefix=\"/api/agent\", tags=[\"agent\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(slack.router, prefix=\"/api/slack\", tags=[\"slack\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(appointments.router, prefix=\"/api\", tags=[\"appointments\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "get_settings()  # load .env once"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "get_provider",
+        "text": "providers = get_providers()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "**settings.provider_status(),"
+      },
+      {
+        "file": "backend/app/agent/llm_nlp.py",
+        "line": 48,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings):"
+      },
+      {
+        "file": "backend/app/agent/llm_nlp.py",
+        "line": 49,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "backend/app/agent/llm_nlp.py",
+        "line": 179,
+        "token": "settings",
+        "text": "provider = self._settings.llm_provider"
+      },
+      {
+        "file": "backend/app/agent/llm_nlp.py",
+        "line": 185,
+        "token": "settings",
+        "text": "key = self._settings.openai_api_key"
+      },
+      {
+        "file": "backend/app/agent/llm_nlp.py",
+        "line": 188,
+        "token": "settings",
+        "text": "model = self._settings.llm_model or \"gpt-4o-mini\""
+      },
+      {
+        "file": "backend/app/agent/llm_nlp.py",
+        "line": 209,
+        "token": "settings",
+        "text": "key = self._settings.anthropic_api_key"
+      },
+      {
+        "file": "backend/app/agent/llm_nlp.py",
+        "line": 212,
+        "token": "settings",
+        "text": "model = self._settings.llm_model or \"claude-3-5-haiku-latest\""
+      },
+      {
+        "file": "backend/app/agent/nlp.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from ..config import get_settings"
+      },
+      {
+        "file": "backend/app/agent/nlp.py",
+        "line": 45,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/agent/nlp.py",
+        "line": 46,
+        "token": "settings",
+        "text": "if settings.nlp_mode() == \"llm\":"
+      },
+      {
+        "file": "backend/app/agent/nlp.py",
+        "line": 49,
+        "token": "settings",
+        "text": "return LlmNlpProvider(settings)"
+      },
+      {
+        "file": "backend/app/providers/__init__.py",
+        "line": 6,
+        "token": "get_provider",
+        "text": "from .factory import get_calendar_provider, get_conversation_provider, get_providers, get_slack_provider"
+      },
+      {
+        "file": "backend/app/providers/__init__.py",
+        "line": 15,
+        "token": "get_provider",
+        "text": "\"get_providers\","
+      },
+      {
+        "file": "backend/app/providers/factory.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from ..config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/providers/factory.py",
+        "line": 22,
+        "token": "settings",
+        "text": "settings: Settings"
+      },
+      {
+        "file": "backend/app/providers/factory.py",
+        "line": 25,
+        "token": "settings",
+        "text": "mode = self.settings.conversations_mode(source)"
+      },
+      {
+        "file": "backend/app/providers/factory.py",
+        "line": 27,
+        "token": "settings",
+        "text": "return build_live_conversation_provider(source, self.settings)"
+      },
+      {
+        "file": "backend/app/providers/factory.py",
+        "line": 36,
+        "token": "get_provider",
+        "text": "def get_providers() -> Providers:"
+      },
+      {
+        "file": "backend/app/providers/factory.py",
+        "line": 37,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/providers/factory.py",
+        "line": 40,
+        "token": "settings",
+        "text": "if settings.slack_mode() == \"live\":"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

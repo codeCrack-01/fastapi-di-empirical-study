@@ -1,0 +1,356 @@
+{
+  "full_name": "ibrolord/threatgenix-v1",
+  "commit_sha": "2751bc8c19ff8b5aad34abb23ed0c0a61c2e04d3",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 324,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 324,
+  "coverage": {
+    "files_total": 332,
+    "files_production": 226,
+    "files_test": 106,
+    "pct_production": 0.6807
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 332,
+    "py_loc": 114578,
+    "import_table": {
+      "app": 1002,
+      "sqlalchemy": 271,
+      "__future__": 241,
+      "uuid": 138,
+      "datetime": 104,
+      "typing": 71,
+      "alembic": 68,
+      "pytest": 64,
+      "unittest": 49,
+      "fastapi": 44,
+      "httpx": 44,
+      "re": 39,
+      "logging": 38,
+      "pydantic": 33,
+      "dataclasses": 27,
+      "pathlib": 27,
+      "json": 26,
+      "os": 26,
+      "types": 24,
+      "collections": 23,
+      "asyncio": 17,
+      "tests": 16,
+      "hashlib": 14,
+      "io": 14,
+      "zipfile": 13,
+      "urllib": 9,
+      "fitz": 9,
+      "importlib": 9,
+      "yaml": 8,
+      "base64": 8,
+      "time": 8,
+      "sys": 7,
+      "cryptography": 6,
+      "shutil": 6,
+      "secrets": 5,
+      "slowapi": 4,
+      "enum": 4,
+      "tarfile": 4,
+      "tempfile": 4,
+      "anthropic": 4,
+      "socket": 4,
+      "subprocess": 4,
+      "worker_main": 4,
+      "contextlib": 3,
+      "jose": 3,
+      "csv": 3,
+      "PIL": 3,
+      "hmac": 3,
+      "ipaddress": 3,
+      "argparse": 3,
+      "requests": 2,
+      "threading": 2,
+      "http": 2,
+      "tomllib": 2,
+      "math": 2,
+      "xml": 2,
+      "shlex": 2,
+      "boto3": 2,
+      "botocore": 2,
+      "weasyprint": 2,
+      "signal": 2,
+      "defusedxml": 2,
+      "pytest_asyncio": 2,
+      "copy": 2,
+      "textwrap": 2,
+      "pydantic_settings": 1,
+      "pgvector": 1,
+      "the": 1,
+      "functools": 1,
+      "bcrypt": 1,
+      "itertools": 1,
+      "numpy": 1,
+      "rapidocr_onnxruntime": 1,
+      "string": 1,
+      "ast": 1,
+      "jinja2": 1,
+      "binascii": 1,
+      "ssl": 1,
+      "email": 1,
+      "feedparser": 1,
+      "warnings": 1,
+      "html": 1,
+      "random": 1,
+      "difflib": 1,
+      "traceback": 1,
+      "jwt": 1
+    },
+    "hits": [
+      {
+        "file": "backend/worker_main.py",
+        "line": 82,
+        "token": "settings",
+        "text": "# Importing settings here gives local development the same .env fallback as"
+      },
+      {
+        "file": "backend/worker_main.py",
+        "line": 85,
+        "token": "settings",
+        "text": "from app.config import settings  # noqa: PLC0415"
+      },
+      {
+        "file": "backend/worker_main.py",
+        "line": 88,
+        "token": "settings",
+        "text": "production_like = settings.app_env in {\"production\", \"staging\"}"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 79,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 9,
+        "token": "settings",
+        "text": "_db_url = settings.database_url"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 232,
+        "token": "app.state",
+        "text": "app.state.schema_ready = False"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 233,
+        "token": "app.state",
+        "text": "app.state.schema_error = None"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 236,
+        "token": "settings",
+        "text": "if settings.secret_key == \"dev-secret-change-in-production\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 237,
+        "token": "settings",
+        "text": "if settings.app_env in (\"production\", \"staging\"):"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 246,
+        "token": "settings",
+        "text": "if settings.app_env in (\"production\", \"staging\"):"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 257,
+        "token": "settings",
+        "text": "db_url = settings.database_url"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 275,
+        "token": "app.state",
+        "text": "app.state.schema_error = \"; \".join(startup_failures)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 276,
+        "token": "app.state",
+        "text": "logger.error(\"Startup schema readiness failed: %s\", app.state.schema_error)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 277,
+        "token": "app.state",
+        "text": "raise RuntimeError(app.state.schema_error)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 285,
+        "token": "settings",
+        "text": "if settings.app_env not in {\"production\", \"staging\"}:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 315,
+        "token": "app.state",
+        "text": "app.state.schema_error = \"; \".join(startup_failures)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 316,
+        "token": "app.state",
+        "text": "logger.error(\"Startup schema readiness failed: %s\", app.state.schema_error)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 323,
+        "token": "app.state",
+        "text": "raise RuntimeError(app.state.schema_error)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 325,
+        "token": "app.state",
+        "text": "app.state.schema_ready = True"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 338,
+        "token": "settings",
+        "text": "_is_production = settings.app_env in (\"production\", \"staging\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 348,
+        "token": "app.state",
+        "text": "app.state.schema_ready = True"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 349,
+        "token": "app.state",
+        "text": "app.state.schema_error = None"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 350,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 364,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 366,
+        "token": "settings",
+        "text": "allow_origins=settings.allowed_origins.split(\",\"),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 392,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 393,
+        "token": "include_router",
+        "text": "app.include_router(assistant_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 394,
+        "token": "include_router",
+        "text": "app.include_router(threat_models_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 395,
+        "token": "include_router",
+        "text": "app.include_router(documents_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 396,
+        "token": "include_router",
+        "text": "app.include_router(evidence_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 397,
+        "token": "include_router",
+        "text": "app.include_router(environment_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 398,
+        "token": "include_router",
+        "text": "app.include_router(orchestration_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 399,
+        "token": "include_router",
+        "text": "app.include_router(dfd_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 400,
+        "token": "include_router",
+        "text": "app.include_router(threats_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 401,
+        "token": "include_router",
+        "text": "app.include_router(compliance_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 402,
+        "token": "include_router",
+        "text": "app.include_router(llm_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 403,
+        "token": "include_router",
+        "text": "app.include_router(dashboard_router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,320 @@
+{
+  "full_name": "SERGIOCORVALIS/AI_LOCAL_AGENT",
+  "commit_sha": "ca0fdea6465710de432ac26e50ea3bfea30d1335",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 98,
+    "files_production": 71,
+    "files_test": 27,
+    "pct_production": 0.7245
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 98,
+    "py_loc": 10058,
+    "import_table": {
+      "services": 116,
+      "packages": 62,
+      "__future__": 54,
+      "pathlib": 42,
+      "unittest": 19,
+      "typing": 15,
+      "pydantic": 14,
+      "json": 9,
+      "fastapi": 8,
+      "enum": 7,
+      "httpx": 7,
+      "importlib": 7,
+      "pytest": 7,
+      "logging": 6,
+      "apps": 6,
+      "sys": 5,
+      "collections": 5,
+      "re": 4,
+      "subprocess": 4,
+      "time": 3,
+      "asyncio": 3,
+      "uuid": 3,
+      "shutil": 3,
+      "aiogram": 3,
+      "os": 3,
+      "typer": 2,
+      "datetime": 2,
+      "hashlib": 2,
+      "playwright": 2,
+      "tempfile": 2,
+      "watchdog": 2,
+      "math": 2,
+      "urllib": 2,
+      "pytesseract": 2,
+      "html": 2,
+      "types": 2,
+      "contextlib": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "dataclasses": 1,
+      "threading": 1,
+      "base64": 1,
+      "contextvars": 1,
+      "shlex": 1,
+      "ast": 1,
+      "faster_whisper": 1,
+      "whisper": 1,
+      "struct": 1,
+      "PIL": 1,
+      "concurrent": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "load_settings,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 101,
+        "token": "settings",
+        "text": "\"\"\"Partial settings update persisted to .env (applies after restart).\"\"\""
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 107,
+        "token": "settings",
+        "text": "def _settings_public_snapshot(settings: Settings) -> dict[str, object]:"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 112,
+        "token": "settings",
+        "text": "raw = getattr(settings, field_name)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 119,
+        "token": "settings",
+        "text": "\"configured\": bool(getattr(settings, name)),"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 120,
+        "token": "settings",
+        "text": "\"masked\": \"••••••••\" if getattr(settings, name) else \"\","
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 135,
+        "token": "settings",
+        "text": "def _coerce_settings_updates("
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 144,
+        "token": "settings",
+        "text": "detail=f\"Unknown or non-writable settings field: {field_name}\","
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 170,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 171,
+        "token": "settings",
+        "text": "settings.validate_production_guards()"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 172,
+        "token": "settings",
+        "text": "configure_logging(settings)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 173,
+        "token": "settings",
+        "text": "runtime = OrchestratorRuntime(settings)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 174,
+        "token": "settings",
+        "text": "memory_store = build_memory_backend(settings)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 175,
+        "token": "settings",
+        "text": "task_store = TaskStore(settings.task_store_path)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 176,
+        "token": "settings",
+        "text": "telegram_bot = TelegramBotService(settings=settings, runtime=runtime)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 184,
+        "token": "settings",
+        "text": "settings.runtime_log_path.parent.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 185,
+        "token": "settings",
+        "text": "settings.backup_dir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 203,
+        "token": "settings",
+        "text": "allowed_hosts = list(settings.trusted_hosts)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 207,
+        "token": "add_middleware",
+        "text": "api_app.add_middleware(TrustedHostMiddleware, allowed_hosts=allowed_hosts)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 214,
+        "token": "settings",
+        "text": "if not settings.api_token_required:"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 221,
+        "token": "settings",
+        "text": "expected = settings.api_token"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 234,
+        "token": "settings",
+        "text": "\"app_name\": settings.app_name,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 235,
+        "token": "settings",
+        "text": "\"env\": settings.env,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 253,
+        "token": "settings",
+        "text": "\"sandbox_prefer_docker\": settings.sandbox_prefer_docker,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 254,
+        "token": "settings",
+        "text": "\"api_token_required\": settings.api_token_required,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 255,
+        "token": "settings",
+        "text": "\"bind_host\": settings.api_bind_host,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 268,
+        "token": "settings",
+        "text": "\"primary\": settings.model_primary,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 269,
+        "token": "settings",
+        "text": "\"router\": settings.model_router,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 270,
+        "token": "settings",
+        "text": "\"vision\": settings.model_vision,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 271,
+        "token": "settings",
+        "text": "\"embed\": settings.model_embed,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 274,
+        "token": "settings",
+        "text": "\"ollama_url\": settings.ollama_url,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 276,
+        "token": "settings",
+        "text": "\"sandbox_prefer_docker\": settings.sandbox_prefer_docker,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 279,
+        "token": "settings",
+        "text": "\"runtime_log_path\": str(settings.runtime_log_path),"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 280,
+        "token": "settings",
+        "text": "\"backup_dir\": str(settings.backup_dir),"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 304,
+        "token": "settings",
+        "text": "\"app_name\": settings.app_name,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 310,
+        "token": "settings",
+        "text": "\"audit_event_count\": _count_lines(settings.audit_log_path),"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 311,
+        "token": "settings",
+        "text": "\"log_file_exists\": settings.runtime_log_path.exists(),"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 322,
+        "token": "settings",
+        "text": "return HTMLResponse(render_admin_html(settings))"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 338,
+        "token": "settings",
+        "text": "@api_app.get(\"/settings\")"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 339,
+        "token": "get_settings",
+        "text": "def get_settings() -> dict[str, object]:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

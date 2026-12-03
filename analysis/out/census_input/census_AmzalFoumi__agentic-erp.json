@@ -1,0 +1,334 @@
+{
+  "full_name": "AmzalFoumi/agentic-erp",
+  "commit_sha": "2bad2fc910b35a491888c332a9e6d75e4a67dea8",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 7,
+    "security_total": 0,
+    "annotated_depends_total": 4,
+    "yield_dep_total": 1
+  },
+  "depends_total": 7,
+  "coverage": {
+    "files_total": 111,
+    "files_production": 77,
+    "files_test": 34,
+    "pct_production": 0.6937
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 111,
+    "py_loc": 21487,
+    "import_table": {
+      "core": 131,
+      "services": 85,
+      "sqlalchemy": 49,
+      "api": 44,
+      "decimal": 33,
+      "pytest": 28,
+      "datetime": 23,
+      "pydantic_ai": 22,
+      "__future__": 22,
+      "typing": 21,
+      "pathlib": 20,
+      "fastapi": 18,
+      "collections": 18,
+      "mcp_server": 17,
+      "pydantic": 14,
+      "sys": 13,
+      "alembic": 12,
+      "mcp": 11,
+      "dataclasses": 10,
+      "config": 9,
+      "logging": 8,
+      "actor": 7,
+      "conversation": 7,
+      "contextlib": 7,
+      "authn": 7,
+      "tests": 7,
+      "mcp_client": 6,
+      "json": 5,
+      "auth": 5,
+      "the": 5,
+      "re": 5,
+      "anyio": 5,
+      "asyncio": 4,
+      "jwt": 4,
+      "os": 3,
+      "ssl": 3,
+      "database": 3,
+      "app": 3,
+      "base64": 2,
+      "store": 2,
+      "pydantic_settings": 2,
+      "httpx2": 2,
+      "models": 2,
+      "functools": 2,
+      "a": 2,
+      "argparse": 2,
+      "uuid": 2,
+      "time": 2,
+      "cryptography": 2,
+      "urllib": 2,
+      "it": 1,
+      "httpx": 1,
+      "model_provider": 1,
+      "pydantic_core": 1,
+      "abc": 1,
+      "uvicorn": 1,
+      "is": 1,
+      "starlette": 1,
+      "enum": 1,
+      "traceback": 1,
+      "math": 1,
+      "named": 1,
+      "secrets": 1,
+      "options": 1
+    },
+    "hits": [
+      {
+        "file": "agent/app.py",
+        "line": 52,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "agent/app.py",
+        "line": 157,
+        "token": "settings",
+        "text": "if not settings.auth_enabled:"
+      },
+      {
+        "file": "agent/app.py",
+        "line": 226,
+        "token": "settings",
+        "text": "actor_id = actor.id if settings.auth_enabled else None"
+      },
+      {
+        "file": "agent/app.py",
+        "line": 296,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"model\": settings.gemini_model}"
+      },
+      {
+        "file": "agent/app.py",
+        "line": 386,
+        "token": "settings",
+        "text": "settings, actor=actor, model=runtime.model, toolset=runtime.toolset"
+      },
+      {
+        "file": "agent/auth.py",
+        "line": 66,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "agent/auth.py",
+        "line": 122,
+        "token": "settings",
+        "text": "if os.path.isfile(settings.thunderid_ca_cert):"
+      },
+      {
+        "file": "agent/auth.py",
+        "line": 123,
+        "token": "settings",
+        "text": "return ssl.create_default_context(cafile=settings.thunderid_ca_cert)"
+      },
+      {
+        "file": "agent/auth.py",
+        "line": 125,
+        "token": "settings",
+        "text": "if not settings.thunderid_verify_tls:"
+      },
+      {
+        "file": "agent/auth.py",
+        "line": 130,
+        "token": "settings",
+        "text": "settings.thunderid_ca_cert,"
+      },
+      {
+        "file": "agent/auth.py",
+        "line": 170,
+        "token": "settings",
+        "text": "if not settings.thunderid_client_id or not settings.thunderid_client_secret:"
+      },
+      {
+        "file": "agent/auth.py",
+        "line": 177,
+        "token": "settings",
+        "text": "resource = resource or settings.thunderid_mcp_audience"
+      },
+      {
+        "file": "agent/auth.py",
+        "line": 178,
+        "token": "settings",
+        "text": "scopes = scopes if scopes is not None else settings.thunderid_scopes"
+      },
+      {
+        "file": "agent/auth.py",
+        "line": 198,
+        "token": "settings",
+        "text": "settings.thunderid_token_url,"
+      },
+      {
+        "file": "agent/auth.py",
+        "line": 203,
+        "token": "settings",
+        "text": "auth=(settings.thunderid_client_id, settings.thunderid_client_secret),"
+      },
+      {
+        "file": "agent/config.py",
+        "line": 27,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "agent/config.py",
+        "line": 295,
+        "token": "settings",
+        "text": "# else in agent/ does `from config import settings` - Gate 17 deliberately"
+      },
+      {
+        "file": "agent/config.py",
+        "line": 298,
+        "token": "settings",
+        "text": "settings = Settings()  # type: ignore[call-arg]"
+      },
+      {
+        "file": "agent/conversation.py",
+        "line": 9,
+        "token": "settings",
+        "text": "forbidden, and that is where the contract's value lives: settings load and a"
+      },
+      {
+        "file": "agent/conversation.py",
+        "line": 184,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "agent/conversation.py",
+        "line": 208,
+        "token": "settings",
+        "text": "factory, matching how `settings` is already a parameter here \"so nothing"
+      },
+      {
+        "file": "agent/conversation.py",
+        "line": 221,
+        "token": "settings",
+        "text": "model or build_model(settings),"
+      },
+      {
+        "file": "agent/conversation.py",
+        "line": 223,
+        "token": "settings",
+        "text": "toolsets=[toolset or ErpToolset(settings.mcp_base_url, actor=actor)],"
+      },
+      {
+        "file": "agent/conversation.py",
+        "line": 330,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "agent/conversation.py",
+        "line": 338,
+        "token": "settings",
+        "text": "their own list from `new_messages`. `settings` is explicit rather than a"
+      },
+      {
+        "file": "agent/conversation.py",
+        "line": 347,
+        "token": "settings",
+        "text": "agent = build_agent(settings, actor=actor, model=model, toolset=toolset)"
+      },
+      {
+        "file": "agent/conversation.py",
+        "line": 416,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "agent/conversation.py",
+        "line": 460,
+        "token": "settings",
+        "text": "agent = build_agent(settings, actor=actor, model=model, toolset=toolset)"
+      },
+      {
+        "file": "agent/database.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "agent/database.py",
+        "line": 27,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "agent/mcp_client.py",
+        "line": 58,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "agent/mcp_client.py",
+        "line": 406,
+        "token": "settings",
+        "text": "if not settings.auth_enabled:"
+      },
+      {
+        "file": "agent/model_provider.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"The adapter seam between config.py's model settings and Pydantic AI's Model objects."
+      },
+      {
+        "file": "agent/model_provider.py",
+        "line": 4,
+        "token": "settings",
+        "text": "Model construction (settings in, a configured `pydantic_ai.models.Model` out) is"
+      },
+      {
+        "file": "agent/model_provider.py",
+        "line": 26,
+        "token": "settings",
+        "text": "just which model-ID string is in settings, not which SDK object builds it."
+      },
+      {
+        "file": "agent/model_provider.py",
+        "line": 49,
+        "token": "settings",
+        "text": "def build(self, settings: Settings) -> Model:"
+      },
+      {
+        "file": "agent/model_provider.py",
+        "line": 56,
+        "token": "settings",
+        "text": "Which model actually gets called is entirely `settings.gemini_model`; this"
+      },
+      {
+        "file": "agent/model_provider.py",
+        "line": 63,
+        "token": "settings",
+        "text": "def build(self, settings: Settings) -> Model:"
+      },
+      {
+        "file": "agent/model_provider.py",
+        "line": 65,
+        "token": "settings",
+        "text": "settings.gemini_model,"
+      },
+      {
+        "file": "agent/model_provider.py",
+        "line": 66,
+        "token": "settings",
+        "text": "provider=GoogleProvider(api_key=settings.gemini_api_key),"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

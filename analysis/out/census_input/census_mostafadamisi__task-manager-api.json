@@ -1,0 +1,128 @@
+{
+  "full_name": "mostafadamisi/task-manager-api",
+  "commit_sha": "ed0e48da5d0c3dc67c9d14e71f9205075b58c9aa",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 7,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 7,
+  "coverage": {
+    "files_total": 37,
+    "files_production": 30,
+    "files_test": 7,
+    "pct_production": 0.8108
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 37,
+    "py_loc": 1239,
+    "import_table": {
+      "app": 40,
+      "datetime": 13,
+      "fastapi": 11,
+      "pydantic": 9,
+      "typing": 9,
+      "bson": 5,
+      "slowapi": 3,
+      "motor": 2,
+      "pydantic_settings": 1,
+      "bcrypt": 1,
+      "jose": 1,
+      "pytest": 1,
+      "unittest": 1,
+      "httpx": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "app/config.py",
+        "line": 15,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/database.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 10,
+        "token": "settings",
+        "text": "client = AsyncIOMotorClient(settings.MONGO_URI)"
+      },
+      {
+        "file": "app/database.py",
+        "line": 11,
+        "token": "settings",
+        "text": "db = client[settings.DATABASE_NAME]"
+      },
+      {
+        "file": "app/main.py",
+        "line": 11,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "app/main.py",
+        "line": 14,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 15,
+        "token": "include_router",
+        "text": "app.include_router(projects_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 16,
+        "token": "include_router",
+        "text": "app.include_router(tasks_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "app.include_router(activity_router)"
+      },
+      {
+        "file": "app/utils/security.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/utils/security.py",
+        "line": 17,
+        "token": "settings",
+        "text": "expire = datetime.now(timezone.utc) + timedelta(minutes=settings.JWT_EXPIRY_MINUTES)"
+      },
+      {
+        "file": "app/utils/security.py",
+        "line": 19,
+        "token": "settings",
+        "text": "return jwt.encode(to_encode, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)"
+      },
+      {
+        "file": "app/utils/security.py",
+        "line": 24,
+        "token": "settings",
+        "text": "return jwt.decode(token, settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM])"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 14
+}

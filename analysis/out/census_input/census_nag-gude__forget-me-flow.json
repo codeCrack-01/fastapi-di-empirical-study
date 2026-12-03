@@ -1,0 +1,299 @@
+{
+  "full_name": "nag-gude/forget-me-flow",
+  "commit_sha": "528dc12dd148e53924b2b56f0ea32a7b96f37861",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 11,
+    "security_total": 0,
+    "annotated_depends_total": 22,
+    "yield_dep_total": 1
+  },
+  "depends_total": 11,
+  "coverage": {
+    "files_total": 22,
+    "files_production": 20,
+    "files_test": 2,
+    "pct_production": 0.9091
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 22,
+    "py_loc": 2834,
+    "import_table": {
+      "app": 54,
+      "__future__": 21,
+      "typing": 13,
+      "pathlib": 8,
+      "fastapi": 7,
+      "json": 6,
+      "sqlmodel": 6,
+      "datetime": 4,
+      "re": 3,
+      "time": 3,
+      "httpx": 3,
+      "duckdb": 3,
+      "sys": 3,
+      "hashlib": 2,
+      "pydantic": 2,
+      "sqlglot": 2,
+      "pytest": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "logging": 1,
+      "starlette": 1,
+      "dataclasses": 1,
+      "urllib": 1,
+      "enum": 1,
+      "uuid": 1,
+      "sqlalchemy": 1,
+      "collections": 1,
+      "hmac": 1,
+      "argparse": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 52,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 53,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 54,
+        "token": "settings",
+        "text": "settings.ensure_dirs()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 55,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 46,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "backend/app/adapters/factory.py",
+        "line": 10,
+        "token": "settings",
+        "text": "def get_adapter(settings: Settings) -> Any:"
+      },
+      {
+        "file": "backend/app/adapters/factory.py",
+        "line": 18,
+        "token": "settings",
+        "text": "mode = (settings.datahub_mode or \"fixture\").strip().lower()"
+      },
+      {
+        "file": "backend/app/adapters/factory.py",
+        "line": 22,
+        "token": "settings",
+        "text": "return DataHubGmsAdapter(settings)"
+      },
+      {
+        "file": "backend/app/adapters/factory.py",
+        "line": 23,
+        "token": "settings",
+        "text": "return FixtureDataHubAdapter(settings)"
+      },
+      {
+        "file": "backend/app/adapters/factory.py",
+        "line": 26,
+        "token": "settings",
+        "text": "def get_reader(settings: Settings) -> DataHubReader:"
+      },
+      {
+        "file": "backend/app/adapters/factory.py",
+        "line": 27,
+        "token": "settings",
+        "text": "return get_adapter(settings)"
+      },
+      {
+        "file": "backend/app/adapters/factory.py",
+        "line": 30,
+        "token": "settings",
+        "text": "def get_writer(settings: Settings) -> CaseMetadataWriter:"
+      },
+      {
+        "file": "backend/app/adapters/factory.py",
+        "line": 31,
+        "token": "settings",
+        "text": "return get_adapter(settings)"
+      },
+      {
+        "file": "backend/app/adapters/fixture.py",
+        "line": 22,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings):"
+      },
+      {
+        "file": "backend/app/adapters/fixture.py",
+        "line": 23,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "backend/app/adapters/fixture.py",
+        "line": 24,
+        "token": "settings",
+        "text": "self._store_path = settings.sqlite_path.parent / \"fixture_writebacks.json\""
+      },
+      {
+        "file": "backend/app/adapters/fixture.py",
+        "line": 30,
+        "token": "settings",
+        "text": "anchor = self.settings.anchor_asset_urn"
+      },
+      {
+        "file": "backend/app/adapters/gms.py",
+        "line": 109,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, client: httpx.Client | None = None):"
+      },
+      {
+        "file": "backend/app/adapters/gms.py",
+        "line": 110,
+        "token": "settings",
+        "text": "if not settings.datahub_gms_url:"
+      },
+      {
+        "file": "backend/app/adapters/gms.py",
+        "line": 112,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "backend/app/adapters/gms.py",
+        "line": 113,
+        "token": "settings",
+        "text": "self.base_url = settings.datahub_gms_url.rstrip(\"/\") + \"/\""
+      },
+      {
+        "file": "backend/app/adapters/gms.py",
+        "line": 116,
+        "token": "settings",
+        "text": "if settings.datahub_token:"
+      },
+      {
+        "file": "backend/app/adapters/gms.py",
+        "line": 117,
+        "token": "settings",
+        "text": "headers[\"Authorization\"] = f\"Bearer {settings.datahub_token}\""
+      },
+      {
+        "file": "backend/app/adapters/gms.py",
+        "line": 149,
+        "token": "settings",
+        "text": "anchor = self.settings.anchor_asset_urn"
+      },
+      {
+        "file": "backend/app/adapters/gms.py",
+        "line": 283,
+        "token": "settings",
+        "text": "fixture_env=self.settings.fixture_env,"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 32,
+        "token": "settings",
+        "text": "return CaseService(session, settings)"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 19,
+        "token": "settings",
+        "text": "settings.ensure_dirs()"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 21,
+        "token": "settings",
+        "text": "f\"sqlite:///{settings.sqlite_path}\","
+      },
+      {
+        "file": "backend/app/services/cases.py",
+        "line": 24,
+        "token": "settings",
+        "text": "def __init__(self, session: Session, settings: Settings):"
+      },
+      {
+        "file": "backend/app/services/cases.py",
+        "line": 26,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "backend/app/services/cases.py",
+        "line": 27,
+        "token": "settings",
+        "text": "self.adapter = get_adapter(settings)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,334 @@
+{
+  "full_name": "sigmalionhub/LexLoom",
+  "commit_sha": "3219451efab8880c2f9820b0be14d3eaca2a1268",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 0,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 1
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 114,
+    "files_production": 69,
+    "files_test": 45,
+    "pct_production": 0.6053
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 114,
+    "py_loc": 22932,
+    "import_table": {
+      "app": 309,
+      "sqlalchemy": 66,
+      "pytest": 39,
+      "uuid": 25,
+      "__future__": 22,
+      "json": 22,
+      "asyncio": 21,
+      "pathlib": 21,
+      "fastapi": 17,
+      "alembic": 15,
+      "httpx": 15,
+      "structlog": 14,
+      "dataclasses": 14,
+      "collections": 12,
+      "os": 11,
+      "time": 11,
+      "pgvector": 9,
+      "typing": 9,
+      "pydantic": 9,
+      "conftest": 9,
+      "re": 8,
+      "redis": 7,
+      "jwt": 7,
+      "sys": 7,
+      "starlette": 6,
+      "datetime": 6,
+      "hashlib": 6,
+      "functools": 5,
+      "the": 5,
+      "subprocess": 5,
+      "bisect": 4,
+      "threading": 4,
+      "docx": 4,
+      "test_ingest_job": 4,
+      "contextlib": 3,
+      "enum": 3,
+      "celery": 3,
+      "logging": 2,
+      "ipaddress": 2,
+      "a": 2,
+      "urllib": 2,
+      "math": 2,
+      "pdfminer": 2,
+      "yaml": 2,
+      "that": 1,
+      "pydantic_settings": 1,
+      "hmac": 1,
+      "contextvars": 1,
+      "unicodedata": 1,
+      "sse_starlette": 1,
+      "base64": 1,
+      "cryptography": 1,
+      "fastembed": 1,
+      "argparse": 1,
+      "row": 1,
+      "there": 1,
+      "ast": 1,
+      "inspect": 1,
+      "decimal": 1,
+      "zipfile": 1,
+      "importlib": 1,
+      "shutil": 1,
+      "whatever": 1,
+      "socket": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 358,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/errors.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/errors.py",
+        "line": 41,
+        "token": "get_settings",
+        "text": "\"type\": f\"{get_settings().error_type_base_url}/docs/errors#{anchor}\","
+      },
+      {
+        "file": "backend/app/errors.py",
+        "line": 111,
+        "token": "RequestContext",
+        "text": "# ServerErrorMiddleware, which sits OUTSIDE RequestContextMiddleware"
+      },
+      {
+        "file": "backend/app/errors.py",
+        "line": 115,
+        "token": "request.state",
+        "text": "# its empty default — before this handler ever runs. `request.state`,"
+      },
+      {
+        "file": "backend/app/errors.py",
+        "line": 123,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", \"\") or request_id_var.get()"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 49,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 97,
+        "token": "settings",
+        "text": "def _redis(settings: Settings) -> aioredis.Redis:"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 108,
+        "token": "settings",
+        "text": "settings.redis_url,"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 215,
+        "token": "get_settings",
+        "text": "secret = get_settings().trusted_proxy_secret"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 229,
+        "token": "get_settings",
+        "text": "return any(address in network for network in get_settings().trusted_proxy_networks)"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 275,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 276,
+        "token": "settings",
+        "text": "if not settings.limits_enabled:"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 280,
+        "token": "settings",
+        "text": "window = settings.demo_login_window_seconds"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 288,
+        "token": "settings",
+        "text": "async with _redis(settings) as redis:"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 300,
+        "token": "settings",
+        "text": "if spent > settings.demo_login_limit:"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 302,
+        "token": "settings",
+        "text": "\"demo_login_rate_limited\", address=address, spent=spent, limit=settings.demo_login_limit"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 343,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 345,
+        "token": "settings",
+        "text": "if now - self.refreshed_at < max(settings.stream_slot_ttl_seconds / 4, 1):"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 350,
+        "token": "settings",
+        "text": "async with _redis(settings) as redis:"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 354,
+        "token": "settings",
+        "text": "pipe.expire(key, settings.stream_slot_ttl_seconds)"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 375,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 377,
+        "token": "settings",
+        "text": "async with _redis(settings) as redis:"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 407,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 408,
+        "token": "settings",
+        "text": "if not settings.limits_enabled:"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 414,
+        "token": "settings",
+        "text": "stale_before = now - settings.stream_slot_ttl_seconds"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 419,
+        "token": "settings",
+        "text": "async with _redis(settings) as redis:"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 430,
+        "token": "settings",
+        "text": "pipe.expire(key, settings.stream_slot_ttl_seconds)"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 435,
+        "token": "settings",
+        "text": "if org_open > settings.max_concurrent_streams_per_org:"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 437,
+        "token": "settings",
+        "text": "elif global_open > settings.max_concurrent_streams:"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 460,
+        "token": "settings",
+        "text": "def report_configuration(settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 472,
+        "token": "settings",
+        "text": "if not settings.limits_enabled:"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 475,
+        "token": "settings",
+        "text": "env=settings.env,"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 481,
+        "token": "settings",
+        "text": "env=settings.env,"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 482,
+        "token": "settings",
+        "text": "demo_login_limit=settings.demo_login_limit,"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 483,
+        "token": "settings",
+        "text": "demo_login_window_seconds=settings.demo_login_window_seconds,"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 484,
+        "token": "settings",
+        "text": "max_concurrent_streams=settings.max_concurrent_streams,"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 485,
+        "token": "settings",
+        "text": "max_concurrent_streams_per_org=settings.max_concurrent_streams_per_org,"
+      },
+      {
+        "file": "backend/app/limits.py",
+        "line": 486,
+        "token": "settings",
+        "text": "trusted_proxies=settings.trusted_proxies,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

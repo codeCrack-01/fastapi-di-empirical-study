@@ -1,0 +1,297 @@
+{
+  "full_name": "jm-sky/company-hub",
+  "commit_sha": "9cb8900c67af875adc9272810354c397966df359",
+  "catalog_baseline": "C1; C2; C4",
+  "aggregate": {
+    "depends_total": 9,
+    "security_total": 1,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 2
+  },
+  "depends_total": 9,
+  "coverage": {
+    "files_total": 67,
+    "files_production": 64,
+    "files_test": 3,
+    "pct_production": 0.9552
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 67,
+    "py_loc": 5924,
+    "import_table": {
+      "app": 69,
+      "typing": 37,
+      "logging": 25,
+      "sqlalchemy": 22,
+      "fastapi": 17,
+      "datetime": 17,
+      "httpx": 9,
+      "pydantic": 6,
+      "slowapi": 5,
+      "secrets": 4,
+      "re": 4,
+      "alembic": 3,
+      "asyncio": 2,
+      "os": 2,
+      "sys": 2,
+      "abc": 2,
+      "xml": 2,
+      "traceback": 1,
+      "pydantic_settings": 1,
+      "redis": 1,
+      "dataclasses": 1,
+      "enum": 1,
+      "functools": 1,
+      "bcrypt": 1,
+      "jwt": 1,
+      "cryptography": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 21,
+        "token": "settings",
+        "text": "# Set the database URL from our settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 22,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "app/config.py",
+        "line": 53,
+        "token": "settings",
+        "text": "# CORS settings"
+      },
+      {
+        "file": "app/config.py",
+        "line": 59,
+        "token": "settings",
+        "text": "# Admin user settings"
+      },
+      {
+        "file": "app/config.py",
+        "line": 90,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/exception_handlers.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/exception_handlers.py",
+        "line": 20,
+        "token": "settings",
+        "text": "allowed_origins = settings.cors_origins.split(\",\")"
+      },
+      {
+        "file": "app/health_details.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/health_details.py",
+        "line": 34,
+        "token": "settings",
+        "text": "expected = settings.health_details_token"
+      },
+      {
+        "file": "app/health_details.py",
+        "line": 54,
+        "token": "settings",
+        "text": "settings.redis_url,"
+      },
+      {
+        "file": "app/health_details.py",
+        "line": 65,
+        "token": "settings",
+        "text": "url = settings.frontend_url"
+      },
+      {
+        "file": "app/health_details.py",
+        "line": 83,
+        "token": "settings",
+        "text": "if settings.regon_api_key:"
+      },
+      {
+        "file": "app/health_details.py",
+        "line": 92,
+        "token": "settings",
+        "text": "if settings.iban_api_key or settings.ibanapi_com_key:"
+      },
+      {
+        "file": "app/health_details.py",
+        "line": 134,
+        "token": "settings",
+        "text": "\"version\": settings.app_version,"
+      },
+      {
+        "file": "app/health_details.py",
+        "line": 135,
+        "token": "settings",
+        "text": "\"environment\": settings.environment,"
+      },
+      {
+        "file": "app/health_details.py",
+        "line": 139,
+        "token": "settings",
+        "text": "\"regon_configured\": bool(settings.regon_api_key),"
+      },
+      {
+        "file": "app/health_details.py",
+        "line": 140,
+        "token": "settings",
+        "text": "\"iban_configured\": bool(settings.iban_api_key or settings.ibanapi_com_key),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 31,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "app/main.py",
+        "line": 33,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SlowAPIMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins.split(\",\"),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "allow_credentials=settings.cors_allow_credentials,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "allow_methods=settings.cors_allow_methods.split(\",\"),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "allow_headers=settings.cors_allow_headers.split(\",\") if settings.cors_allow_headers != \"*\" else [\"*\"],"
+      },
+      {
+        "file": "app/main.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "app.include_router(health_router, prefix=\"/api\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "api_router.include_router(companies.router, prefix=\"/companies\", tags=[\"companies\"])"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router, prefix=\"/auth\", tags=[\"auth\"])"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "api_router.include_router(config.router, prefix=\"/config\", tags=[\"config\"])"
+      },
+      {
+        "file": "app/api/v1/endpoints/config.py",
+        "line": 27,
+        "token": "get_config",
+        "text": "async def get_config():"
+      },
+      {
+        "file": "app/db/database.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/db/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url)"
+      },
+      {
+        "file": "app/db/seed.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from app.config import settings  # noqa: E402"
+      },
+      {
+        "file": "app/db/seed.py",
+        "line": 24,
+        "token": "settings",
+        "text": "admin_user = db.query(User).filter(User.email == settings.admin_email).first()"
+      },
+      {
+        "file": "app/db/seed.py",
+        "line": 30,
+        "token": "settings",
+        "text": "admin_password = settings.admin_password"
+      },
+      {
+        "file": "app/db/seed.py",
+        "line": 40,
+        "token": "settings",
+        "text": "email=settings.admin_email,"
+      },
+      {
+        "file": "app/db/seed.py",
+        "line": 41,
+        "token": "settings",
+        "text": "name=settings.admin_name,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

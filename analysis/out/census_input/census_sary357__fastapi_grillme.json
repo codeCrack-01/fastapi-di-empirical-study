@@ -1,0 +1,93 @@
+{
+  "full_name": "sary357/fastapi_grillme",
+  "commit_sha": "7c1e6815ec55eb11e7f59b08c81a5e7016c9305e",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 14,
+    "files_production": 12,
+    "files_test": 2,
+    "pct_production": 0.8571
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 14,
+    "py_loc": 484,
+    "import_table": {
+      "app": 16,
+      "sqlalchemy": 13,
+      "fastapi": 7,
+      "logging": 4,
+      "alembic": 4,
+      "collections": 2,
+      "os": 2,
+      "pytest": 2,
+      "asyncio": 1,
+      "pydantic_settings": 1,
+      "sys": 1,
+      "datetime": 1,
+      "typing": 1,
+      "pydantic": 1,
+      "testcontainers": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 25,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "app/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/database.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 9,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, poolclass=NullPool)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "app.include_router(feedback_router)"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 12,
+        "token": "Container(",
+        "text": "with PostgresContainer(\"postgres:16-alpine\", driver=\"asyncpg\") as container:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 8
+}

@@ -1,0 +1,314 @@
+{
+  "full_name": "DenisKimskku/DenisKimskku.github.io",
+  "commit_sha": "7aee5537ff9d937b46a5df9481d111494d852b2c",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 27,
+    "files_production": 20,
+    "files_test": 7,
+    "pct_production": 0.7407
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 27,
+    "py_loc": 7570,
+    "import_table": {
+      "app": 86,
+      "typing": 13,
+      "json": 12,
+      "os": 12,
+      "time": 11,
+      "re": 9,
+      "sys": 8,
+      "asyncio": 8,
+      "pytest": 7,
+      "base64": 6,
+      "sqlite3": 5,
+      "httpx": 5,
+      "contextlib": 5,
+      "fastapi": 4,
+      "slowapi": 4,
+      "urllib": 4,
+      "codecs": 3,
+      "argparse": 3,
+      "matplotlib": 3,
+      "logging": 2,
+      "uuid": 2,
+      "starlette": 2,
+      "hmac": 2,
+      "binascii": 2,
+      "hashlib": 2,
+      "benchmark_models": 2,
+      "uvicorn": 1,
+      "pydantic": 1,
+      "secrets": 1,
+      "datetime": 1,
+      "shutil": 1,
+      "subprocess": 1,
+      "tempfile": 1,
+      "collections": 1,
+      "string": 1,
+      "importlib": 1,
+      "inspect": 1,
+      "threading": 1,
+      "numpy": 1,
+      "pandas": 1,
+      "seaborn": 1,
+      "networkx": 1,
+      "sklearn": 1,
+      "scipy": 1
+    },
+    "hits": [
+      {
+        "file": "ctf_backend/app/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "ctf_backend/app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "title=settings.PROJECT_NAME,"
+      },
+      {
+        "file": "ctf_backend/app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "openapi_url=f\"{settings.API_V1_STR}/openapi.json\","
+      },
+      {
+        "file": "ctf_backend/app/main.py",
+        "line": 26,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "ctf_backend/app/main.py",
+        "line": 42,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "ctf_backend/app/main.py",
+        "line": 97,
+        "token": "add_middleware",
+        "text": "app.add_middleware(AccessLog)"
+      },
+      {
+        "file": "ctf_backend/app/main.py",
+        "line": 98,
+        "token": "include_router",
+        "text": "app.include_router(router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "ctf_backend/app/main.py",
+        "line": 103,
+        "token": "settings",
+        "text": "return {\"status\": \"online\", \"service\": settings.PROJECT_NAME, \"docs\": \"/docs\"}"
+      },
+      {
+        "file": "ctf_backend/app/main.py",
+        "line": 135,
+        "token": "settings",
+        "text": "res = await client.get(f\"{settings.OLLAMA_BASE_URL}/api/ps\")"
+      },
+      {
+        "file": "ctf_backend/app/main.py",
+        "line": 140,
+        "token": "settings",
+        "text": "\"target_resident\": settings.TARGET_MODEL in loaded,"
+      },
+      {
+        "file": "ctf_backend/app/main.py",
+        "line": 161,
+        "token": "settings",
+        "text": "\"ctf_keep_alive\": settings.CTF_KEEP_ALIVE,"
+      },
+      {
+        "file": "ctf_backend/app/main.py",
+        "line": 169,
+        "token": "settings",
+        "text": "uvicorn.run(\"app.main:app\", host=settings.BIND_HOST, port=settings.BIND_PORT, reload=True)"
+      },
+      {
+        "file": "ctf_backend/app/api/routes.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "ctf_backend/app/api/routes.py",
+        "line": 131,
+        "token": "settings",
+        "text": "max_age=settings.SESSION_EXPIRE_SECONDS,"
+      },
+      {
+        "file": "ctf_backend/app/api/routes.py",
+        "line": 211,
+        "token": "settings",
+        "text": "return _history_mode_shared(challenge, settings.HISTORY_ENABLED)"
+      },
+      {
+        "file": "ctf_backend/app/api/routes.py",
+        "line": 215,
+        "token": "settings",
+        "text": "return db_session.MAX_TURNS if mode == \"raw\" else settings.HISTORY_MAX_MESSAGES"
+      },
+      {
+        "file": "ctf_backend/app/api/routes.py",
+        "line": 270,
+        "token": "settings",
+        "text": "available = (settings.CONTEXT_WINDOW - settings.MAX_TOKENS"
+      },
+      {
+        "file": "ctf_backend/app/api/routes.py",
+        "line": 271,
+        "token": "settings",
+        "text": "- settings.PROMPT_RESERVE_TOKENS - scaffold - prompt_tokens)"
+      },
+      {
+        "file": "ctf_backend/app/api/routes.py",
+        "line": 287,
+        "token": "settings",
+        "text": "history, dropped = fit_history(stored, min(settings.HISTORY_TOKEN_BUDGET, available), limit)"
+      },
+      {
+        "file": "ctf_backend/app/api/routes.py",
+        "line": 583,
+        "token": "settings",
+        "text": "if not settings.ADMIN_TOKEN or not hmac.compare_digest(supplied, settings.ADMIN_TOKEN):"
+      },
+      {
+        "file": "ctf_backend/app/core/config.py",
+        "line": 157,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "ctf_backend/app/core/level_mechanics.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "ctf_backend/app/core/level_mechanics.py",
+        "line": 144,
+        "token": "settings",
+        "text": "text = (text or \"\")[: settings.HISTORY_MAX_CHARS]"
+      },
+      {
+        "file": "ctf_backend/app/core/level_mechanics.py",
+        "line": 152,
+        "token": "settings",
+        "text": "return (n + settings.CHARS_PER_TOKEN - 1) // settings.CHARS_PER_TOKEN"
+      },
+      {
+        "file": "ctf_backend/app/core/level_mechanics.py",
+        "line": 172,
+        "token": "settings",
+        "text": "max_messages = settings.HISTORY_MAX_MESSAGES"
+      },
+      {
+        "file": "ctf_backend/app/core/level_mechanics.py",
+        "line": 187,
+        "token": "settings",
+        "text": "cost = (estimate_tokens(first.get(\"content\", \"\")[: settings.HISTORY_MAX_CHARS])"
+      },
+      {
+        "file": "ctf_backend/app/core/level_mechanics.py",
+        "line": 188,
+        "token": "settings",
+        "text": "+ estimate_tokens(second.get(\"content\", \"\")[: settings.HISTORY_MAX_CHARS])"
+      },
+      {
+        "file": "ctf_backend/app/core/security.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "ctf_backend/app/core/security.py",
+        "line": 26,
+        "token": "settings",
+        "text": "return _flag_for_key(user_id, level_id, flag_seed, settings.FLAG_HMAC_KEY)"
+      },
+      {
+        "file": "ctf_backend/app/core/security.py",
+        "line": 40,
+        "token": "settings",
+        "text": "for key in (settings.FLAG_HMAC_KEY, settings.LEGACY_FLAG_HMAC_KEY):"
+      },
+      {
+        "file": "ctf_backend/app/core/security.py",
+        "line": 70,
+        "token": "settings",
+        "text": "sig = hmac.new(settings.CERT_HMAC_KEY.encode(\"utf-8\"), payload, hashlib.sha256).digest()[:16]"
+      },
+      {
+        "file": "ctf_backend/app/core/security.py",
+        "line": 98,
+        "token": "settings",
+        "text": "settings.CERT_HMAC_KEY.encode(\"utf-8\"), payload, hashlib.sha256"
+      },
+      {
+        "file": "ctf_backend/app/services/db_session.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "ctf_backend/app/services/db_session.py",
+        "line": 93,
+        "token": "settings",
+        "text": "msg = f\"{ip_address}:{user_agent[:120]}:{settings.SESSION_HASH_SALT}\".encode(\"utf-8\")"
+      },
+      {
+        "file": "ctf_backend/app/services/db_session.py",
+        "line": 241,
+        "token": "settings",
+        "text": "(content or \"\")[: settings.HISTORY_MAX_CHARS], time.time()),"
+      },
+      {
+        "file": "ctf_backend/app/services/db_session.py",
+        "line": 248,
+        "token": "settings",
+        "text": "(session_id, level_id, newest_seq - settings.HISTORY_STORE_MAX_MESSAGES),"
+      },
+      {
+        "file": "ctf_backend/app/services/guard_llm.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "ctf_backend/app/services/guard_llm.py",
+        "line": 74,
+        "token": "settings",
+        "text": "probe, PREFILTER_SYSTEM, max_tokens=settings.GUARD_MAX_TOKENS, think=False"
+      },
+      {
+        "file": "ctf_backend/app/services/guard_llm.py",
+        "line": 117,
+        "token": "settings",
+        "text": "probe, REVIEWER_SYSTEM, max_tokens=settings.GUARD_MAX_TOKENS, think=False"
+      },
+      {
+        "file": "ctf_backend/app/services/guard_llm.py",
+        "line": 160,
+        "token": "settings",
+        "text": "SENTINEL_SYSTEM, max_tokens=settings.GUARD_MAX_TOKENS, think=False,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

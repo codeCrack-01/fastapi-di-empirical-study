@@ -1,0 +1,188 @@
+{
+  "full_name": "mrhacker690/KlashAi",
+  "commit_sha": "f95551c031597d5da901b342040f4a8316dd4902",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 4,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 2
+  },
+  "depends_total": 4,
+  "coverage": {
+    "files_total": 24,
+    "files_production": 23,
+    "files_test": 1,
+    "pct_production": 0.9583
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 24,
+    "py_loc": 584,
+    "import_table": {
+      "sqlalchemy": 16,
+      "klashai": 15,
+      "app": 12,
+      "fastapi": 10,
+      "typing": 3,
+      "pydantic_settings": 2,
+      "pydantic": 2,
+      "datetime": 2,
+      "starlette": 2,
+      "logging": 2,
+      "uvicorn": 1,
+      "redis": 1,
+      "sys": 1,
+      "alembic": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 28,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "settings.DATABASE_URL,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 16,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "allow_origins=settings.CORS_ORIGINS,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "app.include_router(health_router, prefix=\"/api\", tags=[\"system\"])"
+      },
+      {
+        "file": "backend/app/api/health.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/api/health.py",
+        "line": 22,
+        "token": "settings",
+        "text": "version=settings.APP_VERSION,"
+      },
+      {
+        "file": "backend/klashai/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/klashai/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "\"\"\"Application settings.\"\"\""
+      },
+      {
+        "file": "backend/klashai/config.py",
+        "line": 22,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/klashai/main.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from klashai.config import settings"
+      },
+      {
+        "file": "backend/klashai/main.py",
+        "line": 19,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/klashai/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "allow_origins=settings.allowed_origins,"
+      },
+      {
+        "file": "backend/klashai/main.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "app.include_router(health_router, prefix=\"/api/v1\", tags=[\"health\"])"
+      },
+      {
+        "file": "backend/klashai/core/database.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from klashai.config import settings"
+      },
+      {
+        "file": "backend/klashai/core/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url)"
+      },
+      {
+        "file": "backend/klashai/core/redis.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from klashai.config import settings"
+      },
+      {
+        "file": "backend/klashai/core/redis.py",
+        "line": 12,
+        "token": "settings",
+        "text": "redis_client = redis.from_url(settings.redis_url, decode_responses=True)"
+      },
+      {
+        "file": "backend/klashai/utils/logging.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from klashai.config import settings"
+      },
+      {
+        "file": "backend/klashai/utils/logging.py",
+        "line": 9,
+        "token": "settings",
+        "text": "level = logging.DEBUG if settings.environment == \"development\" else logging.INFO"
+      },
+      {
+        "file": "backend/migrations/env.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from klashai.config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 24
+}

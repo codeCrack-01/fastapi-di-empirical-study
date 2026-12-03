@@ -1,0 +1,306 @@
+{
+  "full_name": "gowrishacv/azure-ai-agent-poc",
+  "commit_sha": "adb7a7a3d33b7c61f5213416f01d11d0c856c256",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 2,
+    "security_total": 0,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 0
+  },
+  "depends_total": 2,
+  "coverage": {
+    "files_total": 31,
+    "files_production": 18,
+    "files_test": 13,
+    "pct_production": 0.5806
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 31,
+    "py_loc": 3072,
+    "import_table": {
+      "app": 35,
+      "pathlib": 12,
+      "typing": 9,
+      "fastapi": 7,
+      "pydantic": 6,
+      "datetime": 6,
+      "json": 6,
+      "pytest": 6,
+      "azure.search": 5,
+      "os": 5,
+      "re": 4,
+      "azure.identity": 4,
+      "openai": 4,
+      "hashlib": 4,
+      "dataclasses": 3,
+      "azure.core": 3,
+      "time": 3,
+      "types": 3,
+      "scripts": 3,
+      "logging": 2,
+      "functools": 2,
+      "jwt": 2,
+      "collections": 2,
+      "argparse": 2,
+      "__future__": 2,
+      "subprocess": 2,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "uuid": 1,
+      "azure.monitor": 1,
+      "asyncio": 1,
+      "sys": 1,
+      "starlette": 1,
+      "unittest": 1,
+      "httpx": 1,
+      "stat": 1
+    },
+    "hits": [
+      {
+        "file": "app/agent.py",
+        "line": 35,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, credential: TokenCredential) -> None:"
+      },
+      {
+        "file": "app/agent.py",
+        "line": 36,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "app/agent.py",
+        "line": 38,
+        "token": "settings",
+        "text": "settings.azure_ai_endpoint,"
+      },
+      {
+        "file": "app/agent.py",
+        "line": 42,
+        "token": "settings",
+        "text": "endpoint=settings.azure_search_endpoint,"
+      },
+      {
+        "file": "app/agent.py",
+        "line": 43,
+        "token": "settings",
+        "text": "index_name=settings.azure_search_index,"
+      },
+      {
+        "file": "app/agent.py",
+        "line": 65,
+        "token": "settings",
+        "text": "model=self.settings.azure_openai_embedding_deployment,"
+      },
+      {
+        "file": "app/agent.py",
+        "line": 67,
+        "token": "settings",
+        "text": "dimensions=self.settings.embedding_dimensions,"
+      },
+      {
+        "file": "app/agent.py",
+        "line": 71,
+        "token": "settings",
+        "text": "k_nearest_neighbors=self.settings.max_search_results,"
+      },
+      {
+        "file": "app/agent.py",
+        "line": 79,
+        "token": "settings",
+        "text": "top=self.settings.max_search_results,"
+      },
+      {
+        "file": "app/agent.py",
+        "line": 123,
+        "token": "settings",
+        "text": "model=self.settings.azure_openai_chat_deployment,"
+      },
+      {
+        "file": "app/agent.py",
+        "line": 132,
+        "token": "settings",
+        "text": "model=self.settings.azure_openai_chat_deployment,"
+      },
+      {
+        "file": "app/agent.py",
+        "line": 152,
+        "token": "settings",
+        "text": "model=self.settings.azure_openai_chat_deployment,"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 95,
+        "token": "settings",
+        "text": "async def authorize(request: Request, settings: Settings) -> Principal:"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 96,
+        "token": "settings",
+        "text": "if not settings.require_auth:"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 97,
+        "token": "request.state",
+        "text": "request.state.principal = ANONYMOUS_PRINCIPAL"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 99,
+        "token": "settings",
+        "text": "if not settings.auth_tenant_id or not settings.auth_audience:"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 106,
+        "token": "settings",
+        "text": "key = _jwk_client(settings.auth_tenant_id).get_signing_key_from_jwt(token)"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 111,
+        "token": "settings",
+        "text": "audience=settings.auth_audience,"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 112,
+        "token": "settings",
+        "text": "issuer=f\"https://login.microsoftonline.com/{settings.auth_tenant_id}/v2.0\","
+      },
+      {
+        "file": "app/auth.py",
+        "line": 127,
+        "token": "settings",
+        "text": "if settings.auth_required_role and settings.auth_required_role not in roles:"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 132,
+        "token": "settings",
+        "text": "if settings.auth_required_scope and settings.auth_required_scope not in scopes:"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 141,
+        "token": "settings",
+        "text": "tenant_id=str(claims.get(\"tid\", settings.auth_tenant_id)),"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 147,
+        "token": "request.state",
+        "text": "request.state.principal = principal"
+      },
+      {
+        "file": "app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 37,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "credential = DefaultAzureCredential(managed_identity_client_id=settings.azure_client_id)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 35,
+        "token": "app.state",
+        "text": "agent_factory = getattr(app.state, \"agent_factory\", AgentService)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "app.state",
+        "text": "app.state.agent = agent_factory(settings, credential)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 38,
+        "token": "app.state",
+        "text": "await app.state.agent.close()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 58,
+        "token": "settings",
+        "text": "if settings.cors_origins:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 59,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 69,
+        "token": "settings",
+        "text": "return await authorize(request, settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 75,
+        "token": "request.state",
+        "text": "request.state.correlation_id = ("
+      },
+      {
+        "file": "app/main.py",
+        "line": 79,
+        "token": "request.state",
+        "text": "response.headers[\"X-Correlation-ID\"] = request.state.correlation_id"
+      },
+      {
+        "file": "app/main.py",
+        "line": 102,
+        "token": "settings",
+        "text": "auth_enabled=settings.require_auth,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 103,
+        "token": "settings",
+        "text": "tenant_id=settings.auth_tenant_id if settings.require_auth else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 104,
+        "token": "settings",
+        "text": "client_id=settings.ui_client_id if settings.require_auth else None,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,351 @@
+{
+  "full_name": "olimpiada-ai-ro/ro-oai-evaluator",
+  "commit_sha": "2c9429956e823867996b4b08a4ea1f1b6d4d2f85",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 107,
+    "files_production": 59,
+    "files_test": 48,
+    "pct_production": 0.5514
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 107,
+    "py_loc": 32950,
+    "import_table": {
+      "app": 181,
+      "os": 73,
+      "pytest": 42,
+      "json": 40,
+      "pandas": 40,
+      "typing": 28,
+      "fastapi": 27,
+      "sklearn": 26,
+      "zipfile": 22,
+      "hypothesis": 21,
+      "tempfile": 20,
+      "glob": 19,
+      "io": 18,
+      "unittest": 18,
+      "numpy": 17,
+      "pathlib": 15,
+      "time": 15,
+      "sys": 15,
+      "shutil": 15,
+      "pydantic": 13,
+      "logging": 11,
+      "datetime": 9,
+      "asyncio": 9,
+      "__future__": 8,
+      "subprocess": 8,
+      "re": 6,
+      "urllib": 6,
+      "traceback": 5,
+      "types": 5,
+      "enum": 5,
+      "hashlib": 4,
+      "uuid": 4,
+      "psutil": 3,
+      "ctypes": 3,
+      "scipy": 3,
+      "builtins": 3,
+      "socket": 3,
+      "aiohttp": 3,
+      "pytest_asyncio": 3,
+      "torch": 3,
+      "contextlib": 2,
+      "contextvars": 2,
+      "collections": 2,
+      "yaml": 2,
+      "ast": 2,
+      "math": 2,
+      "threading": 2,
+      "PIL": 2,
+      "errno": 2,
+      "stat": 2,
+      "botocore": 2,
+      "the": 2,
+      "aio_pika": 2,
+      "random": 2,
+      "concurrent": 2,
+      "safetensors": 2,
+      "pydantic_settings": 1,
+      "aiofiles": 1,
+      "signal": 1,
+      "numbers": 1,
+      "itertools": 1,
+      "cv2": 1,
+      "inspect": 1,
+      "resource": 1,
+      "base64": 1,
+      "site": 1,
+      "struct": 1,
+      "aioboto3": 1,
+      "abc": 1,
+      "ipaddress": 1,
+      "email": 1,
+      "csv": 1,
+      "example_zip_evaluator_comprehensive": 1,
+      "example_ground_truth_csv_csv": 1,
+      "example_ground_truth_csv_zip": 1,
+      "example_ground_truth_zip_csv": 1,
+      "example_ground_truth_zip_zip": 1,
+      "argparse": 1,
+      "string": 1,
+      "transformers": 1,
+      "pickle": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "cache_dir=settings.CACHE_DIR,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "max_size_gb=settings.CACHE_MAX_SIZE_GB,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "ttl_hours=settings.CACHE_TTL_HOURS,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "if settings.is_production:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 79,
+        "token": "settings",
+        "text": "title=settings.PROJECT_NAME,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 80,
+        "token": "settings",
+        "text": "description=settings.PROJECT_DESCRIPTION,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 81,
+        "token": "settings",
+        "text": "version=settings.VERSION,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 83,
+        "token": "settings",
+        "text": "None if settings.is_production else f\"{settings.API_V1_STR}/openapi.json\""
+      },
+      {
+        "file": "app/main.py",
+        "line": 85,
+        "token": "settings",
+        "text": "docs_url=None if settings.is_production else \"/docs\","
+      },
+      {
+        "file": "app/main.py",
+        "line": 86,
+        "token": "settings",
+        "text": "redoc_url=None if settings.is_production else \"/redoc\","
+      },
+      {
+        "file": "app/main.py",
+        "line": 94,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "app/api/v1/api.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "api_router.include_router(health.router, prefix=\"/health\", tags=[\"health\"])"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 318,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 319,
+        "token": "settings",
+        "text": "\"\"\"Get settings based on environment\"\"\""
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 330,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/core/health.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/health.py",
+        "line": 89,
+        "token": "settings",
+        "text": "\"version\": settings.VERSION,"
+      },
+      {
+        "file": "app/core/health.py",
+        "line": 107,
+        "token": "settings",
+        "text": "cache_dir = Path(settings.CACHE_DIR)"
+      },
+      {
+        "file": "app/core/health.py",
+        "line": 190,
+        "token": "settings",
+        "text": "cache_dir = Path(settings.CACHE_DIR)"
+      },
+      {
+        "file": "app/core/health.py",
+        "line": 227,
+        "token": "settings",
+        "text": "cache_dir = Path(settings.CACHE_DIR)"
+      },
+      {
+        "file": "app/core/health.py",
+        "line": 341,
+        "token": "settings",
+        "text": "cache_dir = Path(settings.CACHE_DIR)"
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 252,
+        "token": "settings",
+        "text": "use_json = settings.ENVIRONMENT == \"production\""
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 277,
+        "token": "settings",
+        "text": "\"level\": settings.LOG_LEVEL,"
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 285,
+        "token": "settings",
+        "text": "\"level\": settings.LOG_LEVEL,"
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 295,
+        "token": "settings",
+        "text": "\"level\": \"INFO\" if settings.ENABLE_REQUEST_LOGGING else \"WARNING\","
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 301,
+        "token": "settings",
+        "text": "\"level\": settings.LOG_LEVEL,"
+      },
+      {
+        "file": "app/core/middleware.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/middleware.py",
+        "line": 14,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/core/middleware.py",
+        "line": 16,
+        "token": "settings",
+        "text": "allow_origins=settings.BACKEND_CORS_ORIGINS,"
+      },
+      {
+        "file": "app/core/middleware.py",
+        "line": 23,
+        "token": "settings",
+        "text": "if settings.ENVIRONMENT == \"production\":"
+      },
+      {
+        "file": "app/core/middleware.py",
+        "line": 24,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.TRUSTED_HOSTS)"
+      },
+      {
+        "file": "app/core/rabbitmq_config.py",
+        "line": 82,
+        "token": "settings",
+        "text": "default_factory=RabbitMQConnectionConfig, description=\"Connection settings\""
+      },
+      {
+        "file": "app/core/rabbitmq_config.py",
+        "line": 85,
+        "token": "settings",
+        "text": "default_factory=RabbitMQExchangeConfig, description=\"Exchange settings\""
+      },
+      {
+        "file": "app/core/rabbitmq_config.py",
+        "line": 87,
+        "token": "settings",
+        "text": "queues: RabbitMQQueuesConfig = Field(..., description=\"Queue settings\")"
+      },
+      {
+        "file": "app/core/rabbitmq_config.py",
+        "line": 89,
+        "token": "settings",
+        "text": "default_factory=RabbitMQConsumerConfig, description=\"Consumer settings\""
+      },
+      {
+        "file": "app/evaluator/engines/custom_evaluator.py",
+        "line": 95,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/evaluator/engines/custom_evaluator.py",
+        "line": 288,
+        "token": "settings",
+        "text": "else float(settings.REQUEST_TIMEOUT_SECONDS)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

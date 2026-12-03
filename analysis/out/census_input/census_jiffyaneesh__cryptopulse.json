@@ -1,0 +1,302 @@
+{
+  "full_name": "jiffyaneesh/cryptopulse",
+  "commit_sha": "2d5178c8aacfeed15abad17cfbc10df2160d7dbd",
+  "catalog_baseline": "C1; C2",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 1,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 26,
+    "files_production": 21,
+    "files_test": 5,
+    "pct_production": 0.8077
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 26,
+    "py_loc": 3695,
+    "import_table": {
+      "app": 39,
+      "__future__": 17,
+      "logging": 13,
+      "fastapi": 11,
+      "slowapi": 8,
+      "asyncio": 7,
+      "datetime": 7,
+      "typing": 6,
+      "pydantic": 4,
+      "pytest": 4,
+      "pathlib": 3,
+      "starlette": 3,
+      "math": 3,
+      "httpx": 2,
+      "collections": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "secrets": 1,
+      "aiosqlite": 1,
+      "asyncpg": 1,
+      "dataclasses": 1,
+      "tenacity": 1,
+      "river": 1,
+      "abc": 1,
+      "argparse": 1,
+      "csv": 1,
+      "json": 1,
+      "statistics": 1,
+      "sys": 1,
+      "time": 1,
+      "random": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "All settings are loaded from environment variables or a .env file via"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "pydantic-settings. This centralises every tuneable value in one place,"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "- Define typed, validated settings fields."
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "- Expose a cached singleton `get_settings()` for use across the app."
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 17,
+        "token": "app.state",
+        "text": "app.state, not this module — see api/config_api.py)."
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 29,
+        "token": "settings",
+        "text": "Application settings loaded from environment variables or .env file."
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 147,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 149,
+        "token": "settings",
+        "text": "Return the cached application settings singleton."
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 152,
+        "token": "get_settings",
+        "text": "In tests, call get_settings.cache_clear() to reset between test cases."
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 155,
+        "token": "settings",
+        "text": "Settings: The validated, populated settings object."
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 11,
+        "token": "app.state",
+        "text": "4. Stores shared state in app.state for dependency injection."
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 50,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 162,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 175,
+        "token": "settings",
+        "text": "model_type=settings.model_type,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 176,
+        "token": "settings",
+        "text": "threshold=settings.default_threshold,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 199,
+        "token": "app.state",
+        "text": "# ── Store shared state for dependency injection via app.state ────────────"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 200,
+        "token": "app.state",
+        "text": "app.state.db = db_manager"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 201,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 202,
+        "token": "app.state",
+        "text": "app.state.scorer_registry = scorer_registry"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 203,
+        "token": "app.state",
+        "text": "app.state.scoring_worker = scoring_worker"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 204,
+        "token": "app.state",
+        "text": "app.state.ws_manager = manager"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 209,
+        "token": "settings",
+        "text": "\"model\": settings.model_type,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 210,
+        "token": "settings",
+        "text": "\"coins\": len(settings.coins_to_track),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 211,
+        "token": "settings",
+        "text": "\"threshold\": settings.default_threshold,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 255,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 269,
+        "token": "app.state",
+        "text": "# Attaches the limiter instance to app.state so SlowAPIMiddleware can find"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 271,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 273,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SlowAPIMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 278,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 283,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 285,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 294,
+        "token": "include_router",
+        "text": "app.include_router(ws_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 295,
+        "token": "include_router",
+        "text": "app.include_router(history.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 296,
+        "token": "include_router",
+        "text": "app.include_router(stats.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 297,
+        "token": "include_router",
+        "text": "app.include_router(config_api.router)"
+      },
+      {
+        "file": "backend/app/api/config_api.py",
+        "line": 18,
+        "token": "app.state",
+        "text": "- Runtime coin/threshold state is stored in app.state, NOT in the lru_cache"
+      },
+      {
+        "file": "backend/app/api/config_api.py",
+        "line": 106,
+        "token": "app.state",
+        "text": "The tracked coin list is stored in app.state.runtime_coins (a plain list)"
+      },
+      {
+        "file": "backend/app/api/config_api.py",
+        "line": 111,
+        "token": "app.state",
+        "text": "request: FastAPI Request — used to access app.state."
+      },
+      {
+        "file": "backend/app/api/config_api.py",
+        "line": 121,
+        "token": "app.state",
+        "text": "scorer_registry = request.app.state.scorer_registry"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

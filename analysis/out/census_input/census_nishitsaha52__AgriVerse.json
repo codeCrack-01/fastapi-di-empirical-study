@@ -1,0 +1,318 @@
+{
+  "full_name": "nishitsaha52/AgriVerse",
+  "commit_sha": "14e590c41bc85175a7d01a8f27f2783660672ba5",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 71,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 71,
+  "coverage": {
+    "files_total": 45,
+    "files_production": 35,
+    "files_test": 10,
+    "pct_production": 0.7778
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 45,
+    "py_loc": 6882,
+    "import_table": {
+      "agriverse": 157,
+      "sqlalchemy": 36,
+      "fastapi": 25,
+      "uuid": 23,
+      "typing": 19,
+      "datetime": 17,
+      "opentelemetry": 9,
+      "pytest": 9,
+      "collections": 7,
+      "decimal": 7,
+      "redis": 5,
+      "pydantic": 4,
+      "arq": 4,
+      "io": 4,
+      "types": 4,
+      "unittest": 4,
+      "tests": 4,
+      "contextlib": 3,
+      "re": 3,
+      "PIL": 3,
+      "json": 3,
+      "httpx": 3,
+      "asyncio": 2,
+      "logging": 2,
+      "hashlib": 2,
+      "secrets": 2,
+      "dataclasses": 2,
+      "urllib": 2,
+      "alembic": 2,
+      "argparse": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "structlog": 1,
+      "starlette": 1,
+      "pgvector": 1,
+      "jwt": 1,
+      "phonenumbers": 1,
+      "pwdlib": 1,
+      "warnings": 1,
+      "authlib": 1,
+      "base64": 1,
+      "openai": 1,
+      "voyageai": 1,
+      "aioboto3": 1,
+      "botocore": 1,
+      "pathlib": 1,
+      "os": 1,
+      "asyncpg": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/agriverse/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "apps/api/agriverse/config.py",
+        "line": 94,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "apps/api/agriverse/db.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from agriverse.config import get_settings"
+      },
+      {
+        "file": "apps/api/agriverse/db.py",
+        "line": 34,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/agriverse/db.py",
+        "line": 36,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "apps/api/agriverse/main.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "from agriverse.config import get_settings"
+      },
+      {
+        "file": "apps/api/agriverse/main.py",
+        "line": 35,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/agriverse/main.py",
+        "line": 50,
+        "token": "app.state",
+        "text": "app.state.queue = None"
+      },
+      {
+        "file": "apps/api/agriverse/main.py",
+        "line": 51,
+        "token": "app.state",
+        "text": "app.state.storage_ready = False"
+      },
+      {
+        "file": "apps/api/agriverse/main.py",
+        "line": 54,
+        "token": "app.state",
+        "text": "app.state.storage_ready = True"
+      },
+      {
+        "file": "apps/api/agriverse/main.py",
+        "line": 58,
+        "token": "app.state",
+        "text": "app.state.queue = await create_pool(RedisSettings.from_dsn(settings.redis_url))"
+      },
+      {
+        "file": "apps/api/agriverse/main.py",
+        "line": 62,
+        "token": "app.state",
+        "text": "if app.state.queue is not None:"
+      },
+      {
+        "file": "apps/api/agriverse/main.py",
+        "line": 63,
+        "token": "app.state",
+        "text": "await app.state.queue.aclose()"
+      },
+      {
+        "file": "apps/api/agriverse/main.py",
+        "line": 71,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "apps/api/agriverse/main.py",
+        "line": 75,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.app_env != \"production\" else None,"
+      },
+      {
+        "file": "apps/api/agriverse/main.py",
+        "line": 78,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/agriverse/main.py",
+        "line": 80,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "apps/api/agriverse/main.py",
+        "line": 85,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/agriverse/main.py",
+        "line": 87,
+        "token": "settings",
+        "text": "secret_key=settings.oauth_session_secret.get_secret_value(),"
+      },
+      {
+        "file": "apps/api/agriverse/main.py",
+        "line": 89,
+        "token": "settings",
+        "text": "https_only=settings.app_env == \"production\","
+      },
+      {
+        "file": "apps/api/agriverse/main.py",
+        "line": 107,
+        "token": "settings",
+        "text": "if settings.app_env == \"production\":"
+      },
+      {
+        "file": "apps/api/agriverse/main.py",
+        "line": 160,
+        "token": "app.state",
+        "text": "database_ready and request.app.state.queue is not None and request.app.state.storage_ready"
+      },
+      {
+        "file": "apps/api/agriverse/main.py",
+        "line": 167,
+        "token": "app.state",
+        "text": "\"queue\": request.app.state.queue is not None,"
+      },
+      {
+        "file": "apps/api/agriverse/main.py",
+        "line": 168,
+        "token": "app.state",
+        "text": "\"storage\": request.app.state.storage_ready,"
+      },
+      {
+        "file": "apps/api/agriverse/main.py",
+        "line": 184,
+        "token": "include_router",
+        "text": "app.include_router(router, prefix=settings.api_v1_prefix)"
+      },
+      {
+        "file": "apps/api/agriverse/models.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "from agriverse.config import get_settings"
+      },
+      {
+        "file": "apps/api/agriverse/models.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/agriverse/models.py",
+        "line": 242,
+        "token": "settings",
+        "text": "Vector(settings.vector_dimension), nullable=False"
+      },
+      {
+        "file": "apps/api/agriverse/models.py",
+        "line": 336,
+        "token": "settings",
+        "text": "Vector(settings.vector_dimension), nullable=False"
+      },
+      {
+        "file": "apps/api/agriverse/observability.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from agriverse.config import get_settings"
+      },
+      {
+        "file": "apps/api/agriverse/observability.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/agriverse/observability.py",
+        "line": 21,
+        "token": "settings",
+        "text": "if _configured or not settings.otel_exporter_otlp_endpoint:"
+      },
+      {
+        "file": "apps/api/agriverse/observability.py",
+        "line": 23,
+        "token": "settings",
+        "text": "provider = TracerProvider(resource=Resource.create({SERVICE_NAME: settings.otel_service_name}))"
+      },
+      {
+        "file": "apps/api/agriverse/observability.py",
+        "line": 24,
+        "token": "settings",
+        "text": "endpoint = settings.otel_exporter_otlp_endpoint.rstrip(\"/\")"
+      },
+      {
+        "file": "apps/api/agriverse/security.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from agriverse.config import get_settings"
+      },
+      {
+        "file": "apps/api/agriverse/security.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/agriverse/security.py",
+        "line": 75,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.jwt_secret.get_secret_value(), algorithm=\"HS256\")"
+      },
+      {
+        "file": "apps/api/agriverse/security.py",
+        "line": 81,
+        "token": "settings",
+        "text": "expires_at = datetime.now(UTC) + timedelta(minutes=settings.access_token_minutes)"
+      },
+      {
+        "file": "apps/api/agriverse/security.py",
+        "line": 102,
+        "token": "settings",
+        "text": "days = settings.staff_refresh_days if is_staff else settings.farmer_refresh_days"
+      },
+      {
+        "file": "apps/api/agriverse/security.py",
+        "line": 120,
+        "token": "settings",
+        "text": "settings.jwt_secret.get_secret_value(),"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

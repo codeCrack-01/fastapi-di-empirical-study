@@ -1,0 +1,315 @@
+{
+  "full_name": "liam-ng/mcp-approval-gate",
+  "commit_sha": "ef7df927d3a6b1d0646b3d194f0189478ffd40ff",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 8,
+    "security_total": 0,
+    "annotated_depends_total": 8,
+    "yield_dep_total": 0
+  },
+  "depends_total": 8,
+  "coverage": {
+    "files_total": 66,
+    "files_production": 47,
+    "files_test": 19,
+    "pct_production": 0.7121
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 66,
+    "py_loc": 8156,
+    "import_table": {
+      "app": 156,
+      "__future__": 53,
+      "fastapi": 25,
+      "typing": 18,
+      "pytest": 15,
+      "botocore": 13,
+      "logging": 9,
+      "datetime": 9,
+      "time": 8,
+      "json": 7,
+      "httpx": 7,
+      "anyio": 7,
+      "tests": 7,
+      "os": 6,
+      "pydantic": 6,
+      "dataclasses": 6,
+      "base64": 6,
+      "starlette": 5,
+      "mcp": 5,
+      "asyncio": 4,
+      "authlib": 4,
+      "ulid": 4,
+      "sys": 4,
+      "pathlib": 3,
+      "hashlib": 3,
+      "boto3": 3,
+      "secrets": 3,
+      "pydantic_settings": 2,
+      "re": 2,
+      "itsdangerous": 2,
+      "functools": 2,
+      "respx": 2,
+      "contextlib": 1,
+      "local": 1,
+      "collections": 1,
+      "fnmatch": 1,
+      "threading": 1,
+      "PENDING_APPROVAL": 1,
+      "abc": 1,
+      "importlib": 1,
+      "random": 1,
+      "signal": 1,
+      "types": 1,
+      "uuid": 1,
+      "urllib": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.settings import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings = get_settings()  # crashes at boot on invalid env"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "run_expiry_loop(get_repository(), settings.approval_ttl_hours)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "app.include_router(agent_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "human_auth.install(app, settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "app.include_router(tickets_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(aws_meta_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(aws_discovery_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 68,
+        "token": "include_router",
+        "text": "app.include_router(approval_link_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 96,
+        "token": "get_settings",
+        "text": "_settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 98,
+        "token": "settings",
+        "text": "if _settings.mcp_enabled:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 110,
+        "token": "settings",
+        "text": "_mcp_app = build_mcp_app(_settings)"
+      },
+      {
+        "file": "backend/app/settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings, validated at import time."
+      },
+      {
+        "file": "backend/app/settings.py",
+        "line": 6,
+        "token": "settings",
+        "text": "settings are intentionally independent so swapping the human IdP (e.g. IAM"
+      },
+      {
+        "file": "backend/app/settings.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/settings.py",
+        "line": 168,
+        "token": "settings",
+        "text": "_settings: Settings | None = None"
+      },
+      {
+        "file": "backend/app/settings.py",
+        "line": 171,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/settings.py",
+        "line": 172,
+        "token": "settings",
+        "text": "global _settings"
+      },
+      {
+        "file": "backend/app/settings.py",
+        "line": 173,
+        "token": "settings",
+        "text": "if _settings is None:"
+      },
+      {
+        "file": "backend/app/settings.py",
+        "line": 174,
+        "token": "settings",
+        "text": "_settings = Settings()  # type: ignore[call-arg]"
+      },
+      {
+        "file": "backend/app/settings.py",
+        "line": 175,
+        "token": "settings",
+        "text": "return _settings"
+      },
+      {
+        "file": "backend/app/api/approval_link_actions.py",
+        "line": 35,
+        "token": "get_settings",
+        "text": "from app.settings import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/api/approval_link_actions.py",
+        "line": 54,
+        "token": "settings",
+        "text": "def _blocked_reason(ticket: Ticket, link: LinkPayload, settings: Settings) -> BlockedReason | None:"
+      },
+      {
+        "file": "backend/app/api/approval_link_actions.py",
+        "line": 60,
+        "token": "settings",
+        "text": "if link.email.lower() not in settings.approver_email_list:"
+      },
+      {
+        "file": "backend/app/api/approval_link_actions.py",
+        "line": 62,
+        "token": "settings",
+        "text": "if not settings.allow_self_approval and ticket.proposed_by.lower() == link.email.lower():"
+      },
+      {
+        "file": "backend/app/api/approval_link_actions.py",
+        "line": 88,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/approval_link_actions.py",
+        "line": 90,
+        "token": "settings",
+        "text": "link = verify_link_token(settings, token)"
+      },
+      {
+        "file": "backend/app/api/approval_link_actions.py",
+        "line": 98,
+        "token": "settings",
+        "text": "return _to_preview(ticket, link, _blocked_reason(ticket, link, settings))"
+      },
+      {
+        "file": "backend/app/api/approval_link_actions.py",
+        "line": 103,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/approval_link_actions.py",
+        "line": 105,
+        "token": "settings",
+        "text": "link = verify_link_token(settings, token)"
+      },
+      {
+        "file": "backend/app/api/approval_link_actions.py",
+        "line": 112,
+        "token": "settings",
+        "text": "if link.email.lower() not in settings.approver_email_list:"
+      },
+      {
+        "file": "backend/app/api/approval_link_actions.py",
+        "line": 120,
+        "token": "settings",
+        "text": "settings.required_approvals,"
+      },
+      {
+        "file": "backend/app/api/approval_link_actions.py",
+        "line": 121,
+        "token": "settings",
+        "text": "allow_self_approval=settings.allow_self_approval,"
+      },
+      {
+        "file": "backend/app/api/approval_link_actions.py",
+        "line": 128,
+        "token": "settings",
+        "text": "repo, link.ticket_id, link.email, reason, allow_self_approval=settings.allow_self_approval"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 7,
+        "token": "settings",
+        "text": "refused in production by settings validation."
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "from app.settings import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 32,
+        "token": "settings",
+        "text": "def install(app: FastAPI, settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 33,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 35,
+        "token": "settings",
+        "text": "secret_key=settings.session_secret,"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 37,
+        "token": "settings",
+        "text": "https_only=settings.env == \"production\","
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

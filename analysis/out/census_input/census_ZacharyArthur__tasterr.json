@@ -1,0 +1,316 @@
+{
+  "full_name": "ZacharyArthur/tasterr",
+  "commit_sha": "e47bda52fbfd838ab9ea43c15aba65c63732695b",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 87,
+    "security_total": 0,
+    "annotated_depends_total": 128,
+    "yield_dep_total": 1
+  },
+  "depends_total": 87,
+  "coverage": {
+    "files_total": 120,
+    "files_production": 69,
+    "files_test": 51,
+    "pct_production": 0.575
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 120,
+    "py_loc": 21584,
+    "import_table": {
+      "tasterr": 480,
+      "sqlalchemy": 74,
+      "fastapi": 52,
+      "typing": 44,
+      "pathlib": 37,
+      "collections": 35,
+      "pydantic": 34,
+      "asyncio": 31,
+      "pytest": 29,
+      "datetime": 21,
+      "dataclasses": 18,
+      "httpx": 18,
+      "alembic": 11,
+      "logging": 10,
+      "starlette": 7,
+      "cryptography": 6,
+      "json": 5,
+      "re": 5,
+      "math": 5,
+      "uvicorn": 4,
+      "os": 4,
+      "contextlib": 3,
+      "time": 3,
+      "urllib": 3,
+      "enum": 2,
+      "hashlib": 2,
+      "uuid": 2,
+      "secrets": 2,
+      "random": 2,
+      "sys": 1,
+      "tempfile": 1,
+      "weakref": 1,
+      "cachetools": 1,
+      "functools": 1,
+      "ipaddress": 1,
+      "pydantic_settings": 1,
+      "input": 1,
+      "base64": 1,
+      "http": 1,
+      "itertools": 1,
+      "ast": 1,
+      "subprocess": 1,
+      "tomllib": 1,
+      "scripts": 1,
+      "threading": 1,
+      "yaml": 1
+    },
+    "hits": [
+      {
+        "file": "backend/scripts/e2e_server.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from tasterr.settings import Settings"
+      },
+      {
+        "file": "backend/scripts/e2e_server.py",
+        "line": 53,
+        "token": "settings",
+        "text": "settings: Settings"
+      },
+      {
+        "file": "backend/scripts/e2e_server.py",
+        "line": 192,
+        "token": "settings",
+        "text": "settings = Settings("
+      },
+      {
+        "file": "backend/scripts/e2e_server.py",
+        "line": 202,
+        "token": "settings",
+        "text": "app = create_app(settings)"
+      },
+      {
+        "file": "backend/scripts/e2e_server.py",
+        "line": 203,
+        "token": "include_router",
+        "text": "app.include_router(build_fixture_router())"
+      },
+      {
+        "file": "backend/scripts/e2e_server.py",
+        "line": 204,
+        "token": "settings",
+        "text": "yield E2EHarness(app=app, root=root, settings=settings)"
+      },
+      {
+        "file": "backend/src/tasterr/__main__.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Production entrypoint: `python -m tasterr` binds uvicorn per settings.\"\"\""
+      },
+      {
+        "file": "backend/src/tasterr/__main__.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from tasterr.settings import get_settings"
+      },
+      {
+        "file": "backend/src/tasterr/__main__.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/src/tasterr/__main__.py",
+        "line": 13,
+        "token": "settings",
+        "text": "host=settings.tasterr_host,"
+      },
+      {
+        "file": "backend/src/tasterr/__main__.py",
+        "line": 14,
+        "token": "settings",
+        "text": "port=settings.tasterr_port,"
+      },
+      {
+        "file": "backend/src/tasterr/__main__.py",
+        "line": 20,
+        "token": "settings",
+        "text": "forwarded_allow_ips=settings.tasterr_forwarded_allow_ips,"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 35,
+        "token": "get_settings",
+        "text": "from tasterr.settings import Settings, get_settings"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 61,
+        "token": "get_settings",
+        "text": "app_settings = settings if settings is not None else get_settings()"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "engine = create_engine(app_settings.database_path)"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 66,
+        "token": "app.state",
+        "text": "started_app.state.engine = engine"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 68,
+        "token": "app.state",
+        "text": "started_app.state.http = http"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 72,
+        "token": "app.state",
+        "text": "started_app.state.sessionmaker = sessionmaker"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 89,
+        "token": "get_settings",
+        "text": "app.dependency_overrides[get_settings] = lambda: app_settings"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 91,
+        "token": "include_router",
+        "text": "app.include_router(meta_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 92,
+        "token": "include_router",
+        "text": "app.include_router(auth_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 93,
+        "token": "include_router",
+        "text": "app.include_router(admin_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 94,
+        "token": "include_router",
+        "text": "app.include_router(home_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 95,
+        "token": "include_router",
+        "text": "app.include_router(title_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 96,
+        "token": "include_router",
+        "text": "app.include_router(search_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 97,
+        "token": "include_router",
+        "text": "app.include_router(availability_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 98,
+        "token": "include_router",
+        "text": "app.include_router(request_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 99,
+        "token": "include_router",
+        "text": "app.include_router(signals_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 100,
+        "token": "include_router",
+        "text": "app.include_router(onboarding_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 101,
+        "token": "include_router",
+        "text": "app.include_router(recommendations_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 102,
+        "token": "app.state",
+        "text": "app.state.pin_store = PinStore()"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 104,
+        "token": "app.state",
+        "text": "app.state.login_bucket = TokenBucket(capacity=10, refill_per_second=10 / 60)"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 106,
+        "token": "app.state",
+        "text": "app.state.mutation_bucket = TokenBucket(capacity=60, refill_per_second=60 / 60)"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 107,
+        "token": "app.state",
+        "text": "app.state.admin_bucket = TokenBucket(capacity=30, refill_per_second=30 / 60)"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 108,
+        "token": "app.state",
+        "text": "app.state.catalog_cache = Cache()"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 111,
+        "token": "app.state",
+        "text": "app.state.seerr_cache = Cache()"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 114,
+        "token": "app.state",
+        "text": "app.state.seeding = set()"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 115,
+        "token": "app.state",
+        "text": "app.state.seed_tasks = set()"
+      },
+      {
+        "file": "backend/src/tasterr/main.py",
+        "line": 118,
+        "token": "app.state",
+        "text": "app.state.plex_history_tasks = {}"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

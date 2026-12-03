@@ -1,0 +1,110 @@
+{
+  "full_name": "iadnanmukhtar/hadithdb",
+  "commit_sha": "c9e730fb13527290890424a7006e46283dcfd3be",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 8,
+    "files_production": 8,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 6,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 8,
+    "py_loc": 619,
+    "import_table": {
+      "chatkit": 7,
+      "pathlib": 5,
+      "agents": 4,
+      "fastapi": 4,
+      "os": 3,
+      "unittest": 3,
+      "asyncio": 2,
+      "json": 2,
+      "pydantic": 2,
+      "storage": 2,
+      "mcp_source": 2,
+      "tempfile": 2,
+      "__future__": 2,
+      "hashlib": 1,
+      "hmac": 1,
+      "re": 1,
+      "time": 1,
+      "dotenv": 1,
+      "urllib": 1,
+      "mcp": 1,
+      "sqlite3": 1,
+      "uuid": 1,
+      "datetime": 1,
+      "secrets": 1,
+      "shutil": 1,
+      "subprocess": 1,
+      "contextlib": 1,
+      "threading": 1,
+      "typing": 1,
+      "torch": 1,
+      "nemo": 1,
+      "transformers": 1
+    },
+    "hits": [
+      {
+        "file": "services/chatkit/app.py",
+        "line": 24,
+        "token": "settings",
+        "text": "settings_file = Path(os.environ.get('HADITHDB_SETTINGS', Path.home() / '.hadithdb/settings.json'))"
+      },
+      {
+        "file": "services/chatkit/app.py",
+        "line": 25,
+        "token": "settings",
+        "text": "settings = json.loads(settings_file.read_text()) if settings_file.exists() else {}"
+      },
+      {
+        "file": "services/chatkit/app.py",
+        "line": 26,
+        "token": "settings",
+        "text": "chat = settings.get('openAI', {}).get('chatkit', {})"
+      },
+      {
+        "file": "services/chatkit/app.py",
+        "line": 27,
+        "token": "settings",
+        "text": "key = os.environ.get('OPENAI_API_KEY') or settings.get('openAI', {}).get('key', '')"
+      },
+      {
+        "file": "services/chatkit/app.py",
+        "line": 30,
+        "token": "settings",
+        "text": "model = os.environ.get('CHATKIT_MODEL') or chat.get('model') or settings.get('openAI', {}).get('model')"
+      },
+      {
+        "file": "services/chatkit/app.py",
+        "line": 33,
+        "token": "settings",
+        "text": "raise RuntimeError('Configure OpenAI key and model in settings.openAI or the environment.')"
+      },
+      {
+        "file": "services/chatkit/app.py",
+        "line": 71,
+        "token": "settings",
+        "text": "async with library_mcp(mcp_url, settings.get('site', {}).get('url', 'https://hadithunlocked.com')) as mcp:"
+      },
+      {
+        "file": "services/chatkit/app.py",
+        "line": 73,
+        "token": "settings",
+        "text": "mcp_servers=[mcp], model_settings=ModelSettings(max_tokens=2500))"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 8
+}

@@ -1,0 +1,311 @@
+{
+  "full_name": "cubersport12/urgent-care",
+  "commit_sha": "efe77633a5ba377ad9e500f7598b0b22d18e942c",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 170,
+    "security_total": 0,
+    "annotated_depends_total": 336,
+    "yield_dep_total": 2
+  },
+  "depends_total": 170,
+  "coverage": {
+    "files_total": 128,
+    "files_production": 128,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 128,
+    "py_loc": 9463,
+    "import_table": {
+      "app": 293,
+      "sqlalchemy": 128,
+      "__future__": 61,
+      "typing": 59,
+      "uuid": 56,
+      "datetime": 34,
+      "fastapi": 29,
+      "alembic": 17,
+      "pathlib": 17,
+      "sys": 16,
+      "pydantic": 15,
+      "asyncio": 10,
+      "logging": 8,
+      "types": 6,
+      "httpx": 4,
+      "structlog": 3,
+      "json": 3,
+      "argparse": 3,
+      "io": 2,
+      "pypdf": 2,
+      "mimetypes": 2,
+      "collections": 2,
+      "hashlib": 2,
+      "pgvector": 2,
+      "botocore": 2,
+      "time": 1,
+      "contextlib": 1,
+      "openai": 1,
+      "re": 1,
+      "starlette": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "bcrypt": 1,
+      "secrets": 1,
+      "csv": 1,
+      "dataclasses": 1,
+      "smtplib": 1,
+      "email": 1,
+      "boto3": 1,
+      "subprocess": 1,
+      "random": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 28,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", str(settings.database_url))"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "if settings.is_dev"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "log.info(\"app_starting\", environment=settings.environment)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "if settings.is_dev:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 72,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 78,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if not settings.is_prod else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 79,
+        "token": "settings",
+        "text": "redoc_url=\"/redoc\" if not settings.is_prod else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 80,
+        "token": "settings",
+        "text": "openapi_url=\"/openapi.json\" if not settings.is_prod else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 91,
+        "token": "settings",
+        "text": "\"allow_origins\": settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 96,
+        "token": "settings",
+        "text": "if settings.effective_cors_origin_regex:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 97,
+        "token": "settings",
+        "text": "cors_kwargs[\"allow_origin_regex\"] = settings.effective_cors_origin_regex"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 98,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CORSMiddleware, **cors_kwargs)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 103,
+        "token": "request.state",
+        "text": "request.state.request_id = request_id"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 125,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.api_v1_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 129,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"environment\": settings.environment}"
+      },
+      {
+        "file": "backend/app/ai/embedding_client.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/ai/embedding_client.py",
+        "line": 17,
+        "token": "settings",
+        "text": "return len((settings.embedding_api_key or \"\").strip()) >= 10"
+      },
+      {
+        "file": "backend/app/ai/embedding_client.py",
+        "line": 22,
+        "token": "settings",
+        "text": "base_url = settings.embedding_base_url.rstrip(\"/\") + \"/\""
+      },
+      {
+        "file": "backend/app/ai/embedding_client.py",
+        "line": 24,
+        "token": "settings",
+        "text": "api_key=settings.embedding_api_key or \"unused\","
+      },
+      {
+        "file": "backend/app/ai/embedding_client.py",
+        "line": 26,
+        "token": "settings",
+        "text": "timeout=httpx.Timeout(settings.embedding_timeout_seconds, connect=10.0),"
+      },
+      {
+        "file": "backend/app/ai/embedding_client.py",
+        "line": 43,
+        "token": "settings",
+        "text": "model_name = model or settings.embedding_model"
+      },
+      {
+        "file": "backend/app/ai/embedding_client.py",
+        "line": 44,
+        "token": "settings",
+        "text": "retries = max(1, settings.embedding_max_retries)"
+      },
+      {
+        "file": "backend/app/ai/embedding_client.py",
+        "line": 85,
+        "token": "settings",
+        "text": "expected = settings.embedding_dim"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 44,
+        "token": "settings",
+        "text": "session.expires_at = now + timedelta(days=settings.session_ttl_days)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 23,
+        "token": "include_router",
+        "text": "api_router.include_router(auth_router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "api_router.include_router(cities_router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "api_router.include_router(billing_router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "api_router.include_router(notifications_router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "api_router.include_router(push_router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "api_router.include_router(achievements_router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "api_router.include_router(support_router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "api_router.include_router(learning_events_router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "api_router.include_router(folders_router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "api_router.include_router(articles_router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "api_router.include_router(tests_router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "api_router.include_router(rescue_router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "api_router.include_router(stats_router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,299 @@
+{
+  "full_name": "cyndikap/DATA_QUALITY_Agents",
+  "commit_sha": "2bb00123cbf8518810d8a154c69f96fe532093f0",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 35,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 35,
+  "coverage": {
+    "files_total": 65,
+    "files_production": 50,
+    "files_test": 15,
+    "pct_production": 0.7692
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 65,
+    "py_loc": 6349,
+    "import_table": {
+      "src": 163,
+      "fastapi": 24,
+      "sqlalchemy": 14,
+      "typing": 9,
+      "datetime": 8,
+      "pydantic": 7,
+      "alembic": 5,
+      "dataclasses": 5,
+      "logging": 3,
+      "enum": 3,
+      "uuid": 3,
+      "__future__": 3,
+      "json": 3,
+      "io": 3,
+      "reportlab": 3,
+      "collections": 2,
+      "jwt": 2,
+      "csv": 2,
+      "xlsxwriter": 2,
+      "pathlib": 2,
+      "re": 2,
+      "threading": 1,
+      "time": 1,
+      "starlette": 1,
+      "statistics": 1,
+      "difflib": 1,
+      "pandas": 1,
+      "unittest": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 12,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "src/main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "src/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name, version=settings.app_version)"
+      },
+      {
+        "file": "src/main.py",
+        "line": 20,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_allow_origins,"
+      },
+      {
+        "file": "src/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "allow_origin_regex=settings.cors_allow_origin_regex,"
+      },
+      {
+        "file": "src/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "allow_credentials=settings.cors_allow_credentials,"
+      },
+      {
+        "file": "src/main.py",
+        "line": 29,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CorrelationIdMiddleware)"
+      },
+      {
+        "file": "src/main.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "src/main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(chat_router)"
+      },
+      {
+        "file": "src/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(audit_router)"
+      },
+      {
+        "file": "src/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(source_router)"
+      },
+      {
+        "file": "src/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(corrections_router)"
+      },
+      {
+        "file": "src/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(exports_router)"
+      },
+      {
+        "file": "src/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(databricks_router)"
+      },
+      {
+        "file": "src/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"service\": settings.app_name}"
+      },
+      {
+        "file": "src/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "\"service\": settings.app_name,"
+      },
+      {
+        "file": "src/api/deps.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "src/api/deps.py",
+        "line": 151,
+        "token": "settings",
+        "text": "if settings.use_inmemory_repository:"
+      },
+      {
+        "file": "src/api/routes_auth.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "src/api/routes_auth.py",
+        "line": 32,
+        "token": "settings",
+        "text": "\"auth_mode\": settings.auth_mode,"
+      },
+      {
+        "file": "src/api/routes_auth.py",
+        "line": 33,
+        "token": "settings",
+        "text": "\"client_id\": settings.entra_client_id,"
+      },
+      {
+        "file": "src/api/routes_auth.py",
+        "line": 34,
+        "token": "settings",
+        "text": "\"tenant_id\": settings.entra_tenant_id,"
+      },
+      {
+        "file": "src/api/routes_auth.py",
+        "line": 35,
+        "token": "settings",
+        "text": "\"issuer\": settings.entra_issuer,"
+      },
+      {
+        "file": "src/core/config.py",
+        "line": 33,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "src/core/monitoring.py",
+        "line": 11,
+        "token": "request.state",
+        "text": "request.state.correlation_id = correlation_id"
+      },
+      {
+        "file": "src/infra/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "src/infra/database.py",
+        "line": 9,
+        "token": "settings",
+        "text": "connect_args = {\"check_same_thread\": False} if settings.database_url.startswith(\"sqlite\") else {}"
+      },
+      {
+        "file": "src/infra/database.py",
+        "line": 11,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, echo=False, future=True, connect_args=connect_args)"
+      },
+      {
+        "file": "src/security/auth.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "src/security/auth.py",
+        "line": 28,
+        "token": "settings",
+        "text": "expiry = datetime.now(UTC) + timedelta(minutes=settings.jwt_exp_minutes)"
+      },
+      {
+        "file": "src/security/auth.py",
+        "line": 37,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)"
+      },
+      {
+        "file": "src/security/auth.py",
+        "line": 41,
+        "token": "settings",
+        "text": "if settings.auth_mode.lower() == \"entra\":"
+      },
+      {
+        "file": "src/security/auth.py",
+        "line": 47,
+        "token": "settings",
+        "text": "settings.jwt_secret,"
+      },
+      {
+        "file": "src/security/auth.py",
+        "line": 48,
+        "token": "settings",
+        "text": "algorithms=[settings.jwt_algorithm],"
+      },
+      {
+        "file": "src/security/auth.py",
+        "line": 58,
+        "token": "settings",
+        "text": "if not settings.entra_jwks_url or not settings.entra_client_id:"
+      },
+      {
+        "file": "src/security/auth.py",
+        "line": 62,
+        "token": "settings",
+        "text": "jwk_client = PyJWKClient(settings.entra_jwks_url)"
+      },
+      {
+        "file": "src/security/auth.py",
+        "line": 68,
+        "token": "settings",
+        "text": "audience=settings.entra_client_id,"
+      },
+      {
+        "file": "src/security/auth.py",
+        "line": 69,
+        "token": "settings",
+        "text": "issuer=settings.entra_issuer or None,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

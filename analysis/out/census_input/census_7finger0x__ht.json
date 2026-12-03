@@ -1,0 +1,307 @@
+{
+  "full_name": "7finger0x/ht",
+  "commit_sha": "f063670ecee51edc0224d2ec1518c41298ea1fa4",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 13,
+    "security_total": 0,
+    "annotated_depends_total": 11,
+    "yield_dep_total": 0
+  },
+  "depends_total": 13,
+  "coverage": {
+    "files_total": 13,
+    "files_production": 11,
+    "files_test": 2,
+    "pct_production": 0.8462
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 13,
+    "py_loc": 5306,
+    "import_table": {
+      "__future__": 12,
+      "opentelemetry": 8,
+      "json": 7,
+      "typing": 7,
+      "datetime": 6,
+      "fastapi": 6,
+      "sys": 5,
+      "pathlib": 5,
+      "dataclasses": 4,
+      "os": 3,
+      "jwt": 3,
+      "contextlib": 3,
+      "uuid": 3,
+      "re": 2,
+      "subprocess": 2,
+      "urllib": 2,
+      "yaml": 2,
+      "jsonschema": 2,
+      "psycopg2": 2,
+      "hashlib": 2,
+      "psycopg": 2,
+      "logging": 2,
+      "time": 2,
+      "app": 2,
+      "ast": 1,
+      "shlex": 1,
+      "tempfile": 1,
+      "argparse": 1,
+      "csv": 1,
+      "collections": 1,
+      "socket": 1,
+      "sqlite3": 1,
+      "pg_policies": 1,
+      "pydantic": 1,
+      "contextvars": 1,
+      "prometheus_client": 1,
+      "uvicorn": 1
+    },
+    "hits": [
+      {
+        "file": "services/api/app/auth.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 61,
+        "token": "request.state",
+        "text": "cached = getattr(request.state, \"auth_context\", None)"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 76,
+        "token": "settings",
+        "text": "algorithms=[settings.auth_jwt_algorithm],"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 77,
+        "token": "settings",
+        "text": "audience=settings.auth_audience,"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 78,
+        "token": "settings",
+        "text": "issuer=settings.auth_issuer,"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 79,
+        "token": "settings",
+        "text": "leeway=settings.auth_clock_skew_seconds,"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 81,
+        "token": "settings",
+        "text": "\"require\": [\"sub\", settings.auth_tenant_claim],"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 82,
+        "token": "settings",
+        "text": "\"verify_aud\": settings.auth_audience is not None,"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 83,
+        "token": "settings",
+        "text": "\"verify_iss\": settings.auth_issuer is not None,"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 89,
+        "token": "settings",
+        "text": "principal_id = _claim_as_string(payload, settings.auth_principal_claim) or _claim_as_string(payload, \"sub\")"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 90,
+        "token": "settings",
+        "text": "tenant_id = _claim_as_string(payload, settings.auth_tenant_claim)"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 102,
+        "token": "settings",
+        "text": "roles=_claim_as_tuple(payload, settings.auth_roles_claim),"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 103,
+        "token": "settings",
+        "text": "scopes=_claim_as_tuple(payload, settings.auth_scopes_claim),"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 108,
+        "token": "request.state",
+        "text": "request.state.auth_context = context"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 122,
+        "token": "settings",
+        "text": "if not settings.enable_dev_auth_bootstrap:"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 124,
+        "token": "settings",
+        "text": "if not settings.auth_jwt_algorithm.startswith(\"HS\"):"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 126,
+        "token": "settings",
+        "text": "if not settings.auth_jwt_secret:"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 133,
+        "token": "settings",
+        "text": "settings.auth_principal_claim: principal_id,"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 134,
+        "token": "settings",
+        "text": "settings.auth_tenant_claim: tenant_id,"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 135,
+        "token": "settings",
+        "text": "settings.auth_roles_claim: list(roles),"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 136,
+        "token": "settings",
+        "text": "settings.auth_scopes_claim: \" \".join(scopes),"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 137,
+        "token": "settings",
+        "text": "\"iss\": settings.auth_issuer or \"hermes-local-dev\","
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 138,
+        "token": "settings",
+        "text": "\"aud\": settings.auth_audience or \"hermes-local-dev\","
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 143,
+        "token": "settings",
+        "text": "token = jwt.encode(payload, settings.auth_jwt_secret, algorithm=settings.auth_jwt_algorithm)"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 157,
+        "token": "settings",
+        "text": "if settings.auth_jwt_algorithm.startswith(\"HS\"):"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 158,
+        "token": "settings",
+        "text": "if not settings.auth_jwt_secret:"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 160,
+        "token": "settings",
+        "text": "return settings.auth_jwt_secret"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 162,
+        "token": "settings",
+        "text": "if settings.auth_public_key_pem:"
+      },
+      {
+        "file": "services/api/app/auth.py",
+        "line": 163,
+        "token": "settings",
+        "text": "return settings.auth_public_key_pem"
+      },
+      {
+        "file": "services/api/app/config.py",
+        "line": 45,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "services/api/app/db.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "services/api/app/db.py",
+        "line": 23,
+        "token": "settings",
+        "text": "if settings.database_url.startswith(SQLITE_PREFIX):"
+      },
+      {
+        "file": "services/api/app/db.py",
+        "line": 25,
+        "token": "settings",
+        "text": "if settings.database_url.startswith(POSTGRES_PREFIXES):"
+      },
+      {
+        "file": "services/api/app/db.py",
+        "line": 31,
+        "token": "settings",
+        "text": "return Path(settings.database_url.removeprefix(SQLITE_PREFIX)).resolve()"
+      },
+      {
+        "file": "services/api/app/db.py",
+        "line": 162,
+        "token": "settings",
+        "text": "conn = psycopg.connect(settings.database_url, row_factory=dict_row)"
+      },
+      {
+        "file": "services/api/app/db.py",
+        "line": 749,
+        "token": "settings",
+        "text": "if not settings.redis_url:"
+      },
+      {
+        "file": "services/api/app/db.py",
+        "line": 752,
+        "token": "settings",
+        "text": "parsed = urlparse(settings.redis_url)"
+      },
+      {
+        "file": "services/api/app/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "services/api/app/main.py",
+        "line": 104,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name, version=settings.release_version, lifespan=lifespan)"
+      },
+      {
+        "file": "services/api/app/main.py",
+        "line": 105,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

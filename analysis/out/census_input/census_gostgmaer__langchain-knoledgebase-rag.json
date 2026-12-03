@@ -1,0 +1,341 @@
+{
+  "full_name": "gostgmaer/langchain-knoledgebase-rag",
+  "commit_sha": "feb370f2486f37f39811be7b9f2b7858d7cae6db",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 52,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 2
+  },
+  "depends_total": 52,
+  "coverage": {
+    "files_total": 518,
+    "files_production": 488,
+    "files_test": 30,
+    "pct_production": 0.9421
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 522,
+    "py_loc": 30479,
+    "import_table": {
+      "packages": 877,
+      "__future__": 308,
+      "sqlalchemy": 151,
+      "uuid": 123,
+      "langchain_core": 76,
+      "typing": 65,
+      "pydantic": 44,
+      "fastapi": 37,
+      "datetime": 29,
+      "enum": 27,
+      "dataclasses": 26,
+      "langgraph": 25,
+      "dependency_injector": 22,
+      "pytest": 20,
+      "pathlib": 18,
+      "pydantic_settings": 18,
+      "httpx": 15,
+      "collections": 15,
+      "starlette": 14,
+      "abc": 14,
+      "asyncio": 13,
+      "time": 13,
+      "opentelemetry": 13,
+      "re": 10,
+      "decimal": 8,
+      "langchain_community": 7,
+      "json": 5,
+      "langchain": 5,
+      "arq": 4,
+      "structlog": 4,
+      "chromadb": 4,
+      "rich": 3,
+      "alembic": 3,
+      "redis": 3,
+      "pgvector": 3,
+      "tiktoken": 3,
+      "langchain_text_splitters": 3,
+      "contextlib": 2,
+      "functools": 2,
+      "a": 2,
+      "typing_extensions": 2,
+      "langchain_google_genai": 2,
+      "langchain_openai": 2,
+      "psycopg": 2,
+      "contextvars": 2,
+      "math": 2,
+      "statistics": 2,
+      "logging": 2,
+      "uvicorn": 1,
+      "traceback": 1,
+      "io": 1,
+      "os": 1,
+      "langchain_anthropic": 1,
+      "langchain_groq": 1,
+      "tenacity": 1,
+      "langchain_ollama": 1,
+      "docx": 1,
+      "hashlib": 1,
+      "mimetypes": 1,
+      "sentence_transformers": 1,
+      "rank_bm25": 1,
+      "sys": 1,
+      "ast": 1,
+      "operator": 1,
+      "langchain_tavily": 1,
+      "argparse": 1,
+      "pytest_asyncio": 1,
+      "this": 1,
+      "its": 1
+    },
+    "hits": [
+      {
+        "file": "main.py",
+        "line": 7,
+        "token": "settings",
+        "text": "settings = container.settings()"
+      },
+      {
+        "file": "main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "logger.info(settings.app.name)"
+      },
+      {
+        "file": "main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "logger.info(settings.app.version)"
+      },
+      {
+        "file": "main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "host=settings.api.host,"
+      },
+      {
+        "file": "main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "port=settings.api.port,"
+      },
+      {
+        "file": "seed.py",
+        "line": 13,
+        "token": "Container(",
+        "text": "container = ApplicationContainer()"
+      },
+      {
+        "file": "packages/container.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from packages.config.loader import settings as _settings"
+      },
+      {
+        "file": "packages/container.py",
+        "line": 14,
+        "token": "settings",
+        "text": "configure_logger(_settings.logging.level)"
+      },
+      {
+        "file": "packages/container.py",
+        "line": 17,
+        "token": "Container(",
+        "text": "class RootContainer(containers.DeclarativeContainer):"
+      },
+      {
+        "file": "packages/container.py",
+        "line": 22,
+        "token": "settings",
+        "text": "settings = providers.Object(_settings)"
+      },
+      {
+        "file": "packages/container.py",
+        "line": 26,
+        "token": "Container(",
+        "text": "container = RootContainer()"
+      },
+      {
+        "file": "packages/api/app.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from packages.config.loader import settings"
+      },
+      {
+        "file": "packages/api/app.py",
+        "line": 18,
+        "token": "settings",
+        "text": "# behind environment/debug settings, not always-on in production"
+      },
+      {
+        "file": "packages/api/app.py",
+        "line": 28,
+        "token": "settings",
+        "text": "docs_enabled = settings.app.environment.lower() != \"production\""
+      },
+      {
+        "file": "packages/api/app.py",
+        "line": 35,
+        "token": "settings",
+        "text": "docs_url=settings.api.docs_url if docs_enabled else None,"
+      },
+      {
+        "file": "packages/api/app.py",
+        "line": 36,
+        "token": "settings",
+        "text": "redoc_url=settings.api.redoc_url if docs_enabled else None,"
+      },
+      {
+        "file": "packages/api/app.py",
+        "line": 37,
+        "token": "settings",
+        "text": "openapi_url=settings.api.openapi_url if docs_enabled else None,"
+      },
+      {
+        "file": "packages/api/dependencies.py",
+        "line": 31,
+        "token": "get_container",
+        "text": "async def get_container("
+      },
+      {
+        "file": "packages/api/dependencies.py",
+        "line": 144,
+        "token": "request.state",
+        "text": "# request.state — it fails open, so current_user is None whenever no"
+      },
+      {
+        "file": "packages/api/dependencies.py",
+        "line": 154,
+        "token": "request.state",
+        "text": "return getattr(request.state, \"current_user\", None)"
+      },
+      {
+        "file": "packages/api/dependencies.py",
+        "line": 161,
+        "token": "settings",
+        "text": "`settings.features.enable_rbac` directly — this is what gives the"
+      },
+      {
+        "file": "packages/api/dependencies.py",
+        "line": 165,
+        "token": "settings",
+        "text": "to the static settings value as the seed default when no DB row"
+      },
+      {
+        "file": "packages/api/dependencies.py",
+        "line": 169,
+        "token": "app.state",
+        "text": "container: ApplicationContainer = request.app.state.container"
+      },
+      {
+        "file": "packages/api/dependencies.py",
+        "line": 170,
+        "token": "request.state",
+        "text": "tenant_id = getattr(request.state, \"tenant_id\", None)"
+      },
+      {
+        "file": "packages/api/exception_handlers.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from packages.config.loader import settings"
+      },
+      {
+        "file": "packages/api/exception_handlers.py",
+        "line": 61,
+        "token": "settings",
+        "text": "if settings.app.debug:"
+      },
+      {
+        "file": "packages/api/lifespan.py",
+        "line": 29,
+        "token": "Container(",
+        "text": "container = ApplicationContainer()"
+      },
+      {
+        "file": "packages/api/lifespan.py",
+        "line": 31,
+        "token": "app.state",
+        "text": "app.state.container = container"
+      },
+      {
+        "file": "packages/api/lifespan.py",
+        "line": 33,
+        "token": "settings",
+        "text": "settings = container.settings.config()"
+      },
+      {
+        "file": "packages/api/lifespan.py",
+        "line": 35,
+        "token": "settings",
+        "text": "configure_logger(settings.logging.level)"
+      },
+      {
+        "file": "packages/api/lifespan.py",
+        "line": 41,
+        "token": "settings",
+        "text": "if settings.observability.active:"
+      },
+      {
+        "file": "packages/api/lifespan.py",
+        "line": 44,
+        "token": "settings",
+        "text": "project=settings.observability.project,"
+      },
+      {
+        "file": "packages/api/lifespan.py",
+        "line": 52,
+        "token": "settings",
+        "text": "if configure_opentelemetry(app, settings.observability):"
+      },
+      {
+        "file": "packages/api/lifespan.py",
+        "line": 55,
+        "token": "settings",
+        "text": "endpoint=settings.observability.otel_endpoint,"
+      },
+      {
+        "file": "packages/api/lifespan.py",
+        "line": 104,
+        "token": "settings",
+        "text": "queue_pool = await create_pool(ArqRedisSettings.from_dsn(settings.redis.url))"
+      },
+      {
+        "file": "packages/api/middleware/__init__.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from packages.config.loader import settings"
+      },
+      {
+        "file": "packages/api/middleware/__init__.py",
+        "line": 31,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "packages/api/middleware/__init__.py",
+        "line": 38,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "packages/api/middleware/__init__.py",
+        "line": 45,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "packages/api/middleware/__init__.py",
+        "line": 52,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      }
+    ]
+  },
+  "di_lib_hits": [
+    "dependency_injector"
+  ],
+  "n_manual_hits": 40
+}

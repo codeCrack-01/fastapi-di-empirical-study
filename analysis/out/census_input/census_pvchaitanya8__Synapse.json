@@ -1,0 +1,314 @@
+{
+  "full_name": "pvchaitanya8/Synapse",
+  "commit_sha": "d15cf386967f89e4d1e779d422ca28ae4f814ca7",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 189,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 189,
+  "coverage": {
+    "files_total": 109,
+    "files_production": 86,
+    "files_test": 23,
+    "pct_production": 0.789
+  },
+  "stars_gh": 10,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 109,
+    "py_loc": 22401,
+    "import_table": {
+      "backend": 281,
+      "sqlalchemy": 72,
+      "uuid": 52,
+      "sqlmodel": 47,
+      "fastapi": 38,
+      "pydantic": 25,
+      "json": 22,
+      "httpx": 22,
+      "datetime": 21,
+      "alembic": 19,
+      "pytest": 18,
+      "typing": 16,
+      "helpers": 10,
+      "logging": 8,
+      "pathlib": 8,
+      "slowapi": 7,
+      "__future__": 7,
+      "sys": 7,
+      "hashlib": 7,
+      "dotenv": 6,
+      "jose": 5,
+      "collections": 4,
+      "sentry_sdk": 4,
+      "asyncio": 4,
+      "time": 4,
+      "os": 4,
+      "urllib": 4,
+      "contextlib": 3,
+      "calendar": 3,
+      "dateutil": 3,
+      "dataclasses": 3,
+      "re": 3,
+      "zoneinfo": 2,
+      "py_lexorank": 2,
+      "pydantic_settings": 1,
+      "redis": 1,
+      "langchain_core": 1,
+      "math": 1,
+      "starlette": 1,
+      "types": 1,
+      "socket": 1,
+      "boto3": 1,
+      "botocore": 1,
+      "argparse": 1
+    },
+    "hits": [
+      {
+        "file": "backend/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 55,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "from backend.config import settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "if settings.sentry_dsn:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 58,
+        "token": "settings",
+        "text": "dsn=settings.sentry_dsn,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 59,
+        "token": "settings",
+        "text": "environment=settings.sentry_environment,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "traces_sample_rate=settings.sentry_traces_sample_rate,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 73,
+        "token": "settings",
+        "text": "if settings.redis_url:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 74,
+        "token": "app.state",
+        "text": "_app.state.redis = await aioredis.from_url(settings.redis_url, decode_responses=True)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 78,
+        "token": "app.state",
+        "text": "if hasattr(_app.state, \"redis\"):"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 79,
+        "token": "app.state",
+        "text": "await _app.state.redis.aclose()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 83,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 85,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 87,
+        "token": "settings",
+        "text": "allow_origins=[o.strip() for o in settings.cors_origins.split(\",\") if o.strip()],"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 91,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SlowAPIMiddleware)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 92,
+        "token": "include_router",
+        "text": "app.include_router(auth_router, prefix=\"/api/v1/auth\", tags=[\"auth\"])"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 93,
+        "token": "include_router",
+        "text": "app.include_router(sync_router, prefix=\"/api/v1/sync\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 94,
+        "token": "include_router",
+        "text": "app.include_router(vaults_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 95,
+        "token": "include_router",
+        "text": "app.include_router(folders_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 96,
+        "token": "include_router",
+        "text": "app.include_router(pages_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 97,
+        "token": "include_router",
+        "text": "app.include_router(blocks_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 98,
+        "token": "include_router",
+        "text": "app.include_router(canvases_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 99,
+        "token": "include_router",
+        "text": "app.include_router(capture_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 100,
+        "token": "include_router",
+        "text": "app.include_router(quest_collections_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 101,
+        "token": "include_router",
+        "text": "app.include_router(quests_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 102,
+        "token": "include_router",
+        "text": "app.include_router(search_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 103,
+        "token": "include_router",
+        "text": "app.include_router(calendar_events_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 104,
+        "token": "include_router",
+        "text": "app.include_router(time_blocks_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 105,
+        "token": "include_router",
+        "text": "app.include_router(tags_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 106,
+        "token": "include_router",
+        "text": "app.include_router(knowledge_graph_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 107,
+        "token": "include_router",
+        "text": "app.include_router(page_versions_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 108,
+        "token": "include_router",
+        "text": "app.include_router(users_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 109,
+        "token": "include_router",
+        "text": "app.include_router(habits_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 110,
+        "token": "include_router",
+        "text": "app.include_router(quest_attachments_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 111,
+        "token": "include_router",
+        "text": "app.include_router(onboarding_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 112,
+        "token": "include_router",
+        "text": "app.include_router(synix_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 113,
+        "token": "include_router",
+        "text": "app.include_router(feedback_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 114,
+        "token": "include_router",
+        "text": "app.include_router(releases_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 115,
+        "token": "include_router",
+        "text": "app.include_router(telemetry_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 116,
+        "token": "include_router",
+        "text": "app.include_router(attachments_router, prefix=\"/api/v1\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

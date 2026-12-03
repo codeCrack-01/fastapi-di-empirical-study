@@ -1,0 +1,345 @@
+{
+  "full_name": "JafarMahmood123/IntelliLect",
+  "commit_sha": "a7e19a4fd26b8bd32f5fd57df20a05df7eeea3a8",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 38,
+    "security_total": 0,
+    "annotated_depends_total": 28,
+    "yield_dep_total": 1
+  },
+  "depends_total": 38,
+  "coverage": {
+    "files_total": 414,
+    "files_production": 241,
+    "files_test": 173,
+    "pct_production": 0.5821
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 415,
+    "py_loc": 43021,
+    "import_table": {
+      "app": 1051,
+      "__future__": 333,
+      "uuid": 124,
+      "tests": 83,
+      "logging": 71,
+      "pytest": 64,
+      "asyncio": 54,
+      "dataclasses": 48,
+      "datetime": 48,
+      "collections": 44,
+      "httpx": 40,
+      "sqlalchemy": 39,
+      "clients": 39,
+      "fastapi": 36,
+      "typing": 30,
+      "support": 29,
+      "pathlib": 25,
+      "abc": 24,
+      "json": 22,
+      "contextlib": 17,
+      "sys": 17,
+      "numpy": 15,
+      "time": 14,
+      "re": 14,
+      "argparse": 14,
+      "math": 12,
+      "io": 11,
+      "os": 10,
+      "alembic": 9,
+      "enum": 9,
+      "docx": 9,
+      "pydantic": 8,
+      "config": 8,
+      "wave": 7,
+      "hashlib": 7,
+      "pymupdf": 6,
+      "prometheus_client": 5,
+      "livekit": 4,
+      "itertools": 4,
+      "PIL": 4,
+      "pptx": 4,
+      "aio_pika": 4,
+      "base64": 3,
+      "pgvector": 3,
+      "boto3": 3,
+      "collect_results": 3,
+      "a": 2,
+      "functools": 2,
+      "pydantic_settings": 2,
+      "threading": 2,
+      "faster_whisper": 2,
+      "contextvars": 2,
+      "ast": 2,
+      "zipfile": 2,
+      "weasyprint": 2,
+      "the": 2,
+      "anyio": 2,
+      "reportlab": 2,
+      "datacenter": 1,
+      "unicodedata": 1,
+      "string": 1,
+      "botocore": 1,
+      "codecs": 1,
+      "concurrent": 1,
+      "pytesseract": 1,
+      "html": 1,
+      "markdown": 1,
+      "fitz": 1,
+      "yaml": 1,
+      "minio": 1,
+      "xml": 1,
+      "websockets": 1,
+      "shutil": 1,
+      "subprocess": 1,
+      "gtts": 1
+    },
+    "hits": [
+      {
+        "file": "backend/LiveAssistantService/alembic/env.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.infrastructure.config.settings import get_settings"
+      },
+      {
+        "file": "backend/LiveAssistantService/alembic/env.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().transcript_db_url)"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "from app.infrastructure.config.settings import Settings, get_settings"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 74,
+        "token": "get_settings",
+        "text": "SettingsDep = Annotated[Settings, Depends(get_settings)]"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 77,
+        "token": "settings",
+        "text": "def build_live_audio_source(settings: Settings) -> AudioSource:"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 79,
+        "token": "settings",
+        "text": "return LiveKitAudioSource(settings)"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 83,
+        "token": "settings",
+        "text": "settings: Settings, wav_path: str | None = None"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 86,
+        "token": "settings",
+        "text": "return FakeAudioSource(settings, wav_path)"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 89,
+        "token": "settings",
+        "text": "def build_speech_to_text(settings: Settings) -> SpeechToText:"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 101,
+        "token": "settings",
+        "text": "provider = settings.stt_provider.strip().lower()"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 103,
+        "token": "settings",
+        "text": "return GroqSpeechToText(settings)"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 105,
+        "token": "settings",
+        "text": "return GeminiSpeechToText(settings)"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 107,
+        "token": "settings",
+        "text": "return FasterWhisperSpeechToText(settings)"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 109,
+        "token": "settings",
+        "text": "\"Unknown STT_PROVIDER '%s'; falling back to faster_whisper.\", settings.stt_provider"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 111,
+        "token": "settings",
+        "text": "return FasterWhisperSpeechToText(settings)"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 114,
+        "token": "settings",
+        "text": "def build_embedding_provider(settings: Settings) -> EmbeddingProvider:"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 123,
+        "token": "settings",
+        "text": "provider = settings.embedding_provider.strip().lower()"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 125,
+        "token": "settings",
+        "text": "return GeminiEmbeddingProvider(settings)"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 127,
+        "token": "settings",
+        "text": "return OllamaEmbeddingProvider(settings)"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 129,
+        "token": "settings",
+        "text": "\"Unknown EMBEDDING_PROVIDER '%s'; falling back to ollama.\", settings.embedding_provider"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 131,
+        "token": "settings",
+        "text": "return OllamaEmbeddingProvider(settings)"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 135,
+        "token": "settings",
+        "text": "settings: Settings, embedder: EmbeddingProvider"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 137,
+        "token": "settings",
+        "text": "\"\"\"Idea boundary detector (LA-3), configured from settings."
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 146,
+        "token": "settings",
+        "text": "drift_threshold=settings.boundary_drift_threshold,"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 147,
+        "token": "settings",
+        "text": "pause_seconds=settings.boundary_pause_seconds,"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 148,
+        "token": "settings",
+        "text": "max_seconds=settings.boundary_max_seconds,"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 149,
+        "token": "settings",
+        "text": "max_tokens=settings.boundary_max_tokens,"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 150,
+        "token": "settings",
+        "text": "min_tokens=settings.boundary_min_tokens,"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 151,
+        "token": "settings",
+        "text": "embed_lookahead=settings.boundary_embed_lookahead,"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 155,
+        "token": "settings",
+        "text": "def build_retrieval_client(settings: Settings) -> RetrievalClient:"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 157,
+        "token": "settings",
+        "text": "return RagRetrievalClient(settings)"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 160,
+        "token": "settings",
+        "text": "def build_brain_client(settings: Settings) -> BrainClient:"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 164,
+        "token": "settings",
+        "text": "config change (BRAIN_PROVIDER + the provider's model/key/url settings)."
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 166,
+        "token": "settings",
+        "text": "provider = settings.brain_provider.strip().lower()"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 168,
+        "token": "settings",
+        "text": "return GeminiBrainClient(settings)"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 170,
+        "token": "settings",
+        "text": "return OllamaBrainClient(settings)"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 171,
+        "token": "settings",
+        "text": "logger.warning(\"Unknown BRAIN_PROVIDER '%s'; falling back to ollama.\", settings.brain_provider)"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 172,
+        "token": "settings",
+        "text": "return OllamaBrainClient(settings)"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 176,
+        "token": "settings",
+        "text": "settings: Settings, retrieval: RetrievalClient, brain: BrainClient"
+      },
+      {
+        "file": "backend/LiveAssistantService/app/api/dependencies.py",
+        "line": 178,
+        "token": "settings",
+        "text": "\"\"\"Retrieve + evaluate on an idea boundary (LA-4), configured from settings."
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

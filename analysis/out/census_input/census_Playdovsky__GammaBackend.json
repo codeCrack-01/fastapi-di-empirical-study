@@ -1,0 +1,194 @@
+{
+  "full_name": "Playdovsky/GammaBackend",
+  "commit_sha": "758037c3ad3edddb1ba2f093737ef70bcd3b5c4c",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 4,
+    "security_total": 0,
+    "annotated_depends_total": 7,
+    "yield_dep_total": 1
+  },
+  "depends_total": 4,
+  "coverage": {
+    "files_total": 15,
+    "files_production": 9,
+    "files_test": 6,
+    "pct_production": 0.6
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 15,
+    "py_loc": 765,
+    "import_table": {
+      "fastapi": 11,
+      "sqlmodel": 6,
+      "models": 6,
+      "database": 5,
+      "sqlalchemy": 4,
+      "pwdlib": 3,
+      "config": 3,
+      "tests": 3,
+      "pydantic": 2,
+      "typing": 2,
+      "api": 2,
+      "datetime": 2,
+      "jwt": 2,
+      "main": 2,
+      "pydantic_settings": 1,
+      "logging": 1,
+      "contextlib": 1,
+      "re": 1,
+      "string": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "config.py",
+        "line": 42,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "database.py",
+        "line": 25,
+        "token": "settings",
+        "text": "default_password = settings.SEED_USER_PASSWORD"
+      },
+      {
+        "file": "database.py",
+        "line": 29,
+        "token": "settings",
+        "text": "sample_user_exists = session.exec(select(User).where(User.username == settings.SEED_USER_USERNAME)).first()"
+      },
+      {
+        "file": "database.py",
+        "line": 33,
+        "token": "settings",
+        "text": "session.add(User(username=settings.SEED_USER_USERNAME, password=password_hashed))"
+      },
+      {
+        "file": "main.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "main.py",
+        "line": 22,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins_list,"
+      },
+      {
+        "file": "main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(contact.router)"
+      },
+      {
+        "file": "main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(messages.router)"
+      },
+      {
+        "file": "main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(healthcheck.router)"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 20,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 35,
+        "token": "settings",
+        "text": "encoded_jwt = jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 41,
+        "token": "settings",
+        "text": "return create_jwt_token(data, timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES))"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 44,
+        "token": "settings",
+        "text": "return create_jwt_token(data, timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS))"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 51,
+        "token": "settings",
+        "text": "samesite=settings.COOKIE_SAMESITE,"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 52,
+        "token": "settings",
+        "text": "secure=settings.COOKIE_SECURE,"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 53,
+        "token": "settings",
+        "text": "max_age=settings.REFRESH_TOKEN_EXPIRE_DAYS * 24 * 60 * 60"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 126,
+        "token": "settings",
+        "text": "samesite=settings.COOKIE_SAMESITE,"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 127,
+        "token": "settings",
+        "text": "secure=settings.COOKIE_SECURE"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 140,
+        "token": "settings",
+        "text": "#        payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 24
+}

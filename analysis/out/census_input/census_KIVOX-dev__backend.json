@@ -1,0 +1,292 @@
+{
+  "full_name": "KIVOX-dev/backend",
+  "commit_sha": "e4bc0b45b5500b826751d46e56ec96c78b9291ea",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 23,
+    "files_production": 16,
+    "files_test": 7,
+    "pct_production": 0.6957
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 23,
+    "py_loc": 1312,
+    "import_table": {
+      "app": 29,
+      "fastapi": 8,
+      "logging": 6,
+      "json": 6,
+      "httpx": 4,
+      "slowapi": 4,
+      "pydantic": 3,
+      "respx": 3,
+      "time": 2,
+      "typing": 2,
+      "jwt": 2,
+      "pytest": 2,
+      "importlib": 2,
+      "requests": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "motor": 1,
+      "datetime": 1,
+      "an": 1,
+      "random": 1,
+      "os": 1
+    },
+    "hits": [
+      {
+        "file": "ai-service/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "ai-service/app/config.py",
+        "line": 82,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "ai-service/app/db.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "ai-service/app/db.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "ai-service/app/db.py",
+        "line": 21,
+        "token": "settings",
+        "text": "if not settings.is_mongo_configured:"
+      },
+      {
+        "file": "ai-service/app/db.py",
+        "line": 24,
+        "token": "settings",
+        "text": "_client = AsyncIOMotorClient(settings.mongodb_uri, serverSelectionTimeoutMS=5000)"
+      },
+      {
+        "file": "ai-service/app/db.py",
+        "line": 47,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "ai-service/app/db.py",
+        "line": 49,
+        "token": "settings",
+        "text": "db = client[settings.mongodb_db_name]"
+      },
+      {
+        "file": "ai-service/app/groq_client.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "ai-service/app/groq_client.py",
+        "line": 15,
+        "token": "settings",
+        "text": "which routes check for themselves via settings.is_groq_configured"
+      },
+      {
+        "file": "ai-service/app/groq_client.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "ai-service/app/groq_client.py",
+        "line": 29,
+        "token": "settings",
+        "text": "\"model\": settings.groq_model,"
+      },
+      {
+        "file": "ai-service/app/groq_client.py",
+        "line": 43,
+        "token": "settings",
+        "text": "f\"{settings.groq_base_url}/chat/completions\","
+      },
+      {
+        "file": "ai-service/app/groq_client.py",
+        "line": 44,
+        "token": "settings",
+        "text": "headers={\"Authorization\": f\"Bearer {settings.groq_api_key}\"},"
+      },
+      {
+        "file": "ai-service/app/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "ai-service/app/main.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "ai-service/app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "if settings.is_using_default_secret:"
+      },
+      {
+        "file": "ai-service/app/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "if settings.is_production:"
+      },
+      {
+        "file": "ai-service/app/main.py",
+        "line": 43,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "ai-service/app/main.py",
+        "line": 44,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SlowAPIMiddleware)"
+      },
+      {
+        "file": "ai-service/app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "if settings.cors_origin_list:"
+      },
+      {
+        "file": "ai-service/app/main.py",
+        "line": 48,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "ai-service/app/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "ai-service/app/main.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "app.include_router(interview.router)"
+      },
+      {
+        "file": "ai-service/app/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(resume.router)"
+      },
+      {
+        "file": "ai-service/app/main.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(assessment.router)"
+      },
+      {
+        "file": "ai-service/app/main.py",
+        "line": 68,
+        "token": "settings",
+        "text": "# Fresh lookup, not the module-level `settings` snapshot from import"
+      },
+      {
+        "file": "ai-service/app/main.py",
+        "line": 69,
+        "token": "get_settings",
+        "text": "# time — get_settings() is cached but the cache is invalidated whenever"
+      },
+      {
+        "file": "ai-service/app/main.py",
+        "line": 73,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "ai-service/app/main.py",
+        "line": 74,
+        "token": "settings",
+        "text": "mongo_ok = await ping_mongo() if settings.is_mongo_configured else None"
+      },
+      {
+        "file": "ai-service/app/main.py",
+        "line": 76,
+        "token": "settings",
+        "text": "\"groq\": {\"status\": \"configured\" if settings.is_groq_configured else \"not_configured\"},"
+      },
+      {
+        "file": "ai-service/app/main.py",
+        "line": 78,
+        "token": "settings",
+        "text": "{\"status\": \"ok\" if mongo_ok else \"error\"} if settings.is_mongo_configured else {\"status\": \"not_configured\"}"
+      },
+      {
+        "file": "ai-service/app/security.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "ai-service/app/security.py",
+        "line": 37,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "ai-service/app/security.py",
+        "line": 45,
+        "token": "settings",
+        "text": "settings.ai_service_shared_secret,"
+      },
+      {
+        "file": "ai-service/app/routers/assessment.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "ai-service/app/routers/assessment.py",
+        "line": 42,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "ai-service/app/routers/assessment.py",
+        "line": 43,
+        "token": "settings",
+        "text": "if not settings.is_groq_configured:"
+      },
+      {
+        "file": "ai-service/app/routers/interview.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "ai-service/app/routers/interview.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,314 @@
+{
+  "full_name": "swaraj429/rackpilot",
+  "commit_sha": "012bf675a467655a1534df1c3836fca76f92ad09",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 136,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 136,
+  "coverage": {
+    "files_total": 91,
+    "files_production": 89,
+    "files_test": 2,
+    "pct_production": 0.978
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 91,
+    "py_loc": 9141,
+    "import_table": {
+      "backend": 241,
+      "__future__": 69,
+      "sqlalchemy": 51,
+      "uuid": 41,
+      "datetime": 33,
+      "logging": 30,
+      "fastapi": 20,
+      "typing": 15,
+      "asyncio": 14,
+      "pydantic": 11,
+      "json": 9,
+      "starlette": 7,
+      "pathlib": 6,
+      "RPi": 6,
+      "time": 4,
+      "collections": 3,
+      "dataclasses": 3,
+      "abc": 3,
+      "apscheduler": 3,
+      "hashlib": 3,
+      "alembic": 2,
+      "contextlib": 2,
+      "gpiozero": 2,
+      "hmac": 2,
+      "secrets": 2,
+      "aiohttp": 2,
+      "importlib": 2,
+      "asyncssh": 2,
+      "os": 2,
+      "urllib": 2,
+      "pytest": 2,
+      "httpx": 2,
+      "pydantic_settings": 1,
+      "enum": 1,
+      "jwt": 1,
+      "passlib": 1,
+      "functools": 1,
+      "smtplib": 1,
+      "email": 1,
+      "socket": 1,
+      "struct": 1,
+      "platform": 1,
+      "argparse": 1,
+      "sys": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 4,
+        "token": "settings",
+        "text": "Reads the DATABASE_URL from application settings and runs migrations"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from backend.app.config import get_settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 30,
+        "token": "settings",
+        "text": "# Override the sqlalchemy.url from settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 31,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 32,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 18,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from environment variables.\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 134,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 135,
+        "token": "settings",
+        "text": "\"\"\"Create and return application settings instance.\"\"\""
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "from backend.app.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 26,
+        "token": "settings",
+        "text": "_settings: Settings | None = None"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 36,
+        "token": "settings",
+        "text": "def set_settings(settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 37,
+        "token": "settings",
+        "text": "\"\"\"Set the settings singleton.\"\"\""
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 38,
+        "token": "settings",
+        "text": "global _settings, _jwt_manager"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 39,
+        "token": "settings",
+        "text": "_settings = settings"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 40,
+        "token": "settings",
+        "text": "_jwt_manager = JWTManager(settings)"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 43,
+        "token": "settings",
+        "text": "def get_app_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 44,
+        "token": "settings",
+        "text": "\"\"\"Get application settings.\"\"\""
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 45,
+        "token": "settings",
+        "text": "if _settings is None:"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 46,
+        "token": "get_settings",
+        "text": "return get_settings()"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 47,
+        "token": "settings",
+        "text": "return _settings"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 53,
+        "token": "settings",
+        "text": "return JWTManager(get_app_settings())"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 189,
+        "token": "settings",
+        "text": "settings = get_app_settings()"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 190,
+        "token": "settings",
+        "text": "return PluginManager(session, settings.plugins_dir)"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 193,
+        "token": "get_config",
+        "text": "async def get_config_service("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "from backend.app.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "from backend.app.dependencies import set_gpio_driver, set_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "def _configure_logging(settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "log_level = settings.app_log_level"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 58,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 63,
+        "token": "settings",
+        "text": "settings: Optional settings override (for testing)."
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 68,
+        "token": "settings",
+        "text": "if settings is None:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 69,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 71,
+        "token": "settings",
+        "text": "_configure_logging(settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 72,
+        "token": "settings",
+        "text": "set_settings(settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 75,
+        "token": "settings",
+        "text": "scheduler = SchedulerManager(settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 77,
+        "token": "settings",
+        "text": "max_requests=settings.rate_limit_requests,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 78,
+        "token": "settings",
+        "text": "window_seconds=settings.rate_limit_window_seconds,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 87,
+        "token": "settings",
+        "text": "engine = init_engine(settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 90,
+        "token": "settings",
+        "text": "settings.data_dir.mkdir(parents=True, exist_ok=True)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

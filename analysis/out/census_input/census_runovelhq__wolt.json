@@ -1,0 +1,316 @@
+{
+  "full_name": "runovelhq/wolt",
+  "commit_sha": "fb6aa1162821e2a00c7f512022bb7ef12dfa626c",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 41,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 41,
+  "coverage": {
+    "files_total": 62,
+    "files_production": 46,
+    "files_test": 16,
+    "pct_production": 0.7419
+  },
+  "stars_gh": 3,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 62,
+    "py_loc": 7883,
+    "import_table": {
+      "app": 112,
+      "sqlalchemy": 20,
+      "typing": 15,
+      "pathlib": 13,
+      "dataclasses": 11,
+      "uuid": 11,
+      "logging": 10,
+      "collections": 10,
+      "fastapi": 10,
+      "pytest": 10,
+      "alembic": 9,
+      "os": 8,
+      "threading": 8,
+      "datetime": 8,
+      "socket": 7,
+      "time": 6,
+      "ipaddress": 5,
+      "re": 5,
+      "paramiko": 5,
+      "pydantic": 5,
+      "argon2": 4,
+      "json": 4,
+      "subprocess": 4,
+      "hashlib": 3,
+      "base64": 3,
+      "secrets": 2,
+      "ssl": 2,
+      "email": 2,
+      "http": 2,
+      "cryptography": 2,
+      "contextlib": 2,
+      "hmac": 2,
+      "yaml": 1,
+      "signal": 1,
+      "csv": 1,
+      "io": 1,
+      "smtplib": 1,
+      "uvicorn": 1,
+      "argparse": 1,
+      "shutil": 1,
+      "socketserver": 1,
+      "urllib": 1,
+      "types": 1,
+      "unittest": 1,
+      "host_agent": 1,
+      "stat": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 86,
+        "token": "settings",
+        "text": "def load_settings(environ: dict[str, str] | None = None) -> Settings:"
+      },
+      {
+        "file": "app/fortigate.py",
+        "line": 33,
+        "token": "settings",
+        "text": "settings: Settings"
+      },
+      {
+        "file": "app/fortigate.py",
+        "line": 46,
+        "token": "settings",
+        "text": "client.load_host_keys(self.settings.known_hosts_file)"
+      },
+      {
+        "file": "app/fortigate.py",
+        "line": 49,
+        "token": "settings",
+        "text": "hostname=self.settings.fortigate_host,"
+      },
+      {
+        "file": "app/fortigate.py",
+        "line": 50,
+        "token": "settings",
+        "text": "port=self.settings.fortigate_ssh_port,"
+      },
+      {
+        "file": "app/fortigate.py",
+        "line": 51,
+        "token": "settings",
+        "text": "username=self.settings.fortigate_username,"
+      },
+      {
+        "file": "app/fortigate.py",
+        "line": 52,
+        "token": "settings",
+        "text": "password=self.settings.fortigate_password,"
+      },
+      {
+        "file": "app/fortigate.py",
+        "line": 53,
+        "token": "settings",
+        "text": "timeout=self.settings.ssh_connect_timeout,"
+      },
+      {
+        "file": "app/fortigate.py",
+        "line": 54,
+        "token": "settings",
+        "text": "banner_timeout=self.settings.ssh_connect_timeout,"
+      },
+      {
+        "file": "app/fortigate.py",
+        "line": 55,
+        "token": "settings",
+        "text": "auth_timeout=self.settings.ssh_connect_timeout,"
+      },
+      {
+        "file": "app/fortigate.py",
+        "line": 67,
+        "token": "settings",
+        "text": "command, timeout=self.settings.ssh_command_timeout"
+      },
+      {
+        "file": "app/main.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import ConfigError, load_mappings, load_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "mappings = load_mappings(settings.mapping_file)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "limiter = RateLimiter(settings.wol_rate_limit_seconds)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "fortigate = FortiGateClient(settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "UDPListener(port, mapping, settings.guacamole_allowed_ip, limiter, fortigate, stop_event)"
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 263,
+        "token": "settings",
+        "text": "def settings(self) -> dict[str, Any]:"
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 265,
+        "token": "settings",
+        "text": "settings = session.get(ApplicationSettings, 1)"
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 266,
+        "token": "settings",
+        "text": "if settings is None:"
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 271,
+        "token": "settings",
+        "text": "return self._settings_view(settings, used_ports)"
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 283,
+        "token": "settings",
+        "text": "settings = session.get(ApplicationSettings, 1)"
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 284,
+        "token": "settings",
+        "text": "if settings is None:"
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 286,
+        "token": "settings",
+        "text": "settings.wake_event_retention_days = wake_days"
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 287,
+        "token": "settings",
+        "text": "settings.audit_event_retention_days = audit_days"
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 288,
+        "token": "settings",
+        "text": "settings.rate_limit_seconds = rate_limit_seconds"
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 292,
+        "token": "settings",
+        "text": "action=\"settings.retention_updated\","
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 293,
+        "token": "settings",
+        "text": "object_type=\"application_settings\","
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 307,
+        "token": "settings",
+        "text": "return self._settings_view(settings, used_ports)"
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 323,
+        "token": "settings",
+        "text": "settings = session.scalar("
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 328,
+        "token": "settings",
+        "text": "if settings is None:"
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 343,
+        "token": "settings",
+        "text": "\"udp_port_start\": settings.udp_port_start,"
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 344,
+        "token": "settings",
+        "text": "\"udp_port_end\": settings.udp_port_end,"
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 346,
+        "token": "settings",
+        "text": "settings.udp_port_start = udp_start"
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 347,
+        "token": "settings",
+        "text": "settings.udp_port_end = udp_end"
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 351,
+        "token": "settings",
+        "text": "action=\"settings.udp_range_updated\","
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 352,
+        "token": "settings",
+        "text": "object_type=\"application_settings\","
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 368,
+        "token": "settings",
+        "text": "return self._settings_view(settings, used_ports)"
+      },
+      {
+        "file": "app/application/observability_service.py",
+        "line": 370,
+        "token": "settings",
+        "text": "def _settings_view("
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

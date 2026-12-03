@@ -1,0 +1,296 @@
+{
+  "full_name": "rohullahr914-pixel/Axiom",
+  "commit_sha": "7526865712326d81bbb7dd2c2242ad584959a017",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 11,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 11,
+  "coverage": {
+    "files_total": 37,
+    "files_production": 37,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 4,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 37,
+    "py_loc": 1421,
+    "import_table": {
+      "ai_saas_common": 46,
+      "__future__": 27,
+      "fastapi": 16,
+      "typing": 10,
+      "pydantic": 8,
+      "datetime": 7,
+      "collections": 4,
+      "json": 3,
+      "starlette": 3,
+      "hashlib": 2,
+      "httpx": 2,
+      "dataclasses": 2,
+      "logging": 2,
+      "uuid": 2,
+      "abc": 1,
+      "math": 1,
+      "base64": 1,
+      "hmac": 1,
+      "redis": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "sqlalchemy": 1,
+      "sys": 1,
+      "enum": 1,
+      "time": 1,
+      "jwt": 1
+    },
+    "hits": [
+      {
+        "file": "services/agent-system-service/app/main.py",
+        "line": 17,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CorrelationIdMiddleware)"
+      },
+      {
+        "file": "services/agent-system-service/app/agents/memory.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from ai_saas_common.config import get_settings"
+      },
+      {
+        "file": "services/agent-system-service/app/agents/memory.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/agent-system-service/app/agents/memory.py",
+        "line": 30,
+        "token": "settings",
+        "text": "f\"{str(settings.compute_engine_url).rstrip('/')}/embed\","
+      },
+      {
+        "file": "services/ai-orchestration-service/app/main.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from ai_saas_common.config import get_settings"
+      },
+      {
+        "file": "services/ai-orchestration-service/app/main.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/ai-orchestration-service/app/main.py",
+        "line": 21,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CorrelationIdMiddleware)"
+      },
+      {
+        "file": "services/ai-orchestration-service/app/main.py",
+        "line": 62,
+        "token": "settings",
+        "text": "bus = EventBus(settings.redis_url)"
+      },
+      {
+        "file": "services/ai-orchestration-service/app/main.py",
+        "line": 69,
+        "token": "settings",
+        "text": "client = ServiceClient(str(settings.agent_system_service_url), timeout_seconds=60)"
+      },
+      {
+        "file": "services/api-gateway/app/main.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from ai_saas_common.config import get_settings"
+      },
+      {
+        "file": "services/api-gateway/app/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/api-gateway/app/main.py",
+        "line": 22,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "services/api-gateway/app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "services/api-gateway/app/main.py",
+        "line": 29,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CorrelationIdMiddleware)"
+      },
+      {
+        "file": "services/api-gateway/app/main.py",
+        "line": 30,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RateLimitMiddleware, limit_per_minute=settings.rate_limit_per_minute)"
+      },
+      {
+        "file": "services/api-gateway/app/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=\"/api/v1/auth\", tags=[\"auth\"])"
+      },
+      {
+        "file": "services/api-gateway/app/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(projects.router, prefix=\"/api/v1/projects\", tags=[\"projects\"])"
+      },
+      {
+        "file": "services/api-gateway/app/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(chat.router, prefix=\"/api/v1/chat\", tags=[\"chat\"])"
+      },
+      {
+        "file": "services/api-gateway/app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(workflows.router, prefix=\"/api/v1/workflows\", tags=[\"workflows\"])"
+      },
+      {
+        "file": "services/api-gateway/app/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(analytics.router, prefix=\"/api/v1/analytics\", tags=[\"analytics\"])"
+      },
+      {
+        "file": "services/api-gateway/app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(ws.router, tags=[\"websocket\"])"
+      },
+      {
+        "file": "services/api-gateway/app/api/routes/auth.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from ai_saas_common.config import get_settings"
+      },
+      {
+        "file": "services/api-gateway/app/api/routes/auth.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/api-gateway/app/api/routes/auth.py",
+        "line": 28,
+        "token": "settings",
+        "text": "client = ServiceClient(str(settings.auth_service_url))"
+      },
+      {
+        "file": "services/api-gateway/app/api/routes/chat.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from ai_saas_common.config import get_settings"
+      },
+      {
+        "file": "services/api-gateway/app/api/routes/chat.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/api-gateway/app/api/routes/chat.py",
+        "line": 19,
+        "token": "settings",
+        "text": "client = ServiceClient(str(settings.ai_orchestration_service_url))"
+      },
+      {
+        "file": "services/api-gateway/app/api/routes/chat.py",
+        "line": 36,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/api-gateway/app/api/routes/chat.py",
+        "line": 37,
+        "token": "settings",
+        "text": "client = ServiceClient(str(settings.ai_orchestration_service_url))"
+      },
+      {
+        "file": "services/api-gateway/app/api/routes/workflows.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from ai_saas_common.config import get_settings"
+      },
+      {
+        "file": "services/api-gateway/app/api/routes/workflows.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/api-gateway/app/api/routes/workflows.py",
+        "line": 19,
+        "token": "settings",
+        "text": "client = ServiceClient(str(settings.workflow_engine_service_url))"
+      },
+      {
+        "file": "services/api-gateway/app/api/routes/workflows.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/api-gateway/app/api/routes/workflows.py",
+        "line": 33,
+        "token": "settings",
+        "text": "client = ServiceClient(str(settings.workflow_engine_service_url))"
+      },
+      {
+        "file": "services/api-gateway/app/api/routes/workflows.py",
+        "line": 46,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/api-gateway/app/api/routes/workflows.py",
+        "line": 47,
+        "token": "settings",
+        "text": "client = ServiceClient(str(settings.workflow_engine_service_url))"
+      },
+      {
+        "file": "services/auth-service/app/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from ai_saas_common.config import get_settings"
+      },
+      {
+        "file": "services/auth-service/app/main.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/auth-service/app/main.py",
+        "line": 21,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CorrelationIdMiddleware)"
+      },
+      {
+        "file": "services/auth-service/app/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "email=settings.demo_email,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

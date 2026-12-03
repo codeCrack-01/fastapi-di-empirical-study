@@ -1,0 +1,292 @@
+{
+  "full_name": "iampiuli/ResearchIQ",
+  "commit_sha": "5aeb7146eeac4d78ede76b53f82397c54e8ac30d",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 24,
+    "files_production": 24,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 24,
+    "py_loc": 1513,
+    "import_table": {
+      "app": 44,
+      "fastapi": 9,
+      "pathlib": 5,
+      "json": 3,
+      "sys": 3,
+      "datetime": 2,
+      "os": 2,
+      "chromadb": 2,
+      "argparse": 2,
+      "google.api_core": 1,
+      "hashlib": 1,
+      "uuid": 1,
+      "typing": 1,
+      "pydantic": 1,
+      "langchain_text_splitters": 1,
+      "sentence_transformers": 1,
+      "re": 1,
+      "langchain_google_genai": 1,
+      "fitz": 1,
+      "dotenv": 1,
+      "logging": 1,
+      "shutil": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from app.utils.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "title=settings.APP_NAME,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "debug=settings.DEBUG,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "allow_origins=settings.ALLOWED_ORIGINS,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "app.include_router(upload.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(chat.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(papers.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "app.include_router(search.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "Path(settings.UPLOAD_DIR).mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "app.mount(\"/files\", StaticFiles(directory=settings.UPLOAD_DIR), name=\"files\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "\"app_name\": settings.APP_NAME,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 72,
+        "token": "settings",
+        "text": "logger.info(f\"{settings.APP_NAME} starting up in '{settings.APP_ENV}' mode\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 78,
+        "token": "settings",
+        "text": "logger.info(f\"{settings.APP_NAME} shutting down\")"
+      },
+      {
+        "file": "backend/app/api/papers.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from app.utils.config import settings"
+      },
+      {
+        "file": "backend/app/api/papers.py",
+        "line": 49,
+        "token": "settings",
+        "text": "upload_dir = Path(settings.UPLOAD_DIR)"
+      },
+      {
+        "file": "backend/app/api/upload.py",
+        "line": 36,
+        "token": "settings",
+        "text": "from app.utils.config import settings"
+      },
+      {
+        "file": "backend/app/api/upload.py",
+        "line": 51,
+        "token": "settings",
+        "text": "MAX_FILE_SIZE_BYTES = settings.MAX_UPLOAD_SIZE_MB * 1024 * 1024"
+      },
+      {
+        "file": "backend/app/api/upload.py",
+        "line": 71,
+        "token": "settings",
+        "text": "f\"File exceeds the maximum allowed size of {settings.MAX_UPLOAD_SIZE_MB}MB.\""
+      },
+      {
+        "file": "backend/app/api/upload.py",
+        "line": 182,
+        "token": "settings",
+        "text": "upload_dir = Path(settings.UPLOAD_DIR)"
+      },
+      {
+        "file": "backend/app/services/chroma_service.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from app.utils.config import settings  # noqa: E402"
+      },
+      {
+        "file": "backend/app/services/chroma_service.py",
+        "line": 37,
+        "token": "settings",
+        "text": "path=settings.CHROMA_PERSIST_DIR,"
+      },
+      {
+        "file": "backend/app/services/chroma_service.py",
+        "line": 38,
+        "token": "settings",
+        "text": "settings=ChromaSettings(anonymized_telemetry=False),"
+      },
+      {
+        "file": "backend/app/services/chroma_service.py",
+        "line": 41,
+        "token": "settings",
+        "text": "name=settings.CHROMA_COLLECTION_NAME,"
+      },
+      {
+        "file": "backend/app/services/chroma_service.py",
+        "line": 45,
+        "token": "settings",
+        "text": "f\"ChromaDB collection '{settings.CHROMA_COLLECTION_NAME}' ready at \""
+      },
+      {
+        "file": "backend/app/services/chroma_service.py",
+        "line": 46,
+        "token": "settings",
+        "text": "f\"'{settings.CHROMA_PERSIST_DIR}' ({self._collection.count()} vector(s) currently stored)\""
+      },
+      {
+        "file": "backend/app/services/embedding_service.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.utils.config import settings"
+      },
+      {
+        "file": "backend/app/services/embedding_service.py",
+        "line": 29,
+        "token": "settings",
+        "text": "logger.info(f\"Loading embedding model '{settings.EMBEDDING_MODEL_NAME}'...\")"
+      },
+      {
+        "file": "backend/app/services/embedding_service.py",
+        "line": 30,
+        "token": "settings",
+        "text": "self._model = SentenceTransformer(settings.EMBEDDING_MODEL_NAME)"
+      },
+      {
+        "file": "backend/app/services/llm_service.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.utils.config import settings"
+      },
+      {
+        "file": "backend/app/services/llm_service.py",
+        "line": 45,
+        "token": "settings",
+        "text": "logger.info(f\"Initializing Gemini chat model '{settings.GEMINI_MODEL}'...\")"
+      },
+      {
+        "file": "backend/app/services/llm_service.py",
+        "line": 47,
+        "token": "settings",
+        "text": "model=settings.GEMINI_MODEL,"
+      },
+      {
+        "file": "backend/app/services/llm_service.py",
+        "line": 48,
+        "token": "settings",
+        "text": "google_api_key=settings.GOOGLE_API_KEY,"
+      },
+      {
+        "file": "backend/app/services/retrieval_service.py",
+        "line": 26,
+        "token": "settings",
+        "text": "from app.utils.config import settings"
+      },
+      {
+        "file": "backend/app/services/retrieval_service.py",
+        "line": 66,
+        "token": "settings",
+        "text": "min_similarity: float = settings.MIN_SIMILARITY_THRESHOLD,"
+      },
+      {
+        "file": "backend/app/services/retrieval_service.py",
+        "line": 113,
+        "token": "settings",
+        "text": "chunks_per_paper: int = settings.SYNTHESIS_CHUNKS_PER_PAPER,"
+      },
+      {
+        "file": "backend/app/services/retrieval_service.py",
+        "line": 114,
+        "token": "settings",
+        "text": "max_total_chunks: int = settings.SYNTHESIS_MAX_TOTAL_CHUNKS,"
+      },
+      {
+        "file": "backend/app/utils/config.py",
+        "line": 58,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/utils/logger.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.utils.config import settings"
+      },
+      {
+        "file": "backend/app/utils/logger.py",
+        "line": 17,
+        "token": "settings",
+        "text": "level=settings.LOG_LEVEL,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

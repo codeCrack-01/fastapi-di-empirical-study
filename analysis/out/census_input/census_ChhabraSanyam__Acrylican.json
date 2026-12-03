@@ -1,0 +1,316 @@
+{
+  "full_name": "ChhabraSanyam/Acrylican",
+  "commit_sha": "961a2f3b4340a23ac0f912e3dfe141a8a0b33041",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 206,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 206,
+  "coverage": {
+    "files_total": 54,
+    "files_production": 54,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 54,
+    "py_loc": 21608,
+    "import_table": {
+      "sqlalchemy": 54,
+      "typing": 43,
+      "logging": 32,
+      "datetime": 31,
+      "fastapi": 28,
+      "asyncio": 12,
+      "pydantic": 8,
+      "cryptography": 8,
+      "decimal": 8,
+      "json": 7,
+      "httpx": 6,
+      "time": 5,
+      "os": 4,
+      "starlette": 4,
+      "uuid": 4,
+      "hashlib": 3,
+      "secrets": 3,
+      "base64": 3,
+      "enum": 3,
+      "alembic": 3,
+      "app": 3,
+      "re": 2,
+      "botocore": 2,
+      "io": 2,
+      "urllib": 2,
+      "pathlib": 2,
+      "passlib": 1,
+      "jose": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "gc": 1,
+      "html": 1,
+      "collections": 1,
+      "all": 1,
+      "boto3": 1,
+      "google.generativeai": 1,
+      "dataclasses": 1,
+      "zipfile": 1,
+      "various": 1,
+      "PIL": 1,
+      "authlib": 1,
+      "abc": 1,
+      "importlib": 1,
+      "inspect": 1,
+      "pytz": 1,
+      "sys": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/auth.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 52,
+        "token": "settings",
+        "text": "expire = datetime.utcnow() + timedelta(minutes=settings.jwt_access_token_expire_minutes)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 55,
+        "token": "settings",
+        "text": "encoded_jwt = jwt.encode(to_encode, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 66,
+        "token": "settings",
+        "text": "expire = datetime.utcnow() + timedelta(days=settings.jwt_refresh_token_expire_days)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 69,
+        "token": "settings",
+        "text": "encoded_jwt = jwt.encode(to_encode, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 76,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.jwt_secret_key, algorithms=[settings.jwt_algorithm])"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 73,
+        "token": "settings",
+        "text": "# Global settings instance"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 74,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 9,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 10,
+        "token": "settings",
+        "text": "poolclass=StaticPool if \"sqlite\" in settings.database_url else None,"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 11,
+        "token": "settings",
+        "text": "connect_args={\"check_same_thread\": False} if \"sqlite\" in settings.database_url else {},"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "level=logging.WARNING if settings.environment == \"production\" else logging.INFO,  # Reduced logging for memory"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 30,
+        "token": "settings",
+        "text": "debug=settings.environment == \"development\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestValidationMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "add_middleware",
+        "text": "app.add_middleware(LoggingMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CSRFProtectionMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "include_router",
+        "text": "app.include_router(images.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "app.include_router(content.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "app.include_router(products.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "app.include_router(oauth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(posts.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(platforms.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "app.include_router(preferences.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(sales.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(engagement.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "app.include_router(analytics.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "app.include_router(privacy.router)"
+      },
+      {
+        "file": "backend/app/middleware.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/middleware.py",
+        "line": 40,
+        "token": "settings",
+        "text": "if settings.environment == \"production\":"
+      },
+      {
+        "file": "backend/app/middleware.py",
+        "line": 153,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/middleware.py",
+        "line": 154,
+        "token": "settings",
+        "text": "if settings.environment == \"development\":"
+      },
+      {
+        "file": "backend/app/models.py",
+        "line": 236,
+        "token": "settings",
+        "text": "# Platform-specific settings"
+      },
+      {
+        "file": "backend/app/models.py",
+        "line": 237,
+        "token": "settings",
+        "text": "platform_settings = Column(JSON)  # Platform-specific configuration"
+      },
+      {
+        "file": "backend/app/models.py",
+        "line": 274,
+        "token": "settings",
+        "text": "# Template settings"
+      },
+      {
+        "file": "backend/app/schemas.py",
+        "line": 312,
+        "token": "settings",
+        "text": "platform_settings: Optional[Dict[str, Any]] = Field(None, description=\"Platform-specific settings\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

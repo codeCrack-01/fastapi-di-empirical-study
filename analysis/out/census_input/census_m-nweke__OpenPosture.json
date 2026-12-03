@@ -1,0 +1,349 @@
+{
+  "full_name": "m-nweke/OpenPosture",
+  "commit_sha": "6357a438bb144aa7f42fb33ee5b24e6494b85bbf",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 19,
+    "security_total": 0,
+    "annotated_depends_total": 38,
+    "yield_dep_total": 1
+  },
+  "depends_total": 19,
+  "coverage": {
+    "files_total": 112,
+    "files_production": 61,
+    "files_test": 51,
+    "pct_production": 0.5446
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 119,
+    "py_loc": 23406,
+    "import_table": {
+      "posture_core": 184,
+      "openposture_api": 143,
+      "__future__": 109,
+      "typing": 64,
+      "pose_backends": 48,
+      "pytest": 42,
+      "sqlalchemy": 38,
+      "fastapi": 37,
+      "collections": 33,
+      "numpy": 26,
+      "pathlib": 25,
+      "dataclasses": 20,
+      "starlette": 19,
+      "uuid": 17,
+      "json": 15,
+      "datetime": 15,
+      "sys": 10,
+      "structlog": 9,
+      "pydantic": 9,
+      "builders": 9,
+      "time": 8,
+      "enum": 7,
+      "math": 7,
+      "cv2": 6,
+      "io": 5,
+      "PIL": 5,
+      "re": 5,
+      "os": 5,
+      "keras": 5,
+      "alembic": 4,
+      "slowapi": 4,
+      "contextlib": 4,
+      "hashlib": 4,
+      "types": 4,
+      "importlib": 4,
+      "sklearn": 4,
+      "pandas": 4,
+      "botocore": 3,
+      "config_reader": 3,
+      "model": 3,
+      "scipy": 3,
+      "posture_spec": 3,
+      "mediapipe": 3,
+      "hypothesis": 3,
+      "asyncio": 2,
+      "logging": 2,
+      "base64": 2,
+      "argon2": 2,
+      "jwt": 2,
+      "tempfile": 2,
+      "boto3": 2,
+      "unittest": 2,
+      "subprocess": 2,
+      "tensorflow": 2,
+      "util": 2,
+      "functools": 1,
+      "limits": 1,
+      "pydantic_settings": 1,
+      "disk": 1,
+      "secrets": 1,
+      "the": 1,
+      "moto": 1,
+      "database": 1,
+      "pytest_asyncio": 1,
+      "testcontainers": 1,
+      "inspect": 1,
+      "platform": 1,
+      "posture_image": 1,
+      "configobj": 1,
+      "argparse": 1,
+      "statistics": 1,
+      "raw": 1,
+      "twice": 1,
+      "test_golden": 1,
+      "textwrap": 1,
+      "csv": 1,
+      "yaml": 1,
+      "shutil": 1,
+      "validate_data": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/migrations/env.py",
+        "line": 91,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "apps/api/migrations/env.py",
+        "line": 94,
+        "token": "settings",
+        "text": "ini_section[\"sqlalchemy.url\"] = settings.database_url"
+      },
+      {
+        "file": "apps/api/src/openposture_api/analyses.py",
+        "line": 93,
+        "token": "settings",
+        "text": "def build_analyses_router(limiter: Limiter, settings: Settings) -> APIRouter:"
+      },
+      {
+        "file": "apps/api/src/openposture_api/analyses.py",
+        "line": 97,
+        "token": "settings",
+        "text": "two apps in one test session must not share mutable route state. `limiter` and `settings`"
+      },
+      {
+        "file": "apps/api/src/openposture_api/analyses.py",
+        "line": 100,
+        "token": "settings",
+        "text": "`@limiter.limit(...)` decoration time, before any request — and so before `settings` could"
+      },
+      {
+        "file": "apps/api/src/openposture_api/analyses.py",
+        "line": 101,
+        "token": "app.state",
+        "text": "be read off `request.app.state` the way the route body reads it for everything else."
+      },
+      {
+        "file": "apps/api/src/openposture_api/analyses.py",
+        "line": 131,
+        "token": "settings",
+        "text": "@limiter.limit(settings.analyses_rate_limit)"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 129,
+        "token": "settings",
+        "text": "return decode_access_token(credentials.credentials, settings=_settings_of(request))"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 145,
+        "token": "settings",
+        "text": "def build_auth_router(limiter: Limiter, settings: Settings) -> APIRouter:"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 149,
+        "token": "settings",
+        "text": "two apps in one test session must not share mutable route state. `limiter` and `settings`"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 151,
+        "token": "settings",
+        "text": "`settings.login_rate_limit` once, at build time, rather than the route reaching into"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 152,
+        "token": "app.state",
+        "text": "`request.app.state` the way the other routes read settings — `@limiter.limit(...)` needs a"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 181,
+        "token": "settings",
+        "text": "settings = _settings_of(request)"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 201,
+        "token": "settings",
+        "text": "user, session=session, settings=settings, response=response"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 219,
+        "token": "settings",
+        "text": "@limiter.limit(settings.login_rate_limit)"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 226,
+        "token": "settings",
+        "text": "settings = _settings_of(request)"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 238,
+        "token": "settings",
+        "text": "user, session=session, settings=settings, response=response"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 264,
+        "token": "settings",
+        "text": "settings = _settings_of(request)"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 265,
+        "token": "settings",
+        "text": "presented = request.cookies.get(settings.refresh_cookie_name)"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 267,
+        "token": "settings",
+        "text": "return _unauthorized_refresh(request, settings)"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 274,
+        "token": "settings",
+        "text": "return _unauthorized_refresh(request, settings)"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 290,
+        "token": "settings",
+        "text": "return _unauthorized_refresh(request, settings)"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 293,
+        "token": "settings",
+        "text": "return _unauthorized_refresh(request, settings)"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 298,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 306,
+        "token": "settings",
+        "text": "access = _issue_access(stored.user_id, settings)"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 332,
+        "token": "settings",
+        "text": "settings = _settings_of(request)"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 333,
+        "token": "settings",
+        "text": "presented = request.cookies.get(settings.refresh_cookie_name)"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 343,
+        "token": "settings",
+        "text": "_clear_refresh_cookie(response, settings)"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 373,
+        "token": "settings",
+        "text": "user: User, *, session: AsyncSession, settings: Settings, response: Response"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 379,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 385,
+        "token": "settings",
+        "text": "return _issue_access(user.id, settings)"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 391,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 399,
+        "token": "settings",
+        "text": "expires_at = now + timedelta(days=settings.refresh_token_ttl_days)"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 412,
+        "token": "settings",
+        "text": "settings.refresh_cookie_name,"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 414,
+        "token": "settings",
+        "text": "max_age=settings.refresh_token_ttl_days * 24 * 60 * 60,"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 418,
+        "token": "settings",
+        "text": "secure=settings.use_secure_cookies,"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 427,
+        "token": "settings",
+        "text": "def _issue_access(user_id: uuid.UUID, settings: Settings) -> TokenResponse:"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 429,
+        "token": "settings",
+        "text": "access_token=issue_access_token(user_id=user_id, settings=settings),"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 431,
+        "token": "settings",
+        "text": "expires_in=settings.access_token_ttl_minutes * 60,"
+      },
+      {
+        "file": "apps/api/src/openposture_api/auth.py",
+        "line": 435,
+        "token": "settings",
+        "text": "def _clear_refresh_cookie(response: Response, settings: Settings) -> None:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,157 @@
+{
+  "full_name": "bhav09/gcp-voice-ai-framework",
+  "commit_sha": "c8adb868c8c7d7f6edbccab9d7cf6f5ecb769fb6",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 60,
+    "files_production": 49,
+    "files_test": 11,
+    "pct_production": 0.8167
+  },
+  "stars_gh": 4,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 60,
+    "py_loc": 2838,
+    "import_table": {
+      "src": 46,
+      "typing": 35,
+      "logging": 32,
+      "os": 25,
+      "pydantic": 16,
+      "asyncio": 15,
+      "pytest": 12,
+      "sys": 9,
+      "fastapi": 6,
+      "google.cloud": 6,
+      "json": 4,
+      "time": 4,
+      "base64": 3,
+      "re": 3,
+      "config": 2,
+      "google.": 2,
+      "google.genai": 2,
+      "abc": 2,
+      "uvicorn": 1,
+      "math": 1,
+      "struct": 1,
+      "uuid": 1,
+      "enum": 1,
+      "random": 1,
+      "functools": 1
+    },
+    "hits": [
+      {
+        "file": "config/settings.py",
+        "line": 6,
+        "token": "settings",
+        "text": "\"\"\"Global dynamic configuration settings for the Universal GCP Voice AI Agent.\"\"\""
+      },
+      {
+        "file": "config/settings.py",
+        "line": 73,
+        "token": "settings",
+        "text": "settings = VoiceAgentSettings()"
+      },
+      {
+        "file": "src/api/fastapi_app.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from config.settings import settings"
+      },
+      {
+        "file": "src/api/fastapi_app.py",
+        "line": 19,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/api/fastapi_app.py",
+        "line": 21,
+        "token": "settings",
+        "text": "allow_origins=settings.allowed_origins,"
+      },
+      {
+        "file": "src/api/fastapi_app.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "app.include_router(tools_router)"
+      },
+      {
+        "file": "src/api/fastapi_app.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(sessions_router)"
+      },
+      {
+        "file": "src/api/fastapi_app.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "app.include_router(voice_ws_router)"
+      },
+      {
+        "file": "src/api/fastapi_app.py",
+        "line": 37,
+        "token": "settings",
+        "text": "\"project_id\": settings.gcp_project_id,"
+      },
+      {
+        "file": "src/api/fastapi_app.py",
+        "line": 38,
+        "token": "settings",
+        "text": "\"provider\": settings.provider_type,"
+      },
+      {
+        "file": "src/api/fastapi_app.py",
+        "line": 39,
+        "token": "settings",
+        "text": "\"model\": settings.model_name,"
+      },
+      {
+        "file": "src/api/fastapi_app.py",
+        "line": 40,
+        "token": "settings",
+        "text": "\"voice\": settings.voice_name"
+      },
+      {
+        "file": "src/api/fastapi_app.py",
+        "line": 45,
+        "token": "settings",
+        "text": "uvicorn.run(\"src.api.fastapi_app:app\", host=settings.fastapi_host, port=settings.fastapi_port, reload=True)"
+      },
+      {
+        "file": "tests/unit/test_core.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from config.settings import settings"
+      },
+      {
+        "file": "tests/unit/test_core.py",
+        "line": 27,
+        "token": "settings",
+        "text": "def test_settings_initialization():"
+      },
+      {
+        "file": "tests/unit/test_core.py",
+        "line": 28,
+        "token": "settings",
+        "text": "assert settings.gcp_project_id is not None"
+      },
+      {
+        "file": "tests/unit/test_core.py",
+        "line": 29,
+        "token": "settings",
+        "text": "assert settings.provider_type in [\"vertex\", \"aistudio\"]"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 17
+}

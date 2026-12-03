@@ -1,0 +1,224 @@
+{
+  "full_name": "Aybis/maya-chat",
+  "commit_sha": "1ed1942262bd80bf085b4c15371c14337f26cf8e",
+  "catalog_baseline": "C1; C2",
+  "aggregate": {
+    "depends_total": 17,
+    "security_total": 1,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 17,
+  "coverage": {
+    "files_total": 25,
+    "files_production": 25,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 25,
+    "py_loc": 1256,
+    "import_table": {
+      "app": 33,
+      "fastapi": 13,
+      "datetime": 11,
+      "uuid": 10,
+      "json": 5,
+      "typing": 3,
+      "os": 2,
+      "httpx": 2,
+      "asyncio": 1,
+      "sys": 1,
+      "pydantic_settings": 1,
+      "aiosqlite": 1,
+      "pydantic": 1,
+      "hashlib": 1,
+      "hmac": 1,
+      "secrets": 1,
+      "time": 1,
+      "jwt": 1,
+      "openai": 1,
+      "anthropic": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "app.include_router(router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "app.include_router(ws_router)"
+      },
+      {
+        "file": "backend/app/api/routes/__init__.py",
+        "line": 5,
+        "token": "include_router",
+        "text": "router.include_router(auth.router, prefix=\"/auth\", tags=[\"auth\"])"
+      },
+      {
+        "file": "backend/app/api/routes/__init__.py",
+        "line": 6,
+        "token": "include_router",
+        "text": "router.include_router(projects.router, prefix=\"/projects\", tags=[\"projects\"])"
+      },
+      {
+        "file": "backend/app/api/routes/__init__.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "router.include_router(chat.router, prefix=\"/chat\", tags=[\"chat\"])"
+      },
+      {
+        "file": "backend/app/api/routes/__init__.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "router.include_router(memory.router, prefix=\"/memory\", tags=[\"memory\"])"
+      },
+      {
+        "file": "backend/app/api/routes/__init__.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "router.include_router(skills.router, prefix=\"/skills\", tags=[\"skills\"])"
+      },
+      {
+        "file": "backend/app/api/routes/__init__.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "router.include_router(files.router, prefix=\"/files\", tags=[\"files\"])"
+      },
+      {
+        "file": "backend/app/api/routes/__init__.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "router.include_router(analytics.router, prefix=\"/analytics\", tags=[\"analytics\"])"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 40,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "db = await aiosqlite.connect(settings.database_url.replace(\"sqlite+aiosqlite:///\", \"\"))"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 13,
+        "token": "settings",
+        "text": "async with aiosqlite.connect(settings.database_url.replace(\"sqlite+aiosqlite:///\", \"\")) as db:"
+      },
+      {
+        "file": "backend/app/services/auth.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 12,
+        "token": "settings",
+        "text": "self.openai_client = AsyncOpenAI(api_key=settings.openai_api_key) if settings.openai_api_key else None"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 13,
+        "token": "settings",
+        "text": "self.anthropic_client = AsyncAnthropic(api_key=settings.anthropic_api_key) if settings.anthropic_api_key else None"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 15,
+        "token": "settings",
+        "text": "api_key=settings.openrouter_api_key,"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 17,
+        "token": "settings",
+        "text": ") if settings.openrouter_api_key else None"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 21,
+        "token": "settings",
+        "text": "provider = settings.default_provider"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 38,
+        "token": "settings",
+        "text": "elif provider == \"surplus\" and settings.surplus_intelligence_enabled:"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 111,
+        "token": "settings",
+        "text": "if settings.track_tokens and (total_prompt_tokens or total_completion_tokens):"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 146,
+        "token": "settings",
+        "text": "if settings.track_tokens and (prompt_tokens or completion_tokens):"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 170,
+        "token": "settings",
+        "text": "f\"{settings.nine_router_url}/v1/chat/completions\","
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 219,
+        "token": "settings",
+        "text": "f\"{settings.surplus_intelligence_url}/v1/chat/completions\","
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 228,
+        "token": "settings",
+        "text": "\"Authorization\": f\"Bearer {settings.surplus_intelligence_api_key}\","
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 29
+}

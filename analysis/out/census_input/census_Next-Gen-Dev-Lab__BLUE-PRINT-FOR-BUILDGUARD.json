@@ -1,0 +1,253 @@
+{
+  "full_name": "Next-Gen-Dev-Lab/BLUE-PRINT-FOR-BUILDGUARD",
+  "commit_sha": "cca627a855263a50dfcb177ef612187599db1daf",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 19,
+    "files_production": 19,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 19,
+    "py_loc": 668,
+    "import_table": {
+      "services": 7,
+      "fastapi": 6,
+      "config": 5,
+      "api": 4,
+      "datetime": 3,
+      "sys": 1,
+      "loguru": 1,
+      "pydantic": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "langchain_text_splitters": 1,
+      "sentence_transformers": 1,
+      "pypdf": 1,
+      "mysql": 1,
+      "boto3": 1,
+      "botocore": 1,
+      "os": 1,
+      "faiss": 1,
+      "numpy": 1
+    },
+    "hits": [
+      {
+        "file": "genai/BuildGuard-GenAI-main/app.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from config.config import settings"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/app.py",
+        "line": 30,
+        "token": "settings",
+        "text": "level=settings.log_level,"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/app.py",
+        "line": 39,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/app.py",
+        "line": 51,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/app.py",
+        "line": 53,
+        "token": "settings",
+        "text": "allow_origins=[\"*\"] if settings.app_env == \"local\" else [],"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/app.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/app.py",
+        "line": 64,
+        "token": "include_router",
+        "text": "app.include_router(analyze_router)"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/app.py",
+        "line": 65,
+        "token": "include_router",
+        "text": "app.include_router(warning_router)"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/app.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(status_router)   # NEW"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/app.py",
+        "line": 72,
+        "token": "settings",
+        "text": "logger.info(f\"{settings.app_name} starting in '{settings.app_env}' mode\")"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/api/health.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from config.config import settings"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/api/health.py",
+        "line": 21,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"service\": settings.app_name}"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/api/health.py",
+        "line": 32,
+        "token": "settings",
+        "text": "\"service\": settings.app_name,"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/api/health.py",
+        "line": 33,
+        "token": "settings",
+        "text": "\"environment\": settings.app_env,"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/config/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "All services import `settings` from here instead of reading os.environ"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/config/config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/config/config.py",
+        "line": 76,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/config/config.py",
+        "line": 78,
+        "token": "settings",
+        "text": "Cached settings accessor. lru_cache means the .env file is parsed"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/config/config.py",
+        "line": 85,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/services/embedding_service.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from config.config import settings"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/services/embedding_service.py",
+        "line": 11,
+        "token": "settings",
+        "text": "settings.embedding_model_name"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/services/rds-service.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from config.config import settings"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/services/rds-service.py",
+        "line": 10,
+        "token": "settings",
+        "text": "host=settings.rds_host,"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/services/rds-service.py",
+        "line": 11,
+        "token": "settings",
+        "text": "port=settings.rds_port,"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/services/rds-service.py",
+        "line": 12,
+        "token": "settings",
+        "text": "user=settings.rds_user,"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/services/rds-service.py",
+        "line": 13,
+        "token": "settings",
+        "text": "password=settings.rds_password,"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/services/rds-service.py",
+        "line": 14,
+        "token": "settings",
+        "text": "database=settings.rds_db_name"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/services/vector_service.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from config.config import settings"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/services/vector_service.py",
+        "line": 16,
+        "token": "settings",
+        "text": "if os.path.exists(settings.faiss_index_path):"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/services/vector_service.py",
+        "line": 17,
+        "token": "settings",
+        "text": "self.index = faiss.read_index(settings.faiss_index_path)"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/services/vector_service.py",
+        "line": 50,
+        "token": "settings",
+        "text": "os.makedirs(os.path.dirname(settings.faiss_index_path), exist_ok=True)"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/services/vector_service.py",
+        "line": 51,
+        "token": "settings",
+        "text": "faiss.write_index(self.index, settings.faiss_index_path)"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/services/vector_service.py",
+        "line": 57,
+        "token": "settings",
+        "text": "if os.path.exists(settings.faiss_index_path):"
+      },
+      {
+        "file": "genai/BuildGuard-GenAI-main/services/vector_service.py",
+        "line": 58,
+        "token": "settings",
+        "text": "self.index = faiss.read_index(settings.faiss_index_path)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 34
+}

@@ -1,0 +1,291 @@
+{
+  "full_name": "iris-wamo/engineering-excellence-group-b",
+  "commit_sha": "0a0e1d59246c7ea2d829b70cd44c69a30d501378",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 30,
+    "security_total": 0,
+    "annotated_depends_total": 60,
+    "yield_dep_total": 3
+  },
+  "depends_total": 30,
+  "coverage": {
+    "files_total": 129,
+    "files_production": 95,
+    "files_test": 34,
+    "pct_production": 0.7364
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 129,
+    "py_loc": 6432,
+    "import_table": {
+      "app": 264,
+      "sqlalchemy": 106,
+      "fastapi": 28,
+      "typing": 24,
+      "pydantic": 24,
+      "pytest": 22,
+      "datetime": 16,
+      "collections": 8,
+      "httpx": 8,
+      "logging": 6,
+      "alembic": 6,
+      "pydantic_settings": 3,
+      "__future__": 3,
+      "enum": 3,
+      "asyncio": 3,
+      "argparse": 1,
+      "random": 1,
+      "sys": 1,
+      "time": 1,
+      "scripts": 1,
+      "tests": 1
+    },
+    "hits": [
+      {
+        "file": "session-01-api-design/alembic/env.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "session-01-api-design/alembic/env.py",
+        "line": 14,
+        "token": "settings",
+        "text": "# Take the database URL from our settings (.env) instead of alembic.ini."
+      },
+      {
+        "file": "session-01-api-design/alembic/env.py",
+        "line": 17,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", str(settings.database_url))"
+      },
+      {
+        "file": "session-01-api-design/app/main.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "session-01-api-design/app/api/v1/__init__.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "api_router.include_router(projects_router)"
+      },
+      {
+        "file": "session-01-api-design/app/api/v1/__init__.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "api_router.include_router(users_router)"
+      },
+      {
+        "file": "session-01-api-design/app/api/v1/__init__.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "api_router.include_router(tasks_router)"
+      },
+      {
+        "file": "session-01-api-design/app/core/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "session-01-api-design/app/core/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "\"\"\"App settings, read from the .env file.\"\"\""
+      },
+      {
+        "file": "session-01-api-design/app/core/config.py",
+        "line": 13,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "session-01-api-design/app/db/session.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "session-01-api-design/app/db/session.py",
+        "line": 9,
+        "token": "settings",
+        "text": "engine = create_engine(str(settings.database_url))"
+      },
+      {
+        "file": "session-01-api-design/tests/conftest.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "session-01-api-design/tests/conftest.py",
+        "line": 15,
+        "token": "settings",
+        "text": "base_url, _, db_name = str(settings.database_url).rpartition(\"/\")"
+      },
+      {
+        "file": "session-02-dockerization-and-code-quality/alembic/env.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "session-02-dockerization-and-code-quality/alembic/env.py",
+        "line": 19,
+        "token": "settings",
+        "text": "# Take the database URL from our settings (.env) instead of alembic.ini."
+      },
+      {
+        "file": "session-02-dockerization-and-code-quality/alembic/env.py",
+        "line": 22,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", str(settings.database_url))"
+      },
+      {
+        "file": "session-02-dockerization-and-code-quality/app/main.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "session-02-dockerization-and-code-quality/app/api/v1/__init__.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "api_router.include_router(projects_router)"
+      },
+      {
+        "file": "session-02-dockerization-and-code-quality/app/api/v1/__init__.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "api_router.include_router(tasks_router)"
+      },
+      {
+        "file": "session-02-dockerization-and-code-quality/app/api/v1/__init__.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "api_router.include_router(users_router)"
+      },
+      {
+        "file": "session-02-dockerization-and-code-quality/app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from the environment.\"\"\""
+      },
+      {
+        "file": "session-02-dockerization-and-code-quality/app/core/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "session-02-dockerization-and-code-quality/app/core/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "\"\"\"App settings, read from the .env file.\"\"\""
+      },
+      {
+        "file": "session-02-dockerization-and-code-quality/app/core/config.py",
+        "line": 15,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "session-02-dockerization-and-code-quality/app/db/session.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "session-02-dockerization-and-code-quality/app/db/session.py",
+        "line": 15,
+        "token": "settings",
+        "text": "engine = create_async_engine(str(settings.database_url))"
+      },
+      {
+        "file": "session-02-dockerization-and-code-quality/tests/conftest.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "session-02-dockerization-and-code-quality/tests/conftest.py",
+        "line": 16,
+        "token": "settings",
+        "text": "_base_url, _, _db_name = str(settings.database_url).rpartition(\"/\")"
+      },
+      {
+        "file": "session-03-db-transactions-migrations/alembic/env.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "session-03-db-transactions-migrations/alembic/env.py",
+        "line": 19,
+        "token": "settings",
+        "text": "# Take the database URL from our settings (.env) instead of alembic.ini."
+      },
+      {
+        "file": "session-03-db-transactions-migrations/alembic/env.py",
+        "line": 22,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", str(settings.database_url))"
+      },
+      {
+        "file": "session-03-db-transactions-migrations/app/main.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "session-03-db-transactions-migrations/app/api/v1/__init__.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "api_router.include_router(projects_router)"
+      },
+      {
+        "file": "session-03-db-transactions-migrations/app/api/v1/__init__.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "api_router.include_router(tasks_router)"
+      },
+      {
+        "file": "session-03-db-transactions-migrations/app/api/v1/__init__.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "api_router.include_router(users_router)"
+      },
+      {
+        "file": "session-03-db-transactions-migrations/app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from the environment.\"\"\""
+      },
+      {
+        "file": "session-03-db-transactions-migrations/app/core/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "session-03-db-transactions-migrations/app/core/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "\"\"\"App settings, read from the .env file.\"\"\""
+      },
+      {
+        "file": "session-03-db-transactions-migrations/app/core/config.py",
+        "line": 15,
+        "token": "settings",
+        "text": "settings = Settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

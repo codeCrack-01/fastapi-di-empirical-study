@@ -1,0 +1,316 @@
+{
+  "full_name": "willianpinho/wk-watchdog-genai",
+  "commit_sha": "99212d4f2d59ac29432a6426eab90c45dc24faf0",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 0,
+    "annotated_depends_total": 3,
+    "yield_dep_total": 1
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 78,
+    "files_production": 50,
+    "files_test": 28,
+    "pct_production": 0.641
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 78,
+    "py_loc": 7052,
+    "import_table": {
+      "watchdog_core": 86,
+      "__future__": 61,
+      "typing": 30,
+      "watchdog_api": 30,
+      "datetime": 26,
+      "watchdog_sdk": 26,
+      "opentelemetry": 23,
+      "collections": 19,
+      "pathlib": 18,
+      "httpx": 17,
+      "aiosqlite": 16,
+      "uuid": 15,
+      "pytest_asyncio": 13,
+      "fastapi": 11,
+      "time": 9,
+      "pytest": 8,
+      "hypothesis": 8,
+      "logging": 7,
+      "pydantic": 6,
+      "asyncio": 6,
+      "json": 5,
+      "respx": 5,
+      "dataclasses": 4,
+      "re": 4,
+      "contextlib": 3,
+      "structlog": 3,
+      "prometheus_client": 3,
+      "hashlib": 3,
+      "math": 3,
+      "importlib": 3,
+      "random": 3,
+      "hmac": 2,
+      "anthropic": 2,
+      "sys": 2,
+      "pydantic_settings": 1,
+      "Turn": 1,
+      "builders": 1,
+      "inspect": 1,
+      "urllib": 1,
+      "atexit": 1,
+      "threading": 1,
+      "email": 1,
+      "unittest": 1,
+      "subprocess": 1,
+      "os": 1,
+      "argparse": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/src/watchdog_api/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "file). Validates the SQLite URL scheme at settings-load time;"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/config.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/config.py",
+        "line": 21,
+        "token": "settings",
+        "text": "\"\"\"Runtime settings loaded from environment.\"\"\""
+      },
+      {
+        "file": "apps/api/src/watchdog_api/config.py",
+        "line": 62,
+        "token": "settings",
+        "text": "def load_settings() -> Settings:"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/config.py",
+        "line": 63,
+        "token": "settings",
+        "text": "\"\"\"Load settings from environment."
+      },
+      {
+        "file": "apps/api/src/watchdog_api/dependencies.py",
+        "line": 31,
+        "token": "app.state",
+        "text": "settings: Settings = request.app.state.settings"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/dependencies.py",
+        "line": 32,
+        "token": "settings",
+        "text": "async with aiosqlite.connect(str(settings.db_path)) as conn:"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "2. If `settings.webhook_target_url` is set, start the"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "from watchdog_api.config import Settings, load_settings"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/main.py",
+        "line": 57,
+        "token": "app.state",
+        "text": "settings: Settings = app.state.settings"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/main.py",
+        "line": 58,
+        "token": "settings",
+        "text": "db_path = settings.db_path"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/main.py",
+        "line": 66,
+        "token": "settings",
+        "text": "if settings.webhook_target_url:"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/main.py",
+        "line": 70,
+        "token": "settings",
+        "text": "target_url=settings.webhook_target_url,"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/main.py",
+        "line": 71,
+        "token": "settings",
+        "text": "secret=settings.webhook_secret,"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/main.py",
+        "line": 73,
+        "token": "settings",
+        "text": "poll_interval_seconds=settings.worker_poll_interval_seconds,"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/main.py",
+        "line": 76,
+        "token": "settings",
+        "text": "logger.info(\"outbox-worker-started\", target=settings.webhook_target_url)"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/main.py",
+        "line": 90,
+        "token": "settings",
+        "text": "settings: Settings | None = None,"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/main.py",
+        "line": 94,
+        "token": "settings",
+        "text": "\"\"\"Build a fresh FastAPI app wired to `settings`."
+      },
+      {
+        "file": "apps/api/src/watchdog_api/main.py",
+        "line": 99,
+        "token": "settings",
+        "text": "resolved = settings or load_settings()"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/main.py",
+        "line": 107,
+        "token": "app.state",
+        "text": "app.state.settings = resolved"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/main.py",
+        "line": 108,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/main.py",
+        "line": 109,
+        "token": "include_router",
+        "text": "app.include_router(ingestion_router)"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/main.py",
+        "line": 110,
+        "token": "include_router",
+        "text": "app.include_router(sink_router)"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/main.py",
+        "line": 111,
+        "token": "include_router",
+        "text": "app.include_router(metrics_router)"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/main.py",
+        "line": 112,
+        "token": "include_router",
+        "text": "app.include_router(dashboard_router)"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/observability/otel.py",
+        "line": 3,
+        "token": "settings",
+        "text": "`configure_otel(settings, app, *, span_processor=None)` wires up:"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/observability/otel.py",
+        "line": 7,
+        "token": "settings",
+        "text": "`deployment.environment=settings.env`)."
+      },
+      {
+        "file": "apps/api/src/watchdog_api/observability/otel.py",
+        "line": 53,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/observability/otel.py",
+        "line": 67,
+        "token": "settings",
+        "text": "\"deployment.environment\": settings.env,"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/observability/otel.py",
+        "line": 75,
+        "token": "settings",
+        "text": "endpoint = settings.otel_exporter_otlp_endpoint or _DEFAULT_OTLP_ENDPOINT"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/routes/sink.py",
+        "line": 9,
+        "token": "app.state",
+        "text": "* Stashes the parsed payload in `request.app.state.sink_received`"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/routes/sink.py",
+        "line": 49,
+        "token": "app.state",
+        "text": "secret = request.app.state.settings.webhook_secret"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/routes/sink.py",
+        "line": 65,
+        "token": "app.state",
+        "text": "received: list[dict[str, Any]] = getattr(request.app.state, \"sink_received\", [])"
+      },
+      {
+        "file": "apps/api/src/watchdog_api/routes/sink.py",
+        "line": 67,
+        "token": "app.state",
+        "text": "request.app.state.sink_received = received"
+      },
+      {
+        "file": "apps/api/tests/conftest.py",
+        "line": 23,
+        "token": "settings",
+        "text": "settings = Settings(db_url=f\"sqlite+aiosqlite:///{db_path}\", otel_enabled=False)"
+      },
+      {
+        "file": "apps/api/tests/conftest.py",
+        "line": 24,
+        "token": "settings",
+        "text": "app = create_app(settings)"
+      },
+      {
+        "file": "apps/api/tests/test_contract_openapi.py",
+        "line": 31,
+        "token": "settings",
+        "text": "settings = Settings(db_url=f\"sqlite+aiosqlite:///{db_path}\", otel_enabled=False)"
+      },
+      {
+        "file": "apps/api/tests/test_contract_openapi.py",
+        "line": 32,
+        "token": "settings",
+        "text": "app = create_app(settings)"
+      },
+      {
+        "file": "apps/api/tests/test_dashboard_routes.py",
+        "line": 27,
+        "token": "settings",
+        "text": "settings = Settings(db_url=f\"sqlite+aiosqlite:///{db_path}\", otel_enabled=False)"
+      },
+      {
+        "file": "apps/api/tests/test_dashboard_routes.py",
+        "line": 28,
+        "token": "settings",
+        "text": "app = create_app(settings)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

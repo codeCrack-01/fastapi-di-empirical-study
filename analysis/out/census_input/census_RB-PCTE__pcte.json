@@ -1,0 +1,176 @@
+{
+  "full_name": "RB-PCTE/pcte",
+  "commit_sha": "7c45df3b8732145991487bd943145cf20a026785",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 22,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 22,
+  "coverage": {
+    "files_total": 18,
+    "files_production": 15,
+    "files_test": 3,
+    "pct_production": 0.8333
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 18,
+    "py_loc": 2279,
+    "import_table": {
+      "app": 21,
+      "__future__": 12,
+      "asyncpg": 11,
+      "fastapi": 11,
+      "datetime": 5,
+      "uuid": 5,
+      "typing": 4,
+      "pydantic": 4,
+      "jwt": 2,
+      "os": 2,
+      "pytest": 2,
+      "calendar": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "the": 1,
+      "asyncio": 1,
+      "time": 1,
+      "dataclasses": 1,
+      "httpx": 1,
+      "warnings": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/auth.py",
+        "line": 21,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 38,
+        "token": "settings",
+        "text": "jwks_client = PyJWKClient(settings.SUPABASE_JWKS_URL)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 68,
+        "token": "settings",
+        "text": "issuer=settings.supabase_issuer,"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 32,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 12,
+        "token": "settings",
+        "text": "pool_a = await asyncpg.create_pool(settings.DB_A_URL, min_size=1, max_size=10)"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 14,
+        "token": "settings",
+        "text": "if settings.DB_B_URL:"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 15,
+        "token": "settings",
+        "text": "pool_b = await asyncpg.create_pool(settings.DB_B_URL, min_size=1, max_size=5)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "allow_origins=settings.allowed_origins_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(state.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "app.include_router(equipment.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(locations.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(moves.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "# app.include_router(corrections.router)"
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 8,
+        "token": "settings",
+        "text": "working directory*. A module-level `from app.config import settings` would"
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 11,
+        "token": "settings",
+        "text": "rather than a clean pass. Every fixture that needs settings imports it inside"
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 186,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 193,
+        "token": "settings",
+        "text": "conn = await asyncpg.connect(settings.DB_A_URL)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 21
+}

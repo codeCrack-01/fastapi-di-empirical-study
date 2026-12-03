@@ -1,0 +1,322 @@
+{
+  "full_name": "whitebreadisu/hyperspacevault",
+  "commit_sha": "b821a69e7c06df99a83f3daeca1c70e8594e790d",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 42,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 4
+  },
+  "depends_total": 42,
+  "coverage": {
+    "files_total": 192,
+    "files_production": 129,
+    "files_test": 63,
+    "pct_production": 0.6719
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 192,
+    "py_loc": 32370,
+    "import_table": {
+      "app": 333,
+      "sqlalchemy": 151,
+      "os": 48,
+      "fastapi": 46,
+      "datetime": 45,
+      "pytest": 43,
+      "typing": 42,
+      "alembic": 33,
+      "__future__": 28,
+      "dataclasses": 19,
+      "json": 17,
+      "logging": 16,
+      "httpx": 13,
+      "time": 12,
+      "io": 12,
+      "pathlib": 9,
+      "collections": 8,
+      "pydantic": 8,
+      "argparse": 7,
+      "csv": 5,
+      "sys": 4,
+      "re": 4,
+      "decimal": 4,
+      "urllib": 3,
+      "openpyxl": 3,
+      "uuid": 3,
+      "firebase_admin": 2,
+      "a": 2,
+      "google.cloud": 2,
+      "PIL": 2,
+      "psycopg2": 2,
+      "py7zr": 2,
+      "its": 2,
+      "threading": 2,
+      "types": 2,
+      "per": 1,
+      "traceback": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "unicodedata": 1,
+      "tempfile": 1,
+      "adapter": 1,
+      "secrets": 1,
+      "GET": 1,
+      "compute_display_price": 1,
+      "the": 1,
+      "importlib": 1,
+      "driving": 1,
+      "router": 1,
+      "0": 1,
+      "unittest": 1,
+      "end": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/versions/0026_tenant_settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Add tenant_settings (BL-35 hard/soft keep-limit enforcement mode)"
+      },
+      {
+        "file": "backend/alembic/versions/0026_tenant_settings.py",
+        "line": 16,
+        "token": "settings",
+        "text": "(app/repositories/tenant_settings.py's DEFAULT_CAP_MODE), so a brand new"
+      },
+      {
+        "file": "backend/alembic/versions/0026_tenant_settings.py",
+        "line": 31,
+        "token": "settings",
+        "text": "/api/settings/limits upsert path (only touched when the request body"
+      },
+      {
+        "file": "backend/alembic/versions/0026_tenant_settings.py",
+        "line": 53,
+        "token": "settings",
+        "text": "\"tenant_settings\","
+      },
+      {
+        "file": "backend/alembic/versions/0026_tenant_settings.py",
+        "line": 79,
+        "token": "settings",
+        "text": "\"cap_mode IN ('hard', 'soft')\", name=\"ck_tenant_settings_cap_mode\""
+      },
+      {
+        "file": "backend/alembic/versions/0026_tenant_settings.py",
+        "line": 83,
+        "token": "settings",
+        "text": "op.execute(\"ALTER TABLE tenant_settings ENABLE ROW LEVEL SECURITY\")"
+      },
+      {
+        "file": "backend/alembic/versions/0026_tenant_settings.py",
+        "line": 84,
+        "token": "settings",
+        "text": "op.execute(\"ALTER TABLE tenant_settings FORCE ROW LEVEL SECURITY\")"
+      },
+      {
+        "file": "backend/alembic/versions/0026_tenant_settings.py",
+        "line": 87,
+        "token": "settings",
+        "text": "CREATE POLICY tenant_isolation ON tenant_settings"
+      },
+      {
+        "file": "backend/alembic/versions/0026_tenant_settings.py",
+        "line": 92,
+        "token": "settings",
+        "text": "op.execute(\"GRANT INSERT, UPDATE, DELETE ON tenant_settings TO swu_app\")"
+      },
+      {
+        "file": "backend/alembic/versions/0026_tenant_settings.py",
+        "line": 96,
+        "token": "settings",
+        "text": "op.execute(\"REVOKE INSERT, UPDATE, DELETE ON tenant_settings FROM swu_app\")"
+      },
+      {
+        "file": "backend/alembic/versions/0026_tenant_settings.py",
+        "line": 97,
+        "token": "settings",
+        "text": "op.execute(\"DROP POLICY tenant_isolation ON tenant_settings\")"
+      },
+      {
+        "file": "backend/alembic/versions/0026_tenant_settings.py",
+        "line": 98,
+        "token": "settings",
+        "text": "op.execute(\"ALTER TABLE tenant_settings NO FORCE ROW LEVEL SECURITY\")"
+      },
+      {
+        "file": "backend/alembic/versions/0026_tenant_settings.py",
+        "line": 99,
+        "token": "settings",
+        "text": "op.execute(\"ALTER TABLE tenant_settings DISABLE ROW LEVEL SECURITY\")"
+      },
+      {
+        "file": "backend/alembic/versions/0026_tenant_settings.py",
+        "line": 100,
+        "token": "settings",
+        "text": "op.drop_table(\"tenant_settings\")"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 64,
+        "token": "settings",
+        "text": "hypothetical: found live in dev 2026-07-13, PUT /api/settings/limits"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 72,
+        "token": "request.state",
+        "text": "P6 stage 1: tenant_id is also stashed on request.state so the request"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 128,
+        "token": "request.state",
+        "text": "request.state.tenant_id = tenant_id"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 197,
+        "token": "request.state",
+        "text": "request.state.tenant_id = None"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 263,
+        "token": "request.state",
+        "text": "request.state.tenant_id = None  # never log a share read as the owner"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 264,
+        "token": "request.state",
+        "text": "request.state.share = row"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 293,
+        "token": "request.state",
+        "text": "request.state.tenant_id = None"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "from app.routers import settings as settings_router"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 62,
+        "token": "add_middleware",
+        "text": "# log_requests -- deliberately the opposite of \"last add_middleware() call"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 63,
+        "token": "add_middleware",
+        "text": "# wraps outermost\". Starlette's add_middleware() inserts each new middleware"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 86,
+        "token": "add_middleware",
+        "text": "app.add_middleware(GZipMiddleware, minimum_size=500)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 90,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 107,
+        "token": "add_middleware",
+        "text": "# GZip-ordering comment above (add_middleware() inserts at the FRONT of"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 115,
+        "token": "request.state",
+        "text": "# limiters use request.state.tenant_id instead so they're unaffected --"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 129,
+        "token": "add_middleware",
+        "text": "app.add_middleware(ProxyHeadersMiddleware, trusted_hosts=\"*\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 131,
+        "token": "include_router",
+        "text": "app.include_router(sets_router.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 132,
+        "token": "include_router",
+        "text": "app.include_router(base_cards_router.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 133,
+        "token": "include_router",
+        "text": "app.include_router(catalog_router.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 134,
+        "token": "include_router",
+        "text": "app.include_router(images_router.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 135,
+        "token": "include_router",
+        "text": "app.include_router(inventory_router.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 136,
+        "token": "include_router",
+        "text": "app.include_router(account_router.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 137,
+        "token": "include_router",
+        "text": "app.include_router(settings_router.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 138,
+        "token": "include_router",
+        "text": "app.include_router(feedback_router.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 139,
+        "token": "include_router",
+        "text": "app.include_router(deck_check_router.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 140,
+        "token": "include_router",
+        "text": "app.include_router(shares_router.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 141,
+        "token": "include_router",
+        "text": "app.include_router(shares_router.shared_router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

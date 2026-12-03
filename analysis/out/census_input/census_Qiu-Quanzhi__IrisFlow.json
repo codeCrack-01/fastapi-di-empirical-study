@@ -1,0 +1,303 @@
+{
+  "full_name": "Qiu-Quanzhi/IrisFlow",
+  "commit_sha": "8266946f9c9c25d20af6dd7e9fcae104ca3eaddd",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 20,
+    "files_production": 20,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 20,
+    "py_loc": 5422,
+    "import_table": {
+      "llm": 57,
+      "logging": 14,
+      "core": 14,
+      "__future__": 11,
+      "typing": 10,
+      "fastapi": 9,
+      "asyncio": 7,
+      "time": 5,
+      "pydantic": 5,
+      "json": 5,
+      "pathlib": 4,
+      "collections": 4,
+      "re": 4,
+      "httpx": 4,
+      "sys": 2,
+      "uuid": 2,
+      "contextlib": 1,
+      "starlette": 1,
+      "tomllib": 1,
+      "dataclasses": 1,
+      "platform": 1,
+      "os": 1,
+      "shutil": 1,
+      "subprocess": 1,
+      "threading": 1,
+      "enum": 1,
+      "sqlite3": 1,
+      "datetime": 1,
+      "base64": 1,
+      "markitdown": 1,
+      "abc": 1,
+      "math": 1,
+      "trafilatura": 1
+    },
+    "hits": [
+      {
+        "file": "backend/main.py",
+        "line": 113,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 143,
+        "token": "include_router",
+        "text": "app.include_router(core_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 144,
+        "token": "include_router",
+        "text": "app.include_router(llm_router)"
+      },
+      {
+        "file": "backend/core/__init__.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "router.include_router(info_router)"
+      },
+      {
+        "file": "backend/core/config.py",
+        "line": 207,
+        "token": "settings",
+        "text": "_SESSION_SETTINGS_PATH = Path(__file__).resolve().parent.parent / \"data\" / \"session_settings.json\""
+      },
+      {
+        "file": "backend/core/config.py",
+        "line": 210,
+        "token": "settings",
+        "text": "_session_settings: dict[str, object] | None = None"
+      },
+      {
+        "file": "backend/core/config.py",
+        "line": 213,
+        "token": "settings",
+        "text": "def _load_session_settings() -> dict[str, object]:"
+      },
+      {
+        "file": "backend/core/config.py",
+        "line": 222,
+        "token": "settings",
+        "text": "def _save_session_settings(data: dict[str, object]) -> None:"
+      },
+      {
+        "file": "backend/core/config.py",
+        "line": 232,
+        "token": "settings",
+        "text": "def get_default_session_settings() -> dict[str, object]:"
+      },
+      {
+        "file": "backend/core/config.py",
+        "line": 234,
+        "token": "settings",
+        "text": "global _session_settings"
+      },
+      {
+        "file": "backend/core/config.py",
+        "line": 235,
+        "token": "settings",
+        "text": "if _session_settings is None:"
+      },
+      {
+        "file": "backend/core/config.py",
+        "line": 238,
+        "token": "settings",
+        "text": "_session_settings = _load_session_settings() or fallback"
+      },
+      {
+        "file": "backend/core/config.py",
+        "line": 239,
+        "token": "settings",
+        "text": "return dict(_session_settings)"
+      },
+      {
+        "file": "backend/core/config.py",
+        "line": 242,
+        "token": "settings",
+        "text": "def apply_default_session_settings(updates: dict[str, object]) -> None:"
+      },
+      {
+        "file": "backend/core/config.py",
+        "line": 244,
+        "token": "settings",
+        "text": "global _session_settings"
+      },
+      {
+        "file": "backend/core/config.py",
+        "line": 245,
+        "token": "settings",
+        "text": "current = get_default_session_settings()"
+      },
+      {
+        "file": "backend/core/config.py",
+        "line": 248,
+        "token": "settings",
+        "text": "_session_settings = current"
+      },
+      {
+        "file": "backend/core/config.py",
+        "line": 249,
+        "token": "settings",
+        "text": "_save_session_settings(current)"
+      },
+      {
+        "file": "backend/llm/chat.py",
+        "line": 55,
+        "token": "settings",
+        "text": "def apply_settings(self, settings: \"SessionSettings\") -> None:"
+      },
+      {
+        "file": "backend/llm/chat.py",
+        "line": 63,
+        "token": "settings",
+        "text": "setattr(self, key, getattr(settings, key))"
+      },
+      {
+        "file": "backend/llm/models.py",
+        "line": 204,
+        "token": "settings",
+        "text": "settings: SessionSettings | None = Field(default=None, description=\"会话 LLM 参数设定\")"
+      },
+      {
+        "file": "backend/llm/models.py",
+        "line": 215,
+        "token": "settings",
+        "text": "settings: SessionSettings | None = Field(default=None, description=\"会话 LLM 参数设定（覆盖会话存储值）\")"
+      },
+      {
+        "file": "backend/llm/models.py",
+        "line": 272,
+        "token": "settings",
+        "text": "settings: SessionSettings | None = Field(default=None, description=\"会话 LLM 参数设定\")"
+      },
+      {
+        "file": "backend/llm/router.py",
+        "line": 81,
+        "token": "settings",
+        "text": "apply_default_session_settings,"
+      },
+      {
+        "file": "backend/llm/router.py",
+        "line": 87,
+        "token": "settings",
+        "text": "get_default_session_settings,"
+      },
+      {
+        "file": "backend/llm/router.py",
+        "line": 529,
+        "token": "settings",
+        "text": "# 构建 settings：请求提供 > 后端默认（None 表示由模型决定）"
+      },
+      {
+        "file": "backend/llm/router.py",
+        "line": 530,
+        "token": "settings",
+        "text": "if request.settings:"
+      },
+      {
+        "file": "backend/llm/router.py",
+        "line": 531,
+        "token": "settings",
+        "text": "settings = request.settings"
+      },
+      {
+        "file": "backend/llm/router.py",
+        "line": 533,
+        "token": "settings",
+        "text": "# 旧字段兼容：仅有 system_prompt 时构建最小 settings"
+      },
+      {
+        "file": "backend/llm/router.py",
+        "line": 534,
+        "token": "settings",
+        "text": "settings = SessionSettings(system_prompt=request.system_prompt)"
+      },
+      {
+        "file": "backend/llm/router.py",
+        "line": 536,
+        "token": "settings",
+        "text": "d = get_default_session_settings()"
+      },
+      {
+        "file": "backend/llm/router.py",
+        "line": 537,
+        "token": "settings",
+        "text": "settings = SessionSettings("
+      },
+      {
+        "file": "backend/llm/router.py",
+        "line": 548,
+        "token": "settings",
+        "text": "request.model, settings.system_prompt,"
+      },
+      {
+        "file": "backend/llm/router.py",
+        "line": 550,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "backend/llm/router.py",
+        "line": 597,
+        "token": "settings",
+        "text": "if request.settings:"
+      },
+      {
+        "file": "backend/llm/router.py",
+        "line": 598,
+        "token": "settings",
+        "text": "chat.apply_settings(request.settings)"
+      },
+      {
+        "file": "backend/llm/router.py",
+        "line": 599,
+        "token": "settings",
+        "text": "await session_store.update_settings(session_id, request.settings)"
+      },
+      {
+        "file": "backend/llm/router.py",
+        "line": 601,
+        "token": "settings",
+        "text": "new_sp = request.settings.system_prompt"
+      },
+      {
+        "file": "backend/llm/router.py",
+        "line": 1034,
+        "token": "settings",
+        "text": "@router.get(\"/api/session-settings/default\")"
+      },
+      {
+        "file": "backend/llm/router.py",
+        "line": 1035,
+        "token": "settings",
+        "text": "async def get_session_settings_default() -> dict[str, object]:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

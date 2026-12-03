@@ -1,0 +1,292 @@
+{
+  "full_name": "andypduk/supergrok-zed",
+  "commit_sha": "8035c1bf7c6543415306b542f3bf29c1ddec23be",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 16,
+    "files_production": 9,
+    "files_test": 7,
+    "pct_production": 0.5625
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 16,
+    "py_loc": 1521,
+    "import_table": {
+      "supergrok_zed": 25,
+      "httpx": 8,
+      "__future__": 6,
+      "pathlib": 5,
+      "time": 4,
+      "fastapi": 3,
+      "os": 3,
+      "sys": 3,
+      "typing": 3,
+      "logging": 3,
+      "pytest": 3,
+      "asyncio": 2,
+      "json": 2,
+      "respx": 2,
+      "argparse": 1,
+      "re": 1,
+      "shutil": 1,
+      "subprocess": 1,
+      "uvicorn": 1,
+      "tomllib": 1,
+      "dataclasses": 1,
+      "random": 1
+    },
+    "hits": [
+      {
+        "file": "src/supergrok_zed/app.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from supergrok_zed.config import Settings, load_settings"
+      },
+      {
+        "file": "src/supergrok_zed/app.py",
+        "line": 11,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "src/supergrok_zed/app.py",
+        "line": 12,
+        "token": "settings",
+        "text": "settings = settings or load_settings()"
+      },
+      {
+        "file": "src/supergrok_zed/app.py",
+        "line": 14,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "src/supergrok_zed/app.py",
+        "line": 22,
+        "token": "settings",
+        "text": "return list_models(settings)"
+      },
+      {
+        "file": "src/supergrok_zed/app.py",
+        "line": 48,
+        "token": "settings",
+        "text": "return await proxy_chat_completions(settings, body)"
+      },
+      {
+        "file": "src/supergrok_zed/cli.py",
+        "line": 17,
+        "token": "settings",
+        "text": "load_settings,"
+      },
+      {
+        "file": "src/supergrok_zed/cli.py",
+        "line": 57,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "src/supergrok_zed/cli.py",
+        "line": 58,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level)"
+      },
+      {
+        "file": "src/supergrok_zed/cli.py",
+        "line": 59,
+        "token": "settings",
+        "text": "if settings.host in {\"0.0.0.0\", \"::\"} and not settings.allow_remote:"
+      },
+      {
+        "file": "src/supergrok_zed/cli.py",
+        "line": 65,
+        "token": "settings",
+        "text": "app = create_app(settings)"
+      },
+      {
+        "file": "src/supergrok_zed/cli.py",
+        "line": 66,
+        "token": "settings",
+        "text": "uvicorn.run(app, host=settings.host, port=settings.port, log_level=settings.log_level.lower())"
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 82,
+        "token": "settings",
+        "text": "def load_settings("
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 106,
+        "token": "settings",
+        "text": "settings = Settings("
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 127,
+        "token": "settings",
+        "text": "settings.host = env[\"SUPERGROK_ZED_HOST\"]"
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 129,
+        "token": "settings",
+        "text": "settings.port = int(env[\"SUPERGROK_ZED_PORT\"])"
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 131,
+        "token": "settings",
+        "text": "settings.default_model = env[\"SUPERGROK_ZED_DEFAULT_MODEL\"]"
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 133,
+        "token": "settings",
+        "text": "settings.upstream = env[\"SUPERGROK_ZED_UPSTREAM\"].rstrip(\"/\")"
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 135,
+        "token": "settings",
+        "text": "settings.log_level = env[\"SUPERGROK_ZED_LOG_LEVEL\"]"
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 137,
+        "token": "settings",
+        "text": "settings.allow_remote = _parse_bool(env[\"SUPERGROK_ZED_ALLOW_REMOTE\"])"
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 141,
+        "token": "settings",
+        "text": "settings.auth_mode = mode"
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 144,
+        "token": "settings",
+        "text": "settings.env_file_path = ("
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 149,
+        "token": "settings",
+        "text": "if settings.auth_mode == AUTH_MODE_OAUTH:"
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 152,
+        "token": "settings",
+        "text": "settings.access_token = access.strip()"
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 155,
+        "token": "settings",
+        "text": "settings.refresh_token = refresh.strip()"
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 156,
+        "token": "settings",
+        "text": "settings.token_expires_at = _parse_expires_at(env.get(\"XAI_TOKEN_EXPIRES_AT\"))"
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 157,
+        "token": "settings",
+        "text": "settings.api_key = None"
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 161,
+        "token": "settings",
+        "text": "settings.api_key = key.strip()"
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 163,
+        "token": "settings",
+        "text": "settings.api_key = None"
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 164,
+        "token": "settings",
+        "text": "settings.access_token = None"
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 165,
+        "token": "settings",
+        "text": "settings.refresh_token = None"
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 166,
+        "token": "settings",
+        "text": "settings.token_expires_at = None"
+      },
+      {
+        "file": "src/supergrok_zed/config.py",
+        "line": 168,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "src/supergrok_zed/models.py",
+        "line": 8,
+        "token": "settings",
+        "text": "def resolve_model(model: str | None, settings: Settings) -> tuple[str, str]:"
+      },
+      {
+        "file": "src/supergrok_zed/models.py",
+        "line": 12,
+        "token": "settings",
+        "text": "return \"\", settings.default_model"
+      },
+      {
+        "file": "src/supergrok_zed/models.py",
+        "line": 13,
+        "token": "settings",
+        "text": "if raw in settings.aliases:"
+      },
+      {
+        "file": "src/supergrok_zed/models.py",
+        "line": 14,
+        "token": "settings",
+        "text": "return model_in, settings.aliases[raw]"
+      },
+      {
+        "file": "src/supergrok_zed/models.py",
+        "line": 18,
+        "token": "settings",
+        "text": "def list_models(settings: Settings) -> dict:"
+      },
+      {
+        "file": "src/supergrok_zed/models.py",
+        "line": 27,
+        "token": "settings",
+        "text": "for alias in settings.aliases:"
+      },
+      {
+        "file": "src/supergrok_zed/models.py",
+        "line": 29,
+        "token": "settings",
+        "text": "add(settings.default_model)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

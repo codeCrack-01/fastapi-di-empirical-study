@@ -1,0 +1,232 @@
+{
+  "full_name": "hector1-cloud/Bot_chat_autonomo",
+  "commit_sha": "af53b2e05d4d7e432563c462e023be2878641e9e",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 13,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 2
+  },
+  "depends_total": 13,
+  "coverage": {
+    "files_total": 103,
+    "files_production": 97,
+    "files_test": 6,
+    "pct_production": 0.9417
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 103,
+    "py_loc": 3103,
+    "import_table": {
+      "app": 164,
+      "sqlalchemy": 50,
+      "uuid": 39,
+      "__future__": 21,
+      "fastapi": 20,
+      "datetime": 13,
+      "dataclasses": 12,
+      "pydantic": 8,
+      "typing": 7,
+      "json": 4,
+      "alembic": 4,
+      "os": 3,
+      "rich": 3,
+      "hashlib": 2,
+      "logging": 2,
+      "pgvector": 2,
+      "collections": 2,
+      "dotenv": 2,
+      "firebase_admin": 2,
+      "time": 1,
+      "enum": 1,
+      "textwrap": 1,
+      "base64": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "jose": 1,
+      "google.generativeai": 1,
+      "requests": 1,
+      "re": 1,
+      "firebase_db": 1,
+      "ai_brain": 1,
+      "image_engine": 1,
+      "asyncio": 1,
+      "random": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 19,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 29,
+        "token": "settings",
+        "text": "url=settings.database_url,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name, version=\"0.1.0\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 23,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list if settings.cors_origin_list != [\"*\"] else [\"*\"],"
+      },
+      {
+        "file": "app/main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(health_router, tags=[\"health\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(auth_router, tags=[\"auth\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(chat_router, tags=[\"chat\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(memory_router, tags=[\"memory\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(profiles_router, tags=[\"profiles\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(events_router, tags=[\"events\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(analytics_router, tags=[\"analytics\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "app.include_router(voice_router, tags=[\"voice\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(realtime_router, tags=[\"realtime\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(realtime_session_router, tags=[\"realtime-sessions\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(debug_tools_router, tags=[\"debug\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "return {\"name\": settings.app_name, \"status\": \"ready\"}"
+      },
+      {
+        "file": "app/core/__init__.py",
+        "line": 1,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/core/__init__.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "__all__ = [\"Settings\", \"get_settings\"] # \"configure_logging\"]"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/db/session.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/db/session.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/db/session.py",
+        "line": 11,
+        "token": "settings",
+        "text": "settings.database_url,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 28
+}

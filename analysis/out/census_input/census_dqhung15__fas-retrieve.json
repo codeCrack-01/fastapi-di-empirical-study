@@ -1,0 +1,167 @@
+{
+  "full_name": "dqhung15/fas-retrieve",
+  "commit_sha": "463067d26f0c27b688f5e9ea40d51d412b2f447e",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 2,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 2,
+  "coverage": {
+    "files_total": 15,
+    "files_production": 15,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 15,
+    "py_loc": 1181,
+    "import_table": {
+      "torch": 16,
+      "services": 11,
+      "model_core": 6,
+      "logging": 6,
+      "os": 5,
+      "pathlib": 5,
+      "clip": 4,
+      "PIL": 4,
+      "json": 4,
+      "typing": 4,
+      "minio": 3,
+      "qdrant_client": 3,
+      "fastapi": 3,
+      "airflow": 2,
+      "psycopg2": 2,
+      "dotenv": 2,
+      "torchvision": 2,
+      "argparse": 2,
+      "io": 2,
+      "datetime": 1,
+      "glob": 1,
+      "mlflow": 1,
+      "uuid": 1,
+      "multiprocessing": 1,
+      "random": 1,
+      "tqdm": 1,
+      "contextlib": 1,
+      "pydantic": 1,
+      "urllib": 1
+    },
+    "hits": [
+      {
+        "file": "services/api/app/config.py",
+        "line": 19,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "services/api/app/main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from services.api.app.config import settings"
+      },
+      {
+        "file": "services/api/app/main.py",
+        "line": 23,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "services/api/app/main.py",
+        "line": 81,
+        "token": "settings",
+        "text": "file_path=settings.COMBINER_CHECKPOINT"
+      },
+      {
+        "file": "services/api/app/main.py",
+        "line": 85,
+        "token": "settings",
+        "text": "checkpoint = torch.load(settings.COMBINER_CHECKPOINT, map_location=ml_state.device)"
+      },
+      {
+        "file": "services/api/app/model_loader.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from services.api.app.config import settings"
+      },
+      {
+        "file": "services/api/app/model_loader.py",
+        "line": 29,
+        "token": "settings",
+        "text": "ml_state.clip_model, _ = clip.load(settings.CLIP_MODEL_NAME, device=ml_state.device)"
+      },
+      {
+        "file": "services/api/app/model_loader.py",
+        "line": 45,
+        "token": "settings",
+        "text": "file_path=settings.COMBINER_CHECKPOINT"
+      },
+      {
+        "file": "services/api/app/model_loader.py",
+        "line": 51,
+        "token": "settings",
+        "text": "if os.path.exists(settings.COMBINER_CHECKPOINT):"
+      },
+      {
+        "file": "services/api/app/model_loader.py",
+        "line": 52,
+        "token": "settings",
+        "text": "checkpoint = torch.load(settings.COMBINER_CHECKPOINT, map_location=ml_state.device)"
+      },
+      {
+        "file": "services/api/app/model_loader.py",
+        "line": 58,
+        "token": "settings",
+        "text": "ml_state.qdrant = QdrantClient(settings.QDRANT_HOST, port=settings.QDRANT_PORT)"
+      },
+      {
+        "file": "services/api/app/model_loader.py",
+        "line": 60,
+        "token": "settings",
+        "text": "dbname=settings.POSTGRES_DB,"
+      },
+      {
+        "file": "services/api/app/model_loader.py",
+        "line": 61,
+        "token": "settings",
+        "text": "user=settings.POSTGRES_USER,"
+      },
+      {
+        "file": "services/api/app/model_loader.py",
+        "line": 62,
+        "token": "settings",
+        "text": "password=settings.POSTGRES_PASSWORD,"
+      },
+      {
+        "file": "services/api/app/model_loader.py",
+        "line": 63,
+        "token": "settings",
+        "text": "host=settings.POSTGRES_HOST,"
+      },
+      {
+        "file": "services/api/app/model_loader.py",
+        "line": 64,
+        "token": "settings",
+        "text": "port=settings.POSTGRES_PORT"
+      },
+      {
+        "file": "services/api/app/services/search_service.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from services.api.app.config import settings"
+      },
+      {
+        "file": "services/api/app/services/search_service.py",
+        "line": 45,
+        "token": "settings",
+        "text": "url = f\"http://{settings.QDRANT_HOST}:{settings.QDRANT_PORT}/collections/fashioniq/points/search\""
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 18
+}

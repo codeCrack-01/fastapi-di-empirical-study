@@ -1,0 +1,152 @@
+{
+  "full_name": "tcuKhadi/klozet.online",
+  "commit_sha": "de4f9c190943c1555d8dbbb3b9dd81060a3c6e66",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 11,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 11,
+  "coverage": {
+    "files_total": 20,
+    "files_production": 15,
+    "files_test": 5,
+    "pct_production": 0.75
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 20,
+    "py_loc": 490,
+    "import_table": {
+      "fastapi": 10,
+      "uuid": 6,
+      "asyncpg": 6,
+      "database": 4,
+      "main": 4,
+      "config": 4,
+      "routers": 3,
+      "pydantic": 2,
+      "services": 2,
+      "asyncio": 2,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "collections": 1,
+      "typing": 1,
+      "schemas": 1,
+      "json": 1,
+      "models": 1,
+      "datetime": 1,
+      "jwt": 1,
+      "passlib": 1
+    },
+    "hits": [
+      {
+        "file": "backend/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 22,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "app.include_router(users_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "app.include_router(catalog_router)"
+      },
+      {
+        "file": "backend/database/connection.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "backend/database/connection.py",
+        "line": 15,
+        "token": "settings",
+        "text": "dsn=settings.database_url,"
+      },
+      {
+        "file": "backend/database/connection.py",
+        "line": 16,
+        "token": "settings",
+        "text": "min_size=settings.db_pool_min_size,"
+      },
+      {
+        "file": "backend/database/connection.py",
+        "line": 17,
+        "token": "settings",
+        "text": "max_size=settings.db_pool_max_size,"
+      },
+      {
+        "file": "backend/scripts/init_catalog.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "backend/scripts/init_catalog.py",
+        "line": 9,
+        "token": "settings",
+        "text": "conn = await asyncpg.connect(settings.database_url)"
+      },
+      {
+        "file": "backend/scripts/test_connection.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "backend/scripts/test_connection.py",
+        "line": 9,
+        "token": "settings",
+        "text": "print(f\"Connecting to: {settings.database_url.split('@')[-1]}\")"
+      },
+      {
+        "file": "backend/scripts/test_connection.py",
+        "line": 10,
+        "token": "settings",
+        "text": "conn = await asyncpg.connect(dsn=settings.database_url)"
+      },
+      {
+        "file": "backend/services/auth.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "backend/services/auth.py",
+        "line": 28,
+        "token": "settings",
+        "text": "return jwt.encode(to_encode, settings.jwt_secret, algorithm=\"HS256\")"
+      },
+      {
+        "file": "backend/services/auth.py",
+        "line": 37,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.jwt_secret, algorithms=[\"HS256\"])"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 17
+}

@@ -1,0 +1,312 @@
+{
+  "full_name": "AbhirupGhosh92/asterion_nexus",
+  "commit_sha": "cdac0ecbe5f770d8e113e83a70867c4387c2c187",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 26,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 26,
+  "coverage": {
+    "files_total": 30,
+    "files_production": 30,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 30,
+    "py_loc": 3512,
+    "import_table": {
+      "__future__": 23,
+      "logging": 14,
+      "fastapi": 12,
+      "core": 11,
+      "providers": 10,
+      "services": 8,
+      "asyncio": 8,
+      "os": 7,
+      "datetime": 6,
+      "repositories": 4,
+      "httpx": 4,
+      "re": 4,
+      "time": 4,
+      "google.cloud": 4,
+      "google.auth": 4,
+      "firebase_admin": 3,
+      "pydantic": 3,
+      "base64": 3,
+      "json": 3,
+      "sys": 3,
+      "langchain_core": 2,
+      "html": 2,
+      "google.genai": 2,
+      "models": 2,
+      "contextlib": 1,
+      "routers": 1,
+      "uvicorn": 1,
+      "dataclasses": 1,
+      "ast": 1,
+      "operator": 1,
+      "deepagents": 1,
+      "google.": 1,
+      "langchain_ollama": 1,
+      "langchain_google_vertexai": 1,
+      "uuid": 1,
+      "vertexai": 1,
+      "shutil": 1,
+      "nemoguardrails": 1,
+      "argparse": 1,
+      "subprocess": 1,
+      "urllib": 1,
+      "http": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app.py",
+        "line": 71,
+        "token": "app.state",
+        "text": "app.state.registry = registry"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 72,
+        "token": "app.state",
+        "text": "app.state.store = store"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 73,
+        "token": "app.state",
+        "text": "app.state.media = media"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 74,
+        "token": "app.state",
+        "text": "app.state.memory = memory"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 75,
+        "token": "app.state",
+        "text": "app.state.quota = QuotaStore(project=config.GCP_PROJECT)"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 77,
+        "token": "app.state",
+        "text": "app.state.llm = registry.raw_llm() if config.LLM_PROVIDER != \"mock\" else None"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 78,
+        "token": "app.state",
+        "text": "app.state.chat = ChatService("
+      },
+      {
+        "file": "backend/app.py",
+        "line": 80,
+        "token": "app.state",
+        "text": "title_llm=app.state.llm,"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 93,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app.py",
+        "line": 101,
+        "token": "include_router",
+        "text": "app.include_router(chat.router)"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 102,
+        "token": "include_router",
+        "text": "app.include_router(conversations.router)"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 103,
+        "token": "include_router",
+        "text": "app.include_router(uploads.router)"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 104,
+        "token": "include_router",
+        "text": "app.include_router(agents.router)"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 105,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 120,
+        "token": "app.state",
+        "text": "request.app.state.registry.list_for_tier(user.tier),"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 121,
+        "token": "app.state",
+        "text": "request.app.state.quota.status(user),"
+      },
+      {
+        "file": "backend/routers/admin.py",
+        "line": 46,
+        "token": "app.state",
+        "text": "quota = request.app.state.quota"
+      },
+      {
+        "file": "backend/routers/admin.py",
+        "line": 48,
+        "token": "get_config",
+        "text": "cfg = await quota.get_config()"
+      },
+      {
+        "file": "backend/routers/admin.py",
+        "line": 106,
+        "token": "app.state",
+        "text": "return await request.app.state.quota.get_config(fresh=True)"
+      },
+      {
+        "file": "backend/routers/admin.py",
+        "line": 112,
+        "token": "app.state",
+        "text": "cfg = await request.app.state.quota.set_config("
+      },
+      {
+        "file": "backend/routers/admin.py",
+        "line": 122,
+        "token": "app.state",
+        "text": "await request.app.state.quota.set_override(uid, body.limit)"
+      },
+      {
+        "file": "backend/routers/admin.py",
+        "line": 130,
+        "token": "app.state",
+        "text": "await request.app.state.quota.reset(uid)"
+      },
+      {
+        "file": "backend/routers/admin.py",
+        "line": 150,
+        "token": "app.state",
+        "text": "return await request.app.state.registry.list_all()"
+      },
+      {
+        "file": "backend/routers/admin.py",
+        "line": 157,
+        "token": "app.state",
+        "text": "await request.app.state.registry.upsert(model_id, spec)"
+      },
+      {
+        "file": "backend/routers/admin.py",
+        "line": 164,
+        "token": "app.state",
+        "text": "await request.app.state.registry.delete(model_id)"
+      },
+      {
+        "file": "backend/routers/admin.py",
+        "line": 198,
+        "token": "app.state",
+        "text": "dify = request.app.state.registry.dify"
+      },
+      {
+        "file": "backend/routers/admin.py",
+        "line": 217,
+        "token": "app.state",
+        "text": "dify = request.app.state.registry.dify"
+      },
+      {
+        "file": "backend/routers/admin.py",
+        "line": 235,
+        "token": "app.state",
+        "text": "request.app.state.registry.dify, request.app.state.registry"
+      },
+      {
+        "file": "backend/routers/admin.py",
+        "line": 251,
+        "token": "app.state",
+        "text": "dify = request.app.state.registry.dify"
+      },
+      {
+        "file": "backend/routers/admin.py",
+        "line": 286,
+        "token": "app.state",
+        "text": "models = await request.app.state.registry.list_all()"
+      },
+      {
+        "file": "backend/routers/admin.py",
+        "line": 300,
+        "token": "app.state",
+        "text": "await request.app.state.registry.upsert(f\"agent-{body.id}\", {"
+      },
+      {
+        "file": "backend/routers/admin.py",
+        "line": 312,
+        "token": "app.state",
+        "text": "dify = request.app.state.registry.dify"
+      },
+      {
+        "file": "backend/routers/admin.py",
+        "line": 320,
+        "token": "app.state",
+        "text": "await request.app.state.registry.upsert(f\"agent-{body.id}\", {"
+      },
+      {
+        "file": "backend/routers/admin.py",
+        "line": 338,
+        "token": "app.state",
+        "text": "registry = request.app.state.registry"
+      },
+      {
+        "file": "backend/routers/agents.py",
+        "line": 23,
+        "token": "app.state",
+        "text": "return await request.app.state.registry.list_agents(user.tier)"
+      },
+      {
+        "file": "backend/routers/chat.py",
+        "line": 23,
+        "token": "app.state",
+        "text": "return await request.app.state.chat.generate(body, user)"
+      },
+      {
+        "file": "backend/routers/chat.py",
+        "line": 34,
+        "token": "app.state",
+        "text": "frames = await request.app.state.chat.stream(body, user)"
+      },
+      {
+        "file": "backend/routers/conversations.py",
+        "line": 16,
+        "token": "app.state",
+        "text": "return await request.app.state.store.list_conversations(user.uid)"
+      },
+      {
+        "file": "backend/routers/conversations.py",
+        "line": 23,
+        "token": "app.state",
+        "text": "messages = await request.app.state.store.get_messages(user.uid, cid)"
+      },
+      {
+        "file": "backend/routers/conversations.py",
+        "line": 33,
+        "token": "app.state",
+        "text": "await request.app.state.store.delete_conversation(user.uid, cid)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

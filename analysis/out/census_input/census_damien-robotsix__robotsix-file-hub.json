@@ -1,0 +1,307 @@
+{
+  "full_name": "damien-robotsix/robotsix-file-hub",
+  "commit_sha": "36f85b28722418cd9bcdbe2cf939d8f4d854e710",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 13,
+    "security_total": 0,
+    "annotated_depends_total": 26,
+    "yield_dep_total": 1
+  },
+  "depends_total": 13,
+  "coverage": {
+    "files_total": 36,
+    "files_production": 21,
+    "files_test": 15,
+    "pct_production": 0.5833
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 36,
+    "py_loc": 7236,
+    "import_table": {
+      "src": 100,
+      "sqlalchemy": 23,
+      "logging": 11,
+      "httpx": 11,
+      "datetime": 11,
+      "collections": 9,
+      "unittest": 8,
+      "__future__": 7,
+      "io": 7,
+      "pytest": 7,
+      "asyncio": 5,
+      "fastapi": 5,
+      "uuid": 5,
+      "os": 5,
+      "alembic": 4,
+      "json": 4,
+      "typing": 4,
+      "pydantic": 3,
+      "pathlib": 3,
+      "tempfile": 3,
+      "robotsix_file_hub": 2,
+      "robotsix_config": 2,
+      "contextlib": 2,
+      "pgvector": 2,
+      "functools": 1,
+      "robotsix_http": 1,
+      "pypdf": 1,
+      "docx": 1,
+      "openpyxl": 1,
+      "time": 1,
+      "pythonjsonlogger": 1,
+      "enum": 1,
+      "math": 1,
+      "hashlib": 1,
+      "abc": 1,
+      "boto3": 1,
+      "dataclasses": 1
+    },
+    "hits": [
+      {
+        "file": "vulture_whitelist.py",
+        "line": 5,
+        "token": "settings",
+        "text": "_.model_config  # pydantic settings / base model config"
+      },
+      {
+        "file": "vulture_whitelist.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "_.get_settings  # FastAPI Depends callable — not traced by vulture"
+      },
+      {
+        "file": "migrations/env.py",
+        "line": 20,
+        "token": "settings",
+        "text": "# Override sqlalchemy.url from application settings"
+      },
+      {
+        "file": "migrations/env.py",
+        "line": 21,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "migrations/env.py",
+        "line": 22,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "src/robotsix_file_hub/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings — one pydantic model, one JSON file."
+      },
+      {
+        "file": "src/robotsix_file_hub/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "environment overlay: this used to be a ``pydantic-settings`` model with an"
+      },
+      {
+        "file": "src/robotsix_file_hub/config.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "Settings are read through :func:`get_settings`, which caches. A write via"
+      },
+      {
+        "file": "src/robotsix_file_hub/config.py",
+        "line": 14,
+        "token": "settings",
+        "text": "``PUT /config`` calls :func:`reload_settings` so the change takes effect"
+      },
+      {
+        "file": "src/robotsix_file_hub/config.py",
+        "line": 41,
+        "token": "settings",
+        "text": "# LLM enrichment settings (OpenAI-compatible API)"
+      },
+      {
+        "file": "src/robotsix_file_hub/config.py",
+        "line": 61,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/robotsix_file_hub/config.py",
+        "line": 62,
+        "token": "settings",
+        "text": "\"\"\"Return the loaded settings, cached for the process."
+      },
+      {
+        "file": "src/robotsix_file_hub/config.py",
+        "line": 65,
+        "token": "settings",
+        "text": "instance at import, so :func:`reload_settings` can make a config write"
+      },
+      {
+        "file": "src/robotsix_file_hub/config.py",
+        "line": 71,
+        "token": "settings",
+        "text": "def reload_settings() -> Settings:"
+      },
+      {
+        "file": "src/robotsix_file_hub/config.py",
+        "line": 78,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      },
+      {
+        "file": "src/robotsix_file_hub/config.py",
+        "line": 79,
+        "token": "get_settings",
+        "text": "return get_settings()"
+      },
+      {
+        "file": "src/robotsix_file_hub/database.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "src/robotsix_file_hub/database.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/robotsix_file_hub/database.py",
+        "line": 14,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, echo=False)"
+      },
+      {
+        "file": "src/robotsix_file_hub/enrichment.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "src/robotsix_file_hub/enrichment.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/robotsix_file_hub/enrichment.py",
+        "line": 131,
+        "token": "settings",
+        "text": "api_key = settings.enrichment_llm_api_key.get_secret_value()"
+      },
+      {
+        "file": "src/robotsix_file_hub/enrichment.py",
+        "line": 135,
+        "token": "settings",
+        "text": "async with httpx.AsyncClient(timeout=settings.enrichment_llm_timeout) as client:"
+      },
+      {
+        "file": "src/robotsix_file_hub/enrichment.py",
+        "line": 139,
+        "token": "settings",
+        "text": "f\"{settings.enrichment_llm_api_base}/chat/completions\","
+      },
+      {
+        "file": "src/robotsix_file_hub/enrichment.py",
+        "line": 142,
+        "token": "settings",
+        "text": "\"model\": settings.enrichment_llm_model,"
+      },
+      {
+        "file": "src/robotsix_file_hub/enrichment.py",
+        "line": 144,
+        "token": "settings",
+        "text": "\"max_tokens\": settings.enrichment_llm_max_tokens,"
+      },
+      {
+        "file": "src/robotsix_file_hub/enrichment.py",
+        "line": 196,
+        "token": "settings",
+        "text": "model = settings.enrichment_llm_embedding_model or settings.enrichment_llm_model"
+      },
+      {
+        "file": "src/robotsix_file_hub/enrichment.py",
+        "line": 199,
+        "token": "settings",
+        "text": "api_key = settings.enrichment_llm_api_key.get_secret_value()"
+      },
+      {
+        "file": "src/robotsix_file_hub/enrichment.py",
+        "line": 204,
+        "token": "settings",
+        "text": "async with httpx.AsyncClient(timeout=settings.enrichment_llm_timeout) as client:"
+      },
+      {
+        "file": "src/robotsix_file_hub/enrichment.py",
+        "line": 208,
+        "token": "settings",
+        "text": "f\"{settings.enrichment_llm_api_base}/embeddings\","
+      },
+      {
+        "file": "src/robotsix_file_hub/main.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "src/robotsix_file_hub/main.py",
+        "line": 36,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/robotsix_file_hub/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "level=settings.log_level,"
+      },
+      {
+        "file": "src/robotsix_file_hub/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(files_router)"
+      },
+      {
+        "file": "src/robotsix_file_hub/main.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(search_router)"
+      },
+      {
+        "file": "src/robotsix_file_hub/main.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(tasks_router)"
+      },
+      {
+        "file": "src/robotsix_file_hub/main.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(config_router)"
+      },
+      {
+        "file": "src/robotsix_file_hub/search.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "src/robotsix_file_hub/search.py",
+        "line": 28,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/robotsix_file_hub/search.py",
+        "line": 217,
+        "token": "settings",
+        "text": "vector_weight = settings.search_vector_weight"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

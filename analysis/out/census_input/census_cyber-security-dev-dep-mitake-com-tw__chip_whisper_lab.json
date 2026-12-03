@@ -1,0 +1,251 @@
+{
+  "full_name": "cyber-security-dev-dep-mitake-com-tw/chip_whisper_lab",
+  "commit_sha": "1a643474103fb4f913f6df62af5d6e5ba784c663",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 1,
+    "yield_dep_total": 1
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 48,
+    "files_production": 42,
+    "files_test": 6,
+    "pct_production": 0.875
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 48,
+    "py_loc": 3203,
+    "import_table": {
+      "__future__": 36,
+      "sqlalchemy": 36,
+      "whisperlab": 13,
+      "PySide6": 11,
+      "datetime": 10,
+      "uuid": 10,
+      "fastapi": 9,
+      "typing": 8,
+      "math": 8,
+      "pydantic": 7,
+      "numpy": 6,
+      "os": 5,
+      "pathlib": 4,
+      "pytest": 4,
+      "chipwhisperer": 3,
+      "asyncio": 2,
+      "logging": 2,
+      "alembic": 2,
+      "sys": 2,
+      "dataclasses": 2,
+      "hashlib": 2,
+      "hmac": 2,
+      "random": 2,
+      "subprocess": 2,
+      "json": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "enum": 1,
+      "the": 1,
+      "abc": 1,
+      "importlib": 1,
+      "platform": 1,
+      "shutil": 1,
+      "tempfile": 1,
+      "celery": 1,
+      "pytest_asyncio": 1,
+      "argparse": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "backend/src/whisperlab/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/src/whisperlab/config.py",
+        "line": 40,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/src/whisperlab/db.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/src/whisperlab/db.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/src/whisperlab/db.py",
+        "line": 28,
+        "token": "settings",
+        "text": "_engine = create_async_engine(settings.database_url, pool_pre_ping=True)"
+      },
+      {
+        "file": "backend/src/whisperlab/main.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/src/whisperlab/main.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/src/whisperlab/main.py",
+        "line": 37,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/src/whisperlab/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/src/whisperlab/main.py",
+        "line": 45,
+        "token": "include_router",
+        "text": "app.include_router(experiments_router, prefix=\"/api/v1/experiments\", tags=[\"experiments\"])"
+      },
+      {
+        "file": "backend/src/whisperlab/main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "app.include_router(traces_router, prefix=\"/api/v1/traces\", tags=[\"traces\"])"
+      },
+      {
+        "file": "backend/src/whisperlab/main.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "app.include_router(attacks_router, prefix=\"/api/v1/attacks\", tags=[\"attacks\"])"
+      },
+      {
+        "file": "backend/src/whisperlab/main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "app.include_router(targets_router, prefix=\"/api/v1/targets\", tags=[\"targets\"])"
+      },
+      {
+        "file": "backend/src/whisperlab/main.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(reports_router, prefix=\"/api/v1/reports\", tags=[\"reports\"])"
+      },
+      {
+        "file": "backend/src/whisperlab/services/execution.py",
+        "line": 26,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/src/whisperlab/services/execution.py",
+        "line": 27,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "backend/src/whisperlab/services/execution.py",
+        "line": 30,
+        "token": "settings",
+        "text": "if not self.settings.enable_execution:"
+      },
+      {
+        "file": "backend/src/whisperlab/services/execution.py",
+        "line": 37,
+        "token": "settings",
+        "text": "self.settings.workspace_root.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "backend/src/whisperlab/services/execution.py",
+        "line": 38,
+        "token": "settings",
+        "text": "timeout = request.timeout_seconds or self.settings.execution_timeout_seconds"
+      },
+      {
+        "file": "backend/src/whisperlab/services/execution.py",
+        "line": 43,
+        "token": "settings",
+        "text": "dir=self.settings.workspace_root,"
+      },
+      {
+        "file": "backend/src/whisperlab/tasks/__init__.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from ..config import get_settings"
+      },
+      {
+        "file": "backend/src/whisperlab/tasks/__init__.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/src/whisperlab/tasks/__init__.py",
+        "line": 11,
+        "token": "settings",
+        "text": "broker=settings.redis_url,"
+      },
+      {
+        "file": "backend/src/whisperlab/tasks/__init__.py",
+        "line": 12,
+        "token": "settings",
+        "text": "backend=settings.redis_url,"
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from whisperlab.config import get_settings"
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 21,
+        "token": "settings",
+        "text": "reset_engine = create_async_engine(settings.database_url)"
+      },
+      {
+        "file": "backend/tests/test_api.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from whisperlab.config import get_settings"
+      },
+      {
+        "file": "backend/tests/test_api.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      },
+      {
+        "file": "jupyterhub/jupyterhub_config.py",
+        "line": 16,
+        "token": "get_config",
+        "text": "c = get_config()  # noqa: F821 -- injected by jupyterhub at runtime"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 30
+}

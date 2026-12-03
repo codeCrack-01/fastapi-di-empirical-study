@@ -1,0 +1,306 @@
+{
+  "full_name": "AydinTHR/aimentum",
+  "commit_sha": "39add614f85c1668034d2adf950d9960763303b8",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 6,
+    "yield_dep_total": 1
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 56,
+    "files_production": 37,
+    "files_test": 19,
+    "pct_production": 0.6607
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 56,
+    "py_loc": 5418,
+    "import_table": {
+      "app": 128,
+      "sqlalchemy": 37,
+      "fastapi": 33,
+      "datetime": 17,
+      "tests": 10,
+      "logging": 7,
+      "json": 7,
+      "typing": 6,
+      "decimal": 6,
+      "pathlib": 6,
+      "alembic": 5,
+      "collections": 5,
+      "functools": 5,
+      "dataclasses": 5,
+      "pytest": 5,
+      "contextlib": 2,
+      "enum": 2,
+      "secrets": 2,
+      "starlette": 2,
+      "shutil": 2,
+      "subprocess": 2,
+      "tempfile": 2,
+      "os": 2,
+      "google.cloud": 2,
+      "sys": 2,
+      "envfile": 2,
+      "pydantic": 1,
+      "pydantic_settings": 1,
+      "zoneinfo": 1,
+      "the": 1,
+      "google.oauth2": 1,
+      "googleapiclient": 1,
+      "string": 1,
+      "anthropic": 1,
+      "pywebpush": 1,
+      "google_auth_oauthlib": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 15,
+        "token": "settings",
+        "text": "# The URL comes from the application settings (env var DATABASE_URL or .env),"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 18,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "backend/alembic/versions/0001_initial_schema.py",
+        "line": 148,
+        "token": "settings",
+        "text": "\"settings\","
+      },
+      {
+        "file": "backend/alembic/versions/0001_initial_schema.py",
+        "line": 159,
+        "token": "settings",
+        "text": "sa.PrimaryKeyConstraint(\"id\", name=op.f(\"pk_settings\")),"
+      },
+      {
+        "file": "backend/alembic/versions/0001_initial_schema.py",
+        "line": 257,
+        "token": "settings",
+        "text": "op.drop_table(\"settings\")"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 33,
+        "token": "settings",
+        "text": "return create_engine(settings.database_url, pool_pre_ping=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "app_settings,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 25,
+        "token": "add_middleware",
+        "text": "app.add_middleware(BearerAuthMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "app.include_router(goals.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "app.include_router(progress.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "app.include_router(today.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(tasks.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(app_settings.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(checkins.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(retros.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(push.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(tick.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(calendar.router)"
+      },
+      {
+        "file": "backend/app/models.py",
+        "line": 210,
+        "token": "settings",
+        "text": "__tablename__ = \"settings\""
+      },
+      {
+        "file": "backend/app/core/auth.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/core/auth.py",
+        "line": 28,
+        "token": "settings",
+        "text": "bool(settings.app_token)"
+      },
+      {
+        "file": "backend/app/core/auth.py",
+        "line": 30,
+        "token": "settings",
+        "text": "and secrets.compare_digest(token, settings.app_token)"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 45,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/routers/app_settings.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.services.progress import get_settings_row"
+      },
+      {
+        "file": "backend/app/routers/app_settings.py",
+        "line": 7,
+        "token": "settings",
+        "text": "router = APIRouter(tags=[\"settings\"])"
+      },
+      {
+        "file": "backend/app/routers/app_settings.py",
+        "line": 10,
+        "token": "settings",
+        "text": "@router.get(\"/settings\")"
+      },
+      {
+        "file": "backend/app/routers/app_settings.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "def get_settings(session: DbSession) -> SettingsOut:"
+      },
+      {
+        "file": "backend/app/routers/app_settings.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "row = get_settings_row(session)"
+      },
+      {
+        "file": "backend/app/routers/app_settings.py",
+        "line": 17,
+        "token": "settings",
+        "text": "@router.patch(\"/settings\")"
+      },
+      {
+        "file": "backend/app/routers/app_settings.py",
+        "line": 18,
+        "token": "settings",
+        "text": "def patch_settings(payload: SettingsPatch, session: DbSession) -> SettingsOut:"
+      },
+      {
+        "file": "backend/app/routers/app_settings.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "row = get_settings_row(session)"
+      },
+      {
+        "file": "backend/app/routers/push.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

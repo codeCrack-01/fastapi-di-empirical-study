@@ -1,0 +1,312 @@
+{
+  "full_name": "thebardchat/Greenfield",
+  "commit_sha": "337cefd62cf0354f37fb058c623f46e6aca0af2e",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 91,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 91,
+  "coverage": {
+    "files_total": 51,
+    "files_production": 50,
+    "files_test": 1,
+    "pct_production": 0.9804
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 51,
+    "py_loc": 6072,
+    "import_table": {
+      "app": 69,
+      "sqlalchemy": 53,
+      "datetime": 20,
+      "fastapi": 19,
+      "uuid": 18,
+      "os": 12,
+      "__future__": 11,
+      "typing": 9,
+      "pydantic": 9,
+      "sys": 7,
+      "pathlib": 7,
+      "logging": 6,
+      "asyncio": 4,
+      "cruncher": 4,
+      "json": 4,
+      "passlib": 3,
+      "arq": 3,
+      "enum": 3,
+      "jose": 2,
+      "shared": 2,
+      "decimal": 2,
+      "hashlib": 2,
+      "aioboto3": 2,
+      "csv": 2,
+      "io": 2,
+      "PIL": 2,
+      "pdf2image": 2,
+      "asyncpg": 2,
+      "re": 2,
+      "fpdf": 2,
+      "pydantic_settings": 1,
+      "starlette": 1,
+      "redis": 1,
+      "time": 1,
+      "abc": 1,
+      "dataclasses": 1,
+      "pytesseract": 1,
+      "subprocess": 1,
+      "collections": 1,
+      "anthropic": 1,
+      "openai": 1,
+      "tempfile": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "apps/api/app/config.py",
+        "line": 47,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 5,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, echo=settings.app_env == \"development\")"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.app_env == \"development\" else None,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 25,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 34,
+        "token": "add_middleware",
+        "text": "app.add_middleware(AuditMiddleware)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=\"/api/auth\", tags=[\"auth\"])"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(organizations.router, prefix=\"/api/organizations\", tags=[\"organizations\"])"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "app.include_router(facilities.router, prefix=\"/api/facilities\", tags=[\"facilities\"])"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(patients.router, prefix=\"/api/patients\", tags=[\"patients\"])"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(claims.router, prefix=\"/api/claims\", tags=[\"claims\"])"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(documents.router, prefix=\"/api/documents\", tags=[\"documents\"])"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "app.include_router(tickets.router, prefix=\"/api/tickets\", tags=[\"tickets\"])"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(credentials.router, prefix=\"/api/credentials\", tags=[\"credentials\"])"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(reports.router, prefix=\"/api/reports\", tags=[\"reports\"])"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 45,
+        "token": "include_router",
+        "text": "app.include_router(cruncher.router, prefix=\"/api/cruncher\", tags=[\"cruncher\"])"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "\"service\": settings.app_name,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "\"environment\": settings.app_env,"
+      },
+      {
+        "file": "apps/api/app/middleware/audit.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "apps/api/app/middleware/audit.py",
+        "line": 57,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.jwt_secret, algorithms=[ALGORITHM])"
+      },
+      {
+        "file": "apps/api/app/routers/cruncher.py",
+        "line": 27,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "apps/api/app/routers/cruncher.py",
+        "line": 53,
+        "token": "settings",
+        "text": "if not settings.anthropic_api_key:"
+      },
+      {
+        "file": "apps/api/app/routers/cruncher.py",
+        "line": 59,
+        "token": "settings",
+        "text": "api_key=settings.anthropic_api_key,"
+      },
+      {
+        "file": "apps/api/app/routers/cruncher.py",
+        "line": 60,
+        "token": "settings",
+        "text": "model=settings.cruncher_model,"
+      },
+      {
+        "file": "apps/api/app/routers/cruncher.py",
+        "line": 61,
+        "token": "settings",
+        "text": "flag_model=settings.cruncher_flag_model,"
+      },
+      {
+        "file": "apps/api/app/routers/cruncher.py",
+        "line": 497,
+        "token": "settings",
+        "text": "configured = bool(settings.anthropic_api_key)"
+      },
+      {
+        "file": "apps/api/app/routers/cruncher.py",
+        "line": 500,
+        "token": "settings",
+        "text": "\"model\": settings.cruncher_model if configured else None,"
+      },
+      {
+        "file": "apps/api/app/routers/cruncher.py",
+        "line": 501,
+        "token": "settings",
+        "text": "\"flag_model\": settings.cruncher_flag_model if configured else None,"
+      },
+      {
+        "file": "apps/api/app/routers/documents.py",
+        "line": 11,
+        "token": "settings",
+        "text": "local — files saved to settings.upload_dir, served directly"
+      },
+      {
+        "file": "apps/api/app/routers/documents.py",
+        "line": 32,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "apps/api/app/routers/documents.py",
+        "line": 57,
+        "token": "settings",
+        "text": "return Path(settings.upload_dir) / file_path"
+      },
+      {
+        "file": "apps/api/app/routers/documents.py",
+        "line": 72,
+        "token": "settings",
+        "text": "endpoint_url=settings.s3_endpoint,"
+      },
+      {
+        "file": "apps/api/app/routers/documents.py",
+        "line": 73,
+        "token": "settings",
+        "text": "aws_access_key_id=settings.s3_access_key,"
+      },
+      {
+        "file": "apps/api/app/routers/documents.py",
+        "line": 74,
+        "token": "settings",
+        "text": "aws_secret_access_key=settings.s3_secret_key,"
+      },
+      {
+        "file": "apps/api/app/routers/documents.py",
+        "line": 77,
+        "token": "settings",
+        "text": "Bucket=settings.s3_bucket,"
+      },
+      {
+        "file": "apps/api/app/routers/documents.py",
+        "line": 89,
+        "token": "settings",
+        "text": "endpoint_url=settings.s3_endpoint,"
+      },
+      {
+        "file": "apps/api/app/routers/documents.py",
+        "line": 90,
+        "token": "settings",
+        "text": "aws_access_key_id=settings.s3_access_key,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

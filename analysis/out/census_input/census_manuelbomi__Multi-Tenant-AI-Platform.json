@@ -1,0 +1,294 @@
+{
+  "full_name": "manuelbomi/Multi-Tenant-AI-Platform",
+  "commit_sha": "b3f11db9a5932b8d42f2993150ad21a3e8e3eaaa",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 26,
+    "files_production": 20,
+    "files_test": 6,
+    "pct_production": 0.7692
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 26,
+    "py_loc": 2021,
+    "import_table": {
+      "services": 36,
+      "__future__": 20,
+      "dataclasses": 6,
+      "fastapi": 4,
+      "pytest": 3,
+      "random": 2,
+      "matplotlib": 2,
+      "pydantic": 2,
+      "logging": 2,
+      "threading": 2,
+      "time": 2,
+      "typing": 2,
+      "locust": 1,
+      "a": 1,
+      "pathlib": 1,
+      "numpy": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "prometheus_client": 1,
+      "enum": 1,
+      "datetime": 1,
+      "anthropic": 1,
+      "abc": 1,
+      "openai": 1
+    },
+    "hits": [
+      {
+        "file": "services/gateway/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "All configuration is environment-variable driven via pydantic-settings so"
+      },
+      {
+        "file": "services/gateway/config.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "services/gateway/config.py",
+        "line": 63,
+        "token": "get_settings",
+        "text": "def get_settings() -> GatewaySettings:"
+      },
+      {
+        "file": "services/gateway/config.py",
+        "line": 64,
+        "token": "settings",
+        "text": "\"\"\"Return a process-wide cached settings instance."
+      },
+      {
+        "file": "services/gateway/config.py",
+        "line": 68,
+        "token": "get_settings",
+        "text": "``get_settings.cache_clear()``."
+      },
+      {
+        "file": "services/gateway/dependencies.py",
+        "line": 26,
+        "token": "app.state",
+        "text": "\"\"\"Bundle of stateful platform components attached to ``app.state``.\"\"\""
+      },
+      {
+        "file": "services/gateway/dependencies.py",
+        "line": 28,
+        "token": "settings",
+        "text": "settings: GatewaySettings"
+      },
+      {
+        "file": "services/gateway/dependencies.py",
+        "line": 35,
+        "token": "settings",
+        "text": "def build_provider(name: str, settings: GatewaySettings) -> Provider:"
+      },
+      {
+        "file": "services/gateway/dependencies.py",
+        "line": 47,
+        "token": "settings",
+        "text": "return AnthropicProvider(api_key=settings.anthropic_api_key)"
+      },
+      {
+        "file": "services/gateway/dependencies.py",
+        "line": 49,
+        "token": "settings",
+        "text": "return OpenAIProvider(api_key=settings.openai_api_key)"
+      },
+      {
+        "file": "services/gateway/dependencies.py",
+        "line": 53,
+        "token": "settings",
+        "text": "def build_gateway_state(settings: GatewaySettings | None = None) -> GatewayState:"
+      },
+      {
+        "file": "services/gateway/dependencies.py",
+        "line": 57,
+        "token": "settings",
+        "text": "settings: Optional settings override; defaults to environment-driven"
+      },
+      {
+        "file": "services/gateway/dependencies.py",
+        "line": 58,
+        "token": "get_settings",
+        "text": "settings via :func:`services.gateway.config.get_settings`."
+      },
+      {
+        "file": "services/gateway/dependencies.py",
+        "line": 61,
+        "token": "get_settings",
+        "text": "from services.gateway.config import get_settings"
+      },
+      {
+        "file": "services/gateway/dependencies.py",
+        "line": 63,
+        "token": "get_settings",
+        "text": "resolved_settings = settings or get_settings()"
+      },
+      {
+        "file": "services/gateway/dependencies.py",
+        "line": 65,
+        "token": "settings",
+        "text": "primary = build_provider(resolved_settings.primary_provider, resolved_settings)"
+      },
+      {
+        "file": "services/gateway/dependencies.py",
+        "line": 66,
+        "token": "settings",
+        "text": "fallback = build_provider(resolved_settings.fallback_provider, resolved_settings)"
+      },
+      {
+        "file": "services/gateway/dependencies.py",
+        "line": 70,
+        "token": "settings",
+        "text": "default_rate_per_second=resolved_settings.default_requests_per_second,"
+      },
+      {
+        "file": "services/gateway/dependencies.py",
+        "line": 71,
+        "token": "settings",
+        "text": "default_burst=resolved_settings.default_burst,"
+      },
+      {
+        "file": "services/gateway/dependencies.py",
+        "line": 77,
+        "token": "settings",
+        "text": "settings=resolved_settings,"
+      },
+      {
+        "file": "services/gateway/main.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "from services.gateway.config import GatewaySettings, get_settings"
+      },
+      {
+        "file": "services/gateway/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "def create_app(settings: GatewaySettings | None = None, state: GatewayState | None = None) -> FastAPI:"
+      },
+      {
+        "file": "services/gateway/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "settings: Optional explicit settings; falls back to environment"
+      },
+      {
+        "file": "services/gateway/main.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "variables via :func:`services.gateway.config.get_settings`."
+      },
+      {
+        "file": "services/gateway/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "``settings``."
+      },
+      {
+        "file": "services/gateway/main.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "resolved_settings = settings or get_settings()"
+      },
+      {
+        "file": "services/gateway/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "logging.basicConfig(level=resolved_settings.log_level)"
+      },
+      {
+        "file": "services/gateway/main.py",
+        "line": 51,
+        "token": "app.state",
+        "text": "app.state.gateway = state or build_gateway_state(resolved_settings)"
+      },
+      {
+        "file": "services/gateway/main.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(chat.router)"
+      },
+      {
+        "file": "services/gateway/main.py",
+        "line": 59,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"service\": resolved_settings.service_name}"
+      },
+      {
+        "file": "services/gateway/main.py",
+        "line": 65,
+        "token": "app.state",
+        "text": "gateway_state: GatewayState = app.state.gateway"
+      },
+      {
+        "file": "services/gateway/main.py",
+        "line": 79,
+        "token": "settings",
+        "text": "@app.get(resolved_settings.metrics_path, tags=[\"ops\"])"
+      },
+      {
+        "file": "services/gateway/providers/anthropic_provider.py",
+        "line": 31,
+        "token": "settings",
+        "text": "provider = AnthropicProvider(api_key=settings.anthropic_api_key)"
+      },
+      {
+        "file": "services/gateway/providers/openai_provider.py",
+        "line": 27,
+        "token": "settings",
+        "text": "provider = OpenAIProvider(api_key=settings.openai_api_key)"
+      },
+      {
+        "file": "services/gateway/routers/chat.py",
+        "line": 76,
+        "token": "app.state",
+        "text": "state = request.app.state.gateway"
+      },
+      {
+        "file": "tests/test_chat_endpoint.py",
+        "line": 31,
+        "token": "settings",
+        "text": "settings = GatewaySettings(primary_provider=\"mock\", fallback_provider=\"mock\")"
+      },
+      {
+        "file": "tests/test_chat_endpoint.py",
+        "line": 32,
+        "token": "settings",
+        "text": "state = build_gateway_state(settings)"
+      },
+      {
+        "file": "tests/test_chat_endpoint.py",
+        "line": 33,
+        "token": "settings",
+        "text": "app = create_app(settings=settings, state=state)"
+      },
+      {
+        "file": "tests/test_chat_endpoint.py",
+        "line": 101,
+        "token": "settings",
+        "text": "settings = GatewaySettings(primary_provider=\"mock\", fallback_provider=\"mock\")"
+      },
+      {
+        "file": "tests/test_chat_endpoint.py",
+        "line": 102,
+        "token": "settings",
+        "text": "state = build_gateway_state(settings)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

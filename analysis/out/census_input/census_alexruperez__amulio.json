@@ -1,0 +1,303 @@
+{
+  "full_name": "alexruperez/amulio",
+  "commit_sha": "a309f5285c4a8a2c128df7eb5787f0971b094fdd",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 5,
+    "security_total": 0,
+    "annotated_depends_total": 5,
+    "yield_dep_total": 0
+  },
+  "depends_total": 5,
+  "coverage": {
+    "files_total": 40,
+    "files_production": 19,
+    "files_test": 21,
+    "pct_production": 0.475
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 40,
+    "py_loc": 4838,
+    "import_table": {
+      "amulio": 82,
+      "pathlib": 13,
+      "fastapi": 12,
+      "asyncio": 10,
+      "time": 9,
+      "json": 8,
+      "typing": 7,
+      "httpx": 7,
+      "pytest": 7,
+      "collections": 6,
+      "pydantic": 5,
+      "dataclasses": 4,
+      "re": 3,
+      "contextlib": 3,
+      "urllib": 3,
+      "os": 3,
+      "logging": 2,
+      "secrets": 2,
+      "sqlite3": 2,
+      "hashlib": 2,
+      "sys": 2,
+      "uvicorn": 1,
+      "html": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "threading": 1,
+      "unicodedata": 1,
+      "base64": 1,
+      "hmac": 1,
+      "socket": 1,
+      "subprocess": 1,
+      "playwright": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "src/amulio/app.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "from amulio.config import Settings, get_settings"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 43,
+        "token": "app.state",
+        "text": "return request.app.state.amule_api"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 50,
+        "token": "app.state",
+        "text": "return request.app.state.metadata"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 57,
+        "token": "app.state",
+        "text": "return request.app.state.cache"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 64,
+        "token": "app.state",
+        "text": "return request.app.state.search_locks"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 71,
+        "token": "app.state",
+        "text": "return request.app.state.profile_store"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 80,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 81,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 82,
+        "token": "app.state",
+        "text": "app.state.amule_api = AmuleApiClient("
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 83,
+        "token": "settings",
+        "text": "base_url=str(settings.amule_api_base_url),"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 84,
+        "token": "settings",
+        "text": "admin_password=settings.amule_api_admin_password.get_secret_value(),  # type: ignore[union-attr]"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 86,
+        "token": "app.state",
+        "text": "app.state.metadata = CinemetaClient("
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 87,
+        "token": "settings",
+        "text": "base_url=str(settings.cinemeta_base_url),"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 88,
+        "token": "settings",
+        "text": "metadata_ttl_seconds=settings.metadata_cache_ttl_seconds,"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 90,
+        "token": "app.state",
+        "text": "app.state.cache = CandidateCache(settings.database_path)"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 91,
+        "token": "app.state",
+        "text": "app.state.profile_store = ProfileStore(settings.database_path)"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 92,
+        "token": "app.state",
+        "text": "app.state.search_locks = MediaSearchLocks()"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 93,
+        "token": "app.state",
+        "text": "app.state.download_locks = MediaSearchLocks()"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 94,
+        "token": "app.state",
+        "text": "app.state.monitor_health = MonitorHealth()"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 95,
+        "token": "app.state",
+        "text": "app.state.rate_limiter = SlidingWindowRateLimiter()"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 96,
+        "token": "app.state",
+        "text": "app.state.metrics = MetricsRegistry()"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 97,
+        "token": "app.state",
+        "text": "app.state.event_monitor = asyncio.create_task("
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 98,
+        "token": "app.state",
+        "text": "monitor_events(app.state.amule_api, app.state.cache, health=app.state.monitor_health),"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 102,
+        "token": "app.state",
+        "text": "await stop_monitor(app.state.event_monitor)"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 103,
+        "token": "app.state",
+        "text": "await app.state.amule_api.close()"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 104,
+        "token": "app.state",
+        "text": "await app.state.metadata.close()"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 105,
+        "token": "app.state",
+        "text": "app.state.cache.close()"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 106,
+        "token": "app.state",
+        "text": "app.state.profile_store.close()"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 114,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 173,
+        "token": "settings",
+        "text": "def _settings(request: Request) -> Settings:"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 174,
+        "token": "app.state",
+        "text": "return request.app.state.settings"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 178,
+        "token": "app.state",
+        "text": "metrics = getattr(request.app.state, \"metrics\", None)"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 180,
+        "token": "app.state",
+        "text": "metrics = request.app.state.metrics = MetricsRegistry()"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 184,
+        "token": "settings",
+        "text": "def _require_install_token(token: str, settings: Settings) -> None:"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 185,
+        "token": "settings",
+        "text": "if token != settings.install_token.get_secret_value():"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 191,
+        "token": "settings",
+        "text": "settings = _settings(request)"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 193,
+        "token": "settings",
+        "text": "if settings.admin_password is None or session_token is None:"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 196,
+        "token": "settings",
+        "text": "payload = verify(session_token, secret=settings.token_secret.get_secret_value())"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 212,
+        "token": "settings",
+        "text": "request: Request, *, route: str, subject: str, limit: int, settings: Settings"
+      },
+      {
+        "file": "src/amulio/app.py",
+        "line": 216,
+        "token": "app.state",
+        "text": "limiter = getattr(request.app.state, \"rate_limiter\", None)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

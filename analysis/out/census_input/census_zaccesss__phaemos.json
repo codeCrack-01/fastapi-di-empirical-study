@@ -1,0 +1,330 @@
+{
+  "full_name": "zaccesss/phaemos",
+  "commit_sha": "393229252f51981ee66fe59020cdf36482bb8430",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 111,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 111,
+  "coverage": {
+    "files_total": 62,
+    "files_production": 54,
+    "files_test": 8,
+    "pct_production": 0.871
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 62,
+    "py_loc": 5295,
+    "import_table": {
+      "app": 121,
+      "sqlalchemy": 40,
+      "uuid": 26,
+      "fastapi": 24,
+      "datetime": 16,
+      "pydantic": 9,
+      "logging": 7,
+      "httpx": 5,
+      "passlib": 5,
+      "slowapi": 4,
+      "joblib": 4,
+      "pandas": 4,
+      "io": 3,
+      "typing": 3,
+      "jose": 3,
+      "email": 3,
+      "secrets": 3,
+      "pathlib": 3,
+      "numpy": 3,
+      "sklearn": 3,
+      "os": 3,
+      "json": 3,
+      "time": 3,
+      "csv": 2,
+      "hashlib": 2,
+      "smtplib": 2,
+      "random": 2,
+      "apscheduler": 2,
+      "sib_api_v3_sdk": 2,
+      "__future__": 2,
+      "matplotlib": 2,
+      "argparse": 2,
+      "pytest": 2,
+      "pydantic_settings": 1,
+      "starlette": 1,
+      "contextlib": 1,
+      "prometheus_fastapi_instrumentator": 1,
+      "hmac": 1,
+      "base64": 1,
+      "bcrypt": 1,
+      "pyotp": 1,
+      "qrcode": 1,
+      "math": 1,
+      "redis": 1,
+      "re": 1,
+      "sys": 1,
+      "resend": 1,
+      "urllib": 1,
+      "collections": 1,
+      "preprocess": 1,
+      "urequests": 1,
+      "requests": 1,
+      "machine": 1,
+      "config": 1,
+      "wifi_connect": 1,
+      "bme280": 1,
+      "ssd1306": 1,
+      "http_post": 1,
+      "framebuf": 1,
+      "network": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "# I use SettingsConfigDict to tell pydantic-settings where to load values from"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 57,
+        "token": "settings",
+        "text": "# I use @property to turn this into a read-only attribute so callers write settings.origins not settings.origins()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 64,
+        "token": "settings",
+        "text": "# I instantiate once at import time; every module that imports 'settings' shares this same object"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 65,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 7,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url)"
+      },
+      {
+        "file": "backend/app/limiter.py",
+        "line": 22,
+        "token": "app.state",
+        "text": "# the app.state and used in route decorators."
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "app.state",
+        "text": "# I wire the slowapi limiter onto app.state so @limiter.limit decorators on routes"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "allow_origins=settings.origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "app.include_router(auth.router,      prefix=\"/api/v1/auth\",        tags=[\"Auth\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "app.include_router(devices.router,   prefix=\"/api/v1/devices\",     tags=[\"Devices\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "app.include_router(telemetry.router, prefix=\"/api/v1/telemetry\",   tags=[\"Telemetry\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(alerts.router,    prefix=\"/api/v1\",             tags=[\"Alerts\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(tickets.router,   prefix=\"/api/v1/tickets\",     tags=[\"Tickets\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(ml.router,        prefix=\"/api/v1/ml\",          tags=[\"ML\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(firmware.router,  prefix=\"/api/v1\",             tags=[\"Firmware\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(audit.router,     prefix=\"/api/v1\",             tags=[\"Audit\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(demo.router,      prefix=\"/api/v1\",             tags=[\"Demo\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(webhooks.router,     prefix=\"/api/v1\",  tags=[\"Webhooks\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 64,
+        "token": "include_router",
+        "text": "app.include_router(maintenance.router,  prefix=\"/api/v1\",  tags=[\"Maintenance\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 65,
+        "token": "include_router",
+        "text": "app.include_router(contact.router,      prefix=\"/api/v1\",  tags=[\"Contact\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(health_router,       prefix=\"/api/v1\",  tags=[\"Health\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 68,
+        "token": "include_router",
+        "text": "app.include_router(health_public_router,                   tags=[\"Health\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 70,
+        "token": "include_router",
+        "text": "app.include_router(ws.router,        tags=[\"WebSocket\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 75,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"service\": \"PHAEMOS API\", \"version\": app.version, \"environment\": settings.environment}"
+      },
+      {
+        "file": "backend/app/routes/audit.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/routes/audit.py",
+        "line": 97,
+        "token": "settings",
+        "text": "sig = hmac.new(settings.secret_key.encode(), csv_bytes, hashlib.sha256).hexdigest()"
+      },
+      {
+        "file": "backend/app/routes/auth.py",
+        "line": 50,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/routes/auth.py",
+        "line": 84,
+        "token": "settings",
+        "text": "minutes=settings.access_token_expire_minutes"
+      },
+      {
+        "file": "backend/app/routes/auth.py",
+        "line": 86,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)"
+      },
+      {
+        "file": "backend/app/routes/auth.py",
+        "line": 95,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)"
+      },
+      {
+        "file": "backend/app/routes/auth.py",
+        "line": 104,
+        "token": "settings",
+        "text": "token, settings.secret_key, algorithms=[settings.algorithm]"
+      },
+      {
+        "file": "backend/app/routes/auth.py",
+        "line": 189,
+        "token": "settings",
+        "text": "secure=settings.environment != \"development\","
+      },
+      {
+        "file": "backend/app/routes/auth.py",
+        "line": 378,
+        "token": "settings",
+        "text": "secure=settings.environment != \"development\","
+      },
+      {
+        "file": "backend/app/routes/auth.py",
+        "line": 436,
+        "token": "settings",
+        "text": "secure=settings.environment != \"development\","
+      },
+      {
+        "file": "backend/app/routes/auth.py",
+        "line": 449,
+        "token": "settings",
+        "text": "if not settings.google_client_id:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

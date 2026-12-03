@@ -1,0 +1,214 @@
+{
+  "full_name": "zhangyunan1994/DayMark",
+  "commit_sha": "1c4e41681f844e3ca4ba5f1966ccfd4f28bf3a61",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 19,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 19,
+  "coverage": {
+    "files_total": 15,
+    "files_production": 15,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 15,
+    "py_loc": 880,
+    "import_table": {
+      "sqlalchemy": 9,
+      "fastapi": 7,
+      "pydantic": 3,
+      "datetime": 2,
+      "__future__": 2,
+      "httpx": 2,
+      "pathlib": 1,
+      "uuid": 1,
+      "json": 1,
+      "re": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from .routers import settings as settings_router"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 17,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "app.include_router(settings_router.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "app.include_router(gitlab_router.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "app.include_router(llm_router.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "app.include_router(reports_router.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(report_templates_router.router)"
+      },
+      {
+        "file": "backend/app/models.py",
+        "line": 33,
+        "token": "settings",
+        "text": "__tablename__ = \"settings\""
+      },
+      {
+        "file": "backend/app/settings_store.py",
+        "line": 5,
+        "token": "settings",
+        "text": "def load_settings(db) -> SettingsOut:"
+      },
+      {
+        "file": "backend/app/settings_store.py",
+        "line": 17,
+        "token": "settings",
+        "text": "def save_settings(db, payload: SettingsOut) -> SettingsOut:"
+      },
+      {
+        "file": "backend/app/settings_store.py",
+        "line": 28,
+        "token": "settings",
+        "text": "return load_settings(db)"
+      },
+      {
+        "file": "backend/app/settings_store.py",
+        "line": 32,
+        "token": "settings",
+        "text": "settings = load_settings(db)"
+      },
+      {
+        "file": "backend/app/settings_store.py",
+        "line": 33,
+        "token": "settings",
+        "text": "for cfg in settings.llm_configs:"
+      },
+      {
+        "file": "backend/app/settings_store.py",
+        "line": 36,
+        "token": "settings",
+        "text": "return settings.llm_configs[-1] if settings.llm_configs else None"
+      },
+      {
+        "file": "backend/app/routers/gitlab.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from ..settings_store import active_llm_config, load_settings"
+      },
+      {
+        "file": "backend/app/routers/gitlab.py",
+        "line": 30,
+        "token": "settings",
+        "text": "settings = load_settings(db)"
+      },
+      {
+        "file": "backend/app/routers/gitlab.py",
+        "line": 31,
+        "token": "settings",
+        "text": "if not settings.gitlab.token:"
+      },
+      {
+        "file": "backend/app/routers/gitlab.py",
+        "line": 33,
+        "token": "settings",
+        "text": "return settings.gitlab"
+      },
+      {
+        "file": "backend/app/routers/report_templates.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from ..settings_store import load_report_templates, save_report_templates"
+      },
+      {
+        "file": "backend/app/routers/reports.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from ..settings_store import active_llm_config, load_settings"
+      },
+      {
+        "file": "backend/app/routers/reports.py",
+        "line": 44,
+        "token": "settings",
+        "text": "settings = load_settings(db)"
+      },
+      {
+        "file": "backend/app/routers/reports.py",
+        "line": 58,
+        "token": "settings",
+        "text": "if req.include_gitlab and settings.gitlab.token:"
+      },
+      {
+        "file": "backend/app/routers/reports.py",
+        "line": 61,
+        "token": "settings",
+        "text": "settings.gitlab,"
+      },
+      {
+        "file": "backend/app/routers/settings.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from ..settings_store import load_settings, save_settings"
+      },
+      {
+        "file": "backend/app/routers/settings.py",
+        "line": 8,
+        "token": "settings",
+        "text": "router = APIRouter(prefix=\"/api/settings\", tags=[\"settings\"])"
+      },
+      {
+        "file": "backend/app/routers/settings.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "def get_settings_route(db: Session = Depends(get_db)):"
+      },
+      {
+        "file": "backend/app/routers/settings.py",
+        "line": 13,
+        "token": "settings",
+        "text": "return load_settings(db)"
+      },
+      {
+        "file": "backend/app/routers/settings.py",
+        "line": 17,
+        "token": "settings",
+        "text": "def put_settings_route(payload: SettingsOut, db: Session = Depends(get_db)):"
+      },
+      {
+        "file": "backend/app/routers/settings.py",
+        "line": 18,
+        "token": "settings",
+        "text": "return save_settings(db, payload)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 29
+}

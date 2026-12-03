@@ -1,0 +1,183 @@
+{
+  "full_name": "reyisjones/ile",
+  "commit_sha": "5d8872eeed52ffd0aeb99f5046c7bfde38ad61d3",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 48,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 48,
+  "coverage": {
+    "files_total": 24,
+    "files_production": 20,
+    "files_test": 4,
+    "pct_production": 0.8333
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 24,
+    "py_loc": 1345,
+    "import_table": {
+      "app": 45,
+      "sqlalchemy": 22,
+      "uuid": 13,
+      "fastapi": 13,
+      "__future__": 8,
+      "datetime": 5,
+      "pydantic": 2,
+      "pytest": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "jose": 1,
+      "time": 1,
+      "httpx": 1,
+      "dataclasses": 1
+    },
+    "hits": [
+      {
+        "file": "api/app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "api/app/config.py",
+        "line": 49,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "api/app/db.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "api/app/db.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "api/app/db.py",
+        "line": 13,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "api/app/deps.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "api/app/deps.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "api/app/deps.py",
+        "line": 21,
+        "token": "settings",
+        "text": "if settings.api_single_user_mode:"
+      },
+      {
+        "file": "api/app/deps.py",
+        "line": 22,
+        "token": "settings",
+        "text": "return uuid.UUID(settings.owner_user_id)"
+      },
+      {
+        "file": "api/app/deps.py",
+        "line": 29,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.api_secret_key, algorithms=[ALGORITHM])"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 33,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(module.router)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "\"single_user_mode\": settings.api_single_user_mode,"
+      },
+      {
+        "file": "api/app/routers/ai.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "api/app/routers/ai.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "api/app/routers/ai.py",
+        "line": 38,
+        "token": "settings",
+        "text": "model=settings.ollama_chat_model,"
+      },
+      {
+        "file": "api/app/routers/ai.py",
+        "line": 47,
+        "token": "settings",
+        "text": "model=settings.ollama_chat_model,"
+      },
+      {
+        "file": "api/app/services/llm.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "api/app/services/llm.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "api/app/services/llm.py",
+        "line": 44,
+        "token": "settings",
+        "text": "model = model or settings.ollama_chat_model"
+      },
+      {
+        "file": "api/app/services/llm.py",
+        "line": 55,
+        "token": "settings",
+        "text": "resp = client.post(f\"{settings.ollama_url}/api/generate\", json=payload)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 23
+}

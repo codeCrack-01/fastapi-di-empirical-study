@@ -1,0 +1,330 @@
+{
+  "full_name": "johnsonhk88/AI-Bank-Statement-Document-Automation-By-LLM-And-Personal-Finanical-Analysis-Prediction",
+  "commit_sha": "60e673939bc12dfcccd2d74e90d9963a71518de9",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 25,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 25,
+  "coverage": {
+    "files_total": 60,
+    "files_production": 50,
+    "files_test": 10,
+    "pct_production": 0.8333
+  },
+  "stars_gh": 616,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 62,
+    "py_loc": 2782,
+    "import_table": {
+      "app": 80,
+      "sqlalchemy": 29,
+      "pathlib": 13,
+      "tools": 13,
+      "fastapi": 12,
+      "uuid": 11,
+      "deepeval": 10,
+      "pytest": 8,
+      "datetime": 8,
+      "pydantic": 7,
+      "os": 5,
+      "httpx": 5,
+      "langchain": 5,
+      "sys": 4,
+      "langchain_google_genai": 4,
+      "asyncio": 3,
+      "unittest": 3,
+      "langchain_community": 3,
+      "dotenv": 3,
+      "deepagents": 2,
+      "__future__": 2,
+      "re": 2,
+      "fitz": 2,
+      "langchain_chroma": 2,
+      "langchain_core": 2,
+      "alembic": 2,
+      "typing": 2,
+      "crewai": 2,
+      "langchain_huggingface": 2,
+      "langchain_text_splitters": 2,
+      "streamlit": 2,
+      "PyPDF2": 2,
+      "google.generativeai": 2,
+      "transformers": 2,
+      "argparse": 1,
+      "agent": 1,
+      "shutil": 1,
+      "logging": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "traceback": 1,
+      "redis": 1,
+      "qdrant_client": 1,
+      "abc": 1,
+      "yaml": 1,
+      "instructor": 1,
+      "litellm": 1,
+      "langchain_qdrant": 1,
+      "hashlib": 1,
+      "jose": 1,
+      "passlib": 1,
+      "celery": 1,
+      "pymupdf": 1,
+      "numpy": 1,
+      "pandas": 1,
+      "torch": 1,
+      "pypdf": 1,
+      "sentence_transformers": 1,
+      "datasets": 1,
+      "google.cloud": 1
+    },
+    "hits": [
+      {
+        "file": "api/alembic/env.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "api/alembic/env.py",
+        "line": 25,
+        "token": "settings",
+        "text": "url = settings.POSTGRES_URL"
+      },
+      {
+        "file": "api/alembic/env.py",
+        "line": 43,
+        "token": "settings",
+        "text": "connectable = create_async_engine(settings.POSTGRES_URL)"
+      },
+      {
+        "file": "api/app/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "api/app/config.py",
+        "line": 26,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "assert settings.ADMIN_EMAIL and settings.ADMIN_PASSWORD_HASH, \"ADMIN_EMAIL and ADMIN_PASSWORD_HASH must be set\""
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 16,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CORSMiddleware, allow_origins=[\"http://localhost:5173\"] if settings.APP_ENV == \"dev\" else [], allow_credentials=True, allow_methods=[\"*\"], al"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "import redis; r = redis.Redis.from_url(settings.REDIS_URL); r.ping(); r.close()"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "import qdrant_client; qc = qdrant_client.QdrantClient(url=settings.QDRANT_URL, api_key=settings.QDRANT_API_KEY or None)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "app.include_router(llm_router)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "app.include_router(documents_router)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(agent_runs_router)"
+      },
+      {
+        "file": "api/app/agents/crewai/rag.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "api/app/agents/crewai/rag.py",
+        "line": 12,
+        "token": "settings",
+        "text": "_embeddings = HuggingFaceEmbeddings(model_name=settings.EMBEDDING_MODEL, model_kwargs={\"device\": \"cpu\"})"
+      },
+      {
+        "file": "api/app/agents/crewai/rag.py",
+        "line": 22,
+        "token": "settings",
+        "text": "url=settings.QDRANT_URL,"
+      },
+      {
+        "file": "api/app/agents/crewai/rag.py",
+        "line": 23,
+        "token": "settings",
+        "text": "api_key=settings.QDRANT_API_KEY or None,"
+      },
+      {
+        "file": "api/app/agents/crewai/rag.py",
+        "line": 32,
+        "token": "settings",
+        "text": "url=settings.QDRANT_URL,"
+      },
+      {
+        "file": "api/app/agents/crewai/rag.py",
+        "line": 33,
+        "token": "settings",
+        "text": "api_key=settings.QDRANT_API_KEY or None,"
+      },
+      {
+        "file": "api/app/api/documents.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "api/app/api/documents.py",
+        "line": 26,
+        "token": "settings",
+        "text": "full_path = settings.UPLOAD_ROOT.parent / storage_path"
+      },
+      {
+        "file": "api/app/api/documents.py",
+        "line": 133,
+        "token": "settings",
+        "text": "full_path = settings.UPLOAD_ROOT.parent / doc.storage_path"
+      },
+      {
+        "file": "api/app/core/security.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "api/app/core/security.py",
+        "line": 13,
+        "token": "settings",
+        "text": "expire = datetime.datetime.now(datetime.UTC) + datetime.timedelta(minutes=settings.JWT_TTL_MINUTES)"
+      },
+      {
+        "file": "api/app/core/security.py",
+        "line": 15,
+        "token": "settings",
+        "text": "return jwt.encode(to_encode, settings.JWT_SECRET, algorithm=settings.JWT_ALG)"
+      },
+      {
+        "file": "api/app/core/security.py",
+        "line": 18,
+        "token": "settings",
+        "text": "try: return jwt.decode(token, settings.JWT_SECRET, algorithms=[settings.JWT_ALG])"
+      },
+      {
+        "file": "api/app/core/storage.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "api/app/core/storage.py",
+        "line": 8,
+        "token": "settings",
+        "text": "subdir = settings.UPLOAD_ROOT / str(now.year) / f\"{now.month:02d}\""
+      },
+      {
+        "file": "api/app/core/storage.py",
+        "line": 14,
+        "token": "settings",
+        "text": "return str(dest.relative_to(settings.UPLOAD_ROOT.parent))"
+      },
+      {
+        "file": "api/app/db/session.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "api/app/db/session.py",
+        "line": 4,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.POSTGRES_URL, echo=settings.APP_ENV == \"dev\")"
+      },
+      {
+        "file": "api/app/worker/celery_app.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "api/app/worker/celery_app.py",
+        "line": 4,
+        "token": "settings",
+        "text": "celery_app = Celery(\"api\", broker=settings.REDIS_URL, backend=settings.REDIS_URL)"
+      },
+      {
+        "file": "api/app/worker/runner.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "api/app/worker/runner.py",
+        "line": 64,
+        "token": "settings",
+        "text": "full_path = settings.UPLOAD_ROOT.parent / doc.storage_path"
+      },
+      {
+        "file": "frontend/streamlit_app/gemini-version/apps.py",
+        "line": 48,
+        "token": "settings",
+        "text": "safety_settings = ["
+      },
+      {
+        "file": "notebooks/deepeval_framework.py",
+        "line": 37,
+        "token": "settings",
+        "text": "# safety_settings = {"
+      },
+      {
+        "file": "notebooks/deepeval_framework.py",
+        "line": 50,
+        "token": "settings",
+        "text": "safety_settings = {"
+      },
+      {
+        "file": "notebooks/deepeval_framework.py",
+        "line": 99,
+        "token": "settings",
+        "text": "safety_settings=safety_settings)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

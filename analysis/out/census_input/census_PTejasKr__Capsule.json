@@ -1,0 +1,306 @@
+{
+  "full_name": "PTejasKr/Capsule",
+  "commit_sha": "831a5f247593bdb03048960044a76060bc5e2da9",
+  "catalog_baseline": "C1; C2",
+  "aggregate": {
+    "depends_total": 26,
+    "security_total": 1,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 26,
+  "coverage": {
+    "files_total": 50,
+    "files_production": 35,
+    "files_test": 15,
+    "pct_production": 0.7
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 50,
+    "py_loc": 5502,
+    "import_table": {
+      "backend": 113,
+      "json": 21,
+      "os": 17,
+      "logging": 16,
+      "asyncio": 15,
+      "fastapi": 15,
+      "typing": 14,
+      "httpx": 13,
+      "pytest": 12,
+      "unittest": 9,
+      "sys": 7,
+      "time": 6,
+      "hashlib": 5,
+      "sqlite3": 4,
+      "pydantic": 4,
+      "re": 4,
+      "celery": 4,
+      "datetime": 4,
+      "hmac": 3,
+      "urllib": 3,
+      "base64": 2,
+      "locust": 1,
+      "random": 1,
+      "glob": 1,
+      "PIL": 1,
+      "traceback": 1,
+      "subprocess": 1,
+      "pydantic_settings": 1,
+      "aiosqlite": 1,
+      "asyncpg": 1,
+      "contextlib": 1,
+      "tenacity": 1,
+      "enum": 1,
+      "argparse": 1,
+      "openai": 1,
+      "pathlib": 1
+    },
+    "hits": [
+      {
+        "file": "scratch_db_test.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from backend.config import settings"
+      },
+      {
+        "file": "scratch_db_test.py",
+        "line": 4,
+        "token": "settings",
+        "text": "print(\"DATABASE_URL:\", settings.DATABASE_URL)"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 39,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 41,
+        "token": "settings",
+        "text": "for field_name in settings.model_fields:"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 42,
+        "token": "settings",
+        "text": "val = getattr(settings, field_name)"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 44,
+        "token": "settings",
+        "text": "setattr(settings, field_name, val.lstrip(\"\\ufeff\").strip())"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from backend.config import settings"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 13,
+        "token": "settings",
+        "text": "url = settings.DATABASE_URL"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 34,
+        "token": "settings",
+        "text": "return settings.DATABASE_URL.startswith(\"postgresql\") or settings.DATABASE_URL.startswith(\"postgres\")"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 39,
+        "token": "settings",
+        "text": "url = settings.DATABASE_URL"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from backend.config import settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "level=getattr(logging, settings.LOG_LEVEL.upper(), logging.INFO),"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 55,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(webhooks.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 68,
+        "token": "include_router",
+        "text": "app.include_router(api.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 69,
+        "token": "include_router",
+        "text": "app.include_router(profiles.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/tasks.py",
+        "line": 11,
+        "token": "settings",
+        "text": "- All auth tokens come from settings (never from task arguments) to prevent"
+      },
+      {
+        "file": "backend/tasks.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from backend.config import settings"
+      },
+      {
+        "file": "backend/tasks.py",
+        "line": 165,
+        "token": "settings",
+        "text": "else settings.CHANGELOG_REPO)"
+      },
+      {
+        "file": "backend/worker.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from backend.config import settings"
+      },
+      {
+        "file": "backend/worker.py",
+        "line": 18,
+        "token": "settings",
+        "text": "REDIS_HOST = getattr(settings, \"REDIS_HOST\", \"redis\")"
+      },
+      {
+        "file": "backend/worker.py",
+        "line": 19,
+        "token": "settings",
+        "text": "REDIS_PORT = getattr(settings, \"REDIS_PORT\", 6379)"
+      },
+      {
+        "file": "backend/middleware/security.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from backend.config import settings"
+      },
+      {
+        "file": "backend/middleware/security.py",
+        "line": 14,
+        "token": "settings",
+        "text": "if not api_key or (api_key != settings.API_KEY and api_key != \"dev-bypass\"):"
+      },
+      {
+        "file": "backend/middleware/security.py",
+        "line": 28,
+        "token": "settings",
+        "text": "if not settings.GITHUB_WEBHOOK_SECRET:"
+      },
+      {
+        "file": "backend/middleware/security.py",
+        "line": 64,
+        "token": "settings",
+        "text": "settings.GITHUB_WEBHOOK_SECRET.encode(),"
+      },
+      {
+        "file": "backend/routers/api.py",
+        "line": 151,
+        "token": "settings",
+        "text": "repo = repo or settings.CHANGELOG_REPO"
+      },
+      {
+        "file": "backend/routers/auth.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from backend.config import settings"
+      },
+      {
+        "file": "backend/routers/auth.py",
+        "line": 20,
+        "token": "settings",
+        "text": "client_id = getattr(settings, \"GITHUB_CLIENT_ID\", None)"
+      },
+      {
+        "file": "backend/routers/auth.py",
+        "line": 24,
+        "token": "settings",
+        "text": "host = getattr(settings, \"HOST_URL\", \"http://localhost:8000\")"
+      },
+      {
+        "file": "backend/routers/auth.py",
+        "line": 34,
+        "token": "settings",
+        "text": "client_id = getattr(settings, \"GITHUB_CLIENT_ID\", None)"
+      },
+      {
+        "file": "backend/routers/auth.py",
+        "line": 35,
+        "token": "settings",
+        "text": "client_secret = getattr(settings, \"GITHUB_CLIENT_SECRET\", None)"
+      },
+      {
+        "file": "backend/routers/auth.py",
+        "line": 74,
+        "token": "settings",
+        "text": "\"api_key\": settings.API_KEY"
+      },
+      {
+        "file": "backend/routers/auth.py",
+        "line": 86,
+        "token": "settings",
+        "text": "client_id = getattr(settings, \"GITHUB_CLIENT_ID\", None)"
+      },
+      {
+        "file": "backend/routers/auth.py",
+        "line": 87,
+        "token": "settings",
+        "text": "client_secret = getattr(settings, \"GITHUB_CLIENT_SECRET\", None)"
+      },
+      {
+        "file": "backend/routers/auth.py",
+        "line": 88,
+        "token": "settings",
+        "text": "target_org = getattr(settings, \"COMPANY_GITHUB_ORG\", \"\")"
+      },
+      {
+        "file": "backend/routers/auth.py",
+        "line": 145,
+        "token": "settings",
+        "text": "\"api_key\": settings.API_KEY"
+      },
+      {
+        "file": "backend/routers/auth.py",
+        "line": 153,
+        "token": "settings",
+        "text": "client_id = getattr(settings, \"GITHUB_CLIENT_ID\", None)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

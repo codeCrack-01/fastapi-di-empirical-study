@@ -1,0 +1,249 @@
+{
+  "full_name": "Murugavl/AI-powered-personal-finance",
+  "commit_sha": "bd7efa53d4bbb06027013ad71b7a44f45ecac227",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 55,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 55,
+  "coverage": {
+    "files_total": 14,
+    "files_production": 14,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 14,
+    "py_loc": 1960,
+    "import_table": {
+      "app": 40,
+      "fastapi": 18,
+      "datetime": 10,
+      "motor": 10,
+      "logging": 9,
+      "bson": 8,
+      "pydantic": 5,
+      "typing": 5,
+      "os": 4,
+      "reportlab": 4,
+      "uuid": 2,
+      "jose": 2,
+      "re": 2,
+      "io": 2,
+      "httpx": 2,
+      "pathlib": 1,
+      "dotenv": 1,
+      "pydantic_settings": 1,
+      "certifi": 1,
+      "contextlib": 1,
+      "bcrypt": 1,
+      "math": 1,
+      "json": 1,
+      "base64": 1,
+      "cv2": 1,
+      "numpy": 1,
+      "pytesseract": 1,
+      "PIL": 1,
+      "time": 1,
+      "asyncio": 1,
+      "collections": 1,
+      "csv": 1,
+      "dateutil": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/auth.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 15,
+        "token": "settings",
+        "text": "expire = datetime.utcnow() + timedelta(minutes=settings.JWT_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 23,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 31,
+        "token": "settings",
+        "text": "settings.JWT_SECRET,"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 32,
+        "token": "settings",
+        "text": "algorithms=[settings.JWT_ALGORITHM]"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 44,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "# Initialize MongoDB client using centralized settings with certifi TLS support for Atlas"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 10,
+        "token": "settings",
+        "text": "if \"mongodb+srv\" in settings.MONGO_URL:"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 13,
+        "token": "settings",
+        "text": "client = AsyncIOMotorClient(settings.MONGO_URL, **client_kwargs)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "allowed_origins = [origin.strip() for origin in settings.ALLOWED_ORIGINS.split(\",\") if origin.strip() and origin.strip() != \"*\"]"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "app.include_router(transactions_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "app.include_router(accounts_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "app.include_router(bill_upload_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(budgets_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(export_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(chatbot_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(alerts_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(goals_router)"
+      },
+      {
+        "file": "backend/app/routes/auth.py",
+        "line": 89,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/routes/auth.py",
+        "line": 101,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM])"
+      },
+      {
+        "file": "backend/app/routes/bill_upload.py",
+        "line": 37,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/routes/bill_upload.py",
+        "line": 43,
+        "token": "settings",
+        "text": "pytesseract.pytesseract.tesseract_cmd = settings.TESSERACT_PATH"
+      },
+      {
+        "file": "backend/app/routes/bill_upload.py",
+        "line": 233,
+        "token": "settings",
+        "text": "api_key = settings.GROQ_API_KEY or os.getenv(\"GROQ_API_KEY\", \"\")"
+      },
+      {
+        "file": "backend/app/routes/bill_upload.py",
+        "line": 508,
+        "token": "settings",
+        "text": "has_groq_key = bool(settings.GROQ_API_KEY or os.getenv(\"GROQ_API_KEY\"))"
+      },
+      {
+        "file": "backend/app/routes/chatbot.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/routes/chatbot.py",
+        "line": 136,
+        "token": "settings",
+        "text": "groq_key = settings.GROQ_API_KEY or os.getenv(\"GROQ_API_KEY\", \"\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 31
+}

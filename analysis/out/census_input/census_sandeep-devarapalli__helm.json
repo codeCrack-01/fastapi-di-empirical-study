@@ -1,0 +1,221 @@
+{
+  "full_name": "sandeep-devarapalli/helm",
+  "commit_sha": "6055c03f9044d9f42c02cb51861067d1e4b5fc0e",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 4,
+    "security_total": 0,
+    "annotated_depends_total": 4,
+    "yield_dep_total": 1
+  },
+  "depends_total": 4,
+  "coverage": {
+    "files_total": 32,
+    "files_production": 22,
+    "files_test": 10,
+    "pct_production": 0.6875
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 32,
+    "py_loc": 8031,
+    "import_table": {
+      "helm": 40,
+      "sqlalchemy": 37,
+      "asyncio": 10,
+      "typing": 9,
+      "uuid": 9,
+      "collections": 8,
+      "fastapi": 7,
+      "alembic": 6,
+      "json": 6,
+      "pytest": 6,
+      "pydantic": 5,
+      "datetime": 5,
+      "helm_worker": 5,
+      "httpx": 4,
+      "dataclasses": 3,
+      "functools": 2,
+      "re": 2,
+      "decimal": 2,
+      "os": 2,
+      "logging": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "base64": 1,
+      "binascii": 1,
+      "hashlib": 1,
+      "enum": 1,
+      "urllib": 1,
+      "argparse": 1,
+      "pathlib": 1
+    },
+    "hits": [
+      {
+        "file": "services/api/alembic/env.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from helm.config import get_settings"
+      },
+      {
+        "file": "services/api/alembic/env.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url.get_secret_value())"
+      },
+      {
+        "file": "services/api/helm/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "services/api/helm/config.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "services/api/helm/database.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from helm.config import get_settings"
+      },
+      {
+        "file": "services/api/helm/database.py",
+        "line": 31,
+        "token": "get_settings",
+        "text": "get_settings().database_url.get_secret_value(),"
+      },
+      {
+        "file": "services/api/helm/main.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from helm.config import get_settings"
+      },
+      {
+        "file": "services/api/helm/main.py",
+        "line": 34,
+        "token": "app.state",
+        "text": "if not hasattr(app.state, \"session_factory\"):"
+      },
+      {
+        "file": "services/api/helm/main.py",
+        "line": 35,
+        "token": "app.state",
+        "text": "app.state.session_factory = get_session_factory()"
+      },
+      {
+        "file": "services/api/helm/main.py",
+        "line": 37,
+        "token": "app.state",
+        "text": "unresolved = await recover_orphaned_runs(app.state.session_factory)"
+      },
+      {
+        "file": "services/api/helm/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(conversations_router)"
+      },
+      {
+        "file": "services/api/helm/main.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(memory_router)"
+      },
+      {
+        "file": "services/api/helm/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(runs_router)"
+      },
+      {
+        "file": "services/api/helm/main.py",
+        "line": 64,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/api/helm/main.py",
+        "line": 69,
+        "token": "settings",
+        "text": "environment=settings.environment,"
+      },
+      {
+        "file": "services/api/helm/main.py",
+        "line": 75,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/api/helm/main.py",
+        "line": 80,
+        "token": "settings",
+        "text": "\"hermes\": settings.hermes_version,"
+      },
+      {
+        "file": "services/api/helm/main.py",
+        "line": 81,
+        "token": "settings",
+        "text": "\"vibe\": settings.vibe_version,"
+      },
+      {
+        "file": "services/api/helm/api/runs.py",
+        "line": 214,
+        "token": "app.state",
+        "text": "return cast(async_sessionmaker[AsyncSession], request.app.state.session_factory)"
+      },
+      {
+        "file": "services/api/helm/integrations/hermes.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from helm.config import get_settings"
+      },
+      {
+        "file": "services/api/helm/integrations/hermes.py",
+        "line": 301,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/api/helm/integrations/hermes.py",
+        "line": 303,
+        "token": "settings",
+        "text": "settings.hermes_base_url,"
+      },
+      {
+        "file": "services/api/helm/integrations/hermes.py",
+        "line": 304,
+        "token": "settings",
+        "text": "settings.hermes_api_key.get_secret_value(),"
+      },
+      {
+        "file": "tests/api/conftest.py",
+        "line": 96,
+        "token": "app.state",
+        "text": "app.state.session_factory = session_factory"
+      },
+      {
+        "file": "tests/api/conftest.py",
+        "line": 100,
+        "token": "app.state",
+        "text": "del app.state.session_factory"
+      },
+      {
+        "file": "tests/api/test_health.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from helm.config import get_settings"
+      },
+      {
+        "file": "tests/api/test_health.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 27
+}

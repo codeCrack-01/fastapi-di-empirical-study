@@ -1,0 +1,293 @@
+{
+  "full_name": "LiftbridgeLabs/credit-engine",
+  "commit_sha": "8a6349a13df42813597e56ee1f188533b5a7e98e",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 91,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 91,
+  "coverage": {
+    "files_total": 23,
+    "files_production": 23,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 23,
+    "py_loc": 3430,
+    "import_table": {
+      "app": 66,
+      "sqlalchemy": 19,
+      "fastapi": 16,
+      "datetime": 6,
+      "pydantic": 6,
+      "logging": 5,
+      "httpx": 3,
+      "celery": 3,
+      "time": 2,
+      "plexapi": 2,
+      "secrets": 2,
+      "pydantic_settings": 1,
+      "os": 1,
+      "enum": 1,
+      "bcrypt": 1,
+      "jwt": 1,
+      "threading": 1,
+      "concurrent": 1,
+      "contextlib": 1,
+      "redis": 1,
+      "croniter": 1,
+      "the": 1,
+      "json": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/celery_app.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/celery_app.py",
+        "line": 42,
+        "token": "settings",
+        "text": "broker=settings.redis_url,"
+      },
+      {
+        "file": "backend/app/celery_app.py",
+        "line": 43,
+        "token": "settings",
+        "text": "backend=settings.redis_url,"
+      },
+      {
+        "file": "backend/app/celery_app.py",
+        "line": 67,
+        "token": "settings",
+        "text": "# settings.content_sync_interval_hours, so this running often is cheap."
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 29,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 6,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 19,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "# client-side routes like /servers/3, /logs, /settings that would otherwise collide exactly with"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(servers.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(libraries.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "app.include_router(scans.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(rules.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(batches.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(webhooks.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "app.include_router(arr_instances.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(browse.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(logs.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "include_router",
+        "text": "app.include_router(logs.settings_router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/migrations.py",
+        "line": 6,
+        "token": "settings",
+        "text": "existed, that meant new settings had to live in environment variables instead of the settings"
+      },
+      {
+        "file": "backend/app/migrations.py",
+        "line": 21,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/migrations.py",
+        "line": 91,
+        "token": "settings",
+        "text": "if (\"app_settings\", \"content_sync_interval_hours\") in added:"
+      },
+      {
+        "file": "backend/app/migrations.py",
+        "line": 101,
+        "token": "settings",
+        "text": "The interval shipped as an environment variable before it could live in the settings table, and"
+      },
+      {
+        "file": "backend/app/migrations.py",
+        "line": 106,
+        "token": "settings",
+        "text": "text(\"UPDATE app_settings SET content_sync_interval_hours = :value\"),"
+      },
+      {
+        "file": "backend/app/migrations.py",
+        "line": 107,
+        "token": "settings",
+        "text": "{\"value\": settings.content_sync_interval_hours},"
+      },
+      {
+        "file": "backend/app/migrations.py",
+        "line": 111,
+        "token": "settings",
+        "text": "settings.content_sync_interval_hours,"
+      },
+      {
+        "file": "backend/app/models.py",
+        "line": 202,
+        "token": "settings",
+        "text": "\"\"\"Single-row table (id is always 1) for app-wide settings that don't belong to any one server."
+      },
+      {
+        "file": "backend/app/models.py",
+        "line": 203,
+        "token": "settings",
+        "text": "A real settings table rather than env vars because these are meant to be changed at runtime from"
+      },
+      {
+        "file": "backend/app/models.py",
+        "line": 207,
+        "token": "settings",
+        "text": "__tablename__ = \"app_settings\""
+      },
+      {
+        "file": "backend/app/plex_client.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/plex_client.py",
+        "line": 29,
+        "token": "settings",
+        "text": "\"X-Plex-Client-Identifier\": settings.plex_client_identifier,"
+      },
+      {
+        "file": "backend/app/plex_client.py",
+        "line": 30,
+        "token": "settings",
+        "text": "\"X-Plex-Product\": settings.plex_product,"
+      },
+      {
+        "file": "backend/app/plex_client.py",
+        "line": 43,
+        "token": "settings",
+        "text": "params = f\"clientID={settings.plex_client_identifier}&code={pin_code}&context%5Bdevice%5D%5Bproduct%5D={settings.plex_product}\""
+      },
+      {
+        "file": "backend/app/plex_client.py",
+        "line": 247,
+        "token": "settings",
+        "text": "plex.settings.reload()"
+      },
+      {
+        "file": "backend/app/plex_client.py",
+        "line": 248,
+        "token": "settings",
+        "text": "return plex.settings.get(\"GenerateCreditsMarkerBehavior\").value"
+      },
+      {
+        "file": "backend/app/plex_client.py",
+        "line": 252,
+        "token": "settings",
+        "text": "plex.settings.get(\"GenerateCreditsMarkerBehavior\").set(behavior)"
+      },
+      {
+        "file": "backend/app/plex_client.py",
+        "line": 253,
+        "token": "settings",
+        "text": "plex.settings.save()"
+      },
+      {
+        "file": "backend/app/plex_client.py",
+        "line": 276,
+        "token": "settings",
+        "text": "plex.settings.reload()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

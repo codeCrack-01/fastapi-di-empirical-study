@@ -19,8 +19,11 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
+import importlib.metadata
 import json
 import os
+import platform
 import random
 import re
 import shutil
@@ -87,6 +90,91 @@ def stop_server(proc) -> None:
         proc.wait(timeout=10)
 
 
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def package_version(name: str) -> str:
+    try:
+        return importlib.metadata.version(name)
+    except Exception:
+        return ""
+
+
+def cpu_model() -> str:
+    try:
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            if line.startswith("model name"):
+                return line.split(":", 1)[1].strip()
+    except Exception:
+        pass
+    return platform.processor()
+
+
+def git_commit() -> str:
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=str(HERE), text=True
+        ).strip()
+    except Exception:
+        return ""
+
+
+def write_provenance(out_path: Path, args: argparse.Namespace) -> None:
+    db_path = APP_DIR / "data_cd.db"
+    meta = {
+        "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "argv": sys.argv,
+        "git_commit": git_commit(),
+        "host": {
+            "platform": platform.platform(),
+            "cpu_model": cpu_model(),
+            "logical_cpus": os.cpu_count(),
+            "affinity": sorted(os.sched_getaffinity(0)),
+        },
+        "pinning": {
+            "server_cores": SERVER_CORES,
+            "k6_cores": K6_CORES,
+        },
+        "versions": {
+            "python": platform.python_version(),
+            "fastapi": package_version("fastapi"),
+            "anyio": package_version("anyio"),
+            "uvicorn": package_version("uvicorn"),
+            "starlette": package_version("starlette"),
+        },
+        "config": {
+            "seed": args.seed,
+            "reps": REPS,
+            "n_ref": N_REF,
+            "warmup_ms": WARMUP,
+            "window_ms": WINDOW,
+            "cooldown_ms": COOLDOWN,
+            "fast": FAST,
+            "sync_depths": parse_ints(args.sync_depths),
+            "sync_rates": parse_ints(args.sync_rates),
+            "async_depths": parse_ints(args.async_depths),
+            "async_rates": parse_ints(args.async_rates),
+            "ref_condition": REF_CONDITION,
+            "route": ROUTE,
+            "port": PORT,
+        },
+        "db": {
+            "path": str(db_path),
+            "exists": db_path.exists(),
+            "bytes": db_path.stat().st_size if db_path.exists() else None,
+            "sha256": sha256_file(db_path) if db_path.exists() else None,
+        },
+    }
+    meta_path = out_path.parent / f"{out_path.stem}.meta.json"
+    meta_path.write_text(json.dumps(meta, indent=2) + "\n")
+    print(f"Provenance: {meta_path}", flush=True)
+
+
 def boot(model: str, depth: int) -> subprocess.Popen:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     APP_DIR.mkdir(parents=True, exist_ok=True)
@@ -146,10 +234,20 @@ def run_k6(model: str, depth: int, rate: int) -> dict:
     return data
 
 
-def build_cells(seed: int) -> list[dict]:
+def parse_ints(raw: str) -> tuple[int, ...]:
+    return tuple(int(x) for x in re.findall(r"\d+", raw))
+
+
+def build_cells(
+    seed: int,
+    sync_depths: tuple[int, ...] = SYNC_DEPTHS,
+    sync_rates: tuple[int, ...] = SYNC_RATES,
+    async_depths: tuple[int, ...] = ASYNC_DEPTHS,
+    async_rates: tuple[int, ...] = ASYNC_RATES,
+) -> list[dict]:
     cells = []
-    for model, depths, rates in (("sync", SYNC_DEPTHS, SYNC_RATES),
-                                 ("async", ASYNC_DEPTHS, ASYNC_RATES)):
+    for model, depths, rates in (("sync", sync_depths, sync_rates),
+                                 ("async", async_depths, async_rates)):
         for depth in depths:
             for rate in rates:
                 for rep in range(1, REPS + 1):
@@ -170,9 +268,19 @@ def main() -> int:
     ap.add_argument("--out", default="results_chain_depth_v2.tsv")
     ap.add_argument("--seed", type=int, default=20261124)
     ap.add_argument("--only", choices=("all", "sync", "async", "ref"), default="all")
+    ap.add_argument("--sync-depths", default=",".join(str(x) for x in SYNC_DEPTHS))
+    ap.add_argument("--sync-rates", default=",".join(str(x) for x in SYNC_RATES))
+    ap.add_argument("--async-depths", default=",".join(str(x) for x in ASYNC_DEPTHS))
+    ap.add_argument("--async-rates", default=",".join(str(x) for x in ASYNC_RATES))
     args = ap.parse_args()
 
-    cells = build_cells(args.seed)
+    cells = build_cells(
+        args.seed,
+        parse_ints(args.sync_depths),
+        parse_ints(args.sync_rates),
+        parse_ints(args.async_depths),
+        parse_ints(args.async_rates),
+    )
     if args.only != "all":
         if args.only == "ref":
             cells = [c for c in cells if c["is_drift"]]
@@ -188,6 +296,7 @@ def main() -> int:
           f"{N_REF} drift refs)")
     print(f"Windows: warmup={WARMUP}ms window={WINDOW}ms cooldown={COOLDOWN}ms")
     print(f"Output: {out_path}")
+    write_provenance(out_path, args)
     proc = None
     try:
         for idx, cell in enumerate(cells, 1):
@@ -218,6 +327,7 @@ def main() -> int:
     except KeyboardInterrupt:
         print("\nInterrupted; partial TSV retained.", file=sys.stderr)
         return 130
+    write_provenance(out_path, args)
     print(f"\nDone. {len(cells)} rows appended to {out_path}")
     return 0
 

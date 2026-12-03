@@ -1,0 +1,151 @@
+{
+  "full_name": "flippinhutt/Knead-to-Know",
+  "commit_sha": "0ab436d465ee092832eb495f43f574a2cff32794",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 32,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 32,
+  "coverage": {
+    "files_total": 34,
+    "files_production": 28,
+    "files_test": 6,
+    "pct_production": 0.8235
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 34,
+    "py_loc": 1829,
+    "import_table": {
+      "app": 51,
+      "sqlalchemy": 25,
+      "fastapi": 14,
+      "datetime": 12,
+      "pydantic": 7,
+      "json": 3,
+      "pytest": 3,
+      "httpx": 2,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "html": 1,
+      "collections": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 12,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 7,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "app.include_router(starters.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(recipes.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "app.include_router(timers.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(bakes.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(export_data.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(import_data.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(ollama.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/models/setting.py",
+        "line": 10,
+        "token": "settings",
+        "text": "__tablename__ = \"settings\""
+      },
+      {
+        "file": "backend/app/routers/ollama.py",
+        "line": 14,
+        "token": "get_config",
+        "text": "def get_config(db: Session = Depends(get_db)):"
+      },
+      {
+        "file": "backend/app/services/ollama.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/services/ollama.py",
+        "line": 18,
+        "token": "settings",
+        "text": "\"ollama_base_url\": overrides.get(\"ollama_base_url\", settings.ollama_base_url),"
+      },
+      {
+        "file": "backend/app/services/ollama.py",
+        "line": 19,
+        "token": "settings",
+        "text": "\"ollama_model\": overrides.get(\"ollama_model\", settings.ollama_model),"
+      },
+      {
+        "file": "backend/tests/test_ollama.py",
+        "line": 6,
+        "token": "get_config",
+        "text": "def test_get_config_defaults(client):"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 18
+}

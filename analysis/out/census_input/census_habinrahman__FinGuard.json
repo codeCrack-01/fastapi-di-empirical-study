@@ -1,0 +1,178 @@
+{
+  "full_name": "habinrahman/FinGuard",
+  "commit_sha": "14d6734ea7e3b9370ba3e3435a41a754dcc9afb5",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 24,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 24,
+  "coverage": {
+    "files_total": 28,
+    "files_production": 28,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 28,
+    "py_loc": 1285,
+    "import_table": {
+      "app": 68,
+      "sqlalchemy": 22,
+      "fastapi": 10,
+      "datetime": 8,
+      "typing": 6,
+      "pydantic": 5,
+      "logging": 4,
+      "collections": 2,
+      "__future__": 2,
+      "contextlib": 1,
+      "functools": 1,
+      "urllib": 1,
+      "pydantic_settings": 1,
+      "bcrypt": 1,
+      "jose": 1,
+      "enum": 1
+    },
+    "hits": [
+      {
+        "file": "finguard-backend/app/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "finguard-backend/app/main.py",
+        "line": 28,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "finguard-backend/app/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "if not settings.ALLOW_START_WITHOUT_DB:"
+      },
+      {
+        "file": "finguard-backend/app/main.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(auth_routes.router)"
+      },
+      {
+        "file": "finguard-backend/app/main.py",
+        "line": 64,
+        "token": "include_router",
+        "text": "app.include_router(user_routes.router)"
+      },
+      {
+        "file": "finguard-backend/app/main.py",
+        "line": 65,
+        "token": "include_router",
+        "text": "app.include_router(record_routes.router)"
+      },
+      {
+        "file": "finguard-backend/app/main.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(dashboard_routes.router)"
+      },
+      {
+        "file": "finguard-backend/app/api/auth_routes.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "finguard-backend/app/api/auth_routes.py",
+        "line": 68,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "finguard-backend/app/api/auth_routes.py",
+        "line": 75,
+        "token": "settings",
+        "text": "expires_delta=timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES),"
+      },
+      {
+        "file": "finguard-backend/app/core/config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "finguard-backend/app/core/config.py",
+        "line": 53,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "finguard-backend/app/core/security.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "finguard-backend/app/core/security.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "finguard-backend/app/core/security.py",
+        "line": 46,
+        "token": "settings",
+        "text": "expires_delta or timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "finguard-backend/app/core/security.py",
+        "line": 53,
+        "token": "settings",
+        "text": "return jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)"
+      },
+      {
+        "file": "finguard-backend/app/core/security.py",
+        "line": 57,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "finguard-backend/app/core/security.py",
+        "line": 61,
+        "token": "settings",
+        "text": "settings.SECRET_KEY,"
+      },
+      {
+        "file": "finguard-backend/app/core/security.py",
+        "line": 62,
+        "token": "settings",
+        "text": "algorithms=[settings.ALGORITHM],"
+      },
+      {
+        "file": "finguard-backend/app/db/session.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "finguard-backend/app/db/session.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "finguard-backend/app/db/session.py",
+        "line": 12,
+        "token": "settings",
+        "text": "_url = settings.database_url"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 22
+}

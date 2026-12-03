@@ -1,0 +1,314 @@
+{
+  "full_name": "ParminderSinghGithub/SpectralReader",
+  "commit_sha": "4a631365c006a25edd219b5f1a4b473610ac9dbb",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 66,
+    "files_production": 49,
+    "files_test": 17,
+    "pct_production": 0.7424
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 66,
+    "py_loc": 4540,
+    "import_table": {
+      "app": 130,
+      "typing": 28,
+      "os": 11,
+      "fastapi": 8,
+      "unittest": 8,
+      "sys": 7,
+      "rich": 7,
+      "time": 5,
+      "io": 5,
+      "dataclasses": 5,
+      "uuid": 4,
+      "datetime": 4,
+      "pytest": 4,
+      "requests": 3,
+      "pdfplumber": 3,
+      "numpy": 3,
+      "config_loader": 3,
+      "contextlib": 2,
+      "abc": 2,
+      "pytesseract": 2,
+      "pdf2image": 2,
+      "re": 2,
+      "json": 2,
+      "yaml": 2,
+      "statistics": 2,
+      "models": 2,
+      "streamlit": 1,
+      "uvicorn": 1,
+      "dotenv": 1,
+      "logging": 1,
+      "pydantic": 1,
+      "shutil": 1,
+      "langchain_huggingface": 1,
+      "sentence_transformers": 1,
+      "langchain_text_splitters": 1,
+      "faiss": 1,
+      "argparse": 1,
+      "validator": 1,
+      "signal": 1,
+      "platform": 1,
+      "tqdm": 1,
+      "client": 1,
+      "reporter": 1,
+      "psutil": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 144,
+        "token": "settings",
+        "text": "return settings.STREAMLIT_BACKEND_URL.rstrip(\"/\")"
+      },
+      {
+        "file": "app/main_api.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/main_api.py",
+        "line": 27,
+        "token": "settings",
+        "text": "f\"Configuration -> HOST: {settings.HOST}, PORT: {settings.PORT}, LOG_LEVEL: {settings.LOG_LEVEL}, \""
+      },
+      {
+        "file": "app/main_api.py",
+        "line": 28,
+        "token": "settings",
+        "text": "f\"LLM_PROVIDER: {settings.LLM_PROVIDER}, OCR_PROVIDER: {settings.OCR_PROVIDER}\""
+      },
+      {
+        "file": "app/main_api.py",
+        "line": 79,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main_api.py",
+        "line": 81,
+        "token": "settings",
+        "text": "allow_origins=settings.CORS_ORIGINS,"
+      },
+      {
+        "file": "app/main_api.py",
+        "line": 134,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "app/main_api.py",
+        "line": 135,
+        "token": "include_router",
+        "text": "app.include_router(documents.router)"
+      },
+      {
+        "file": "app/main_api.py",
+        "line": 136,
+        "token": "include_router",
+        "text": "app.include_router(search.router)"
+      },
+      {
+        "file": "app/main_api.py",
+        "line": 137,
+        "token": "include_router",
+        "text": "app.include_router(qa.router)"
+      },
+      {
+        "file": "app/main_api.py",
+        "line": 141,
+        "token": "settings",
+        "text": "uvicorn.run(\"app.main_api:app\", host=settings.HOST, port=settings.PORT, reload=True)"
+      },
+      {
+        "file": "app/api/health.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/api/health.py",
+        "line": 16,
+        "token": "settings",
+        "text": "llm_provider_name = settings.LLM_PROVIDER"
+      },
+      {
+        "file": "app/api/health.py",
+        "line": 18,
+        "token": "settings",
+        "text": "llm_model_name = settings.GEMINI_DEFAULT_MODEL"
+      },
+      {
+        "file": "app/api/health.py",
+        "line": 21,
+        "token": "get_provider",
+        "text": "provider = LLMProviderFactory.get_provider(llm_provider_name)"
+      },
+      {
+        "file": "app/api/health.py",
+        "line": 27,
+        "token": "settings",
+        "text": "ocr_provider_name = settings.OCR_PROVIDER"
+      },
+      {
+        "file": "app/api/health.py",
+        "line": 33,
+        "token": "settings",
+        "text": "\"model\": settings.EMBEDDING_MODEL_NAME"
+      },
+      {
+        "file": "app/api/health.py",
+        "line": 37,
+        "token": "settings",
+        "text": "\"model\": settings.RERANKER_MODEL_NAME"
+      },
+      {
+        "file": "app/api/health.py",
+        "line": 46,
+        "token": "settings",
+        "text": "\"enabled\": settings.ENABLE_OCR,"
+      },
+      {
+        "file": "app/api/search.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/api/search.py",
+        "line": 28,
+        "token": "settings",
+        "text": "top_k=settings.RETRIEVAL_TOP_K"
+      },
+      {
+        "file": "app/api/search.py",
+        "line": 32,
+        "token": "settings",
+        "text": "top_n = request.top_k or settings.RERANK_TOP_N"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 51,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/core/logger.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/logger.py",
+        "line": 9,
+        "token": "settings",
+        "text": "level_str = getattr(logging, settings.LOG_LEVEL, logging.INFO)"
+      },
+      {
+        "file": "app/generation/context_builder.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/generation/token_budget.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/llm/factory.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/llm/factory.py",
+        "line": 22,
+        "token": "get_provider",
+        "text": "def get_provider("
+      },
+      {
+        "file": "app/llm/factory.py",
+        "line": 27,
+        "token": "settings",
+        "text": "\"\"\"Instantiate registered provider by name (defaults to settings.LLM_PROVIDER).\"\"\""
+      },
+      {
+        "file": "app/llm/factory.py",
+        "line": 28,
+        "token": "settings",
+        "text": "provider_name = (name or settings.LLM_PROVIDER).lower()"
+      },
+      {
+        "file": "app/llm/providers/gemini.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/llm/providers/gemini.py",
+        "line": 21,
+        "token": "settings",
+        "text": "self._api_key = api_key or settings.GEMINI_API_KEY"
+      },
+      {
+        "file": "app/llm/providers/gemini.py",
+        "line": 22,
+        "token": "settings",
+        "text": "self._model_name = model_name or settings.GEMINI_DEFAULT_MODEL"
+      },
+      {
+        "file": "app/llm/providers/gemini.py",
+        "line": 23,
+        "token": "settings",
+        "text": "self._fallback_models = fallback_models if fallback_models is not None else settings.GEMINI_FALLBACK_MODELS"
+      },
+      {
+        "file": "app/ocr/ocr_service.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/ocr/ocr_service.py",
+        "line": 17,
+        "token": "get_provider",
+        "text": "def get_provider(cls, name: str = \"tesseract\") -> BaseOCRProvider:"
+      },
+      {
+        "file": "app/ocr/ocr_service.py",
+        "line": 26,
+        "token": "settings",
+        "text": "if not settings.ENABLE_OCR:"
+      },
+      {
+        "file": "app/ocr/ocr_service.py",
+        "line": 27,
+        "token": "settings",
+        "text": "raise OCRError(\"OCR engine is disabled in environment settings (ENABLE_OCR=False).\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

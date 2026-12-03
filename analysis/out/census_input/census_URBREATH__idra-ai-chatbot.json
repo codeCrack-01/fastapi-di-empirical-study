@@ -1,0 +1,163 @@
+{
+  "full_name": "URBREATH/idra-ai-chatbot",
+  "commit_sha": "1e9b4cf0062b85f224bc501613152956e4020526",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 60,
+    "files_production": 38,
+    "files_test": 22,
+    "pct_production": 0.6333
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 60,
+    "py_loc": 3755,
+    "import_table": {
+      "app": 119,
+      "pytest": 20,
+      "unittest": 19,
+      "os": 16,
+      "fastapi": 15,
+      "dotenv": 12,
+      "typing": 12,
+      "datetime": 9,
+      "logging": 6,
+      "asyncio": 4,
+      "pydantic": 4,
+      "importlib": 4,
+      "uuid": 3,
+      "httpx": 2,
+      "pymongo": 2,
+      "json": 2,
+      "math": 2,
+      "jwt": 1,
+      "contextlib": 1,
+      "pydantic_settings": 1,
+      "structlog": 1,
+      "chromadb": 1,
+      "sentence_transformers": 1,
+      "bson": 1,
+      "re": 1,
+      "threading": 1,
+      "dataclasses": 1,
+      "motor": 1,
+      "statistics": 1,
+      "time": 1,
+      "pathlib": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 43,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 65,
+        "token": "include_router",
+        "text": "app.include_router(chat_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 89,
+        "token": "settings",
+        "text": "chroma_url = f\"http://{settings.chroma_host}:{settings.chroma_port}/api/v2/heartbeat\""
+      },
+      {
+        "file": "app/main.py",
+        "line": 90,
+        "token": "settings",
+        "text": "ollama_url = f\"http://{settings.ollama_host}:{settings.ollama_port}/api/tags\""
+      },
+      {
+        "file": "app/main.py",
+        "line": 95,
+        "token": "settings",
+        "text": "client = MongoClient(settings.mongo_uri, serverSelectionTimeoutMS=2000)"
+      },
+      {
+        "file": "tests/test_mongodb_client.py",
+        "line": 4,
+        "token": "settings",
+        "text": "def test_mongodb_connection_settings():"
+      },
+      {
+        "file": "tests/test_settings.py",
+        "line": 5,
+        "token": "settings",
+        "text": "def test_settings_loads_from_env():"
+      },
+      {
+        "file": "tests/test_settings.py",
+        "line": 16,
+        "token": "settings",
+        "text": "assert main_module.settings.port == 8080"
+      },
+      {
+        "file": "tests/test_settings.py",
+        "line": 17,
+        "token": "settings",
+        "text": "assert main_module.settings.mongo_uri == \"mongodb://custom:27017/test\""
+      },
+      {
+        "file": "tests/test_settings.py",
+        "line": 18,
+        "token": "settings",
+        "text": "assert main_module.settings.chroma_host == \"chroma.custom.com\""
+      },
+      {
+        "file": "tests/test_settings.py",
+        "line": 19,
+        "token": "settings",
+        "text": "assert main_module.settings.jwt_secret == \"test-secret\""
+      },
+      {
+        "file": "tests/test_settings.py",
+        "line": 21,
+        "token": "settings",
+        "text": "def test_settings_defaults():"
+      },
+      {
+        "file": "tests/test_settings.py",
+        "line": 27,
+        "token": "settings",
+        "text": "assert main_module.settings.port == 3000"
+      },
+      {
+        "file": "tests/test_settings.py",
+        "line": 28,
+        "token": "settings",
+        "text": "assert main_module.settings.chroma_host == \"localhost\""
+      },
+      {
+        "file": "tests/test_settings.py",
+        "line": 29,
+        "token": "settings",
+        "text": "assert main_module.settings.chroma_port == 8000"
+      },
+      {
+        "file": "tests/test_settings.py",
+        "line": 31,
+        "token": "settings",
+        "text": "def test_settings_ollama_defaults():"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 17
+}

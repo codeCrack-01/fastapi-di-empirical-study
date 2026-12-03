@@ -1,0 +1,329 @@
+{
+  "full_name": "computacenter-ro/order-intelligence-layer",
+  "commit_sha": "21d0f3e005da65e23dc6adc9babd6d785d17c295",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 15,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 15,
+  "coverage": {
+    "files_total": 122,
+    "files_production": 85,
+    "files_test": 37,
+    "pct_production": 0.6967
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 122,
+    "py_loc": 34585,
+    "import_table": {
+      "backend": 216,
+      "__future__": 81,
+      "ai_service": 77,
+      "shared": 60,
+      "pipeline": 52,
+      "sqlalchemy": 49,
+      "datetime": 39,
+      "pytest": 32,
+      "typing": 29,
+      "asyncio": 29,
+      "os": 26,
+      "fastapi": 23,
+      "json": 19,
+      "dataclasses": 16,
+      "pathlib": 16,
+      "httpx": 12,
+      "alembic": 12,
+      "aio_pika": 11,
+      "re": 10,
+      "langchain_core": 10,
+      "uuid": 9,
+      "random": 7,
+      "argparse": 6,
+      "pydantic": 5,
+      "tests": 5,
+      "yaml": 4,
+      "collections": 4,
+      "dotenv": 4,
+      "importlib": 4,
+      "the": 3,
+      "decimal": 3,
+      "contextlib": 3,
+      "redis": 3,
+      "math": 3,
+      "sys": 3,
+      "zoneinfo": 3,
+      "time": 2,
+      "logging": 2,
+      "uvicorn": 2,
+      "jwt": 2,
+      "enum": 2,
+      "incident": 1,
+      "langgraph": 1,
+      "langsmith": 1,
+      "azure.core": 1,
+      "langchain_azure_ai": 1,
+      "sentence_transformers": 1,
+      "passlib": 1,
+      "secrets": 1,
+      "msal": 1,
+      "hashlib": 1,
+      "data": 1,
+      "base64": 1,
+      "B2B": 1,
+      "itertools": 1,
+      "register": 1,
+      "types": 1,
+      "inspect": 1,
+      "starlette": 1
+    },
+    "hits": [
+      {
+        "file": "ai_service/api.py",
+        "line": 26,
+        "token": "settings",
+        "text": "from ai_service import langsmith_stats, nodes, ragindex, semcache, settings"
+      },
+      {
+        "file": "ai_service/api.py",
+        "line": 399,
+        "token": "settings",
+        "text": "\"refresh_interval_s\": settings.LLM_STATS_REFRESH_INTERVAL_SECONDS,"
+      },
+      {
+        "file": "ai_service/api.py",
+        "line": 400,
+        "token": "settings",
+        "text": "\"langsmith_configured\": settings.langsmith_configured(),"
+      },
+      {
+        "file": "ai_service/breaker.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from ai_service import settings"
+      },
+      {
+        "file": "ai_service/breaker.py",
+        "line": 48,
+        "token": "settings",
+        "text": "key: str = settings.BREAKER_STATE_KEY,"
+      },
+      {
+        "file": "ai_service/breaker.py",
+        "line": 49,
+        "token": "settings",
+        "text": "threshold: int = settings.BREAKER_FAIL_THRESHOLD,"
+      },
+      {
+        "file": "ai_service/breaker.py",
+        "line": 50,
+        "token": "settings",
+        "text": "open_seconds: int = settings.BREAKER_OPEN_SECONDS,"
+      },
+      {
+        "file": "ai_service/docsindex.py",
+        "line": 24,
+        "token": "settings",
+        "text": "settings — because the only real differences are the cap, the floor and the"
+      },
+      {
+        "file": "ai_service/docsindex.py",
+        "line": 45,
+        "token": "settings",
+        "text": "from ai_service import settings"
+      },
+      {
+        "file": "ai_service/docsindex.py",
+        "line": 81,
+        "token": "settings",
+        "text": "index=RagIndex(None, min_score=settings.DOCSINDEX_MIN_SCORE, max_entries=1),"
+      },
+      {
+        "file": "ai_service/docsindex.py",
+        "line": 101,
+        "token": "settings",
+        "text": "min_score=settings.DOCSINDEX_MIN_SCORE,"
+      },
+      {
+        "file": "ai_service/docsindex.py",
+        "line": 164,
+        "token": "settings",
+        "text": "k=settings.DOCSINDEX_K if k is None else k,"
+      },
+      {
+        "file": "ai_service/docsindex.py",
+        "line": 165,
+        "token": "settings",
+        "text": "kind_mode=settings.DOCSINDEX_KIND_MODE,"
+      },
+      {
+        "file": "ai_service/langsmith_stats.py",
+        "line": 39,
+        "token": "settings",
+        "text": "from ai_service import semcache, settings"
+      },
+      {
+        "file": "ai_service/langsmith_stats.py",
+        "line": 214,
+        "token": "settings",
+        "text": "if not settings.langsmith_configured():"
+      },
+      {
+        "file": "ai_service/langsmith_stats.py",
+        "line": 234,
+        "token": "settings",
+        "text": "project_names=[settings.LANGSMITH_PROJECT],"
+      },
+      {
+        "file": "ai_service/langsmith_stats.py",
+        "line": 306,
+        "token": "settings",
+        "text": "await asyncio.sleep(settings.LLM_STATS_STAGGER_SECONDS)"
+      },
+      {
+        "file": "ai_service/langsmith_stats.py",
+        "line": 338,
+        "token": "settings",
+        "text": "interval = settings.LLM_STATS_REFRESH_INTERVAL_SECONDS"
+      },
+      {
+        "file": "ai_service/langsmith_stats.py",
+        "line": 387,
+        "token": "settings",
+        "text": "await _redis.set(settings.LLM_STATS_SNAPSHOT_KEY, _dump())"
+      },
+      {
+        "file": "ai_service/langsmith_stats.py",
+        "line": 421,
+        "token": "settings",
+        "text": "blob = await _redis.get(settings.LLM_STATS_SNAPSHOT_KEY)"
+      },
+      {
+        "file": "ai_service/llm.py",
+        "line": 10,
+        "token": "settings",
+        "text": "When credentials are absent (``settings.llm_configured()`` is False) every"
+      },
+      {
+        "file": "ai_service/llm.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from ai_service import settings"
+      },
+      {
+        "file": "ai_service/llm.py",
+        "line": 53,
+        "token": "settings",
+        "text": "if not settings.llm_configured() or not deployment:"
+      },
+      {
+        "file": "ai_service/llm.py",
+        "line": 59,
+        "token": "settings",
+        "text": "endpoint=settings.service_endpoint(),"
+      },
+      {
+        "file": "ai_service/llm.py",
+        "line": 60,
+        "token": "settings",
+        "text": "credential=AzureKeyCredential(settings.AZURE_AI_FOUNDRY_API_KEY),"
+      },
+      {
+        "file": "ai_service/llm.py",
+        "line": 61,
+        "token": "settings",
+        "text": "api_version=settings.AZURE_AI_FOUNDRY_API_VERSION,"
+      },
+      {
+        "file": "ai_service/llm.py",
+        "line": 75,
+        "token": "settings",
+        "text": "return _build(settings.AZURE_DEPLOYMENT_EXPLAINER, tags=[\"explainer\"])"
+      },
+      {
+        "file": "ai_service/llm.py",
+        "line": 80,
+        "token": "settings",
+        "text": "return _build(settings.AZURE_DEPLOYMENT_ROUTER, tags=[\"router\"])"
+      },
+      {
+        "file": "ai_service/llm.py",
+        "line": 85,
+        "token": "settings",
+        "text": "return _build(settings.AZURE_DEPLOYMENT_SUMMARY, tags=[\"summary\"])"
+      },
+      {
+        "file": "ai_service/llm.py",
+        "line": 103,
+        "token": "settings",
+        "text": "settings.AZURE_DEPLOYMENT_CHAT or settings.AZURE_DEPLOYMENT_SUMMARY,"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from ai_service import api, langsmith_stats, llm, ragindex, semcache, settings, docsindex"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "redis_client = aioredis.from_url(settings.REDIS_URL)"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "encoder = semcache.load_encoder(settings.SEMCACHE_MODEL) if settings.SEMCACHE_ENABLED else None"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "threshold=settings.SEMCACHE_THRESHOLD,"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "max_entries=settings.SEMCACHE_MAX_ENTRIES,"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "salient_words=settings.SEMCACHE_SALIENT_WORDS,"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "guard=settings.SEMCACHE_GUARD,"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "dump_key=settings.SEMCACHE_KEY,"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "hits_key=settings.SEMCACHE_HITS_KEY,"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 58,
+        "token": "settings",
+        "text": "misses_key=settings.SEMCACHE_MISSES_KEY,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

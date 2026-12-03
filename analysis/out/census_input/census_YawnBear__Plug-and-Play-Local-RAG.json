@@ -1,0 +1,348 @@
+{
+  "full_name": "YawnBear/Plug-and-Play-Local-RAG",
+  "commit_sha": "faadd1c27cf09a19e9a88cd3acd3de3444abbd4a",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 36,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 36,
+  "coverage": {
+    "files_total": 285,
+    "files_production": 159,
+    "files_test": 126,
+    "pct_production": 0.5579
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 288,
+    "py_loc": 86554,
+    "import_table": {
+      "app": 605,
+      "pathlib": 126,
+      "sqlalchemy": 123,
+      "uuid": 108,
+      "asyncio": 102,
+      "json": 91,
+      "pytest": 86,
+      "collections": 73,
+      "__future__": 61,
+      "hashlib": 59,
+      "dataclasses": 56,
+      "fastapi": 52,
+      "os": 52,
+      "typing": 46,
+      "re": 43,
+      "datetime": 36,
+      "alembic": 35,
+      "types": 32,
+      "time": 30,
+      "sys": 29,
+      "subprocess": 29,
+      "apps": 25,
+      "argparse": 24,
+      "tempfile": 24,
+      "pypdf": 22,
+      "contextlib": 21,
+      "pydantic": 20,
+      "unittest": 20,
+      "benchmarks": 16,
+      "starlette": 15,
+      "urllib": 15,
+      "math": 12,
+      "io": 12,
+      "shutil": 12,
+      "ctypes": 12,
+      "tests": 12,
+      "httpx": 11,
+      "argon2": 11,
+      "enum": 8,
+      "logging": 7,
+      "ipaddress": 7,
+      "unicodedata": 7,
+      "zipfile": 7,
+      "threading": 6,
+      "secrets": 5,
+      "socket": 5,
+      "torch": 5,
+      "base64": 5,
+      "ops": 5,
+      "uvicorn": 4,
+      "hmac": 4,
+      "ssl": 4,
+      "botocore": 4,
+      "msvcrt": 3,
+      "importlib": 3,
+      "copy": 3,
+      "boto3": 3,
+      "http": 3,
+      "stat": 3,
+      "statistics": 3,
+      "functools": 2,
+      "pydantic_settings": 2,
+      "pgvector": 2,
+      "fcntl": 2,
+      "transformers": 2,
+      "inspect": 2,
+      "ast": 2,
+      "platform": 2,
+      "huggingface_hub": 2,
+      "heapq": 1,
+      "getpass": 1,
+      "PIL": 1,
+      "struct": 1,
+      "signal": 1,
+      "codecs": 1,
+      "tomllib": 1,
+      "dotenv": 1,
+      "supervisor": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/alembic/env.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import get_migration_settings"
+      },
+      {
+        "file": "apps/api/alembic/env.py",
+        "line": 14,
+        "token": "settings",
+        "text": "migration_url = get_migration_settings().migration_database_url"
+      },
+      {
+        "file": "apps/api/app/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "apps/api/app/config.py",
+        "line": 289,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "apps/api/app/config.py",
+        "line": 294,
+        "token": "settings",
+        "text": "\"\"\"Migration-only settings; never construct this in a supervised process.\"\"\""
+      },
+      {
+        "file": "apps/api/app/config.py",
+        "line": 308,
+        "token": "settings",
+        "text": "\"\"\"Offline maintenance settings loaded only by the stopped-service CLI.\"\"\""
+      },
+      {
+        "file": "apps/api/app/config.py",
+        "line": 321,
+        "token": "settings",
+        "text": "def get_migration_settings() -> MigrationSettings:"
+      },
+      {
+        "file": "apps/api/app/config.py",
+        "line": 325,
+        "token": "settings",
+        "text": "def get_maintenance_settings() -> MaintenanceSettings:"
+      },
+      {
+        "file": "apps/api/app/coordinator_server.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.processes.settings import CoordinatorProcessSettings"
+      },
+      {
+        "file": "apps/api/app/coordinator_server.py",
+        "line": 67,
+        "token": "settings",
+        "text": "record_startup_stage(\"inference\", \"load_settings\")"
+      },
+      {
+        "file": "apps/api/app/coordinator_server.py",
+        "line": 68,
+        "token": "settings",
+        "text": "settings = CoordinatorProcessSettings()"
+      },
+      {
+        "file": "apps/api/app/coordinator_server.py",
+        "line": 71,
+        "token": "settings",
+        "text": "OllamaEmbeddingClient(str(settings.ollama_base_url), settings.embedding_model),"
+      },
+      {
+        "file": "apps/api/app/coordinator_server.py",
+        "line": 72,
+        "token": "settings",
+        "text": "BgeReranker(str(settings.reranker_model_path.resolve())),"
+      },
+      {
+        "file": "apps/api/app/coordinator_server.py",
+        "line": 74,
+        "token": "settings",
+        "text": "str(settings.ollama_base_url),"
+      },
+      {
+        "file": "apps/api/app/coordinator_server.py",
+        "line": 75,
+        "token": "settings",
+        "text": "settings.generation_model,"
+      },
+      {
+        "file": "apps/api/app/coordinator_server.py",
+        "line": 76,
+        "token": "settings",
+        "text": "context_size=settings.maximum_generation_context,"
+      },
+      {
+        "file": "apps/api/app/coordinator_server.py",
+        "line": 77,
+        "token": "settings",
+        "text": "output_tokens=settings.maximum_generation_output,"
+      },
+      {
+        "file": "apps/api/app/coordinator_server.py",
+        "line": 78,
+        "token": "settings",
+        "text": "timeout_seconds=settings.generation_timeout_seconds,"
+      },
+      {
+        "file": "apps/api/app/coordinator_server.py",
+        "line": 84,
+        "token": "settings",
+        "text": "service_token=settings.coordinator_service_token.get_secret_value(),"
+      },
+      {
+        "file": "apps/api/app/coordinator_server.py",
+        "line": 86,
+        "token": "settings",
+        "text": "ownership_path=settings.coordinator_ownership_path.resolve(),"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 60,
+        "token": "settings",
+        "text": "def from_settings(cls, settings: Settings) -> \"ApplicationContainer\":"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 61,
+        "token": "settings",
+        "text": "database = DatabaseManager.from_settings(settings)"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 62,
+        "token": "settings",
+        "text": "object_store = S3ObjectStore.from_settings(settings)"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 64,
+        "token": "settings",
+        "text": "if settings.environment == \"production\":"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 66,
+        "token": "settings",
+        "text": "str(settings.coordinator_base_url),"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 67,
+        "token": "settings",
+        "text": "settings.coordinator_service_token.get_secret_value(),"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 68,
+        "token": "settings",
+        "text": "timeout_seconds=settings.generation_timeout_seconds,"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 74,
+        "token": "settings",
+        "text": "generation_model=settings.generation_model,"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 75,
+        "token": "settings",
+        "text": "embedding_model=settings.embedding_model,"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 79,
+        "token": "settings",
+        "text": "str(settings.ollama_base_url), settings.embedding_model"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 81,
+        "token": "settings",
+        "text": "reranker = BgeReranker(settings.reranker_model)"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 83,
+        "token": "settings",
+        "text": "str(settings.ollama_base_url),"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 84,
+        "token": "settings",
+        "text": "settings.generation_model,"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 85,
+        "token": "settings",
+        "text": "context_size=settings.maximum_generation_context,"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 86,
+        "token": "settings",
+        "text": "output_tokens=settings.maximum_generation_output,"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 87,
+        "token": "settings",
+        "text": "timeout_seconds=settings.generation_timeout_seconds,"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 91,
+        "token": "settings",
+        "text": "ocr_token = settings.ocr_service_token.get_secret_value()"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 94,
+        "token": "settings",
+        "text": "str(settings.ocr_service_base_url),"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 96,
+        "token": "settings",
+        "text": "timeout_seconds=settings.ocr_timeout_seconds,"
+      },
+      {
+        "file": "apps/api/app/dependencies.py",
+        "line": 102,
+        "token": "settings",
+        "text": "database, generator, reranker, object_store, settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,304 @@
+{
+  "full_name": "matt-taylor-tech/subreddit-sounds",
+  "commit_sha": "bfc7ad02b939eff6e98136aff1e92cad8ea65388",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 30,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 30,
+  "coverage": {
+    "files_total": 52,
+    "files_production": 26,
+    "files_test": 26,
+    "pct_production": 0.5
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 52,
+    "py_loc": 6893,
+    "import_table": {
+      "app": 108,
+      "fastapi": 21,
+      "pytest": 13,
+      "os": 11,
+      "tempfile": 11,
+      "sqlalchemy": 10,
+      "__future__": 9,
+      "httpx": 9,
+      "starlette": 5,
+      "datetime": 5,
+      "json": 5,
+      "pathlib": 4,
+      "collections": 4,
+      "time": 4,
+      "re": 4,
+      "secrets": 3,
+      "threading": 3,
+      "urllib": 2,
+      "apscheduler": 2,
+      "tomllib": 2,
+      "typing": 2,
+      "bcrypt": 1,
+      "pydantic": 1,
+      "pydantic_settings": 1,
+      "what": 1,
+      "contextlib": 1,
+      "functools": 1,
+      "importlib": 1,
+      "random": 1,
+      "xml": 1,
+      "html": 1,
+      "sys": 1,
+      "types": 1,
+      "jinja2": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 44,
+        "token": "settings",
+        "text": "\"\"\"Boot-time settings that must exist before the database is available."
+      },
+      {
+        "file": "app/config.py",
+        "line": 80,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/curated.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Curated suggestion lists for the setup wizard and settings forms."
+      },
+      {
+        "file": "app/db.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/db.py",
+        "line": 8,
+        "token": "settings",
+        "text": "connect_args = {\"check_same_thread\": False} if settings.database_url.startswith(\"sqlite\") else {}"
+      },
+      {
+        "file": "app/db.py",
+        "line": 9,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, connect_args=connect_args)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from app.services import settings_service  # avoid import cycle at module level"
+      },
+      {
+        "file": "app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "if not settings_service.is_setup_complete():"
+      },
+      {
+        "file": "app/main.py",
+        "line": 41,
+        "token": "app.state",
+        "text": "app.state.sync_service = SyncService()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 42,
+        "token": "app.state",
+        "text": "app.state.scheduler_manager = SchedulerManager(app.state.sync_service)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 44,
+        "token": "app.state",
+        "text": "app.state.scheduler_manager.start()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 48,
+        "token": "app.state",
+        "text": "app.state.scheduler_manager.shutdown()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name, lifespan=lifespan)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 52,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SetupRedirectMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 53,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "secret_key=settings.secret_key,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "https_only=settings.environment.lower() == \"production\","
+      },
+      {
+        "file": "app/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(setup_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "app/models.py",
+        "line": 30,
+        "token": "settings",
+        "text": "\"\"\"One playlist to keep in sync, with its own sources and settings."
+      },
+      {
+        "file": "app/models.py",
+        "line": 34,
+        "token": "settings",
+        "text": "options (sort, timeframe, min duration, timezone) stay in ``app_settings``."
+      },
+      {
+        "file": "app/models.py",
+        "line": 69,
+        "token": "settings",
+        "text": "__tablename__ = \"app_settings\""
+      },
+      {
+        "file": "app/routes.py",
+        "line": 23,
+        "token": "settings",
+        "text": "settings_service,"
+      },
+      {
+        "file": "app/routes.py",
+        "line": 65,
+        "token": "settings",
+        "text": "stored_hash = settings_service.get(\"admin_password_hash\")"
+      },
+      {
+        "file": "app/routes.py",
+        "line": 66,
+        "token": "settings",
+        "text": "stored_username = settings_service.get(\"admin_username\")"
+      },
+      {
+        "file": "app/routes.py",
+        "line": 89,
+        "token": "app.state",
+        "text": "mgr = getattr(request.app.state, \"scheduler_manager\", None)"
+      },
+      {
+        "file": "app/routes.py",
+        "line": 121,
+        "token": "settings",
+        "text": "\"sync_timezone\": settings_service.get(\"sync_timezone\"),"
+      },
+      {
+        "file": "app/routes.py",
+        "line": 142,
+        "token": "app.state",
+        "text": "run_ids = request.app.state.sync_service.run_all(db=db, trigger_type=\"manual\", dry_run=dry_run)"
+      },
+      {
+        "file": "app/routes.py",
+        "line": 159,
+        "token": "settings",
+        "text": "\"client_id\": settings_service.get(\"spotify_client_id\"),"
+      },
+      {
+        "file": "app/routes.py",
+        "line": 161,
+        "token": "settings",
+        "text": "\"redirect_uri\": settings_service.get(\"spotify_redirect_uri\"),"
+      },
+      {
+        "file": "app/routes.py",
+        "line": 181,
+        "token": "settings",
+        "text": "spotify_service.exchange_code(code, settings_service.get(\"spotify_redirect_uri\"))"
+      },
+      {
+        "file": "app/routes.py",
+        "line": 190,
+        "token": "settings",
+        "text": "def _settings_context() -> dict:"
+      },
+      {
+        "file": "app/routes.py",
+        "line": 191,
+        "token": "settings",
+        "text": "\"\"\"Global (non-target) settings for the Settings page. Per-target config"
+      },
+      {
+        "file": "app/routes.py",
+        "line": 200,
+        "token": "settings",
+        "text": "\"spotify_client_id\": settings_service.get(\"spotify_client_id\", \"\"),"
+      },
+      {
+        "file": "app/routes.py",
+        "line": 201,
+        "token": "settings",
+        "text": "\"spotify_client_secret_set\": bool(settings_service.get(\"spotify_client_secret\", \"\")),"
+      },
+      {
+        "file": "app/routes.py",
+        "line": 202,
+        "token": "settings",
+        "text": "\"spotify_redirect_uri\": settings_service.get(\"spotify_redirect_uri\", \"\"),"
+      },
+      {
+        "file": "app/routes.py",
+        "line": 204,
+        "token": "settings",
+        "text": "\"reddit_sort\": settings_service.get(\"reddit_sort\", \"top\"),"
+      },
+      {
+        "file": "app/routes.py",
+        "line": 205,
+        "token": "settings",
+        "text": "\"reddit_timeframe\": settings_service.get(\"reddit_timeframe\", \"week\"),"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

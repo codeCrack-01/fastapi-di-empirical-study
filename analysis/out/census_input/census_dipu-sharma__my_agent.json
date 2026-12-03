@@ -1,0 +1,218 @@
+{
+  "full_name": "dipu-sharma/my_agent",
+  "commit_sha": "1fe323eafbbba946ed7db9361be74e2953463169",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 34,
+    "files_production": 26,
+    "files_test": 8,
+    "pct_production": 0.7647
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 34,
+    "py_loc": 1699,
+    "import_table": {
+      "src": 89,
+      "datetime": 17,
+      "typing": 16,
+      "logging": 16,
+      "unittest": 13,
+      "fastapi": 4,
+      "httpx": 4,
+      "beanie": 2,
+      "pydantic": 2,
+      "arq": 2,
+      "asyncio": 2,
+      "os": 1,
+      "pydantic_settings": 1,
+      "motor": 1,
+      "redis": 1,
+      "contextlib": 1,
+      "enum": 1,
+      "random": 1,
+      "pytz": 1,
+      "abc": 1
+    },
+    "hits": [
+      {
+        "file": "backend/src/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 45,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/src/db.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from src.config import settings"
+      },
+      {
+        "file": "backend/src/db.py",
+        "line": 20,
+        "token": "settings",
+        "text": "logger.info(f\"Connecting to MongoDB at {settings.MONGODB_URL}...\")"
+      },
+      {
+        "file": "backend/src/db.py",
+        "line": 21,
+        "token": "settings",
+        "text": "db.client = AsyncIOMotorClient(settings.MONGODB_URL)"
+      },
+      {
+        "file": "backend/src/db.py",
+        "line": 24,
+        "token": "settings",
+        "text": "database=db.client[settings.MONGODB_DB_NAME],"
+      },
+      {
+        "file": "backend/src/db.py",
+        "line": 29,
+        "token": "settings",
+        "text": "logger.info(f\"Connecting to Redis at {settings.REDIS_URL}...\")"
+      },
+      {
+        "file": "backend/src/db.py",
+        "line": 30,
+        "token": "settings",
+        "text": "db.redis = aioredis.from_url(settings.REDIS_URL, decode_responses=True)"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from src.config import settings"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "level=logging.DEBUG if settings.DEBUG else logging.INFO,"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "logger.info(f\"Starting {settings.APP_NAME}...\")"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "logger.info(f\"Shutting down {settings.APP_NAME}...\")"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "title=settings.APP_NAME,"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(webhook_router)"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 35,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "\"app_name\": settings.APP_NAME,"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "\"debug\": settings.DEBUG"
+      },
+      {
+        "file": "backend/src/application/llm_agent.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from src.config import settings"
+      },
+      {
+        "file": "backend/src/application/llm_agent.py",
+        "line": 41,
+        "token": "settings",
+        "text": "if settings.OPENAI_API_KEY and settings.OPENAI_API_KEY != \"your_openai_api_key_here\":"
+      },
+      {
+        "file": "backend/src/application/llm_agent.py",
+        "line": 47,
+        "token": "settings",
+        "text": "\"Authorization\": f\"Bearer {settings.OPENAI_API_KEY}\","
+      },
+      {
+        "file": "backend/src/infrastructure/task_queue.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from src.config import settings"
+      },
+      {
+        "file": "backend/src/infrastructure/task_queue.py",
+        "line": 18,
+        "token": "settings",
+        "text": "host_port = settings.REDIS_URL.replace(\"redis://\", \"\").split(\"/\")[0]"
+      },
+      {
+        "file": "backend/src/infrastructure/task_queue.py",
+        "line": 22,
+        "token": "settings",
+        "text": "redis_settings = RedisSettings(host=host, port=port)"
+      },
+      {
+        "file": "backend/src/infrastructure/task_queue.py",
+        "line": 23,
+        "token": "settings",
+        "text": "self.redis_pool = await create_pool(redis_settings)"
+      },
+      {
+        "file": "backend/src/infrastructure/channels/outlook_poller.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from src.config import settings"
+      },
+      {
+        "file": "backend/src/workers/main.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from src.config import settings"
+      },
+      {
+        "file": "backend/src/workers/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "level=logging.DEBUG if settings.DEBUG else logging.INFO,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 28
+}

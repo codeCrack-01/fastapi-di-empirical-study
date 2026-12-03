@@ -1,0 +1,253 @@
+{
+  "full_name": "kuyacarlo/tasksdav",
+  "commit_sha": "06df50d2103c5c2605a431db5a1c230f0e4968ad",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 17,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 17,
+  "coverage": {
+    "files_total": 17,
+    "files_production": 16,
+    "files_test": 1,
+    "pct_production": 0.9412
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 17,
+    "py_loc": 1171,
+    "import_table": {
+      "app": 21,
+      "fastapi": 7,
+      "sqlalchemy": 7,
+      "__future__": 5,
+      "secrets": 3,
+      "datetime": 3,
+      "typing": 3,
+      "pathlib": 2,
+      "sys": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "pydantic": 1,
+      "starlette": 1,
+      "uuid": 1,
+      "icalendar": 1,
+      "xml": 1,
+      "functools": 1,
+      "urllib": 1,
+      "pydantic_settings": 1,
+      "base64": 1,
+      "hashlib": 1,
+      "bcrypt": 1,
+      "cryptography": 1,
+      "collections": 1,
+      "httpx": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name, lifespan=lifespan)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "auth.attach_session(app, settings.secret_key)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(caldav_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"app\": settings.app_name}"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 36,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 37,
+        "token": "settings",
+        "text": "if not settings.google_client_id or not settings.google_client_secret:"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 117,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 118,
+        "token": "settings",
+        "text": "caldav_url = f\"{settings.base_url.rstrip('/')}/caldav/{user.caldav_username}/\""
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 142,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 145,
+        "token": "settings",
+        "text": "caldav_url=f\"{settings.base_url.rstrip('/')}/caldav/{user.caldav_username}/\","
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 159,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 160,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 164,
+        "token": "settings",
+        "text": "https_only=settings.session_https_only,"
+      },
+      {
+        "file": "backend/app/caldav/router.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/caldav/router.py",
+        "line": 92,
+        "token": "get_settings",
+        "text": "base = get_settings().base_url.rstrip(\"/\")"
+      },
+      {
+        "file": "backend/app/caldav/router.py",
+        "line": 127,
+        "token": "get_settings",
+        "text": "base = get_settings().base_url.rstrip(\"/\")"
+      },
+      {
+        "file": "backend/app/caldav/router.py",
+        "line": 167,
+        "token": "get_settings",
+        "text": "base = get_settings().base_url.rstrip(\"/\")"
+      },
+      {
+        "file": "backend/app/caldav/router.py",
+        "line": 242,
+        "token": "get_settings",
+        "text": "base = get_settings().base_url.rstrip(\"/\")"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 55,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "digest = hashlib.sha256(get_settings().secret_key.encode()).digest()"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 10,
+        "token": "settings",
+        "text": "settings.async_database_url,"
+      },
+      {
+        "file": "backend/app/google/client.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/google/client.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "s = get_settings()"
+      },
+      {
+        "file": "backend/app/google/client.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "s = get_settings()"
+      },
+      {
+        "file": "backend/app/google/client.py",
+        "line": 50,
+        "token": "get_settings",
+        "text": "s = get_settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 33
+}

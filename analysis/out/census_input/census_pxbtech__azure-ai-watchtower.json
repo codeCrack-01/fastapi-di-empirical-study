@@ -1,0 +1,299 @@
+{
+  "full_name": "pxbtech/azure-ai-watchtower",
+  "commit_sha": "a8bf30132999a91baf85e71b1e97805af2fa3742",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 18,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 18,
+  "coverage": {
+    "files_total": 21,
+    "files_production": 21,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 21,
+    "py_loc": 3720,
+    "import_table": {
+      "azure.mgmt": 18,
+      "sqlalchemy": 17,
+      "fastapi": 17,
+      "datetime": 8,
+      "httpx": 7,
+      "reportlab": 5,
+      "re": 4,
+      "pydantic": 3,
+      "__future__": 2,
+      "os": 2,
+      "typing": 2,
+      "azure.core": 2,
+      "pathlib": 2,
+      "importlib": 2,
+      "base64": 1,
+      "hashlib": 1,
+      "json": 1,
+      "azure.identity": 1,
+      "azure.keyvault": 1,
+      "azure.monitor": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "time": 1,
+      "csv": 1,
+      "io": 1,
+      "traceback": 1,
+      "asyncio": 1,
+      "logging": 1
+    },
+    "hits": [
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 30,
+        "token": "settings",
+        "text": "client_id = settings.managed_identity_client_id or os.getenv(\"AZURE_CLIENT_ID\")"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 70,
+        "token": "settings",
+        "text": "req = QueryRequest(subscriptions=[settings.subscription_id], query=query)"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 80,
+        "token": "settings",
+        "text": "self.client = CognitiveServicesManagementClient(credential(), settings.subscription_id)"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 83,
+        "token": "settings",
+        "text": "name = account_name or settings.foundry_account"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 84,
+        "token": "settings",
+        "text": "acct = self.client.accounts.get(settings.resource_group, name)"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 119,
+        "token": "settings",
+        "text": "f\"https://management.azure.com/subscriptions/{settings.subscription_id}\""
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 120,
+        "token": "settings",
+        "text": "f\"/providers/Microsoft.CognitiveServices/locations/{settings.location}\""
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 170,
+        "token": "settings",
+        "text": "name = account_name or settings.foundry_account"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 171,
+        "token": "settings",
+        "text": "deps = self.client.deployments.list(settings.resource_group, name)"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 188,
+        "token": "settings",
+        "text": "name = account_name or settings.foundry_account"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 192,
+        "token": "settings",
+        "text": "f\"https://management.azure.com/subscriptions/{settings.subscription_id}\""
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 193,
+        "token": "settings",
+        "text": "f\"/resourceGroups/{settings.resource_group}\""
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 219,
+        "token": "settings",
+        "text": "name = account_name or settings.foundry_account"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 223,
+        "token": "settings",
+        "text": "f\"https://management.azure.com/subscriptions/{settings.subscription_id}\""
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 224,
+        "token": "settings",
+        "text": "f\"/resourceGroups/{settings.resource_group}\""
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 229,
+        "token": "settings",
+        "text": "\"location\": settings.location,"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 258,
+        "token": "settings",
+        "text": "name = account_name or settings.foundry_account"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 267,
+        "token": "settings",
+        "text": "existing = self.client.rai_policies.get(settings.resource_group, name, policy_name)"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 295,
+        "token": "settings",
+        "text": "settings.resource_group, name, policy_name, policy,"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 312,
+        "token": "settings",
+        "text": "name = account_name or settings.foundry_account"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 328,
+        "token": "settings",
+        "text": "settings.resource_group, name, deployment_name, dep,"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 345,
+        "token": "settings",
+        "text": "name = account_name or settings.foundry_account"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 347,
+        "token": "settings",
+        "text": "poller = self.client.deployments.begin_delete(settings.resource_group, name, deployment_name)"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 357,
+        "token": "settings",
+        "text": "name = account_name or settings.foundry_account"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 364,
+        "token": "settings",
+        "text": "f\"https://management.azure.com/subscriptions/{settings.subscription_id}\""
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 365,
+        "token": "settings",
+        "text": "f\"/resourceGroups/{settings.resource_group}\""
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 381,
+        "token": "settings",
+        "text": "name = account_name or settings.foundry_account"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 382,
+        "token": "settings",
+        "text": "acct = self.client.accounts.get(settings.resource_group, name)"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 391,
+        "token": "settings",
+        "text": "self.client = ApiManagementClient(credential(), settings.subscription_id)"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 394,
+        "token": "settings",
+        "text": "s = self.client.api_management_service.get(settings.resource_group, settings.apim_service)"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 415,
+        "token": "settings",
+        "text": "settings.resource_group, settings.apim_service, backend_id, contract,"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 430,
+        "token": "settings",
+        "text": "settings.resource_group, settings.apim_service, api_id, params,"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 441,
+        "token": "settings",
+        "text": "settings.resource_group, settings.apim_service, api_id, op_id, op,"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 448,
+        "token": "settings",
+        "text": "settings.resource_group, settings.apim_service, api_id, \"policy\", pc,"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 454,
+        "token": "settings",
+        "text": "existing = self.client.product.get(settings.resource_group, settings.apim_service, product_id)"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 466,
+        "token": "settings",
+        "text": "settings.resource_group, settings.apim_service, product_id, pc,"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 473,
+        "token": "settings",
+        "text": "settings.resource_group, settings.apim_service, product_id, api_id,"
+      },
+      {
+        "file": "backend/src/watchtower/azure_clients.py",
+        "line": 485,
+        "token": "settings",
+        "text": "settings.resource_group, settings.apim_service, subscription_id, params,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

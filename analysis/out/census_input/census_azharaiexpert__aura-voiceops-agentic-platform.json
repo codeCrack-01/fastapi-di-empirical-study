@@ -1,0 +1,318 @@
+{
+  "full_name": "azharaiexpert/aura-voiceops-agentic-platform",
+  "commit_sha": "64f9542a47bd3256fe21d91ce0c47a93eaa2e467",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 56,
+    "files_production": 40,
+    "files_test": 16,
+    "pct_production": 0.7143
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 56,
+    "py_loc": 9862,
+    "import_table": {
+      "aura_api": 28,
+      "typing": 26,
+      "aura_domain_contracts": 25,
+      "pydantic": 23,
+      "aura_agent_core": 22,
+      "pathlib": 17,
+      "asyncio": 17,
+      "collections": 15,
+      "fastapi": 13,
+      "aura_tool_gateway": 12,
+      "json": 12,
+      "aura_observability": 10,
+      "time": 9,
+      "datetime": 9,
+      "pytest": 9,
+      "aura_retrieval": 8,
+      "opentelemetry": 8,
+      "urllib": 8,
+      "redis": 7,
+      "uuid": 7,
+      "langgraph": 6,
+      "aura_voice_adapters": 6,
+      "enum": 6,
+      "aura_security": 5,
+      "hashlib": 5,
+      "aura_evaluation": 5,
+      "dataclasses": 4,
+      "decimal": 4,
+      "aiosqlite": 3,
+      "sqlalchemy": 3,
+      "re": 3,
+      "argparse": 3,
+      "__future__": 3,
+      "contextlib": 2,
+      "starlette": 2,
+      "sys": 2,
+      "math": 2,
+      "io": 2,
+      "uvicorn": 1,
+      "pydantic_settings": 1,
+      "hmac": 1,
+      "functools": 1,
+      "langchain_core": 1,
+      "tempfile": 1,
+      "logging": 1,
+      "threading": 1,
+      "warnings": 1,
+      "concurrent": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/src/aura_api/__main__.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from aura_api.settings import Settings"
+      },
+      {
+        "file": "apps/api/src/aura_api/__main__.py",
+        "line": 9,
+        "token": "settings",
+        "text": "\"\"\"Run the development ASGI server with validated settings.\"\"\""
+      },
+      {
+        "file": "apps/api/src/aura_api/__main__.py",
+        "line": 10,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "apps/api/src/aura_api/__main__.py",
+        "line": 13,
+        "token": "settings",
+        "text": "host=settings.api_host,"
+      },
+      {
+        "file": "apps/api/src/aura_api/__main__.py",
+        "line": 14,
+        "token": "settings",
+        "text": "port=settings.api_port,"
+      },
+      {
+        "file": "apps/api/src/aura_api/__main__.py",
+        "line": 15,
+        "token": "settings",
+        "text": "reload=settings.environment == \"development\","
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 27,
+        "token": "settings",
+        "text": "from aura_api.settings import Settings"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 39,
+        "token": "settings",
+        "text": "settings: Settings | None = None,"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 47,
+        "token": "settings",
+        "text": "resolved_settings = settings or Settings()"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 48,
+        "token": "settings",
+        "text": "resolved_probe = readiness_probe or InfrastructureReadinessProbe(resolved_settings)"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 50,
+        "token": "settings",
+        "text": "service_name=resolved_settings.service_name,"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 51,
+        "token": "settings",
+        "text": "max_recent_spans=resolved_settings.telemetry_recent_spans,"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 54,
+        "token": "settings",
+        "text": "if resolved_settings.otlp_endpoint is None"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 55,
+        "token": "settings",
+        "text": "else str(resolved_settings.otlp_endpoint)"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 60,
+        "token": "settings",
+        "text": "elif resolved_settings.rate_limit_backend == \"redis\":"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 64,
+        "token": "settings",
+        "text": "Redis.from_url(str(resolved_settings.redis_url), decode_responses=True),"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 65,
+        "token": "settings",
+        "text": "limit=resolved_settings.rate_limit_requests,"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 66,
+        "token": "settings",
+        "text": "window_seconds=resolved_settings.rate_limit_window_seconds,"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 70,
+        "token": "settings",
+        "text": "limit=resolved_settings.rate_limit_requests,"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 71,
+        "token": "settings",
+        "text": "window_seconds=resolved_settings.rate_limit_window_seconds,"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 78,
+        "token": "settings",
+        "text": "checkpoint_database = resolved_settings.checkpoint_database"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 79,
+        "token": "settings",
+        "text": "tool_database = resolved_settings.tool_database"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 90,
+        "token": "settings",
+        "text": "resolved_settings.synthetic_data_directory,"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 94,
+        "token": "settings",
+        "text": "resolved_settings.synthetic_data_directory"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 101,
+        "token": "settings",
+        "text": "agent_timeout_seconds=resolved_settings.agent_timeout_seconds,"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 102,
+        "token": "settings",
+        "text": "max_agent_attempts=resolved_settings.agent_max_attempts,"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 103,
+        "token": "settings",
+        "text": "retry_backoff_seconds=resolved_settings.retry_backoff_seconds,"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 104,
+        "token": "settings",
+        "text": "circuit_failure_threshold=resolved_settings.circuit_failure_threshold,"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 105,
+        "token": "settings",
+        "text": "circuit_recovery_seconds=resolved_settings.circuit_recovery_seconds,"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 106,
+        "token": "settings",
+        "text": "fault_injection_enabled=resolved_settings.fault_injection_enabled,"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 113,
+        "token": "settings",
+        "text": "if resolved_settings.voice_provider == \"openai_realtime\":"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 114,
+        "token": "settings",
+        "text": "key = resolved_settings.openai_api_key"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 118,
+        "token": "settings",
+        "text": "resolved_settings.transcript_retention_enabled"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 120,
+        "token": "settings",
+        "text": "model=resolved_settings.openai_realtime_model,"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 121,
+        "token": "settings",
+        "text": "voice=resolved_settings.openai_realtime_voice,"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 122,
+        "token": "settings",
+        "text": "timeout_seconds=resolved_settings.voice_provider_timeout_seconds,"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 127,
+        "token": "settings",
+        "text": "resolved_settings.transcript_retention_enabled"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 133,
+        "token": "settings",
+        "text": "safety_identifier_secret=(resolved_settings.session_secret.get_secret_value()),"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 139,
+        "token": "settings",
+        "text": "application.state.rate_limit_enabled = resolved_settings.rate_limit_enabled"
+      },
+      {
+        "file": "apps/api/src/aura_api/app.py",
+        "line": 141,
+        "token": "settings",
+        "text": "resolved_settings.rate_limit_backend"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

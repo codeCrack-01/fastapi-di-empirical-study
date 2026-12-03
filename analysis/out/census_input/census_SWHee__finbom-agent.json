@@ -1,0 +1,309 @@
+{
+  "full_name": "SWHee/finbom-agent",
+  "commit_sha": "afc4cf298d53c646c21c03ebb9c3f42f34f03722",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 82,
+    "files_production": 51,
+    "files_test": 31,
+    "pct_production": 0.622
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 82,
+    "py_loc": 7923,
+    "import_table": {
+      "chatbot": 102,
+      "langchain_core": 17,
+      "pathlib": 15,
+      "pydantic": 15,
+      "os": 12,
+      "json": 10,
+      "typing": 10,
+      "torch": 9,
+      "collections": 9,
+      "pytest": 9,
+      "types": 8,
+      "langgraph": 7,
+      "fastapi": 6,
+      "httpx": 4,
+      "asyncio": 4,
+      "langsmith": 4,
+      "chromadb": 3,
+      "xml": 2,
+      "google.genai": 2,
+      "uuid": 2,
+      "pydantic_core": 2,
+      "re": 2,
+      "dataclasses": 2,
+      "step04_train_loop": 1,
+      "sys": 1,
+      "dotenv": 1,
+      "sqlite3": 1,
+      "langchain_anthropic": 1,
+      "contextlib": 1,
+      "time": 1,
+      "langchain_google_genai": 1,
+      "argparse": 1,
+      "anthropic": 1,
+      "langchain_text_splitters": 1,
+      "sentence_transformers": 1,
+      "langfeather": 1,
+      "unicodedata": 1,
+      "rank_bm25": 1,
+      "runpy": 1
+    },
+    "hits": [
+      {
+        "file": "src/chatbot/main.py",
+        "line": 12,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "src/chatbot/api/lifecycle.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from chatbot.settings import load_local_env"
+      },
+      {
+        "file": "src/chatbot/api/lifecycle.py",
+        "line": 29,
+        "token": "app.state",
+        "text": "app.state.generator = create_generator()"
+      },
+      {
+        "file": "src/chatbot/api/lifecycle.py",
+        "line": 35,
+        "token": "app.state",
+        "text": "getattr(app.state, \"langfeather_sdk\", None),"
+      },
+      {
+        "file": "src/chatbot/api/lifecycle.py",
+        "line": 38,
+        "token": "app.state",
+        "text": "agent_checkpointer = getattr(app.state, \"agent_checkpointer\", None)"
+      },
+      {
+        "file": "src/chatbot/api/lifecycle.py",
+        "line": 42,
+        "token": "app.state",
+        "text": "if hasattr(app.state, name):"
+      },
+      {
+        "file": "src/chatbot/api/lifecycle.py",
+        "line": 43,
+        "token": "app.state",
+        "text": "delattr(app.state, name)"
+      },
+      {
+        "file": "src/chatbot/api/resources.py",
+        "line": 22,
+        "token": "app.state",
+        "text": "if not hasattr(app.state, \"encoder\"):"
+      },
+      {
+        "file": "src/chatbot/api/resources.py",
+        "line": 23,
+        "token": "app.state",
+        "text": "app.state.encoder = load_encoder()"
+      },
+      {
+        "file": "src/chatbot/api/resources.py",
+        "line": 24,
+        "token": "app.state",
+        "text": "if not hasattr(app.state, \"collection\"):"
+      },
+      {
+        "file": "src/chatbot/api/resources.py",
+        "line": 25,
+        "token": "app.state",
+        "text": "app.state.collection = open_collection()"
+      },
+      {
+        "file": "src/chatbot/api/resources.py",
+        "line": 26,
+        "token": "app.state",
+        "text": "if not hasattr(app.state, \"rag_graph\"):"
+      },
+      {
+        "file": "src/chatbot/api/resources.py",
+        "line": 28,
+        "token": "app.state",
+        "text": "generator=app.state.generator,"
+      },
+      {
+        "file": "src/chatbot/api/resources.py",
+        "line": 29,
+        "token": "app.state",
+        "text": "encoder=app.state.encoder,"
+      },
+      {
+        "file": "src/chatbot/api/resources.py",
+        "line": 30,
+        "token": "app.state",
+        "text": "collection=app.state.collection,"
+      },
+      {
+        "file": "src/chatbot/api/resources.py",
+        "line": 33,
+        "token": "app.state",
+        "text": "app.state.langfeather_sdk = configure_langfeather()"
+      },
+      {
+        "file": "src/chatbot/api/resources.py",
+        "line": 34,
+        "token": "app.state",
+        "text": "app.state.rag_graph = wrap_runnable("
+      },
+      {
+        "file": "src/chatbot/api/resources.py",
+        "line": 36,
+        "token": "app.state",
+        "text": "sdk=app.state.langfeather_sdk,"
+      },
+      {
+        "file": "src/chatbot/api/resources.py",
+        "line": 43,
+        "token": "app.state",
+        "text": "if hasattr(app.state, \"agent_graph\"):"
+      },
+      {
+        "file": "src/chatbot/api/resources.py",
+        "line": 51,
+        "token": "app.state",
+        "text": "encoder=app.state.encoder,"
+      },
+      {
+        "file": "src/chatbot/api/resources.py",
+        "line": 52,
+        "token": "app.state",
+        "text": "collection=app.state.collection,"
+      },
+      {
+        "file": "src/chatbot/api/resources.py",
+        "line": 55,
+        "token": "app.state",
+        "text": "analyze_turn=create_turn_analyzer(generator=app.state.generator),"
+      },
+      {
+        "file": "src/chatbot/api/resources.py",
+        "line": 58,
+        "token": "app.state",
+        "text": "app.state.agent_graph = wrap_runnable("
+      },
+      {
+        "file": "src/chatbot/api/resources.py",
+        "line": 60,
+        "token": "app.state",
+        "text": "sdk=app.state.langfeather_sdk,"
+      },
+      {
+        "file": "src/chatbot/api/resources.py",
+        "line": 63,
+        "token": "app.state",
+        "text": "app.state.agent_checkpointer = agent_checkpointer"
+      },
+      {
+        "file": "src/chatbot/api/routes.py",
+        "line": 30,
+        "token": "app.state",
+        "text": "request.app.state.rag_graph.invoke,"
+      },
+      {
+        "file": "src/chatbot/api/routes.py",
+        "line": 57,
+        "token": "app.state",
+        "text": "request.app.state.agent_graph.invoke,"
+      },
+      {
+        "file": "src/chatbot/api/routes.py",
+        "line": 84,
+        "token": "app.state",
+        "text": "for mode, chunk in request.app.state.agent_graph.stream("
+      },
+      {
+        "file": "src/chatbot/evaluation/registry.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from chatbot.settings import load_local_env"
+      },
+      {
+        "file": "src/chatbot/evaluation/runner.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from chatbot.settings import load_local_env"
+      },
+      {
+        "file": "tests/test_api_lifecycle.py",
+        "line": 16,
+        "token": "app.state",
+        "text": "assert app.state.generator is generator"
+      },
+      {
+        "file": "tests/test_api_lifecycle.py",
+        "line": 42,
+        "token": "app.state",
+        "text": "app.state.langfeather_sdk = SimpleNamespace("
+      },
+      {
+        "file": "tests/test_api_resources.py",
+        "line": 34,
+        "token": "app.state",
+        "text": "assert app.state.encoder is encoder"
+      },
+      {
+        "file": "tests/test_api_resources.py",
+        "line": 35,
+        "token": "app.state",
+        "text": "assert app.state.collection is collection"
+      },
+      {
+        "file": "tests/test_api_resources.py",
+        "line": 36,
+        "token": "app.state",
+        "text": "assert app.state.rag_graph is rag_graph"
+      },
+      {
+        "file": "tests/test_api_resources.py",
+        "line": 38,
+        "token": "app.state",
+        "text": "\"generator\": app.state.generator,"
+      },
+      {
+        "file": "tests/test_api_resources.py",
+        "line": 43,
+        "token": "app.state",
+        "text": "assert app.state.langfeather_sdk is None"
+      },
+      {
+        "file": "tests/test_api_resources.py",
+        "line": 98,
+        "token": "app.state",
+        "text": "assert app.state.agent_graph is agent_graph"
+      },
+      {
+        "file": "tests/test_api_resources.py",
+        "line": 99,
+        "token": "app.state",
+        "text": "assert app.state.agent_checkpointer is checkpointer"
+      },
+      {
+        "file": "tests/test_api_routes.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

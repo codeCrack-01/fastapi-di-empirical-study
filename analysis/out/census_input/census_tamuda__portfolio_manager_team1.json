@@ -1,0 +1,261 @@
+{
+  "full_name": "tamuda/portfolio_manager_team1",
+  "commit_sha": "f92ff34fae5c7de8748e3d9bd4ba04de5e66da61",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 51,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 51,
+  "coverage": {
+    "files_total": 67,
+    "files_production": 50,
+    "files_test": 17,
+    "pct_production": 0.7463
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 67,
+    "py_loc": 4624,
+    "import_table": {
+      "app": 92,
+      "sqlalchemy": 37,
+      "decimal": 23,
+      "fastapi": 15,
+      "datetime": 11,
+      "alembic": 7,
+      "typing": 7,
+      "pydantic": 7,
+      "pytest": 7,
+      "jwt": 3,
+      "enum": 3,
+      "math": 2,
+      "types": 2,
+      "logging": 1,
+      "pydantic_settings": 1,
+      "bcrypt": 1,
+      "the": 1,
+      "threading": 1,
+      "time": 1,
+      "requests": 1,
+      "yfinance": 1,
+      "json": 1,
+      "functools": 1,
+      "pathlib": 1,
+      "os": 1,
+      "unittest": 1,
+      "pandas": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 21,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 38,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name, version=settings.version)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 30,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "api_router.include_router(health.router, tags=[\"health\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router, tags=[\"auth\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "api_router.include_router(holdings.router, tags=[\"holdings\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "api_router.include_router(market_data.router, tags=[\"market-data\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "api_router.include_router(watchlist.router, tags=[\"watchlist\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "include_router",
+        "text": "api_router.include_router(account.router, tags=[\"account\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "api_router.include_router(transactions.router, tags=[\"transactions\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "api_router.include_router(treasury.router, tags=[\"treasury\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "api_router.include_router(portfolio.router, tags=[\"portfolio\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/auth/security.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/auth/security.py",
+        "line": 20,
+        "token": "settings",
+        "text": "expire = datetime.now(timezone.utc) + timedelta(minutes=settings.access_token_expire_minutes)"
+      },
+      {
+        "file": "backend/app/auth/security.py",
+        "line": 22,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)"
+      },
+      {
+        "file": "backend/app/auth/security.py",
+        "line": 28,
+        "token": "settings",
+        "text": "return jwt.decode(token, settings.jwt_secret_key, algorithms=[settings.jwt_algorithm])"
+      },
+      {
+        "file": "backend/app/database/connection.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database/connection.py",
+        "line": 12,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url)"
+      },
+      {
+        "file": "backend/app/services/fred_client.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/services/fred_client.py",
+        "line": 48,
+        "token": "settings",
+        "text": "if not settings.fred_api_key:"
+      },
+      {
+        "file": "backend/app/services/fred_client.py",
+        "line": 52,
+        "token": "settings",
+        "text": "return settings.fred_api_key"
+      },
+      {
+        "file": "backend/tests/test_fred_client.py",
+        "line": 39,
+        "token": "settings",
+        "text": "monkeypatch.setattr(fred_client.settings, \"fred_api_key\", None)"
+      },
+      {
+        "file": "backend/tests/test_fred_client.py",
+        "line": 46,
+        "token": "settings",
+        "text": "monkeypatch.setattr(fred_client.settings, \"fred_api_key\", \"test-key\")"
+      },
+      {
+        "file": "backend/tests/test_fred_client.py",
+        "line": 63,
+        "token": "settings",
+        "text": "monkeypatch.setattr(fred_client.settings, \"fred_api_key\", \"test-key\")"
+      },
+      {
+        "file": "backend/tests/test_fred_client.py",
+        "line": 83,
+        "token": "settings",
+        "text": "monkeypatch.setattr(fred_client.settings, \"fred_api_key\", \"test-key\")"
+      },
+      {
+        "file": "backend/tests/test_fred_client.py",
+        "line": 110,
+        "token": "settings",
+        "text": "monkeypatch.setattr(fred_client.settings, \"fred_api_key\", \"test-key\")"
+      },
+      {
+        "file": "backend/tests/test_security.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/tests/test_security.py",
+        "line": 42,
+        "token": "settings",
+        "text": "expired_payload, settings.jwt_secret_key, algorithm=settings.jwt_algorithm"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 34
+}

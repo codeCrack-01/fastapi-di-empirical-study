@@ -1,0 +1,300 @@
+{
+  "full_name": "Hcone-Eyne/Flow-app",
+  "commit_sha": "f7e6ac18a545474869e38f50eeab22c2ac47b13a",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 87,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 87,
+  "coverage": {
+    "files_total": 35,
+    "files_production": 28,
+    "files_test": 7,
+    "pct_production": 0.8
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 35,
+    "py_loc": 5401,
+    "import_table": {
+      "sqlalchemy": 30,
+      "fastapi": 14,
+      "flow_app": 11,
+      "pathlib": 5,
+      "uuid": 5,
+      "os": 4,
+      "time": 4,
+      "logging": 4,
+      "secrets": 4,
+      "datetime": 4,
+      "sys": 3,
+      "pytest": 3,
+      "pymysql": 2,
+      "re": 2,
+      "hashlib": 2,
+      "jwt": 2,
+      "email": 2,
+      "bcrypt": 2,
+      "pydantic_settings": 1,
+      "pydantic": 1,
+      "math": 1,
+      "the": 1,
+      "google.auth": 1,
+      "google.oauth2": 1,
+      "smtplib": 1,
+      "hmac": 1,
+      "csv": 1,
+      "subprocess": 1,
+      "httpx": 1,
+      "typing": 1
+    },
+    "hits": [
+      {
+        "file": "backend/src/flow_app/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/src/flow_app/config.py",
+        "line": 58,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/src/flow_app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/src/flow_app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "_PROD_MODE = not settings.impersonation_enabled"
+      },
+      {
+        "file": "backend/src/flow_app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "if settings.jwt_secret_key == _DEFAULT_JWT_SECRET:"
+      },
+      {
+        "file": "backend/src/flow_app/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "if settings.cors_origins.strip() == \"*\":"
+      },
+      {
+        "file": "backend/src/flow_app/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "if not settings.google_client_ids:"
+      },
+      {
+        "file": "backend/src/flow_app/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "if settings.jwt_secret_key == _DEFAULT_JWT_SECRET:"
+      },
+      {
+        "file": "backend/src/flow_app/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "if settings.impersonation_enabled:"
+      },
+      {
+        "file": "backend/src/flow_app/main.py",
+        "line": 69,
+        "token": "settings",
+        "text": "settings.current_user_id,"
+      },
+      {
+        "file": "backend/src/flow_app/main.py",
+        "line": 78,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/src/flow_app/main.py",
+        "line": 80,
+        "token": "settings",
+        "text": "allow_origins=[origin.strip() for origin in settings.cors_origins.split(\",\")],"
+      },
+      {
+        "file": "backend/src/flow_app/main.py",
+        "line": 86,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/src/flow_app/main.py",
+        "line": 87,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "backend/src/flow_app/main.py",
+        "line": 88,
+        "token": "include_router",
+        "text": "app.include_router(listings.router)"
+      },
+      {
+        "file": "backend/src/flow_app/main.py",
+        "line": 89,
+        "token": "include_router",
+        "text": "app.include_router(categories.router)"
+      },
+      {
+        "file": "backend/src/flow_app/main.py",
+        "line": 90,
+        "token": "include_router",
+        "text": "app.include_router(profiles.router)"
+      },
+      {
+        "file": "backend/src/flow_app/main.py",
+        "line": 91,
+        "token": "include_router",
+        "text": "app.include_router(orders.router)"
+      },
+      {
+        "file": "backend/src/flow_app/main.py",
+        "line": 92,
+        "token": "include_router",
+        "text": "app.include_router(messages.router)"
+      },
+      {
+        "file": "backend/src/flow_app/main.py",
+        "line": 93,
+        "token": "include_router",
+        "text": "app.include_router(notifications.router)"
+      },
+      {
+        "file": "backend/src/flow_app/main.py",
+        "line": 94,
+        "token": "include_router",
+        "text": "app.include_router(uploads.router)"
+      },
+      {
+        "file": "backend/src/flow_app/main.py",
+        "line": 96,
+        "token": "settings",
+        "text": "_upload_dir = Path(settings.upload_dir).resolve()"
+      },
+      {
+        "file": "backend/src/flow_app/api/routers/auth.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from ...config import settings"
+      },
+      {
+        "file": "backend/src/flow_app/api/routers/auth.py",
+        "line": 92,
+        "token": "settings",
+        "text": "expires_at=utcnow() + timedelta(minutes=settings.reset_token_expire_minutes),"
+      },
+      {
+        "file": "backend/src/flow_app/api/routers/auth.py",
+        "line": 101,
+        "token": "settings",
+        "text": "f\"The code expires in {settings.reset_token_expire_minutes} minutes.\\n\""
+      },
+      {
+        "file": "backend/src/flow_app/api/routers/auth.py",
+        "line": 111,
+        "token": "settings",
+        "text": "minutes=settings.email_verify_expire_minutes"
+      },
+      {
+        "file": "backend/src/flow_app/api/routers/auth.py",
+        "line": 120,
+        "token": "settings",
+        "text": "f\"The code expires in {settings.email_verify_expire_minutes} minutes.\""
+      },
+      {
+        "file": "backend/src/flow_app/api/routers/auth.py",
+        "line": 170,
+        "token": "settings",
+        "text": "if not settings.smtp_host:"
+      },
+      {
+        "file": "backend/src/flow_app/api/routers/auth.py",
+        "line": 290,
+        "token": "settings",
+        "text": "\"expiresIn\": settings.email_verify_expire_minutes * 60,"
+      },
+      {
+        "file": "backend/src/flow_app/api/routers/auth.py",
+        "line": 307,
+        "token": "settings",
+        "text": "if not settings.smtp_host and ("
+      },
+      {
+        "file": "backend/src/flow_app/api/routers/auth.py",
+        "line": 357,
+        "token": "settings",
+        "text": "if not settings.smtp_host:"
+      },
+      {
+        "file": "backend/src/flow_app/api/routers/auth.py",
+        "line": 404,
+        "token": "settings",
+        "text": "if not settings.smtp_host:"
+      },
+      {
+        "file": "backend/src/flow_app/api/routers/auth.py",
+        "line": 411,
+        "token": "settings",
+        "text": "expires_at=utcnow() + timedelta(minutes=settings.otp_expire_minutes),"
+      },
+      {
+        "file": "backend/src/flow_app/api/routers/auth.py",
+        "line": 415,
+        "token": "settings",
+        "text": "return {\"ok\": True, \"expiresIn\": settings.otp_expire_minutes * 60}"
+      },
+      {
+        "file": "backend/src/flow_app/api/routers/uploads.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from ...config import settings"
+      },
+      {
+        "file": "backend/src/flow_app/api/routers/uploads.py",
+        "line": 45,
+        "token": "settings",
+        "text": "upload_dir = Path(settings.upload_dir).resolve()"
+      },
+      {
+        "file": "backend/src/flow_app/core/database.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/src/flow_app/core/database.py",
+        "line": 11,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, pool_pre_ping=True, pool_recycle=3600)"
+      },
+      {
+        "file": "backend/src/flow_app/core/google_auth.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/src/flow_app/core/google_auth.py",
+        "line": 23,
+        "token": "settings",
+        "text": "client_ids = settings.google_client_ids"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

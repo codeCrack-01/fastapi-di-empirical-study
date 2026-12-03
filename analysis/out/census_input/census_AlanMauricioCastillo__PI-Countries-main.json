@@ -1,0 +1,159 @@
+{
+  "full_name": "AlanMauricioCastillo/PI-Countries-main",
+  "commit_sha": "2c65ec9f2b05ccca8a2082275de1a948bed1304a",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 18,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 18,
+  "coverage": {
+    "files_total": 17,
+    "files_production": 17,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 17,
+    "py_loc": 1097,
+    "import_table": {
+      "app": 29,
+      "sqlalchemy": 13,
+      "fastapi": 9,
+      "slowapi": 4,
+      "datetime": 4,
+      "json": 3,
+      "scripts": 2,
+      "unicodedata": 2,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "typing": 1,
+      "pydantic": 1,
+      "typing_extensions": 1,
+      "jose": 1,
+      "bcrypt": 1,
+      "math": 1,
+      "os": 1,
+      "time": 1,
+      "pathlib": 1,
+      "requests": 1,
+      "dotenv": 1
+    },
+    "hits": [
+      {
+        "file": "api/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "api/app/config.py",
+        "line": 24,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "api/app/database.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "api/app/database.py",
+        "line": 22,
+        "token": "settings",
+        "text": "engine = _make_engine(settings.DATABASE_URL)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 41,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "origins = [o.strip() for o in settings.CORS_ORIGINS.split(\",\") if o.strip()]"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 45,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "if settings.APP_ENV == \"production\":"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(countries.router)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 68,
+        "token": "include_router",
+        "text": "app.include_router(activity.router)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 69,
+        "token": "include_router",
+        "text": "app.include_router(favorites.router)"
+      },
+      {
+        "file": "api/app/security.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "api/app/security.py",
+        "line": 17,
+        "token": "settings",
+        "text": "return _bcrypt.hashpw(password.encode(\"utf-8\"), _bcrypt.gensalt(rounds=settings.BCRYPT_COST)).decode(\"utf-8\")"
+      },
+      {
+        "file": "api/app/security.py",
+        "line": 26,
+        "token": "settings",
+        "text": "expire = datetime.now(timezone.utc) + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "api/app/security.py",
+        "line": 28,
+        "token": "settings",
+        "text": "return jwt.encode(to_encode, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)"
+      },
+      {
+        "file": "api/app/security.py",
+        "line": 41,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM])"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 18
+}

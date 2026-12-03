@@ -1,0 +1,307 @@
+{
+  "full_name": "tinocoh/azure-finops-agent",
+  "commit_sha": "16e3fdc60b3e07af5cd967819fa798f896826cde",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 20,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 20,
+  "coverage": {
+    "files_total": 37,
+    "files_production": 29,
+    "files_test": 8,
+    "pct_production": 0.7838
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 37,
+    "py_loc": 2886,
+    "import_table": {
+      "__future__": 32,
+      "logging": 11,
+      "sqlalchemy": 9,
+      "fastapi": 9,
+      "app": 9,
+      "json": 7,
+      "pandas": 6,
+      "datetime": 5,
+      "os": 4,
+      "time": 3,
+      "azure.identity": 3,
+      "pathlib": 2,
+      "reportlab": 2,
+      "sys": 2,
+      "re": 2,
+      "pydantic": 2,
+      "openai": 2,
+      "httpx": 2,
+      "cryptography": 2,
+      "csv": 1,
+      "random": 1,
+      "openpyxl": 1,
+      "requests": 1,
+      "io": 1,
+      "math": 1,
+      "traceback": 1,
+      "warnings": 1,
+      "typing": 1,
+      "numpy": 1,
+      "pdfminer": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "uuid": 1,
+      "azure.core": 1,
+      "threading": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "finopsazure-analyzer/backend/app/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/config.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/database.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/database.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/database.py",
+        "line": 15,
+        "token": "settings",
+        "text": "connect_args = {\"check_same_thread\": False} if settings.database_url.startswith(\"sqlite\") else {}"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/database.py",
+        "line": 18,
+        "token": "settings",
+        "text": "if settings.database_url.startswith(\"sqlite\"):"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/database.py",
+        "line": 19,
+        "token": "settings",
+        "text": "db_path = settings.database_url.replace(\"sqlite:///\", \"\", 1)"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/database.py",
+        "line": 24,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, connect_args=connect_args, future=True)"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/main.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/main.py",
+        "line": 23,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins_list,"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(config_connections.router)"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(analysis.router)"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(azure.router)"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(chat.router)"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/api/azure.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from ..config import get_settings"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/api/azure.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/api/azure.py",
+        "line": 34,
+        "token": "settings",
+        "text": "url = f\"{settings.arm_endpoint}/subscriptions?api-version=2022-12-01\""
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/api/health.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from ..config import get_settings"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/api/health.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "s = get_settings()"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/security/secrets.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from ..config import get_settings"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/security/secrets.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "key = get_settings().azure_openai_api_key"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/services/advisor.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from ..config import get_settings"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/services/advisor.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/services/advisor.py",
+        "line": 18,
+        "token": "settings",
+        "text": "f\"{settings.arm_endpoint}/subscriptions/{subscription_id}\""
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/services/ai_summary.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from ..config import get_settings"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/services/ai_summary.py",
+        "line": 84,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/services/ai_summary.py",
+        "line": 87,
+        "token": "settings",
+        "text": "if not settings.azure_openai_endpoint or not settings.azure_openai_deployment:"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/services/ai_summary.py",
+        "line": 95,
+        "token": "settings",
+        "text": "if settings.azure_openai_api_key:"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/services/ai_summary.py",
+        "line": 97,
+        "token": "settings",
+        "text": "azure_endpoint=settings.azure_openai_endpoint,"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/services/ai_summary.py",
+        "line": 98,
+        "token": "settings",
+        "text": "api_key=settings.azure_openai_api_key,"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/services/ai_summary.py",
+        "line": 99,
+        "token": "settings",
+        "text": "api_version=settings.azure_openai_api_version,"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/services/ai_summary.py",
+        "line": 108,
+        "token": "settings",
+        "text": "azure_endpoint=settings.azure_openai_endpoint,"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/services/ai_summary.py",
+        "line": 110,
+        "token": "settings",
+        "text": "api_version=settings.azure_openai_api_version,"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/services/ai_summary.py",
+        "line": 116,
+        "token": "settings",
+        "text": "model=settings.azure_openai_deployment,"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/services/azure_auth.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from ..config import get_settings"
+      },
+      {
+        "file": "finopsazure-analyzer/backend/app/services/azure_auth.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

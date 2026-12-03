@@ -1,0 +1,338 @@
+{
+  "full_name": "ryokoralston/ai-research-policy-app",
+  "commit_sha": "3bc5095d38429301f856eb48094fb75ba49b340c",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 114,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 114,
+  "coverage": {
+    "files_total": 166,
+    "files_production": 107,
+    "files_test": 59,
+    "pct_production": 0.6446
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 166,
+    "py_loc": 32303,
+    "import_table": {
+      "services": 215,
+      "sqlalchemy": 162,
+      "models": 104,
+      "database": 86,
+      "os": 79,
+      "sys": 75,
+      "fastapi": 57,
+      "asyncio": 46,
+      "rag": 42,
+      "uuid": 40,
+      "datetime": 40,
+      "routers": 35,
+      "json": 32,
+      "re": 19,
+      "schemas": 18,
+      "logging": 16,
+      "config": 15,
+      "typing": 15,
+      "pydantic": 15,
+      "__future__": 15,
+      "types": 15,
+      "cryptography": 14,
+      "utils": 12,
+      "templates": 12,
+      "mcp": 11,
+      "pathlib": 9,
+      "httpx": 7,
+      "tempfile": 7,
+      "time": 6,
+      "evals": 6,
+      "argparse": 6,
+      "contextlib": 5,
+      "dataclasses": 5,
+      "base64": 5,
+      "functools": 4,
+      "apscheduler": 4,
+      "urllib": 3,
+      "pytz": 2,
+      "bs4": 2,
+      "sqlite3": 2,
+      "the": 2,
+      "sentence_transformers": 2,
+      "secrets": 2,
+      "string": 2,
+      "anthropic": 2,
+      "email": 2,
+      "ipaddress": 2,
+      "mcp_client": 2,
+      "contextvars": 2,
+      "a": 2,
+      "pydantic_settings": 1,
+      "statistics": 1,
+      "pdfplumber": 1,
+      "chromadb": 1,
+      "random": 1,
+      "getpass": 1,
+      "html": 1,
+      "aiosmtplib": 1,
+      "cache": 1,
+      "socket": 1,
+      "youtube_transcript_api": 1,
+      "dateutil": 1,
+      "bcrypt": 1,
+      "io": 1,
+      "index_web_content": 1,
+      "mcp_server": 1,
+      "shutil": 1,
+      "fpdf": 1
+    },
+    "hits": [
+      {
+        "file": "backend/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 51,
+        "token": "settings",
+        "text": "# Daily digest email settings"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 70,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from config import get_settings"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 14,
+        "token": "settings",
+        "text": "db_url = settings.database_url"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 36,
+        "token": "settings",
+        "text": "from models import document, report, research_session, debate, digest_settings, model_settings, reminder, user, organization, audit_log, custom_persona, model_c"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 277,
+        "token": "settings",
+        "text": "(\"model_settings\", \"anthropic_api_key\"),"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 278,
+        "token": "settings",
+        "text": "(\"model_settings\", \"openai_api_key\"),"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 279,
+        "token": "settings",
+        "text": "(\"digest_settings\", \"smtp_password\"),"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 298,
+        "token": "settings",
+        "text": "def get_or_init_model_settings(db):"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 300,
+        "token": "settings",
+        "text": "from models.model_settings import ModelSettings"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 304,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 307,
+        "token": "settings",
+        "text": "main_model=settings.claude_model,"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 308,
+        "token": "settings",
+        "text": "fast_model=settings.claude_fast_model,"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 309,
+        "token": "settings",
+        "text": "anthropic_api_key=settings.anthropic_api_key,"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 317,
+        "token": "settings",
+        "text": "def get_or_init_digest_settings(db):"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 319,
+        "token": "settings",
+        "text": "from models.digest_settings import DigestSettings"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 323,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 326,
+        "token": "settings",
+        "text": "email_to=settings.digest_email_to,"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 327,
+        "token": "settings",
+        "text": "email_from=settings.digest_email_from,"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 328,
+        "token": "settings",
+        "text": "smtp_password=settings.digest_smtp_password,"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 329,
+        "token": "settings",
+        "text": "topics=settings.digest_topics,"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 330,
+        "token": "settings",
+        "text": "timezone=settings.digest_timezone,"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 331,
+        "token": "settings",
+        "text": "send_hour=settings.digest_hour,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from config import get_settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from database import SessionLocal, init_db, get_or_init_digest_settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from routers.settings import router as settings_router"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "ds = get_or_init_digest_settings(db)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 102,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 103,
+        "token": "settings",
+        "text": "os.makedirs(settings.uploads_dir, exist_ok=True)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 104,
+        "token": "settings",
+        "text": "os.makedirs(settings.chroma_persist_dir, exist_ok=True)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 109,
+        "token": "settings",
+        "text": "ds = get_or_init_digest_settings(db)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 150,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 156,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.expose_api_docs else None,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 157,
+        "token": "settings",
+        "text": "redoc_url=\"/redoc\" if settings.expose_api_docs else None,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 158,
+        "token": "settings",
+        "text": "openapi_url=\"/openapi.json\" if settings.expose_api_docs else None,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 160,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 162,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins_list,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 190,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,345 @@
+{
+  "full_name": "renameAI/A2A",
+  "commit_sha": "8d9080f7b96656d60a54a3f144f9910daa44fa05",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 35,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 35,
+  "coverage": {
+    "files_total": 194,
+    "files_production": 118,
+    "files_test": 76,
+    "pct_production": 0.6082
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 195,
+    "py_loc": 43117,
+    "import_table": {
+      "app": 517,
+      "pathlib": 95,
+      "json": 81,
+      "time": 41,
+      "os": 38,
+      "sys": 38,
+      "inspect": 36,
+      "argparse": 34,
+      "fastapi": 33,
+      "re": 32,
+      "urllib": 28,
+      "pytest": 26,
+      "typing": 22,
+      "unittest": 19,
+      "tests": 17,
+      "dataclasses": 16,
+      "httpx": 15,
+      "threading": 13,
+      "random": 13,
+      "concurrent": 13,
+      "sqlite3": 11,
+      "interview_test": 11,
+      "datetime": 9,
+      "hashlib": 8,
+      "jsonschema": 8,
+      "torch": 8,
+      "training": 7,
+      "uuid": 6,
+      "collections": 6,
+      "google.": 6,
+      "google.genai": 6,
+      "transformers": 6,
+      "contextlib": 5,
+      "io": 5,
+      "negotiation_sim": 5,
+      "types": 5,
+      "pydantic": 4,
+      "anthropic": 4,
+      "functools": 4,
+      "peft": 4,
+      "datasets": 4,
+      "logging": 3,
+      "contextvars": 3,
+      "unicodedata": 3,
+      "statistics": 3,
+      "yaml": 3,
+      "__future__": 3,
+      "http": 3,
+      "dotenv": 3,
+      "openai": 3,
+      "secrets_local": 3,
+      "docx": 2,
+      "bs4": 2,
+      "fitz": 2,
+      "firebase_admin": 2,
+      "copy": 2,
+      "requests": 2,
+      "glob": 2,
+      "textwrap": 2,
+      "importlib": 2,
+      "enum": 1,
+      "base64": 1,
+      "pypdf": 1,
+      "trafilatura": 1,
+      "queue": 1,
+      "math": 1,
+      "google.cloud": 1,
+      "shutil": 1,
+      "ast": 1,
+      "difflib": 1,
+      "tempfile": 1,
+      "numpy": 1,
+      "gc": 1,
+      "uvicorn": 1,
+      "traceback": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 122,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 38,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 42,
+        "token": "get_settings",
+        "text": "s = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 207,
+        "token": "include_router",
+        "text": "target.include_router(v1)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 208,
+        "token": "include_router",
+        "text": "target.include_router(a2a_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 209,
+        "token": "include_router",
+        "text": "target.include_router(product_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 222,
+        "token": "include_router",
+        "text": "app.include_router(saas_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 240,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 247,
+        "token": "get_settings",
+        "text": "s = get_settings()"
+      },
+      {
+        "file": "app/connectors/tavily.py",
+        "line": 27,
+        "token": "settings",
+        "text": "def search(query: str, settings: Settings, max_results: int = 8) -> list[dict]:"
+      },
+      {
+        "file": "app/connectors/tavily.py",
+        "line": 31,
+        "token": "settings",
+        "text": "return ddg_search(query, settings, max_results=max_results)"
+      },
+      {
+        "file": "app/connectors/tavily.py",
+        "line": 36,
+        "token": "settings",
+        "text": "}, timeout=settings.fetch_timeout)"
+      },
+      {
+        "file": "app/connectors/tavily.py",
+        "line": 59,
+        "token": "settings",
+        "text": "return ddg_search(query, settings, max_results=max_results)"
+      },
+      {
+        "file": "app/connectors/tavily.py",
+        "line": 65,
+        "token": "settings",
+        "text": "def extract(urls: list[str], settings: Settings) -> dict[str, str]:"
+      },
+      {
+        "file": "app/connectors/tavily.py",
+        "line": 82,
+        "token": "settings",
+        "text": "}, timeout=max(settings.fetch_timeout, 90))"
+      },
+      {
+        "file": "app/engine/compose.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from ..config import get_settings"
+      },
+      {
+        "file": "app/engine/compose.py",
+        "line": 161,
+        "token": "get_settings",
+        "text": "extractor = get_extractor(get_settings())"
+      },
+      {
+        "file": "app/engine/consultant.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from ..config import get_settings"
+      },
+      {
+        "file": "app/engine/consultant.py",
+        "line": 111,
+        "token": "get_settings",
+        "text": "extractor = get_extractor(get_settings())"
+      },
+      {
+        "file": "app/engine/judge.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from ..config import get_settings"
+      },
+      {
+        "file": "app/engine/judge.py",
+        "line": 120,
+        "token": "settings",
+        "text": "settings) -> None:"
+      },
+      {
+        "file": "app/engine/judge.py",
+        "line": 130,
+        "token": "settings",
+        "text": "tau = settings.judge_agreement_threshold"
+      },
+      {
+        "file": "app/engine/judge.py",
+        "line": 361,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/engine/judge.py",
+        "line": 366,
+        "token": "settings",
+        "text": "extractor = get_extractor(settings)"
+      },
+      {
+        "file": "app/engine/judge.py",
+        "line": 368,
+        "token": "settings",
+        "text": "req, extractor, deep, settings.judge_samples)   # L2 자기일관성 투표"
+      },
+      {
+        "file": "app/engine/judge.py",
+        "line": 373,
+        "token": "settings",
+        "text": "_apply_consistency_gate(result, agreement, settings)   # L3 하드 게이트"
+      },
+      {
+        "file": "app/engine/llm.py",
+        "line": 31,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings):"
+      },
+      {
+        "file": "app/engine/llm.py",
+        "line": 33,
+        "token": "settings",
+        "text": "self._client = Anthropic(api_key=settings.anthropic_api_key)"
+      },
+      {
+        "file": "app/engine/llm.py",
+        "line": 34,
+        "token": "settings",
+        "text": "self._model = settings.anthropic_model"
+      },
+      {
+        "file": "app/engine/llm.py",
+        "line": 600,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings):"
+      },
+      {
+        "file": "app/engine/llm.py",
+        "line": 603,
+        "token": "settings",
+        "text": "settings.friendli_token, settings.friendli_endpoint_id,"
+      },
+      {
+        "file": "app/engine/llm.py",
+        "line": 604,
+        "token": "settings",
+        "text": "settings.llm_timeout, \"K-EXAONE\", thinking_kwargs=True)"
+      },
+      {
+        "file": "app/engine/llm.py",
+        "line": 614,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, tier: str = \"default\"):"
+      },
+      {
+        "file": "app/engine/llm.py",
+        "line": 615,
+        "token": "settings",
+        "text": "model = settings.openai_model"
+      },
+      {
+        "file": "app/engine/llm.py",
+        "line": 616,
+        "token": "settings",
+        "text": "if tier == \"fast\" and settings.openai_model_fast:"
+      },
+      {
+        "file": "app/engine/llm.py",
+        "line": 617,
+        "token": "settings",
+        "text": "model = settings.openai_model_fast"
+      },
+      {
+        "file": "app/engine/llm.py",
+        "line": 619,
+        "token": "settings",
+        "text": "settings.openai_base_url, settings.openai_api_key,"
+      },
+      {
+        "file": "app/engine/llm.py",
+        "line": 620,
+        "token": "settings",
+        "text": "model, settings.llm_timeout, \"OpenAI\","
+      },
+      {
+        "file": "app/engine/llm.py",
+        "line": 632,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings):"
+      },
+      {
+        "file": "app/engine/llm.py",
+        "line": 634,
+        "token": "settings",
+        "text": "settings.local_base_url, settings.local_token,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

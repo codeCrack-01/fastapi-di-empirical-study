@@ -1,0 +1,331 @@
+{
+  "full_name": "willcassell/scorched",
+  "commit_sha": "70857cdfae80b9f2faffd74318fde9e2905f71b7",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 59,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 59,
+  "coverage": {
+    "files_total": 149,
+    "files_production": 92,
+    "files_test": 57,
+    "pct_production": 0.6174
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 150,
+    "py_loc": 28601,
+    "import_table": {
+      "scorched": 204,
+      "sqlalchemy": 84,
+      "datetime": 59,
+      "decimal": 54,
+      "pytest": 43,
+      "logging": 37,
+      "__future__": 33,
+      "pathlib": 29,
+      "asyncio": 25,
+      "json": 25,
+      "sys": 18,
+      "fastapi": 18,
+      "typing": 17,
+      "time": 17,
+      "alpaca": 17,
+      "common": 15,
+      "unittest": 15,
+      "os": 14,
+      "alembic": 14,
+      "dataclasses": 12,
+      "httpx": 11,
+      "urllib": 9,
+      "numpy": 9,
+      "reportlab": 9,
+      "cron": 9,
+      "re": 8,
+      "contextlib": 7,
+      "yfinance": 6,
+      "pydantic": 6,
+      "pytz": 4,
+      "tempfile": 4,
+      "matplotlib": 4,
+      "anthropic": 4,
+      "pytest_asyncio": 4,
+      "pandas_market_calendars": 3,
+      "subprocess": 3,
+      "requests": 3,
+      "hmac": 3,
+      "argparse": 2,
+      "finnhub": 2,
+      "socket": 1,
+      "io": 1,
+      "shutil": 1,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "mcp": 1,
+      "zoneinfo": 1,
+      "abc": 1,
+      "blocking": 1,
+      "hashlib": 1,
+      "Alpaca": 1,
+      "math": 1,
+      "fredapi": 1,
+      "a": 1,
+      "arch": 1,
+      "pandas": 1,
+      "importlib": 1,
+      "intraday_monitor": 1,
+      "cached": 1,
+      "inspect": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "src/scorched/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/scorched/config.py",
+        "line": 35,
+        "token": "settings",
+        "text": "settings_pin: str = \"\"  # if set, mutation endpoints require this PIN in X-Owner-Pin header"
+      },
+      {
+        "file": "src/scorched/config.py",
+        "line": 40,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "src/scorched/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "src/scorched/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, echo=False)"
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "pin = settings.settings_pin or \"\""
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "if settings.broker_mode == \"alpaca_live\":"
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "if not settings.live_trading_enabled:"
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "if settings.broker_mode == \"alpaca_live\":"
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 66,
+        "token": "settings",
+        "text": "db.add(Portfolio(cash_balance=settings.starting_capital, starting_capital=settings.starting_capital))"
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 68,
+        "token": "settings",
+        "text": "logging.info(\"Initialized portfolio with $%s\", settings.starting_capital)"
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 167,
+        "token": "settings",
+        "text": "mcp.settings.streamable_http_path = \"/\""
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 171,
+        "token": "include_router",
+        "text": "app.include_router(portfolio.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 172,
+        "token": "include_router",
+        "text": "app.include_router(recommendations.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 173,
+        "token": "include_router",
+        "text": "app.include_router(trades.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 174,
+        "token": "include_router",
+        "text": "app.include_router(playbook.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 175,
+        "token": "include_router",
+        "text": "app.include_router(strategy.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 176,
+        "token": "include_router",
+        "text": "app.include_router(guidance.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 177,
+        "token": "include_router",
+        "text": "app.include_router(costs.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 178,
+        "token": "include_router",
+        "text": "app.include_router(market.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 179,
+        "token": "include_router",
+        "text": "app.include_router(broker_status.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 180,
+        "token": "include_router",
+        "text": "app.include_router(system.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 181,
+        "token": "include_router",
+        "text": "app.include_router(onboarding.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 182,
+        "token": "include_router",
+        "text": "app.include_router(intraday.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 183,
+        "token": "include_router",
+        "text": "app.include_router(prefetch.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "src/scorched/main.py",
+        "line": 193,
+        "token": "settings",
+        "text": "async def strategy_settings():"
+      },
+      {
+        "file": "src/scorched/mcp_tools.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "src/scorched/mcp_tools.py",
+        "line": 27,
+        "token": "settings",
+        "text": "if not settings.settings_pin:"
+      },
+      {
+        "file": "src/scorched/mcp_tools.py",
+        "line": 30,
+        "token": "settings",
+        "text": "if not hmac.compare_digest(pin or \"\", settings.settings_pin):"
+      },
+      {
+        "file": "src/scorched/tax.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "src/scorched/tax.py",
+        "line": 17,
+        "token": "settings",
+        "text": "rate = settings.long_term_tax_rate if category == \"long_term\" else settings.short_term_tax_rate"
+      },
+      {
+        "file": "src/scorched/api/broker_status.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "src/scorched/api/broker_status.py",
+        "line": 28,
+        "token": "settings",
+        "text": "\"broker_mode\": settings.broker_mode,"
+      },
+      {
+        "file": "src/scorched/api/deps.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "src/scorched/api/deps.py",
+        "line": 14,
+        "token": "settings",
+        "text": "pin = settings.settings_pin or \"\""
+      },
+      {
+        "file": "src/scorched/api/onboarding.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "src/scorched/api/onboarding.py",
+        "line": 22,
+        "token": "settings",
+        "text": "return not Path(settings.onboarding_completed_path).exists()"
+      },
+      {
+        "file": "src/scorched/api/onboarding.py",
+        "line": 32,
+        "token": "settings",
+        "text": "expected = settings.bootstrap_token"
+      },
+      {
+        "file": "src/scorched/api/onboarding.py",
+        "line": 308,
+        "token": "settings",
+        "text": "Path(settings.onboarding_completed_path).touch(exist_ok=True)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,362 @@
+{
+  "full_name": "soit-ai/soit",
+  "commit_sha": "3a57ae144d4e2302edc3e3473b097d4be886cc52",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 637,
+    "security_total": 0,
+    "annotated_depends_total": 112,
+    "yield_dep_total": 2
+  },
+  "depends_total": 637,
+  "coverage": {
+    "files_total": 788,
+    "files_production": 575,
+    "files_test": 213,
+    "pct_production": 0.7297
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 792,
+    "py_loc": 148010,
+    "import_table": {
+      "app": 2868,
+      "__future__": 314,
+      "typing": 299,
+      "sqlalchemy": 251,
+      "datetime": 144,
+      "pytest": 134,
+      "fastapi": 114,
+      "sqlmodel": 104,
+      "json": 88,
+      "collections": 69,
+      "pathlib": 60,
+      "dataclasses": 57,
+      "asyncio": 54,
+      "logging": 53,
+      "scripts": 45,
+      "pydantic": 40,
+      "re": 32,
+      "argparse": 29,
+      "hashlib": 29,
+      "alembic": 27,
+      "decimal": 27,
+      "opentelemetry": 27,
+      "types": 25,
+      "unittest": 19,
+      "os": 16,
+      "time": 15,
+      "urllib": 13,
+      "httpx": 12,
+      "starlette": 11,
+      "inspect": 11,
+      "uuid": 11,
+      "sys": 10,
+      "contextlib": 9,
+      "abc": 9,
+      "enum": 8,
+      "io": 8,
+      "importlib": 7,
+      "base64": 7,
+      "yaml": 6,
+      "copy": 6,
+      "subprocess": 5,
+      "redis": 5,
+      "secrets": 5,
+      "builtins": 5,
+      "zipfile": 5,
+      "cryptography": 4,
+      "threading": 4,
+      "docling": 4,
+      "ast": 4,
+      "tests": 4,
+      "ag_ui": 3,
+      "apprise": 3,
+      "prometheus_client": 3,
+      "tenacity": 3,
+      "tomllib": 3,
+      "tempfile": 2,
+      "litellm": 2,
+      "openai": 2,
+      "anyio": 2,
+      "functools": 2,
+      "mcp": 2,
+      "math": 2,
+      "socket": 2,
+      "rich": 2,
+      "sentry_sdk": 2,
+      "zoneinfo": 2,
+      "jsonschema": 2,
+      "shutil": 2,
+      "compose_backup": 1,
+      "mimetypes": 1,
+      "numpy": 1,
+      "hvac": 1,
+      "fsspec": 1,
+      "pymilvus": 1,
+      "csv": 1,
+      "RequestContext": 1,
+      "jwt": 1,
+      "hmac": 1,
+      "struct": 1,
+      "contextvars": 1,
+      "packaging": 1,
+      "ipaddress": 1,
+      "referencing": 1,
+      "psutil": 1,
+      "passlib": 1,
+      "pydantic_settings": 1,
+      "random": 1,
+      "statistics": 1,
+      "requests": 1,
+      "concurrent": 1,
+      "one": 1,
+      "fnmatch": 1
+    },
+    "hits": [
+      {
+        "file": "server/alembic/versions/20260718140000_fresh_install_baseline.py",
+        "line": 696,
+        "token": "settings",
+        "text": "sa.Column(\"settings_json\", sa.JSON(), nullable=True),"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "from app.settings.settings import settings as app_settings  # noqa: E402"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 72,
+        "token": "settings",
+        "text": "if (app_settings.environment or \"\").strip().lower() == \"production\":"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 81,
+        "token": "settings",
+        "text": "app_settings.validate_runtime_requirements()"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 115,
+        "token": "settings",
+        "text": "if getattr(app_settings, \"workflow_orphan_reaper_enabled\", False):"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 122,
+        "token": "settings",
+        "text": "interval_seconds=app_settings.workflow_orphan_reaper_interval,"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 128,
+        "token": "settings",
+        "text": "if getattr(app_settings, \"schedule_worker_enabled\", False):"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 135,
+        "token": "settings",
+        "text": "lease_seconds=int(app_settings.schedule_worker_lease_seconds),"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 136,
+        "token": "settings",
+        "text": ").run_loop(poll_interval=float(app_settings.schedule_worker_poll_interval))"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 141,
+        "token": "settings",
+        "text": "if getattr(app_settings, \"account_deletion_sweeper_enabled\", False):"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 148,
+        "token": "settings",
+        "text": "interval_seconds=app_settings.account_deletion_sweeper_interval,"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 154,
+        "token": "settings",
+        "text": "if getattr(app_settings, \"knowledge_ingest_worker_enabled\", False):"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 165,
+        "token": "settings",
+        "text": "if getattr(app_settings, \"outbox_dispatcher_enabled\", False):"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 174,
+        "token": "settings",
+        "text": "batch_limit=max(1, int(app_settings.outbox_dispatcher_batch_limit)),"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 175,
+        "token": "settings",
+        "text": "max_dispatch_attempts=max(1, int(app_settings.outbox_dispatcher_max_attempts)),"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 181,
+        "token": "settings",
+        "text": "if getattr(app_settings, \"response_interaction_worker_enabled\", False):"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 192,
+        "token": "settings",
+        "text": "int(app_settings.response_interaction_worker_concurrency),"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 213,
+        "token": "settings",
+        "text": "app_settings.knowledge_ingest_worker_poll_interval,"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 217,
+        "token": "settings",
+        "text": "max_tasks=app_settings.knowledge_ingest_worker_max_tasks"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 219,
+        "token": "settings",
+        "text": "concurrency=app_settings.knowledge_ingest_worker_concurrency,"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 229,
+        "token": "settings",
+        "text": "float(app_settings.outbox_dispatcher_poll_interval),"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 240,
+        "token": "settings",
+        "text": "float(app_settings.response_interaction_worker_poll_interval),"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 261,
+        "token": "settings",
+        "text": "title=getattr(app_settings, \"PROJECT_NAME\", \"SOIT API\"),"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 263,
+        "token": "settings",
+        "text": "version=app_settings.platform_version,"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 276,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TracingMiddleware)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 278,
+        "token": "add_middleware",
+        "text": "app.add_middleware(ErrorHandlerMiddleware)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 279,
+        "token": "add_middleware",
+        "text": "app.add_middleware(ResponseEnvelopeMiddleware)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 280,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestIdMiddleware)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 283,
+        "token": "settings",
+        "text": "cors_origins = getattr(app_settings, \"CORS_ORIGINS\", [\"*\"])"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 287,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 299,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", None) or log_ctx.get(\"request_id\")"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 300,
+        "token": "request.state",
+        "text": "run_id = getattr(request.state, \"run_id\", None) or log_ctx.get(\"run_id\")"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 396,
+        "token": "include_router",
+        "text": "app.include_router(identity_router, prefix=\"/api/v1\", tags=[\"identity\"])"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 397,
+        "token": "include_router",
+        "text": "app.include_router(workflow_router, prefix=\"/api/v1/workflows\", tags=[\"workflows\"])"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 398,
+        "token": "include_router",
+        "text": "app.include_router(knowledge_router, prefix=\"/api/v1/knowledge\", tags=[\"knowledge\"])"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 399,
+        "token": "include_router",
+        "text": "app.include_router(modelhub_router, prefix=\"/api/v1/modelhub\", tags=[\"modelhub\"])"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 400,
+        "token": "include_router",
+        "text": "app.include_router(plugin_router, prefix=\"/api/v1/plugins\", tags=[\"plugins\"])"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 401,
+        "token": "include_router",
+        "text": "app.include_router(observe_router, prefix=\"/api/v1/observe\", tags=[\"observe\"])"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 402,
+        "token": "include_router",
+        "text": "app.include_router(run_router, prefix=\"/api/v1/runs\", tags=[\"runs\"])"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 403,
+        "token": "include_router",
+        "text": "app.include_router(security_router, prefix=\"/api/v1/security\", tags=[\"security\"])"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

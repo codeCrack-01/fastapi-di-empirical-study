@@ -1,0 +1,326 @@
+{
+  "full_name": "Temp-orgo/AWS-Internship",
+  "commit_sha": "144eb389ad28fe0004a131d78069c12045784116",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 126,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 126,
+  "coverage": {
+    "files_total": 108,
+    "files_production": 85,
+    "files_test": 23,
+    "pct_production": 0.787
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 108,
+    "py_loc": 21508,
+    "import_table": {
+      "app": 191,
+      "sqlalchemy": 58,
+      "fastapi": 38,
+      "typing": 27,
+      "logging": 24,
+      "ai_service": 21,
+      "datetime": 19,
+      "os": 18,
+      "__future__": 16,
+      "alembic": 15,
+      "pathlib": 13,
+      "sys": 10,
+      "pytest": 10,
+      "re": 9,
+      "json": 8,
+      "botocore": 8,
+      "pydantic": 8,
+      "dataclasses": 8,
+      "uuid": 8,
+      "time": 7,
+      "prometheus_client": 6,
+      "opentelemetry": 6,
+      "boto3": 5,
+      "torch": 5,
+      "argparse": 5,
+      "concurrent": 5,
+      "httpx": 4,
+      "hashlib": 3,
+      "collections": 3,
+      "random": 3,
+      "urllib": 3,
+      "unittest": 3,
+      "sagemaker": 3,
+      "asyncio": 2,
+      "enum": 2,
+      "sklearn": 2,
+      "signal": 2,
+      "subprocess": 2,
+      "dotenv": 1,
+      "html": 1,
+      "unicodedata": 1,
+      "sentence_transformers": 1,
+      "math": 1,
+      "statistics": 1,
+      "transformers": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "jose": 1,
+      "passlib": 1,
+      "importlib": 1,
+      "io": 1,
+      "pypdf": 1,
+      "threading": 1,
+      "shutil": 1,
+      "socket": 1,
+      "http": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "database_url = str(get_sqlalchemy_database_url(get_settings().DATABASE_URL))"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "if settings.STORAGE_BACKEND.lower() == \"local\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "Path(settings.LOCAL_UPLOAD_DIR).mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.PROJECT_NAME, debug=settings.APP_DEBUG)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "if settings.STORAGE_BACKEND.lower() == \"local\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "StaticFiles(directory=settings.LOCAL_UPLOAD_DIR),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 106,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 107,
+        "token": "include_router",
+        "text": "app.include_router(applications.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 108,
+        "token": "include_router",
+        "text": "app.include_router(documents.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 109,
+        "token": "include_router",
+        "text": "app.include_router(ai.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 110,
+        "token": "include_router",
+        "text": "app.include_router(dashboard.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 111,
+        "token": "include_router",
+        "text": "app.include_router(candidate.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 112,
+        "token": "include_router",
+        "text": "app.include_router(companies.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 113,
+        "token": "include_router",
+        "text": "app.include_router(jobs.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 114,
+        "token": "include_router",
+        "text": "app.include_router(hr.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 115,
+        "token": "include_router",
+        "text": "app.include_router(processing_jobs.router)"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 105,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 23,
+        "token": "settings",
+        "text": "expires_delta or timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 26,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.SECRET_KEY, algorithm=settings.JWT_ALGORITHM)"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 32,
+        "token": "settings",
+        "text": "return jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.JWT_ALGORITHM])"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 32,
+        "token": "settings",
+        "text": "database_url = get_sqlalchemy_database_url(settings.DATABASE_URL)"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 45,
+        "token": "settings",
+        "text": "\"pool_size\": settings.DB_POOL_SIZE,"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 46,
+        "token": "settings",
+        "text": "\"max_overflow\": settings.DB_MAX_OVERFLOW,"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 47,
+        "token": "settings",
+        "text": "\"pool_timeout\": settings.DB_POOL_TIMEOUT_SECONDS,"
+      },
+      {
+        "file": "backend/app/services/cv_parser_client.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/services/cv_parser_client.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/services/cv_parser_client.py",
+        "line": 45,
+        "token": "settings",
+        "text": "url = f\"{settings.AI_SERVICE_BASE_URL.rstrip('/')}/parse-cv\""
+      },
+      {
+        "file": "backend/app/services/cv_parser_client.py",
+        "line": 47,
+        "token": "settings",
+        "text": "if settings.AI_SERVICE_API_KEY:"
+      },
+      {
+        "file": "backend/app/services/cv_parser_client.py",
+        "line": 48,
+        "token": "settings",
+        "text": "headers[\"X-AI-Service-Key\"] = settings.AI_SERVICE_API_KEY"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

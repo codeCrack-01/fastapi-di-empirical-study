@@ -1,0 +1,332 @@
+{
+  "full_name": "ceraldicontabilita/AppDipendenti",
+  "commit_sha": "be7a3063e0ccb23ca045bdb13ab75f4698c3094a",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 75,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 75,
+  "coverage": {
+    "files_total": 101,
+    "files_production": 100,
+    "files_test": 1,
+    "pct_production": 0.9901
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 101,
+    "py_loc": 40145,
+    "import_table": {
+      "backend": 223,
+      "typing": 78,
+      "logging": 68,
+      "datetime": 68,
+      "fastapi": 53,
+      "re": 40,
+      "os": 34,
+      "uuid": 32,
+      "io": 25,
+      "reportlab": 18,
+      "base64": 16,
+      "fitz": 14,
+      "pdfplumber": 13,
+      "asyncio": 10,
+      "calendar": 9,
+      "openpyxl": 9,
+      "tempfile": 8,
+      "email": 7,
+      "docx": 7,
+      "hashlib": 6,
+      "json": 5,
+      "httpx": 5,
+      "jose": 5,
+      "zipfile": 5,
+      "traceback": 4,
+      "pydantic": 4,
+      "motor": 3,
+      "bcrypt": 3,
+      "imaplib": 3,
+      "unicodedata": 3,
+      "pathlib": 3,
+      "time": 3,
+      "ssl": 3,
+      "smtplib": 3,
+      "pandas": 3,
+      "__future__": 3,
+      "secrets": 2,
+      "asyncpg": 2,
+      "dotenv": 2,
+      "hmac": 2,
+      "shutil": 2,
+      "apscheduler": 2,
+      "unittest": 2,
+      "pymongo": 1,
+      "contextlib": 1,
+      "bson": 1,
+      "enum": 1,
+      "jwt": 1,
+      "math": 1,
+      "decimal": 1,
+      "csv": 1,
+      "PyPDF2": 1,
+      "pytesseract": 1,
+      "PIL": 1,
+      "subprocess": 1,
+      "anthropic": 1,
+      "dataclasses": 1,
+      "xml": 1,
+      "functools": 1,
+      "glob": 1,
+      "sys": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Configurazione AppDipendenti — punto unico (oggetto `settings` + costanti).\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 52,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 55,
+        "token": "settings",
+        "text": "SECRET_KEY = settings.SECRET_KEY"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 56,
+        "token": "settings",
+        "text": "ALGORITHM = settings.ALGORITHM"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 57,
+        "token": "settings",
+        "text": "ACCESS_TOKEN_EXPIRE_MINUTES = settings.ACCESS_TOKEN_EXPIRE_MINUTES"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 58,
+        "token": "settings",
+        "text": "PIN_CODE = settings.PIN_CODE"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 56,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 70,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=\"/api/auth\", tags=[\"Auth\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 71,
+        "token": "include_router",
+        "text": "app.include_router(pin_login.router, prefix=\"/api/auth\", tags=[\"PIN Login\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 78,
+        "token": "include_router",
+        "text": "app.include_router(dipendenti.router, prefix=\"/api/dipendenti\", tags=[\"Dipendenti\"], dependencies=STAFF)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 79,
+        "token": "include_router",
+        "text": "app.include_router(accessi.router, prefix=\"/api/accessi\", tags=[\"Accessi\"])  # già protetto per-endpoint (admin)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 80,
+        "token": "include_router",
+        "text": "app.include_router(buste_paga.router, prefix=\"/api\", tags=[\"Buste Paga\"], dependencies=ADMIN)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 82,
+        "token": "include_router",
+        "text": "app.include_router(employee_contracts.router, prefix=\"/api/contracts\", tags=[\"Contratti\"],"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 84,
+        "token": "include_router",
+        "text": "app.include_router(giustificativi.router, prefix=\"/api/giustificativi\", tags=[\"Giustificativi\"], dependencies=STAFF)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 85,
+        "token": "include_router",
+        "text": "app.include_router(shifts.router, prefix=\"/api/shifts\", tags=[\"Turni\"], dependencies=STAFF)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 86,
+        "token": "include_router",
+        "text": "app.include_router(fascicolo_dipendente.router, prefix=\"/api\", tags=[\"Fascicolo\"], dependencies=STAFF)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 92,
+        "token": "include_router",
+        "text": "app.include_router(timbrature.router, prefix=\"/api/timbrature\", tags=[\"Timbrature\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 93,
+        "token": "include_router",
+        "text": "app.include_router(richieste.router, prefix=\"/api/richieste\", tags=[\"Richieste\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 94,
+        "token": "include_router",
+        "text": "app.include_router(portale_buste.router, prefix=\"/api/portale/buste\", tags=[\"Portale Buste\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 95,
+        "token": "include_router",
+        "text": "app.include_router(portale_documenti.router, prefix=\"/api/portale/documenti\", tags=[\"Portale Documenti\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 96,
+        "token": "include_router",
+        "text": "app.include_router(turni.router, prefix=\"/api/turni\", tags=[\"Turni\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 97,
+        "token": "include_router",
+        "text": "app.include_router(notifiche.router, prefix=\"/api/notifiche\", tags=[\"Notifiche\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 101,
+        "token": "include_router",
+        "text": "app.include_router(dipendenti_cloud.router, prefix=\"/api\", tags=[\"Dipendenti Cloud\"],"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 103,
+        "token": "include_router",
+        "text": "app.include_router(cedolini.router, prefix=\"/api/cedolini\", tags=[\"Cedolini\"], dependencies=ADMIN)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 104,
+        "token": "include_router",
+        "text": "app.include_router(tfr.router, prefix=\"/api/tfr\", tags=[\"TFR\"], dependencies=ADMIN)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 105,
+        "token": "include_router",
+        "text": "app.include_router(attendance.router, prefix=\"/api/attendance\", tags=[\"Presenze\"], dependencies=STAFF)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 106,
+        "token": "include_router",
+        "text": "app.include_router(dimissioni.router, prefix=\"/api/dimissioni\", tags=[\"Dimissioni\"], dependencies=ADMIN)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 109,
+        "token": "include_router",
+        "text": "app.include_router(libro_unico_parser.router, prefix=\"/api/paghe\", tags=[\"Libro Unico\"], dependencies=ADMIN)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 110,
+        "token": "include_router",
+        "text": "app.include_router(f24_parser.router, prefix=\"/api/paghe\", tags=[\"F24 Parser\"], dependencies=ADMIN)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 111,
+        "token": "include_router",
+        "text": "app.include_router(salari_unificati_v2.router, prefix=\"/api/salari-v2\", tags=[\"Salari V2\"], dependencies=ADMIN)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 115,
+        "token": "include_router",
+        "text": "app.include_router(contabilita.router, prefix=\"/api/contabilita\", tags=[\"Contabilità\"], dependencies=ADMIN)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 119,
+        "token": "include_router",
+        "text": "app.include_router(diagnostica.router, prefix=\"/api/diagnostica\", tags=[\"Diagnostica\"], dependencies=ADMIN)"
+      },
+      {
+        "file": "backend/app/routers/pin_login.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from backend.app.config import settings"
+      },
+      {
+        "file": "backend/app/routers/pin_login.py",
+        "line": 77,
+        "token": "settings",
+        "text": "configured = settings.PIN_CODE or \"\""
+      },
+      {
+        "file": "backend/app/routers/pin_login.py",
+        "line": 165,
+        "token": "settings",
+        "text": "settings.SECRET_KEY, algorithm=settings.ALGORITHM,"
+      },
+      {
+        "file": "backend/app/routers/pin_login.py",
+        "line": 173,
+        "token": "settings",
+        "text": "if not settings.PIN_CODE:"
+      },
+      {
+        "file": "backend/app/routers/pin_login.py",
+        "line": 191,
+        "token": "settings",
+        "text": "user = await user_repo.find_by_username(settings.PIN_ADMIN_USERNAME)"
+      },
+      {
+        "file": "backend/app/routers/pin_login.py",
+        "line": 214,
+        "token": "settings",
+        "text": "settings.SECRET_KEY,"
+      },
+      {
+        "file": "backend/app/routers/pin_login.py",
+        "line": 215,
+        "token": "settings",
+        "text": "algorithm=settings.ALGORITHM,"
+      },
+      {
+        "file": "backend/app/routers/pin_login.py",
+        "line": 241,
+        "token": "settings",
+        "text": "\"configured\": bool(settings.PIN_CODE),"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

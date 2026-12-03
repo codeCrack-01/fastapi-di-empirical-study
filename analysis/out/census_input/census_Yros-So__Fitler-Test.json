@@ -1,0 +1,296 @@
+{
+  "full_name": "Yros-So/Fitler-Test",
+  "commit_sha": "c8377002adb9d3e4cf643ddde4f689b8522070ad",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 10,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 10,
+  "coverage": {
+    "files_total": 53,
+    "files_production": 51,
+    "files_test": 2,
+    "pct_production": 0.9623
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 53,
+    "py_loc": 2407,
+    "import_table": {
+      "app": 92,
+      "sqlalchemy": 30,
+      "fastapi": 9,
+      "datetime": 6,
+      "urllib": 6,
+      "bs4": 5,
+      "collections": 4,
+      "pydantic": 4,
+      "decimal": 4,
+      "uuid": 4,
+      "loguru": 3,
+      "json": 3,
+      "alembic": 2,
+      "io": 2,
+      "typing": 2,
+      "curl_cffi": 2,
+      "re": 2,
+      "logging": 1,
+      "contextlib": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "csv": 1,
+      "openpyxl": 1,
+      "enum": 1,
+      "tenacity": 1,
+      "dataclasses": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 16,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 22,
+        "token": "settings",
+        "text": "url=settings.database_url,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "if settings.auto_create_tables:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name, lifespan=lifespan)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "allow_origins=settings.allowed_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/api/routes/__init__.py",
+        "line": 6,
+        "token": "include_router",
+        "text": "api_router.include_router(health.router, tags=[\"health\"])"
+      },
+      {
+        "file": "backend/app/api/routes/__init__.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "api_router.include_router(scrape.router, tags=[\"scraping\"])"
+      },
+      {
+        "file": "backend/app/api/routes/__init__.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "api_router.include_router(products.router, tags=[\"products\"])"
+      },
+      {
+        "file": "backend/app/api/routes/__init__.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "api_router.include_router(size_guides.router, tags=[\"size guides\"])"
+      },
+      {
+        "file": "backend/app/api/routes/__init__.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "api_router.include_router(exports.router, tags=[\"exports\"])"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 20,
+        "token": "settings",
+        "text": "_db_url = _resolve_db_url(settings.database_url)"
+      },
+      {
+        "file": "backend/app/scraper/client.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/scraper/client.py",
+        "line": 21,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings | None = None) -> None:"
+      },
+      {
+        "file": "backend/app/scraper/client.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "self.settings = settings or get_settings()"
+      },
+      {
+        "file": "backend/app/scraper/client.py",
+        "line": 26,
+        "token": "settings",
+        "text": "ShopifyAPIStrategy(self.settings),"
+      },
+      {
+        "file": "backend/app/scraper/client.py",
+        "line": 27,
+        "token": "settings",
+        "text": "JSONStrategy(self.settings),"
+      },
+      {
+        "file": "backend/app/scraper/client.py",
+        "line": 28,
+        "token": "settings",
+        "text": "HTMLStrategy(self.settings),"
+      },
+      {
+        "file": "backend/app/scraper/client.py",
+        "line": 30,
+        "token": "settings",
+        "text": "self.size_guide_strategy = SizeGuideHTMLStrategy(self.settings)"
+      },
+      {
+        "file": "backend/app/scraper/http.py",
+        "line": 39,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/app/scraper/http.py",
+        "line": 40,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "backend/app/scraper/http.py",
+        "line": 49,
+        "token": "settings",
+        "text": "\"User-Agent\": self.settings.user_agent,"
+      },
+      {
+        "file": "backend/app/scraper/http.py",
+        "line": 62,
+        "token": "settings",
+        "text": "if self.settings.proxy_url:"
+      },
+      {
+        "file": "backend/app/scraper/http.py",
+        "line": 67,
+        "token": "settings",
+        "text": "\"http\": self.settings.proxy_url,"
+      },
+      {
+        "file": "backend/app/scraper/http.py",
+        "line": 68,
+        "token": "settings",
+        "text": "\"https\": self.settings.proxy_url,"
+      },
+      {
+        "file": "backend/app/scraper/http.py",
+        "line": 84,
+        "token": "settings",
+        "text": "response = client.get(url, timeout=self.settings.request_timeout_seconds)"
+      },
+      {
+        "file": "backend/app/scraper/strategies/html.py",
+        "line": 23,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, fetcher: HttpFetcher | None = None) -> None:"
+      },
+      {
+        "file": "backend/app/scraper/strategies/html.py",
+        "line": 24,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "backend/app/scraper/strategies/html.py",
+        "line": 25,
+        "token": "settings",
+        "text": "self.fetcher = fetcher or HttpFetcher(settings)"
+      },
+      {
+        "file": "backend/app/scraper/strategies/json.py",
+        "line": 24,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, fetcher: HttpFetcher | None = None) -> None:"
+      },
+      {
+        "file": "backend/app/scraper/strategies/json.py",
+        "line": 25,
+        "token": "settings",
+        "text": "self.settings = settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

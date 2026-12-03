@@ -1,0 +1,328 @@
+{
+  "full_name": "hariprakash0804/Autonomous-Competitive-Intelligence-Agent-Network",
+  "commit_sha": "ae3c2d60a9135165cfb9d22fcdd2b40c6c7c69e2",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 63,
+    "security_total": 0,
+    "annotated_depends_total": 122,
+    "yield_dep_total": 1
+  },
+  "depends_total": 63,
+  "coverage": {
+    "files_total": 51,
+    "files_production": 43,
+    "files_test": 8,
+    "pct_production": 0.8431
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 51,
+    "py_loc": 10426,
+    "import_table": {
+      "app": 157,
+      "sqlalchemy": 50,
+      "typing": 25,
+      "uuid": 23,
+      "datetime": 16,
+      "fastapi": 14,
+      "urllib": 13,
+      "re": 9,
+      "os": 8,
+      "pytest": 7,
+      "json": 6,
+      "alembic": 5,
+      "pydantic": 5,
+      "time": 5,
+      "pathlib": 4,
+      "pypdf": 3,
+      "io": 3,
+      "concurrent": 3,
+      "hashlib": 3,
+      "httpx": 3,
+      "threading": 2,
+      "traceback": 2,
+      "gc": 2,
+      "docx": 2,
+      "csv": 2,
+      "difflib": 2,
+      "email": 2,
+      "gzip": 2,
+      "faiss": 2,
+      "logging": 1,
+      "pydantic_settings": 1,
+      "mcp": 1,
+      "jose": 1,
+      "passlib": 1,
+      "secrets": 1,
+      "enum": 1,
+      "sys": 1,
+      "pdfplumber": 1,
+      "fitz": 1,
+      "pandas": 1,
+      "openpyxl": 1,
+      "pptx": 1,
+      "openai": 1,
+      "smtplib": 1,
+      "fpdf": 1,
+      "random": 1,
+      "bs4": 1,
+      "ipaddress": 1,
+      "raw": 1,
+      "playwright": 1,
+      "asyncio": 1,
+      "collections": 1,
+      "vaderSentiment": 1,
+      "numpy": 1,
+      "sentence_transformers": 1,
+      "langgraph": 1,
+      "langsmith": 1,
+      "sqlite3": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 21,
+        "token": "settings",
+        "text": "# Set sqlalchemy.url from our settings (overrides alembic.ini)"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 22,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.DATABASE_URL)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 56,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "engine = create_engine(settings.DATABASE_URL, echo=False)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 110,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 134,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 135,
+        "token": "include_router",
+        "text": "app.include_router(competitors.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 136,
+        "token": "include_router",
+        "text": "app.include_router(snapshots.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 137,
+        "token": "include_router",
+        "text": "app.include_router(reports.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 138,
+        "token": "include_router",
+        "text": "app.include_router(chat.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 139,
+        "token": "include_router",
+        "text": "app.include_router(pipeline.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 140,
+        "token": "include_router",
+        "text": "app.include_router(upload.router)"
+      },
+      {
+        "file": "backend/app/dependencies/auth.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/dependencies/auth.py",
+        "line": 29,
+        "token": "settings",
+        "text": "expire = datetime.now(timezone.utc) + timedelta(minutes=settings.JWT_EXPIRY_MINUTES)"
+      },
+      {
+        "file": "backend/app/dependencies/auth.py",
+        "line": 31,
+        "token": "settings",
+        "text": "return jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.JWT_ALGORITHM)"
+      },
+      {
+        "file": "backend/app/dependencies/auth.py",
+        "line": 45,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.JWT_ALGORITHM])"
+      },
+      {
+        "file": "backend/app/dependencies/auth.py",
+        "line": 77,
+        "token": "settings",
+        "text": "configured_key = (settings.INTERNAL_API_KEY or os.getenv(\"INTERNAL_API_KEY\") or \"\").strip()"
+      },
+      {
+        "file": "backend/app/dependencies/auth.py",
+        "line": 102,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.JWT_ALGORITHM])"
+      },
+      {
+        "file": "backend/app/routers/auth.py",
+        "line": 119,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/routers/auth.py",
+        "line": 120,
+        "token": "settings",
+        "text": "if settings.LLM_API_KEY:"
+      },
+      {
+        "file": "backend/app/routers/auth.py",
+        "line": 126,
+        "token": "settings",
+        "text": "summary, _ = call_openrouter(prompt, settings.LLM_API_KEY)"
+      },
+      {
+        "file": "backend/app/routers/auth.py",
+        "line": 192,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/routers/auth.py",
+        "line": 193,
+        "token": "settings",
+        "text": "if settings.LLM_API_KEY:"
+      },
+      {
+        "file": "backend/app/routers/auth.py",
+        "line": 199,
+        "token": "settings",
+        "text": "summary, _ = call_openrouter(prompt, settings.LLM_API_KEY)"
+      },
+      {
+        "file": "backend/app/routers/competitors.py",
+        "line": 284,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/routers/competitors.py",
+        "line": 285,
+        "token": "settings",
+        "text": "if settings.LLM_API_KEY:"
+      },
+      {
+        "file": "backend/app/routers/competitors.py",
+        "line": 291,
+        "token": "settings",
+        "text": "summary, _ = call_openrouter(prompt, settings.LLM_API_KEY)"
+      },
+      {
+        "file": "backend/app/routers/pipeline.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/routers/pipeline.py",
+        "line": 106,
+        "token": "settings",
+        "text": "timeout_limit = float(getattr(settings, \"PIPELINE_TIMEOUT_SECONDS\", 600.0))"
+      },
+      {
+        "file": "backend/app/routers/pipeline.py",
+        "line": 195,
+        "token": "settings",
+        "text": "or getattr(settings, \"SLACK_WEBHOOK_URL\", None)"
+      },
+      {
+        "file": "backend/app/routers/pipeline.py",
+        "line": 196,
+        "token": "settings",
+        "text": "or getattr(settings, \"WEBHOOK_URL\", None)"
+      },
+      {
+        "file": "backend/app/routers/reports.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/routers/reports.py",
+        "line": 173,
+        "token": "settings",
+        "text": "if settings.BACKEND_URL and \"localhost\" not in settings.BACKEND_URL and \"127.0.0.1\" not in settings.BACKEND_URL:"
+      },
+      {
+        "file": "backend/app/routers/reports.py",
+        "line": 174,
+        "token": "settings",
+        "text": "return settings.BACKEND_URL.strip().rstrip(\"/\")"
+      },
+      {
+        "file": "backend/app/routers/reports.py",
+        "line": 176,
+        "token": "settings",
+        "text": "return (os.getenv(\"BACKEND_URL\") or settings.BACKEND_URL or \"http://localhost:8000\").strip().rstrip(\"/\")"
+      },
+      {
+        "file": "backend/app/routers/reports.py",
+        "line": 201,
+        "token": "settings",
+        "text": "or getattr(settings, \"SLACK_WEBHOOK_URL\", None)"
+      },
+      {
+        "file": "backend/app/routers/reports.py",
+        "line": 202,
+        "token": "settings",
+        "text": "or getattr(settings, \"WEBHOOK_URL\", None)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

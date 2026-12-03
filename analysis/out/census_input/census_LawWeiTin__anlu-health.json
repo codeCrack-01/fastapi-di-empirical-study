@@ -1,0 +1,329 @@
+{
+  "full_name": "LawWeiTin/anlu-health",
+  "commit_sha": "3c36a60bfb3d921ba00ed982ba11c63f2fcf9d8e",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 19,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 19,
+  "coverage": {
+    "files_total": 58,
+    "files_production": 37,
+    "files_test": 21,
+    "pct_production": 0.6379
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 58,
+    "py_loc": 8329,
+    "import_table": {
+      "app": 80,
+      "pathlib": 27,
+      "sqlalchemy": 20,
+      "json": 19,
+      "__future__": 15,
+      "datetime": 13,
+      "re": 10,
+      "typing": 10,
+      "hashlib": 10,
+      "fastapi": 9,
+      "training": 9,
+      "collections": 8,
+      "yaml": 8,
+      "argparse": 7,
+      "sys": 6,
+      "dataclasses": 5,
+      "functools": 5,
+      "time": 5,
+      "logging": 4,
+      "alembic": 4,
+      "subprocess": 4,
+      "os": 4,
+      "pytest": 4,
+      "secrets": 3,
+      "pydantic": 3,
+      "math": 3,
+      "httpx": 3,
+      "starlette": 3,
+      "shutil": 3,
+      "huggingface_hub": 3,
+      "kaggle_secrets": 3,
+      "abc": 2,
+      "prometheus_client": 2,
+      "uuid": 2,
+      "html": 2,
+      "argon2": 2,
+      "tempfile": 2,
+      "tests": 2,
+      "base64": 2,
+      "torch": 2,
+      "transformers": 2,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "pgvector": 1,
+      "threading": 1,
+      "redis": 1,
+      "enum": 1,
+      "cryptography": 1,
+      "scripts": 1,
+      "inspect": 1,
+      "difflib": 1,
+      "runpy": 1,
+      "random": 1,
+      "it": 1,
+      "requests": 1,
+      "datasets": 1,
+      "peft": 1,
+      "defusedxml": 1,
+      "unicodedata": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().sqlalchemy_url)"
+      },
+      {
+        "file": "app/api.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "app/api.py",
+        "line": 51,
+        "token": "settings",
+        "text": "def _user_out(user: User, settings: Settings) -> UserOut:"
+      },
+      {
+        "file": "app/api.py",
+        "line": 52,
+        "token": "settings",
+        "text": "return UserOut(id=user.id, email=user.email, history_enabled=settings.save_chat_history)"
+      },
+      {
+        "file": "app/api.py",
+        "line": 61,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "app/api.py",
+        "line": 64,
+        "token": "settings",
+        "text": "if not settings.allow_registration:"
+      },
+      {
+        "file": "app/api.py",
+        "line": 67,
+        "token": "settings",
+        "text": "raw_token, auth_session = create_session(db, user, settings)"
+      },
+      {
+        "file": "app/api.py",
+        "line": 68,
+        "token": "settings",
+        "text": "set_session_cookies(response, raw_token, auth_session, settings)"
+      },
+      {
+        "file": "app/api.py",
+        "line": 69,
+        "token": "settings",
+        "text": "return _user_out(user, settings)"
+      },
+      {
+        "file": "app/api.py",
+        "line": 78,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "app/api.py",
+        "line": 84,
+        "token": "settings",
+        "text": "raw_token, auth_session = create_session(db, user, settings)"
+      },
+      {
+        "file": "app/api.py",
+        "line": 85,
+        "token": "settings",
+        "text": "set_session_cookies(response, raw_token, auth_session, settings)"
+      },
+      {
+        "file": "app/api.py",
+        "line": 86,
+        "token": "settings",
+        "text": "return _user_out(user, settings)"
+      },
+      {
+        "file": "app/api.py",
+        "line": 94,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "app/api.py",
+        "line": 97,
+        "token": "settings",
+        "text": "clear_session_cookies(response, settings)"
+      },
+      {
+        "file": "app/api.py",
+        "line": 105,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "app/api.py",
+        "line": 107,
+        "token": "settings",
+        "text": "return _user_out(context.user, settings)"
+      },
+      {
+        "file": "app/api.py",
+        "line": 116,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "app/api.py",
+        "line": 120,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "app/api.py",
+        "line": 149,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "app/api.py",
+        "line": 155,
+        "token": "settings",
+        "text": "clear_session_cookies(response, settings)"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 50,
+        "token": "settings",
+        "text": "def create_session(db: Session, user: User, settings: Settings) -> tuple[str, AuthSession]:"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 56,
+        "token": "settings",
+        "text": "expires_at=utcnow() + timedelta(days=settings.session_days),"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 65,
+        "token": "settings",
+        "text": "response: Response, raw_token: str, auth_session: AuthSession, settings: Settings"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 67,
+        "token": "settings",
+        "text": "max_age = settings.session_days * 24 * 60 * 60"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 73,
+        "token": "settings",
+        "text": "secure=settings.cookie_secure,"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 82,
+        "token": "settings",
+        "text": "secure=settings.cookie_secure,"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 88,
+        "token": "settings",
+        "text": "def clear_session_cookies(response: Response, settings: Settings) -> None:"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 90,
+        "token": "settings",
+        "text": "SESSION_COOKIE, path=\"/\", secure=settings.cookie_secure, samesite=\"strict\""
+      },
+      {
+        "file": "app/auth.py",
+        "line": 92,
+        "token": "settings",
+        "text": "response.delete_cookie(CSRF_COOKIE, path=\"/\", secure=settings.cookie_secure, samesite=\"strict\")"
+      },
+      {
+        "file": "app/chat.py",
+        "line": 154,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "app/chat.py",
+        "line": 158,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "app/chat.py",
+        "line": 180,
+        "token": "settings",
+        "text": "if self.settings.model_provider == \"openai_compatible\":"
+      },
+      {
+        "file": "app/chat.py",
+        "line": 206,
+        "token": "settings",
+        "text": "self.settings.emergency_number,"
+      },
+      {
+        "file": "app/chat.py",
+        "line": 207,
+        "token": "settings",
+        "text": "self.settings.emergency_region,"
+      },
+      {
+        "file": "app/chat.py",
+        "line": 318,
+        "token": "settings",
+        "text": "if not self.settings.save_chat_history or not self.settings.data_encryption_key:"
+      },
+      {
+        "file": "app/chat.py",
+        "line": 332,
+        "token": "settings",
+        "text": "cipher = Cipher(self.settings.data_encryption_key)"
+      },
+      {
+        "file": "app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 75,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,329 @@
+{
+  "full_name": "trottomv/argus-sbomguard",
+  "commit_sha": "77eb4c5b56f38cfc6398e3fa819db4c0d6ce563f",
+  "catalog_baseline": "C1; C2; C4",
+  "aggregate": {
+    "depends_total": 43,
+    "security_total": 1,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 43,
+  "coverage": {
+    "files_total": 108,
+    "files_production": 65,
+    "files_test": 43,
+    "pct_production": 0.6019
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 108,
+    "py_loc": 17223,
+    "import_table": {
+      "models": 149,
+      "sqlalchemy": 102,
+      "services": 66,
+      "uuid": 36,
+      "pytest": 34,
+      "datetime": 32,
+      "fastapi": 32,
+      "config": 30,
+      "api": 24,
+      "database": 23,
+      "json": 18,
+      "starlette": 15,
+      "middleware": 15,
+      "logging": 12,
+      "opentelemetry": 12,
+      "unittest": 12,
+      "asyncio": 9,
+      "main": 9,
+      "pathlib": 8,
+      "typing": 7,
+      "templating": 7,
+      "sbom_pb2": 7,
+      "httpx": 7,
+      "tests": 7,
+      "alembic": 6,
+      "mcp": 6,
+      "pydantic": 5,
+      "re": 5,
+      "os": 3,
+      "sys": 3,
+      "logging_config": 3,
+      "dataclasses": 3,
+      "hashlib": 3,
+      "grpc": 3,
+      "sbom_pb2_grpc": 3,
+      "celery_app": 3,
+      "celery": 2,
+      "zoneinfo": 2,
+      "contextlib": 2,
+      "the": 2,
+      "itsdangerous": 2,
+      "collections": 2,
+      "enum": 2,
+      "pytest_asyncio": 2,
+      "pydantic_settings": 1,
+      "time": 1,
+      "__future__": 1,
+      "traceback": 1,
+      "hmac": 1,
+      "secrets": 1,
+      "string": 1,
+      "aiosmtplib": 1,
+      "smtplib": 1,
+      "ssl": 1,
+      "email": 1,
+      "tempfile": 1,
+      "importlib": 1,
+      "io": 1,
+      "argparse": 1
+    },
+    "hits": [
+      {
+        "file": "app/celery_app.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "app/celery_app.py",
+        "line": 9,
+        "token": "settings",
+        "text": "broker=settings.celery_broker_url,"
+      },
+      {
+        "file": "app/celery_app.py",
+        "line": 10,
+        "token": "settings",
+        "text": "backend=settings.celery_result_backend,"
+      },
+      {
+        "file": "app/celery_app.py",
+        "line": 33,
+        "token": "settings",
+        "text": "\"schedule\": settings.vuln_rescan_interval_seconds,  # every 12h by default"
+      },
+      {
+        "file": "app/celery_app.py",
+        "line": 37,
+        "token": "settings",
+        "text": "\"schedule\": settings.alerts_check_interval_seconds,  # every 1h by default"
+      },
+      {
+        "file": "app/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, NoDecode"
+      },
+      {
+        "file": "app/config.py",
+        "line": 115,
+        "token": "settings",
+        "text": "# NoDecode keeps the raw string for the before-validator: pydantic-settings"
+      },
+      {
+        "file": "app/config.py",
+        "line": 267,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/database.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 5,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, echo=False, pool_pre_ping=True)"
+      },
+      {
+        "file": "app/entrypoint.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "app/entrypoint.py",
+        "line": 48,
+        "token": "settings",
+        "text": "setup_logging(settings.log_level, settings.log_format)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "setup_logging(settings.log_level, settings.log_format)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "if settings.mcp_enabled:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 57,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 58,
+        "token": "add_middleware",
+        "text": "app.add_middleware(AuthMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 59,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_hosts)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 100,
+        "token": "include_router",
+        "text": "app.include_router(healthchecks.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 101,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 102,
+        "token": "include_router",
+        "text": "app.include_router(projects.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 103,
+        "token": "include_router",
+        "text": "app.include_router(sboms.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 104,
+        "token": "include_router",
+        "text": "app.include_router(services.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 105,
+        "token": "include_router",
+        "text": "app.include_router(vulnerabilities.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 106,
+        "token": "include_router",
+        "text": "app.include_router(alerts.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 111,
+        "token": "include_router",
+        "text": "app.include_router(mcp_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 112,
+        "token": "include_router",
+        "text": "app.include_router(pages.dashboard.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 113,
+        "token": "include_router",
+        "text": "app.include_router(pages.projects.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 114,
+        "token": "include_router",
+        "text": "app.include_router(pages.vulnerabilities.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 115,
+        "token": "include_router",
+        "text": "app.include_router(pages.sboms.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 116,
+        "token": "include_router",
+        "text": "app.include_router(pages.settings.router)"
+      },
+      {
+        "file": "app/templating.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "app/templating.py",
+        "line": 8,
+        "token": "settings",
+        "text": "_DISPLAY_TZ = ZoneInfo(settings.display_timezone)"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 45,
+        "token": "settings",
+        "text": "if settings.show_login_code_in_response:"
+      },
+      {
+        "file": "app/api/healthchecks.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "app/api/healthchecks.py",
+        "line": 17,
+        "token": "settings",
+        "text": "\"version\": settings.app_version,"
+      },
+      {
+        "file": "app/api/healthchecks.py",
+        "line": 18,
+        "token": "settings",
+        "text": "\"git_sha\": settings.build_git_sha,"
+      },
+      {
+        "file": "app/api/healthchecks.py",
+        "line": 19,
+        "token": "settings",
+        "text": "\"build_date\": settings.build_date,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

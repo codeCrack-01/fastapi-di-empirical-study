@@ -1,0 +1,339 @@
+{
+  "full_name": "Kirito161718/Obsidian-Learning-Agent",
+  "commit_sha": "020d428dc399b52bae5fbf0c54dca7c73ce0e083",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 110,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 110,
+  "coverage": {
+    "files_total": 214,
+    "files_production": 168,
+    "files_test": 46,
+    "pct_production": 0.785
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 214,
+    "py_loc": 32403,
+    "import_table": {
+      "app": 718,
+      "sqlalchemy": 110,
+      "__future__": 73,
+      "typing": 61,
+      "pathlib": 49,
+      "datetime": 41,
+      "fastapi": 32,
+      "json": 27,
+      "pydantic": 25,
+      "dataclasses": 25,
+      "logging": 23,
+      "collections": 21,
+      "pytest": 21,
+      "hashlib": 16,
+      "uuid": 15,
+      "re": 15,
+      "os": 12,
+      "time": 12,
+      "alembic": 11,
+      "threading": 11,
+      "mcp": 10,
+      "langgraph": 9,
+      "shutil": 9,
+      "types": 9,
+      "asyncio": 8,
+      "sys": 8,
+      "functools": 7,
+      "yaml": 7,
+      "contextlib": 6,
+      "math": 5,
+      "tempfile": 5,
+      "enum": 5,
+      "langsmith": 4,
+      "statistics": 4,
+      "argparse": 4,
+      "torch": 4,
+      "qdrant_client": 4,
+      "inspect": 3,
+      "urllib": 3,
+      "tests": 3,
+      "difflib": 2,
+      "http": 2,
+      "socket": 2,
+      "gzip": 2,
+      "sentence_transformers": 2,
+      "pydantic_settings": 1,
+      "langchain_core": 1,
+      "httpx": 1,
+      "jsonschema": 1,
+      "anyio": 1,
+      "contextvars": 1,
+      "stat": 1,
+      "ssl": 1,
+      "bs4": 1,
+      "pypdfium2": 1,
+      "ipaddress": 1,
+      "optree": 1,
+      "torchvision": 1,
+      "csv": 1,
+      "random": 1,
+      "itertools": 1,
+      "copy": 1,
+      "numpy": 1,
+      "openai": 1,
+      "docling": 1,
+      "FlagEmbedding": 1,
+      "gc": 1,
+      "subprocess": 1,
+      "scripts": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 16,
+        "token": "settings",
+        "text": "database_url = settings.database_url"
+      },
+      {
+        "file": "app/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "settings.upload_dir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "if settings.app_env != \"test\":"
+      },
+      {
+        "file": "app/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "if settings.database_required_on_startup:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 43,
+        "token": "app.state",
+        "text": "app.state.mcp_manager = MCPClientManager.from_settings(settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 44,
+        "token": "app.state",
+        "text": "app.state.observability = get_observability()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "settings.rag_model_prewarm_enabled"
+      },
+      {
+        "file": "app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "and settings.rag_model_prewarm_on_startup"
+      },
+      {
+        "file": "app/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "await asyncio.to_thread(prewarm_rag_models, settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 53,
+        "token": "app.state",
+        "text": "await app.state.mcp_manager.close_all()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 55,
+        "token": "app.state",
+        "text": "app.state.observability.flush,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "settings.langsmith_flush_timeout_seconds,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 63,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name, lifespan=lifespan)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "app.mount(\"/static\", StaticFiles(directory=settings.static_dir), name=\"static\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 112,
+        "token": "include_router",
+        "text": "app.include_router(documents.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 113,
+        "token": "include_router",
+        "text": "app.include_router(home.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 114,
+        "token": "include_router",
+        "text": "app.include_router(rag.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 115,
+        "token": "include_router",
+        "text": "app.include_router(qa.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 116,
+        "token": "include_router",
+        "text": "app.include_router(goals.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 117,
+        "token": "include_router",
+        "text": "app.include_router(learning_status.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 118,
+        "token": "include_router",
+        "text": "app.include_router(obsidian.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 119,
+        "token": "include_router",
+        "text": "app.include_router(official_sources.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 120,
+        "token": "include_router",
+        "text": "app.include_router(learning.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 121,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 122,
+        "token": "include_router",
+        "text": "app.include_router(agent.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 123,
+        "token": "include_router",
+        "text": "app.include_router(rag_evaluation.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 124,
+        "token": "include_router",
+        "text": "app.include_router(mcp.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 125,
+        "token": "include_router",
+        "text": "app.include_router(system.router)"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 326,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 327,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 328,
+        "token": "settings",
+        "text": "if settings.langsmith_safe_mode:"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 329,
+        "token": "settings",
+        "text": "# Apply the SDK's first privacy layer as soon as settings are loaded."
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 334,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

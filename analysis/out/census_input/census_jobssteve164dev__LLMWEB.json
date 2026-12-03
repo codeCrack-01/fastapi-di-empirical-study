@@ -1,0 +1,195 @@
+{
+  "full_name": "jobssteve164dev/LLMWEB",
+  "commit_sha": "892628381343b08ff4a085a24f50956d9f279430",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 2,
+    "security_total": 0,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 1
+  },
+  "depends_total": 2,
+  "coverage": {
+    "files_total": 15,
+    "files_production": 12,
+    "files_test": 3,
+    "pct_production": 0.8
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 15,
+    "py_loc": 3078,
+    "import_table": {
+      "sqlalchemy": 10,
+      "pathlib": 7,
+      "llmweb_control": 7,
+      "argparse": 5,
+      "json": 5,
+      "fastapi": 4,
+      "torch": 3,
+      "datetime": 3,
+      "hashlib": 3,
+      "typing": 3,
+      "peft": 2,
+      "transformers": 2,
+      "dataclasses": 2,
+      "datasets": 2,
+      "base64": 2,
+      "math": 1,
+      "random": 1,
+      "shutil": 1,
+      "model": 1,
+      "time": 1,
+      "modelscope": 1,
+      "urllib": 1,
+      "boto3": 1,
+      "collections": 1,
+      "contextlib": 1,
+      "secrets": 1,
+      "shlex": 1,
+      "uuid": 1,
+      "pydantic": 1,
+      "binascii": 1,
+      "hmac": 1,
+      "functools": 1,
+      "pydantic_settings": 1
+    },
+    "hits": [
+      {
+        "file": "services/control-plane/src/llmweb_control/database.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from .settings import get_settings"
+      },
+      {
+        "file": "services/control-plane/src/llmweb_control/database.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/control-plane/src/llmweb_control/database.py",
+        "line": 24,
+        "token": "settings",
+        "text": "database_url = normalize_database_url(settings.database_url)"
+      },
+      {
+        "file": "services/control-plane/src/llmweb_control/main.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "from .settings import get_settings"
+      },
+      {
+        "file": "services/control-plane/src/llmweb_control/main.py",
+        "line": 150,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/control-plane/src/llmweb_control/main.py",
+        "line": 151,
+        "token": "settings",
+        "text": "online = runner.last_seen_at is not None and utc_now() - runner.last_seen_at.replace(tzinfo=runner.last_seen_at.tzinfo or timezone.utc) < timedelta(seconds=sett"
+      },
+      {
+        "file": "services/control-plane/src/llmweb_control/main.py",
+        "line": 525,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/control-plane/src/llmweb_control/main.py",
+        "line": 531,
+        "token": "settings",
+        "text": "expires_at=utc_now() + timedelta(minutes=settings.pairing_ttl_minutes),"
+      },
+      {
+        "file": "services/control-plane/src/llmweb_control/main.py",
+        "line": 539,
+        "token": "settings",
+        "text": "f\"curl -fsSL {shlex.quote(settings.runner_installer_url)} | \""
+      },
+      {
+        "file": "services/control-plane/src/llmweb_control/main.py",
+        "line": 540,
+        "token": "settings",
+        "text": "f\"sudo bash -s -- --url {shlex.quote(settings.public_url)} --code {shlex.quote(code)} \""
+      },
+      {
+        "file": "services/control-plane/src/llmweb_control/main.py",
+        "line": 541,
+        "token": "settings",
+        "text": "f\"--source-ref {shlex.quote(settings.runner_source_ref)}\""
+      },
+      {
+        "file": "services/control-plane/src/llmweb_control/security.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from .settings import get_settings"
+      },
+      {
+        "file": "services/control-plane/src/llmweb_control/security.py",
+        "line": 47,
+        "token": "get_settings",
+        "text": "expected = f\"Bearer {get_settings().web_token}\""
+      },
+      {
+        "file": "services/control-plane/src/llmweb_control/security.py",
+        "line": 62,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/control-plane/src/llmweb_control/security.py",
+        "line": 63,
+        "token": "settings",
+        "text": "if settings.legacy_owner_email and hmac.compare_digest(email, settings.legacy_owner_email.strip().lower()):"
+      },
+      {
+        "file": "services/control-plane/src/llmweb_control/security.py",
+        "line": 88,
+        "token": "get_settings",
+        "text": "expected = f\"Bearer {get_settings().web_token}\""
+      },
+      {
+        "file": "services/control-plane/src/llmweb_control/settings.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "services/control-plane/src/llmweb_control/settings.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "services/control-plane/tests/test_workflow.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from llmweb_control.settings import get_settings"
+      },
+      {
+        "file": "services/control-plane/tests/test_workflow.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "\"Authorization\": f\"Bearer {get_settings().web_token}\","
+      },
+      {
+        "file": "services/control-plane/tests/test_workflow.py",
+        "line": 82,
+        "token": "get_settings",
+        "text": "assert f\"--url {get_settings().public_url} --code {pairing['code']}\" in pairing[\"command\"]"
+      },
+      {
+        "file": "services/control-plane/tests/test_workflow.py",
+        "line": 635,
+        "token": "settings",
+        "text": "def test_free_plan_allows_one_project_and_blocks_api_settings() -> None:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 22
+}

@@ -1,0 +1,314 @@
+{
+  "full_name": "mithils3/SainaRanesk",
+  "commit_sha": "acd9f8f6be02f89a04ef76e06aaef3b27955b5c9",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 47,
+    "files_production": 40,
+    "files_test": 7,
+    "pct_production": 0.8511
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 47,
+    "py_loc": 2777,
+    "import_table": {
+      "__future__": 38,
+      "radioscribe": 28,
+      "pathlib": 13,
+      "torch": 11,
+      "numpy": 8,
+      "asyncio": 6,
+      "fastapi": 6,
+      "dataclasses": 5,
+      "collections": 5,
+      "typing": 4,
+      "json": 4,
+      "sys": 3,
+      "time": 3,
+      "qwen_asr": 2,
+      "pydantic": 2,
+      "df": 2,
+      "soundfile": 2,
+      "silero_vad": 2,
+      "zipfile": 2,
+      "pytest": 2,
+      "modelscope": 1,
+      "huggingface_hub": 1,
+      "typer": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "yaml": 1,
+      "logging": 1,
+      "structlog": 1,
+      "concurrent": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "aiofiles": 1,
+      "torchaudio": 1,
+      "av": 1,
+      "pyannote": 1,
+      "tempfile": 1,
+      "nemo": 1,
+      "enum": 1,
+      "shutil": 1,
+      "sqlite3": 1,
+      "threading": 1,
+      "uuid": 1,
+      "re": 1,
+      "httpx": 1
+    },
+    "hits": [
+      {
+        "file": "scripts/check_vram.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from radioscribe.config import get_settings"
+      },
+      {
+        "file": "scripts/check_vram.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "scripts/check_vram.py",
+        "line": 16,
+        "token": "settings",
+        "text": "fg = free_gb(settings.device)"
+      },
+      {
+        "file": "scripts/check_vram.py",
+        "line": 20,
+        "token": "settings",
+        "text": "print(f\"Device {settings.device}: {fg:.2f} GiB free (floor {settings.vram_floor_gb} GiB)\")"
+      },
+      {
+        "file": "scripts/check_vram.py",
+        "line": 22,
+        "token": "settings",
+        "text": "assert_floor(settings)"
+      },
+      {
+        "file": "scripts/preload_models.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from radioscribe.config import get_settings"
+      },
+      {
+        "file": "scripts/preload_models.py",
+        "line": 17,
+        "token": "settings",
+        "text": "def _download(repo_id: str, settings) -> None:"
+      },
+      {
+        "file": "scripts/preload_models.py",
+        "line": 19,
+        "token": "settings",
+        "text": "log.info(\"downloading\", repo=repo_id, source=settings.model_source)"
+      },
+      {
+        "file": "scripts/preload_models.py",
+        "line": 20,
+        "token": "settings",
+        "text": "if settings.model_source == \"modelscope\":"
+      },
+      {
+        "file": "scripts/preload_models.py",
+        "line": 23,
+        "token": "settings",
+        "text": "snapshot_download(repo_id, cache_dir=str(settings.modelscope_cache))"
+      },
+      {
+        "file": "scripts/preload_models.py",
+        "line": 27,
+        "token": "settings",
+        "text": "snapshot_download(repo_id, token=settings.hf_token)"
+      },
+      {
+        "file": "scripts/preload_models.py",
+        "line": 31,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "scripts/preload_models.py",
+        "line": 32,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level, settings.log_json)"
+      },
+      {
+        "file": "scripts/preload_models.py",
+        "line": 36,
+        "token": "settings",
+        "text": "_download(settings.asr_model_id, settings)"
+      },
+      {
+        "file": "scripts/preload_models.py",
+        "line": 37,
+        "token": "settings",
+        "text": "if settings.enable_word_timestamps:"
+      },
+      {
+        "file": "scripts/preload_models.py",
+        "line": 38,
+        "token": "settings",
+        "text": "_download(settings.aligner_model_id, settings)"
+      },
+      {
+        "file": "src/radioscribe/cli.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "src/radioscribe/cli.py",
+        "line": 48,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/radioscribe/cli.py",
+        "line": 49,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level, settings.log_json)"
+      },
+      {
+        "file": "src/radioscribe/cli.py",
+        "line": 62,
+        "token": "settings",
+        "text": ").resolved(settings)"
+      },
+      {
+        "file": "src/radioscribe/cli.py",
+        "line": 64,
+        "token": "settings",
+        "text": "typer.secho(f\"Loading models… (device={settings.device})\", fg=typer.colors.CYAN)"
+      },
+      {
+        "file": "src/radioscribe/cli.py",
+        "line": 65,
+        "token": "settings",
+        "text": "pipeline = Pipeline.build(settings)"
+      },
+      {
+        "file": "src/radioscribe/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "All settings are read from environment variables (prefix ``RS_``) or a ``.env``"
+      },
+      {
+        "file": "src/radioscribe/config.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/radioscribe/config.py",
+        "line": 105,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/radioscribe/config.py",
+        "line": 106,
+        "token": "settings",
+        "text": "\"\"\"Return the process-wide cached settings instance.\"\"\""
+      },
+      {
+        "file": "src/radioscribe/pipeline.py",
+        "line": 37,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "src/radioscribe/pipeline.py",
+        "line": 43,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "src/radioscribe/pipeline.py",
+        "line": 51,
+        "token": "settings",
+        "text": "def build(cls, settings: Settings) -> Pipeline:"
+      },
+      {
+        "file": "src/radioscribe/pipeline.py",
+        "line": 53,
+        "token": "settings",
+        "text": "glossary = Glossary.load(settings.glossary_path)"
+      },
+      {
+        "file": "src/radioscribe/pipeline.py",
+        "line": 55,
+        "token": "settings",
+        "text": "asr = Qwen3ASREngine(settings)"
+      },
+      {
+        "file": "src/radioscribe/pipeline.py",
+        "line": 56,
+        "token": "settings",
+        "text": "translator = VLLMTranslator(settings, glossary_addendum=glossary.system_prompt_addendum())"
+      },
+      {
+        "file": "src/radioscribe/pipeline.py",
+        "line": 57,
+        "token": "settings",
+        "text": "return cls(settings, asr, vad, translator, glossary)"
+      },
+      {
+        "file": "src/radioscribe/pipeline.py",
+        "line": 165,
+        "token": "settings",
+        "text": "aligner = Qwen3Aligner(self.settings)"
+      },
+      {
+        "file": "src/radioscribe/pipeline.py",
+        "line": 174,
+        "token": "settings",
+        "text": "if self.settings.diarize_backend == \"sortformer\":"
+      },
+      {
+        "file": "src/radioscribe/pipeline.py",
+        "line": 177,
+        "token": "settings",
+        "text": "return SortformerDiarizer(self.settings)"
+      },
+      {
+        "file": "src/radioscribe/pipeline.py",
+        "line": 180,
+        "token": "settings",
+        "text": "return PyannoteDiarizer(self.settings)"
+      },
+      {
+        "file": "src/radioscribe/vram.py",
+        "line": 30,
+        "token": "settings",
+        "text": "def assert_floor(settings: Settings) -> None:"
+      },
+      {
+        "file": "src/radioscribe/vram.py",
+        "line": 32,
+        "token": "settings",
+        "text": "fg = free_gb(settings.device)"
+      },
+      {
+        "file": "src/radioscribe/vram.py",
+        "line": 36,
+        "token": "settings",
+        "text": "log.info(\"vram_free\", gib=round(fg, 2), floor=settings.vram_floor_gb)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

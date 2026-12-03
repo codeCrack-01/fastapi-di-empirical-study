@@ -1,0 +1,300 @@
+{
+  "full_name": "Saurabhkaran11/productivity-dashboard",
+  "commit_sha": "f1860cd6c4a9b05b67bed817b0e7a013f4703b92",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 55,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 55,
+  "coverage": {
+    "files_total": 7,
+    "files_production": 7,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 7,
+    "py_loc": 3009,
+    "import_table": {
+      "email": 8,
+      "fastapi": 6,
+      "os": 5,
+      "reportlab": 4,
+      "json": 3,
+      "time": 3,
+      "base64": 2,
+      "database": 2,
+      "psycopg": 2,
+      "sqlite3": 2,
+      "datetime": 2,
+      "threading": 2,
+      "hashlib": 1,
+      "hmac": 1,
+      "requests": 1,
+      "urllib": 1,
+      "secrets": 1,
+      "zoneinfo": 1,
+      "dotenv": 1,
+      "pandas": 1,
+      "io": 1,
+      "auth": 1,
+      "models": 1,
+      "google_integration": 1,
+      "notify": 1,
+      "rate_limit": 1,
+      "pydantic": 1,
+      "typing": 1,
+      "enum": 1,
+      "smtplib": 1
+    },
+    "hits": [
+      {
+        "file": "backend/database.py",
+        "line": 28,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS user_settings ("
+      },
+      {
+        "file": "backend/database.py",
+        "line": 220,
+        "token": "settings",
+        "text": "[\"users\", \"user_settings\", \"oauth_states\", \"spending\", \"todos\", \"work_log\", \"schedule\"],"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 238,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS user_settings ("
+      },
+      {
+        "file": "backend/database.py",
+        "line": 327,
+        "token": "settings",
+        "text": "user_settings_columns = {"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 339,
+        "token": "settings",
+        "text": "for column, definition in user_settings_columns.items():"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 340,
+        "token": "settings",
+        "text": "if not _pg_has_column(c, \"user_settings\", column):"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 341,
+        "token": "settings",
+        "text": "c.execute(f\"ALTER TABLE user_settings ADD COLUMN {column} {definition}\")"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 396,
+        "token": "settings",
+        "text": "cols = [r[1] for r in c.execute(\"PRAGMA table_info(user_settings)\").fetchall()]"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 397,
+        "token": "settings",
+        "text": "sqlite_user_settings_columns = {"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 409,
+        "token": "settings",
+        "text": "for column, definition in sqlite_user_settings_columns.items():"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 411,
+        "token": "settings",
+        "text": "c.execute(f\"ALTER TABLE user_settings ADD COLUMN {column} {definition}\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 47,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1179,
+        "token": "settings",
+        "text": "c.execute(\"SELECT todo_google_sync FROM user_settings WHERE user_id = ?\", (user_id,))"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1289,
+        "token": "settings",
+        "text": "c.execute(\"SELECT * FROM user_settings WHERE user_id = ?\", (user[\"id\"],))"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1290,
+        "token": "settings",
+        "text": "settings = c.fetchone()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1292,
+        "token": "settings",
+        "text": "settings = dict(settings) if settings else None"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1293,
+        "token": "settings",
+        "text": "if settings and settings.get(\"recipient\"):"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1294,
+        "token": "settings",
+        "text": "to = settings[\"recipient\"]"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1310,
+        "token": "settings",
+        "text": "if settings and settings[\"smtp_host\"]:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1311,
+        "token": "settings",
+        "text": "send_smtp(settings, to, subject, body_html, attachment)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1343,
+        "token": "settings",
+        "text": "c.execute(\"SELECT * FROM user_settings WHERE user_id = ?\", (user[\"id\"],))"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1344,
+        "token": "settings",
+        "text": "settings = c.fetchone()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1346,
+        "token": "settings",
+        "text": "if settings and settings[\"smtp_host\"]:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1348,
+        "token": "settings",
+        "text": "send_smtp_test(dict(settings), to)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1356,
+        "token": "settings",
+        "text": "@app.put(\"/settings/email\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1357,
+        "token": "settings",
+        "text": "def update_email_settings("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1358,
+        "token": "settings",
+        "text": "settings: EmailSettings,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1364,
+        "token": "settings",
+        "text": "\"\"\"INSERT INTO user_settings (user_id, smtp_host, smtp_port, smtp_user, smtp_password, daily_report, report_time, recipient)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1371,
+        "token": "settings",
+        "text": "(user[\"id\"], settings.smtp_host, settings.smtp_port, settings.smtp_user,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1372,
+        "token": "settings",
+        "text": "settings.smtp_password, int(settings.daily_report), settings.report_time, settings.recipient),"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1379,
+        "token": "settings",
+        "text": "@app.get(\"/settings/email\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1380,
+        "token": "settings",
+        "text": "def get_email_settings(user: dict = Depends(get_current_user)):"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1383,
+        "token": "settings",
+        "text": "c.execute(\"SELECT * FROM user_settings WHERE user_id = ?\", (user[\"id\"],))"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1416,
+        "token": "settings",
+        "text": "def _weekly_local_time(settings: dict, now: datetime = None) -> datetime:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1419,
+        "token": "settings",
+        "text": "zone = ZoneInfo(settings.get(\"weekly_timezone\") or \"UTC\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1429,
+        "token": "settings",
+        "text": "def _get_automation_settings(user_id: int) -> dict:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1432,
+        "token": "settings",
+        "text": "c.execute(\"SELECT * FROM user_settings WHERE user_id = ?\", (user_id,))"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1435,
+        "token": "settings",
+        "text": "settings = dict(AUTOMATION_DEFAULTS)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1438,
+        "token": "settings",
+        "text": "for key in settings:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 1440,
+        "token": "settings",
+        "text": "settings[key] = source[key]"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

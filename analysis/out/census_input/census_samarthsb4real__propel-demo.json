@@ -1,0 +1,273 @@
+{
+  "full_name": "samarthsb4real/propel-demo",
+  "commit_sha": "6d368060e16a541a1e3ea5a2f357dd0d0c2cd160",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 27,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 27,
+  "coverage": {
+    "files_total": 21,
+    "files_production": 18,
+    "files_test": 3,
+    "pct_production": 0.8571
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 21,
+    "py_loc": 2529,
+    "import_table": {
+      "app": 36,
+      "sqlalchemy": 17,
+      "__future__": 12,
+      "datetime": 9,
+      "fastapi": 6,
+      "typing": 6,
+      "uuid": 5,
+      "json": 5,
+      "networkx": 5,
+      "math": 3,
+      "random": 2,
+      "redis": 2,
+      "asyncio": 2,
+      "logging": 2,
+      "openai": 2,
+      "unittest": 2,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "seed": 1,
+      "pydantic": 1,
+      "dataclasses": 1
+    },
+    "hits": [
+      {
+        "file": "backend/seed.py",
+        "line": 22,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/seed.py",
+        "line": 221,
+        "token": "settings",
+        "text": "engine = create_engine(settings.SYNC_DATABASE_URL)"
+      },
+      {
+        "file": "backend/seed.py",
+        "line": 270,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.DATABASE_URL)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 19,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 5,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.DATABASE_URL, echo=False, pool_pre_ping=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "r = aioredis.from_url(settings.REDIS_URL, decode_responses=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "app.state",
+        "text": "app.state.redis = r"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "app.state",
+        "text": "app.state.redis = InMemoryRedis()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "app.state",
+        "text": "app.state.ws_manager = ConnectionManager()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "if settings.SEED_ON_STARTUP:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 58,
+        "token": "app.state",
+        "text": "await app.state.redis.aclose()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 67,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 74,
+        "token": "include_router",
+        "text": "app.include_router(ingest.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(faults.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "app.include_router(simulator.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 77,
+        "token": "include_router",
+        "text": "app.include_router(ws.router)"
+      },
+      {
+        "file": "backend/app/routers/ingest.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/routers/ingest.py",
+        "line": 39,
+        "token": "app.state",
+        "text": "return request.app.state.redis"
+      },
+      {
+        "file": "backend/app/routers/ingest.py",
+        "line": 44,
+        "token": "settings",
+        "text": "result = await redis.set(key, 1, nx=True, ex=settings.DEDUP_TTL_SECONDS)"
+      },
+      {
+        "file": "backend/app/routers/ingest.py",
+        "line": 49,
+        "token": "app.state",
+        "text": "manager = request.app.state.ws_manager"
+      },
+      {
+        "file": "backend/app/routers/ingest.py",
+        "line": 138,
+        "token": "settings",
+        "text": "if is_scheduled_outage(pole.feeder_id, pole.dt_id, at, scheduled, settings.SCHEDULED_OUTAGE_GRACE_MINUTES):"
+      },
+      {
+        "file": "backend/app/routers/ingest.py",
+        "line": 253,
+        "token": "app.state",
+        "text": "await request.app.state.ws_manager.broadcast({"
+      },
+      {
+        "file": "backend/app/routers/ingest.py",
+        "line": 302,
+        "token": "app.state",
+        "text": "await request.app.state.ws_manager.broadcast({"
+      },
+      {
+        "file": "backend/app/routers/simulator.py",
+        "line": 33,
+        "token": "app.state",
+        "text": "redis = request.app.state.redis"
+      },
+      {
+        "file": "backend/app/routers/simulator.py",
+        "line": 284,
+        "token": "app.state",
+        "text": "redis = request.app.state.redis"
+      },
+      {
+        "file": "backend/app/routers/ws.py",
+        "line": 5,
+        "token": "app.state",
+        "text": "The ConnectionManager is stored on app.state and used by ingest.py."
+      },
+      {
+        "file": "backend/app/routers/ws.py",
+        "line": 41,
+        "token": "app.state",
+        "text": "manager: ConnectionManager = websocket.app.state.ws_manager"
+      },
+      {
+        "file": "backend/app/services/ai.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/services/ai.py",
+        "line": 31,
+        "token": "settings",
+        "text": "if settings.GROQ_API_KEY and settings.GROQ_API_KEY.strip():"
+      },
+      {
+        "file": "backend/app/services/ai.py",
+        "line": 34,
+        "token": "settings",
+        "text": "client = openai.AsyncOpenAI(api_key=settings.GROQ_API_KEY, base_url=\"https://api.groq.com/openai/v1\")"
+      },
+      {
+        "file": "backend/app/services/ai.py",
+        "line": 61,
+        "token": "settings",
+        "text": "model=settings.GROQ_MODEL or \"llama-3.3-70b-versatile\","
+      },
+      {
+        "file": "backend/app/services/ai.py",
+        "line": 89,
+        "token": "settings",
+        "text": "elif settings.OPENAI_API_KEY and settings.OPENAI_API_KEY.strip():"
+      },
+      {
+        "file": "backend/app/services/ai.py",
+        "line": 92,
+        "token": "settings",
+        "text": "client = openai.AsyncOpenAI(api_key=settings.OPENAI_API_KEY)"
+      },
+      {
+        "file": "backend/app/services/heartbeat.py",
+        "line": 66,
+        "token": "app.state",
+        "text": "redis = app.state.redis"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 37
+}

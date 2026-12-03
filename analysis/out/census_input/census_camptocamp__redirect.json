@@ -1,0 +1,215 @@
+{
+  "full_name": "camptocamp/redirect",
+  "commit_sha": "839779cd4c4d91df08e9d270d5bebcad559e5735",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 10,
+    "files_production": 6,
+    "files_test": 4,
+    "pct_production": 0.6
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 10,
+    "py_loc": 480,
+    "import_table": {
+      "starlette": 7,
+      "redirect": 7,
+      "fastapi": 4,
+      "logging": 3,
+      "c2casgiutils": 3,
+      "typing": 3,
+      "pytest": 3,
+      "httpx": 3,
+      "os": 2,
+      "re": 1,
+      "collections": 1,
+      "contextlib": 1,
+      "sentry_sdk": 1,
+      "prometheus_client": 1,
+      "prometheus_fastapi_instrumentator": 1,
+      "datetime": 1,
+      "yaml": 1,
+      "anyio": 1,
+      "pydantic": 1,
+      "pydantic_settings": 1,
+      "urllib": 1,
+      "html_sanitizer": 1,
+      "pathlib": 1
+    },
+    "hits": [
+      {
+        "file": "redirect/__init__.py",
+        "line": 28,
+        "token": "settings",
+        "text": "if c2casgiutils.config.settings.sentry.dsn or \"SENTRY_DSN\" in os.environ:"
+      },
+      {
+        "file": "redirect/__init__.py",
+        "line": 31,
+        "token": "settings",
+        "text": "c2casgiutils.config.settings.sentry.dsn or os.environ.get(\"SENTRY_DSN\"),"
+      },
+      {
+        "file": "redirect/__init__.py",
+        "line": 36,
+        "token": "settings",
+        "text": "for k, v in c2casgiutils.config.settings.sentry.model_dump().items()"
+      },
+      {
+        "file": "redirect/__init__.py",
+        "line": 41,
+        "token": "settings",
+        "text": "for tag, value in c2casgiutils.config.settings.sentry.tags.items():"
+      },
+      {
+        "file": "redirect/__init__.py",
+        "line": 51,
+        "token": "settings",
+        "text": "if c2casgiutils.config.settings.prometheus.port > 0:"
+      },
+      {
+        "file": "redirect/__init__.py",
+        "line": 52,
+        "token": "settings",
+        "text": "start_http_server(c2casgiutils.config.settings.prometheus.port)"
+      },
+      {
+        "file": "redirect/__init__.py",
+        "line": 61,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware, allowed_hosts=[\"*\"])"
+      },
+      {
+        "file": "redirect/__init__.py",
+        "line": 62,
+        "token": "add_middleware",
+        "text": "app.add_middleware(GZipMiddleware, minimum_size=1000)"
+      },
+      {
+        "file": "redirect/__init__.py",
+        "line": 63,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "redirect/__init__.py",
+        "line": 71,
+        "token": "settings",
+        "text": "route_prefix = c2casgiutils.config.settings.route_prefix"
+      },
+      {
+        "file": "redirect/__init__.py",
+        "line": 87,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "redirect/__init__.py",
+        "line": 91,
+        "token": "settings",
+        "text": "if c2casgiutils.config.settings.http"
+      },
+      {
+        "file": "redirect/__init__.py",
+        "line": 101,
+        "token": "settings",
+        "text": "if c2casgiutils.config.settings.proxy_headers.type != \"none\":"
+      },
+      {
+        "file": "redirect/__init__.py",
+        "line": 102,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "redirect/__init__.py",
+        "line": 104,
+        "token": "settings",
+        "text": "trusted_hosts=c2casgiutils.config.settings.proxy_headers.trusted_hosts,"
+      },
+      {
+        "file": "redirect/__init__.py",
+        "line": 105,
+        "token": "settings",
+        "text": "headers_type=c2casgiutils.config.settings.proxy_headers.type,"
+      },
+      {
+        "file": "redirect/__init__.py",
+        "line": 108,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrimResponseHeadersMiddleware)"
+      },
+      {
+        "file": "redirect/__init__.py",
+        "line": 126,
+        "token": "include_router",
+        "text": "app.include_router(router, prefix=route_prefix.rstrip(\"/\"))"
+      },
+      {
+        "file": "redirect/hosts.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from redirect.settings import settings"
+      },
+      {
+        "file": "redirect/hosts.py",
+        "line": 23,
+        "token": "settings",
+        "text": "config_filename = settings.redirect_hosts"
+      },
+      {
+        "file": "redirect/settings.py",
+        "line": 3,
+        "token": "settings",
+        "text": "\"\"\"Application settings using pydantic-settings.\"\"\""
+      },
+      {
+        "file": "redirect/settings.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "redirect/settings.py",
+        "line": 20,
+        "token": "settings",
+        "text": "\"\"\"Redirect application settings.\"\"\""
+      },
+      {
+        "file": "redirect/settings.py",
+        "line": 29,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "redirect/views/redirect.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from redirect.settings import settings"
+      },
+      {
+        "file": "redirect/views/redirect.py",
+        "line": 36,
+        "token": "settings",
+        "text": "param_name = settings.redirect_param"
+      },
+      {
+        "file": "tests/test_acceptance.py",
+        "line": 19,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrimResponseHeadersMiddleware)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 27
+}

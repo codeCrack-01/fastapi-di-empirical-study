@@ -1,0 +1,140 @@
+{
+  "full_name": "christmantoro/YTAnalyzer",
+  "commit_sha": "0d7ef3b34dd895ae78437e899544c49418be33b6",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 10,
+    "files_production": 10,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 10,
+    "py_loc": 222,
+    "import_table": {
+      "app": 7,
+      "fastapi": 2,
+      "langchain": 2,
+      "requests": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "dotenv": 1,
+      "pydantic": 1,
+      "logging": 1,
+      "langchain_community": 1,
+      "langchain_openai": 1,
+      "qdrant_client": 1,
+      "json": 1,
+      "os": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "app/config.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 13,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 22,
+        "token": "settings",
+        "text": "if not settings.openai_api_key or not settings.openrouter_api_key or not settings.transcriptapi_key:"
+      },
+      {
+        "file": "app/services/qa.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/services/qa.py",
+        "line": 38,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/services/qa.py",
+        "line": 43,
+        "token": "settings",
+        "text": "embeddings = OpenAIEmbeddings(api_key=settings.openai_api_key)"
+      },
+      {
+        "file": "app/services/qa.py",
+        "line": 47,
+        "token": "settings",
+        "text": "api_key=settings.openrouter_api_key,"
+      },
+      {
+        "file": "app/services/qa.py",
+        "line": 48,
+        "token": "settings",
+        "text": "base_url=settings.openrouter_base_url,"
+      },
+      {
+        "file": "app/services/qa.py",
+        "line": 49,
+        "token": "settings",
+        "text": "model=settings.openrouter_model,"
+      },
+      {
+        "file": "app/services/transcript.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/services/transcript.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/services/transcript.py",
+        "line": 11,
+        "token": "settings",
+        "text": "f\"{settings.transcriptapi_base_url}/youtube/transcript\","
+      },
+      {
+        "file": "app/services/transcript.py",
+        "line": 12,
+        "token": "settings",
+        "text": "headers={\"Authorization\": f\"Bearer {settings.transcriptapi_key}\"},"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 16
+}

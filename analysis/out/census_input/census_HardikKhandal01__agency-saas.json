@@ -1,0 +1,180 @@
+{
+  "full_name": "HardikKhandal01/agency-saas",
+  "commit_sha": "8fe9d4859c6f0ce65dd1b82fc2f556f7e1fde222",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 12,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 12,
+  "coverage": {
+    "files_total": 22,
+    "files_production": 22,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 22,
+    "py_loc": 471,
+    "import_table": {
+      "app": 28,
+      "sqlalchemy": 10,
+      "fastapi": 9,
+      "datetime": 4,
+      "typing": 4,
+      "pydantic": 3,
+      "jose": 2,
+      "google.generativeai": 1,
+      "os": 1,
+      "pydantic_settings": 1,
+      "passlib": 1,
+      "enum": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 22,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "\"environment\": settings.app_env,"
+      },
+      {
+        "file": "backend/app/api/api.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router, prefix=\"/auth\", tags=[\"Authentication\"])"
+      },
+      {
+        "file": "backend/app/api/api.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "api_router.include_router(leads.router, prefix=\"/leads\", tags=[\"Leads\"])"
+      },
+      {
+        "file": "backend/app/api/api.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "api_router.include_router(ai.router, prefix=\"/ai\", tags=[\"AI Studio\"])"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 22,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])"
+      },
+      {
+        "file": "backend/app/api/endpoints/ai.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/endpoints/ai.py",
+        "line": 18,
+        "token": "settings",
+        "text": "if not settings.gemini_api_key:"
+      },
+      {
+        "file": "backend/app/api/endpoints/ai.py",
+        "line": 22,
+        "token": "settings",
+        "text": "genai.configure(api_key=settings.gemini_api_key)"
+      },
+      {
+        "file": "backend/app/api/endpoints/auth.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/endpoints/auth.py",
+        "line": 61,
+        "token": "settings",
+        "text": "access_token_expires = timedelta(minutes=settings.access_token_expire_minutes)"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 29,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/core/jwt.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/core/jwt.py",
+        "line": 13,
+        "token": "settings",
+        "text": "expire = datetime.utcnow() + timedelta(minutes=settings.access_token_expire_minutes)"
+      },
+      {
+        "file": "backend/app/core/jwt.py",
+        "line": 19,
+        "token": "settings",
+        "text": "encoded_jwt = jwt.encode(to_encode, settings.secret_key, algorithm=settings.algorithm)"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 8,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 9,
+        "token": "settings",
+        "text": "connect_args={\"check_same_thread\": False} if \"sqlite\" in settings.database_url else {}"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 23
+}

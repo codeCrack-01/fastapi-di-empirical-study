@@ -1,0 +1,301 @@
+{
+  "full_name": "Garrettc123/APEX-AI-ENGINE",
+  "commit_sha": "d062d4360e8c7811ff3bf8ae2a531889703c1212",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 34,
+    "files_production": 32,
+    "files_test": 2,
+    "pct_production": 0.9412
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 34,
+    "py_loc": 1517,
+    "import_table": {
+      "apex": 51,
+      "fastapi": 15,
+      "structlog": 11,
+      "typing": 10,
+      "asyncio": 6,
+      "datetime": 5,
+      "stripe": 4,
+      "sqlalchemy": 4,
+      "__future__": 4,
+      "os": 4,
+      "sys": 4,
+      "httpx": 3,
+      "json": 2,
+      "orjson": 2,
+      "jose": 2,
+      "pydantic": 2,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "collections": 1,
+      "openai": 1,
+      "random": 1,
+      "abc": 1,
+      "enum": 1,
+      "notion_client": 1,
+      "tenacity": 1,
+      "hashlib": 1,
+      "hmac": 1,
+      "dataclasses": 1,
+      "prometheus_fastapi_instrumentator": 1,
+      "celery": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "apex/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "apex/config.py",
+        "line": 73,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "apex/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from apex.config import settings"
+      },
+      {
+        "file": "apex/main.py",
+        "line": 70,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apex/main.py",
+        "line": 72,
+        "token": "settings",
+        "text": "allow_origins=settings.CORS_ORIGINS,"
+      },
+      {
+        "file": "apex/main.py",
+        "line": 82,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apex/agents/analyst.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from apex.config import settings"
+      },
+      {
+        "file": "apex/agents/analyst.py",
+        "line": 46,
+        "token": "settings",
+        "text": "if not settings.OPENAI_API_KEY:"
+      },
+      {
+        "file": "apex/agents/analyst.py",
+        "line": 51,
+        "token": "settings",
+        "text": "client = AsyncOpenAI(api_key=settings.OPENAI_API_KEY)"
+      },
+      {
+        "file": "apex/agents/analyst.py",
+        "line": 66,
+        "token": "settings",
+        "text": "model=settings.OPENAI_MODEL,"
+      },
+      {
+        "file": "apex/agents/executor.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from apex.config import settings"
+      },
+      {
+        "file": "apex/agents/executor.py",
+        "line": 52,
+        "token": "settings",
+        "text": "if settings.NOTION_TOKEN:"
+      },
+      {
+        "file": "apex/agents/executor.py",
+        "line": 82,
+        "token": "settings",
+        "text": "notion = AsyncClient(auth=settings.NOTION_TOKEN)"
+      },
+      {
+        "file": "apex/agents/executor.py",
+        "line": 84,
+        "token": "settings",
+        "text": "parent={\"database_id\": settings.NOTION_DATABASE_ID},"
+      },
+      {
+        "file": "apex/agents/monetizer.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from apex.config import settings"
+      },
+      {
+        "file": "apex/agents/monetizer.py",
+        "line": 48,
+        "token": "settings",
+        "text": "if not settings.STRIPE_SECRET_KEY:"
+      },
+      {
+        "file": "apex/agents/monetizer.py",
+        "line": 54,
+        "token": "settings",
+        "text": "stripe.api_key = settings.STRIPE_SECRET_KEY"
+      },
+      {
+        "file": "apex/agents/monetizer.py",
+        "line": 76,
+        "token": "settings",
+        "text": "stripe.api_key = settings.STRIPE_SECRET_KEY"
+      },
+      {
+        "file": "apex/agents/monetizer.py",
+        "line": 81,
+        "token": "settings",
+        "text": "payment_settings={\"save_default_payment_method\": \"on_subscription\"},"
+      },
+      {
+        "file": "apex/agents/monetizer.py",
+        "line": 89,
+        "token": "settings",
+        "text": "stripe.api_key = settings.STRIPE_SECRET_KEY"
+      },
+      {
+        "file": "apex/agents/scout.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from apex.config import settings"
+      },
+      {
+        "file": "apex/agents/scout.py",
+        "line": 50,
+        "token": "settings",
+        "text": "if not settings.MARS_API_KEY:"
+      },
+      {
+        "file": "apex/agents/scout.py",
+        "line": 55,
+        "token": "settings",
+        "text": "f\"{settings.MARS_API_URL}/listings\","
+      },
+      {
+        "file": "apex/agents/scout.py",
+        "line": 56,
+        "token": "settings",
+        "text": "headers={\"Authorization\": f\"Bearer {settings.MARS_API_KEY}\"},"
+      },
+      {
+        "file": "apex/api/deps.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from apex.config import settings"
+      },
+      {
+        "file": "apex/api/deps.py",
+        "line": 14,
+        "token": "settings",
+        "text": "payload = jwt.decode(credentials.credentials, settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM])"
+      },
+      {
+        "file": "apex/api/router.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router, prefix=\"/auth\", tags=[\"Authentication\"])"
+      },
+      {
+        "file": "apex/api/router.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "api_router.include_router(agents.router, prefix=\"/agents\", tags=[\"Agents\"])"
+      },
+      {
+        "file": "apex/api/router.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "api_router.include_router(revenue.router, prefix=\"/revenue\", tags=[\"Revenue\"])"
+      },
+      {
+        "file": "apex/api/router.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "api_router.include_router(leads.router, prefix=\"/leads\", tags=[\"Leads\"])"
+      },
+      {
+        "file": "apex/api/router.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "api_router.include_router(subscriptions.router, prefix=\"/subscriptions\", tags=[\"Subscriptions\"])"
+      },
+      {
+        "file": "apex/api/router.py",
+        "line": 12,
+        "token": "include_router",
+        "text": "api_router.include_router(webhooks.router, prefix=\"/webhooks\", tags=[\"Webhooks\"])"
+      },
+      {
+        "file": "apex/api/endpoints/auth.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from apex.config import settings"
+      },
+      {
+        "file": "apex/api/endpoints/auth.py",
+        "line": 20,
+        "token": "settings",
+        "text": "expire = datetime.utcnow() + timedelta(minutes=settings.JWT_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "apex/api/endpoints/auth.py",
+        "line": 22,
+        "token": "settings",
+        "text": "return jwt.encode(data, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)"
+      },
+      {
+        "file": "apex/api/endpoints/auth.py",
+        "line": 28,
+        "token": "settings",
+        "text": "if req.api_key == settings.APP_SECRET_KEY:"
+      },
+      {
+        "file": "apex/api/endpoints/auth.py",
+        "line": 37,
+        "token": "settings",
+        "text": "payload = jwt.decode(credentials.credentials, settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM])"
+      },
+      {
+        "file": "apex/api/endpoints/subscriptions.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from apex.config import settings"
+      },
+      {
+        "file": "apex/api/endpoints/subscriptions.py",
+        "line": 18,
+        "token": "settings",
+        "text": "\"starter\": settings.STRIPE_PRICE_ID_STARTER,"
+      },
+      {
+        "file": "apex/api/endpoints/subscriptions.py",
+        "line": 19,
+        "token": "settings",
+        "text": "\"pro\": settings.STRIPE_PRICE_ID_PRO,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

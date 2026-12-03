@@ -1,0 +1,316 @@
+{
+  "full_name": "dewdewdewangel/TechDocAI",
+  "commit_sha": "a5e7d2374bd86820c9d795c5b5c9a45646bd19fc",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 8,
+    "security_total": 0,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 0
+  },
+  "depends_total": 8,
+  "coverage": {
+    "files_total": 86,
+    "files_production": 56,
+    "files_test": 30,
+    "pct_production": 0.6512
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 87,
+    "py_loc": 5685,
+    "import_table": {
+      "app": 137,
+      "sqlmodel": 33,
+      "fastapi": 30,
+      "uuid": 20,
+      "sqlalchemy": 16,
+      "typing": 15,
+      "alembic": 12,
+      "unittest": 12,
+      "logging": 11,
+      "pathlib": 9,
+      "tests": 9,
+      "pytest": 7,
+      "time": 6,
+      "pydantic": 6,
+      "datetime": 5,
+      "jwt": 5,
+      "pwdlib": 5,
+      "sentry_sdk": 4,
+      "pgvector": 3,
+      "collections": 3,
+      "dramatiq": 3,
+      "tenacity": 2,
+      "prometheus_client": 2,
+      "functools": 2,
+      "openai": 2,
+      "redis": 2,
+      "argparse": 2,
+      "json": 2,
+      "starlette": 1,
+      "dataclasses": 1,
+      "emails": 1,
+      "jinja2": 1,
+      "os": 1,
+      "warnings": 1,
+      "pydantic_settings": 1,
+      "pypdf": 1,
+      "threading": 1,
+      "FlagEmbedding": 1,
+      "langchain_text_splitters": 1,
+      "getpass": 1,
+      "re": 1,
+      "statistics": 1,
+      "httpx": 1,
+      "types": 1,
+      "random": 1,
+      "string": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "if settings.SENTRY_DSN and settings.ENVIRONMENT != \"local\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "sentry_sdk.init(dsn=str(settings.SENTRY_DSN), enable_tracing=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "title=settings.PROJECT_NAME,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "openapi_url=f\"{settings.API_V1_STR}/openapi.json\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 66,
+        "token": "settings",
+        "text": "if settings.all_cors_origins:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 67,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 69,
+        "token": "settings",
+        "text": "allow_origins=settings.all_cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 77,
+        "token": "settings",
+        "text": "if settings.METRICS_ENABLED:"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 39,
+        "token": "settings",
+        "text": "assert settings.emails_enabled, \"no provided configuration for email variables\""
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 40,
+        "token": "settings",
+        "text": "assert settings.EMAILS_FROM_EMAIL  # For type checker"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 44,
+        "token": "settings",
+        "text": "mail_from=(settings.EMAILS_FROM_NAME, settings.EMAILS_FROM_EMAIL),"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 46,
+        "token": "settings",
+        "text": "smtp_options = {\"host\": settings.SMTP_HOST, \"port\": settings.SMTP_PORT}"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 47,
+        "token": "settings",
+        "text": "if settings.SMTP_TLS:"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 49,
+        "token": "settings",
+        "text": "elif settings.SMTP_SSL:"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 51,
+        "token": "settings",
+        "text": "if settings.SMTP_USER:"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 52,
+        "token": "settings",
+        "text": "smtp_options[\"user\"] = settings.SMTP_USER"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 53,
+        "token": "settings",
+        "text": "if settings.SMTP_PASSWORD:"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 54,
+        "token": "settings",
+        "text": "smtp_options[\"password\"] = settings.SMTP_PASSWORD"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 60,
+        "token": "settings",
+        "text": "project_name = settings.PROJECT_NAME"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 64,
+        "token": "settings",
+        "text": "context={\"project_name\": settings.PROJECT_NAME, \"email\": email_to},"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 70,
+        "token": "settings",
+        "text": "project_name = settings.PROJECT_NAME"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 72,
+        "token": "settings",
+        "text": "link = f\"{settings.FRONTEND_HOST}/reset-password?token={token}\""
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 76,
+        "token": "settings",
+        "text": "\"project_name\": settings.PROJECT_NAME,"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 79,
+        "token": "settings",
+        "text": "\"valid_hours\": settings.EMAIL_RESET_TOKEN_EXPIRE_HOURS,"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 89,
+        "token": "settings",
+        "text": "project_name = settings.PROJECT_NAME"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 94,
+        "token": "settings",
+        "text": "\"project_name\": settings.PROJECT_NAME,"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 98,
+        "token": "settings",
+        "text": "\"link\": settings.FRONTEND_HOST,"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 105,
+        "token": "settings",
+        "text": "delta = timedelta(hours=settings.EMAIL_RESET_TOKEN_EXPIRE_HOURS)"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 111,
+        "token": "settings",
+        "text": "settings.SECRET_KEY,"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 120,
+        "token": "settings",
+        "text": "token, settings.SECRET_KEY, algorithms=[security.ALGORITHM]"
+      },
+      {
+        "file": "backend/app/alembic/env.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from app.core.config import settings # noqa"
+      },
+      {
+        "file": "backend/app/alembic/env.py",
+        "line": 34,
+        "token": "settings",
+        "text": "return str(settings.SQLALCHEMY_DATABASE_URI)"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 17,
+        "token": "settings",
+        "text": "tokenUrl=f\"{settings.API_V1_STR}/login/access-token\""
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 33,
+        "token": "settings",
+        "text": "token, settings.SECRET_KEY, algorithms=[security.ALGORITHM]"
+      },
+      {
+        "file": "backend/app/api/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/main.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "api_router.include_router(login.router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

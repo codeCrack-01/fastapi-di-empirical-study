@@ -1,0 +1,300 @@
+{
+  "full_name": "atharva21-stack/ContentFlow-AI",
+  "commit_sha": "f6e338674f0f1c86e4eb970406c8d561c61ded63",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 9,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 9,
+  "coverage": {
+    "files_total": 53,
+    "files_production": 46,
+    "files_test": 7,
+    "pct_production": 0.8679
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 53,
+    "py_loc": 2229,
+    "import_table": {
+      "app": 113,
+      "sqlalchemy": 40,
+      "uuid": 20,
+      "fastapi": 16,
+      "opentelemetry": 10,
+      "datetime": 10,
+      "time": 7,
+      "logging": 6,
+      "asyncio": 5,
+      "botocore": 4,
+      "redis": 4,
+      "pydantic": 4,
+      "functools": 3,
+      "prometheus_client": 3,
+      "typing": 3,
+      "alembic": 3,
+      "starlette": 2,
+      "boto3": 2,
+      "hashlib": 2,
+      "pgvector": 2,
+      "json": 2,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "sys": 1,
+      "pythonjsonlogger": 1,
+      "abc": 1,
+      "httpx": 1,
+      "math": 1,
+      "random": 1,
+      "celery": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 50,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/database.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/database.py",
+        "line": 17,
+        "token": "settings",
+        "text": "async_engine = create_async_engine(settings.database_url, pool_pre_ping=True, future=True)"
+      },
+      {
+        "file": "app/database.py",
+        "line": 21,
+        "token": "settings",
+        "text": "sync_engine = create_engine(settings.database_url_sync, pool_pre_ping=True, future=True)"
+      },
+      {
+        "file": "app/logging_config.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/logging_config.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/logging_config.py",
+        "line": 56,
+        "token": "settings",
+        "text": "root.setLevel(settings.log_level.upper())"
+      },
+      {
+        "file": "app/logging_config.py",
+        "line": 60,
+        "token": "settings",
+        "text": "logging.getLogger(noisy).setLevel(settings.log_level.upper())"
+      },
+      {
+        "file": "app/main.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 13,
+        "token": "RequestContext",
+        "text": "from app.middleware import RequestContextMiddleware"
+      },
+      {
+        "file": "app/main.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 25,
+        "token": "RequestContext",
+        "text": "app.add_middleware(RequestContextMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "app.include_router(documents_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(search_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "app.include_router(jobs_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(feedback_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(metrics_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "setup_telemetry(settings.otel_service_name, app=app, async_engine=async_engine)"
+      },
+      {
+        "file": "app/middleware.py",
+        "line": 14,
+        "token": "RequestContext",
+        "text": "class RequestContextMiddleware(BaseHTTPMiddleware):"
+      },
+      {
+        "file": "app/middleware.py",
+        "line": 20,
+        "token": "request.state",
+        "text": "request.state.request_id = request_id"
+      },
+      {
+        "file": "app/telemetry.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/telemetry.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/telemetry.py",
+        "line": 31,
+        "token": "settings",
+        "text": "if not settings.otel_enabled:"
+      },
+      {
+        "file": "app/telemetry.py",
+        "line": 39,
+        "token": "settings",
+        "text": "endpoint=_grpc_endpoint(settings.otel_exporter_otlp_endpoint), insecure=True"
+      },
+      {
+        "file": "app/api/routes_health.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/api/routes_health.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/api/routes_health.py",
+        "line": 31,
+        "token": "settings",
+        "text": "client = Redis.from_url(settings.redis_url, socket_connect_timeout=2)"
+      },
+      {
+        "file": "app/api/routes_health.py",
+        "line": 44,
+        "token": "settings",
+        "text": "endpoint_url=f\"{'https' if settings.minio_secure else 'http'}://{settings.minio_endpoint}\","
+      },
+      {
+        "file": "app/api/routes_health.py",
+        "line": 45,
+        "token": "settings",
+        "text": "aws_access_key_id=settings.minio_access_key,"
+      },
+      {
+        "file": "app/api/routes_health.py",
+        "line": 46,
+        "token": "settings",
+        "text": "aws_secret_access_key=settings.minio_secret_key,"
+      },
+      {
+        "file": "app/api/routes_health.py",
+        "line": 50,
+        "token": "settings",
+        "text": "client.head_bucket(Bucket=settings.minio_bucket)"
+      },
+      {
+        "file": "app/llm/__init__.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/llm/__init__.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "return ExternalLLM() if get_settings().embedding_mode == \"real\" else MockLLM()"
+      },
+      {
+        "file": "app/llm/__init__.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "return ExternalLLM() if get_settings().llm_mode == \"external\" else MockLLM()"
+      },
+      {
+        "file": "app/llm/external_llm.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/llm/external_llm.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/llm/external_llm.py",
+        "line": 18,
+        "token": "settings",
+        "text": "if not settings.openai_api_key:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

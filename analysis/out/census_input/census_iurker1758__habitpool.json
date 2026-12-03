@@ -1,0 +1,185 @@
+{
+  "full_name": "iurker1758/habitpool",
+  "commit_sha": "8752ec386a414e0c907fe1d71f442fa263de9ade",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 8,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 8,
+  "coverage": {
+    "files_total": 14,
+    "files_production": 9,
+    "files_test": 5,
+    "pct_production": 0.6429
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 14,
+    "py_loc": 1359,
+    "import_table": {
+      "sqlalchemy": 12,
+      "app": 10,
+      "datetime": 6,
+      "httpx": 5,
+      "__future__": 4,
+      "pytest": 4,
+      "asyncio": 3,
+      "typing": 3,
+      "jwt": 3,
+      "fastapi": 3,
+      "logging": 2,
+      "alembic": 2,
+      "dataclasses": 2,
+      "collections": 2,
+      "time": 1,
+      "pathlib": 1,
+      "pydantic_settings": 1,
+      "zoneinfo": 1,
+      "pydantic": 1,
+      "enum": 1,
+      "os": 1,
+      "the": 1,
+      "cryptography": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 2,
+        "token": "settings",
+        "text": "app gets it: app settings (DATABASE_URL env var or backend/.env)."
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 21,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 118,
+        "token": "settings",
+        "text": "return bool(settings.access_team_domain or settings.access_aud)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 121,
+        "token": "settings",
+        "text": "if enabled() and not (settings.access_team_domain and settings.access_aud):"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 126,
+        "token": "settings",
+        "text": "jwks = JWKSCache(_issuer(settings.access_team_domain) + CERTS_PATH)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 148,
+        "token": "settings",
+        "text": "audience=settings.access_aud,"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 149,
+        "token": "settings",
+        "text": "issuer=_issuer(settings.access_team_domain),"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"App settings. Values come from (highest precedence first): real environment"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 23,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Async engine + session dependency. URL comes from settings (env var / .env).\"\"\""
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 9,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, echo=False)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 7,
+        "token": "settings",
+        "text": "# import time, both from settings, and settings reads the environment ahead of"
+      },
+      {
+        "file": "backend/tests/test_auth.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/tests/test_auth.py",
+        "line": 67,
+        "token": "settings",
+        "text": "monkeypatch.setattr(settings, \"access_team_domain\", TEAM)"
+      },
+      {
+        "file": "backend/tests/test_auth.py",
+        "line": 68,
+        "token": "settings",
+        "text": "monkeypatch.setattr(settings, \"access_aud\", AUD)"
+      },
+      {
+        "file": "backend/tests/test_auth.py",
+        "line": 163,
+        "token": "settings",
+        "text": "monkeypatch.setattr(settings, \"access_team_domain\", \"\")"
+      },
+      {
+        "file": "backend/tests/test_auth.py",
+        "line": 164,
+        "token": "settings",
+        "text": "monkeypatch.setattr(settings, \"access_aud\", \"\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 22
+}

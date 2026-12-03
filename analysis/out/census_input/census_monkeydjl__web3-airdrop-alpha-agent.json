@@ -1,0 +1,338 @@
+{
+  "full_name": "monkeydjl/web3-airdrop-alpha-agent",
+  "commit_sha": "3d6d7efcce43e143dcf6a3173ee6163ebf781a03",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 10,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 3
+  },
+  "depends_total": 10,
+  "coverage": {
+    "files_total": 223,
+    "files_production": 122,
+    "files_test": 101,
+    "pct_production": 0.5471
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 223,
+    "py_loc": 70024,
+    "import_table": {
+      "app": 910,
+      "datetime": 119,
+      "__future__": 104,
+      "typing": 86,
+      "pytest": 77,
+      "structlog": 51,
+      "json": 47,
+      "sqlite3": 45,
+      "fastapi": 39,
+      "pathlib": 38,
+      "collections": 36,
+      "pydantic": 33,
+      "sys": 33,
+      "asyncio": 31,
+      "time": 25,
+      "unittest": 25,
+      "uuid": 23,
+      "dataclasses": 22,
+      "httpx": 22,
+      "types": 22,
+      "math": 18,
+      "re": 14,
+      "os": 14,
+      "contextlib": 13,
+      "inspect": 13,
+      "argparse": 9,
+      "respx": 8,
+      "decimal": 7,
+      "tests": 7,
+      "starlette": 6,
+      "io": 6,
+      "pandas": 6,
+      "threading": 6,
+      "yaml": 6,
+      "hashlib": 5,
+      "urllib": 5,
+      "apscheduler": 4,
+      "psycopg": 4,
+      "tempfile": 4,
+      "itertools": 4,
+      "scripts": 4,
+      "logging": 3,
+      "prometheus_client": 3,
+      "copy": 3,
+      "enum": 3,
+      "random": 3,
+      "shutil": 3,
+      "sqlalchemy": 2,
+      "alembic": 2,
+      "openpyxl": 2,
+      "abc": 2,
+      "statistics": 2,
+      "unicodedata": 2,
+      "subprocess": 2,
+      "warnings": 2,
+      "ast": 2,
+      "importlib": 2,
+      "hmac": 1,
+      "pydantic_settings": 1,
+      "csv": 1,
+      "uvicorn": 1,
+      "concurrent": 1,
+      "shlex": 1,
+      "stat": 1,
+      "socket": 1,
+      "jinja2": 1,
+      "locust": 1,
+      "backend": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 5,
+        "token": "settings",
+        "text": "- 未设置 → SQLite（settings.db_path，默认 data/airdrop.db）"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 7,
+        "token": "settings",
+        "text": "迁移目标库由 settings 统一控制（与运行时一致）："
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 39,
+        "token": "settings",
+        "text": "raw = settings.database_url or \"\""
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 48,
+        "token": "settings",
+        "text": "db_path = Path(settings.db_path)"
+      },
+      {
+        "file": "backend/alembic/versions/0001_baseline_schema.py",
+        "line": 56,
+        "token": "settings",
+        "text": "# env.py 已确保 alembic 与 init_db() 指向同一库（经 settings 解析）。"
+      },
+      {
+        "file": "backend/app/analysis_scheduler.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/analysis_scheduler.py",
+        "line": 27,
+        "token": "settings",
+        "text": "self.scheduler = AsyncIOScheduler(timezone=settings.timezone)"
+      },
+      {
+        "file": "backend/app/analysis_scheduler.py",
+        "line": 31,
+        "token": "settings",
+        "text": "if not settings.scheduler_enabled:"
+      },
+      {
+        "file": "backend/app/analysis_scheduler.py",
+        "line": 40,
+        "token": "settings",
+        "text": "trigger=CronTrigger.from_crontab(settings.cron_expression, timezone=settings.timezone),"
+      },
+      {
+        "file": "backend/app/analysis_scheduler.py",
+        "line": 46,
+        "token": "settings",
+        "text": "misfire_grace_time=settings.scheduler_misfire_grace_seconds,"
+      },
+      {
+        "file": "backend/app/analysis_scheduler.py",
+        "line": 53,
+        "token": "settings",
+        "text": "cron=settings.cron_expression,"
+      },
+      {
+        "file": "backend/app/analysis_scheduler.py",
+        "line": 54,
+        "token": "settings",
+        "text": "timezone=settings.timezone,"
+      },
+      {
+        "file": "backend/app/analysis_scheduler.py",
+        "line": 55,
+        "token": "settings",
+        "text": "misfire_grace_seconds=settings.scheduler_misfire_grace_seconds,"
+      },
+      {
+        "file": "backend/app/archive.py",
+        "line": 21,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/archive.py",
+        "line": 55,
+        "token": "settings",
+        "text": "self.raw_retention_days = raw_retention_days or settings.raw_projects_retention_days"
+      },
+      {
+        "file": "backend/app/archive.py",
+        "line": 56,
+        "token": "settings",
+        "text": "self.signals_retention_days = signals_retention_days or settings.project_signals_retention_days"
+      },
+      {
+        "file": "backend/app/archive.py",
+        "line": 57,
+        "token": "settings",
+        "text": "self.logs_retention_days = logs_retention_days or settings.collection_logs_retention_days"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 3,
+        "token": "settings",
+        "text": "When settings.api_key is empty, all requests are allowed (MVP)."
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 30,
+        "token": "settings",
+        "text": "expected = (settings.api_key or \"\").strip()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "使用 pydantic-settings 集中管理所有配置。"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 32,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 33,
+        "token": "settings",
+        "text": "print(settings.port)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 330,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 21,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 34,
+        "token": "settings",
+        "text": "url = (settings.database_url or \"\").strip()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 164,
+        "token": "settings",
+        "text": "db_path = Path(settings.db_path)"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 172,
+        "token": "settings",
+        "text": "conn = sqlite3.connect(str(db_path), timeout=settings.sqlite_busy_timeout_seconds)"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 174,
+        "token": "settings",
+        "text": "conn.execute(f\"PRAGMA busy_timeout={int(settings.sqlite_busy_timeout_seconds * 1000)}\")"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 184,
+        "token": "settings",
+        "text": "dsn = _to_psycopg_dsn(settings.database_url or \"\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 62,
+        "token": "settings",
+        "text": "env=settings.app_env,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 63,
+        "token": "settings",
+        "text": "llm_enabled=settings.is_llm_enabled,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "collection_scheduler_enabled=settings.collection_scheduler_enabled,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 80,
+        "token": "settings",
+        "text": "if settings.app_env != \"testing\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 144,
+        "token": "settings",
+        "text": "settings_obj=settings,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 154,
+        "token": "settings",
+        "text": "if settings.collection_auto_run_enabled and result.status in ("
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

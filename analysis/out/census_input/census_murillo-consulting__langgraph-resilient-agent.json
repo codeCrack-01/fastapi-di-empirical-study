@@ -1,0 +1,80 @@
+{
+  "full_name": "murillo-consulting/langgraph-resilient-agent",
+  "commit_sha": "0dfc29c8c8f6a6ea02812a69ae9a63b8bd7b43f5",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 8,
+    "security_total": 0,
+    "annotated_depends_total": 16,
+    "yield_dep_total": 0
+  },
+  "depends_total": 8,
+  "coverage": {
+    "files_total": 9,
+    "files_production": 7,
+    "files_test": 2,
+    "pct_production": 0.7778
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 9,
+    "py_loc": 617,
+    "import_table": {
+      "resilient_agent": 11,
+      "langgraph": 7,
+      "typing": 6,
+      "__future__": 5,
+      "fastapi": 4,
+      "pathlib": 3,
+      "os": 2,
+      "sqlite3": 2,
+      "collections": 2,
+      "hashlib": 2,
+      "contextlib": 1,
+      "re": 1,
+      "dataclasses": 1,
+      "pydantic": 1,
+      "json": 1,
+      "threading": 1,
+      "datetime": 1,
+      "uuid": 1,
+      "langchain_core": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "src/resilient_agent/app.py",
+        "line": 27,
+        "token": "app.state",
+        "text": "app.state.repository = repository"
+      },
+      {
+        "file": "src/resilient_agent/app.py",
+        "line": 28,
+        "token": "app.state",
+        "text": "app.state.service = RunService(build_graph(repository, checkpointer), repository)"
+      },
+      {
+        "file": "src/resilient_agent/app.py",
+        "line": 38,
+        "token": "app.state",
+        "text": "return cast(RunService, request.app.state.service)"
+      },
+      {
+        "file": "tests/test_api.py",
+        "line": 39,
+        "token": "app.state",
+        "text": "assert client.app.state.repository.count_changes(operation_id) == 1"
+      },
+      {
+        "file": "tests/test_api.py",
+        "line": 52,
+        "token": "app.state",
+        "text": "assert client.app.state.repository.count_changes(pending[\"interrupt\"][\"operation_id\"]) == 0"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 5
+}

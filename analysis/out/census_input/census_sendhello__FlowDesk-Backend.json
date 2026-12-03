@@ -1,0 +1,307 @@
+{
+  "full_name": "sendhello/FlowDesk-Backend",
+  "commit_sha": "2441f382da6a30ed875ac9c20cd13111fa0c1d60",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 73,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 73,
+  "coverage": {
+    "files_total": 78,
+    "files_production": 56,
+    "files_test": 22,
+    "pct_production": 0.7179
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 78,
+    "py_loc": 11255,
+    "import_table": {
+      "app": 177,
+      "__future__": 63,
+      "sqlalchemy": 51,
+      "uuid": 36,
+      "datetime": 20,
+      "fastapi": 16,
+      "typing": 15,
+      "pytest": 15,
+      "tests": 14,
+      "pydantic": 9,
+      "zoneinfo": 6,
+      "logging": 5,
+      "alembic": 4,
+      "dataclasses": 4,
+      "httpx": 4,
+      "asyncio": 3,
+      "jwt": 3,
+      "enum": 3,
+      "functools": 2,
+      "starlette": 2,
+      "sys": 2,
+      "collections": 2,
+      "os": 2,
+      "scripts": 2,
+      "uvicorn": 1,
+      "pydantic_settings": 1,
+      "json": 1,
+      "math": 1,
+      "a": 1,
+      "it": 1,
+      "asyncpg": 1,
+      "argparse": 1,
+      "random": 1,
+      "pytest_asyncio": 1,
+      "time": 1,
+      "cryptography": 1,
+      "two": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 28,
+        "token": "settings",
+        "text": "url=settings.database_url,"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 47,
+        "token": "settings",
+        "text": "connectable = create_async_engine(settings.database_url, poolclass=pool.NullPool)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 26,
+        "token": "add_middleware",
+        "text": "# Order is load-bearing. `add_middleware` inserts at index 0, so the LAST call is the"
+      },
+      {
+        "file": "app/main.py",
+        "line": 33,
+        "token": "add_middleware",
+        "text": "app.add_middleware(ErrorEnvelopeMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 34,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 52,
+        "token": "add_middleware",
+        "text": "app.add_middleware(ProxyHeadersMiddleware, trusted_hosts=\"*\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "api_router.include_router(organizations.router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "api_router.include_router(categories.router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "api_router.include_router(users.router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "api_router.include_router(incidents.router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 23,
+        "token": "include_router",
+        "text": "api_router.include_router(notifications.router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "api_router.include_router(analytics.router)"
+      },
+      {
+        "file": "app/api/v1/routes/analytics.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/api/v1/routes/analytics.py",
+        "line": 60,
+        "token": "settings",
+        "text": "timezone=settings.reporting_timezone,"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 17,
+        "token": "settings",
+        "text": "\"\"\"Typed application settings loaded from the environment.\"\"\""
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 88,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 93,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/core/exceptions.py",
+        "line": 158,
+        "token": "add_middleware",
+        "text": "how D-13 presented to the frontend for a sprint. `Starlette.add_middleware` inserts at"
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 32,
+        "token": "settings",
+        "text": "level = getattr(logging, settings.log_level.upper(), logging.INFO)"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 28,
+        "token": "settings",
+        "text": "return PyJWKClient(settings.supabase_jwks_url)"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 43,
+        "token": "settings",
+        "text": "audience=settings.jwt_audience,"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 44,
+        "token": "settings",
+        "text": "issuer=settings.jwt_issuer,"
+      },
+      {
+        "file": "app/db/session.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/db/session.py",
+        "line": 18,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "app/services/analytics_service.py",
+        "line": 37,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/services/analytics_service.py",
+        "line": 55,
+        "token": "settings",
+        "text": "return ZoneInfo(settings.reporting_timezone)"
+      },
+      {
+        "file": "app/services/analytics_service.py",
+        "line": 171,
+        "token": "settings",
+        "text": "week_expr = _week_expr(settings.reporting_timezone)"
+      },
+      {
+        "file": "app/services/supabase_admin.py",
+        "line": 40,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/services/supabase_admin.py",
+        "line": 131,
+        "token": "settings",
+        "text": "self._base = settings.supabase_url.rstrip(\"/\")"
+      },
+      {
+        "file": "app/services/supabase_admin.py",
+        "line": 132,
+        "token": "settings",
+        "text": "self._key = settings.supabase_service_role_key"
+      },
+      {
+        "file": "app/services/supabase_admin.py",
+        "line": 133,
+        "token": "settings",
+        "text": "self._timeout = settings.admin_api_timeout_seconds"
+      },
+      {
+        "file": "app/services/supabase_admin.py",
+        "line": 134,
+        "token": "settings",
+        "text": "self._invite_redirect = settings.invite_redirect_url"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,151 @@
+{
+  "full_name": "smartbusai/smart-bus",
+  "commit_sha": "e038a20c427a9e520fd82f118694a2f6c3ccb4a1",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 2,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 2,
+  "coverage": {
+    "files_total": 19,
+    "files_production": 18,
+    "files_test": 1,
+    "pct_production": 0.9474
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 19,
+    "py_loc": 468,
+    "import_table": {
+      "src": 32,
+      "pandas": 8,
+      "fastapi": 6,
+      "typing": 3,
+      "numpy": 3,
+      "sklearn": 2,
+      "pydantic": 2,
+      "pydantic_settings": 1,
+      "logging": 1,
+      "supabase": 1,
+      "abc": 1,
+      "joblib": 1,
+      "os": 1
+    },
+    "hits": [
+      {
+        "file": "services/ai/test_imports.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "services/ai/test_imports.py",
+        "line": 9,
+        "token": "settings",
+        "text": "print(\"Project Name:\", settings.PROJECT_NAME)"
+      },
+      {
+        "file": "services/ai/src/main.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "services/ai/src/main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "title=settings.PROJECT_NAME,"
+      },
+      {
+        "file": "services/ai/src/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "openapi_url=f\"{settings.API_V1_STR}/openapi.json\""
+      },
+      {
+        "file": "services/ai/src/main.py",
+        "line": 13,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "services/ai/src/main.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "app.include_router(health.router, prefix=f\"{settings.API_V1_STR}/ai/health\", tags=[\"health\"])"
+      },
+      {
+        "file": "services/ai/src/main.py",
+        "line": 23,
+        "token": "include_router",
+        "text": "app.include_router(eta.router, prefix=f\"{settings.API_V1_STR}/ai/eta\", tags=[\"eta\"])"
+      },
+      {
+        "file": "services/ai/src/main.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "app.include_router(demand.router, prefix=f\"{settings.API_V1_STR}/ai/demand\", tags=[\"demand\"])"
+      },
+      {
+        "file": "services/ai/src/main.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "app.include_router(training.router, prefix=f\"{settings.API_V1_STR}/ai/train\", tags=[\"training\"])"
+      },
+      {
+        "file": "services/ai/src/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "services/ai/src/core/config.py",
+        "line": 16,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "services/ai/src/data/loader.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "services/ai/src/data/loader.py",
+        "line": 8,
+        "token": "settings",
+        "text": "if settings.SUPABASE_URL and settings.SUPABASE_KEY:"
+      },
+      {
+        "file": "services/ai/src/data/loader.py",
+        "line": 9,
+        "token": "settings",
+        "text": "self.supabase: Client = create_client(settings.SUPABASE_URL, settings.SUPABASE_KEY)"
+      },
+      {
+        "file": "services/ai/src/models/base.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "services/ai/src/models/base.py",
+        "line": 21,
+        "token": "settings",
+        "text": "os.makedirs(settings.MODEL_DIR, exist_ok=True)"
+      },
+      {
+        "file": "services/ai/src/models/base.py",
+        "line": 22,
+        "token": "settings",
+        "text": "return os.path.join(settings.MODEL_DIR, f\"{self.__class__.__name__}_{self.version}.joblib\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 18
+}

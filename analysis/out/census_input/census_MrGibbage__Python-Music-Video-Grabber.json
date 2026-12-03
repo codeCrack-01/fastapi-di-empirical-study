@@ -1,0 +1,315 @@
+{
+  "full_name": "MrGibbage/Python-Music-Video-Grabber",
+  "commit_sha": "02d95b4f796ca700d298b4125fed45432bb13d96",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 70,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 70,
+  "coverage": {
+    "files_total": 28,
+    "files_production": 22,
+    "files_test": 6,
+    "pct_production": 0.7857
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 28,
+    "py_loc": 3986,
+    "import_table": {
+      "__future__": 17,
+      "music_video_grabber": 15,
+      "json": 13,
+      "pathlib": 12,
+      "datetime": 8,
+      "logging": 7,
+      "typing": 6,
+      "fastapi": 5,
+      "httpx": 5,
+      "os": 4,
+      "plexapi": 4,
+      "dataclasses": 4,
+      "yt_dlp": 3,
+      "contextlib": 3,
+      "shutil": 3,
+      "urllib": 3,
+      "pytube": 2,
+      "requests": 2,
+      "hmac": 2,
+      "time": 2,
+      "sqlite3": 2,
+      "zoneinfo": 2,
+      "pydantic": 2,
+      "collections": 2,
+      "subprocess": 2,
+      "re": 2,
+      "smtplib": 2,
+      "email": 2,
+      "xml": 2,
+      "pprint": 1,
+      "dotenv": 1,
+      "hashlib": 1,
+      "secrets": 1,
+      "argparse": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "uuid": 1,
+      "tempfile": 1,
+      "cloudscraper": 1,
+      "difflib": 1,
+      "unicodedata": 1,
+      "signal": 1,
+      "sys": 1,
+      "pytest": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "music_video_grabber/auth.py",
+        "line": 29,
+        "token": "settings",
+        "text": "def make_session(settings: Settings) -> str:"
+      },
+      {
+        "file": "music_video_grabber/auth.py",
+        "line": 30,
+        "token": "settings",
+        "text": "if not settings.session_signing_secret:"
+      },
+      {
+        "file": "music_video_grabber/auth.py",
+        "line": 34,
+        "token": "settings",
+        "text": "settings.session_signing_secret.encode(), issued.encode(), hashlib.sha256"
+      },
+      {
+        "file": "music_video_grabber/auth.py",
+        "line": 39,
+        "token": "settings",
+        "text": "def valid_session(value: str | None, settings: Settings) -> bool:"
+      },
+      {
+        "file": "music_video_grabber/auth.py",
+        "line": 40,
+        "token": "settings",
+        "text": "if not value or not settings.session_signing_secret:"
+      },
+      {
+        "file": "music_video_grabber/auth.py",
+        "line": 47,
+        "token": "settings",
+        "text": "if age < 0 or age > settings.dashboard_session_ttl_hours * 3600:"
+      },
+      {
+        "file": "music_video_grabber/auth.py",
+        "line": 50,
+        "token": "settings",
+        "text": "settings.session_signing_secret.encode(), issued.encode(), hashlib.sha256"
+      },
+      {
+        "file": "music_video_grabber/auth.py",
+        "line": 55,
+        "token": "settings",
+        "text": "def dashboard_authenticated(request: Request, settings: Settings) -> bool:"
+      },
+      {
+        "file": "music_video_grabber/auth.py",
+        "line": 56,
+        "token": "settings",
+        "text": "return valid_session(request.cookies.get(SESSION_COOKIE), settings)"
+      },
+      {
+        "file": "music_video_grabber/auth.py",
+        "line": 72,
+        "token": "settings",
+        "text": "def api_principal(authorization: str | None, settings: Settings, db: Database) -> Principal | None:"
+      },
+      {
+        "file": "music_video_grabber/auth.py",
+        "line": 76,
+        "token": "settings",
+        "text": "if settings.api_token and hmac.compare_digest(token, settings.api_token):"
+      },
+      {
+        "file": "music_video_grabber/auth.py",
+        "line": 93,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "music_video_grabber/auth.py",
+        "line": 97,
+        "token": "settings",
+        "text": "if dashboard_authenticated(request, settings):"
+      },
+      {
+        "file": "music_video_grabber/auth.py",
+        "line": 99,
+        "token": "settings",
+        "text": "principal = api_principal(authorization, settings, db)"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from .db import database_from_settings"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 21,
+        "token": "settings",
+        "text": "db = database_from_settings(settings)"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 23,
+        "token": "settings",
+        "text": "media_result = import_media_directory(db, settings.media_dir)"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 31,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 32,
+        "token": "settings",
+        "text": "source = sqlite3.connect(settings.database_path)"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 45,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 46,
+        "token": "settings",
+        "text": "db = database_from_settings(settings)"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 48,
+        "token": "settings",
+        "text": "library, media = PlexReadOnlyClient(settings).snapshot_library()"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 55,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 56,
+        "token": "settings",
+        "text": "db = database_from_settings(settings)"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 59,
+        "token": "settings",
+        "text": "\"SELECT plex_section_key FROM plex_libraries WHERE title=?\", (settings.plex_library_title,)"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 83,
+        "token": "settings",
+        "text": "client = PlexPlaylistClient(settings.plex_url, settings.plex_token)"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 101,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 102,
+        "token": "settings",
+        "text": "db = database_from_settings(settings)"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 106,
+        "token": "settings",
+        "text": "(settings.plex_library_title,),"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 133,
+        "token": "settings",
+        "text": "return settings, db, plans, preferences, cutoff.isoformat()"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 138,
+        "token": "settings",
+        "text": "settings, _db, plans, preferences, cutoff = _selected_plex_playlist_plans()"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 139,
+        "token": "settings",
+        "text": "client = PlexPlaylistClient(settings.plex_url, settings.plex_token)"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 155,
+        "token": "settings",
+        "text": "settings, _db, plans, preferences, cutoff = _selected_plex_playlist_plans()"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 156,
+        "token": "settings",
+        "text": "client = PlexPlaylistClient(settings.plex_url, settings.plex_token)"
+      },
+      {
+        "file": "music_video_grabber/cli.py",
+        "line": 173,
+        "token": "settings",
+        "text": "settings.database_path.parent / \"backups\" / f\"plex-playlist-refresh-{stamp}.json\""
+      },
+      {
+        "file": "music_video_grabber/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "music_video_grabber/config.py",
+        "line": 64,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "music_video_grabber/db.py",
+        "line": 466,
+        "token": "settings",
+        "text": "def database_from_settings(settings: Settings) -> Database:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

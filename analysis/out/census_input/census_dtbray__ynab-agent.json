@@ -1,0 +1,330 @@
+{
+  "full_name": "dtbray/ynab-agent",
+  "commit_sha": "432d5a26c0fc4658e5fef6794c7e9b9248c637bb",
+  "catalog_baseline": "C1; C2; C3; C4",
+  "aggregate": {
+    "depends_total": 15,
+    "security_total": 1,
+    "annotated_depends_total": 8,
+    "yield_dep_total": 3
+  },
+  "depends_total": 15,
+  "coverage": {
+    "files_total": 217,
+    "files_production": 145,
+    "files_test": 72,
+    "pct_production": 0.6682
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 217,
+    "py_loc": 67760,
+    "import_table": {
+      "ynab_agent": 673,
+      "__future__": 164,
+      "datetime": 92,
+      "typing": 91,
+      "numpy": 69,
+      "collections": 59,
+      "pytest": 56,
+      "json": 46,
+      "pydantic": 44,
+      "dataclasses": 39,
+      "asyncio": 38,
+      "sqlalchemy": 37,
+      "typer": 34,
+      "pathlib": 32,
+      "hashlib": 24,
+      "enum": 20,
+      "alembic": 18,
+      "fastapi": 15,
+      "decimal": 14,
+      "ynab": 10,
+      "uuid": 9,
+      "concurrent": 9,
+      "math": 9,
+      "contextlib": 7,
+      "logging": 5,
+      "importlib": 5,
+      "rich": 4,
+      "multiprocessing": 4,
+      "threading": 4,
+      "types": 4,
+      "time": 3,
+      "pyxirr": 3,
+      "inspect": 3,
+      "sqlite3": 3,
+      "pydantic_settings": 2,
+      "os": 2,
+      "urllib": 2,
+      "subprocess": 2,
+      "starlette": 2,
+      "scipy": 2,
+      "unicodedata": 2,
+      "base64": 1,
+      "secrets": 1,
+      "requests": 1,
+      "hmac": 1,
+      "ipaddress": 1,
+      "csv": 1,
+      "io": 1,
+      "tempfile": 1,
+      "functools": 1,
+      "plotly": 1,
+      "platform": 1,
+      "itertools": 1,
+      "pydantic_core": 1,
+      "statistics": 1,
+      "ast": 1,
+      "sys": 1,
+      "re": 1,
+      "unittest": 1,
+      "pickle": 1
+    },
+    "hits": [
+      {
+        "file": "migrations/env.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from ynab_agent.config import settings"
+      },
+      {
+        "file": "migrations/env.py",
+        "line": 28,
+        "token": "settings",
+        "text": "normal CLI usage follows the application DATABASE_URL/database_path settings."
+      },
+      {
+        "file": "migrations/env.py",
+        "line": 34,
+        "token": "settings",
+        "text": "return settings.effective_database_url"
+      },
+      {
+        "file": "src/ynab_agent/cli.py",
+        "line": 33,
+        "token": "settings",
+        "text": "from ynab_agent.config import settings as settings"
+      },
+      {
+        "file": "src/ynab_agent/cli_support.py",
+        "line": 19,
+        "token": "settings",
+        "text": "def configure_logging(app_settings: Settings) -> None:"
+      },
+      {
+        "file": "src/ynab_agent/cli_support.py",
+        "line": 20,
+        "token": "settings",
+        "text": "\"\"\"Configure command logging from settings resolved at invocation time.\"\"\""
+      },
+      {
+        "file": "src/ynab_agent/cli_support.py",
+        "line": 22,
+        "token": "settings",
+        "text": "level=getattr(logging, app_settings.log_level.upper()),"
+      },
+      {
+        "file": "src/ynab_agent/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/ynab_agent/config.py",
+        "line": 51,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "src/ynab_agent/poller.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from ynab_agent.config import settings"
+      },
+      {
+        "file": "src/ynab_agent/poller.py",
+        "line": 37,
+        "token": "settings",
+        "text": "budget_id = settings.ynab_plan_id"
+      },
+      {
+        "file": "src/ynab_agent/poller.py",
+        "line": 90,
+        "token": "settings",
+        "text": "interval = interval_minutes or settings.poll_interval_minutes"
+      },
+      {
+        "file": "src/ynab_agent/runtime.py",
+        "line": 28,
+        "token": "settings",
+        "text": "app_settings: Settings,"
+      },
+      {
+        "file": "src/ynab_agent/runtime.py",
+        "line": 34,
+        "token": "settings",
+        "text": "database = factory(app_settings.effective_database_url)"
+      },
+      {
+        "file": "src/ynab_agent/runtime.py",
+        "line": 45,
+        "token": "settings",
+        "text": "app_settings: Settings,"
+      },
+      {
+        "file": "src/ynab_agent/runtime.py",
+        "line": 50,
+        "token": "settings",
+        "text": "async with open_database(app_settings, factory=database_factory) as database:"
+      },
+      {
+        "file": "src/ynab_agent/runtime.py",
+        "line": 56,
+        "token": "settings",
+        "text": "app_settings: Settings,"
+      },
+      {
+        "file": "src/ynab_agent/runtime.py",
+        "line": 61,
+        "token": "settings",
+        "text": "async with open_database(app_settings, factory=database_factory) as database:"
+      },
+      {
+        "file": "src/ynab_agent/runtime.py",
+        "line": 69,
+        "token": "settings",
+        "text": "app_settings: Settings,"
+      },
+      {
+        "file": "src/ynab_agent/runtime.py",
+        "line": 76,
+        "token": "settings",
+        "text": "async with open_database(app_settings, factory=database_factory) as database:"
+      },
+      {
+        "file": "src/ynab_agent/api/client.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from ynab_agent.config import settings"
+      },
+      {
+        "file": "src/ynab_agent/api/client.py",
+        "line": 60,
+        "token": "settings",
+        "text": "auth_mode = settings.ynab_auth_mode.lower()"
+      },
+      {
+        "file": "src/ynab_agent/api/client.py",
+        "line": 64,
+        "token": "settings",
+        "text": "if auth_mode == \"onepassword\" and settings.op_service_account_token:"
+      },
+      {
+        "file": "src/ynab_agent/api/client.py",
+        "line": 66,
+        "token": "settings",
+        "text": "vault=settings.op_vault_name,"
+      },
+      {
+        "file": "src/ynab_agent/api/client.py",
+        "line": 67,
+        "token": "settings",
+        "text": "item=settings.op_item_name"
+      },
+      {
+        "file": "src/ynab_agent/api/client.py",
+        "line": 71,
+        "token": "settings",
+        "text": "if auth_mode == \"pat\" and settings.ynab_access_token:"
+      },
+      {
+        "file": "src/ynab_agent/api/client.py",
+        "line": 72,
+        "token": "settings",
+        "text": "return settings.ynab_access_token.get_secret_value()"
+      },
+      {
+        "file": "src/ynab_agent/api/client.py",
+        "line": 187,
+        "token": "settings",
+        "text": "plan_id = plan_id or settings.ynab_plan_id"
+      },
+      {
+        "file": "src/ynab_agent/api/client.py",
+        "line": 224,
+        "token": "settings",
+        "text": "plan_id = plan_id or settings.ynab_plan_id"
+      },
+      {
+        "file": "src/ynab_agent/api/client.py",
+        "line": 243,
+        "token": "settings",
+        "text": "plan_id = plan_id or settings.ynab_plan_id"
+      },
+      {
+        "file": "src/ynab_agent/api/client.py",
+        "line": 264,
+        "token": "settings",
+        "text": "plan_id = plan_id or settings.ynab_plan_id"
+      },
+      {
+        "file": "src/ynab_agent/api/client.py",
+        "line": 292,
+        "token": "settings",
+        "text": "plan_id = plan_id or settings.ynab_plan_id"
+      },
+      {
+        "file": "src/ynab_agent/api/client.py",
+        "line": 302,
+        "token": "settings",
+        "text": "plan_id = plan_id or settings.ynab_plan_id"
+      },
+      {
+        "file": "src/ynab_agent/api/client.py",
+        "line": 332,
+        "token": "settings",
+        "text": "plan_id = plan_id or settings.ynab_plan_id"
+      },
+      {
+        "file": "src/ynab_agent/api/client.py",
+        "line": 349,
+        "token": "settings",
+        "text": "plan_id = plan_id or settings.ynab_plan_id"
+      },
+      {
+        "file": "src/ynab_agent/api/client.py",
+        "line": 371,
+        "token": "settings",
+        "text": "plan_id = plan_id or settings.ynab_plan_id"
+      },
+      {
+        "file": "src/ynab_agent/api/client.py",
+        "line": 387,
+        "token": "settings",
+        "text": "plan_id = plan_id or settings.ynab_plan_id"
+      },
+      {
+        "file": "src/ynab_agent/api/client.py",
+        "line": 415,
+        "token": "settings",
+        "text": "plan_id = plan_id or settings.ynab_plan_id"
+      },
+      {
+        "file": "src/ynab_agent/api/client.py",
+        "line": 450,
+        "token": "settings",
+        "text": "plan_id = plan_id or settings.ynab_plan_id"
+      },
+      {
+        "file": "src/ynab_agent/api/client.py",
+        "line": 497,
+        "token": "settings",
+        "text": "plan_id = plan_id or settings.ynab_plan_id"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

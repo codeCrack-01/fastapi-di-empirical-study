@@ -1,0 +1,182 @@
+{
+  "full_name": "pmgraham/datagrunt-studio",
+  "commit_sha": "da9e690590af11e8d1ded3e3ba18dadcede8a529",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 29,
+    "files_production": 13,
+    "files_test": 16,
+    "pct_production": 0.4483
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 29,
+    "py_loc": 6389,
+    "import_table": {
+      "app": 46,
+      "pathlib": 15,
+      "fastapi": 9,
+      "pytest": 9,
+      "duckdb": 8,
+      "logging": 7,
+      "dataclasses": 7,
+      "os": 5,
+      "json": 4,
+      "re": 4,
+      "starlette": 4,
+      "uuid": 3,
+      "shutil": 3,
+      "pydantic": 2,
+      "datagrunt": 2,
+      "mimetypes": 2,
+      "concurrent": 2,
+      "google.": 2,
+      "threading": 2,
+      "io": 2,
+      "google.auth": 1,
+      "google.cloud": 1,
+      "asyncio": 1,
+      "base64": 1,
+      "time": 1,
+      "requests": 1,
+      "subprocess": 1,
+      "google.genai": 1,
+      "functools": 1,
+      "it": 1,
+      "stat": 1,
+      "polars": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 97,
+        "token": "settings",
+        "text": "def load_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "add_middleware",
+        "text": "app.add_middleware(OriginGuardMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 149,
+        "token": "settings",
+        "text": "\"Could not parse with default settings. Try adjusting skip rows or picking a different header row.\","
+      },
+      {
+        "file": "backend/app/session.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import load_settings"
+      },
+      {
+        "file": "backend/app/session.py",
+        "line": 8,
+        "token": "settings",
+        "text": "SETTINGS = load_settings()"
+      },
+      {
+        "file": "backend/tests/test_api.py",
+        "line": 808,
+        "token": "settings",
+        "text": "assert error.startswith(\"Could not parse with default settings.\")"
+      },
+      {
+        "file": "backend/tests/test_config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import default_data_dir, ensure_private_dir, load_settings"
+      },
+      {
+        "file": "backend/tests/test_config.py",
+        "line": 102,
+        "token": "settings",
+        "text": "def test_load_settings_survives_container_style_foreign_ownership(monkeypatch, tmp_path):"
+      },
+      {
+        "file": "backend/tests/test_config.py",
+        "line": 107,
+        "token": "settings",
+        "text": "load_settings() must not raise merely because STUDIO_DATA_DIR points at"
+      },
+      {
+        "file": "backend/tests/test_config.py",
+        "line": 115,
+        "token": "settings",
+        "text": "assert load_settings().data_dir == target.resolve()"
+      },
+      {
+        "file": "backend/tests/test_config.py",
+        "line": 118,
+        "token": "settings",
+        "text": "def test_load_settings_default_dir_still_rejects_foreign_ownership(monkeypatch, tmp_path):"
+      },
+      {
+        "file": "backend/tests/test_config.py",
+        "line": 119,
+        "token": "settings",
+        "text": "\"\"\"The flip side of the fix: with no STUDIO_DATA_DIR set, load_settings()"
+      },
+      {
+        "file": "backend/tests/test_config.py",
+        "line": 131,
+        "token": "settings",
+        "text": "load_settings()"
+      },
+      {
+        "file": "backend/tests/test_config.py",
+        "line": 136,
+        "token": "settings",
+        "text": "assert load_settings().data_dir == (tmp_path / \"explicit\").resolve()"
+      },
+      {
+        "file": "backend/tests/test_config.py",
+        "line": 141,
+        "token": "settings",
+        "text": "assert load_settings().gcs_allowed_buckets == frozenset()"
+      },
+      {
+        "file": "backend/tests/test_config.py",
+        "line": 146,
+        "token": "settings",
+        "text": "assert load_settings().gcs_allowed_buckets == frozenset({\"partner-drop\", \"vendor-inbox\"})"
+      },
+      {
+        "file": "backend/tests/test_config.py",
+        "line": 151,
+        "token": "settings",
+        "text": "assert load_settings().gcs_allowed_buckets == frozenset({\"alpha\", \"beta\"})"
+      },
+      {
+        "file": "backend/tests/test_config.py",
+        "line": 156,
+        "token": "settings",
+        "text": "assert load_settings().gcs_allowed_projects == frozenset()"
+      },
+      {
+        "file": "backend/tests/test_config.py",
+        "line": 161,
+        "token": "settings",
+        "text": "assert load_settings().gcs_allowed_projects == frozenset({\"analytics-prod\", \"analytics-stage\"})"
+      },
+      {
+        "file": "backend/tests/test_config.py",
+        "line": 166,
+        "token": "settings",
+        "text": "assert load_settings().gcs_allowed_projects == frozenset({\"one\", \"two\"})"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 20
+}

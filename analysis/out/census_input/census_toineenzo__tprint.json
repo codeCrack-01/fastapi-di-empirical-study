@@ -1,0 +1,304 @@
+{
+  "full_name": "toineenzo/tprint",
+  "commit_sha": "ffb6d2cb429e930585a5ca0947f1640127c7e4e4",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 56,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 56,
+  "coverage": {
+    "files_total": 32,
+    "files_production": 32,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 32,
+    "py_loc": 6571,
+    "import_table": {
+      "app": 44,
+      "fastapi": 20,
+      "os": 10,
+      "json": 10,
+      "PIL": 8,
+      "datetime": 7,
+      "re": 5,
+      "urllib": 5,
+      "typing": 5,
+      "pathlib": 4,
+      "uuid": 4,
+      "pydantic": 4,
+      "contextlib": 3,
+      "secrets": 3,
+      "barcode": 2,
+      "collections": 2,
+      "asyncio": 2,
+      "io": 2,
+      "threading": 2,
+      "calendar": 1,
+      "qrcode": 1,
+      "random": 1,
+      "would": 1,
+      "sqlite3": 1,
+      "unicodedata": 1,
+      "icalendar": 1,
+      "starlette": 1,
+      "textwrap": 1,
+      "logging": 1,
+      "whichever": 1,
+      "time": 1,
+      "fitz": 1,
+      "escpos": 1,
+      "hashlib": 1
+    },
+    "hits": [
+      {
+        "file": "app/auth.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app import settings as settings_store"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 23,
+        "token": "settings",
+        "text": "return settings_store.auth_enabled()"
+      },
+      {
+        "file": "app/content.py",
+        "line": 180,
+        "token": "settings",
+        "text": "\"\"\"How many entries exist per kind and language, for the settings UI.\"\"\""
+      },
+      {
+        "file": "app/db.py",
+        "line": 28,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS settings ("
+      },
+      {
+        "file": "app/db.py",
+        "line": 252,
+        "token": "settings",
+        "text": "# Columns added to `settings` after its first release, with the exact"
+      },
+      {
+        "file": "app/db.py",
+        "line": 277,
+        "token": "settings",
+        "text": "# above; an existing install is marked done by _migrate_settings, since"
+      },
+      {
+        "file": "app/db.py",
+        "line": 287,
+        "token": "settings",
+        "text": "def _migrate_settings(conn: sqlite3.Connection) -> None:"
+      },
+      {
+        "file": "app/db.py",
+        "line": 288,
+        "token": "settings",
+        "text": "\"\"\"Add any settings column missing from an older database."
+      },
+      {
+        "file": "app/db.py",
+        "line": 297,
+        "token": "settings",
+        "text": "\"SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'settings'\""
+      },
+      {
+        "file": "app/db.py",
+        "line": 301,
+        "token": "settings",
+        "text": "existing = {row[\"name\"] for row in conn.execute(\"PRAGMA table_info(settings)\").fetchall()}"
+      },
+      {
+        "file": "app/db.py",
+        "line": 304,
+        "token": "settings",
+        "text": "conn.execute(f\"ALTER TABLE settings ADD COLUMN {name} {definition}\")"
+      },
+      {
+        "file": "app/db.py",
+        "line": 307,
+        "token": "settings",
+        "text": "# user's settings in it, so the wizard must not appear."
+      },
+      {
+        "file": "app/db.py",
+        "line": 308,
+        "token": "settings",
+        "text": "conn.execute(\"UPDATE settings SET setup_done = 1\")"
+      },
+      {
+        "file": "app/db.py",
+        "line": 320,
+        "token": "settings",
+        "text": "_migrate_settings(conn)"
+      },
+      {
+        "file": "app/db.py",
+        "line": 322,
+        "token": "settings",
+        "text": "conn.execute(\"INSERT OR IGNORE INTO settings (id) VALUES (1)\")"
+      },
+      {
+        "file": "app/db.py",
+        "line": 344,
+        "token": "settings",
+        "text": "queue and the printer settings (including the logo) all go. The tables are"
+      },
+      {
+        "file": "app/db.py",
+        "line": 353,
+        "token": "settings",
+        "text": "\"settings\","
+      },
+      {
+        "file": "app/db.py",
+        "line": 370,
+        "token": "settings",
+        "text": "# The settings logo is written straight into DATA_DIR (as `logo-<uuid>.<ext>`,"
+      },
+      {
+        "file": "app/db.py",
+        "line": 371,
+        "token": "settings",
+        "text": "# see settings.set_logo) rather than into one of the content dirs above."
+      },
+      {
+        "file": "app/history.py",
+        "line": 57,
+        "token": "settings",
+        "text": "from app import settings as settings_store"
+      },
+      {
+        "file": "app/history.py",
+        "line": 59,
+        "token": "get_settings",
+        "text": "current = settings_store.get_settings()"
+      },
+      {
+        "file": "app/i18n.py",
+        "line": 101,
+        "token": "settings",
+        "text": "\"settings\": \"Settings\","
+      },
+      {
+        "file": "app/i18n.py",
+        "line": 102,
+        "token": "settings",
+        "text": "\"settings_title\": \"Printer settings\","
+      },
+      {
+        "file": "app/i18n.py",
+        "line": 103,
+        "token": "settings",
+        "text": "\"settings_tab_frame\": \"Frame\","
+      },
+      {
+        "file": "app/i18n.py",
+        "line": 104,
+        "token": "settings",
+        "text": "\"settings_tab_output\": \"Output\","
+      },
+      {
+        "file": "app/i18n.py",
+        "line": 105,
+        "token": "settings",
+        "text": "\"settings_tab_content\": \"Content\","
+      },
+      {
+        "file": "app/i18n.py",
+        "line": 106,
+        "token": "settings",
+        "text": "\"settings_intro\": \"These apply to every receipt printed by the app — think of header/footer as a template \\\"frame\\\" around whatever content you print. This does"
+      },
+      {
+        "file": "app/i18n.py",
+        "line": 107,
+        "token": "settings",
+        "text": "\"settings_header_text\": \"Header text\","
+      },
+      {
+        "file": "app/i18n.py",
+        "line": 108,
+        "token": "settings",
+        "text": "\"settings_header_hint\": \"Printed at the top of every receipt, one line per line typed. Use {datetime} for the current date and time.\","
+      },
+      {
+        "file": "app/i18n.py",
+        "line": 109,
+        "token": "settings",
+        "text": "\"settings_footer_text\": \"Footer text\","
+      },
+      {
+        "file": "app/i18n.py",
+        "line": 110,
+        "token": "settings",
+        "text": "\"settings_footer_hint\": \"Printed at the bottom of every receipt, one line per line typed. Use {datetime} for the current date and time.\","
+      },
+      {
+        "file": "app/i18n.py",
+        "line": 111,
+        "token": "settings",
+        "text": "\"settings_logo\": \"Header logo\","
+      },
+      {
+        "file": "app/i18n.py",
+        "line": 112,
+        "token": "settings",
+        "text": "\"settings_logo_hint\": \"Optional image printed above the header text on every receipt.\","
+      },
+      {
+        "file": "app/i18n.py",
+        "line": 113,
+        "token": "settings",
+        "text": "\"settings_remove_logo\": \"Remove logo\","
+      },
+      {
+        "file": "app/i18n.py",
+        "line": 114,
+        "token": "settings",
+        "text": "\"settings_current_logo\": \"Current logo:\","
+      },
+      {
+        "file": "app/i18n.py",
+        "line": 115,
+        "token": "settings",
+        "text": "\"settings_text_style\": \"Default text style\","
+      },
+      {
+        "file": "app/i18n.py",
+        "line": 116,
+        "token": "settings",
+        "text": "\"settings_bold\": \"Bold by default\","
+      },
+      {
+        "file": "app/i18n.py",
+        "line": 117,
+        "token": "settings",
+        "text": "\"settings_double_width\": \"Double width by default\","
+      },
+      {
+        "file": "app/i18n.py",
+        "line": 118,
+        "token": "settings",
+        "text": "\"settings_align\": \"Default alignment\","
+      },
+      {
+        "file": "app/i18n.py",
+        "line": 122,
+        "token": "settings",
+        "text": "\"save_settings\": \"Save settings\","
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

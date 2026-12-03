@@ -1,0 +1,193 @@
+{
+  "full_name": "v1ct0r-ops/vlv-Backend",
+  "commit_sha": "d8ef6a701d8dcafff727c0c309d36e0721ca3444",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 79,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 79,
+  "coverage": {
+    "files_total": 50,
+    "files_production": 41,
+    "files_test": 9,
+    "pct_production": 0.82
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 50,
+    "py_loc": 4648,
+    "import_table": {
+      "core": 62,
+      "models": 45,
+      "sqlalchemy": 30,
+      "schemas": 21,
+      "fastapi": 20,
+      "typing": 11,
+      "pydantic": 9,
+      "services": 8,
+      "datetime": 6,
+      "reportlab": 5,
+      "main": 5,
+      "tests": 5,
+      "slowapi": 4,
+      "enum": 4,
+      "config": 3,
+      "jwt": 3,
+      "decimal": 3,
+      "os": 2,
+      "pydantic_settings": 1,
+      "routers": 1,
+      "dotenv": 1,
+      "passlib": 1,
+      "zoneinfo": 1,
+      "io": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "config.py",
+        "line": 28,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "main.py",
+        "line": 27,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "main.py",
+        "line": 30,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins_list,  # orígenes permitidos (parseados y limpios)"
+      },
+      {
+        "file": "main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "if settings.DEBUG:"
+      },
+      {
+        "file": "main.py",
+        "line": 65,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "main.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(usuarios.router)"
+      },
+      {
+        "file": "main.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(productos.router)"
+      },
+      {
+        "file": "main.py",
+        "line": 68,
+        "token": "include_router",
+        "text": "app.include_router(movimientos.router)"
+      },
+      {
+        "file": "main.py",
+        "line": 69,
+        "token": "include_router",
+        "text": "app.include_router(inventario.router)"
+      },
+      {
+        "file": "main.py",
+        "line": 70,
+        "token": "include_router",
+        "text": "app.include_router(rendiciones.router)"
+      },
+      {
+        "file": "main.py",
+        "line": 71,
+        "token": "include_router",
+        "text": "app.include_router(revendedores.router)"
+      },
+      {
+        "file": "main.py",
+        "line": 72,
+        "token": "include_router",
+        "text": "app.include_router(ventas_revendedor.router)"
+      },
+      {
+        "file": "core/security.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "core/security.py",
+        "line": 40,
+        "token": "settings",
+        "text": "expires_delta or timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "core/security.py",
+        "line": 44,
+        "token": "settings",
+        "text": "return jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)"
+      },
+      {
+        "file": "core/security.py",
+        "line": 51,
+        "token": "settings",
+        "text": "return jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])"
+      },
+      {
+        "file": "core/seed.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "core/seed.py",
+        "line": 65,
+        "token": "settings",
+        "text": "email = settings.SEED_ADMIN_EMAIL"
+      },
+      {
+        "file": "core/seed.py",
+        "line": 66,
+        "token": "settings",
+        "text": "password = settings.SEED_ADMIN_PASSWORD"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 23,
+        "token": "app.state",
+        "text": "app.state.limiter.reset()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 23
+}

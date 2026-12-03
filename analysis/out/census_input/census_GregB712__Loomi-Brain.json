@@ -1,0 +1,328 @@
+{
+  "full_name": "GregB712/Loomi-Brain",
+  "commit_sha": "6ddba737683fbbcd5b8881127a61498cc0dd4e32",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 0,
+    "annotated_depends_total": 3,
+    "yield_dep_total": 1
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 111,
+    "files_production": 92,
+    "files_test": 19,
+    "pct_production": 0.8288
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 111,
+    "py_loc": 21600,
+    "import_table": {
+      "loomi_api": 241,
+      "__future__": 90,
+      "typing": 53,
+      "sqlalchemy": 51,
+      "fastapi": 40,
+      "collections": 27,
+      "dataclasses": 24,
+      "json": 21,
+      "pydantic": 20,
+      "datetime": 18,
+      "pathlib": 16,
+      "asyncio": 12,
+      "alembic": 11,
+      "hashlib": 10,
+      "time": 10,
+      "re": 9,
+      "urllib": 9,
+      "pytest": 8,
+      "starlette": 6,
+      "uuid": 5,
+      "base64": 5,
+      "secrets": 5,
+      "httpx2": 5,
+      "os": 4,
+      "sys": 4,
+      "logging": 3,
+      "structlog": 3,
+      "math": 3,
+      "zipfile": 3,
+      "socket": 3,
+      "contextlib": 2,
+      "struct": 2,
+      "io": 2,
+      "html": 2,
+      "http": 2,
+      "hypothesis": 2,
+      "loomi_worker": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "ast": 1,
+      "operator": 1,
+      "argparse": 1,
+      "csv": 1,
+      "defusedxml": 1,
+      "PIL": 1,
+      "pypdf": 1,
+      "docling": 1,
+      "unicodedata": 1,
+      "anyio": 1,
+      "ipaddress": 1,
+      "signal": 1,
+      "ssl": 1,
+      "random": 1,
+      "chunks": 1,
+      "embeddings": 1,
+      "copy": 1,
+      "wave": 1,
+      "threading": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/migrations/versions/20260728_0001_phase1_foundation.py",
+        "line": 38,
+        "token": "settings",
+        "text": "\"owner_settings\","
+      },
+      {
+        "file": "apps/api/migrations/versions/20260728_0001_phase1_foundation.py",
+        "line": 43,
+        "token": "settings",
+        "text": "op.create_index(\"ix_owner_settings_owner_key\", \"owner_settings\", [\"owner_user_id\", \"key\"])"
+      },
+      {
+        "file": "apps/api/migrations/versions/20260728_0001_phase1_foundation.py",
+        "line": 409,
+        "token": "settings",
+        "text": "\"owner_settings\","
+      },
+      {
+        "file": "apps/api/src/loomi_api/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "apps/api/src/loomi_api/config.py",
+        "line": 12,
+        "token": "settings",
+        "text": "\"\"\"Runtime settings loaded from environment variables.\"\"\""
+      },
+      {
+        "file": "apps/api/src/loomi_api/config.py",
+        "line": 132,
+        "token": "settings",
+        "text": "def validate_auth_settings(self) -> Self:"
+      },
+      {
+        "file": "apps/api/src/loomi_api/config.py",
+        "line": 178,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "from loomi_api.config import Settings, get_settings"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 29,
+        "token": "RequestContext",
+        "text": "from loomi_api.middleware import RequestContextMiddleware"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 34,
+        "token": "get_settings",
+        "text": "resolved_settings = settings or get_settings()"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "db_engine = create_engine(resolved_settings)"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 41,
+        "token": "app.state",
+        "text": "app.state.settings = resolved_settings"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 42,
+        "token": "app.state",
+        "text": "app.state.db_engine = db_engine"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 43,
+        "token": "app.state",
+        "text": "app.state.db_sessionmaker = db_sessionmaker"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "title=resolved_settings.app_name,"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 57,
+        "token": "app.state",
+        "text": "app.state.settings = resolved_settings"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 58,
+        "token": "app.state",
+        "text": "app.state.db_engine = db_engine"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 59,
+        "token": "app.state",
+        "text": "app.state.db_sessionmaker = db_sessionmaker"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 61,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware, allowed_hosts=resolved_settings.trusted_hosts)"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 62,
+        "token": "RequestContext",
+        "text": "app.add_middleware(RequestContextMiddleware, settings=resolved_settings)"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 63,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "allow_origins=resolved_settings.cors_origins,"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 72,
+        "token": "settings",
+        "text": "resolved_settings.csrf_header_name,"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 73,
+        "token": "settings",
+        "text": "resolved_settings.request_id_header,"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 74,
+        "token": "settings",
+        "text": "resolved_settings.trace_id_header,"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 79,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 80,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 81,
+        "token": "include_router",
+        "text": "app.include_router(documents.router)"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 82,
+        "token": "include_router",
+        "text": "app.include_router(ingestion_jobs.router)"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 83,
+        "token": "include_router",
+        "text": "app.include_router(search.router)"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 84,
+        "token": "include_router",
+        "text": "app.include_router(conversations.router)"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 85,
+        "token": "include_router",
+        "text": "app.include_router(agent_runs.router)"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 86,
+        "token": "include_router",
+        "text": "app.include_router(mcp.router)"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 87,
+        "token": "include_router",
+        "text": "app.include_router(skills.router)"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 88,
+        "token": "include_router",
+        "text": "app.include_router(providers.router)"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 89,
+        "token": "include_router",
+        "text": "app.include_router(feedback.router)"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 90,
+        "token": "include_router",
+        "text": "app.include_router(observability.router)"
+      },
+      {
+        "file": "apps/api/src/loomi_api/main.py",
+        "line": 91,
+        "token": "include_router",
+        "text": "app.include_router(voice.router)"
+      },
+      {
+        "file": "apps/api/src/loomi_api/middleware.py",
+        "line": 20,
+        "token": "RequestContext",
+        "text": "class RequestContextMiddleware(BaseHTTPMiddleware):"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

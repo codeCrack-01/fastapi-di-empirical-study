@@ -1,0 +1,317 @@
+{
+  "full_name": "backblaze-b2-samples/colmap-gaussian-splatting-pipeline",
+  "commit_sha": "f0e89d57d42eacb2c8df68415b485ee1a52644be",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 62,
+    "files_production": 38,
+    "files_test": 24,
+    "pct_production": 0.6129
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 62,
+    "py_loc": 6095,
+    "import_table": {
+      "app": 115,
+      "datetime": 18,
+      "pytest": 17,
+      "logging": 13,
+      "fastapi": 12,
+      "pathlib": 9,
+      "io": 9,
+      "time": 8,
+      "PIL": 8,
+      "threading": 7,
+      "numpy": 7,
+      "matplotlib": 6,
+      "json": 5,
+      "botocore": 5,
+      "collections": 5,
+      "pydantic": 5,
+      "main": 4,
+      "sys": 4,
+      "contextlib": 3,
+      "tempfile": 3,
+      "re": 3,
+      "typing": 3,
+      "__future__": 3,
+      "index": 3,
+      "dotenv": 2,
+      "pycolmap": 2,
+      "hashlib": 2,
+      "starlette": 1,
+      "pydantic_settings": 1,
+      "functools": 1,
+      "mimetypes": 1,
+      "urllib": 1,
+      "boto3": 1,
+      "os": 1,
+      "imageio": 1,
+      "a": 1,
+      "shutil": 1,
+      "dataclasses": 1,
+      "uuid": 1,
+      "PyPDF2": 1,
+      "multiprocessing": 1,
+      "argparse": 1,
+      "difflib": 1,
+      "httpx": 1,
+      "export_openapi": 1,
+      "ast": 1,
+      "inspect": 1
+    },
+    "hits": [
+      {
+        "file": "services/api/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from app.config import settings  # noqa: E402"
+      },
+      {
+        "file": "services/api/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "# Required B2 settings are declared with empty-string defaults so that"
+      },
+      {
+        "file": "services/api/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "if not getattr(settings, attr)"
+      },
+      {
+        "file": "services/api/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "if getattr(settings, attr) in PLACEHOLDER_VALUES"
+      },
+      {
+        "file": "services/api/main.py",
+        "line": 77,
+        "token": "settings",
+        "text": "if settings.warm_list_cache_on_startup:"
+      },
+      {
+        "file": "services/api/main.py",
+        "line": 128,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.enable_docs else None,"
+      },
+      {
+        "file": "services/api/main.py",
+        "line": 129,
+        "token": "settings",
+        "text": "redoc_url=\"/redoc\" if settings.enable_docs else None,"
+      },
+      {
+        "file": "services/api/main.py",
+        "line": 130,
+        "token": "settings",
+        "text": "openapi_url=\"/openapi.json\" if settings.enable_docs else None,"
+      },
+      {
+        "file": "services/api/main.py",
+        "line": 148,
+        "token": "add_middleware",
+        "text": "app.add_middleware(BaseHTTPMiddleware, dispatch=ratelimit.rate_limit_middleware)"
+      },
+      {
+        "file": "services/api/main.py",
+        "line": 152,
+        "token": "add_middleware",
+        "text": "app.add_middleware(BaseHTTPMiddleware, dispatch=metrics.timing_middleware)"
+      },
+      {
+        "file": "services/api/main.py",
+        "line": 155,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "services/api/main.py",
+        "line": 157,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "services/api/main.py",
+        "line": 160,
+        "token": "settings",
+        "text": "allow_origin_regex=settings.api_cors_origin_regex or None,"
+      },
+      {
+        "file": "services/api/main.py",
+        "line": 170,
+        "token": "include_router",
+        "text": "app.include_router(health.router, tags=[\"health\"])"
+      },
+      {
+        "file": "services/api/main.py",
+        "line": 171,
+        "token": "include_router",
+        "text": "app.include_router(upload.router, tags=[\"upload\"])"
+      },
+      {
+        "file": "services/api/main.py",
+        "line": 172,
+        "token": "include_router",
+        "text": "app.include_router(files.router, tags=[\"files\"])"
+      },
+      {
+        "file": "services/api/main.py",
+        "line": 173,
+        "token": "include_router",
+        "text": "app.include_router(captures.router, tags=[\"captures\"])"
+      },
+      {
+        "file": "services/api/main.py",
+        "line": 174,
+        "token": "include_router",
+        "text": "app.include_router(metrics.router, tags=[\"metrics\"])"
+      },
+      {
+        "file": "services/api/app/config/__init__.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from app.config.settings import Settings, settings"
+      },
+      {
+        "file": "services/api/app/config/__init__.py",
+        "line": 3,
+        "token": "settings",
+        "text": "__all__ = [\"Settings\", \"settings\"]"
+      },
+      {
+        "file": "services/api/app/config/settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "services/api/app/config/settings.py",
+        "line": 117,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "services/api/app/repo/artifacts.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "services/api/app/repo/artifacts.py",
+        "line": 25,
+        "token": "settings",
+        "text": "Bucket=settings.b2_bucket_name,"
+      },
+      {
+        "file": "services/api/app/repo/artifacts.py",
+        "line": 43,
+        "token": "settings",
+        "text": "response = client.get_object(Bucket=settings.b2_bucket_name, Key=key)"
+      },
+      {
+        "file": "services/api/app/repo/artifacts.py",
+        "line": 59,
+        "token": "settings",
+        "text": "\"Bucket\": settings.b2_bucket_name,"
+      },
+      {
+        "file": "services/api/app/repo/artifacts.py",
+        "line": 84,
+        "token": "settings",
+        "text": "response = client.head_object(Bucket=settings.b2_bucket_name, Key=key)"
+      },
+      {
+        "file": "services/api/app/repo/artifacts.py",
+        "line": 101,
+        "token": "settings",
+        "text": "kwargs: dict = {\"Bucket\": settings.b2_bucket_name, \"Prefix\": prefix, \"MaxKeys\": 1000}"
+      },
+      {
+        "file": "services/api/app/repo/artifacts.py",
+        "line": 136,
+        "token": "settings",
+        "text": "Bucket=settings.b2_bucket_name,"
+      },
+      {
+        "file": "services/api/app/repo/b2_client.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "services/api/app/repo/b2_client.py",
+        "line": 36,
+        "token": "settings",
+        "text": "if not settings.b2_public_url_base:"
+      },
+      {
+        "file": "services/api/app/repo/b2_client.py",
+        "line": 38,
+        "token": "settings",
+        "text": "return f\"{settings.b2_public_url_base}/{quote(key, safe='/')}\""
+      },
+      {
+        "file": "services/api/app/repo/b2_client.py",
+        "line": 45,
+        "token": "settings",
+        "text": "endpoint_url=settings.endpoint_url,"
+      },
+      {
+        "file": "services/api/app/repo/b2_client.py",
+        "line": 46,
+        "token": "settings",
+        "text": "aws_access_key_id=settings.b2_application_key_id,"
+      },
+      {
+        "file": "services/api/app/repo/b2_client.py",
+        "line": 47,
+        "token": "settings",
+        "text": "aws_secret_access_key=settings.b2_application_key,"
+      },
+      {
+        "file": "services/api/app/repo/b2_client.py",
+        "line": 70,
+        "token": "settings",
+        "text": "client.head_bucket(Bucket=settings.b2_bucket_name)"
+      },
+      {
+        "file": "services/api/app/repo/b2_client.py",
+        "line": 86,
+        "token": "settings",
+        "text": "Bucket=settings.b2_bucket_name,"
+      },
+      {
+        "file": "services/api/app/repo/b2_client.py",
+        "line": 140,
+        "token": "settings",
+        "text": "\"Bucket\": settings.b2_bucket_name,"
+      },
+      {
+        "file": "services/api/app/repo/b2_client.py",
+        "line": 185,
+        "token": "settings",
+        "text": "Bucket=settings.b2_bucket_name, Key=key"
+      },
+      {
+        "file": "services/api/app/repo/b2_client.py",
+        "line": 211,
+        "token": "settings",
+        "text": "client.delete_object(Bucket=settings.b2_bucket_name, Key=key)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

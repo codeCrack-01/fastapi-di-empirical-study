@@ -1,0 +1,314 @@
+{
+  "full_name": "bniceley50/adaptive-audio-player",
+  "commit_sha": "da04c94be9d2cd885670cbf6d04f0e75b6c32d44",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 12,
+    "files_production": 8,
+    "files_test": 4,
+    "pct_production": 0.6667
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 12,
+    "py_loc": 2894,
+    "import_table": {
+      "__future__": 10,
+      "os": 8,
+      "pathlib": 8,
+      "fastapi": 8,
+      "unittest": 7,
+      "hashlib": 5,
+      "sys": 5,
+      "tempfile": 5,
+      "json": 4,
+      "re": 4,
+      "typing": 4,
+      "soundfile": 4,
+      "tts_sidecar": 4,
+      "dataclasses": 3,
+      "torch": 3,
+      "uvicorn": 3,
+      "io": 3,
+      "pydantic": 3,
+      "numpy": 3,
+      "chatterbox_sidecar": 3,
+      "hmac": 2,
+      "importlib": 2,
+      "ipaddress": 2,
+      "argparse": 2,
+      "shutil": 2,
+      "subprocess": 2,
+      "chatterbox": 2,
+      "threading": 2,
+      "urllib": 2,
+      "venv": 1,
+      "huggingface_hub": 1,
+      "diffusers": 1,
+      "starlette": 1,
+      "transformers": 1,
+      "contextlib": 1,
+      "platform": 1,
+      "secrets": 1,
+      "signal": 1,
+      "socket": 1,
+      "stat": 1,
+      "time": 1,
+      "uuid": 1,
+      "kokoro": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "chatterbox_sidecar/core.py",
+        "line": 70,
+        "token": "settings",
+        "text": "def load_settings() -> ChatterboxSettings:"
+      },
+      {
+        "file": "chatterbox_sidecar/core.py",
+        "line": 127,
+        "token": "settings",
+        "text": "def verify_runtime_manifest(settings: ChatterboxSettings) -> dict[str, Any]:"
+      },
+      {
+        "file": "chatterbox_sidecar/core.py",
+        "line": 129,
+        "token": "settings",
+        "text": "installed_path = settings.runtime_root / \"install-manifest.json\""
+      },
+      {
+        "file": "chatterbox_sidecar/core.py",
+        "line": 180,
+        "token": "settings",
+        "text": "settings: ChatterboxSettings, manifest: dict[str, Any]"
+      },
+      {
+        "file": "chatterbox_sidecar/core.py",
+        "line": 182,
+        "token": "settings",
+        "text": "if settings.model_root.is_symlink():"
+      },
+      {
+        "file": "chatterbox_sidecar/core.py",
+        "line": 185,
+        "token": "settings",
+        "text": "resolved_root = settings.model_root.resolve(strict=True)"
+      },
+      {
+        "file": "chatterbox_sidecar/core.py",
+        "line": 198,
+        "token": "settings",
+        "text": "candidate = settings.model_root / relative"
+      },
+      {
+        "file": "chatterbox_sidecar/core.py",
+        "line": 222,
+        "token": "settings",
+        "text": "def verify_chatterbox_runtime(settings: ChatterboxSettings) -> dict[str, Path]:"
+      },
+      {
+        "file": "chatterbox_sidecar/core.py",
+        "line": 223,
+        "token": "settings",
+        "text": "manifest = verify_runtime_manifest(settings)"
+      },
+      {
+        "file": "chatterbox_sidecar/core.py",
+        "line": 225,
+        "token": "settings",
+        "text": "return verify_model_resources(settings, manifest)"
+      },
+      {
+        "file": "chatterbox_sidecar/server.py",
+        "line": 19,
+        "token": "settings",
+        "text": "load_settings,"
+      },
+      {
+        "file": "chatterbox_sidecar/server.py",
+        "line": 39,
+        "token": "settings",
+        "text": "def __init__(self, settings: ChatterboxSettings) -> None:"
+      },
+      {
+        "file": "chatterbox_sidecar/server.py",
+        "line": 40,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "chatterbox_sidecar/server.py",
+        "line": 51,
+        "token": "settings",
+        "text": "verify_chatterbox_runtime(self._settings)"
+      },
+      {
+        "file": "chatterbox_sidecar/server.py",
+        "line": 69,
+        "token": "settings",
+        "text": "self._settings.model_root, \"cuda\""
+      },
+      {
+        "file": "chatterbox_sidecar/server.py",
+        "line": 122,
+        "token": "settings",
+        "text": "settings: ChatterboxSettings | None = None,"
+      },
+      {
+        "file": "chatterbox_sidecar/server.py",
+        "line": 125,
+        "token": "settings",
+        "text": "resolved_settings = settings or load_settings()"
+      },
+      {
+        "file": "chatterbox_sidecar/server.py",
+        "line": 126,
+        "token": "settings",
+        "text": "resolved_engine = engine or LocalChatterboxEngine(resolved_settings)"
+      },
+      {
+        "file": "chatterbox_sidecar/server.py",
+        "line": 151,
+        "token": "settings",
+        "text": "resolved_settings.launch_secret,"
+      },
+      {
+        "file": "chatterbox_sidecar/server.py",
+        "line": 207,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "chatterbox_sidecar/server.py",
+        "line": 208,
+        "token": "settings",
+        "text": "engine = LocalChatterboxEngine(settings)"
+      },
+      {
+        "file": "chatterbox_sidecar/server.py",
+        "line": 209,
+        "token": "settings",
+        "text": "app = create_app(settings, engine)"
+      },
+      {
+        "file": "chatterbox_sidecar/server.py",
+        "line": 217,
+        "token": "settings",
+        "text": "host=settings.host,"
+      },
+      {
+        "file": "chatterbox_sidecar/server.py",
+        "line": 218,
+        "token": "settings",
+        "text": "port=settings.port,"
+      },
+      {
+        "file": "chatterbox_sidecar/test_core.py",
+        "line": 14,
+        "token": "settings",
+        "text": "def test_settings_require_loopback_containment_and_launch_secret(self) -> None:"
+      },
+      {
+        "file": "chatterbox_sidecar/test_core.py",
+        "line": 27,
+        "token": "settings",
+        "text": "settings = core.load_settings()"
+      },
+      {
+        "file": "chatterbox_sidecar/test_core.py",
+        "line": 28,
+        "token": "settings",
+        "text": "self.assertEqual(settings.runtime_root, runtime_root)"
+      },
+      {
+        "file": "chatterbox_sidecar/test_core.py",
+        "line": 29,
+        "token": "settings",
+        "text": "self.assertEqual(settings.launch_secret, \"a\" * 64)"
+      },
+      {
+        "file": "chatterbox_sidecar/test_core.py",
+        "line": 36,
+        "token": "settings",
+        "text": "core.load_settings()"
+      },
+      {
+        "file": "chatterbox_sidecar/test_core.py",
+        "line": 43,
+        "token": "settings",
+        "text": "core.load_settings()"
+      },
+      {
+        "file": "chatterbox_sidecar/test_core.py",
+        "line": 54,
+        "token": "settings",
+        "text": "core.load_settings()"
+      },
+      {
+        "file": "chatterbox_sidecar/test_core.py",
+        "line": 61,
+        "token": "settings",
+        "text": "settings = core.ChatterboxSettings("
+      },
+      {
+        "file": "chatterbox_sidecar/test_core.py",
+        "line": 73,
+        "token": "settings",
+        "text": "self.assertEqual(core.verify_runtime_manifest(settings), expected)"
+      },
+      {
+        "file": "chatterbox_sidecar/test_core.py",
+        "line": 82,
+        "token": "settings",
+        "text": "core.verify_runtime_manifest(settings)"
+      },
+      {
+        "file": "chatterbox_sidecar/test_server.py",
+        "line": 42,
+        "token": "settings",
+        "text": "self.settings = ChatterboxSettings("
+      },
+      {
+        "file": "chatterbox_sidecar/test_server.py",
+        "line": 50,
+        "token": "settings",
+        "text": "self.app = server.create_app(self.settings, self.engine)"
+      },
+      {
+        "file": "tts_sidecar/core.py",
+        "line": 99,
+        "token": "settings",
+        "text": "def load_settings() -> SidecarSettings:"
+      },
+      {
+        "file": "tts_sidecar/core.py",
+        "line": 280,
+        "token": "settings",
+        "text": "def read_model_resource_status(settings: SidecarSettings) -> dict[str, int | bool]:"
+      },
+      {
+        "file": "tts_sidecar/core.py",
+        "line": 282,
+        "token": "settings",
+        "text": "(settings.model_root / relative_name).is_file()"
+      },
+      {
+        "file": "tts_sidecar/core.py",
+        "line": 286,
+        "token": "settings",
+        "text": "verify_kokoro_resources(settings.model_root)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

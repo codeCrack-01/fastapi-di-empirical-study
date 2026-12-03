@@ -1,0 +1,307 @@
+{
+  "full_name": "OSROOS/OSRS",
+  "commit_sha": "fcbde889a88f7bf3f9a3977e132f6d7f9d176173",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 45,
+    "files_production": 45,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 45,
+    "py_loc": 11171,
+    "import_table": {
+      "src": 27,
+      "typing": 23,
+      "mujoco": 21,
+      "numpy": 21,
+      "time": 19,
+      "os": 18,
+      "threading": 14,
+      "sys": 13,
+      "json": 9,
+      "cv2": 8,
+      "logging": 7,
+      "dynamixel_sdk": 7,
+      "math": 5,
+      "fastapi": 5,
+      "argparse": 4,
+      "random": 4,
+      "serial": 3,
+      "scipy": 3,
+      "webbrowser": 2,
+      "pyrealsense2": 2,
+      "rclpy": 2,
+      "importlib": 2,
+      "re": 2,
+      "base64": 2,
+      "uvicorn": 1,
+      "socket": 1,
+      "subprocess": 1,
+      "ctypes": 1,
+      "sensor_msgs": 1,
+      "cv_bridge": 1,
+      "simulate_cooperative": 1,
+      "inspect": 1,
+      "asyncio": 1,
+      "pydantic": 1,
+      "csv": 1,
+      "collections": 1,
+      "hand_tracker": 1
+    },
+    "hits": [
+      {
+        "file": "src/core/server.py",
+        "line": 27,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/core/server.py",
+        "line": 715,
+        "token": "settings",
+        "text": "@app.get(\"/api/perception/realsense/settings\")"
+      },
+      {
+        "file": "src/core/server.py",
+        "line": 716,
+        "token": "settings",
+        "text": "def get_realsense_settings():"
+      },
+      {
+        "file": "src/core/server.py",
+        "line": 721,
+        "token": "settings",
+        "text": "settings = vision.tracker.get_camera_settings()"
+      },
+      {
+        "file": "src/core/server.py",
+        "line": 722,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "src/core/server.py",
+        "line": 726,
+        "token": "settings",
+        "text": "@app.post(\"/api/perception/realsense/settings\")"
+      },
+      {
+        "file": "src/core/server.py",
+        "line": 727,
+        "token": "settings",
+        "text": "def set_realsense_settings(settings: CameraSettingsRequest):"
+      },
+      {
+        "file": "src/core/server.py",
+        "line": 732,
+        "token": "settings",
+        "text": "update_data = {k: v for k, v in settings.dict().items() if v is not None}"
+      },
+      {
+        "file": "src/core/server.py",
+        "line": 733,
+        "token": "settings",
+        "text": "vision.tracker.set_camera_settings(update_data)"
+      },
+      {
+        "file": "src/modules/perception/force_sensing.py",
+        "line": 74,
+        "token": "settings",
+        "text": "# Load calibration settings"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1027,
+        "token": "settings",
+        "text": "# Mock settings properties"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1036,
+        "token": "settings",
+        "text": "# Camera settings cache to prevent continuous hardware querying overhead"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1037,
+        "token": "settings",
+        "text": "self.camera_settings_cache = {}"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1039,
+        "token": "settings",
+        "text": "def refresh_camera_settings_cache(self):"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1041,
+        "token": "settings",
+        "text": "self.camera_settings_cache = {"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1057,
+        "token": "settings",
+        "text": "self.camera_settings_cache = {"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1072,
+        "token": "settings",
+        "text": "logger.warning(f\"Error querying camera settings from hardware, using defaults: {e}\")"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1073,
+        "token": "settings",
+        "text": "self.camera_settings_cache = {"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1088,
+        "token": "settings",
+        "text": "def get_camera_settings(self) -> Dict[str, Any]:"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1089,
+        "token": "settings",
+        "text": "if not self.camera_settings_cache:"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1090,
+        "token": "settings",
+        "text": "self.refresh_camera_settings_cache()"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1091,
+        "token": "settings",
+        "text": "return self.camera_settings_cache"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1093,
+        "token": "settings",
+        "text": "def set_camera_settings(self, settings: Dict[str, Any]):"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1094,
+        "token": "settings",
+        "text": "if \"hsv_bounds\" in settings:"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1095,
+        "token": "settings",
+        "text": "self.hsv_bounds.update(settings[\"hsv_bounds\"])"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1097,
+        "token": "settings",
+        "text": "if \"filter_mode\" in settings:"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1098,
+        "token": "settings",
+        "text": "self.coord_filter.set_filter_type(settings[\"filter_mode\"])"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1099,
+        "token": "settings",
+        "text": "if \"filter_window\" in settings:"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1100,
+        "token": "settings",
+        "text": "self.coord_filter.set_ma_window(int(settings[\"filter_window\"]))"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1101,
+        "token": "settings",
+        "text": "if \"filter_process_noise\" in settings or \"filter_measurement_noise\" in settings:"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1102,
+        "token": "settings",
+        "text": "pn = settings.get(\"filter_process_noise\", self.coord_filter.process_noise)"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1103,
+        "token": "settings",
+        "text": "mn = settings.get(\"filter_measurement_noise\", self.coord_filter.measurement_noise)"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1107,
+        "token": "settings",
+        "text": "if \"laser_power\" in settings: self._mock_laser_power = float(settings[\"laser_power\"])"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1108,
+        "token": "settings",
+        "text": "if \"emitter_state\" in settings: self._mock_emitter_state = int(settings[\"emitter_state\"])"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1109,
+        "token": "settings",
+        "text": "if \"visual_preset\" in settings: self._mock_visual_preset = int(settings[\"visual_preset\"])"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1110,
+        "token": "settings",
+        "text": "if \"auto_exposure\" in settings: self._mock_auto_exposure = bool(settings[\"auto_exposure\"])"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1111,
+        "token": "settings",
+        "text": "if \"exposure_us\" in settings: self._mock_exposure_us = float(settings[\"exposure_us\"])"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1112,
+        "token": "settings",
+        "text": "if \"auto_white_balance\" in settings: self._mock_auto_white_balance = bool(settings[\"auto_white_balance\"])"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1113,
+        "token": "settings",
+        "text": "if \"white_balance_temp\" in settings: self._mock_white_balance_temp = float(settings[\"white_balance_temp\"])"
+      },
+      {
+        "file": "src/modules/perception/realsense_vision.py",
+        "line": 1116,
+        "token": "settings",
+        "text": "if \"laser_power\" in settings:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,336 @@
+{
+  "full_name": "get2knowio/remo",
+  "commit_sha": "5780f3b4ade70b9b1e7eaea95acfd73024150623",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 2,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 2,
+  "coverage": {
+    "files_total": 235,
+    "files_production": 78,
+    "files_test": 157,
+    "pct_production": 0.3319
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 236,
+    "py_loc": 68185,
+    "import_table": {
+      "remo_cli": 828,
+      "__future__": 210,
+      "pytest": 122,
+      "pathlib": 53,
+      "os": 49,
+      "json": 45,
+      "click": 40,
+      "subprocess": 38,
+      "fastapi": 37,
+      "dataclasses": 31,
+      "time": 30,
+      "sys": 26,
+      "typing": 26,
+      "re": 26,
+      "datetime": 26,
+      "shutil": 22,
+      "collections": 21,
+      "unittest": 20,
+      "tempfile": 16,
+      "enum": 15,
+      "logging": 15,
+      "tests": 15,
+      "asyncio": 14,
+      "urllib": 13,
+      "pydantic": 10,
+      "uuid": 9,
+      "yaml": 9,
+      "importlib": 8,
+      "shlex": 8,
+      "threading": 7,
+      "socket": 7,
+      "hashlib": 5,
+      "uvicorn": 4,
+      "contextlib": 4,
+      "types": 4,
+      "fcntl": 4,
+      "starlette": 4,
+      "secrets": 4,
+      "ast": 4,
+      "signal": 3,
+      "termios": 3,
+      "jinja2": 3,
+      "websockets": 3,
+      "builtins": 3,
+      "stat": 3,
+      "inspect": 3,
+      "errno": 2,
+      "boto3": 2,
+      "hmac": 2,
+      "struct": 2,
+      "argparse": 1,
+      "functools": 1,
+      "InquirerPy": 1,
+      "this": 1,
+      "getpass": 1,
+      "a": 1,
+      "the": 1,
+      "glob": 1,
+      "pty": 1,
+      "resource": 1,
+      "multiprocessing": 1,
+      "http": 1,
+      "math": 1,
+      "tomllib": 1,
+      "today": 1,
+      "textwrap": 1
+    },
+    "hits": [
+      {
+        "file": "src/remo_cli/cli/main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "@click.group(context_settings={\"help_option_names\": [\"-h\", \"--help\"]})"
+      },
+      {
+        "file": "src/remo_cli/cli/shell.py",
+        "line": 254,
+        "token": "get_provider",
+        "text": "from remo_cli.core.provider_registry import get_provider, is_provider_type  # noqa: PLC0415"
+      },
+      {
+        "file": "src/remo_cli/cli/shell.py",
+        "line": 274,
+        "token": "get_provider",
+        "text": "module = get_provider(host.type)"
+      },
+      {
+        "file": "src/remo_cli/cli/web.py",
+        "line": 81,
+        "token": "settings",
+        "text": "settings = WebSettings()"
+      },
+      {
+        "file": "src/remo_cli/cli/web.py",
+        "line": 83,
+        "token": "settings",
+        "text": "settings.bind_host = bind_host"
+      },
+      {
+        "file": "src/remo_cli/cli/web.py",
+        "line": 85,
+        "token": "settings",
+        "text": "settings.bind_port = bind_port"
+      },
+      {
+        "file": "src/remo_cli/cli/web.py",
+        "line": 94,
+        "token": "settings",
+        "text": "if not settings.operator_auth and settings.bind_host in _LOOPBACK:"
+      },
+      {
+        "file": "src/remo_cli/cli/web.py",
+        "line": 95,
+        "token": "settings",
+        "text": "settings.operator_auth = \"none\""
+      },
+      {
+        "file": "src/remo_cli/cli/web.py",
+        "line": 101,
+        "token": "settings",
+        "text": "settings.ssh_control_dir = _ensure_ssh_control_dir(settings.ssh_control_dir)"
+      },
+      {
+        "file": "src/remo_cli/cli/web.py",
+        "line": 104,
+        "token": "settings",
+        "text": "# settings.ssh_control_dir explicitly through build_ssh_base_cmd's"
+      },
+      {
+        "file": "src/remo_cli/cli/web.py",
+        "line": 107,
+        "token": "settings",
+        "text": "# control_dir=settings.ssh_control_dir) -- verified by reading both call"
+      },
+      {
+        "file": "src/remo_cli/cli/web.py",
+        "line": 113,
+        "token": "settings",
+        "text": "os.environ[\"REMO_SSH_CONTROL_DIR\"] = settings.ssh_control_dir"
+      },
+      {
+        "file": "src/remo_cli/cli/web.py",
+        "line": 122,
+        "token": "settings",
+        "text": "app = create_app(settings)"
+      },
+      {
+        "file": "src/remo_cli/cli/web.py",
+        "line": 130,
+        "token": "settings",
+        "text": "click.echo(f\"Remo web service starting on http://{settings.bind_host}:{settings.bind_port}\")"
+      },
+      {
+        "file": "src/remo_cli/cli/web.py",
+        "line": 135,
+        "token": "app.state",
+        "text": "# shutdown phase (web/app.py's _lifespan sets app.state.shutting_down"
+      },
+      {
+        "file": "src/remo_cli/cli/web.py",
+        "line": 141,
+        "token": "settings",
+        "text": "host=settings.bind_host,"
+      },
+      {
+        "file": "src/remo_cli/cli/web.py",
+        "line": 142,
+        "token": "settings",
+        "text": "port=settings.bind_port,"
+      },
+      {
+        "file": "src/remo_cli/cli/providers/factory.py",
+        "line": 42,
+        "token": "get_provider",
+        "text": "get_provider,"
+      },
+      {
+        "file": "src/remo_cli/cli/providers/factory.py",
+        "line": 177,
+        "token": "get_provider",
+        "text": "module = get_provider(descriptor.type_name)"
+      },
+      {
+        "file": "src/remo_cli/cli/providers/factory.py",
+        "line": 247,
+        "token": "get_provider",
+        "text": "module = get_provider(descriptor.type_name)"
+      },
+      {
+        "file": "src/remo_cli/cli/providers/factory.py",
+        "line": 277,
+        "token": "get_provider",
+        "text": "module = get_provider(descriptor.type_name)"
+      },
+      {
+        "file": "src/remo_cli/cli/providers/factory.py",
+        "line": 300,
+        "token": "get_provider",
+        "text": "module = get_provider(descriptor.type_name)"
+      },
+      {
+        "file": "src/remo_cli/cli/providers/factory.py",
+        "line": 316,
+        "token": "get_provider",
+        "text": "module = get_provider(descriptor.type_name)"
+      },
+      {
+        "file": "src/remo_cli/cli/providers/factory.py",
+        "line": 329,
+        "token": "get_provider",
+        "text": "module = get_provider(descriptor.type_name)"
+      },
+      {
+        "file": "src/remo_cli/cli/providers/factory.py",
+        "line": 346,
+        "token": "get_provider",
+        "text": "module = get_provider(descriptor.type_name)"
+      },
+      {
+        "file": "src/remo_cli/cli/providers/factory.py",
+        "line": 362,
+        "token": "get_provider",
+        "text": "module = get_provider(descriptor.type_name)"
+      },
+      {
+        "file": "src/remo_cli/cli/providers/factory.py",
+        "line": 383,
+        "token": "get_provider",
+        "text": "module = get_provider(descriptor.type_name)"
+      },
+      {
+        "file": "src/remo_cli/cli/providers/factory.py",
+        "line": 456,
+        "token": "get_provider",
+        "text": "module = get_provider(descriptor.type_name)"
+      },
+      {
+        "file": "src/remo_cli/cli/providers/factory.py",
+        "line": 484,
+        "token": "get_provider",
+        "text": "module = get_provider(descriptor.type_name)"
+      },
+      {
+        "file": "src/remo_cli/cli/providers/factory.py",
+        "line": 500,
+        "token": "get_provider",
+        "text": "module = get_provider(descriptor.type_name)"
+      },
+      {
+        "file": "src/remo_cli/core/provider_registry.py",
+        "line": 235,
+        "token": "get_provider",
+        "text": "def get_provider(type_name: str) -> ModuleType:"
+      },
+      {
+        "file": "src/remo_cli/core/ssh.py",
+        "line": 341,
+        "token": "settings",
+        "text": "tty settings; otherwise falls back to ``stty sane``."
+      },
+      {
+        "file": "src/remo_cli/providers/aws_descriptor.py",
+        "line": 8,
+        "token": "get_provider",
+        "text": "``get_provider()`` on first verb execution. This keeps the descriptor (and"
+      },
+      {
+        "file": "src/remo_cli/providers/incus.py",
+        "line": 924,
+        "token": "get_container",
+        "text": "def _get_container_status(host: str, user: str, container: str) -> str:"
+      },
+      {
+        "file": "src/remo_cli/providers/incus.py",
+        "line": 990,
+        "token": "get_container",
+        "text": "pre_status = _get_container_status(host, user, container)"
+      },
+      {
+        "file": "src/remo_cli/providers/proxmox_descriptor.py",
+        "line": 7,
+        "token": "get_provider",
+        "text": "is imported lazily by ``get_provider()`` on first verb execution."
+      },
+      {
+        "file": "src/remo_cli/web/app.py",
+        "line": 90,
+        "token": "settings",
+        "text": "def create_app(settings: WebSettings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "src/remo_cli/web/app.py",
+        "line": 106,
+        "token": "settings",
+        "text": "settings = settings or WebSettings()"
+      },
+      {
+        "file": "src/remo_cli/web/app.py",
+        "line": 116,
+        "token": "settings",
+        "text": "operator_auth_provider = build_operator_auth_provider(settings)"
+      },
+      {
+        "file": "src/remo_cli/web/app.py",
+        "line": 141,
+        "token": "settings",
+        "text": "settings.forward_auth_header,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

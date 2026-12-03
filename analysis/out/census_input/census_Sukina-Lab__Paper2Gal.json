@@ -1,0 +1,300 @@
+{
+  "full_name": "Sukina-Lab/Paper2Gal",
+  "commit_sha": "5528dbe1d0bd02d64602617926cc88d0e37ed33f",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 24,
+    "files_production": 24,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 24,
+    "py_loc": 2074,
+    "import_table": {
+      "fastapi": 11,
+      "os": 8,
+      "logging": 5,
+      "json": 4,
+      "uuid": 4,
+      "fitz": 4,
+      "asyncio": 3,
+      "starlette": 3,
+      "tempfile": 3,
+      "re": 3,
+      "openai": 3,
+      "time": 2,
+      "subprocess": 1,
+      "sys": 1,
+      "threading": 1,
+      "urllib": 1,
+      "webbrowser": 1,
+      "math": 1,
+      "signal": 1,
+      "shutil": 1,
+      "tkinter": 1,
+      "PIL": 1,
+      "backend": 1,
+      "contextlib": 1,
+      "aiosqlite": 1,
+      "pydantic": 1,
+      "typing": 1,
+      "base64": 1,
+      "docx": 1,
+      "edge_tts": 1
+    },
+    "hits": [
+      {
+        "file": "run.py",
+        "line": 322,
+        "token": "settings",
+        "text": "r = urllib.request.urlopen(\"http://127.0.0.1:8000/api/settings\", timeout=2)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 46,
+        "token": "add_middleware",
+        "text": "app.add_middleware(NoCacheMiddleware)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 47,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "from .routers import paper, script, question, tts, saves, characters, settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(paper.router, prefix=\"/api\", tags=[\"paper\"])"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(script.router, prefix=\"/api\", tags=[\"script\"])"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(question.router, prefix=\"/api\", tags=[\"question\"])"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(tts.router, prefix=\"/api\", tags=[\"tts\"])"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(saves.router, prefix=\"/api\", tags=[\"saves\"])"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(characters.router, prefix=\"/api\", tags=[\"characters\"])"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(settings.router, prefix=\"/api\", tags=[\"settings\"])"
+      },
+      {
+        "file": "backend/models/database.py",
+        "line": 26,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS settings ("
+      },
+      {
+        "file": "backend/routers/settings.py",
+        "line": 14,
+        "token": "settings",
+        "text": "@router.get(\"/settings\")"
+      },
+      {
+        "file": "backend/routers/settings.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "async def get_settings():"
+      },
+      {
+        "file": "backend/routers/settings.py",
+        "line": 17,
+        "token": "settings",
+        "text": "cursor = await db.execute(\"SELECT key, value FROM settings\")"
+      },
+      {
+        "file": "backend/routers/settings.py",
+        "line": 36,
+        "token": "settings",
+        "text": "@router.post(\"/settings\")"
+      },
+      {
+        "file": "backend/routers/settings.py",
+        "line": 37,
+        "token": "settings",
+        "text": "async def save_settings(req: SettingsRequest):"
+      },
+      {
+        "file": "backend/routers/settings.py",
+        "line": 55,
+        "token": "settings",
+        "text": "\"INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)\","
+      },
+      {
+        "file": "backend/services/llm_service.py",
+        "line": 174,
+        "token": "get_settings",
+        "text": "async def get_settings() -> dict:"
+      },
+      {
+        "file": "backend/services/llm_service.py",
+        "line": 176,
+        "token": "settings",
+        "text": "cursor = await db.execute(\"SELECT key, value FROM settings\")"
+      },
+      {
+        "file": "backend/services/llm_service.py",
+        "line": 182,
+        "token": "settings",
+        "text": "settings: dict,"
+      },
+      {
+        "file": "backend/services/llm_service.py",
+        "line": 188,
+        "token": "settings",
+        "text": "base_url = settings.get(\"api_base_url\", \"\")"
+      },
+      {
+        "file": "backend/services/llm_service.py",
+        "line": 189,
+        "token": "settings",
+        "text": "api_key = settings.get(\"api_key\", \"\")"
+      },
+      {
+        "file": "backend/services/llm_service.py",
+        "line": 190,
+        "token": "settings",
+        "text": "model = settings.get(model_key, \"\") or default_model"
+      },
+      {
+        "file": "backend/services/script_generator.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from .llm_service import get_settings, call_llm, robust_json_parse"
+      },
+      {
+        "file": "backend/services/script_generator.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "settings = await get_settings()"
+      },
+      {
+        "file": "backend/services/script_generator.py",
+        "line": 48,
+        "token": "settings",
+        "text": "result_text = await call_llm(settings, system_prompt, user_message, \"script_model\")"
+      },
+      {
+        "file": "backend/services/script_generator.py",
+        "line": 55,
+        "token": "get_settings",
+        "text": "settings = await get_settings()"
+      },
+      {
+        "file": "backend/services/script_generator.py",
+        "line": 95,
+        "token": "settings",
+        "text": "result_text = await _call_llm_multimodal(settings, system_prompt, user_content, \"paper_model\")"
+      },
+      {
+        "file": "backend/services/script_generator.py",
+        "line": 125,
+        "token": "settings",
+        "text": "async def _call_llm_multimodal(settings: dict, system_prompt: str, user_content: list, model_key: str = \"paper_model\") -> str:"
+      },
+      {
+        "file": "backend/services/script_generator.py",
+        "line": 126,
+        "token": "settings",
+        "text": "base_url = settings.get(\"api_base_url\", \"\")"
+      },
+      {
+        "file": "backend/services/script_generator.py",
+        "line": 127,
+        "token": "settings",
+        "text": "api_key = settings.get(\"api_key\", \"\")"
+      },
+      {
+        "file": "backend/services/script_generator.py",
+        "line": 128,
+        "token": "settings",
+        "text": "model = settings.get(model_key, \"\")"
+      },
+      {
+        "file": "backend/services/story_question.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "from .llm_service import get_settings, call_llm, robust_json_parse"
+      },
+      {
+        "file": "backend/services/story_question.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "settings = await get_settings()"
+      },
+      {
+        "file": "backend/services/story_question.py",
+        "line": 57,
+        "token": "settings",
+        "text": "result_text = await call_llm(settings, system_prompt, user_message, model_key=\"paper_model\")"
+      },
+      {
+        "file": "backend/services/tts_service.py",
+        "line": 37,
+        "token": "settings",
+        "text": "cursor = await db.execute(\"SELECT key, value FROM settings\")"
+      },
+      {
+        "file": "backend/services/tts_service.py",
+        "line": 39,
+        "token": "settings",
+        "text": "settings = {row[0]: row[1] for row in rows}"
+      },
+      {
+        "file": "backend/services/tts_service.py",
+        "line": 42,
+        "token": "settings",
+        "text": "base_url=settings.get(\"api_base_url\", \"\") or None,"
+      },
+      {
+        "file": "backend/services/tts_service.py",
+        "line": 43,
+        "token": "settings",
+        "text": "api_key=settings.get(\"api_key\", \"\"),"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

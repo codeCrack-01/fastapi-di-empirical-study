@@ -1,0 +1,310 @@
+{
+  "full_name": "tbuschbeck/JobMatching",
+  "commit_sha": "3a837e808f7bcfe8c3d3a7770a902a24c1db68c5",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 68,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 2
+  },
+  "depends_total": 68,
+  "coverage": {
+    "files_total": 138,
+    "files_production": 77,
+    "files_test": 61,
+    "pct_production": 0.558
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 138,
+    "py_loc": 21888,
+    "import_table": {
+      "app": 202,
+      "unittest": 75,
+      "sqlalchemy": 65,
+      "pathlib": 60,
+      "sys": 60,
+      "typing": 34,
+      "alembic": 26,
+      "datetime": 19,
+      "types": 13,
+      "requests": 12,
+      "tests": 11,
+      "fastapi": 10,
+      "pydantic": 10,
+      "json": 8,
+      "logging": 5,
+      "uuid": 5,
+      "re": 5,
+      "fastapi_users_db_sqlalchemy": 3,
+      "fastapi_users": 3,
+      "starlette": 3,
+      "gzip": 3,
+      "collections": 3,
+      "redis": 2,
+      "__future__": 2,
+      "argparse": 2,
+      "contextlib": 2,
+      "asyncio": 2,
+      "scripts": 2,
+      "tempfile": 2,
+      "pydantic_settings": 1,
+      "hashlib": 1,
+      "time": 1,
+      "bs4": 1,
+      "dataclasses": 1,
+      "os": 1,
+      "shutil": 1,
+      "celery": 1,
+      "inspect": 1,
+      "importlib": 1,
+      "io": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 12,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url_sync)"
+      },
+      {
+        "file": "alembic/versions/a2b3c4d5e6f7_add_app_settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"add app_settings"
+      },
+      {
+        "file": "alembic/versions/a2b3c4d5e6f7_add_app_settings.py",
+        "line": 3,
+        "token": "settings",
+        "text": "Key-Value-Tabelle fuer zur Laufzeit ueber /admin/settings aenderbare"
+      },
+      {
+        "file": "alembic/versions/a2b3c4d5e6f7_add_app_settings.py",
+        "line": 30,
+        "token": "settings",
+        "text": "'app_settings',"
+      },
+      {
+        "file": "alembic/versions/a2b3c4d5e6f7_add_app_settings.py",
+        "line": 39,
+        "token": "settings",
+        "text": "op.drop_table('app_settings')"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 26,
+        "token": "settings",
+        "text": "reset_password_token_secret = settings.reset_secret"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 27,
+        "token": "settings",
+        "text": "verification_token_secret = settings.verify_secret"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 38,
+        "token": "settings",
+        "text": "return JWTStrategy(secret=settings.secret_key, lifetime_seconds=3600 * 24)"
+      },
+      {
+        "file": "app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "# irgendwo, faellt der Import von `settings` hart aus -- siehe"
+      },
+      {
+        "file": "app/config.py",
+        "line": 90,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 7,
+        "token": "settings",
+        "text": "app = FastAPI(title=\"Job Matching Service\", root_path=settings.root_path)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 11,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "allow_origins=[o.strip() for o in settings.cors_origins.split(\",\") if o.strip()],"
+      },
+      {
+        "file": "app/main.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=\"/auth\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "app.include_router(users.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "app.include_router(profiles.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "app.include_router(search_configs.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 23,
+        "token": "include_router",
+        "text": "app.include_router(paths.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "app.include_router(results.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "app/api/routers/admin.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/api/routers/admin.py",
+        "line": 49,
+        "token": "settings",
+        "text": "from app.services import app_settings, log_reader, profile_chat"
+      },
+      {
+        "file": "app/api/routers/admin.py",
+        "line": 83,
+        "token": "settings",
+        "text": "r = redis.from_url(settings.redis_url, socket_connect_timeout=2)"
+      },
+      {
+        "file": "app/api/routers/admin.py",
+        "line": 151,
+        "token": "settings",
+        "text": "r = redis.from_url(settings.redis_url, socket_connect_timeout=2)"
+      },
+      {
+        "file": "app/api/routers/admin.py",
+        "line": 230,
+        "token": "settings",
+        "text": "anthropic_key_configured=bool(settings.anthropic_api_key),"
+      },
+      {
+        "file": "app/api/routers/admin.py",
+        "line": 791,
+        "token": "settings",
+        "text": "return {app_settings.KEY_MODEL_PROFILE_CHAT: profile_chat.MODEL_PROFILE_CHAT}"
+      },
+      {
+        "file": "app/api/routers/admin.py",
+        "line": 794,
+        "token": "settings",
+        "text": "@router.get(\"/settings\", response_model=AdminSettingsRead)"
+      },
+      {
+        "file": "app/api/routers/admin.py",
+        "line": 795,
+        "token": "settings",
+        "text": "async def list_settings("
+      },
+      {
+        "file": "app/api/routers/admin.py",
+        "line": 803,
+        "token": "settings",
+        "text": "effective = await app_settings.all_settings(session, defaults)"
+      },
+      {
+        "file": "app/api/routers/admin.py",
+        "line": 805,
+        "token": "settings",
+        "text": "settings=["
+      },
+      {
+        "file": "app/api/routers/admin.py",
+        "line": 810,
+        "token": "settings",
+        "text": "allowed_values=list(app_settings.ALLOWED_MODELS),"
+      },
+      {
+        "file": "app/api/routers/admin.py",
+        "line": 817,
+        "token": "settings",
+        "text": "@router.put(\"/settings/{key}\", response_model=AdminSettingRead)"
+      },
+      {
+        "file": "app/api/routers/admin.py",
+        "line": 825,
+        "token": "settings",
+        "text": "app_settings.py geprueft -- ein Tippfehler ist hier ein 400, nicht ein"
+      },
+      {
+        "file": "app/api/routers/admin.py",
+        "line": 828,
+        "token": "settings",
+        "text": "value = await app_settings.set_setting(session, key, payload.value)"
+      },
+      {
+        "file": "app/api/routers/admin.py",
+        "line": 829,
+        "token": "settings",
+        "text": "except app_settings.InvalidSetting as exc:"
+      },
+      {
+        "file": "app/api/routers/admin.py",
+        "line": 836,
+        "token": "settings",
+        "text": "allowed_values=list(app_settings.ALLOWED_MODELS),"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

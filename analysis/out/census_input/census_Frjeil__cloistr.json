@@ -1,0 +1,301 @@
+{
+  "full_name": "Frjeil/cloistr",
+  "commit_sha": "647f569b6c564ba10d34f87fc615901f0ff0491c",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 49,
+    "files_production": 46,
+    "files_test": 3,
+    "pct_production": 0.9388
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 49,
+    "py_loc": 4149,
+    "import_table": {
+      "app": 102,
+      "fastapi": 17,
+      "datetime": 11,
+      "__future__": 8,
+      "pydantic": 8,
+      "beanie": 7,
+      "dataclasses": 4,
+      "pwdlib": 4,
+      "typing": 3,
+      "anyio": 3,
+      "authlib": 2,
+      "logging": 2,
+      "time": 2,
+      "collections": 2,
+      "apscheduler": 2,
+      "pytest": 2,
+      "contextlib": 1,
+      "hashlib": 1,
+      "hmac": 1,
+      "secrets": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "motor": 1,
+      "smtplib": 1,
+      "email": 1,
+      "urllib": 1,
+      "starlette": 1,
+      "base64": 1,
+      "types": 1,
+      "asyncio": 1,
+      "io": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RateLimitMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 6,
+        "token": "include_router",
+        "text": "api_router.include_router(health.router, tags=[\"health\"])"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router, prefix=\"/auth\", tags=[\"auth\"])"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "api_router.include_router(spaces.router, prefix=\"/spaces\", tags=[\"spaces\"])"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "api_router.include_router(leaderboard.router, prefix=\"/leaderboard\", tags=[\"leaderboard\"])"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "api_router.include_router(profile.router, prefix=\"/profile\", tags=[\"profile\"])"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "api_router.include_router(checkins.router, prefix=\"/checkins\", tags=[\"checkins\"])"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 12,
+        "token": "include_router",
+        "text": "api_router.include_router(contacts.router, prefix=\"/contacts\", tags=[\"contacts\"])"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 13,
+        "token": "include_router",
+        "text": "api_router.include_router(oauth.router, prefix=\"/oauth\", tags=[\"oauth\"])"
+      },
+      {
+        "file": "backend/app/api/routes/contacts.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/api/routes/contacts.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/routes/contacts.py",
+        "line": 15,
+        "token": "settings",
+        "text": "_send_email(recipient_email=settings.mail_from_address, subject=subject, body=body)"
+      },
+      {
+        "file": "backend/app/api/routes/oauth.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/api/routes/oauth.py",
+        "line": 82,
+        "token": "get_settings",
+        "text": "redirect = RedirectResponse(url=get_settings().frontend_base_url, status_code=302)"
+      },
+      {
+        "file": "backend/app/core/auth_security.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/core/auth_security.py",
+        "line": 36,
+        "token": "get_settings",
+        "text": "return get_settings().env != \"development\""
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 31,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/core/database.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/core/database.py",
+        "line": 105,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/core/database.py",
+        "line": 106,
+        "token": "settings",
+        "text": "if not settings.mongodb_uri:"
+      },
+      {
+        "file": "backend/app/core/database.py",
+        "line": 110,
+        "token": "settings",
+        "text": "mongodb_client = AsyncIOMotorClient(settings.mongodb_uri)"
+      },
+      {
+        "file": "backend/app/core/database.py",
+        "line": 111,
+        "token": "settings",
+        "text": "mongodb_database = mongodb_client[settings.mongodb_db]"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 34,
+        "token": "settings",
+        "text": "base_url = settings.frontend_base_url.rstrip(\"/\") + \"/\""
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 40,
+        "token": "settings",
+        "text": "return settings.frontend_base_url.rstrip(\"/\") + \"/login\""
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 47,
+        "token": "settings",
+        "text": "if settings.env == \"development\" or not settings.smtp_host:"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 52,
+        "token": "settings",
+        "text": "message[\"From\"] = settings.mail_from_address"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 58,
+        "token": "settings",
+        "text": "if settings.smtp_use_ssl:"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 60,
+        "token": "settings",
+        "text": "settings.smtp_host,"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 61,
+        "token": "settings",
+        "text": "settings.smtp_port,"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 62,
+        "token": "settings",
+        "text": "timeout=settings.smtp_timeout_seconds,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

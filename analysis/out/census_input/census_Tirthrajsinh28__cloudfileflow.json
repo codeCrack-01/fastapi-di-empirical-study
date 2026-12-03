@@ -1,0 +1,296 @@
+{
+  "full_name": "Tirthrajsinh28/cloudfileflow",
+  "commit_sha": "79819432d12e97d3d324b092293327f3ea27e162",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 22,
+    "security_total": 0,
+    "annotated_depends_total": 44,
+    "yield_dep_total": 1
+  },
+  "depends_total": 22,
+  "coverage": {
+    "files_total": 25,
+    "files_production": 17,
+    "files_test": 8,
+    "pct_production": 0.68
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 25,
+    "py_loc": 2547,
+    "import_table": {
+      "cloudfileflow": 55,
+      "sqlalchemy": 24,
+      "fastapi": 18,
+      "pathlib": 13,
+      "uuid": 13,
+      "datetime": 9,
+      "typing": 8,
+      "pydantic": 8,
+      "alembic": 7,
+      "collections": 6,
+      "logging": 5,
+      "json": 4,
+      "jwt": 4,
+      "dataclasses": 3,
+      "pytest": 3,
+      "os": 2,
+      "starlette": 2,
+      "re": 2,
+      "threading": 2,
+      "httpx2": 2,
+      "pydantic_settings": 1,
+      "http": 1,
+      "time": 1,
+      "hashlib": 1,
+      "signal": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "src/cloudfileflow/app.py",
+        "line": 16,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "src/cloudfileflow/app.py",
+        "line": 26,
+        "token": "add_middleware",
+        "text": "application.add_middleware(RequestObservabilityMiddleware)"
+      },
+      {
+        "file": "src/cloudfileflow/app.py",
+        "line": 28,
+        "token": "settings",
+        "text": "active_settings = settings or Settings()  # type: ignore[call-arg]"
+      },
+      {
+        "file": "src/cloudfileflow/app.py",
+        "line": 29,
+        "token": "settings",
+        "text": "active_settings.storage_root.parent.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "src/cloudfileflow/app.py",
+        "line": 30,
+        "token": "settings",
+        "text": "if active_settings.auto_migrate:"
+      },
+      {
+        "file": "src/cloudfileflow/app.py",
+        "line": 31,
+        "token": "settings",
+        "text": "upgrade_database(active_settings.database_url)"
+      },
+      {
+        "file": "src/cloudfileflow/app.py",
+        "line": 32,
+        "token": "settings",
+        "text": "engine, session_factory = create_database(active_settings.database_url)"
+      },
+      {
+        "file": "src/cloudfileflow/app.py",
+        "line": 33,
+        "token": "settings",
+        "text": "verify_database_revision(engine, active_settings.database_url)"
+      },
+      {
+        "file": "src/cloudfileflow/app.py",
+        "line": 34,
+        "token": "settings",
+        "text": "application.state.settings = active_settings"
+      },
+      {
+        "file": "src/cloudfileflow/app.py",
+        "line": 36,
+        "token": "settings",
+        "text": "application.state.storage = LocalStorage(active_settings.storage_root)"
+      },
+      {
+        "file": "src/cloudfileflow/app.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "application.include_router(files_router)"
+      },
+      {
+        "file": "src/cloudfileflow/app.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "application.include_router(operations_router)"
+      },
+      {
+        "file": "src/cloudfileflow/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/cloudfileflow/database.py",
+        "line": 155,
+        "token": "app.state",
+        "text": "factory: sessionmaker[Session] = request.app.state.session_factory"
+      },
+      {
+        "file": "src/cloudfileflow/files.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "from cloudfileflow.identity import Principal, current_principal, get_settings"
+      },
+      {
+        "file": "src/cloudfileflow/files.py",
+        "line": 70,
+        "token": "app.state",
+        "text": "return request.app.state.storage  # type: ignore[no-any-return]"
+      },
+      {
+        "file": "src/cloudfileflow/files.py",
+        "line": 95,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "src/cloudfileflow/files.py",
+        "line": 119,
+        "token": "settings",
+        "text": "stored = await storage.put_quarantine(file_id, upload, settings.max_file_bytes)"
+      },
+      {
+        "file": "src/cloudfileflow/identity.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "def get_settings(request: Request) -> Settings:"
+      },
+      {
+        "file": "src/cloudfileflow/identity.py",
+        "line": 20,
+        "token": "app.state",
+        "text": "return cast(Settings, request.app.state.settings)"
+      },
+      {
+        "file": "src/cloudfileflow/identity.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "src/cloudfileflow/identity.py",
+        "line": 37,
+        "token": "settings",
+        "text": "settings.jwt_secret.get_secret_value(),"
+      },
+      {
+        "file": "src/cloudfileflow/identity.py",
+        "line": 39,
+        "token": "settings",
+        "text": "issuer=settings.jwt_issuer,"
+      },
+      {
+        "file": "src/cloudfileflow/operations.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from cloudfileflow.identity import Principal, current_principal, get_settings"
+      },
+      {
+        "file": "src/cloudfileflow/operations.py",
+        "line": 45,
+        "token": "settings",
+        "text": "def require_operator(principal: Principal, settings: Settings) -> None:"
+      },
+      {
+        "file": "src/cloudfileflow/operations.py",
+        "line": 46,
+        "token": "settings",
+        "text": "if settings.operator_owner_id is None or principal.owner_id != settings.operator_owner_id:"
+      },
+      {
+        "file": "src/cloudfileflow/operations.py",
+        "line": 53,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "src/cloudfileflow/operations.py",
+        "line": 56,
+        "token": "settings",
+        "text": "require_operator(principal, settings)"
+      },
+      {
+        "file": "src/cloudfileflow/operations.py",
+        "line": 87,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "src/cloudfileflow/operations.py",
+        "line": 90,
+        "token": "settings",
+        "text": "require_operator(principal, settings)"
+      },
+      {
+        "file": "src/cloudfileflow/worker_cli.py",
+        "line": 13,
+        "token": "settings",
+        "text": "settings = Settings()  # type: ignore[call-arg]"
+      },
+      {
+        "file": "src/cloudfileflow/worker_cli.py",
+        "line": 14,
+        "token": "settings",
+        "text": "settings.storage_root.parent.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "src/cloudfileflow/worker_cli.py",
+        "line": 15,
+        "token": "settings",
+        "text": "if settings.auto_migrate:"
+      },
+      {
+        "file": "src/cloudfileflow/worker_cli.py",
+        "line": 16,
+        "token": "settings",
+        "text": "upgrade_database(settings.database_url)"
+      },
+      {
+        "file": "src/cloudfileflow/worker_cli.py",
+        "line": 17,
+        "token": "settings",
+        "text": "engine, factory = create_database(settings.database_url)"
+      },
+      {
+        "file": "src/cloudfileflow/worker_cli.py",
+        "line": 18,
+        "token": "settings",
+        "text": "verify_database_revision(engine, settings.database_url)"
+      },
+      {
+        "file": "src/cloudfileflow/worker_cli.py",
+        "line": 21,
+        "token": "settings",
+        "text": "LocalStorage(settings.storage_root),"
+      },
+      {
+        "file": "src/cloudfileflow/worker_cli.py",
+        "line": 22,
+        "token": "settings",
+        "text": "max_attempts=settings.worker_max_attempts,"
+      },
+      {
+        "file": "src/cloudfileflow/worker_cli.py",
+        "line": 23,
+        "token": "settings",
+        "text": "retry_base_seconds=settings.worker_retry_base_seconds,"
+      },
+      {
+        "file": "src/cloudfileflow/worker_cli.py",
+        "line": 24,
+        "token": "settings",
+        "text": "claim_timeout_seconds=settings.worker_claim_timeout_seconds,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

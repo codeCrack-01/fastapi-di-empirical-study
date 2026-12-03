@@ -1,0 +1,287 @@
+{
+  "full_name": "nandisudipta-git/dotBRO.in",
+  "commit_sha": "fe0a91b1631b5337a798386eb06888c6985eb082",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 26,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 2
+  },
+  "depends_total": 26,
+  "coverage": {
+    "files_total": 33,
+    "files_production": 33,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 33,
+    "py_loc": 1373,
+    "import_table": {
+      "sqlalchemy": 14,
+      "fastapi": 13,
+      "uuid": 10,
+      "datetime": 6,
+      "contextlib": 5,
+      "collections": 4,
+      "httpx": 4,
+      "functools": 3,
+      "pydantic_settings": 3,
+      "__future__": 3,
+      "pydantic": 2,
+      "typing": 2,
+      "jwt": 2,
+      "starlette": 2,
+      "bcrypt": 1,
+      "dataclasses": 1,
+      "abc": 1
+    },
+    "hits": [
+      {
+        "file": "backend/auth/app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/auth/app/config.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/auth/app/database.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/auth/app/database.py",
+        "line": 46,
+        "token": "get_settings",
+        "text": "database = Database(get_settings().database_url)"
+      },
+      {
+        "file": "backend/auth/app/dependencies.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from .config import Settings, get_settings"
+      },
+      {
+        "file": "backend/auth/app/dependencies.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "def get_token_service(settings: Settings = Depends(get_settings)) -> TokenService:"
+      },
+      {
+        "file": "backend/auth/app/dependencies.py",
+        "line": 24,
+        "token": "settings",
+        "text": "return TokenService(settings)"
+      },
+      {
+        "file": "backend/auth/app/main.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/auth/app/main.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/auth/app/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.service_name, version=\"0.1.0\", lifespan=lifespan)"
+      },
+      {
+        "file": "backend/auth/app/main.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "backend/auth/app/security.py",
+        "line": 30,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/auth/app/security.py",
+        "line": 31,
+        "token": "settings",
+        "text": "self._secret = settings.jwt_secret"
+      },
+      {
+        "file": "backend/auth/app/security.py",
+        "line": 32,
+        "token": "settings",
+        "text": "self._alg = settings.jwt_algorithm"
+      },
+      {
+        "file": "backend/auth/app/security.py",
+        "line": 33,
+        "token": "settings",
+        "text": "self._iss = settings.jwt_issuer"
+      },
+      {
+        "file": "backend/auth/app/security.py",
+        "line": 34,
+        "token": "settings",
+        "text": "self._access_ttl = settings.access_token_ttl_seconds"
+      },
+      {
+        "file": "backend/auth/app/security.py",
+        "line": 35,
+        "token": "settings",
+        "text": "self._refresh_ttl = settings.refresh_token_ttl_seconds"
+      },
+      {
+        "file": "backend/gateway/app/clients.py",
+        "line": 17,
+        "token": "settings",
+        "text": "def __init__(self, http: httpx.AsyncClient, settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/gateway/app/clients.py",
+        "line": 19,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "backend/gateway/app/clients.py",
+        "line": 26,
+        "token": "settings",
+        "text": "f\"{self._settings.auth_url}/introspect\", json={\"token\": token}"
+      },
+      {
+        "file": "backend/gateway/app/clients.py",
+        "line": 42,
+        "token": "settings",
+        "text": "f\"{self._settings.registry_url}/resolve\", json={\"user_id\": user_id}"
+      },
+      {
+        "file": "backend/gateway/app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/gateway/app/config.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/gateway/app/dependencies.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from .config import Settings, get_settings"
+      },
+      {
+        "file": "backend/gateway/app/dependencies.py",
+        "line": 15,
+        "token": "app.state",
+        "text": "return request.app.state.http"
+      },
+      {
+        "file": "backend/gateway/app/dependencies.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "backend/gateway/app/dependencies.py",
+        "line": 22,
+        "token": "settings",
+        "text": "return ControlPlaneClient(http, settings)"
+      },
+      {
+        "file": "backend/gateway/app/dependencies.py",
+        "line": 28,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "backend/gateway/app/dependencies.py",
+        "line": 30,
+        "token": "settings",
+        "text": "return GatewayService(control_plane, http, settings)"
+      },
+      {
+        "file": "backend/gateway/app/main.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/gateway/app/main.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/gateway/app/main.py",
+        "line": 20,
+        "token": "app.state",
+        "text": "app.state.http = httpx.AsyncClient(timeout=settings.upstream_timeout_seconds)"
+      },
+      {
+        "file": "backend/gateway/app/main.py",
+        "line": 22,
+        "token": "app.state",
+        "text": "await app.state.http.aclose()"
+      },
+      {
+        "file": "backend/gateway/app/main.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/gateway/app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.service_name, version=\"0.1.0\", lifespan=lifespan)"
+      },
+      {
+        "file": "backend/gateway/app/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "backend/gateway/app/services.py",
+        "line": 37,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "backend/gateway/app/services.py",
+        "line": 41,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "backend/gateway/app/services.py",
+        "line": 61,
+        "token": "settings",
+        "text": "forwarded = self._settings.forwarded_user_header.lower()"
+      },
+      {
+        "file": "backend/gateway/app/services.py",
+        "line": 68,
+        "token": "settings",
+        "text": "headers[self._settings.forwarded_user_header] = user_id"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

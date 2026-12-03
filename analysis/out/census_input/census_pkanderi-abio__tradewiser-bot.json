@@ -1,0 +1,318 @@
+{
+  "full_name": "pkanderi-abio/tradewiser-bot",
+  "commit_sha": "63d691d30a0de2510164972eb2d6239df66723cf",
+  "catalog_baseline": "C1; C2",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 1,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 59,
+    "files_production": 40,
+    "files_test": 19,
+    "pct_production": 0.678
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 60,
+    "py_loc": 15638,
+    "import_table": {
+      "app": 284,
+      "typing": 29,
+      "__future__": 26,
+      "datetime": 18,
+      "json": 17,
+      "unittest": 17,
+      "pytest": 16,
+      "time": 15,
+      "fastapi": 12,
+      "dataclasses": 11,
+      "alpaca": 8,
+      "threading": 7,
+      "yfinance": 7,
+      "pathlib": 6,
+      "asyncio": 6,
+      "openai": 6,
+      "os": 5,
+      "sys": 5,
+      "re": 5,
+      "pydantic": 4,
+      "hashlib": 4,
+      "pandas": 4,
+      "anthropic": 3,
+      "sqlite3": 3,
+      "collections": 3,
+      "logging": 2,
+      "enum": 2,
+      "argparse": 2,
+      "scripts": 2,
+      "setuptools": 1,
+      "win32serviceutil": 1,
+      "win32service": 1,
+      "win32event": 1,
+      "servicemanager": 1,
+      "socket": 1,
+      "uvicorn": 1,
+      "contextlib": 1,
+      "pydantic_settings": 1,
+      "annotated_types": 1,
+      "groq": 1,
+      "requests": 1,
+      "csv": 1,
+      "importlib": 1,
+      "numpy": 1,
+      "inspect": 1,
+      "SQLite": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "if not settings.BOT_API_KEY or settings.BOT_API_KEY == \"dev-key-disabled\":"
+      },
+      {
+        "file": "app/main.py",
+        "line": 31,
+        "token": "app.state",
+        "text": "app.state.watchlist_task = asyncio.create_task(_populate_expert_watchlist())"
+      },
+      {
+        "file": "app/main.py",
+        "line": 32,
+        "token": "app.state",
+        "text": "app.state.trading_task   = asyncio.create_task(start_trading_loop())"
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "app.state",
+        "text": "task = getattr(app.state, attr, None)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "app.include_router(quotes.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "app.include_router(trades.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(watchlist.router)"
+      },
+      {
+        "file": "app/core/auth.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/auth.py",
+        "line": 11,
+        "token": "settings",
+        "text": "if api_key != settings.BOT_API_KEY:"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 142,
+        "token": "settings",
+        "text": "# (See grouped block above for the full set of NEWS_EVENT_* and NEWS_STRATEGY_* settings)"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 245,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/routes/trades.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/routes/trades.py",
+        "line": 27,
+        "token": "settings",
+        "text": "quantity: Annotated[int, Gt(0), Le(settings.TRADING_MAX_POSITION_SIZE)]"
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 8,
+        "token": "get_provider",
+        "text": "ai_advisor.get_provider() -> str"
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 14,
+        "token": "settings",
+        "text": "• settings.AI_KILL_SWITCH ............... emergency stop; force every decision to HOLD"
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 15,
+        "token": "settings",
+        "text": "• settings.AI_FAIL_CLOSED ............... LLM error → HOLD instead of passing the signal"
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 16,
+        "token": "settings",
+        "text": "• settings.AI_REQUEST_TIMEOUT_SECONDS ... wall-clock budget per LLM call"
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 17,
+        "token": "settings",
+        "text": "• settings.AI_MAX_RETRIES ............... retries with exponential backoff"
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 18,
+        "token": "settings",
+        "text": "• settings.AI_CIRCUIT_BREAKER_THRESHOLD . trip the breaker after N consecutive failures"
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 19,
+        "token": "settings",
+        "text": "• settings.AI_CIRCUIT_BREAKER_COOLDOWN_SECONDS . half-open after cooldown"
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 36,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 53,
+        "token": "settings",
+        "text": "MIN_CONFIDENCE = settings.AI_MIN_CONFIDENCE"
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 55,
+        "token": "settings",
+        "text": "CACHE_TTL = settings.AI_DECISION_CACHE_TTL"
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 56,
+        "token": "settings",
+        "text": "NEWS_TTL = settings.AI_NEWS_CACHE_TTL"
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 58,
+        "token": "settings",
+        "text": "GROQ_MODEL = settings.GROQ_MODEL or \"llama-3.3-70b-versatile\""
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 59,
+        "token": "settings",
+        "text": "OLLAMA_MODEL = settings.OLLAMA_MODEL or \"llama3.2\""
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 60,
+        "token": "settings",
+        "text": "OLLAMA_URL = settings.OLLAMA_URL or \"http://localhost:11434/v1\""
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 87,
+        "token": "settings",
+        "text": "failure_threshold=settings.AI_CIRCUIT_BREAKER_THRESHOLD,"
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 88,
+        "token": "settings",
+        "text": "cooldown_seconds=settings.AI_CIRCUIT_BREAKER_COOLDOWN_SECONDS,"
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 94,
+        "token": "settings",
+        "text": "return not settings.AI_KILL_SWITCH"
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 96,
+        "token": "get_provider",
+        "text": "def get_provider(self) -> str:"
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 97,
+        "token": "settings",
+        "text": "return \"groq\" if settings.GROQ_API_KEY else \"ollama\""
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 100,
+        "token": "settings",
+        "text": "return GROQ_MODEL if settings.GROQ_API_KEY else OLLAMA_MODEL"
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 106,
+        "token": "get_provider",
+        "text": "\"provider\": self.get_provider(),"
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 108,
+        "token": "settings",
+        "text": "\"kill_switch\": settings.AI_KILL_SWITCH,"
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 109,
+        "token": "settings",
+        "text": "\"fail_closed\": settings.AI_FAIL_CLOSED,"
+      },
+      {
+        "file": "app/services/ai_advisor.py",
+        "line": 110,
+        "token": "settings",
+        "text": "\"min_confidence\": settings.AI_MIN_CONFIDENCE,"
+      }
+    ]
+  },
+  "di_lib_hits": [
+    "servicemanager"
+  ],
+  "n_manual_hits": 40
+}

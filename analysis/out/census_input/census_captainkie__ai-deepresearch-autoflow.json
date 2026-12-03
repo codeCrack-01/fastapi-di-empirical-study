@@ -1,0 +1,313 @@
+{
+  "full_name": "captainkie/ai-deepresearch-autoflow",
+  "commit_sha": "a1ce2a90a92dda6cc0c20f0c904b05f3e5cd41ef",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 62,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 62,
+  "coverage": {
+    "files_total": 120,
+    "files_production": 75,
+    "files_test": 45,
+    "pct_production": 0.625
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 121,
+    "py_loc": 10391,
+    "import_table": {
+      "app": 309,
+      "__future__": 108,
+      "httpx": 25,
+      "typing": 24,
+      "collections": 24,
+      "pytest": 21,
+      "json": 15,
+      "fastapi": 14,
+      "asyncio": 11,
+      "pydantic": 8,
+      "aiosqlite": 8,
+      "re": 6,
+      "os": 5,
+      "uuid": 5,
+      "datetime": 5,
+      "secrets": 4,
+      "base64": 4,
+      "dataclasses": 3,
+      "sys": 2,
+      "itertools": 2,
+      "time": 2,
+      "cryptography": 2,
+      "hashlib": 2,
+      "logging": 2,
+      "argon2": 2,
+      "tests": 2,
+      "argparse": 1,
+      "uvicorn": 1,
+      "contextlib": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "sse_starlette": 1,
+      "pathlib": 1,
+      "enum": 1,
+      "trafilatura": 1,
+      "litellm": 1,
+      "ddgs": 1,
+      "jwt": 1,
+      "binascii": 1,
+      "from": 1,
+      "importlib": 1,
+      "urllib": 1,
+      "subprocess": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 4,
+        "token": "app.state",
+        "text": "the SQLite database and builds the shared services onto ``app.state``; shutdown"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "get_settings",
+        "text": "from app.settings import AppSettings, get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "async def _startup(app: FastAPI, settings: AppSettings) -> None:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "db = Database(settings.db_path)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "vault=Vault(resolve_master_key(settings.master_key, settings.app_env)),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "jwt_secret=resolve_jwt_secret(settings.jwt_secret, settings.app_env),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "config_service = ConfigService(db, settings, vault=vault_service)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "if settings.google_client_id and settings.google_client_secret and settings.google_redirect_uri:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 59,
+        "token": "settings",
+        "text": "client_id=settings.google_client_id,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "client_secret=settings.google_client_secret,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "redirect_uri=settings.google_redirect_uri,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 65,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 66,
+        "token": "app.state",
+        "text": "app.state.db = db"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 67,
+        "token": "app.state",
+        "text": "app.state.vault_service = vault_service"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 68,
+        "token": "app.state",
+        "text": "app.state.auth_service = auth_service"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 69,
+        "token": "app.state",
+        "text": "app.state.oauth_http = oauth_http"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 70,
+        "token": "app.state",
+        "text": "app.state.oauth_service = oauth_service"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 71,
+        "token": "app.state",
+        "text": "app.state.config_service = config_service"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 72,
+        "token": "app.state",
+        "text": "app.state.run_service = RunService(db, config_service, settings, vault=vault_service)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 74,
+        "token": "settings",
+        "text": "await seed_demo_users(db, auth_service, settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 78,
+        "token": "app.state",
+        "text": "await app.state.run_service.aclose()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 79,
+        "token": "app.state",
+        "text": "if getattr(app.state, \"oauth_http\", None) is not None:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 80,
+        "token": "app.state",
+        "text": "await app.state.oauth_http.aclose()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 81,
+        "token": "app.state",
+        "text": "await app.state.db.close()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 86,
+        "token": "get_settings",
+        "text": "await _startup(app, get_settings())"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 94,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 96,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 98,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 103,
+        "token": "include_router",
+        "text": "app.include_router(health_router.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 104,
+        "token": "include_router",
+        "text": "app.include_router(setup_router.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 105,
+        "token": "include_router",
+        "text": "app.include_router(auth_router.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 106,
+        "token": "include_router",
+        "text": "app.include_router(config_router.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 107,
+        "token": "include_router",
+        "text": "app.include_router(runs_router.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 108,
+        "token": "include_router",
+        "text": "app.include_router(admin_router.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 109,
+        "token": "include_router",
+        "text": "app.include_router(demo_router.router)"
+      },
+      {
+        "file": "backend/app/settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application-level settings for the HTTP API (distinct from per-run ``RunConfig``)."
+      },
+      {
+        "file": "backend/app/settings.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/settings.py",
+        "line": 28,
+        "token": "settings",
+        "text": "# ``NoDecode`` stops pydantic-settings from JSON-decoding the env value so the"
+      },
+      {
+        "file": "backend/app/settings.py",
+        "line": 74,
+        "token": "get_settings",
+        "text": "def get_settings() -> AppSettings:"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from app.api.deps import forbid_in_demo, get_app_settings, get_auth_service, get_oauth_service"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

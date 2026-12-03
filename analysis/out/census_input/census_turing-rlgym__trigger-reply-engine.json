@@ -1,0 +1,302 @@
+{
+  "full_name": "turing-rlgym/trigger-reply-engine",
+  "commit_sha": "20c6f8b0a21ddeb245b8d702a49c184dc4554070",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 25,
+    "files_production": 19,
+    "files_test": 6,
+    "pct_production": 0.76
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 25,
+    "py_loc": 3703,
+    "import_table": {
+      "app": 43,
+      "__future__": 21,
+      "fastapi": 9,
+      "typing": 7,
+      "logging": 5,
+      "httpx": 4,
+      "os": 4,
+      "dataclasses": 4,
+      "pytest": 4,
+      "asyncio": 3,
+      "json": 3,
+      "pathlib": 2,
+      "time": 2,
+      "uuid": 2,
+      "re": 2,
+      "pydantic": 2,
+      "jinja2": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "secrets": 1,
+      "hashlib": 1,
+      "weakref": 1,
+      "collections": 1,
+      "it": 1,
+      "contextlib": 1,
+      "yaml": 1,
+      "datetime": 1,
+      "itertools": 1,
+      "types": 1,
+      "urllib": 1,
+      "openai": 1,
+      "random": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application configuration via pydantic-settings."
+      },
+      {
+        "file": "app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "``docker-compose.yml``). Gym base URLs are deliberately NOT settings fields"
+      },
+      {
+        "file": "app/config.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 66,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/deps.py",
+        "line": 4,
+        "token": "app.state",
+        "text": "``app.state`` (see ``app.main``); these resolve them per request."
+      },
+      {
+        "file": "app/deps.py",
+        "line": 19,
+        "token": "app.state",
+        "text": "return request.app.state.engine"
+      },
+      {
+        "file": "app/deps.py",
+        "line": 23,
+        "token": "app.state",
+        "text": "return request.app.state.registry"
+      },
+      {
+        "file": "app/deps.py",
+        "line": 35,
+        "token": "app.state",
+        "text": "expected = request.app.state.settings.api_key"
+      },
+      {
+        "file": "app/engine.py",
+        "line": 99,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "app/engine.py",
+        "line": 104,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "app/engine.py",
+        "line": 105,
+        "token": "settings",
+        "text": "self._idempotency = _TTLCache(settings.idempotency_ttl, settings.idempotency_max_entries)"
+      },
+      {
+        "file": "app/engine.py",
+        "line": 209,
+        "token": "settings",
+        "text": "max_retries=self._settings.max_retries,"
+      },
+      {
+        "file": "app/engine.py",
+        "line": 210,
+        "token": "settings",
+        "text": "backoff=self._settings.retry_backoff,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 5,
+        "token": "app.state",
+        "text": "client, and assembles the ``Engine``. These live on ``app.state`` and are handed"
+      },
+      {
+        "file": "app/main.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 34,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "registry = Registry.load(settings.manifests_dir)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "settings.manifests_dir,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 43,
+        "token": "settings",
+        "text": "if settings.use_llm and not settings.openai_api_key:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "generator = build_generator(settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "client = httpx.AsyncClient(timeout=settings.request_timeout)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "engine = Engine(registry=registry, generator=generator, client=client, settings=settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 52,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 53,
+        "token": "app.state",
+        "text": "app.state.registry = registry"
+      },
+      {
+        "file": "app/main.py",
+        "line": 54,
+        "token": "app.state",
+        "text": "app.state.engine = engine"
+      },
+      {
+        "file": "app/main.py",
+        "line": 62,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 77,
+        "token": "settings",
+        "text": "if settings.cors_origins == \"*\":"
+      },
+      {
+        "file": "app/main.py",
+        "line": 80,
+        "token": "settings",
+        "text": "origins = [o.strip() for o in settings.cors_origins.split(\",\") if o.strip()]"
+      },
+      {
+        "file": "app/main.py",
+        "line": 81,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 100,
+        "token": "include_router",
+        "text": "app.include_router(health.router, prefix=\"/api\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 101,
+        "token": "include_router",
+        "text": "app.include_router(trigger.router, prefix=\"/api\", dependencies=[Depends(require_api_key)])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 102,
+        "token": "include_router",
+        "text": "app.include_router(gyms.router, prefix=\"/api\", dependencies=[Depends(require_api_key)])"
+      },
+      {
+        "file": "app/generation/llm.py",
+        "line": 56,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "app/generation/llm.py",
+        "line": 67,
+        "token": "settings",
+        "text": "self._client = AsyncOpenAI(api_key=settings.openai_api_key, timeout=settings.llm_timeout)"
+      },
+      {
+        "file": "app/generation/llm.py",
+        "line": 68,
+        "token": "settings",
+        "text": "self._model = settings.openai_model"
+      },
+      {
+        "file": "app/generation/llm.py",
+        "line": 130,
+        "token": "settings",
+        "text": "def build_generator(settings: Settings) -> Generator:"
+      },
+      {
+        "file": "app/generation/llm.py",
+        "line": 133,
+        "token": "settings",
+        "text": "if settings.use_llm and settings.openai_api_key:"
+      },
+      {
+        "file": "app/generation/llm.py",
+        "line": 134,
+        "token": "settings",
+        "text": "return FallbackGenerator(OpenAIGenerator(settings), stub)"
+      },
+      {
+        "file": "tests/test_auth.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "tests/test_auth.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

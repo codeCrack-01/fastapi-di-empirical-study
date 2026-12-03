@@ -1,0 +1,315 @@
+{
+  "full_name": "huzjie/video-forge-studio",
+  "commit_sha": "a98958c8910609fdf8016efada73eba6c615e3df",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 10,
+    "security_total": 0,
+    "annotated_depends_total": 8,
+    "yield_dep_total": 1
+  },
+  "depends_total": 10,
+  "coverage": {
+    "files_total": 130,
+    "files_production": 111,
+    "files_test": 19,
+    "pct_production": 0.8538
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 130,
+    "py_loc": 7649,
+    "import_table": {
+      "videoforge": 306,
+      "__future__": 108,
+      "sqlalchemy": 59,
+      "logging": 34,
+      "typing": 29,
+      "datetime": 22,
+      "fastapi": 21,
+      "asyncio": 20,
+      "os": 13,
+      "pathlib": 13,
+      "json": 12,
+      "pydantic": 12,
+      "pytest": 12,
+      "rich": 10,
+      "httpx": 8,
+      "typer": 8,
+      "time": 5,
+      "re": 5,
+      "sys": 4,
+      "alembic": 3,
+      "random": 3,
+      "subprocess": 2,
+      "uvicorn": 2,
+      "dataclasses": 2,
+      "uuid": 2,
+      "tempfile": 2,
+      "redis": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "bcrypt": 1,
+      "jose": 1,
+      "collections": 1,
+      "abc": 1,
+      "enum": 1,
+      "hashlib": 1,
+      "hmac": 1,
+      "struct": 1,
+      "socket": 1,
+      "urllib": 1,
+      "shutil": 1,
+      "math": 1,
+      "tenacity": 1,
+      "celery": 1,
+      "pytest_asyncio": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from videoforge.config.settings import get_settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 25,
+        "token": "settings",
+        "text": "\"\"\"Override sqlalchemy.url from settings when present.\"\"\""
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 27,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "alembic/versions/0001_initial.py",
+        "line": 46,
+        "token": "settings",
+        "text": "sa.Column(\"settings_json\", sa.Text(), nullable=True),"
+      },
+      {
+        "file": "src/videoforge/main.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from videoforge.config.settings import get_settings"
+      },
+      {
+        "file": "src/videoforge/main.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/videoforge/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "src/videoforge/main.py",
+        "line": 35,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/videoforge/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "src/videoforge/main.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "src/videoforge/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "(settings.output_dir, \"/media/outputs\"),"
+      },
+      {
+        "file": "src/videoforge/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "(settings.upload_dir, \"/media/uploads\"),"
+      },
+      {
+        "file": "src/videoforge/main.py",
+        "line": 66,
+        "token": "settings",
+        "text": "\"service\": settings.app_name,"
+      },
+      {
+        "file": "src/videoforge/main.py",
+        "line": 76,
+        "token": "settings",
+        "text": "uvicorn.run(\"videoforge.main:app\", host=\"0.0.0.0\", port=8000, reload=settings.debug)"
+      },
+      {
+        "file": "src/videoforge/api/v1/assets.py",
+        "line": 41,
+        "token": "settings",
+        "text": "max_bytes = storage.settings.max_upload_mb * 1024 * 1024"
+      },
+      {
+        "file": "src/videoforge/api/v1/assets.py",
+        "line": 45,
+        "token": "settings",
+        "text": "raise bad_request(f\"File exceeds max size {storage.settings.max_upload_mb}MB\")"
+      },
+      {
+        "file": "src/videoforge/api/v1/health.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from videoforge.config.settings import get_settings"
+      },
+      {
+        "file": "src/videoforge/api/v1/health.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/videoforge/api/v1/health.py",
+        "line": 19,
+        "token": "settings",
+        "text": "service=settings.app_name,"
+      },
+      {
+        "file": "src/videoforge/api/v1/health.py",
+        "line": 44,
+        "token": "settings",
+        "text": "r = aioredis.from_url(settings.redis_url)"
+      },
+      {
+        "file": "src/videoforge/api/v1/health.py",
+        "line": 57,
+        "token": "settings",
+        "text": "return HealthMetrics(metrics={\"version\": __version__, \"engines\": settings.engine_list})"
+      },
+      {
+        "file": "src/videoforge/api/v1/router.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "api_router.include_router(health.router, tags=[\"health\"])"
+      },
+      {
+        "file": "src/videoforge/api/v1/router.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router, prefix=\"/auth\", tags=[\"auth\"])"
+      },
+      {
+        "file": "src/videoforge/api/v1/router.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "api_router.include_router(users.router, prefix=\"/users\", tags=[\"users\"])"
+      },
+      {
+        "file": "src/videoforge/api/v1/router.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "api_router.include_router(projects.router, prefix=\"/projects\", tags=[\"projects\"])"
+      },
+      {
+        "file": "src/videoforge/api/v1/router.py",
+        "line": 23,
+        "token": "include_router",
+        "text": "api_router.include_router(scripts.router, prefix=\"/scripts\", tags=[\"scripts\"])"
+      },
+      {
+        "file": "src/videoforge/api/v1/router.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "api_router.include_router(prompts.router, prefix=\"/prompts\", tags=[\"prompts\"])"
+      },
+      {
+        "file": "src/videoforge/api/v1/router.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "api_router.include_router(generation_jobs.router, prefix=\"/jobs\", tags=[\"jobs\"])"
+      },
+      {
+        "file": "src/videoforge/api/v1/router.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "api_router.include_router(videos.router, prefix=\"/videos\", tags=[\"videos\"])"
+      },
+      {
+        "file": "src/videoforge/api/v1/router.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "api_router.include_router(models.router, prefix=\"/models\", tags=[\"models\"])"
+      },
+      {
+        "file": "src/videoforge/api/v1/router.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "api_router.include_router(evaluation.router, prefix=\"/evaluations\", tags=[\"evaluations\"])"
+      },
+      {
+        "file": "src/videoforge/api/v1/router.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "api_router.include_router(assets.router, prefix=\"/assets\", tags=[\"assets\"])"
+      },
+      {
+        "file": "src/videoforge/cli/commands/init.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from videoforge.config.settings import get_settings"
+      },
+      {
+        "file": "src/videoforge/cli/commands/init.py",
+        "line": 41,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/videoforge/cli/commands/init.py",
+        "line": 42,
+        "token": "settings",
+        "text": "console.print(f\"[green]✅ Admin ensured: {settings.admin_email}[/green]\")"
+      },
+      {
+        "file": "src/videoforge/cli/commands/init.py",
+        "line": 68,
+        "token": "settings",
+        "text": "settings={\"theme\": \"sci-fi\"},"
+      },
+      {
+        "file": "src/videoforge/config/__init__.py",
+        "line": 2,
+        "token": "get_settings",
+        "text": "from videoforge.config.settings import get_settings, Settings"
+      },
+      {
+        "file": "src/videoforge/config/__init__.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "__all__ = [\"get_settings\", \"Settings\"]"
+      },
+      {
+        "file": "src/videoforge/config/logging.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from videoforge.config.settings import get_settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

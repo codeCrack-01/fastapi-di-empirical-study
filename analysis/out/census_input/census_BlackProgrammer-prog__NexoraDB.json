@@ -1,0 +1,316 @@
+{
+  "full_name": "BlackProgrammer-prog/NexoraDB",
+  "commit_sha": "c599b723b706a9efaf0267cdf1b90ce190cc8e76",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 72,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 72,
+  "coverage": {
+    "files_total": 47,
+    "files_production": 40,
+    "files_test": 7,
+    "pct_production": 0.8511
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 48,
+    "py_loc": 11369,
+    "import_table": {
+      "__future__": 38,
+      "nexoradb": 21,
+      "pathlib": 19,
+      "typing": 19,
+      "json": 18,
+      "sys": 16,
+      "fastapi": 13,
+      "nexoradb_admin": 12,
+      "time": 11,
+      "dataclasses": 10,
+      "collections": 9,
+      "argparse": 7,
+      "importlib": 7,
+      "os": 6,
+      "urllib": 5,
+      "pydantic": 5,
+      "textual": 5,
+      "subprocess": 4,
+      "nexoraql": 4,
+      "re": 4,
+      "unittest": 4,
+      "shutil": 3,
+      "setuptools": 3,
+      "base64": 3,
+      "hashlib": 3,
+      "threading": 3,
+      "lark": 3,
+      "types": 3,
+      "hmac": 2,
+      "socketio": 2,
+      "functools": 2,
+      "uuid": 2,
+      "asyncio": 2,
+      "argon2": 2,
+      "tempfile": 2,
+      "random": 1,
+      "datetime": 1,
+      "faker": 1,
+      "secrets": 1,
+      "http": 1,
+      "uvicorn": 1,
+      "signal": 1,
+      "ast": 1,
+      "cryptography": 1,
+      "pytest": 1,
+      "copy": 1
+    },
+    "hits": [
+      {
+        "file": "NexoraDB/src/nexoradb/api/app.py",
+        "line": 49,
+        "token": "settings",
+        "text": "settings: AdminApiSettings | None = None,"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb/api/app.py",
+        "line": 52,
+        "token": "settings",
+        "text": "api_settings = settings or AdminApiSettings()"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb/api/app.py",
+        "line": 53,
+        "token": "settings",
+        "text": "api_settings.validate_for_startup()"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb/api/app.py",
+        "line": 63,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if api_settings.environment != \"production\" else None,"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb/api/app.py",
+        "line": 66,
+        "token": "app.state",
+        "text": "app.state.settings = api_settings"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb/api/app.py",
+        "line": 70,
+        "token": "settings",
+        "text": "state[\"engine\"] = create_doc_engine(api_settings)"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb/api/app.py",
+        "line": 75,
+        "token": "settings",
+        "text": "state[\"native_module\"] = load_native_module(api_settings)"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb/api/app.py",
+        "line": 83,
+        "token": "settings",
+        "text": "state[\"graph_manager\"] = create_graph_manager(api_settings, get_engine())"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb/api/app.py",
+        "line": 86,
+        "token": "include_router",
+        "text": "app.include_router("
+      },
+      {
+        "file": "NexoraDB/src/nexoradb/api/security.py",
+        "line": 129,
+        "token": "app.state",
+        "text": "claims = decode_app_token(credentials.credentials, request.app.state.settings.api_token_secret)"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb/api/security.py",
+        "line": 136,
+        "token": "request.state",
+        "text": "request.state.nexoradb_app_id = claims.app_id"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb/api/security.py",
+        "line": 137,
+        "token": "request.state",
+        "text": "request.state.nexoradb_app_name = claims.app_name"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb/cli/main.py",
+        "line": 158,
+        "token": "Container(",
+        "text": "with Container(id=\"auth-card\"):"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb/cli/main.py",
+        "line": 636,
+        "token": "Container(",
+        "text": "with ScrollableContainer(id=\"monitor-scroll\"):"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb/cli/main.py",
+        "line": 667,
+        "token": "Container(",
+        "text": "with ScrollableContainer(id=\"tokens-scroll\"):"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb/cli/main.py",
+        "line": 688,
+        "token": "Container(",
+        "text": "with ScrollableContainer(id=\"algorithms-scroll\"):"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 78,
+        "token": "settings",
+        "text": "settings: AdminApiSettings | None = None,"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 83,
+        "token": "settings",
+        "text": "app_settings = settings or AdminApiSettings()"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 84,
+        "token": "settings",
+        "text": "app_settings.validate_for_startup()"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 90,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if app_settings.environment != \"production\" else None,"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 93,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 95,
+        "token": "settings",
+        "text": "allow_origins=list(app_settings.allowed_origins),"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 100,
+        "token": "app.state",
+        "text": "app.state.settings = app_settings"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 101,
+        "token": "app.state",
+        "text": "app.state.engine = engine"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 102,
+        "token": "app.state",
+        "text": "app.state.graph_manager = None"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 103,
+        "token": "app.state",
+        "text": "app.state.native_module = None"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 104,
+        "token": "app.state",
+        "text": "app.state.graph_metadata_store = GraphMetadataStore(app_settings.graph_dir)"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 105,
+        "token": "app.state",
+        "text": "app.state.monitoring_state = monitoring_state or MonitoringState()"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 115,
+        "token": "get_settings",
+        "text": "def get_settings() -> AdminApiSettings:"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 116,
+        "token": "app.state",
+        "text": "return app.state.settings"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 119,
+        "token": "app.state",
+        "text": "if app.state.engine is None:"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 120,
+        "token": "app.state",
+        "text": "app.state.engine = resolved_engine_factory(app.state.settings)"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 121,
+        "token": "app.state",
+        "text": "return app.state.engine"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 124,
+        "token": "app.state",
+        "text": "if app.state.native_module is None:"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 125,
+        "token": "app.state",
+        "text": "app.state.native_module = load_native_module(app.state.settings)"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 126,
+        "token": "app.state",
+        "text": "return app.state.native_module"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 129,
+        "token": "app.state",
+        "text": "if app.state.graph_manager is None:"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 130,
+        "token": "app.state",
+        "text": "app.state.graph_manager = create_graph_manager(app.state.settings, get_engine())"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 131,
+        "token": "app.state",
+        "text": "return app.state.graph_manager"
+      },
+      {
+        "file": "NexoraDB/src/nexoradb_admin/app.py",
+        "line": 134,
+        "token": "app.state",
+        "text": "return app.state.graph_metadata_store"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

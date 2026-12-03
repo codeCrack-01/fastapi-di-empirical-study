@@ -1,0 +1,295 @@
+{
+  "full_name": "Christiano0407/api_rest_movies",
+  "commit_sha": "a6f614d091ea1efed32b46d0ba5ed4a6e4f89d38",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 27,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 3
+  },
+  "depends_total": 27,
+  "coverage": {
+    "files_total": 44,
+    "files_production": 43,
+    "files_test": 1,
+    "pct_production": 0.9773
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 44,
+    "py_loc": 2075,
+    "import_table": {
+      "app": 71,
+      "sqlalchemy": 18,
+      "fastapi": 16,
+      "__future__": 12,
+      "typing": 10,
+      "pydantic": 10,
+      "datetime": 9,
+      "collections": 6,
+      "structlog": 5,
+      "alembic": 4,
+      "jwt": 4,
+      "redis": 4,
+      "starlette": 4,
+      "uuid": 3,
+      "asyncio": 2,
+      "logging": 2,
+      "slowapi": 2,
+      "enum": 1,
+      "functools": 1,
+      "pathlib": 1,
+      "pydantic_settings": 1,
+      "sys": 1,
+      "bcrypt": 1,
+      "time": 1,
+      "httpx": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 16,
+        "token": "settings",
+        "text": "str(settings.DATABASE_URL)"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 27,
+        "token": "settings",
+        "text": "url=settings.DATABASE_URL,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "configure_logging(log_level=settings.LOG_LEVEL, environment=settings.ENVIRONMENT)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "title=settings.APP_NAME,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "version=settings.APP_VERSION,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "docs_url='/docs' if settings.docs_enable else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 25,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "allow_origins=[str(o) for o in settings.CORS_ORIGIN],"
+      },
+      {
+        "file": "app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "allow_credentials=settings.CORS_ALLOW_CREDENTIALS,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 33,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestLoggingMiddlewares)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.API_V1_PREFIX)"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 32,
+        "token": "settings",
+        "text": "oath2_scheme = OAuth2PasswordBearer(tokenUrl=f\"{settings.API_V1_PREFIX}/auth/login\")"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 85,
+        "token": "settings",
+        "text": "api_key=settings.TMDB_API_KEY,"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 86,
+        "token": "settings",
+        "text": "access_token=settings.TMDB_ACCESS_TOKEN or None,"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 87,
+        "token": "settings",
+        "text": "base_url=settings.TMDB_BASE_URL,"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 88,
+        "token": "settings",
+        "text": "timeout=settings.TMDB_TIMEOUT_SECONDS,"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 89,
+        "token": "settings",
+        "text": "max_retries=settings.TMDB_MAX_RETRIES,"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 100,
+        "token": "settings",
+        "text": "return CacheService(redis=redis, ttl=settings.CACHE_TTL_SECONDS)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 6,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "api_router.include_router(tmdb.router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "api_router.include_router(cinema.router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "api_router.include_router(account.router)"
+      },
+      {
+        "file": "app/api/v1/endpoints/cinema.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/api/v1/endpoints/cinema.py",
+        "line": 40,
+        "token": "settings",
+        "text": "limit = settings.RATE_LIMITS_PER_MINUTE.get(user.role, 60)"
+      },
+      {
+        "file": "app/api/v1/endpoints/router.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router)"
+      },
+      {
+        "file": "app/api/v1/endpoints/router.py",
+        "line": 12,
+        "token": "include_router",
+        "text": "api_router.include_router(cinema.router)"
+      },
+      {
+        "file": "app/api/v1/endpoints/router.py",
+        "line": 13,
+        "token": "include_router",
+        "text": "api_router.include_router(tmdb.router)"
+      },
+      {
+        "file": "app/api/v1/endpoints/router.py",
+        "line": 14,
+        "token": "include_router",
+        "text": "api_router.include_router(account.router)"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings — loaded from environment / .env via Pydantic Settings v2.\"\"\""
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 136,
+        "token": "settings",
+        "text": "def _validate_production_settings(self) -> Settings:"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 144,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 147,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/core/redis_client.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/redis_client.py",
+        "line": 7,
+        "token": "settings",
+        "text": "_pool = ConnectionPool.from_url(settings.REDIS_URL, decode_response=True)"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 35,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 75,
+        "token": "settings",
+        "text": "token = jwt.encode(payload, settings.jwt_private_key, algorithm=settings.JWT_ALGORITHM)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,306 @@
+{
+  "full_name": "Yojana-Saathi/Yojana-Saathi",
+  "commit_sha": "4b5061d2a547040a76281f9ce8491881630cdfc6",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 12,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 12,
+  "coverage": {
+    "files_total": 39,
+    "files_production": 28,
+    "files_test": 11,
+    "pct_production": 0.7179
+  },
+  "stars_gh": 5,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 40,
+    "py_loc": 6136,
+    "import_table": {
+      "Backend": 41,
+      "__future__": 27,
+      "httpx": 8,
+      "pytest": 7,
+      "pydantic": 6,
+      "fastapi": 6,
+      "re": 5,
+      "jwt": 4,
+      "slowapi": 4,
+      "typing": 4,
+      "dataclasses": 4,
+      "starlette": 4,
+      "asyncio": 3,
+      "uuid": 3,
+      "functools": 2,
+      "pathlib": 2,
+      "structlog": 2,
+      "os": 2,
+      "datetime": 2,
+      "supabase": 2,
+      "sentry_sdk": 2,
+      "json": 2,
+      "groq": 2,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "abc": 1,
+      "logging": 1,
+      "sys": 1,
+      "threading": 1,
+      "time": 1,
+      "collections": 1,
+      "html": 1,
+      "enum": 1,
+      "copy": 1,
+      "inspect": 1,
+      "core": 1
+    },
+    "hits": [
+      {
+        "file": "Backend/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application configuration — single source of truth for all settings."
+      },
+      {
+        "file": "Backend/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "python-dotenv / pydantic-settings). NO secret is ever hardcoded here; only"
+      },
+      {
+        "file": "Backend/config.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "Backend/config.py",
+        "line": 21,
+        "token": "settings",
+        "text": "\"\"\"Typed application settings, populated from the environment.\"\"\""
+      },
+      {
+        "file": "Backend/config.py",
+        "line": 95,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "from .config import Settings, get_settings"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 92,
+        "token": "get_settings",
+        "text": "settings: Settings = get_settings()"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 93,
+        "token": "settings",
+        "text": "configure_logging(settings)"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 97,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 98,
+        "token": "app.state",
+        "text": "app.state.schemes = schemes"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 99,
+        "token": "app.state",
+        "text": "app.state.schemes_by_id = {s.scheme_id: s for s in schemes}"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 100,
+        "token": "app.state",
+        "text": "app.state.llm = GroqClient(settings)"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 101,
+        "token": "app.state",
+        "text": "app.state.request_cache = RequestCache("
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 102,
+        "token": "settings",
+        "text": "ttl_seconds=settings.request_cache_ttl_seconds,"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 103,
+        "token": "settings",
+        "text": "max_size=settings.request_cache_max_size,"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 108,
+        "token": "settings",
+        "text": "if settings.supabase_url and settings.supabase_service_role_key:"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 145,
+        "token": "app.state",
+        "text": "llm_active=app.state.llm.available,"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 146,
+        "token": "settings",
+        "text": "environment=settings.environment,"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 165,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 166,
+        "token": "settings",
+        "text": "configure_logging(settings)"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 176,
+        "token": "settings",
+        "text": "limiter = build_limiter(settings)"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 177,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 178,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SlowAPIMiddleware)"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 182,
+        "token": "add_middleware",
+        "text": "app.add_middleware(PayloadSizeLimitMiddleware)"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 183,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 186,
+        "token": "settings",
+        "text": "configure_cors(app, settings)"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 235,
+        "token": "app.state",
+        "text": "limiter = app.state.limiter"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 384,
+        "token": "app.state",
+        "text": "schemes = list(request.app.state.schemes)"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 393,
+        "token": "app.state",
+        "text": "llm=request.app.state.llm,"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 534,
+        "token": "app.state",
+        "text": "schemes = list(request.app.state.schemes)"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 543,
+        "token": "app.state",
+        "text": "llm=request.app.state.llm,"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 547,
+        "token": "app.state",
+        "text": "request.app.state.request_cache.set(request_id, output.normalized_profile)"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 605,
+        "token": "app.state",
+        "text": "scheme: Scheme | None = request.app.state.schemes_by_id.get(scheme_id)"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 631,
+        "token": "app.state",
+        "text": "profile = request.app.state.request_cache.get(request_id)"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 642,
+        "token": "app.state",
+        "text": "profile=profile, scheme=scheme, llm=request.app.state.llm"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 923,
+        "token": "app.state",
+        "text": "llm=request.app.state.llm,"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 1128,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 1130,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.supabase_jwt_secret, algorithms=[\"HS256\"], audience=\"authenticated\")"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 1174,
+        "token": "app.state",
+        "text": "schemes: tuple[Scheme, ...] = request.app.state.schemes"
+      },
+      {
+        "file": "Backend/main.py",
+        "line": 1175,
+        "token": "app.state",
+        "text": "llm: GroqClient = request.app.state.llm"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

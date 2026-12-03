@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Generate docs/results_consolidated.docx from docs/results_consolidated.md.
+
+Minimal, dependency-light Markdown -> DOCX converter covering the constructs
+used in the consolidated results file: ATX headings, paragraphs, block quotes,
+dash/numbered lists, GitHub pipe tables, horizontal rules, and inline
+**bold** / `code` / _italic_ spans.
+"""
+import os
+import re
+from docx import Document
+from docx.shared import Pt, RGBColor, Inches
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.oxml.ns import qn
+from docx.oxml import OxmlElement
+
+SRC = "docs/results_consolidated.md"
+OUT = "docs/results_consolidated.docx"
+
+doc = Document()
+
+# ---------- base styles ----------
+st = doc.styles["Normal"]
+st.font.name = "Calibri"
+st.font.size = Pt(10.5)
+st.paragraph_format.space_after = Pt(6)
+st.paragraph_format.line_spacing = 1.12
+
+for nm, sz, col in (("Heading 1", 16, 0x1F3864), ("Heading 2", 13, 0x2E5496),
+                    ("Heading 3", 11.5, 0x2E5496), ("Heading 4", 10.5, 0x44546A)):
+    s = doc.styles[nm]
+    s.font.name = "Calibri"
+    s.font.size = Pt(sz)
+    s.font.bold = True
+    s.font.color.rgb = RGBColor((col >> 16) & 255, (col >> 8) & 255, col & 255)
+
+
+def shade(cell, hexcolor):
+    tcPr = cell._tc.get_or_add_tcPr()
+    shd = OxmlElement("w:shd")
+    shd.set(qn("w:val"), "clear")
+    shd.set(qn("w:color"), "auto")
+    shd.set(qn("w:fill"), hexcolor)
+    tcPr.append(shd)
+
+
+INLINE = re.compile(r"(\*\*.+?\*\*|`[^`]+`|_[^_]+_)")
+
+
+def add_inline(par, text):
+    for tok in INLINE.split(text):
+        if not tok:
+            continue
+        if tok.startswith("**") and tok.endswith("**"):
+            r = par.add_run(tok[2:-2]); r.bold = True
+        elif tok.startswith("`") and tok.endswith("`"):
+            r = par.add_run(tok[1:-1]); r.font.name = "Consolas"; r.font.size = Pt(9.5)
+        elif tok.startswith("_") and tok.endswith("_"):
+            r = par.add_run(tok[1:-1]); r.italic = True
+        else:
+            par.add_run(tok)
+
+
+def is_table_row(line):
+    return line.strip().startswith("|") and line.strip().endswith("|")
+
+
+def split_row(line):
+    cells = line.strip().strip("|").split("|")
+    return [c.strip() for c in cells]
+
+
+def add_table(rows):
+    header = rows[0]
+    body = rows[1:]
+    t = doc.add_table(rows=1, cols=len(header))
+    t.style = "Light Grid Accent 1"
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    for j, txt in enumerate(header):
+        cell = t.rows[0].cells[j]
+        cell.text = ""
+        add_inline(cell.paragraphs[0], txt)
+        for r in cell.paragraphs[0].runs:
+            r.bold = True
+        shade(cell, "D9E2F3")
+    for row in body:
+        cells = t.add_row().cells
+        for j in range(len(header)):
+            txt = row[j] if j < len(row) else ""
+            cells[j].text = ""
+            add_inline(cells[j].paragraphs[0], txt)
+    doc.add_paragraph()
+
+
+lines = open(SRC, encoding="utf-8").read().splitlines()
+
+i = 0
+while i < len(lines):
+    line = lines[i]
+    s = line.strip()
+
+    if not s:
+        i += 1
+        continue
+
+    if s == "---":
+        i += 1
+        continue
+
+    m = re.match(r"^(#{1,4})\s+(.*)$", s)
+    if m:
+        lvl = len(m.group(1))
+        doc.add_heading("", level=lvl).add_run(re.sub(r"[`*]", "", m.group(2)))
+        i += 1
+        continue
+
+    if is_table_row(line):
+        rows = []
+        while i < len(lines) and is_table_row(lines[i]):
+            rows.append(split_row(lines[i]))
+            i += 1
+        # drop the |---| separator row
+        rows = [r for r in rows if not all(re.fullmatch(r":?-{2,}:?", c or "-") for c in r)]
+        if rows:
+            add_table(rows)
+        continue
+
+    if s.startswith(">"):
+        buf = []
+        while i < len(lines) and lines[i].strip().startswith(">"):
+            buf.append(lines[i].strip().lstrip(">").strip())
+            i += 1
+        p = doc.add_paragraph(style="Intense Quote")
+        add_inline(p, " ".join(buf))
+        continue
+
+    mb = re.match(r"^[-*]\s+(.*)$", s)
+    mn = re.match(r"^\d+\.\s+(.*)$", s)
+    if mb:
+        p = doc.add_paragraph(style="List Bullet")
+        add_inline(p, mb.group(1))
+        i += 1
+        continue
+    if mn:
+        p = doc.add_paragraph(style="List Number")
+        add_inline(p, mn.group(1))
+        i += 1
+        continue
+
+    # paragraph: gather until blank / structural line
+    buf = [s]
+    i += 1
+    while i < len(lines):
+        nxt = lines[i].strip()
+        if (not nxt or nxt == "---" or is_table_row(lines[i])
+                or re.match(r"^#{1,4}\s", nxt) or nxt.startswith(">")
+                or re.match(r"^[-*]\s", nxt) or re.match(r"^\d+\.\s", nxt)):
+            break
+        buf.append(nxt)
+        i += 1
+    p = doc.add_paragraph()
+    add_inline(p, " ".join(buf))
+
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+doc.save(OUT)
+print("wrote", OUT)

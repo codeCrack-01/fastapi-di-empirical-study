@@ -1,0 +1,258 @@
+{
+  "full_name": "mannskahlon84/flux-image-gen-backend",
+  "commit_sha": "5ef89e73317eea40ef8f992877dff2138587cc90",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 32,
+    "files_production": 27,
+    "files_test": 5,
+    "pct_production": 0.8438
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 32,
+    "py_loc": 1715,
+    "import_table": {
+      "app": 59,
+      "typing": 14,
+      "fastapi": 7,
+      "pydantic": 6,
+      "httpx": 4,
+      "asyncio": 3,
+      "time": 3,
+      "os": 2,
+      "sys": 2,
+      "pytest": 2,
+      "uvicorn": 1,
+      "contextlib": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "logging": 1,
+      "enum": 1,
+      "abc": 1,
+      "base64": 1,
+      "io": 1,
+      "uuid": 1,
+      "torch": 1,
+      "diffusers": 1,
+      "dataclasses": 1,
+      "json": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "logger.info(f\" DEV Provider : {settings.flux_dev_provider.upper()}\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "logger.info(f\" PRO Provider : {settings.flux_pro_provider.upper()}\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 96,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 5,
+        "token": "include_router",
+        "text": "api_router.include_router(generate.router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 6,
+        "token": "include_router",
+        "text": "api_router.include_router(health.router)"
+      },
+      {
+        "file": "app/api/v1/endpoints/health.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/api/v1/endpoints/health.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "app/api/v1/endpoints/health.py",
+        "line": 39,
+        "token": "settings",
+        "text": "dev_provider=settings.flux_dev_provider,"
+      },
+      {
+        "file": "app/api/v1/endpoints/health.py",
+        "line": 40,
+        "token": "settings",
+        "text": "pro_provider=settings.flux_pro_provider,"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 9,
+        "token": "settings",
+        "text": "Application configuration settings loaded from environment variables or .env file."
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 88,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/services/bfl_provider.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/services/bfl_provider.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "self.settings = get_settings()"
+      },
+      {
+        "file": "app/services/bfl_provider.py",
+        "line": 22,
+        "token": "settings",
+        "text": "self._api_key = api_key or self.settings.bfl_api_key"
+      },
+      {
+        "file": "app/services/bfl_provider.py",
+        "line": 89,
+        "token": "settings",
+        "text": "max_timeout = self.settings.request_timeout_seconds"
+      },
+      {
+        "file": "app/services/local_provider.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/services/local_provider.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "self.settings = get_settings()"
+      },
+      {
+        "file": "app/services/local_provider.py",
+        "line": 30,
+        "token": "settings",
+        "text": "self.model_path = model_path or self.settings.local_model_path"
+      },
+      {
+        "file": "app/services/local_provider.py",
+        "line": 50,
+        "token": "settings",
+        "text": "token=self.settings.hf_token,"
+      },
+      {
+        "file": "app/services/manager.py",
+        "line": 2,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/services/manager.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "self.settings = get_settings()"
+      },
+      {
+        "file": "app/services/manager.py",
+        "line": 32,
+        "token": "get_provider",
+        "text": "def get_provider_for_request(self, request: ImageGenerationRequest) -> BaseFluxProvider:"
+      },
+      {
+        "file": "app/services/manager.py",
+        "line": 34,
+        "token": "settings",
+        "text": "Determines the active provider based on model_type and application settings."
+      },
+      {
+        "file": "app/services/manager.py",
+        "line": 37,
+        "token": "settings",
+        "text": "provider_name = self.settings.flux_dev_provider.lower()"
+      },
+      {
+        "file": "app/services/manager.py",
+        "line": 39,
+        "token": "settings",
+        "text": "provider_name = self.settings.flux_pro_provider.lower()"
+      },
+      {
+        "file": "app/services/manager.py",
+        "line": 53,
+        "token": "get_provider",
+        "text": "provider = self.get_provider_for_request(request)"
+      },
+      {
+        "file": "app/services/replicate_provider.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/services/replicate_provider.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "self.settings = get_settings()"
+      },
+      {
+        "file": "app/services/replicate_provider.py",
+        "line": 30,
+        "token": "settings",
+        "text": "self._api_token = api_token or self.settings.replicate_api_token"
+      },
+      {
+        "file": "app/services/replicate_provider.py",
+        "line": 126,
+        "token": "settings",
+        "text": "max_timeout = self.settings.request_timeout_seconds"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 34
+}

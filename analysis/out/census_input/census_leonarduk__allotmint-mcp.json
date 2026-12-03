@@ -1,0 +1,326 @@
+{
+  "full_name": "leonarduk/allotmint-mcp",
+  "commit_sha": "0fd87dffc5bafe972f145db8ae9bd2fedf3ce595",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 44,
+    "files_production": 25,
+    "files_test": 19,
+    "pct_production": 0.5682
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 44,
+    "py_loc": 11135,
+    "import_table": {
+      "app": 41,
+      "__future__": 39,
+      "pydantic_ai": 24,
+      "pytest": 13,
+      "json": 11,
+      "typing": 11,
+      "sys": 10,
+      "pathlib": 10,
+      "logging": 9,
+      "dataclasses": 9,
+      "contextlib": 8,
+      "deps": 7,
+      "mcp": 7,
+      "argparse": 6,
+      "client": 6,
+      "fastapi": 6,
+      "asyncio": 5,
+      "datetime": 5,
+      "time": 5,
+      "uuid": 4,
+      "urllib": 4,
+      "types": 4,
+      "os": 3,
+      "psycopg": 3,
+      "pgvector": 3,
+      "sentence_transformers": 3,
+      "inspect": 2,
+      "gradio": 2,
+      "pydantic": 2,
+      "tests": 2,
+      "unittest": 2,
+      "re": 2,
+      "threading": 2,
+      "stub_tools": 2,
+      "the": 1,
+      "importlib": 1,
+      "shutil": 1,
+      "signal": 1,
+      "socket": 1,
+      "subprocess": 1,
+      "html": 1,
+      "uvicorn": 1,
+      "gradio_ui": 1,
+      "stop_deps": 1,
+      "ast": 1,
+      "webui": 1,
+      "yaml": 1,
+      "langfuse": 1,
+      "copy": 1,
+      "eliding": 1,
+      "collections": 1,
+      "builtins": 1,
+      "tempfile": 1,
+      "langchain_core": 1,
+      "langchain_ollama": 1,
+      "langgraph": 1
+    },
+    "hits": [
+      {
+        "file": "research-agent/ingest.py",
+        "line": 29,
+        "token": "settings",
+        "text": "from app.config import load_settings"
+      },
+      {
+        "file": "research-agent/ingest.py",
+        "line": 178,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "research-agent/ingest.py",
+        "line": 180,
+        "token": "settings",
+        "text": "log.info(\"Loading local embedding model %r\", settings.embedding_model)"
+      },
+      {
+        "file": "research-agent/ingest.py",
+        "line": 181,
+        "token": "settings",
+        "text": "model = SentenceTransformer(settings.embedding_model)"
+      },
+      {
+        "file": "research-agent/ingest.py",
+        "line": 184,
+        "token": "settings",
+        "text": "with psycopg.connect(settings.db_dsn, autocommit=True) as conn:"
+      },
+      {
+        "file": "research-agent/ingest.py",
+        "line": 187,
+        "token": "settings",
+        "text": "for statement in SCHEMA.format(dim=settings.embedding_dim).split(\";\"):"
+      },
+      {
+        "file": "research-agent/run_eval.py",
+        "line": 437,
+        "token": "settings",
+        "text": "async def _fake_search(question, settings, owner=None, lookback_days=365):"
+      },
+      {
+        "file": "research-agent/run_eval.py",
+        "line": 467,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "research-agent/run_eval.py",
+        "line": 479,
+        "token": "settings",
+        "text": "agent_module.build_model = lambda _settings, _model=model: _model  # type: ignore[assignment]"
+      },
+      {
+        "file": "research-agent/run_eval.py",
+        "line": 488,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "research-agent/run_eval.py",
+        "line": 512,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "research-agent/run_eval.py",
+        "line": 525,
+        "token": "settings",
+        "text": "async def fake_open_session(_settings, trace_logger=None):"
+      },
+      {
+        "file": "research-agent/run_eval.py",
+        "line": 526,
+        "token": "settings",
+        "text": "yield ToolSession(settings=_settings, session=fake_session, trace_logger=trace_logger)"
+      },
+      {
+        "file": "research-agent/run_eval.py",
+        "line": 532,
+        "token": "settings",
+        "text": "result = await _run_one_case(case, settings)"
+      },
+      {
+        "file": "research-agent/run_eval.py",
+        "line": 629,
+        "token": "settings",
+        "text": "settings = Settings("
+      },
+      {
+        "file": "research-agent/run_eval.py",
+        "line": 646,
+        "token": "settings",
+        "text": "report = await _run_set(cases, \"regression\", settings)"
+      },
+      {
+        "file": "research-agent/run_eval.py",
+        "line": 658,
+        "token": "settings",
+        "text": "report = await _run_set(cases, \"adversarial\", settings)"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 131,
+        "token": "settings",
+        "text": "def _make_agent(model: Any, tools: ToolSession, settings: Settings):"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 140,
+        "token": "settings",
+        "text": "from pydantic_ai.settings import ModelSettings"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 145,
+        "token": "settings",
+        "text": "model_settings=ModelSettings(temperature=settings.llm_temperature),"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 299,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 312,
+        "token": "settings",
+        "text": "settings.model_label,"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 319,
+        "token": "settings",
+        "text": "settings.model_label,"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 331,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 359,
+        "token": "settings",
+        "text": "model = build_model(settings)"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 363,
+        "token": "settings",
+        "text": "trace_logger.agent_start(settings.model_label)"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 365,
+        "token": "settings",
+        "text": "langfuse_tracer.agent_start(settings.model_label)"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 369,
+        "token": "settings",
+        "text": "async with open_session(settings, trace_logger=trace_logger) as tools:"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 370,
+        "token": "settings",
+        "text": "agent = _make_agent(model, tools, settings)"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 377,
+        "token": "settings",
+        "text": "settings.max_conversation_sessions,"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 378,
+        "token": "settings",
+        "text": "settings.max_conversation_messages,"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 445,
+        "token": "settings",
+        "text": "verifier_settings = settings.verifier_settings()"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 450,
+        "token": "settings",
+        "text": "`verifier_settings` falls back to the worker's provider/model/etc."
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 453,
+        "token": "settings",
+        "text": "`build_model(settings)` call until someone deliberately configures a"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 457,
+        "token": "settings",
+        "text": "trace_logger.verifier_start(settings.verifier_model_label)"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 459,
+        "token": "settings",
+        "text": "langfuse_tracer.verifier_start(settings.verifier_model_label)"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 465,
+        "token": "settings",
+        "text": "verifier_settings,"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 475,
+        "token": "settings",
+        "text": "verifier_settings.llm_temperature,"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 486,
+        "token": "settings",
+        "text": "settings.verifier_timeout_seconds,"
+      },
+      {
+        "file": "research-agent/app/agent.py",
+        "line": 528,
+        "token": "settings",
+        "text": "model=settings.model_label,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

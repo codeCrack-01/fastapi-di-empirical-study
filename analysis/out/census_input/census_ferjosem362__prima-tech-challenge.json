@@ -1,0 +1,297 @@
+{
+  "full_name": "ferjosem362/prima-tech-challenge",
+  "commit_sha": "c079edae5cd97d77688e4048d20d7ac0be74ec49",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 2,
+    "security_total": 0,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 0
+  },
+  "depends_total": 2,
+  "coverage": {
+    "files_total": 30,
+    "files_production": 25,
+    "files_test": 5,
+    "pct_production": 0.8333
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 30,
+    "py_loc": 1532,
+    "import_table": {
+      "app": 43,
+      "__future__": 21,
+      "fastapi": 13,
+      "typing": 10,
+      "logging": 6,
+      "botocore": 4,
+      "tests": 4,
+      "collections": 3,
+      "pydantic": 3,
+      "functools": 3,
+      "uuid": 2,
+      "json": 2,
+      "dataclasses": 2,
+      "boto3": 2,
+      "pytest": 2,
+      "time": 1,
+      "contextlib": 1,
+      "anyio": 1,
+      "pydantic_settings": 1,
+      "starlette": 1,
+      "contextvars": 1,
+      "datetime": 1,
+      "sys": 1,
+      "base64": 1,
+      "binascii": 1,
+      "moto": 1,
+      "io": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "settings: Settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "\"environment\": settings.environment,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "\"table\": settings.dynamodb_table,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "\"bucket\": settings.s3_bucket,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 50,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 95,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 100,
+        "token": "settings",
+        "text": "return {\"service\": settings.app_name, \"docs\": \"/docs\"}"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "SettingsDep = Annotated[Settings, Depends(get_settings)]"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 23,
+        "token": "settings",
+        "text": "def get_user_service(settings: SettingsDep) -> UserService:"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 29,
+        "token": "settings",
+        "text": "repository = DynamoDBUserRepository(get_dynamodb_client(), settings)"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 30,
+        "token": "settings",
+        "text": "storage = S3AvatarStorage(get_s3_client(), settings)"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 31,
+        "token": "settings",
+        "text": "return UserService(repository=repository, storage=storage, settings=settings)"
+      },
+      {
+        "file": "app/api/v1/health.py",
+        "line": 22,
+        "token": "settings",
+        "text": "async def live(settings: SettingsDep) -> dict[str, str]:"
+      },
+      {
+        "file": "app/api/v1/health.py",
+        "line": 25,
+        "token": "settings",
+        "text": "\"service\": settings.app_name,"
+      },
+      {
+        "file": "app/api/v1/health.py",
+        "line": 26,
+        "token": "settings",
+        "text": "\"version\": settings.app_version,"
+      },
+      {
+        "file": "app/api/v1/health.py",
+        "line": 27,
+        "token": "settings",
+        "text": "\"environment\": settings.environment,"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "api_router.include_router(health.router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "api_router.include_router(users.router)"
+      },
+      {
+        "file": "app/api/v1/users.py",
+        "line": 31,
+        "token": "settings",
+        "text": "settings: SettingsDep,"
+      },
+      {
+        "file": "app/api/v1/users.py",
+        "line": 42,
+        "token": "settings",
+        "text": "page_size = min(limit or settings.default_page_size, settings.max_page_size)"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings."
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 25,
+        "token": "settings",
+        "text": "frozen=True,  # settings are immutable once loaded"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 100,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 101,
+        "token": "settings",
+        "text": "\"\"\"Return the process-wide settings singleton."
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 104,
+        "token": "get_settings",
+        "text": "tests can call ``get_settings.cache_clear()`` to force a reload."
+      },
+      {
+        "file": "app/core/errors.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/core/errors.py",
+        "line": 130,
+        "token": "get_settings",
+        "text": "detail = str(exc) if get_settings().debug_errors else \"Unexpected server error.\""
+      },
+      {
+        "file": "app/infrastructure/aws.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/infrastructure/aws.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/infrastructure/aws.py",
+        "line": 24,
+        "token": "settings",
+        "text": "region_name=settings.aws_region,"
+      },
+      {
+        "file": "app/infrastructure/aws.py",
+        "line": 32,
+        "token": "settings",
+        "text": "user_agent_extra=f\"{settings.app_name}/{settings.app_version}\","
+      },
+      {
+        "file": "app/infrastructure/aws.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/infrastructure/aws.py",
+        "line": 50,
+        "token": "settings",
+        "text": "boto3.client(\"dynamodb\", endpoint_url=settings.aws_endpoint_url, config=_client_config()),"
+      },
+      {
+        "file": "app/infrastructure/aws.py",
+        "line": 57,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/infrastructure/aws.py",
+        "line": 60,
+        "token": "settings",
+        "text": "boto3.client(\"s3\", endpoint_url=settings.aws_endpoint_url, config=_client_config()),"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

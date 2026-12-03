@@ -1,0 +1,210 @@
+{
+  "full_name": "edwin-okun/smart-weather",
+  "commit_sha": "f948f790a1b25eec4f5b7c8a61fd52baed3ecf61",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 5,
+    "security_total": 0,
+    "annotated_depends_total": 4,
+    "yield_dep_total": 0
+  },
+  "depends_total": 5,
+  "coverage": {
+    "files_total": 27,
+    "files_production": 26,
+    "files_test": 1,
+    "pct_production": 0.963
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 27,
+    "py_loc": 3000,
+    "import_table": {
+      "app": 49,
+      "fastapi": 9,
+      "tortoise": 8,
+      "typing": 6,
+      "datetime": 6,
+      "pydantic": 4,
+      "logging": 3,
+      "base64": 3,
+      "urllib": 3,
+      "fastapi_mcp": 2,
+      "hashlib": 2,
+      "unittest": 2,
+      "argparse": 1,
+      "asyncio": 1,
+      "sys": 1,
+      "httpx": 1,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "contextlib": 1,
+      "hmac": 1,
+      "secrets": 1,
+      "binascii": 1,
+      "json": 1,
+      "re": 1
+    },
+    "hits": [
+      {
+        "file": "app/clients.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/clients.py",
+        "line": 26,
+        "token": "settings",
+        "text": "weather_client = httpx.AsyncClient(timeout=settings.weather_client_timeout)"
+      },
+      {
+        "file": "app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 17,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/db.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/db.py",
+        "line": 8,
+        "token": "settings",
+        "text": "\"connections\": {\"default\": settings.database_url},"
+      },
+      {
+        "file": "app/db.py",
+        "line": 24,
+        "token": "settings",
+        "text": "if settings.generate_db_schemas:"
+      },
+      {
+        "file": "app/dependencies.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/dependencies.py",
+        "line": 19,
+        "token": "settings",
+        "text": "base_url = (settings.public_base_url or str(request.base_url)).rstrip(\"/\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name, lifespan=lifespan)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(weather_router)"
+      },
+      {
+        "file": "app/routers/auth.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/routers/auth.py",
+        "line": 395,
+        "token": "settings",
+        "text": "return (settings.public_base_url or str(request.base_url)).rstrip(\"/\")"
+      },
+      {
+        "file": "app/services/auth.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/auth.py",
+        "line": 301,
+        "token": "settings",
+        "text": "+ timedelta(seconds=settings.authorization_code_ttl_seconds),"
+      },
+      {
+        "file": "app/services/auth.py",
+        "line": 433,
+        "token": "settings",
+        "text": "+ timedelta(seconds=settings.access_token_ttl_seconds),"
+      },
+      {
+        "file": "app/services/auth.py",
+        "line": 435,
+        "token": "settings",
+        "text": "+ timedelta(seconds=settings.refresh_token_ttl_seconds),"
+      },
+      {
+        "file": "app/services/auth.py",
+        "line": 447,
+        "token": "settings",
+        "text": "expires_in=settings.access_token_ttl_seconds,"
+      },
+      {
+        "file": "app/services/auth.py",
+        "line": 623,
+        "token": "settings",
+        "text": "expires_in = settings.access_token_ttl_seconds"
+      },
+      {
+        "file": "app/services/auth.py",
+        "line": 652,
+        "token": "settings",
+        "text": "expires_at=now + timedelta(seconds=settings.access_token_ttl_seconds),"
+      },
+      {
+        "file": "app/services/auth.py",
+        "line": 659,
+        "token": "settings",
+        "text": "expires_at=now + timedelta(seconds=settings.refresh_token_ttl_seconds),"
+      },
+      {
+        "file": "app/services/auth.py",
+        "line": 664,
+        "token": "settings",
+        "text": "expires_in=settings.access_token_ttl_seconds,"
+      },
+      {
+        "file": "tests/test_dynamic_client_registration.py",
+        "line": 427,
+        "token": "settings",
+        "text": "with patch(\"app.config.settings.public_base_url\", \"https://oauth.example\"):"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 26
+}

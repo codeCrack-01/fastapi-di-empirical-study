@@ -1,0 +1,139 @@
+{
+  "full_name": "RokhyatouSF/Hugging-Face-Analyse-PRODUIT-DANS-UNE-IMAGE",
+  "commit_sha": "82100b50dc80ae875213de7b24612648d6e9fd47",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 9,
+    "files_production": 8,
+    "files_test": 1,
+    "pct_production": 0.8889
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 9,
+    "py_loc": 341,
+    "import_table": {
+      "app": 6,
+      "fastapi": 4,
+      "PIL": 3,
+      "io": 2,
+      "pydantic_settings": 1,
+      "typing": 1,
+      "contextlib": 1,
+      "pydantic": 1,
+      "numpy": 1,
+      "scipy": 1,
+      "time": 1,
+      "torch": 1,
+      "transformers": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 25,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 23,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "\"model_name\": settings.MODEL_NAME,"
+      },
+      {
+        "file": "app/services/image_validation.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/image_validation.py",
+        "line": 16,
+        "token": "settings",
+        "text": "if file.content_type not in settings.ALLOWED_CONTENT_TYPES:"
+      },
+      {
+        "file": "app/services/image_validation.py",
+        "line": 19,
+        "token": "settings",
+        "text": "detail=f\"Type de fichier non supporte '{file.content_type}'. Types autorises: {list(settings.ALLOWED_CONTENT_TYPES)}\""
+      },
+      {
+        "file": "app/services/image_validation.py",
+        "line": 32,
+        "token": "settings",
+        "text": "if total_bytes_read > settings.max_image_size_bytes:"
+      },
+      {
+        "file": "app/services/image_validation.py",
+        "line": 35,
+        "token": "settings",
+        "text": "detail=f\"Fichier trop volumineux ({total_bytes_read / (1024*1024):.2f} Mo). Limite: {settings.MAX_IMAGE_SIZE_MB} Mo.\""
+      },
+      {
+        "file": "app/services/image_validation.py",
+        "line": 57,
+        "token": "settings",
+        "text": "if sharpness_score < settings.MIN_SHARPNESS_THRESHOLD:"
+      },
+      {
+        "file": "app/services/image_validation.py",
+        "line": 60,
+        "token": "settings",
+        "text": "detail=f\"Photo trop floue (Score {sharpness_score:.1f} < {settings.MIN_SHARPNESS_THRESHOLD:.1f}). Veuillez reprendre la photo.\""
+      },
+      {
+        "file": "app/services/model_service.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/model_service.py",
+        "line": 21,
+        "token": "settings",
+        "text": "model_name_lower = settings.MODEL_NAME.lower()"
+      },
+      {
+        "file": "app/services/model_service.py",
+        "line": 27,
+        "token": "settings",
+        "text": "print(f\"[LOADING] Chargement du modele '{settings.MODEL_NAME}' ({self.task_type}) sur [{self.device_name.upper()}]...\")"
+      },
+      {
+        "file": "app/services/model_service.py",
+        "line": 32,
+        "token": "settings",
+        "text": "model=settings.MODEL_NAME,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 16
+}

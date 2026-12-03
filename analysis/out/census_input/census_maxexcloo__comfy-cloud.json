@@ -1,0 +1,329 @@
+{
+  "full_name": "maxexcloo/comfy-cloud",
+  "commit_sha": "28092078c1ed083dd17f28ab47779a2bbc23422a",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 89,
+    "files_production": 74,
+    "files_test": 15,
+    "pct_production": 0.8315
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 89,
+    "py_loc": 18744,
+    "import_table": {
+      "control": 147,
+      "__future__": 65,
+      "providers": 64,
+      "fastapi": 48,
+      "httpx": 32,
+      "pathlib": 27,
+      "json": 22,
+      "typing": 18,
+      "catalogue": 18,
+      "worker": 18,
+      "asyncio": 17,
+      "time": 12,
+      "collections": 12,
+      "yaml": 11,
+      "pydantic": 11,
+      "urllib": 11,
+      "os": 10,
+      "pytest": 10,
+      "dataclasses": 9,
+      "base64": 7,
+      "uuid": 7,
+      "hashlib": 5,
+      "hmac": 5,
+      "modal": 5,
+      "contextlib": 4,
+      "re": 4,
+      "subprocess": 4,
+      "sys": 4,
+      "threading": 3,
+      "types": 3,
+      "prometheus_client": 3,
+      "tempfile": 2,
+      "sqlite3": 2,
+      "secrets": 2,
+      "shlex": 2,
+      "unittest": 2,
+      "aiohttp": 2,
+      "shutil": 1,
+      "fcntl": 1,
+      "huggingface_hub": 1,
+      "fnmatch": 1,
+      "copy": 1,
+      "ipaddress": 1,
+      "socket": 1,
+      "zoneinfo": 1,
+      "cryptography": 1,
+      "rapidfuzz": 1,
+      "html": 1,
+      "jinja2": 1,
+      "importlib": 1,
+      "struct": 1,
+      "datetime": 1,
+      "runpy": 1,
+      "io": 1,
+      "websockets": 1,
+      "starlette": 1,
+      "mimetypes": 1,
+      "signal": 1,
+      "vastai": 1
+    },
+    "hits": [
+      {
+        "file": "control/app.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from control.dashboard.settings import router as dashboard_settings_router"
+      },
+      {
+        "file": "control/app.py",
+        "line": 27,
+        "token": "settings",
+        "text": "from control.operations.settings import ("
+      },
+      {
+        "file": "control/app.py",
+        "line": 28,
+        "token": "settings",
+        "text": "router as settings_operations_router,"
+      },
+      {
+        "file": "control/app.py",
+        "line": 35,
+        "token": "settings",
+        "text": "def create_app(settings: ControlSettings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "control/app.py",
+        "line": 36,
+        "token": "settings",
+        "text": "settings = settings or ControlSettings.from_env()"
+      },
+      {
+        "file": "control/app.py",
+        "line": 37,
+        "token": "settings",
+        "text": "controller = Controller(settings)"
+      },
+      {
+        "file": "control/app.py",
+        "line": 44,
+        "token": "app.state",
+        "text": "app.state.studio.start()"
+      },
+      {
+        "file": "control/app.py",
+        "line": 46,
+        "token": "app.state",
+        "text": "await app.state.studio.close()"
+      },
+      {
+        "file": "control/app.py",
+        "line": 52,
+        "token": "app.state",
+        "text": "app.state.controller = controller"
+      },
+      {
+        "file": "control/app.py",
+        "line": 53,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "control/app.py",
+        "line": 54,
+        "token": "app.state",
+        "text": "app.state.studio = StudioRunner(app)"
+      },
+      {
+        "file": "control/app.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "app.include_router(dashboard_activity_router)"
+      },
+      {
+        "file": "control/app.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "app.include_router(dashboard_generate_router)"
+      },
+      {
+        "file": "control/app.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(dashboard_media_router)"
+      },
+      {
+        "file": "control/app.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(dashboard_router)"
+      },
+      {
+        "file": "control/app.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(dashboard_sessions_router)"
+      },
+      {
+        "file": "control/app.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(dashboard_settings_router)"
+      },
+      {
+        "file": "control/app.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "control/app.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(history_operations_router)"
+      },
+      {
+        "file": "control/app.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(inference_models_router)"
+      },
+      {
+        "file": "control/app.py",
+        "line": 64,
+        "token": "include_router",
+        "text": "app.include_router(inference_images_router)"
+      },
+      {
+        "file": "control/app.py",
+        "line": 65,
+        "token": "include_router",
+        "text": "app.include_router(inference_videos_router)"
+      },
+      {
+        "file": "control/app.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(media_operations_router)"
+      },
+      {
+        "file": "control/app.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(model_operations_router)"
+      },
+      {
+        "file": "control/app.py",
+        "line": 68,
+        "token": "include_router",
+        "text": "app.include_router(provider_operations_router)"
+      },
+      {
+        "file": "control/app.py",
+        "line": 69,
+        "token": "include_router",
+        "text": "app.include_router(route_operations_router)"
+      },
+      {
+        "file": "control/app.py",
+        "line": 70,
+        "token": "include_router",
+        "text": "app.include_router(settings_operations_router)"
+      },
+      {
+        "file": "control/app.py",
+        "line": 71,
+        "token": "include_router",
+        "text": "app.include_router(status_operations_router)"
+      },
+      {
+        "file": "control/health.py",
+        "line": 20,
+        "token": "app.state",
+        "text": "controller = request.app.state.controller"
+      },
+      {
+        "file": "control/service.py",
+        "line": 122,
+        "token": "settings",
+        "text": "def __init__(self, settings: ControlSettings):"
+      },
+      {
+        "file": "control/service.py",
+        "line": 123,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "control/service.py",
+        "line": 124,
+        "token": "settings",
+        "text": "self.store = ControlStore(settings.database_path)"
+      },
+      {
+        "file": "control/service.py",
+        "line": 131,
+        "token": "settings",
+        "text": "self.file_routes(settings.config_file)"
+      },
+      {
+        "file": "control/service.py",
+        "line": 132,
+        "token": "settings",
+        "text": "if settings.config_file is not None"
+      },
+      {
+        "file": "control/service.py",
+        "line": 139,
+        "token": "settings",
+        "text": "settings.secret_key,"
+      },
+      {
+        "file": "control/service.py",
+        "line": 153,
+        "token": "settings",
+        "text": "self.media = ControlMedia(self, settings.database_path.parent)"
+      },
+      {
+        "file": "control/service.py",
+        "line": 221,
+        "token": "settings",
+        "text": "if self.settings.config_file is None:"
+      },
+      {
+        "file": "control/service.py",
+        "line": 225,
+        "token": "settings",
+        "text": "value = yaml.safe_load(self.settings.config_file.read_text())"
+      },
+      {
+        "file": "control/service.py",
+        "line": 245,
+        "token": "settings",
+        "text": "if self.settings.config_file is None:"
+      },
+      {
+        "file": "control/service.py",
+        "line": 249,
+        "token": "settings",
+        "text": "config = ControlFile.load(self.settings.config_file, preferences.environment())"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,267 @@
+{
+  "full_name": "Daniele-Cangi/SolidWindow",
+  "commit_sha": "dde500ff4f02746d230a68622a8bbe9da7542836",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 41,
+    "files_production": 28,
+    "files_test": 13,
+    "pct_production": 0.6829
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 41,
+    "py_loc": 6185,
+    "import_table": {
+      "app": 102,
+      "__future__": 34,
+      "datetime": 27,
+      "sqlalchemy": 14,
+      "dataclasses": 8,
+      "fastapi": 4,
+      "statistics": 3,
+      "json": 3,
+      "typing": 3,
+      "os": 2,
+      "math": 2,
+      "httpx": 2,
+      "urllib": 1,
+      "hashlib": 1,
+      "time": 1,
+      "io": 1,
+      "zipfile": 1,
+      "xml": 1,
+      "enum": 1,
+      "contextlib": 1,
+      "functools": 1,
+      "zoneinfo": 1,
+      "argparse": 1,
+      "subprocess": 1,
+      "sys": 1,
+      "pathlib": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 65,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "origins = [origin.strip() for origin in settings.cors_origins.split(\",\") if origin.strip()]"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 13,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "allow_origin_regex=settings.cors_origin_regex,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 137,
+        "token": "settings",
+        "text": "\"app\": settings.app_name,"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 138,
+        "token": "settings",
+        "text": "\"env\": settings.app_env,"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 247,
+        "token": "settings",
+        "text": "days: int = Query(default=settings.default_replay_days, ge=1, le=60),"
+      },
+      {
+        "file": "backend/app/engine/orchestrator.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/engine/orchestrator.py",
+        "line": 42,
+        "token": "settings",
+        "text": "if not settings.ingest_live_enabled:"
+      },
+      {
+        "file": "backend/app/engine/orchestrator.py",
+        "line": 48,
+        "token": "settings",
+        "text": "validation_start = decision_time - timedelta(hours=settings.validation_lookback_hours)"
+      },
+      {
+        "file": "backend/app/engine/orchestrator.py",
+        "line": 127,
+        "token": "settings",
+        "text": "settings.default_decision_hour_local,"
+      },
+      {
+        "file": "backend/app/engine/orchestrator.py",
+        "line": 128,
+        "token": "settings",
+        "text": "settings.default_decision_minute_local,"
+      },
+      {
+        "file": "backend/app/engine/orchestrator.py",
+        "line": 175,
+        "token": "settings",
+        "text": "validation_start = earliest_decision - timedelta(hours=settings.validation_lookback_hours)"
+      },
+      {
+        "file": "backend/app/engine/orchestrator.py",
+        "line": 305,
+        "token": "settings",
+        "text": "validation_start = decision_time - timedelta(hours=settings.validation_lookback_hours)"
+      },
+      {
+        "file": "backend/app/engine/orchestrator.py",
+        "line": 978,
+        "token": "settings",
+        "text": "and settings.replay_autobackfill_enabled"
+      },
+      {
+        "file": "backend/app/engine/orchestrator.py",
+        "line": 979,
+        "token": "settings",
+        "text": "and settings.ingest_live_enabled"
+      },
+      {
+        "file": "backend/app/ingest/energinet_prices.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/ingest/energinet_prices.py",
+        "line": 16,
+        "token": "settings",
+        "text": "self.base_url = base_url or settings.energidataservice_base_url"
+      },
+      {
+        "file": "backend/app/ingest/entsoe_client.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/ingest/entsoe_client.py",
+        "line": 22,
+        "token": "settings",
+        "text": "self.token = token or settings.entsoe_security_token"
+      },
+      {
+        "file": "backend/app/ingest/entsoe_client.py",
+        "line": 23,
+        "token": "settings",
+        "text": "self.base_url = base_url or settings.entsoe_base_url"
+      },
+      {
+        "file": "backend/app/ingest/entsoe_client.py",
+        "line": 74,
+        "token": "settings",
+        "text": "hour=settings.entsoe_forecast_publication_hour_local,"
+      },
+      {
+        "file": "backend/app/ingest/entsoe_client.py",
+        "line": 75,
+        "token": "settings",
+        "text": "minute=settings.entsoe_forecast_publication_minute_local,"
+      },
+      {
+        "file": "backend/app/ingest/entsoe_client.py",
+        "line": 82,
+        "token": "settings",
+        "text": "return event_end_utc + timedelta(minutes=settings.entsoe_actual_publication_lag_minutes)"
+      },
+      {
+        "file": "backend/app/ingest/entsoe_client.py",
+        "line": 85,
+        "token": "settings",
+        "text": "return event_end_utc + timedelta(minutes=settings.entsoe_balancing_publication_lag_minutes)"
+      },
+      {
+        "file": "backend/app/storage/db.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/storage/db.py",
+        "line": 15,
+        "token": "settings",
+        "text": "connect_args = {\"check_same_thread\": False} if settings.database_url.startswith(\"sqlite\") else {}"
+      },
+      {
+        "file": "backend/app/storage/db.py",
+        "line": 16,
+        "token": "settings",
+        "text": "return create_engine(settings.database_url, future=True, connect_args=connect_args)"
+      },
+      {
+        "file": "backend/app/storage/repository.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/storage/repository.py",
+        "line": 49,
+        "token": "settings",
+        "text": "if not settings.allow_verify_sources:"
+      },
+      {
+        "file": "backend/app/storage/repository.py",
+        "line": 227,
+        "token": "settings",
+        "text": "if not settings.allow_verify_sources:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 35
+}

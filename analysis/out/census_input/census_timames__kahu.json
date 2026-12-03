@@ -1,0 +1,325 @@
+{
+  "full_name": "timames/kahu",
+  "commit_sha": "a1dde10b75eb358ab87bc336f876ee5a5e11224c",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 62,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 62,
+  "coverage": {
+    "files_total": 149,
+    "files_production": 115,
+    "files_test": 34,
+    "pct_production": 0.7718
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 151,
+    "py_loc": 20282,
+    "import_table": {
+      "kahu": 179,
+      "sqlalchemy": 84,
+      "__future__": 79,
+      "kahu_tuning": 72,
+      "datetime": 49,
+      "kahu_pono": 35,
+      "logging": 26,
+      "fastapi": 26,
+      "uuid": 24,
+      "pytest": 21,
+      "dataclasses": 19,
+      "typing": 16,
+      "pydantic": 14,
+      "docx": 12,
+      "pathlib": 12,
+      "kahu_attest": 12,
+      "json": 11,
+      "math": 8,
+      "httpx": 7,
+      "hashlib": 7,
+      "asyncio": 6,
+      "time": 6,
+      "os": 5,
+      "random": 5,
+      "re": 5,
+      "enum": 5,
+      "cryptography": 5,
+      "kahu_tuner": 5,
+      "sys": 4,
+      "socket": 3,
+      "threading": 3,
+      "jwt": 3,
+      "alembic": 2,
+      "pysnmp": 2,
+      "dns": 2,
+      "fpdf": 2,
+      "scipy": 2,
+      "copy": 2,
+      "struct": 1,
+      "zoneinfo": 1,
+      "requests": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "collections": 1,
+      "ipaddress": 1,
+      "platform": 1,
+      "xml": 1,
+      "hmac": 1,
+      "secrets": 1,
+      "io": 1,
+      "argparse": 1,
+      "subprocess": 1,
+      "prometheus_client": 1,
+      "starlette": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from kahu.config import settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 12,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "src/kahu/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/kahu/config.py",
+        "line": 40,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "src/kahu/db.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from kahu.config import settings"
+      },
+      {
+        "file": "src/kahu/db.py",
+        "line": 6,
+        "token": "settings",
+        "text": "if settings.database_url.startswith(\"sqlite\"):"
+      },
+      {
+        "file": "src/kahu/db.py",
+        "line": 10,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "src/kahu/db.py",
+        "line": 11,
+        "token": "settings",
+        "text": "echo=settings.debug,"
+      },
+      {
+        "file": "src/kahu/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from kahu.config import settings"
+      },
+      {
+        "file": "src/kahu/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "if settings.database_url.startswith(\"sqlite\"):"
+      },
+      {
+        "file": "src/kahu/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "docs_url=\"/api/docs\" if settings.debug else None,"
+      },
+      {
+        "file": "src/kahu/main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api\")"
+      },
+      {
+        "file": "src/kahu/api/__init__.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "router.include_router(health_router, tags=[\"health\"])"
+      },
+      {
+        "file": "src/kahu/api/__init__.py",
+        "line": 23,
+        "token": "include_router",
+        "text": "router.include_router(auth_router, prefix=\"/auth\", tags=[\"auth\"])"
+      },
+      {
+        "file": "src/kahu/api/__init__.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "router.include_router(briefing_router, tags=[\"briefing\"], dependencies=_auth)"
+      },
+      {
+        "file": "src/kahu/api/__init__.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "router.include_router(triage_router, prefix=\"/triage\", tags=[\"triage\"], dependencies=_auth)"
+      },
+      {
+        "file": "src/kahu/api/__init__.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "router.include_router(investigation_router, prefix=\"/investigation\", tags=[\"investigation\"], dependencies=_auth)"
+      },
+      {
+        "file": "src/kahu/api/__init__.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "router.include_router(compliance_router, prefix=\"/compliance\", tags=[\"compliance\"], dependencies=_auth)"
+      },
+      {
+        "file": "src/kahu/api/__init__.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "router.include_router(reports_router, prefix=\"/reports\", tags=[\"reports\"], dependencies=_auth)"
+      },
+      {
+        "file": "src/kahu/api/__init__.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "router.include_router(mobile_router, prefix=\"/m\", tags=[\"mobile\"], dependencies=_auth)"
+      },
+      {
+        "file": "src/kahu/api/__init__.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "router.include_router(connectors_router, prefix=\"/connectors\", tags=[\"connectors\"], dependencies=_auth)"
+      },
+      {
+        "file": "src/kahu/api/__init__.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "router.include_router(vulns_router, prefix=\"/vulns\", tags=[\"vulnerabilities\"], dependencies=_auth)"
+      },
+      {
+        "file": "src/kahu/api/__init__.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "router.include_router(recon_router, prefix=\"/recon\", tags=[\"recon\"], dependencies=_auth)"
+      },
+      {
+        "file": "src/kahu/api/__init__.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "router.include_router(arsenal_router, prefix=\"/arsenal\", tags=[\"arsenal\"], dependencies=_auth)"
+      },
+      {
+        "file": "src/kahu/api/__init__.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "router.include_router(pono_router, prefix=\"/pono\", tags=[\"pono\"], dependencies=_auth)"
+      },
+      {
+        "file": "src/kahu/api/__init__.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "router.include_router(validation_router, prefix=\"/validation\", tags=[\"validation\"], dependencies=_auth)"
+      },
+      {
+        "file": "src/kahu/api/compliance.py",
+        "line": 47,
+        "token": "settings",
+        "text": "{\"id\": \"3.4.2\", \"title\": \"Establish and enforce security configuration settings\", \"tags\": [\"configuration\", \"hardening\"]},"
+      },
+      {
+        "file": "src/kahu/api/health.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from kahu.config import settings"
+      },
+      {
+        "file": "src/kahu/api/health.py",
+        "line": 20,
+        "token": "settings",
+        "text": "f\"{settings.wazuh_indexer_url}/_cluster/health\","
+      },
+      {
+        "file": "src/kahu/api/health.py",
+        "line": 21,
+        "token": "settings",
+        "text": "auth=(settings.wazuh_indexer_user, settings.wazuh_indexer_password),"
+      },
+      {
+        "file": "src/kahu/clients/greenbone.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from kahu.config import settings"
+      },
+      {
+        "file": "src/kahu/clients/greenbone.py",
+        "line": 23,
+        "token": "settings",
+        "text": "self.base_url = settings.greenbone_url.rstrip(\"/\")"
+      },
+      {
+        "file": "src/kahu/clients/greenbone.py",
+        "line": 24,
+        "token": "settings",
+        "text": "self.user = settings.greenbone_user"
+      },
+      {
+        "file": "src/kahu/clients/greenbone.py",
+        "line": 25,
+        "token": "settings",
+        "text": "self.password = settings.greenbone_password"
+      },
+      {
+        "file": "src/kahu/clients/greenbone.py",
+        "line": 147,
+        "token": "get_config",
+        "text": "root = await self._gmp_command(\"get_configs\")"
+      },
+      {
+        "file": "src/kahu/clients/ollama.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from kahu.config import settings"
+      },
+      {
+        "file": "src/kahu/clients/ollama.py",
+        "line": 10,
+        "token": "settings",
+        "text": "self.base_url = settings.ollama_base_url"
+      },
+      {
+        "file": "src/kahu/clients/ollama.py",
+        "line": 11,
+        "token": "settings",
+        "text": "self.model = settings.ollama_model"
+      },
+      {
+        "file": "src/kahu/clients/wazuh.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from kahu.config import settings"
+      },
+      {
+        "file": "src/kahu/clients/wazuh.py",
+        "line": 12,
+        "token": "settings",
+        "text": "self.base_url = settings.wazuh_api_url"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,298 @@
+{
+  "full_name": "Marvinjon/track-maintenance",
+  "commit_sha": "9a2508a8ec01a354cffd1b0f700b6fac07b0965f",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 75,
+    "security_total": 0,
+    "annotated_depends_total": 146,
+    "yield_dep_total": 1
+  },
+  "depends_total": 75,
+  "coverage": {
+    "files_total": 81,
+    "files_production": 61,
+    "files_test": 20,
+    "pct_production": 0.7531
+  },
+  "stars_gh": 7,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 81,
+    "py_loc": 9074,
+    "import_table": {
+      "app": 179,
+      "sqlalchemy": 77,
+      "typing": 31,
+      "decimal": 25,
+      "fastapi": 21,
+      "tests": 19,
+      "datetime": 18,
+      "alembic": 12,
+      "logging": 9,
+      "pydantic": 9,
+      "httpx": 9,
+      "pytest": 8,
+      "dataclasses": 3,
+      "__future__": 3,
+      "json": 3,
+      "time": 2,
+      "enum": 2,
+      "functools": 1,
+      "pathlib": 1,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "contextlib": 1,
+      "csv": 1,
+      "io": 1,
+      "hmac": 1,
+      "hashlib": 1,
+      "os": 1,
+      "respx": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings, loaded from environment variables (see .env.example).\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 45,
+        "token": "settings",
+        "text": "def validate_production_settings(settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 47,
+        "token": "settings",
+        "text": "if not settings.is_production:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 51,
+        "token": "settings",
+        "text": "if not settings.webhook_secret.strip():"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 53,
+        "token": "settings",
+        "text": "if \"change-me\" in settings.database_url:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 55,
+        "token": "settings",
+        "text": "if not settings.session_cookie_secure:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 57,
+        "token": "settings",
+        "text": "if not settings.cors_origin_list:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 67,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "get_settings().database_url,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "from app.config import get_settings, validate_production_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "validate_production_settings(settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "if settings.is_production:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "if settings.is_production:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "if settings.cors_origin_list:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 72,
+        "token": "include_router",
+        "text": "api_v1.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 73,
+        "token": "include_router",
+        "text": "api_v1.include_router(health.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 74,
+        "token": "include_router",
+        "text": "api_v1.include_router(vehicles.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "api_v1.include_router(records.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "api_v1.include_router(service_types.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 77,
+        "token": "include_router",
+        "text": "api_v1.include_router(parts.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 78,
+        "token": "include_router",
+        "text": "api_v1.include_router(stock.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 79,
+        "token": "include_router",
+        "text": "api_v1.include_router(reminders.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 80,
+        "token": "include_router",
+        "text": "api_v1.include_router(reports.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 81,
+        "token": "include_router",
+        "text": "api_v1.include_router(webhooks.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 82,
+        "token": "include_router",
+        "text": "app.include_router(api_v1)"
+      },
+      {
+        "file": "backend/app/alembic/env.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/alembic/env.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 31,
+        "token": "settings",
+        "text": "def _session_cookie_kwargs(settings: Settings) -> dict:"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 34,
+        "token": "settings",
+        "text": "\"secure\": settings.session_cookie_secure,"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 57,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 80,
+        "token": "settings",
+        "text": "**_session_cookie_kwargs(settings),"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 120,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 131,
+        "token": "settings",
+        "text": "response.delete_cookie(SESSION_COOKIE_NAME, **_session_cookie_kwargs(settings))"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

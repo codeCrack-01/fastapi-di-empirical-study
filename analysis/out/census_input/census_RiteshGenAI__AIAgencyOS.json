@@ -1,0 +1,309 @@
+{
+  "full_name": "RiteshGenAI/AIAgencyOS",
+  "commit_sha": "b500d2fb6797101089fd73cc48a58add095805de",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 52,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 52,
+  "coverage": {
+    "files_total": 89,
+    "files_production": 77,
+    "files_test": 12,
+    "pct_production": 0.8652
+  },
+  "stars_gh": 5,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 90,
+    "py_loc": 4336,
+    "import_table": {
+      "backend": 142,
+      "agents": 69,
+      "sqlalchemy": 42,
+      "fastapi": 25,
+      "datetime": 19,
+      "pydantic": 16,
+      "uuid": 15,
+      "typing": 13,
+      "unittest": 9,
+      "os": 8,
+      "json": 7,
+      "logging": 6,
+      "__future__": 5,
+      "pydantic_settings": 4,
+      "httpx": 4,
+      "pytest": 4,
+      "sys": 3,
+      "secrets": 3,
+      "requests": 2,
+      "importlib": 2,
+      "alembic": 2,
+      "time": 2,
+      "starlette": 2,
+      "jose": 2,
+      "uvicorn": 1,
+      "abc": 1,
+      "anthropic": 1,
+      "openai": 1,
+      "asyncio": 1,
+      "pathlib": 1,
+      "contextlib": 1,
+      "enum": 1,
+      "functools": 1,
+      "contextvars": 1,
+      "collections": 1,
+      "threading": 1,
+      "hashlib": 1,
+      "bcrypt": 1,
+      "urllib": 1
+    },
+    "hits": [
+      {
+        "file": "agents/app/llm_router/__init__.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from agents.app.llm_router.config import settings"
+      },
+      {
+        "file": "agents/app/llm_router/__init__.py",
+        "line": 5,
+        "token": "settings",
+        "text": "__all__ = [\"BaseLLM\", \"generate\", \"get_llm\", \"settings\"]"
+      },
+      {
+        "file": "agents/app/llm_router/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "agents/app/llm_router/config.py",
+        "line": 15,
+        "token": "settings",
+        "text": "settings = LLMSettings()"
+      },
+      {
+        "file": "agents/app/llm_router/router.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from agents.app.llm_router.config import settings"
+      },
+      {
+        "file": "agents/app/llm_router/router.py",
+        "line": 16,
+        "token": "settings",
+        "text": "provider = (provider or settings.provider).lower()"
+      },
+      {
+        "file": "agents/app/llm_router/router.py",
+        "line": 25,
+        "token": "settings",
+        "text": "model=model or settings.model,"
+      },
+      {
+        "file": "agents/app/llm_router/providers/anthropic_provider.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from agents.app.llm_router.config import settings"
+      },
+      {
+        "file": "agents/app/llm_router/providers/anthropic_provider.py",
+        "line": 9,
+        "token": "settings",
+        "text": "api_key = settings.api_key or os.getenv(\"ANTHROPIC_API_KEY\")"
+      },
+      {
+        "file": "agents/app/llm_router/providers/anthropic_provider.py",
+        "line": 16,
+        "token": "settings",
+        "text": "self.client = Anthropic(api_key=api_key, base_url=settings.base_url or None)"
+      },
+      {
+        "file": "agents/app/llm_router/providers/anthropic_provider.py",
+        "line": 29,
+        "token": "settings",
+        "text": "max_tokens=kwargs.get(\"max_tokens\", settings.max_tokens),"
+      },
+      {
+        "file": "agents/app/llm_router/providers/anthropic_provider.py",
+        "line": 30,
+        "token": "settings",
+        "text": "temperature=kwargs.get(\"temperature\", settings.temperature),"
+      },
+      {
+        "file": "agents/app/llm_router/providers/ollama_provider.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from agents.app.llm_router.config import settings"
+      },
+      {
+        "file": "agents/app/llm_router/providers/ollama_provider.py",
+        "line": 12,
+        "token": "settings",
+        "text": "self.base_url = (settings.base_url or os.getenv(\"OLLAMA_BASE_URL\") or \"http://localhost:11434\").rstrip(\"/\")"
+      },
+      {
+        "file": "agents/app/llm_router/providers/ollama_provider.py",
+        "line": 23,
+        "token": "settings",
+        "text": "\"temperature\": kwargs.get(\"temperature\", settings.temperature),"
+      },
+      {
+        "file": "agents/app/llm_router/providers/ollama_provider.py",
+        "line": 24,
+        "token": "settings",
+        "text": "\"num_predict\": kwargs.get(\"max_tokens\", settings.max_tokens),"
+      },
+      {
+        "file": "agents/app/llm_router/providers/openai_provider.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from agents.app.llm_router.config import settings"
+      },
+      {
+        "file": "agents/app/llm_router/providers/openai_provider.py",
+        "line": 9,
+        "token": "settings",
+        "text": "api_key = settings.api_key or os.getenv(\"OPENAI_API_KEY\")"
+      },
+      {
+        "file": "agents/app/llm_router/providers/openai_provider.py",
+        "line": 16,
+        "token": "settings",
+        "text": "self.client = OpenAI(api_key=api_key, base_url=settings.base_url or None)"
+      },
+      {
+        "file": "agents/app/llm_router/providers/openai_provider.py",
+        "line": 22,
+        "token": "settings",
+        "text": "max_tokens=kwargs.get(\"max_tokens\", settings.max_tokens),"
+      },
+      {
+        "file": "agents/app/llm_router/providers/openai_provider.py",
+        "line": 23,
+        "token": "settings",
+        "text": "temperature=kwargs.get(\"temperature\", settings.temperature),"
+      },
+      {
+        "file": "agents/app/strands/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "agents/app/strands/core/config.py",
+        "line": 19,
+        "token": "settings",
+        "text": "settings = StrandsSettings()"
+      },
+      {
+        "file": "agents/app/strands/core/strands_config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "agents/app/strands/core/strands_config.py",
+        "line": 17,
+        "token": "settings",
+        "text": "settings = StrandsSettings()"
+      },
+      {
+        "file": "agents/app/strands/tools/sentinel_tool_wrapper.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from agents.app.strands.core.config import settings"
+      },
+      {
+        "file": "agents/app/strands/tools/sentinel_tool_wrapper.py",
+        "line": 30,
+        "token": "settings",
+        "text": "f\"{settings.sentinel_base_url}/scan\","
+      },
+      {
+        "file": "agents/tests/test_llm_router_factory.py",
+        "line": 10,
+        "token": "settings",
+        "text": "with patch.object(config.settings, \"provider\", \"ollama\"):"
+      },
+      {
+        "file": "agents/tests/test_llm_router_factory.py",
+        "line": 24,
+        "token": "settings",
+        "text": "def test_generate_uses_default_settings(self, mock_generate):"
+      },
+      {
+        "file": "agents/tests/test_llm_router_factory.py",
+        "line": 25,
+        "token": "settings",
+        "text": "with patch.object(config.settings, \"provider\", \"ollama\"):"
+      },
+      {
+        "file": "agents/tests/test_llm_router_factory.py",
+        "line": 26,
+        "token": "settings",
+        "text": "with patch.object(config.settings, \"model\", \"llama3.2\"):"
+      },
+      {
+        "file": "agents/tests/test_llm_router_settings.py",
+        "line": 10,
+        "token": "settings",
+        "text": "def _settings_under_env(env):"
+      },
+      {
+        "file": "agents/tests/test_llm_router_settings.py",
+        "line": 19,
+        "token": "settings",
+        "text": "return config.settings"
+      },
+      {
+        "file": "agents/tests/test_llm_router_settings.py",
+        "line": 26,
+        "token": "settings",
+        "text": "settings = self._settings_under_env({})"
+      },
+      {
+        "file": "agents/tests/test_llm_router_settings.py",
+        "line": 27,
+        "token": "settings",
+        "text": "self.assertEqual(settings.provider, \"ollama\")"
+      },
+      {
+        "file": "agents/tests/test_llm_router_settings.py",
+        "line": 28,
+        "token": "settings",
+        "text": "self.assertEqual(settings.model, \"llama3.2\")"
+      },
+      {
+        "file": "agents/tests/test_llm_router_settings.py",
+        "line": 29,
+        "token": "settings",
+        "text": "self.assertIsNone(settings.base_url)"
+      },
+      {
+        "file": "agents/tests/test_llm_router_settings.py",
+        "line": 30,
+        "token": "settings",
+        "text": "self.assertIsNone(settings.api_key)"
+      },
+      {
+        "file": "agents/tests/test_llm_router_settings.py",
+        "line": 31,
+        "token": "settings",
+        "text": "self.assertEqual(settings.max_tokens, 1024)"
+      },
+      {
+        "file": "agents/tests/test_llm_router_settings.py",
+        "line": 32,
+        "token": "settings",
+        "text": "self.assertAlmostEqual(settings.temperature, 0.7)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

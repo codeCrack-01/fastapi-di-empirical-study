@@ -1,0 +1,314 @@
+{
+  "full_name": "GiftlyKSA/giftly_backend",
+  "commit_sha": "1acfb3c35890cad4a63673c2cc0c4be85d463db3",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 48,
+    "security_total": 0,
+    "annotated_depends_total": 83,
+    "yield_dep_total": 2
+  },
+  "depends_total": 48,
+  "coverage": {
+    "files_total": 174,
+    "files_production": 126,
+    "files_test": 48,
+    "pct_production": 0.7241
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 174,
+    "py_loc": 22881,
+    "import_table": {
+      "app": 672,
+      "__future__": 155,
+      "sqlalchemy": 107,
+      "uuid": 67,
+      "datetime": 58,
+      "decimal": 42,
+      "pytest": 39,
+      "tests": 30,
+      "fastapi": 28,
+      "typing": 28,
+      "os": 28,
+      "dataclasses": 22,
+      "httpx": 21,
+      "redis": 19,
+      "collections": 17,
+      "json": 16,
+      "secrets": 15,
+      "geoalchemy2": 15,
+      "pydantic": 13,
+      "logging": 11,
+      "asyncio": 10,
+      "base64": 8,
+      "pytest_asyncio": 7,
+      "cryptography": 6,
+      "hashlib": 6,
+      "alembic": 6,
+      "hmac": 5,
+      "abc": 5,
+      "pathlib": 4,
+      "enum": 4,
+      "botocore": 4,
+      "contextlib": 3,
+      "jwt": 3,
+      "re": 3,
+      "urllib": 3,
+      "starlette": 2,
+      "the": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "contextvars": 1,
+      "aioboto3": 1,
+      "itertools": 1,
+      "taskiq_redis": 1,
+      "random": 1
+    },
+    "hits": [
+      {
+        "file": "app/export_openapi.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/export_openapi.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "app = create_app(get_settings())"
+      },
+      {
+        "file": "app/main.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 49,
+        "token": "app.state",
+        "text": "clients = app.state.clients"
+      },
+      {
+        "file": "app/main.py",
+        "line": 54,
+        "token": "app.state",
+        "text": "await app.state.redis.aclose()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 55,
+        "token": "app.state",
+        "text": "await app.state.engine.dispose()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 58,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 60,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "configure_logging(settings.LOG_LEVEL)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 67,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.docs_enabled else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 68,
+        "token": "settings",
+        "text": "redoc_url=\"/redoc\" if settings.docs_enabled else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 69,
+        "token": "settings",
+        "text": "openapi_url=\"/openapi.json\" if settings.docs_enabled else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 71,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 73,
+        "token": "app.state",
+        "text": "app.state.clients = build_clients(settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 75,
+        "token": "settings",
+        "text": "engine = build_engine(settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 76,
+        "token": "app.state",
+        "text": "app.state.engine = engine"
+      },
+      {
+        "file": "app/main.py",
+        "line": 77,
+        "token": "app.state",
+        "text": "app.state.session_factory = build_session_factory(engine)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 78,
+        "token": "app.state",
+        "text": "app.state.redis = build_redis(settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 80,
+        "token": "settings",
+        "text": "_install_middleware(app, settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 82,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 99,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 100,
+        "token": "include_router",
+        "text": "app.include_router(users.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 101,
+        "token": "include_router",
+        "text": "app.include_router(wallets.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 102,
+        "token": "include_router",
+        "text": "app.include_router(media.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 103,
+        "token": "include_router",
+        "text": "app.include_router(orders.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 104,
+        "token": "include_router",
+        "text": "app.include_router(invoices.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 105,
+        "token": "include_router",
+        "text": "app.include_router(promos.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 106,
+        "token": "include_router",
+        "text": "app.include_router(webhooks.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 107,
+        "token": "include_router",
+        "text": "app.include_router(ratings.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 108,
+        "token": "include_router",
+        "text": "app.include_router(admin_api.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 109,
+        "token": "include_router",
+        "text": "app.include_router(chat.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 110,
+        "token": "include_router",
+        "text": "app.include_router(devices.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 112,
+        "token": "settings",
+        "text": "if settings.ADMIN_DASHBOARD_ENABLED:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 115,
+        "token": "settings",
+        "text": "if settings.ENVIRONMENT.value == \"development\":"
+      },
+      {
+        "file": "app/main.py",
+        "line": 121,
+        "token": "settings",
+        "text": "def _client_identity(request: Request, settings: Settings) -> str:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 131,
+        "token": "settings",
+        "text": "claims = decode_access_token(settings, token)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 140,
+        "token": "settings",
+        "text": "def _install_middleware(app: FastAPI, settings: Settings) -> None:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 149,
+        "token": "settings",
+        "text": "_install_request_guards(app, settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 150,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestIdMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 151,
+        "token": "settings",
+        "text": "_install_cors(app, settings)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

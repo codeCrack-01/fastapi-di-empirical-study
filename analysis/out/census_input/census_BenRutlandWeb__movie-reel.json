@@ -1,0 +1,288 @@
+{
+  "full_name": "BenRutlandWeb/movie-reel",
+  "commit_sha": "4179d3cb33d77641d9266b157135090adba1b8fc",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 21,
+    "files_production": 21,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 21,
+    "py_loc": 3309,
+    "import_table": {
+      "app": 77,
+      "fastapi": 10,
+      "logging": 6,
+      "pathlib": 5,
+      "typing": 3,
+      "asyncio": 3,
+      "httpx": 2,
+      "dataclasses": 2,
+      "apscheduler": 2,
+      "pydantic_settings": 1,
+      "sqlite3": 1,
+      "contextlib": 1,
+      "pydantic": 1,
+      "collections": 1,
+      "enum": 1,
+      "datetime": 1,
+      "json": 1,
+      "re": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 21,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 23,
+        "token": "settings",
+        "text": "DATABASE_PATH = Path(settings.database_path)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 24,
+        "token": "settings",
+        "text": "IMAGES_PATH = Path(settings.images_path)"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import DATABASE_PATH, IMAGES_PATH, settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 113,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS app_settings ("
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 186,
+        "token": "settings",
+        "text": "conn = sqlite3.connect(settings.database_path, timeout=30)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.routes import images, media, people, settings as settings_routes, tmdb"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 14,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "app.include_router(media.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "include_router",
+        "text": "app.include_router(people.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "app.include_router(images.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "app.include_router(tmdb.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "app.include_router(settings_routes.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"app\": settings.app_name}"
+      },
+      {
+        "file": "backend/app/routes/settings.py",
+        "line": 6,
+        "token": "get_config",
+        "text": "get_config_status,"
+      },
+      {
+        "file": "backend/app/routes/settings.py",
+        "line": 13,
+        "token": "settings",
+        "text": "router = APIRouter(prefix=\"/api/settings\", tags=[\"settings\"])"
+      },
+      {
+        "file": "backend/app/routes/settings.py",
+        "line": 17,
+        "token": "settings",
+        "text": "def get_app_settings():"
+      },
+      {
+        "file": "backend/app/routes/settings.py",
+        "line": 18,
+        "token": "get_config",
+        "text": "return get_config_status()"
+      },
+      {
+        "file": "backend/app/routes/settings.py",
+        "line": 22,
+        "token": "settings",
+        "text": "async def update_app_settings(body: UpdateAppSettingsRequest):"
+      },
+      {
+        "file": "backend/app/routes/settings.py",
+        "line": 23,
+        "token": "get_config",
+        "text": "result = get_config_status()"
+      },
+      {
+        "file": "backend/app/routes/settings.py",
+        "line": 45,
+        "token": "get_config",
+        "text": "**get_config_status(),"
+      },
+      {
+        "file": "backend/app/services/import_jobs.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/services/import_jobs.py",
+        "line": 21,
+        "token": "settings",
+        "text": "METADATA_FETCH_DELAY_SECONDS = settings.metadata_fetch_delay_seconds"
+      },
+      {
+        "file": "backend/app/services/metadata_errors.py",
+        "line": 63,
+        "token": "settings",
+        "text": "row = conn.execute(\"SELECT value FROM app_settings WHERE key = ?\", (key,)).fetchone()"
+      },
+      {
+        "file": "backend/app/services/metadata_errors.py",
+        "line": 70,
+        "token": "settings",
+        "text": "\"INSERT INTO app_settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value\","
+      },
+      {
+        "file": "backend/app/services/scheduler.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/services/scheduler.py",
+        "line": 37,
+        "token": "settings",
+        "text": "if not settings.scheduler_enabled:"
+      },
+      {
+        "file": "backend/app/services/scheduler.py",
+        "line": 46,
+        "token": "settings",
+        "text": "CronTrigger(hour=settings.provider_refresh_hour, minute=0),"
+      },
+      {
+        "file": "backend/app/services/scheduler.py",
+        "line": 52,
+        "token": "settings",
+        "text": "CronTrigger(hour=settings.metadata_rescan_hour, minute=0),"
+      },
+      {
+        "file": "backend/app/services/scheduler.py",
+        "line": 59,
+        "token": "settings",
+        "text": "settings.provider_refresh_hour,"
+      },
+      {
+        "file": "backend/app/services/scheduler.py",
+        "line": 60,
+        "token": "settings",
+        "text": "settings.metadata_rescan_hour,"
+      },
+      {
+        "file": "backend/app/services/scheduler.py",
+        "line": 73,
+        "token": "settings",
+        "text": "\"enabled\": settings.scheduler_enabled,"
+      },
+      {
+        "file": "backend/app/services/scheduler.py",
+        "line": 74,
+        "token": "settings",
+        "text": "\"provider_refresh_hour\": settings.provider_refresh_hour,"
+      },
+      {
+        "file": "backend/app/services/scheduler.py",
+        "line": 75,
+        "token": "settings",
+        "text": "\"metadata_rescan_hour\": settings.metadata_rescan_hour,"
+      },
+      {
+        "file": "backend/app/services/tmdb_config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/services/tmdb_config.py",
+        "line": 14,
+        "token": "settings",
+        "text": "row = conn.execute(\"SELECT value FROM app_settings WHERE key = ?\", (key,)).fetchone()"
+      },
+      {
+        "file": "backend/app/services/tmdb_config.py",
+        "line": 22,
+        "token": "settings",
+        "text": "INSERT INTO app_settings (key, value) VALUES (?, ?)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,322 @@
+{
+  "full_name": "apache/hudi",
+  "commit_sha": "1f5a4fe53aaadd69d91a208a833ace990ae06122",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 42,
+    "files_production": 24,
+    "files_test": 18,
+    "pct_production": 0.5714
+  },
+  "stars_gh": 6209,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 43,
+    "py_loc": 6775,
+    "import_table": {
+      "hudi_agent_gateway": 68,
+      "__future__": 29,
+      "langchain_core": 12,
+      "typing": 11,
+      "os": 10,
+      "pyspark": 10,
+      "json": 9,
+      "pytest": 9,
+      "sys": 7,
+      "langgraph": 7,
+      "logging": 7,
+      "pydantic": 7,
+      "time": 7,
+      "httpx": 7,
+      "fastapi": 5,
+      "re": 4,
+      "pathlib": 4,
+      "collections": 4,
+      "pyarrow": 4,
+      "matplotlib": 4,
+      "asyncio": 3,
+      "langchain_openai": 3,
+      "fastmcp": 3,
+      "tests": 3,
+      "io": 3,
+      "numpy": 3,
+      "PIL": 3,
+      "torchvision": 3,
+      "contextlib": 2,
+      "argparse": 2,
+      "langchain_anthropic": 2,
+      "langchain_ollama": 2,
+      "sqlglot": 2,
+      "functools": 2,
+      "inspect": 2,
+      "dataclasses": 2,
+      "torch": 2,
+      "timm": 2,
+      "sklearn": 2,
+      "urllib": 2,
+      "IPython": 2,
+      "importlib": 1,
+      "uvicorn": 1,
+      "pydantic_settings": 1,
+      "contextvars": 1,
+      "uuid": 1,
+      "sse_starlette": 1,
+      "concurrent": 1,
+      "trino": 1,
+      "random": 1,
+      "tempfile": 1,
+      "fileinput": 1
+    },
+    "hits": [
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/agent.py",
+        "line": 55,
+        "token": "settings",
+        "text": "def build_system_prompt(settings: GatewaySettings) -> str:"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/agent.py",
+        "line": 56,
+        "token": "settings",
+        "text": "extra = f\"\\n{settings.system_prompt_extra}\" if settings.system_prompt_extra else \"\""
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/agent.py",
+        "line": 58,
+        "token": "settings",
+        "text": "catalog=settings.trino_catalog,"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/agent.py",
+        "line": 59,
+        "token": "settings",
+        "text": "schema=settings.trino_schema,"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/agent.py",
+        "line": 60,
+        "token": "settings",
+        "text": "row_cap=settings.sql_row_cap,"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/agent.py",
+        "line": 73,
+        "token": "settings",
+        "text": "settings: GatewaySettings) -> None:"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/agent.py",
+        "line": 76,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/agent.py",
+        "line": 82,
+        "token": "settings",
+        "text": "name = model or self._settings.llm_model"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/agent.py",
+        "line": 87,
+        "token": "settings",
+        "text": "build_chat_model(self._settings, name),"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/agent.py",
+        "line": 90,
+        "token": "settings",
+        "text": "self._settings,"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/agent.py",
+        "line": 129,
+        "token": "settings",
+        "text": "settings: GatewaySettings,"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/agent.py",
+        "line": 131,
+        "token": "settings",
+        "text": "max_messages = settings.max_messages_per_session"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/agent.py",
+        "line": 149,
+        "token": "settings",
+        "text": "prompt=build_system_prompt(settings),"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/app.py",
+        "line": 45,
+        "token": "settings",
+        "text": "def create_app(settings: GatewaySettings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/app.py",
+        "line": 46,
+        "token": "settings",
+        "text": "s = settings or GatewaySettings()"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/app.py",
+        "line": 58,
+        "token": "app.state",
+        "text": "app.state.settings = s"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/app.py",
+        "line": 59,
+        "token": "app.state",
+        "text": "app.state.trino_client = trino_client"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/app.py",
+        "line": 60,
+        "token": "app.state",
+        "text": "app.state.registry = registry"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/app.py",
+        "line": 61,
+        "token": "app.state",
+        "text": "app.state.llm_readiness = LLMReadiness(s)"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/app.py",
+        "line": 62,
+        "token": "app.state",
+        "text": "app.state.sessions = SessionStore(s)"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/app.py",
+        "line": 63,
+        "token": "app.state",
+        "text": "app.state.agents = AgentCache(registry, app.state.sessions.checkpointer, s)"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/app.py",
+        "line": 64,
+        "token": "app.state",
+        "text": "sweeper = asyncio.create_task(app.state.sessions.sweep_loop())"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/app.py",
+        "line": 84,
+        "token": "include_router",
+        "text": "app.include_router(meta.router)"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/app.py",
+        "line": 85,
+        "token": "include_router",
+        "text": "app.include_router(chat.router)"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/cli.py",
+        "line": 45,
+        "token": "settings",
+        "text": "settings = GatewaySettings()"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/cli.py",
+        "line": 49,
+        "token": "settings",
+        "text": "host=args.host or settings.host,"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/cli.py",
+        "line": 50,
+        "token": "settings",
+        "text": "port=args.port or settings.port,"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/config.py",
+        "line": 30,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/llm.py",
+        "line": 39,
+        "token": "settings",
+        "text": "def build_chat_model(settings: GatewaySettings, model: str | None = None) -> BaseChatModel:"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/llm.py",
+        "line": 40,
+        "token": "settings",
+        "text": "provider = settings.llm_provider"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/llm.py",
+        "line": 41,
+        "token": "settings",
+        "text": "model_name = model or settings.llm_model"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/llm.py",
+        "line": 47,
+        "token": "settings",
+        "text": "api_key=SecretStr(settings.anthropic_api_key),"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/llm.py",
+        "line": 48,
+        "token": "settings",
+        "text": "timeout=settings.llm_timeout_seconds,"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/llm.py",
+        "line": 55,
+        "token": "settings",
+        "text": "api_key=SecretStr(settings.openai_api_key),"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/llm.py",
+        "line": 56,
+        "token": "settings",
+        "text": "timeout=settings.llm_timeout_seconds,"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/llm.py",
+        "line": 65,
+        "token": "settings",
+        "text": "base_url=settings.ollama_base_url,"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/llm.py",
+        "line": 66,
+        "token": "settings",
+        "text": "client_kwargs={\"timeout\": settings.llm_timeout_seconds},"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/llm.py",
+        "line": 73,
+        "token": "settings",
+        "text": "base_url=settings.openai_base_url,"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/llm.py",
+        "line": 74,
+        "token": "settings",
+        "text": "api_key=SecretStr(settings.openai_api_key or \"unused\"),"
+      },
+      {
+        "file": "hudi-agent-gateway/src/hudi_agent_gateway/llm.py",
+        "line": 75,
+        "token": "settings",
+        "text": "timeout=settings.llm_timeout_seconds,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

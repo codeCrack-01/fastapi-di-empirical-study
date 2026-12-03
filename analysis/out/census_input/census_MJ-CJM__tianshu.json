@@ -1,0 +1,371 @@
+{
+  "full_name": "MJ-CJM/tianshu",
+  "commit_sha": "066d122b09debf7c85ce7dd305a1dd5835aba525",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 941,
+    "files_production": 510,
+    "files_test": 431,
+    "pct_production": 0.542
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 948,
+    "py_loc": 221045,
+    "import_table": {
+      "tianshu": 3966,
+      "__future__": 749,
+      "pytest": 317,
+      "datetime": 262,
+      "pathlib": 241,
+      "typing": 224,
+      "json": 186,
+      "logging": 180,
+      "dataclasses": 135,
+      "fastapi": 129,
+      "collections": 124,
+      "asyncio": 114,
+      "pydantic": 111,
+      "hashlib": 105,
+      "sqlite3": 92,
+      "unittest": 88,
+      "os": 65,
+      "contextlib": 62,
+      "threading": 62,
+      "re": 57,
+      "types": 45,
+      "ulid": 40,
+      "sys": 39,
+      "httpx": 39,
+      "rich": 34,
+      "shutil": 32,
+      "typer": 30,
+      "urllib": 24,
+      "subprocess": 22,
+      "enum": 21,
+      "lark_oapi": 21,
+      "time": 20,
+      "cryptography": 20,
+      "importlib": 17,
+      "tests": 15,
+      "concurrent": 15,
+      "tempfile": 14,
+      "stat": 14,
+      "decimal": 11,
+      "litellm": 10,
+      "inspect": 10,
+      "ast": 10,
+      "argparse": 9,
+      "uuid": 9,
+      "math": 9,
+      "mcp": 9,
+      "hmac": 8,
+      "telegram": 8,
+      "scripts": 7,
+      "yaml": 7,
+      "contextvars": 7,
+      "socket": 6,
+      "fcntl": 6,
+      "frontmatter": 6,
+      "zipfile": 5,
+      "opentelemetry": 5,
+      "unicodedata": 5,
+      "croniter": 5,
+      "copy": 5,
+      "signal": 5,
+      "starlette": 5,
+      "tarfile": 4,
+      "ipaddress": 4,
+      "zoneinfo": 4,
+      "secrets": 4,
+      "jsonschema": 4,
+      "scrapling": 4,
+      "_trusted_local_process": 3,
+      "platform": 3,
+      "functools": 3,
+      "base64": 3,
+      "check_lean_preview_candidate": 2,
+      "shlex": 2,
+      "io": 2,
+      "tenacity": 2,
+      "uvicorn": 2,
+      "websockets": 2,
+      "http": 2,
+      "email": 2,
+      "fnmatch": 2,
+      "difflib": 2,
+      "watchdog": 2,
+      "lxml": 2,
+      "tomllib": 2,
+      "textwrap": 2,
+      "setuptools": 1,
+      "verify_lean_preview_evidence": 1,
+      "runpy": 1,
+      "pydantic_settings": 1,
+      "warnings": 1,
+      "ctypes": 1,
+      "errno": 1,
+      "abc": 1,
+      "aiosmtplib": 1,
+      "cachetools": 1,
+      "trafilatura": 1,
+      "anyio": 1,
+      "respx": 1,
+      "multiprocessing": 1,
+      "gc": 1,
+      "builtins": 1
+    },
+    "hits": [
+      {
+        "file": "build_backend/tianshu_build.py",
+        "line": 56,
+        "token": "settings",
+        "text": "config_settings: dict[str, object] | None = None,"
+      },
+      {
+        "file": "build_backend/tianshu_build.py",
+        "line": 61,
+        "token": "settings",
+        "text": "return _setuptools.build_wheel(wheel_directory, config_settings, metadata_directory)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 111,
+        "token": "settings",
+        "text": "profile=state.settings.startup_profile,"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 134,
+        "token": "settings",
+        "text": "provider_profile=lambda: state.settings.startup_profile,"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 160,
+        "token": "app.state",
+        "text": "settings: TianshuSettings = app.state.settings"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 161,
+        "token": "settings",
+        "text": "setup_logging(log_dir=settings.log_dir, console_level=settings.log_level)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 179,
+        "token": "app.state",
+        "text": "lifecycle = getattr(app.state, \"outbox_lifecycle\", None)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 184,
+        "token": "app.state",
+        "text": "worker = getattr(app.state, \"internal_delivery_worker\", None)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 196,
+        "token": "settings",
+        "text": "bootstrap.wire_storage(app, settings)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 197,
+        "token": "app.state",
+        "text": "startup_stops.append(_async_stop(app.state.storage.close))"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 198,
+        "token": "app.state",
+        "text": "startup_stops.append(app.state.workspace_service.shutdown)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 199,
+        "token": "app.state",
+        "text": "app.state.auth_service = AuthService(app.state.storage, settings)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 203,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 207,
+        "token": "settings",
+        "text": "tools = await bootstrap.wire_tools(app, settings)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 208,
+        "token": "app.state",
+        "text": "startup_stops.append(app.state.mcp_manager.shutdown)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 209,
+        "token": "app.state",
+        "text": "startup_stops.append(_task_stop(app.state._mcp_start_task))"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 210,
+        "token": "settings",
+        "text": "skills, metrics_store = bootstrap.wire_skills(app, settings)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 211,
+        "token": "settings",
+        "text": "bootstrap.wire_persona(app, settings, tools)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 212,
+        "token": "settings",
+        "text": "prompt_builder = bootstrap.wire_memory_palace(app, settings, skills, metrics_store)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 213,
+        "token": "app.state",
+        "text": "startup_stops.append(_async_stop(app.state.drawer_store.close))"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 214,
+        "token": "settings",
+        "text": "bootstrap.wire_llm_config(app, settings)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 215,
+        "token": "settings",
+        "text": "bootstrap.wire_skill_tools(app, settings, tools, skills, metrics_store)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 218,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 224,
+        "token": "app.state",
+        "text": "startup_stops.append(_async_stop(app.state.agent.request_shutdown))"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 225,
+        "token": "settings",
+        "text": "bootstrap.wire_worker_lane(app, settings)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 226,
+        "token": "app.state",
+        "text": "startup_stops.append(app.state.worker_pool.shutdown)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 227,
+        "token": "settings",
+        "text": "bootstrap.wire_auditor(app, settings)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 228,
+        "token": "settings",
+        "text": "bootstrap.wire_channels(app, settings)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 229,
+        "token": "settings",
+        "text": "bootstrap.wire_executor(app, settings)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 230,
+        "token": "app.state",
+        "text": "startup_stops.append(app.state.executor.shutdown)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 231,
+        "token": "settings",
+        "text": "bootstrap.wire_cost_manager(app, settings)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 232,
+        "token": "settings",
+        "text": "await bootstrap.wire_channel_bots(app, settings)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 233,
+        "token": "app.state",
+        "text": "startup_stops.append(app.state.bot_manager.stop_all)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 234,
+        "token": "settings",
+        "text": "bootstrap.wire_policy(app, settings)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 235,
+        "token": "settings",
+        "text": "bootstrap.wire_memory_manager(app, settings)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 236,
+        "token": "settings",
+        "text": "bootstrap.wire_consultation(app, settings)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 237,
+        "token": "settings",
+        "text": "bootstrap.wire_persona_quality(app, settings)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 238,
+        "token": "settings",
+        "text": "bootstrap.wire_scheduling(app, settings)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 239,
+        "token": "settings",
+        "text": "bootstrap.wire_plugins(app, settings)"
+      },
+      {
+        "file": "src/tianshu/app.py",
+        "line": 240,
+        "token": "settings",
+        "text": "bootstrap.wire_hook_registrations(app, settings)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

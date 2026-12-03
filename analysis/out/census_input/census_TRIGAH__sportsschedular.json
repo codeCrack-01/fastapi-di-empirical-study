@@ -1,0 +1,313 @@
+{
+  "full_name": "TRIGAH/sportsschedular",
+  "commit_sha": "60ceec6c63e51f904ae9bf23b7de89fd6bc73993",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 59,
+    "files_production": 45,
+    "files_test": 14,
+    "pct_production": 0.7627
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 59,
+    "py_loc": 10987,
+    "import_table": {
+      "app": 82,
+      "__future__": 49,
+      "typing": 26,
+      "datetime": 24,
+      "json": 17,
+      "logging": 12,
+      "pytest": 11,
+      "secrets": 10,
+      "hashlib": 9,
+      "os": 9,
+      "fastapi": 9,
+      "dataclasses": 6,
+      "base64": 6,
+      "asyncio": 5,
+      "httpx": 5,
+      "zoneinfo": 5,
+      "re": 5,
+      "pathlib": 4,
+      "threading": 4,
+      "urllib": 4,
+      "email": 4,
+      "socket": 3,
+      "time": 3,
+      "starlette": 3,
+      "contextlib": 2,
+      "html": 2,
+      "smtplib": 2,
+      "uuid": 2,
+      "cryptography": 2,
+      "hmac": 2,
+      "sys": 2,
+      "dotenv": 1,
+      "sqlite3": 1,
+      "enum": 1,
+      "anthropic": 1,
+      "silently": 1,
+      "itertools": 1,
+      "the": 1,
+      "argparse": 1,
+      "tempfile": 1,
+      "http": 1,
+      "inspect": 1,
+      "aiosmtpd": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 207,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/db.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "app/db.py",
+        "line": 107,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS settings_kv ("
+      },
+      {
+        "file": "app/db.py",
+        "line": 182,
+        "token": "settings",
+        "text": "conn = sqlite3.connect(settings.database_path, check_same_thread=False)"
+      },
+      {
+        "file": "app/db.py",
+        "line": 223,
+        "token": "settings",
+        "text": "row = query_one(\"SELECT v FROM settings_kv WHERE k = ?\", (key,))"
+      },
+      {
+        "file": "app/db.py",
+        "line": 234,
+        "token": "settings",
+        "text": "\"INSERT INTO settings_kv (k, v) VALUES (?, ?) \""
+      },
+      {
+        "file": "app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 42,
+        "token": "get_provider",
+        "text": "from .providers import get_provider"
+      },
+      {
+        "file": "app/main.py",
+        "line": 68,
+        "token": "request.state",
+        "text": "return {\"csp_nonce\": getattr(request.state, \"csp_nonce\", \"\")}"
+      },
+      {
+        "file": "app/main.py",
+        "line": 85,
+        "token": "settings",
+        "text": "if settings.is_production:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 96,
+        "token": "settings",
+        "text": "settings.environment,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 97,
+        "token": "settings",
+        "text": "settings.schedule_provider,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 98,
+        "token": "settings",
+        "text": "settings.calendar_backend,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 99,
+        "token": "settings",
+        "text": "settings.email_transport,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 100,
+        "token": "settings",
+        "text": "settings.enable_mock_admin,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 101,
+        "token": "settings",
+        "text": "settings.session_cookie_secure,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 104,
+        "token": "settings",
+        "text": "log.warning(\"No account exists yet — visit %s/setup to create one.\", settings.base_url)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 108,
+        "token": "settings",
+        "text": "if settings.email_transport == \"smtp\":"
+      },
+      {
+        "file": "app/main.py",
+        "line": 112,
+        "token": "settings",
+        "text": "(\"SMTP_HOST\", settings.smtp_host),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 113,
+        "token": "settings",
+        "text": "(\"SMTP_USERNAME\", settings.smtp_username),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 114,
+        "token": "settings",
+        "text": "(\"SMTP_PASSWORD\", settings.smtp_password),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 125,
+        "token": "settings",
+        "text": "settings.base_url,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 130,
+        "token": "settings",
+        "text": "settings.smtp_host, settings.smtp_port, settings.smtp_username,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 138,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 140,
+        "token": "settings",
+        "text": "def should_mount_mock(cfg=settings) -> bool:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 153,
+        "token": "include_router",
+        "text": "app.include_router(mock_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 169,
+        "token": "settings",
+        "text": "settings.login_rate_capacity if bucket == \"login\" else settings.api_rate_capacity"
+      },
+      {
+        "file": "app/main.py",
+        "line": 192,
+        "token": "request.state",
+        "text": "request.state.session = session"
+      },
+      {
+        "file": "app/main.py",
+        "line": 205,
+        "token": "request.state",
+        "text": "session = getattr(request.state, \"session\", None)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 212,
+        "token": "request.state",
+        "text": "session = getattr(request.state, \"session\", None)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 356,
+        "token": "get_provider",
+        "text": "provider = get_provider()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 363,
+        "token": "settings",
+        "text": "\"provider_mode\": settings.schedule_provider,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 366,
+        "token": "settings",
+        "text": "\"timezone\": settings.user_timezone,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 369,
+        "token": "settings",
+        "text": "\"show_demo_controls\": settings.enable_mock_admin,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 370,
+        "token": "request.state",
+        "text": "\"csp_nonce\": request.state.csp_nonce,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 383,
+        "token": "settings",
+        "text": "\"transport\": settings.email_transport,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 384,
+        "token": "request.state",
+        "text": "\"csp_nonce\": request.state.csp_nonce,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 391,
+        "token": "settings",
+        "text": "if not settings.enable_mock_admin:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 409,
+        "token": "get_provider",
+        "text": "provider, calendar = get_provider(), get_calendar()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 428,
+        "token": "settings",
+        "text": "key = settings.anthropic_api_key"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

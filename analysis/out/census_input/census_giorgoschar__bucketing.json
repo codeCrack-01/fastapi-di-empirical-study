@@ -1,0 +1,319 @@
+{
+  "full_name": "giorgoschar/bucketing",
+  "commit_sha": "6cc20e8e2fcc68f46a91f58bb70959e3ab0c82a0",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 233,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 233,
+  "coverage": {
+    "files_total": 81,
+    "files_production": 58,
+    "files_test": 23,
+    "pct_production": 0.716
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 81,
+    "py_loc": 16573,
+    "import_table": {
+      "app": 246,
+      "sqlalchemy": 67,
+      "datetime": 44,
+      "fastapi": 44,
+      "pytest": 22,
+      "alembic": 19,
+      "typing": 16,
+      "pyotp": 16,
+      "tests": 10,
+      "logging": 7,
+      "pydantic": 7,
+      "pathlib": 7,
+      "re": 6,
+      "json": 5,
+      "secrets": 4,
+      "bcrypt": 4,
+      "uuid": 4,
+      "os": 4,
+      "sys": 3,
+      "slowapi": 3,
+      "hashlib": 2,
+      "base64": 2,
+      "threading": 2,
+      "apscheduler": 2,
+      "zoneinfo": 2,
+      "decimal": 2,
+      "io": 2,
+      "argparse": 1,
+      "jose": 1,
+      "itsdangerous": 1,
+      "dateutil": 1,
+      "unicodedata": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "enum": 1,
+      "py_vapid": 1,
+      "cryptography": 1,
+      "pywebpush": 1,
+      "starlette": 1,
+      "difflib": 1,
+      "collections": 1,
+      "qrcode": 1,
+      "csv": 1,
+      "html": 1,
+      "urllib": 1,
+      "httpx": 1,
+      "types": 1,
+      "scratch": 1,
+      "subprocess": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 8,
+        "token": "settings",
+        "text": "# Pull DATABASE_URL from the app's settings (reads .env automatically)"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 18,
+        "token": "settings",
+        "text": "# Override sqlalchemy.url with the value from our settings / environment"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 19,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "app/api_auth.py",
+        "line": 27,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/api_auth.py",
+        "line": 33,
+        "token": "settings",
+        "text": "_ALGORITHM = settings.jwt_algorithm"
+      },
+      {
+        "file": "app/api_auth.py",
+        "line": 46,
+        "token": "settings",
+        "text": "expire = _utcnow() + timedelta(minutes=settings.jwt_access_token_expire_minutes)"
+      },
+      {
+        "file": "app/api_auth.py",
+        "line": 54,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.effective_jwt_secret, algorithm=_ALGORITHM)"
+      },
+      {
+        "file": "app/api_auth.py",
+        "line": 66,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.effective_jwt_secret, algorithm=_ALGORITHM)"
+      },
+      {
+        "file": "app/api_auth.py",
+        "line": 79,
+        "token": "settings",
+        "text": "expires_at = _utcnow() + timedelta(days=settings.jwt_refresh_token_expire_days)"
+      },
+      {
+        "file": "app/api_auth.py",
+        "line": 98,
+        "token": "settings",
+        "text": "return jwt.decode(token, settings.effective_jwt_secret, algorithms=[_ALGORITHM])"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 23,
+        "token": "settings",
+        "text": "_serializer = URLSafeSerializer(settings.app_secret_key, salt=\"session\")"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 24,
+        "token": "settings",
+        "text": "_csrf_serializer = URLSafeSerializer(settings.app_secret_key, salt=\"csrf\")"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 81,
+        "token": "settings",
+        "text": "\"secure\": not settings.debug,"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 103,
+        "token": "settings",
+        "text": "secure=not settings.debug,"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 186,
+        "token": "settings",
+        "text": "raise HTTPException(status_code=302, headers={\"Location\": \"/settings/2fa/enroll\"})"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 202,
+        "token": "settings",
+        "text": "raise HTTPException(status_code=302, headers={\"Location\": \"/settings/2fa/enroll\"})"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 204,
+        "token": "request.state",
+        "text": "# Expose CSRF token to templates via request.state"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 205,
+        "token": "request.state",
+        "text": "request.state.csrf_token = request.cookies.get(CSRF_COOKIE_NAME, \"\")"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 227,
+        "token": "settings",
+        "text": "raise HTTPException(status_code=302, headers={\"Location\": \"/settings/2fa/enroll\"})"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 243,
+        "token": "settings",
+        "text": "Dependency for /login/verify and /settings/2fa/enroll."
+      },
+      {
+        "file": "app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 99,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/database.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "_is_sqlite = settings.database_url.startswith(\"sqlite\")"
+      },
+      {
+        "file": "app/database.py",
+        "line": 11,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, connect_args=connect_args)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.routes import auth, dashboard, buckets, transactions, income, bills, settings as settings_router"
+      },
+      {
+        "file": "app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "if not settings.vapid_private_key or not settings.vapid_public_key:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "debug=settings.debug,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.debug else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "openapi_url=\"/openapi.json\" if settings.debug else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 54,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "app/main.py",
+        "line": 62,
+        "token": "settings",
+        "text": "if settings.cors_origins_list:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 63,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins_list,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 110,
+        "token": "settings",
+        "text": "secure=not settings.debug,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 127,
+        "token": "settings",
+        "text": "if not settings.debug:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

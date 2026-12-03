@@ -1,0 +1,319 @@
+{
+  "full_name": "ahernsean/driving-record",
+  "commit_sha": "32f29efdb1e53a339d17f6534e7e75f5f0ca7945",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 26,
+    "files_production": 19,
+    "files_test": 7,
+    "pct_production": 0.7308
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 26,
+    "py_loc": 10265,
+    "import_table": {
+      "driving_log": 91,
+      "__future__": 25,
+      "datetime": 18,
+      "sqlite3": 14,
+      "pathlib": 14,
+      "hashlib": 13,
+      "json": 12,
+      "uuid": 12,
+      "zoneinfo": 12,
+      "unittest": 11,
+      "os": 8,
+      "tempfile": 8,
+      "subprocess": 8,
+      "dataclasses": 7,
+      "typing": 7,
+      "collections": 5,
+      "fastapi": 5,
+      "shutil": 5,
+      "time": 5,
+      "io": 5,
+      "hmac": 4,
+      "gzip": 4,
+      "re": 4,
+      "pypdf": 4,
+      "contextlib": 3,
+      "sys": 3,
+      "importlib": 3,
+      "httpx": 3,
+      "pytest": 3,
+      "tarfile": 2,
+      "secrets": 2,
+      "csv": 2,
+      "math": 2,
+      "reportlab": 2,
+      "logging": 2,
+      "astral": 2,
+      "asyncio": 2,
+      "urllib": 2,
+      "starlette": 2,
+      "anyio": 2,
+      "fcntl": 1,
+      "base64": 1,
+      "argparse": 1,
+      "getpass": 1,
+      "uvicorn": 1,
+      "ipaddress": 1,
+      "socket": 1,
+      "playwright": 1,
+      "PIL": 1
+    },
+    "hits": [
+      {
+        "file": "driving_log/app.py",
+        "line": 16,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "driving_log/app.py",
+        "line": 17,
+        "token": "settings",
+        "text": "selected = settings or Settings.from_env()"
+      },
+      {
+        "file": "driving_log/app.py",
+        "line": 32,
+        "token": "app.state",
+        "text": "app.state.settings = selected"
+      },
+      {
+        "file": "driving_log/app.py",
+        "line": 33,
+        "token": "app.state",
+        "text": "app.state.database = database"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 87,
+        "token": "settings",
+        "text": "def doctor(settings: Settings) -> dict[str, object]:"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 93,
+        "token": "settings",
+        "text": "\"database_path\": str(settings.database_path.resolve()),"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 94,
+        "token": "settings",
+        "text": "\"archive_path\": str(settings.archive_dir.resolve()),"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 95,
+        "token": "settings",
+        "text": "\"state_free_bytes\": shutil.disk_usage(settings.state_dir).free"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 96,
+        "token": "settings",
+        "text": "if settings.state_dir.exists()"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 99,
+        "token": "settings",
+        "text": "database = Database(settings.database_path, settings.archive_dir)"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 118,
+        "token": "settings",
+        "text": "\"database_mode\": oct(settings.database_path.stat().st_mode & 0o777),"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 129,
+        "token": "settings",
+        "text": "settings.archive_dir.glob(\"*.tar.gz\"),"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 154,
+        "token": "settings",
+        "text": "production = not settings.public_host.startswith((\"127.0.0.1\", \"localhost\", \"testserver\"))"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 161,
+        "token": "settings",
+        "text": "protocol_key = settings.public_scheme.upper()"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 167,
+        "token": "settings",
+        "text": "driving_handler = web.get(settings.public_host, {}) if isinstance(web, dict) else {}"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 169,
+        "token": "settings",
+        "text": "web.get(settings.public_host.rsplit(\":\", 1)[0] + \":80\", {})"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 214,
+        "token": "settings",
+        "text": "settings = Settings.from_env()"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 224,
+        "token": "settings",
+        "text": "environment_path = settings.state_dir / \"environment\""
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 284,
+        "token": "settings",
+        "text": "host = args.host or settings.host"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 285,
+        "token": "settings",
+        "text": "port = args.port or settings.port"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 286,
+        "token": "settings",
+        "text": "if host != settings.host:"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 288,
+        "token": "settings",
+        "text": "settings = Settings.from_env()"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 292,
+        "token": "settings",
+        "text": "doctor_result = doctor(settings)"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 300,
+        "token": "settings",
+        "text": "check_result = doctor(settings)"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 304,
+        "token": "settings",
+        "text": "quarantine = restore_archive(settings.database_path, args.archive, confirm=args.confirm)"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 310,
+        "token": "settings",
+        "text": "settings.restore_dir,"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 311,
+        "token": "settings",
+        "text": "settings.database_path,"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 312,
+        "token": "settings",
+        "text": "settings.operation_secret,"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 316,
+        "token": "settings",
+        "text": "settings.ensure_directories()"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 317,
+        "token": "settings",
+        "text": "database = Database(settings.database_path, settings.archive_dir)"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 337,
+        "token": "settings",
+        "text": "created = create_archive(database, settings.archive_dir, args.out)"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 338,
+        "token": "settings",
+        "text": "removed = apply_retention(settings.archive_dir)"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 344,
+        "token": "settings",
+        "text": "settings.archive_dir.glob(\"*.tar.gz\"),"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 353,
+        "token": "settings",
+        "text": "settings.archive_dir.glob(\"*.tar.gz\"),"
+      },
+      {
+        "file": "driving_log/cli.py",
+        "line": 370,
+        "token": "settings",
+        "text": "settings.archive_dir.glob(\"*.tar.gz\"),"
+      },
+      {
+        "file": "driving_log/web.py",
+        "line": 265,
+        "token": "request.state",
+        "text": "return cast(str | None, getattr(request.state, \"user\", None))"
+      },
+      {
+        "file": "driving_log/web.py",
+        "line": 269,
+        "token": "request.state",
+        "text": "return bool(getattr(request.state, \"is_read_only\", False))"
+      },
+      {
+        "file": "driving_log/web.py",
+        "line": 278,
+        "token": "settings",
+        "text": "def register_web(app: FastAPI, settings: Settings, database: Database) -> None:"
+      },
+      {
+        "file": "driving_log/web.py",
+        "line": 291,
+        "token": "settings",
+        "text": "settings.sean_password_hash,"
+      },
+      {
+        "file": "driving_log/web.py",
+        "line": 292,
+        "token": "settings",
+        "text": "settings.jen_password_hash,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

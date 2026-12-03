@@ -1,0 +1,374 @@
+{
+  "full_name": "VeryShuu/portal",
+  "commit_sha": "c3e2f1b7a6d88a8ac2340c4dbe7c8e9eea8d4563",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 72,
+    "security_total": 0,
+    "annotated_depends_total": 25,
+    "yield_dep_total": 2
+  },
+  "depends_total": 72,
+  "coverage": {
+    "files_total": 933,
+    "files_production": 583,
+    "files_test": 350,
+    "pct_production": 0.6249
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 933,
+    "py_loc": 213547,
+    "import_table": {
+      "app": 5043,
+      "__future__": 772,
+      "sqlalchemy": 644,
+      "uuid": 438,
+      "fastapi": 389,
+      "datetime": 383,
+      "pytest": 287,
+      "httpx": 284,
+      "unittest": 254,
+      "typing": 250,
+      "types": 135,
+      "alembic": 128,
+      "pathlib": 92,
+      "pydantic": 89,
+      "collections": 85,
+      "contextlib": 82,
+      "asyncio": 73,
+      "json": 71,
+      "redis": 65,
+      "fastapi_limiter": 65,
+      "re": 55,
+      "email": 54,
+      "os": 51,
+      "pytest_asyncio": 43,
+      "io": 37,
+      "urllib": 36,
+      "tests": 36,
+      "time": 35,
+      "starlette": 35,
+      "dataclasses": 28,
+      "openpyxl": 25,
+      "base64": 23,
+      "PIL": 23,
+      "importlib": 23,
+      "html": 22,
+      "secrets": 20,
+      "sys": 17,
+      "hashlib": 16,
+      "ipaddress": 16,
+      "arq": 14,
+      "asyncpg": 14,
+      "zoneinfo": 13,
+      "structlog": 12,
+      "aiofiles": 11,
+      "zipfile": 10,
+      "shutil": 10,
+      "prometheus_client": 10,
+      "logging": 10,
+      "fakeredis": 9,
+      "jwt": 8,
+      "aiosmtplib": 7,
+      "unicodedata": 6,
+      "csv": 5,
+      "prometheus_fastapi_instrumentator": 5,
+      "dateutil": 5,
+      "argparse": 5,
+      "polyfactory": 5,
+      "ssl": 4,
+      "subprocess": 4,
+      "docx": 3,
+      "functools": 3,
+      "cryptography": 3,
+      "enum": 3,
+      "aioimaplib": 3,
+      "defusedxml": 3,
+      "threading": 3,
+      "copy": 2,
+      "magic": 2,
+      "markdown_it": 2,
+      "difflib": 2,
+      "textwrap": 2,
+      "fcntl": 2,
+      "random": 2,
+      "icalendar": 2,
+      "testcontainers": 2,
+      "tempfile": 2,
+      "hypothesis": 2,
+      "aiohttp": 2,
+      "cookie_utils": 2,
+      "mimetypes": 1,
+      "markdownify": 1,
+      "pydantic_settings": 1,
+      "nh3": 1,
+      "bcrypt": 1,
+      "legacy": 1,
+      "a": 1,
+      "yaml": 1,
+      "the": 1,
+      "charset_normalizer": 1,
+      "xlrd": 1,
+      "bisect": 1,
+      "hmac": 1,
+      "string": 1,
+      "blurhash": 1,
+      "pillow_heif": 1,
+      "gc": 1,
+      "getpass": 1,
+      "ast": 1,
+      "stat": 1,
+      "fnmatch": 1,
+      "inspect": 1,
+      "concurrent": 1,
+      "playwright": 1,
+      "main": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.core.system_config import load_system_settings, migrate_env_to_system_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "# One-shot migration of legacy env vars → /data/settings/system.json. Must run"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "# BEFORE the first load_system_settings() so this process picks up migrated"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "migrate_env_to_system_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "_sys_startup = load_system_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "environment=settings.environment,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if not settings.is_production else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "redoc_url=\"/redoc\" if not settings.is_production else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "openapi_url=\"/openapi.json\" if not settings.is_production else None,"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 41,
+        "token": "settings",
+        "text": "from app.api.system_settings import router as system_settings_router"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 45,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "app.include_router(nc_federation_router)"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "app.include_router(bootstrap_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "app.include_router(auth_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(users_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(news_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "app.include_router(news_categories_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(links_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(mailing_recipients_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "app.include_router(bookmarks_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "app.include_router(branding_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "app.include_router(kb_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(search_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(notifications_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(keycloak_admin_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(system_settings_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(modules_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(photos_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(files_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 64,
+        "token": "include_router",
+        "text": "app.include_router(file_icons_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 65,
+        "token": "include_router",
+        "text": "app.include_router(audit_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(email_outbox_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(analytics_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 68,
+        "token": "include_router",
+        "text": "app.include_router(user_attribute_mappings_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 69,
+        "token": "include_router",
+        "text": "app.include_router(feedback_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 70,
+        "token": "include_router",
+        "text": "app.include_router(directories_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 71,
+        "token": "include_router",
+        "text": "app.include_router(signature_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 72,
+        "token": "include_router",
+        "text": "app.include_router(meetings_rooms_router, prefix=\"/api/v1\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

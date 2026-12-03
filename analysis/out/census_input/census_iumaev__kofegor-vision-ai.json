@@ -1,0 +1,330 @@
+{
+  "full_name": "iumaev/kofegor-vision-ai",
+  "commit_sha": "743ff0f13b4d4ecfcc48425be0aadb40cde8b968",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 16,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 16,
+  "coverage": {
+    "files_total": 126,
+    "files_production": 85,
+    "files_test": 41,
+    "pct_production": 0.6746
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 126,
+    "py_loc": 21430,
+    "import_table": {
+      "__future__": 122,
+      "pathlib": 88,
+      "json": 73,
+      "tools": 60,
+      "argparse": 54,
+      "unittest": 43,
+      "datetime": 38,
+      "app": 33,
+      "cv2": 30,
+      "shutil": 28,
+      "numpy": 25,
+      "tempfile": 22,
+      "os": 20,
+      "collections": 19,
+      "hashlib": 19,
+      "sys": 16,
+      "sqlalchemy": 14,
+      "ultralytics": 14,
+      "fastapi": 13,
+      "urllib": 12,
+      "math": 12,
+      "torch": 12,
+      "time": 12,
+      "dataclasses": 11,
+      "typing": 9,
+      "subprocess": 9,
+      "pydantic": 7,
+      "threading": 7,
+      "active_detection_lab_core": 7,
+      "types": 5,
+      "csv": 5,
+      "uuid": 4,
+      "statistics": 3,
+      "geometry_refinement_core": 3,
+      "person_autoteacher_core": 3,
+      "logging": 2,
+      "socket": 2,
+      "platform": 2,
+      "signal": 2,
+      "re": 2,
+      "xml": 2,
+      "rfdetr": 2,
+      "zoneinfo": 2,
+      "random": 2,
+      "quality_check_frames": 2,
+      "asyncio": 1,
+      "copy": 1,
+      "importlib": 1,
+      "pytest": 1,
+      "PIL": 1,
+      "itertools": 1,
+      "capture_person_holdout": 1,
+      "person_autolearning_campaign_core": 1,
+      "enrich_detection_review": 1,
+      "assemble_supervised_person_capture": 1,
+      "prepare_person_capture_pool": 1,
+      "http": 1,
+      "webbrowser": 1,
+      "base64": 1,
+      "openai": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 111,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 112,
+        "token": "settings",
+        "text": "settings.uploads_dir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 113,
+        "token": "settings",
+        "text": "settings.processed_dir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 114,
+        "token": "settings",
+        "text": "settings.live_streams_dir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 115,
+        "token": "settings",
+        "text": "settings.live_event_clip_dir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 116,
+        "token": "settings",
+        "text": "settings.live_event_subject_dir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 117,
+        "token": "settings",
+        "text": "settings.role_feedback_inbox_dir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 10,
+        "token": "settings",
+        "text": "connect_args = {\"check_same_thread\": False} if settings.database_url.startswith(\"sqlite\") else {}"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 11,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, connect_args=connect_args)"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 29,
+        "token": "settings",
+        "text": "if not settings.database_url.startswith(\"sqlite\"):"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "if settings.public_path_prefix:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 26,
+        "token": "add_middleware",
+        "text": "app.add_middleware(StripPathPrefixMiddleware, prefix=settings.public_path_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 27,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(videos_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(analytics_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(live_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "app.mount(\"/media\", StaticFiles(directory=settings.processed_dir), name=\"media\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "\"model\": settings.model_path.name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "\"detector_head\": settings.detector_head,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "\"sample_fps\": settings.sample_fps,"
+      },
+      {
+        "file": "backend/app/api/analytics.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/api/analytics.py",
+        "line": 31,
+        "token": "settings",
+        "text": "relative = path.relative_to(settings.processed_dir)"
+      },
+      {
+        "file": "backend/app/api/analytics.py",
+        "line": 36,
+        "token": "settings",
+        "text": "return settings.processed_dir / video_id / \"processed.mp4\""
+      },
+      {
+        "file": "backend/app/api/analytics.py",
+        "line": 40,
+        "token": "settings",
+        "text": "base = settings.processed_dir / video_id"
+      },
+      {
+        "file": "backend/app/api/live.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/api/live.py",
+        "line": 92,
+        "token": "settings",
+        "text": "relative = path.relative_to(settings.processed_dir)"
+      },
+      {
+        "file": "backend/app/api/live.py",
+        "line": 116,
+        "token": "settings",
+        "text": "if not settings.seed_demo_cameras:"
+      },
+      {
+        "file": "backend/app/api/live.py",
+        "line": 177,
+        "token": "settings",
+        "text": "\"stream_fps\": settings.hls_fps,"
+      },
+      {
+        "file": "backend/app/api/live.py",
+        "line": 202,
+        "token": "settings",
+        "text": "\"clip_duration_seconds\": settings.live_event_clip_seconds"
+      },
+      {
+        "file": "backend/app/api/live.py",
+        "line": 356,
+        "token": "settings",
+        "text": "if people >= settings.queue_people_threshold:"
+      },
+      {
+        "file": "backend/app/api/live.py",
+        "line": 359,
+        "token": "settings",
+        "text": "elif people >= max(1, settings.queue_people_threshold - 1):"
+      },
+      {
+        "file": "backend/app/api/live.py",
+        "line": 370,
+        "token": "settings",
+        "text": "if people >= max(5, settings.high_occupancy_threshold // 2):"
+      },
+      {
+        "file": "backend/app/api/live.py",
+        "line": 499,
+        "token": "settings",
+        "text": "if queue_now >= settings.queue_people_threshold:"
+      },
+      {
+        "file": "backend/app/api/live.py",
+        "line": 510,
+        "token": "settings",
+        "text": "\"target\": f\"< {settings.queue_people_threshold}\","
+      },
+      {
+        "file": "backend/app/api/live.py",
+        "line": 524,
+        "token": "settings",
+        "text": "\"target\": f\"< {settings.queue_people_threshold}\","
+      },
+      {
+        "file": "backend/app/api/live.py",
+        "line": 709,
+        "token": "settings",
+        "text": "await asyncio.sleep(1.0 / max(settings.live_analysis_fps, 1.0))"
+      },
+      {
+        "file": "backend/app/api/videos.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from ..config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

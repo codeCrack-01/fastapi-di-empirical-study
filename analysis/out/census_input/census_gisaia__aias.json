@@ -1,0 +1,354 @@
+{
+  "full_name": "gisaia/aias",
+  "commit_sha": "6ea69a9517b6abea63bf0282db60837ac8fcff03",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 167,
+    "files_production": 149,
+    "files_test": 18,
+    "pct_production": 0.8922
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 169,
+    "py_loc": 18273,
+    "import_table": {
+      "extensions": 214,
+      "aias_common": 111,
+      "airs": 101,
+      "aproc": 87,
+      "os": 64,
+      "datetime": 42,
+      "pydantic": 40,
+      "json": 33,
+      "typing": 32,
+      "osgeo": 27,
+      "rasterio": 27,
+      "test": 22,
+      "fastapi": 21,
+      "requests": 21,
+      "xml": 14,
+      "tempfile": 13,
+      "unittest": 13,
+      "time": 12,
+      "agate": 11,
+      "re": 11,
+      "shapely": 11,
+      "fam": 11,
+      "urllib": 10,
+      "botocore": 10,
+      "starlette": 9,
+      "celery": 9,
+      "envyaml": 8,
+      "abc": 8,
+      "logging": 7,
+      "uvicorn": 7,
+      "shutil": 7,
+      "dateutil": 6,
+      "numpy": 6,
+      "xarray": 6,
+      "hashlib": 6,
+      "enum": 5,
+      "typer": 5,
+      "redis": 5,
+      "contextlib": 4,
+      "elasticsearch": 4,
+      "PIL": 4,
+      "math": 4,
+      "pyproj": 4,
+      "jwt": 3,
+      "pathlib": 3,
+      "zoneinfo": 3,
+      "zarr": 3,
+      "io": 3,
+      "fastapi_utilities": 2,
+      "boto3": 2,
+      "importlib": 2,
+      "threading": 2,
+      "uuid": 2,
+      "rioxarray": 2,
+      "zipfile": 2,
+      "setuptools": 2,
+      "pytest": 2,
+      "yaml": 1,
+      "ecs_logging": 1,
+      "smart_open": 1,
+      "google.cloud": 1,
+      "google.oauth2": 1,
+      "aioboto3": 1,
+      "memory_profiler": 1,
+      "attrs": 1,
+      "pygeohash": 1,
+      "textwrap": 1,
+      "jsonref": 1,
+      "__future__": 1,
+      "functools": 1,
+      "base64": 1,
+      "matplotlib": 1,
+      "email": 1,
+      "smtplib": 1,
+      "tarfile": 1,
+      "pvl": 1,
+      "h5py": 1,
+      "scipy": 1,
+      "mimetypes": 1,
+      "sys": 1,
+      "prettytable": 1,
+      "utils": 1,
+      "csv": 1,
+      "unicodedata": 1
+    },
+    "hits": [
+      {
+        "file": "python/agate/settings.py",
+        "line": 51,
+        "token": "settings",
+        "text": "settings: Settings = Field(title=\"Agate configuration\", description=\"Configuration of ARLAS Gateway for Assets.\")"
+      },
+      {
+        "file": "python/agate/settings.py",
+        "line": 56,
+        "token": "settings",
+        "text": "Configuration.settings = Settings.model_validate(envyaml.export())"
+      },
+      {
+        "file": "python/agate/settings.py",
+        "line": 57,
+        "token": "settings",
+        "text": "with open(Configuration.settings.urbac.role_file, \"r\") as f:"
+      },
+      {
+        "file": "python/agate/settings.py",
+        "line": 59,
+        "token": "settings",
+        "text": "Configuration.settings.urbac.roles = Roles.model_validate(roles)"
+      },
+      {
+        "file": "python/agate/cli/agate.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from agate.settings import Configuration"
+      },
+      {
+        "file": "python/agate/cli/agate.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "api.include_router(ROUTER, prefix=Configuration.settings.agate_prefix)"
+      },
+      {
+        "file": "python/agate/cli/agate.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "api.include_router(HEALTHCHECK, prefix=Configuration.settings.agate_prefix)"
+      },
+      {
+        "file": "python/agate/cli/agate.py",
+        "line": 36,
+        "token": "settings",
+        "text": "if not Configuration.settings.urbac.verify_jwt:"
+      },
+      {
+        "file": "python/agate/cli/agate.py",
+        "line": 39,
+        "token": "settings",
+        "text": "if Configuration.settings.urbac.jwks_uri:"
+      },
+      {
+        "file": "python/agate/cli/agate.py",
+        "line": 40,
+        "token": "settings",
+        "text": "if not Configuration.settings.urbac.verify_ssl:"
+      },
+      {
+        "file": "python/agate/cli/agate.py",
+        "line": 42,
+        "token": "settings",
+        "text": "Authorizations.load_keys_from_jwks_uri(Configuration.settings.urbac.jwks_uri, Configuration.settings.urbac.verify_ssl)"
+      },
+      {
+        "file": "python/agate/cli/agate.py",
+        "line": 45,
+        "token": "settings",
+        "text": "uvicorn.run(api, host=Configuration.settings.host, port=Configuration.settings.port)"
+      },
+      {
+        "file": "python/agate/rest/authorizations.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from agate.settings import Configuration, Rule"
+      },
+      {
+        "file": "python/agate/rest/authorizations.py",
+        "line": 56,
+        "token": "settings",
+        "text": "- If JWT verification is disabled (Configuration.settings.verify_jwt=False),"
+      },
+      {
+        "file": "python/agate/rest/authorizations.py",
+        "line": 62,
+        "token": "settings",
+        "text": "if not Configuration.settings.urbac.verify_jwt:"
+      },
+      {
+        "file": "python/agate/rest/authorizations.py",
+        "line": 70,
+        "token": "settings",
+        "text": "LOGGER.debug(\"check token with audience {} and algorithm {}\".format(Configuration.settings.urbac.jwt_audience, jwt_headers['alg']))"
+      },
+      {
+        "file": "python/agate/rest/authorizations.py",
+        "line": 71,
+        "token": "settings",
+        "text": "token = jwt.decode(encoded_token, key, audience=Configuration.settings.urbac.jwt_audience.split(\",\"), algorithms=[jwt_headers['alg']])"
+      },
+      {
+        "file": "python/agate/rest/authorizations.py",
+        "line": 151,
+        "token": "settings",
+        "text": "r = requests.get(Configuration.settings.arlas_url_search.format(collection=match.group(\"collection\"), item=match.group(\"item\")), headers=headers)"
+      },
+      {
+        "file": "python/agate/rest/service.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from agate.settings import Configuration, ParamLocation, Service"
+      },
+      {
+        "file": "python/agate/rest/service.py",
+        "line": 20,
+        "token": "settings",
+        "text": "authorization = request.headers.get(Configuration.settings.urbac.jwt_header)"
+      },
+      {
+        "file": "python/agate/rest/service.py",
+        "line": 22,
+        "token": "settings",
+        "text": "LOGGER.debug(\"{} not found in headers\".format(Configuration.settings.urbac.jwt_header))"
+      },
+      {
+        "file": "python/agate/rest/service.py",
+        "line": 23,
+        "token": "settings",
+        "text": "return Response(status_code=status.HTTP_401_UNAUTHORIZED, content=MISSING_MSG.format(Configuration.settings.urbac.jwt_header))"
+      },
+      {
+        "file": "python/agate/rest/service.py",
+        "line": 25,
+        "token": "settings",
+        "text": "request_path = request.headers.get(Configuration.settings.url_header)"
+      },
+      {
+        "file": "python/agate/rest/service.py",
+        "line": 27,
+        "token": "settings",
+        "text": "LOGGER.debug(\"{} not found in headers\".format(Configuration.settings.url_header))"
+      },
+      {
+        "file": "python/agate/rest/service.py",
+        "line": 28,
+        "token": "settings",
+        "text": "return Response(status_code=status.HTTP_401_UNAUTHORIZED, content=MISSING_MSG.format(Configuration.settings.url_header))"
+      },
+      {
+        "file": "python/agate/rest/service.py",
+        "line": 30,
+        "token": "settings",
+        "text": "request_method = request.headers.get(Configuration.settings.method_header)"
+      },
+      {
+        "file": "python/agate/rest/service.py",
+        "line": 32,
+        "token": "settings",
+        "text": "LOGGER.debug(\"{} not found in headers\".format(Configuration.settings.method_header))"
+      },
+      {
+        "file": "python/agate/rest/service.py",
+        "line": 33,
+        "token": "settings",
+        "text": "return Response(status_code=status.HTTP_401_UNAUTHORIZED, content=MISSING_MSG.format(Configuration.settings.method_header))"
+      },
+      {
+        "file": "python/agate/rest/service.py",
+        "line": 45,
+        "token": "settings",
+        "text": "for n, r in Configuration.settings.urbac.roles.technicalRoles.items():"
+      },
+      {
+        "file": "python/agate/rest/service.py",
+        "line": 57,
+        "token": "settings",
+        "text": "return Response(status_code=status.HTTP_200_OK, headers={Configuration.settings.urbac.jwt_header: authorization})"
+      },
+      {
+        "file": "python/agate/rest/service.py",
+        "line": 68,
+        "token": "settings",
+        "text": "service_conf: Service = Configuration.settings.services.get(service)"
+      },
+      {
+        "file": "python/agate/rest/service.py",
+        "line": 74,
+        "token": "settings",
+        "text": "requested_path: str = request.headers[Configuration.settings.url_header]"
+      },
+      {
+        "file": "python/agate/rest/service.py",
+        "line": 83,
+        "token": "settings",
+        "text": "for h in Configuration.settings.headers_for_arlas:"
+      },
+      {
+        "file": "python/aias_common/access/manager.py",
+        "line": 78,
+        "token": "get_config",
+        "text": "if s.get_configuration().is_local:"
+      },
+      {
+        "file": "python/aias_common/access/manager.py",
+        "line": 160,
+        "token": "get_config",
+        "text": "and storage.get_configuration().force_download"
+      },
+      {
+        "file": "python/aias_common/access/storages/abstract.py",
+        "line": 18,
+        "token": "get_config",
+        "text": "DO_NOT_PROTECT_METHODS = [\"get_authorized_pathes\", \"is_path_authorized\", \"get_configuration\", \"get_storage_parameters\", \"to_string\", \"supports\", \"get_full_href\""
+      },
+      {
+        "file": "python/aias_common/access/storages/abstract.py",
+        "line": 85,
+        "token": "get_config",
+        "text": "return self.get_configuration().writable_paths"
+      },
+      {
+        "file": "python/aias_common/access/storages/abstract.py",
+        "line": 87,
+        "token": "get_config",
+        "text": "return list([*self.get_configuration().readable_paths, *self.get_configuration().writable_paths])"
+      },
+      {
+        "file": "python/aias_common/access/storages/abstract.py",
+        "line": 99,
+        "token": "get_config",
+        "text": "def get_configuration(self) -> AnyStorageConfiguration:"
+      },
+      {
+        "file": "python/aias_common/access/storages/abstract.py",
+        "line": 317,
+        "token": "get_config",
+        "text": "if self.get_configuration().type.lower() == \"s3\":"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

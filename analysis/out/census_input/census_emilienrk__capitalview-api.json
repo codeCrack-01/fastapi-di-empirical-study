@@ -1,0 +1,337 @@
+{
+  "full_name": "emilienrk/capitalview-api",
+  "commit_sha": "79c4d53238719c9c43ea1a724264851a948c5e2e",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 328,
+    "security_total": 0,
+    "annotated_depends_total": 416,
+    "yield_dep_total": 1
+  },
+  "depends_total": 328,
+  "coverage": {
+    "files_total": 203,
+    "files_production": 144,
+    "files_test": 59,
+    "pct_production": 0.7094
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 204,
+    "py_loc": 46341,
+    "import_table": {
+      "services": 357,
+      "models": 190,
+      "datetime": 120,
+      "decimal": 98,
+      "sqlmodel": 92,
+      "dtos": 87,
+      "sqlalchemy": 72,
+      "typing": 50,
+      "pytest": 40,
+      "fastapi": 35,
+      "alembic": 34,
+      "database": 32,
+      "json": 25,
+      "unittest": 20,
+      "uuid": 19,
+      "pydantic": 17,
+      "dataclasses": 16,
+      "main": 14,
+      "config": 12,
+      "base64": 11,
+      "logging": 8,
+      "textwrap": 7,
+      "os": 6,
+      "sys": 6,
+      "collections": 6,
+      "routes": 5,
+      "enum": 5,
+      "nacl": 5,
+      "csv": 5,
+      "io": 5,
+      "time": 4,
+      "jwt": 4,
+      "exchange_calendars": 4,
+      "numpy": 4,
+      "functools": 3,
+      "re": 3,
+      "cryptography": 3,
+      "abc": 3,
+      "requests": 3,
+      "types": 3,
+      "asyncio": 2,
+      "calendar": 2,
+      "hashlib": 2,
+      "hmac": 2,
+      "secrets": 2,
+      "pandas": 2,
+      "yfinance": 2,
+      "math": 2,
+      "dotenv": 1,
+      "tomllib": 1,
+      "contextlib": 1,
+      "pathlib": 1,
+      "starlette": 1,
+      "apscheduler": 1,
+      "the": 1,
+      "random": 1,
+      "binascii": 1,
+      "dateutil": 1,
+      "zoneinfo": 1,
+      "struct": 1,
+      "urllib": 1,
+      "__future__": 1,
+      "inspect": 1,
+      "anthropic": 1,
+      "openai": 1,
+      "google.": 1,
+      "google.genai": 1
+    },
+    "hits": [
+      {
+        "file": "config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings.\"\"\""
+      },
+      {
+        "file": "config.py",
+        "line": 13,
+        "token": "settings",
+        "text": "# ── Required settings (fail fast if missing) ──────────"
+      },
+      {
+        "file": "config.py",
+        "line": 32,
+        "token": "settings",
+        "text": "# ── Configurable settings ─────────────────────────────"
+      },
+      {
+        "file": "config.py",
+        "line": 61,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "database.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from config import get_settings"
+      },
+      {
+        "file": "database.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "database.py",
+        "line": 17,
+        "token": "settings",
+        "text": "return create_engine(settings.database_url, echo=settings.debug)"
+      },
+      {
+        "file": "main.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from config import get_settings"
+      },
+      {
+        "file": "main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "settings_router,"
+      },
+      {
+        "file": "main.py",
+        "line": 66,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "main.py",
+        "line": 69,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "main.py",
+        "line": 75,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "main.py",
+        "line": 77,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "main.py",
+        "line": 94,
+        "token": "settings",
+        "text": "if settings.environment == \"production\":"
+      },
+      {
+        "file": "main.py",
+        "line": 99,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "main.py",
+        "line": 102,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "main.py",
+        "line": 103,
+        "token": "include_router",
+        "text": "app.include_router(bank_router)"
+      },
+      {
+        "file": "main.py",
+        "line": 104,
+        "token": "include_router",
+        "text": "app.include_router(cashflow_router)"
+      },
+      {
+        "file": "main.py",
+        "line": 105,
+        "token": "include_router",
+        "text": "app.include_router(stocks_router)"
+      },
+      {
+        "file": "main.py",
+        "line": 106,
+        "token": "include_router",
+        "text": "app.include_router(crypto_router)"
+      },
+      {
+        "file": "main.py",
+        "line": 107,
+        "token": "include_router",
+        "text": "app.include_router(dashboard_router)"
+      },
+      {
+        "file": "main.py",
+        "line": 108,
+        "token": "include_router",
+        "text": "app.include_router(notes_router)"
+      },
+      {
+        "file": "main.py",
+        "line": 109,
+        "token": "include_router",
+        "text": "app.include_router(settings_router)"
+      },
+      {
+        "file": "main.py",
+        "line": 110,
+        "token": "include_router",
+        "text": "app.include_router(asset_router)"
+      },
+      {
+        "file": "main.py",
+        "line": 111,
+        "token": "include_router",
+        "text": "app.include_router(community_router)"
+      },
+      {
+        "file": "main.py",
+        "line": 112,
+        "token": "include_router",
+        "text": "app.include_router(market_router)"
+      },
+      {
+        "file": "main.py",
+        "line": 113,
+        "token": "include_router",
+        "text": "app.include_router(projection_router)"
+      },
+      {
+        "file": "main.py",
+        "line": 114,
+        "token": "include_router",
+        "text": "app.include_router(imports_router)"
+      },
+      {
+        "file": "main.py",
+        "line": 115,
+        "token": "include_router",
+        "text": "app.include_router(analytics_router)"
+      },
+      {
+        "file": "main.py",
+        "line": 121,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"app\": settings.app_name}"
+      },
+      {
+        "file": "main.py",
+        "line": 127,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"app\": settings.app_name, \"version\": __version__}"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 13,
+        "token": "settings",
+        "text": "# Import settings from config"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from config import get_settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 24,
+        "token": "settings",
+        "text": "# Override sqlalchemy.url with DATABASE_URL from settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 26,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "alembic/versions/24e4c1c2a2f1_initial_migration.py",
+        "line": 131,
+        "token": "settings",
+        "text": "op.create_table('user_settings',"
+      },
+      {
+        "file": "alembic/versions/24e4c1c2a2f1_initial_migration.py",
+        "line": 145,
+        "token": "settings",
+        "text": "op.create_index(op.f('ix_user_settings_user_uuid_bidx'), 'user_settings', ['user_uuid_bidx'], unique=True)"
+      },
+      {
+        "file": "alembic/versions/24e4c1c2a2f1_initial_migration.py",
+        "line": 183,
+        "token": "settings",
+        "text": "op.drop_index(op.f('ix_user_settings_user_uuid_bidx'), table_name='user_settings')"
+      },
+      {
+        "file": "alembic/versions/24e4c1c2a2f1_initial_migration.py",
+        "line": 184,
+        "token": "settings",
+        "text": "op.drop_table('user_settings')"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

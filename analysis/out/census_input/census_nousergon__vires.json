@@ -1,0 +1,318 @@
+{
+  "full_name": "nousergon/vires",
+  "commit_sha": "873f3b9ea9ac222b6246c2c3a87a7cf5d27291e0",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 144,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 144,
+  "coverage": {
+    "files_total": 153,
+    "files_production": 109,
+    "files_test": 44,
+    "pct_production": 0.7124
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 153,
+    "py_loc": 21737,
+    "import_table": {
+      "api": 280,
+      "__future__": 111,
+      "sqlalchemy": 88,
+      "datetime": 46,
+      "typing": 38,
+      "alembic": 33,
+      "fastapi": 25,
+      "dataclasses": 15,
+      "pydantic": 15,
+      "json": 11,
+      "pathlib": 10,
+      "pytest": 9,
+      "logging": 7,
+      "collections": 6,
+      "krepis": 6,
+      "os": 5,
+      "anthropic": 5,
+      "functools": 4,
+      "sys": 4,
+      "urllib": 4,
+      "re": 3,
+      "jwt": 3,
+      "numpy": 3,
+      "cryptography": 3,
+      "tempfile": 3,
+      "types": 3,
+      "uuid": 2,
+      "asyncio": 2,
+      "httpx": 2,
+      "defusedxml": 2,
+      "sqlite3": 2,
+      "subprocess": 2,
+      "pydantic_settings": 1,
+      "argparse": 1,
+      "secrets": 1,
+      "other": 1,
+      "fastembed": 1,
+      "Google": 1,
+      "focus": 1,
+      "pywebpush": 1,
+      "the": 1,
+      "itertools": 1,
+      "math": 1,
+      "base64": 1,
+      "PIL": 1,
+      "so": 1,
+      "unittest": 1,
+      "contextlib": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 16,
+        "token": "settings",
+        "text": "# Point alembic at our settings + ORM metadata."
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from api.config import get_settings  # noqa: E402"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "alembic/versions/25fc1590293f_user_settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"user settings"
+      },
+      {
+        "file": "alembic/versions/25fc1590293f_user_settings.py",
+        "line": 23,
+        "token": "settings",
+        "text": "'user_settings',"
+      },
+      {
+        "file": "alembic/versions/25fc1590293f_user_settings.py",
+        "line": 35,
+        "token": "settings",
+        "text": "with op.batch_alter_table('user_settings', schema=None) as batch_op:"
+      },
+      {
+        "file": "alembic/versions/25fc1590293f_user_settings.py",
+        "line": 37,
+        "token": "settings",
+        "text": "batch_op.f('ix_user_settings_tenant_id'), ['tenant_id'], unique=False"
+      },
+      {
+        "file": "alembic/versions/25fc1590293f_user_settings.py",
+        "line": 45,
+        "token": "settings",
+        "text": "with op.batch_alter_table('user_settings', schema=None) as batch_op:"
+      },
+      {
+        "file": "alembic/versions/25fc1590293f_user_settings.py",
+        "line": 46,
+        "token": "settings",
+        "text": "batch_op.drop_index(batch_op.f('ix_user_settings_tenant_id'))"
+      },
+      {
+        "file": "alembic/versions/25fc1590293f_user_settings.py",
+        "line": 47,
+        "token": "settings",
+        "text": "op.drop_table('user_settings')"
+      },
+      {
+        "file": "alembic/versions/b3c4d5e6f7a8_preferred_weekdays.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Add preferred_weekdays to user_settings."
+      },
+      {
+        "file": "alembic/versions/b3c4d5e6f7a8_preferred_weekdays.py",
+        "line": 24,
+        "token": "settings",
+        "text": "with op.batch_alter_table(\"user_settings\", schema=None) as batch_op:"
+      },
+      {
+        "file": "alembic/versions/b3c4d5e6f7a8_preferred_weekdays.py",
+        "line": 33,
+        "token": "settings",
+        "text": "with op.batch_alter_table(\"user_settings\", schema=None) as batch_op:"
+      },
+      {
+        "file": "alembic/versions/c2d3e4f5a6b7_user_settings_feed_token.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Add user_settings.feed_token for the public ICS calendar feed."
+      },
+      {
+        "file": "alembic/versions/c2d3e4f5a6b7_user_settings_feed_token.py",
+        "line": 22,
+        "token": "settings",
+        "text": "with op.batch_alter_table(\"user_settings\", schema=None) as batch_op:"
+      },
+      {
+        "file": "alembic/versions/c2d3e4f5a6b7_user_settings_feed_token.py",
+        "line": 25,
+        "token": "settings",
+        "text": "\"ix_user_settings_feed_token\", \"user_settings\", [\"feed_token\"], unique=True"
+      },
+      {
+        "file": "alembic/versions/c2d3e4f5a6b7_user_settings_feed_token.py",
+        "line": 30,
+        "token": "settings",
+        "text": "op.drop_index(\"ix_user_settings_feed_token\", table_name=\"user_settings\")"
+      },
+      {
+        "file": "alembic/versions/c2d3e4f5a6b7_user_settings_feed_token.py",
+        "line": 31,
+        "token": "settings",
+        "text": "with op.batch_alter_table(\"user_settings\", schema=None) as batch_op:"
+      },
+      {
+        "file": "alembic/versions/d3e4f5a6b7c8_timer_alert_prefs.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Add timer-alert preferences to user_settings."
+      },
+      {
+        "file": "alembic/versions/d3e4f5a6b7c8_timer_alert_prefs.py",
+        "line": 22,
+        "token": "settings",
+        "text": "with op.batch_alter_table(\"user_settings\", schema=None) as batch_op:"
+      },
+      {
+        "file": "alembic/versions/d3e4f5a6b7c8_timer_alert_prefs.py",
+        "line": 40,
+        "token": "settings",
+        "text": "with op.batch_alter_table(\"user_settings\", schema=None) as batch_op:"
+      },
+      {
+        "file": "api/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings."
+      },
+      {
+        "file": "api/config.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "api/config.py",
+        "line": 105,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "api/main.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "from api.config import get_settings"
+      },
+      {
+        "file": "api/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "from api.routers import settings as settings_router"
+      },
+      {
+        "file": "api/main.py",
+        "line": 38,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "api/main.py",
+        "line": 42,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "api/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "api/main.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(version.router, prefix=\"/app\")"
+      },
+      {
+        "file": "api/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=\"/app/api\")"
+      },
+      {
+        "file": "api/main.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(exercises.router, prefix=\"/app/api\")"
+      },
+      {
+        "file": "api/main.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(templates.router, prefix=\"/app/api\")"
+      },
+      {
+        "file": "api/main.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(workouts.router, prefix=\"/app/api\")"
+      },
+      {
+        "file": "api/main.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(settings_router.router, prefix=\"/app/api\")"
+      },
+      {
+        "file": "api/main.py",
+        "line": 64,
+        "token": "include_router",
+        "text": "app.include_router(plan.router, prefix=\"/app/api\")"
+      },
+      {
+        "file": "api/main.py",
+        "line": 65,
+        "token": "include_router",
+        "text": "app.include_router(coach.router, prefix=\"/app/api\")"
+      },
+      {
+        "file": "api/main.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(objectives.router, prefix=\"/app/api\")"
+      },
+      {
+        "file": "api/main.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(constraints.router, prefix=\"/app/api\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

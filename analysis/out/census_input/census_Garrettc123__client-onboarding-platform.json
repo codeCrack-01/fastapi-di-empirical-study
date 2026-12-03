@@ -1,0 +1,259 @@
+{
+  "full_name": "Garrettc123/client-onboarding-platform",
+  "commit_sha": "ad9c0cc9fa7f92c3fc8c56d170908d6932717bdc",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 19,
+    "files_production": 18,
+    "files_test": 1,
+    "pct_production": 0.9474
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 19,
+    "py_loc": 654,
+    "import_table": {
+      "api": 20,
+      "__future__": 9,
+      "typing": 7,
+      "datetime": 7,
+      "fastapi": 7,
+      "time": 4,
+      "logging": 4,
+      "starlette": 3,
+      "httpx": 3,
+      "functools": 2,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "supabase": 1
+    },
+    "hits": [
+      {
+        "file": "api/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from environment.\"\"\""
+      },
+      {
+        "file": "api/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "api/config.py",
+        "line": 40,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "api/config.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "api/main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "api/main.py",
+        "line": 30,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "api/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "api/main.py",
+        "line": 37,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestLoggingMiddleware)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(health.router, tags=[\"health\"])"
+      },
+      {
+        "file": "api/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(webhooks.router, prefix=\"/webhooks\", tags=[\"webhooks\"])"
+      },
+      {
+        "file": "api/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(clients.router, prefix=\"/clients\", tags=[\"clients\"])"
+      },
+      {
+        "file": "api/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "\"detail\": str(exc) if settings.app_env == \"development\" else \"Unexpected error\","
+      },
+      {
+        "file": "api/routes/webhooks.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "api/routes/webhooks.py",
+        "line": 17,
+        "token": "settings",
+        "text": "if not settings.pipedrive_webhook_secret:"
+      },
+      {
+        "file": "api/routes/webhooks.py",
+        "line": 19,
+        "token": "settings",
+        "text": "if secret != settings.pipedrive_webhook_secret:"
+      },
+      {
+        "file": "api/services/clickup_provision.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "api/services/clickup_provision.py",
+        "line": 13,
+        "token": "settings",
+        "text": "if not settings.clickup_api_token or not settings.clickup_team_id:"
+      },
+      {
+        "file": "api/services/clickup_provision.py",
+        "line": 16,
+        "token": "settings",
+        "text": "headers = {\"Authorization\": settings.clickup_api_token, \"Content-Type\": \"application/json\"}"
+      },
+      {
+        "file": "api/services/clickup_provision.py",
+        "line": 27,
+        "token": "settings",
+        "text": "url = f\"https://api.clickup.com/api/v2/team/{settings.clickup_team_id}/space\""
+      },
+      {
+        "file": "api/services/github_provision.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "api/services/github_provision.py",
+        "line": 13,
+        "token": "settings",
+        "text": "if not settings.github_token:"
+      },
+      {
+        "file": "api/services/github_provision.py",
+        "line": 18,
+        "token": "settings",
+        "text": "owner = settings.github_org or \"Garrettc123\""
+      },
+      {
+        "file": "api/services/github_provision.py",
+        "line": 21,
+        "token": "settings",
+        "text": "\"Authorization\": f\"Bearer {settings.github_token}\","
+      },
+      {
+        "file": "api/services/github_provision.py",
+        "line": 32,
+        "token": "settings",
+        "text": "url = f\"https://api.github.com/orgs/{owner}/repos\" if settings.github_org else \"https://api.github.com/user/repos\""
+      },
+      {
+        "file": "api/services/supabase_client.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "api/services/supabase_client.py",
+        "line": 11,
+        "token": "settings",
+        "text": "if not settings.supabase_url or not settings.supabase_service_key:"
+      },
+      {
+        "file": "api/services/supabase_client.py",
+        "line": 13,
+        "token": "settings",
+        "text": "return create_client(settings.supabase_url, settings.supabase_service_key)"
+      },
+      {
+        "file": "workers/dead_letter_worker.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "workers/dead_letter_worker.py",
+        "line": 13,
+        "token": "settings",
+        "text": "logging.basicConfig(level=settings.log_level)"
+      },
+      {
+        "file": "workers/dead_letter_worker.py",
+        "line": 20,
+        "token": "settings",
+        "text": "if not settings.linear_api_key or not settings.linear_team_id:"
+      },
+      {
+        "file": "workers/dead_letter_worker.py",
+        "line": 33,
+        "token": "settings",
+        "text": "headers={\"Authorization\": settings.linear_api_key, \"Content-Type\": \"application/json\"},"
+      },
+      {
+        "file": "workers/dead_letter_worker.py",
+        "line": 36,
+        "token": "settings",
+        "text": "\"variables\": {\"title\": title, \"teamId\": settings.linear_team_id, \"description\": body},"
+      },
+      {
+        "file": "workers/onboarding_worker.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "workers/onboarding_worker.py",
+        "line": 14,
+        "token": "settings",
+        "text": "logging.basicConfig(level=settings.log_level)"
+      },
+      {
+        "file": "workers/retry_worker.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "workers/retry_worker.py",
+        "line": 11,
+        "token": "settings",
+        "text": "logging.basicConfig(level=settings.log_level)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 36
+}

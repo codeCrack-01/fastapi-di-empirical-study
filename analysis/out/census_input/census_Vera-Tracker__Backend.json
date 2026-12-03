@@ -1,0 +1,296 @@
+{
+  "full_name": "Vera-Tracker/Backend",
+  "commit_sha": "59fe1d26a048317f25ccdf333dc5c44ffb005fdf",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 17,
+    "security_total": 0,
+    "annotated_depends_total": 1,
+    "yield_dep_total": 1
+  },
+  "depends_total": 17,
+  "coverage": {
+    "files_total": 36,
+    "files_production": 30,
+    "files_test": 6,
+    "pct_production": 0.8333
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 36,
+    "py_loc": 3193,
+    "import_table": {
+      "app": 48,
+      "sqlalchemy": 13,
+      "fastapi": 13,
+      "logging": 7,
+      "pydantic": 6,
+      "datetime": 5,
+      "starlette": 4,
+      "alembic": 3,
+      "dataclasses": 3,
+      "__future__": 3,
+      "collections": 2,
+      "time": 2,
+      "hashlib": 2,
+      "json": 2,
+      "pytest": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "uuid": 1,
+      "threading": 1,
+      "typing": 1,
+      "jose": 1,
+      "base64": 1,
+      "secrets": 1,
+      "httpx": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 18,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application configuration using pydantic-settings.\"\"\""
+      },
+      {
+        "file": "app/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 10,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from environment variables.\"\"\""
+      },
+      {
+        "file": "app/config.py",
+        "line": 64,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/config.py",
+        "line": 65,
+        "token": "settings",
+        "text": "\"\"\"Get cached settings instance.\"\"\""
+      },
+      {
+        "file": "app/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "level=getattr(logging, get_settings().log_level.upper()),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 46,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "allow_origin_regex=settings.cors_origin_regex,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 56,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestLoggingMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 57,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RateLimitMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 63,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 66,
+        "token": "settings",
+        "text": "if content_length and int(content_length) > settings.max_request_body_size:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 71,
+        "token": "settings",
+        "text": "\"message\": f\"Request body exceeds maximum allowed size of {settings.max_request_body_size} bytes\","
+      },
+      {
+        "file": "app/main.py",
+        "line": 102,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 103,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=\"/v1\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 104,
+        "token": "include_router",
+        "text": "app.include_router(entries.router, prefix=\"/v1\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 105,
+        "token": "include_router",
+        "text": "app.include_router(insights.router, prefix=\"/v1\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 111,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 114,
+        "token": "settings",
+        "text": "host=settings.host,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 115,
+        "token": "settings",
+        "text": "port=settings.port,"
+      },
+      {
+        "file": "app/database/db.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/database/db.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/database/db.py",
+        "line": 32,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "app/database/db.py",
+        "line": 34,
+        "token": "settings",
+        "text": "connect_args=_sqlite_connect_args(settings.database_url),"
+      },
+      {
+        "file": "app/middleware/logging.py",
+        "line": 34,
+        "token": "request.state",
+        "text": "request.state.request_id = request_id"
+      },
+      {
+        "file": "app/middleware/logging.py",
+        "line": 38,
+        "token": "request.state",
+        "text": "request.state.client_ip = client_ip"
+      },
+      {
+        "file": "app/middleware/ratelimit.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/middleware/ratelimit.py",
+        "line": 128,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/middleware/ratelimit.py",
+        "line": 132,
+        "token": "request.state",
+        "text": "client_ip = getattr(request.state, \"client_ip\", None)"
+      },
+      {
+        "file": "app/middleware/ratelimit.py",
+        "line": 136,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", \"unknown\")"
+      },
+      {
+        "file": "app/middleware/ratelimit.py",
+        "line": 141,
+        "token": "settings",
+        "text": "settings.rate_limit_ip_max,"
+      },
+      {
+        "file": "app/middleware/ratelimit.py",
+        "line": 142,
+        "token": "settings",
+        "text": "settings.rate_limit_ip_window_seconds,"
+      },
+      {
+        "file": "app/middleware/ratelimit.py",
+        "line": 149,
+        "token": "settings",
+        "text": "\"limit\": settings.rate_limit_ip_max,"
+      },
+      {
+        "file": "app/middleware/ratelimit.py",
+        "line": 150,
+        "token": "settings",
+        "text": "\"window_seconds\": settings.rate_limit_ip_window_seconds,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

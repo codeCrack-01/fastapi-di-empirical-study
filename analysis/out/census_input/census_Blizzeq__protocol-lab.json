@@ -1,0 +1,305 @@
+{
+  "full_name": "Blizzeq/protocol-lab",
+  "commit_sha": "16e77645c566d366b4a1077e04c0bc904a5bf566",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 67,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 67,
+  "coverage": {
+    "files_total": 65,
+    "files_production": 56,
+    "files_test": 9,
+    "pct_production": 0.8615
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 65,
+    "py_loc": 3694,
+    "import_table": {
+      "app": 133,
+      "sqlalchemy": 40,
+      "__future__": 36,
+      "uuid": 32,
+      "fastapi": 19,
+      "datetime": 14,
+      "connectrpc": 9,
+      "asyncio": 8,
+      "strawberry": 7,
+      "pydantic": 7,
+      "pytest": 7,
+      "collections": 6,
+      "fastapi_pagination": 5,
+      "google.protobuf": 5,
+      "httpx": 5,
+      "slowapi": 4,
+      "json": 4,
+      "fastmcp": 3,
+      "protocollab": 3,
+      "asgi_lifespan": 3,
+      "contextlib": 2,
+      "functools": 2,
+      "hashlib": 2,
+      "secrets": 2,
+      "pwdlib": 2,
+      "pathlib": 2,
+      "sys": 2,
+      "time": 2,
+      "pydantic_settings": 1,
+      "starlette": 1,
+      "jwt": 1,
+      "enum": 1,
+      "typing": 1,
+      "base64": 1,
+      "hmac": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "task = asyncio.create_task(poller()) if settings.database_url else None"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 59,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 65,
+        "token": "app.state",
+        "text": "# Rate limiting (slowapi) - limiter in app.state + middleware applying default limits"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 66,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 67,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SlowAPIMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 70,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 80,
+        "token": "include_router",
+        "text": "app.include_router(graphql_router, prefix=\"/graphql\")"
+      },
+      {
+        "file": "backend/app/mcp_server.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/mcp_server.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/mcp_server.py",
+        "line": 33,
+        "token": "settings",
+        "text": "if not settings.mcp_api_key:"
+      },
+      {
+        "file": "backend/app/mcp_server.py",
+        "line": 35,
+        "token": "settings",
+        "text": "return await auth_service.get_user_by_api_key(db, settings.mcp_api_key)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "api_router.include_router(boards.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "api_router.include_router(tasks.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 12,
+        "token": "include_router",
+        "text": "api_router.include_router(comments.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 13,
+        "token": "include_router",
+        "text": "api_router.include_router(tags.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 14,
+        "token": "include_router",
+        "text": "api_router.include_router(webhooks.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 15,
+        "token": "include_router",
+        "text": "api_router.include_router(realtime_router)"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 28,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 33,
+        "token": "settings",
+        "text": "\"exp\": now + timedelta(minutes=settings.access_token_expire_minutes),"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 35,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 40,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 43,
+        "token": "settings",
+        "text": "token, settings.jwt_secret, algorithms=[settings.jwt_algorithm]"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 4,
+        "token": "settings",
+        "text": "without ``DATABASE_URL`` set. The settings are tuned for the Supabase pooler (pgBouncer"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 25,
+        "token": "settings",
+        "text": "if not settings.database_url:"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 31,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 34,
+        "token": "settings",
+        "text": "echo=settings.db_echo,"
+      },
+      {
+        "file": "backend/app/rpc/gen/protocollab/v1/greet_connect.py",
+        "line": 15,
+        "token": "RequestContext",
+        "text": "from connectrpc.request import Headers, RequestContext"
+      },
+      {
+        "file": "backend/app/rpc/gen/protocollab/v1/greet_connect.py",
+        "line": 21,
+        "token": "RequestContext",
+        "text": "async def greet(self, request: protocollab_dot_v1_dot_greet__pb2.GreetRequest, ctx: RequestContext) -> protocollab_dot_v1_dot_greet__pb2.GreetResponse:"
+      },
+      {
+        "file": "backend/app/rpc/gen/protocollab/v1/greet_connect.py",
+        "line": 75,
+        "token": "RequestContext",
+        "text": "async def get_board_stats(self, request: protocollab_dot_v1_dot_greet__pb2.BoardStatsRequest, ctx: RequestContext) -> protocollab_dot_v1_dot_greet__pb2.BoardSta"
+      },
+      {
+        "file": "backend/app/rpc/gen/protocollab/v1/greet_connect.py",
+        "line": 78,
+        "token": "RequestContext",
+        "text": "def watch_board(self, request: protocollab_dot_v1_dot_greet__pb2.WatchRequest, ctx: RequestContext) -> AsyncIterator[protocollab_dot_v1_dot_greet__pb2.BoardEven"
+      },
+      {
+        "file": "backend/app/rpc/gen/protocollab/v1/greet_connect.py",
+        "line": 166,
+        "token": "RequestContext",
+        "text": "def greet(self, request: protocollab_dot_v1_dot_greet__pb2.GreetRequest, ctx: RequestContext) -> protocollab_dot_v1_dot_greet__pb2.GreetResponse:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

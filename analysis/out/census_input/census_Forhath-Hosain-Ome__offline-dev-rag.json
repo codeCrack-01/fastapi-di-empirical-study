@@ -1,0 +1,245 @@
+{
+  "full_name": "Forhath-Hosain-Ome/offline-dev-rag",
+  "commit_sha": "58ed2c3458db09ee09e6ad6e980caeaefe02f7bd",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 43,
+    "files_production": 36,
+    "files_test": 7,
+    "pct_production": 0.8372
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 43,
+    "py_loc": 2178,
+    "import_table": {
+      "offline_dev_rag": 44,
+      "__future__": 24,
+      "pathlib": 22,
+      "typing": 9,
+      "fastapi": 6,
+      "dataclasses": 6,
+      "app": 5,
+      "argparse": 4,
+      "yaml": 4,
+      "re": 4,
+      "shutil": 2,
+      "subprocess": 2,
+      "json": 2,
+      "ast": 2,
+      "hashlib": 2,
+      "math": 2,
+      "uvicorn": 1,
+      "tempfile": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "pydantic": 1,
+      "collections": 1,
+      "sentence_transformers": 1,
+      "django": 1,
+      "sys": 1,
+      "httpx": 1,
+      "os": 1,
+      "sqlite3": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "start.py",
+        "line": 19,
+        "token": "settings",
+        "text": "host=container.settings.app_host,"
+      },
+      {
+        "file": "start.py",
+        "line": 20,
+        "token": "settings",
+        "text": "port=container.settings.app_port,"
+      },
+      {
+        "file": "src/offline_dev_rag/cli.py",
+        "line": 45,
+        "token": "settings",
+        "text": "print(json.dumps({\"database\": str(container.settings.knowledge_db), \"status\": \"ready\"}))"
+      },
+      {
+        "file": "src/offline_dev_rag/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/offline_dev_rag/config.py",
+        "line": 34,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/offline_dev_rag/config.py",
+        "line": 35,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "src/offline_dev_rag/config.py",
+        "line": 36,
+        "token": "settings",
+        "text": "settings.ensure_directories()"
+      },
+      {
+        "file": "src/offline_dev_rag/config.py",
+        "line": 37,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "src/offline_dev_rag/container.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from offline_dev_rag.config import Settings, get_settings"
+      },
+      {
+        "file": "src/offline_dev_rag/container.py",
+        "line": 24,
+        "token": "settings",
+        "text": "settings: Settings"
+      },
+      {
+        "file": "src/offline_dev_rag/container.py",
+        "line": 34,
+        "token": "settings",
+        "text": "def build_container(settings: Settings | None = None) -> AppContainer:"
+      },
+      {
+        "file": "src/offline_dev_rag/container.py",
+        "line": 35,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "src/offline_dev_rag/container.py",
+        "line": 36,
+        "token": "settings",
+        "text": "repository = SQLiteKnowledgeRepository(settings.knowledge_db)"
+      },
+      {
+        "file": "src/offline_dev_rag/container.py",
+        "line": 38,
+        "token": "settings",
+        "text": "if settings.embedding_provider.lower() == \"sentence-transformer\":"
+      },
+      {
+        "file": "src/offline_dev_rag/container.py",
+        "line": 39,
+        "token": "settings",
+        "text": "embeddings = SentenceTransformerEmbeddingProvider(settings.sentence_transformer_model)"
+      },
+      {
+        "file": "src/offline_dev_rag/container.py",
+        "line": 41,
+        "token": "settings",
+        "text": "embeddings = HashEmbeddingProvider(settings.embedding_dimensions)"
+      },
+      {
+        "file": "src/offline_dev_rag/container.py",
+        "line": 42,
+        "token": "settings",
+        "text": "loader = FileSystemSourceLoader(settings.max_file_bytes)"
+      },
+      {
+        "file": "src/offline_dev_rag/container.py",
+        "line": 46,
+        "token": "settings",
+        "text": "skills = FileSystemSkillRepository(settings.skills_dir)"
+      },
+      {
+        "file": "src/offline_dev_rag/container.py",
+        "line": 47,
+        "token": "settings",
+        "text": "plugins = FileSystemPluginRepository(settings.plugins_dir)"
+      },
+      {
+        "file": "src/offline_dev_rag/container.py",
+        "line": 49,
+        "token": "settings",
+        "text": "base_url=settings.llm_base_url,"
+      },
+      {
+        "file": "src/offline_dev_rag/container.py",
+        "line": 50,
+        "token": "settings",
+        "text": "model=settings.llm_model,"
+      },
+      {
+        "file": "src/offline_dev_rag/container.py",
+        "line": 51,
+        "token": "settings",
+        "text": "enabled=settings.llm_enabled,"
+      },
+      {
+        "file": "src/offline_dev_rag/container.py",
+        "line": 52,
+        "token": "settings",
+        "text": "timeout_seconds=settings.llm_timeout_seconds,"
+      },
+      {
+        "file": "src/offline_dev_rag/container.py",
+        "line": 60,
+        "token": "settings",
+        "text": "retrieval_limit=settings.retrieval_limit,"
+      },
+      {
+        "file": "src/offline_dev_rag/container.py",
+        "line": 62,
+        "token": "settings",
+        "text": "plugin_runner = PluginRunner(plugins, settings.workspace_root)"
+      },
+      {
+        "file": "src/offline_dev_rag/container.py",
+        "line": 63,
+        "token": "Container(",
+        "text": "return AppContainer("
+      },
+      {
+        "file": "src/offline_dev_rag/container.py",
+        "line": 64,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "src/offline_dev_rag/api/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "app = FastAPI(title=container.settings.app_name, version=\"0.1.0\")"
+      },
+      {
+        "file": "src/offline_dev_rag/api/main.py",
+        "line": 15,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 16,
+        "token": "settings",
+        "text": "settings = Settings("
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 25,
+        "token": "settings",
+        "text": "return build_container(settings)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 31
+}

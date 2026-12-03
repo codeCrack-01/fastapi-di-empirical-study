@@ -1,0 +1,293 @@
+{
+  "full_name": "hoque07/readmark-os-pro",
+  "commit_sha": "dc2eb84f54c458add0cd05ae876e683c45edca29",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 5,
+    "security_total": 0,
+    "annotated_depends_total": 7,
+    "yield_dep_total": 1
+  },
+  "depends_total": 5,
+  "coverage": {
+    "files_total": 25,
+    "files_production": 22,
+    "files_test": 3,
+    "pct_production": 0.88
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 25,
+    "py_loc": 1768,
+    "import_table": {
+      "__future__": 20,
+      "fastapi": 17,
+      "sqlalchemy": 16,
+      "datetime": 10,
+      "typing": 7,
+      "pathlib": 4,
+      "re": 3,
+      "app": 3,
+      "pydantic": 2,
+      "argon2": 2,
+      "math": 2,
+      "uvicorn": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "contextlib": 1,
+      "jwt": 1,
+      "uuid": 1,
+      "json": 1,
+      "dataclasses": 1,
+      "openai": 1,
+      "unicodedata": 1,
+      "os": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 74,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 78,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 15,
+        "token": "settings",
+        "text": "database_url = settings.database_url"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "settings.upload_path.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "(settings.backend_root / \"data\").mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "settings",
+        "text": "app.mount(\"/uploads\", StaticFiles(directory=str(settings.upload_path), check_dir=False), name=\"uploads\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "app.include_router(admin.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "app.include_router(posts.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "app.include_router(ai.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(stats.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(progress.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "app.include_router(reviews.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(uploads.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "@app.get(f\"{settings.api_prefix}/health\", tags=[\"system\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"app\": settings.app_name, \"environment\": settings.environment}"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "@app.get(f\"{settings.api_prefix}/config\", tags=[\"system\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 63,
+        "token": "settings",
+        "text": "\"ai_enabled\": bool(settings.openai_api_key),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "\"environment\": settings.environment,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "\"max_upload_mb\": settings.max_upload_mb,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 69,
+        "token": "settings",
+        "text": "if settings.serve_frontend and settings.frontend_dist_path.exists():"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 70,
+        "token": "settings",
+        "text": "assets_path = settings.frontend_dist_path / \"assets\""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 76,
+        "token": "settings",
+        "text": "if full_path.startswith(settings.api_prefix.strip(\"/\")) or full_path.startswith(\"uploads/\"):"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 78,
+        "token": "settings",
+        "text": "candidate = (settings.frontend_dist_path / full_path).resolve()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 79,
+        "token": "settings",
+        "text": "root = settings.frontend_dist_path.resolve()"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 29,
+        "token": "settings",
+        "text": "minutes=expires_minutes or settings.access_token_expire_minutes"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 32,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.secret_key, algorithm=ALGORITHM)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 37,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.secret_key, algorithms=[ALGORITHM])"
+      },
+      {
+        "file": "backend/app/routers/uploads.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/routers/uploads.py",
+        "line": 25,
+        "token": "settings",
+        "text": "if len(content) > settings.max_upload_mb * 1024 * 1024:"
+      },
+      {
+        "file": "backend/app/routers/uploads.py",
+        "line": 26,
+        "token": "settings",
+        "text": "raise HTTPException(status_code=413, detail=f\"Image must be under {settings.max_upload_mb} MB.\")"
+      },
+      {
+        "file": "backend/app/routers/uploads.py",
+        "line": 27,
+        "token": "settings",
+        "text": "settings.upload_path.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "backend/app/routers/uploads.py",
+        "line": 29,
+        "token": "settings",
+        "text": "path = settings.upload_path / filename"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

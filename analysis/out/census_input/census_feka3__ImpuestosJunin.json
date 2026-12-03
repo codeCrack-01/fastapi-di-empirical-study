@@ -1,0 +1,306 @@
+{
+  "full_name": "feka3/ImpuestosJunin",
+  "commit_sha": "8653c5c8a7067c6704f693b94930cfc1a5a1b780",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 45,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 45,
+  "coverage": {
+    "files_total": 40,
+    "files_production": 37,
+    "files_test": 3,
+    "pct_production": 0.925
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 40,
+    "py_loc": 2475,
+    "import_table": {
+      "app": 78,
+      "sqlmodel": 21,
+      "fastapi": 13,
+      "datetime": 12,
+      "sqlalchemy": 9,
+      "email": 7,
+      "decimal": 7,
+      "enum": 5,
+      "imaplib": 3,
+      "os": 3,
+      "logging": 3,
+      "pydantic": 3,
+      "pytest": 3,
+      "fitz": 2,
+      "re": 2,
+      "shutil": 2,
+      "sys": 2,
+      "alembic": 2,
+      "typing": 2,
+      "jwt": 2,
+      "openpyxl": 2,
+      "dataclasses": 2,
+      "flask": 1,
+      "pandas": 1,
+      "dotenv": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "json": 1,
+      "contextlib": 1,
+      "redis": 1,
+      "bcrypt": 1,
+      "io": 1,
+      "traceback": 1,
+      "celery": 1,
+      "tempfile": 1,
+      "pathlib": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 14,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url.replace(\"%\", \"%%\"))"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 56,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 60,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 5,
+        "token": "settings",
+        "text": "connect_args = {\"check_same_thread\": False} if settings.is_sqlite else {}"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, echo=False, connect_args=connect_args)"
+      },
+      {
+        "file": "backend/app/logging_conf.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/logging_conf.py",
+        "line": 37,
+        "token": "settings",
+        "text": "root.setLevel(settings.log_level.upper())"
+      },
+      {
+        "file": "backend/app/logging_conf.py",
+        "line": 44,
+        "token": "settings",
+        "text": "if settings.log_file:"
+      },
+      {
+        "file": "backend/app/logging_conf.py",
+        "line": 45,
+        "token": "settings",
+        "text": "fh = RotatingFileHandler(settings.log_file, maxBytes=5 * 1024 * 1024, backupCount=5, encoding=\"utf-8\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "if settings.auto_create_tables:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "version=settings.version,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(router, prefix=\"/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "return {\"app\": settings.app_name, \"version\": settings.version, \"docs\": \"/docs\"}"
+      },
+      {
+        "file": "backend/app/api/sync.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/api/sync.py",
+        "line": 18,
+        "token": "settings",
+        "text": "r = redis.Redis.from_url(settings.redis_url, socket_connect_timeout=1, socket_timeout=1)"
+      },
+      {
+        "file": "backend/app/api/sync.py",
+        "line": 38,
+        "token": "settings",
+        "text": "logger.warning(\"Redis no disponible en %s. Ejecutando sincronización inline.\", settings.redis_url)"
+      },
+      {
+        "file": "backend/app/api/sync.py",
+        "line": 67,
+        "token": "settings",
+        "text": "\"sync_interval_minutes\": settings.sync_interval_minutes,"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 28,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 32,
+        "token": "settings",
+        "text": "return _create_token(subject, \"access\", settings.access_token_minutes)"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 36,
+        "token": "settings",
+        "text": "return _create_token(subject, \"refresh\", settings.refresh_token_minutes)"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 40,
+        "token": "settings",
+        "text": "return jwt.decode(token, settings.jwt_secret, algorithms=[settings.jwt_algorithm])"
+      },
+      {
+        "file": "backend/app/core/seed.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/core/seed.py",
+        "line": 119,
+        "token": "settings",
+        "text": "select(User).where(User.email == settings.first_admin_email)"
+      },
+      {
+        "file": "backend/app/core/seed.py",
+        "line": 125,
+        "token": "settings",
+        "text": "email=settings.first_admin_email,"
+      },
+      {
+        "file": "backend/app/core/seed.py",
+        "line": 126,
+        "token": "settings",
+        "text": "nombre=settings.first_admin_nombre,"
+      },
+      {
+        "file": "backend/app/core/seed.py",
+        "line": 127,
+        "token": "settings",
+        "text": "password_hash=hash_password(settings.first_admin_password),"
+      },
+      {
+        "file": "backend/app/services/invoice_service.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/services/invoice_service.py",
+        "line": 66,
+        "token": "settings",
+        "text": "server=settings.imap_server,"
+      },
+      {
+        "file": "backend/app/services/invoice_service.py",
+        "line": 67,
+        "token": "settings",
+        "text": "port=settings.imap_port,"
+      },
+      {
+        "file": "backend/app/services/invoice_service.py",
+        "line": 68,
+        "token": "settings",
+        "text": "account=settings.email_account,"
+      },
+      {
+        "file": "backend/app/services/invoice_service.py",
+        "line": 69,
+        "token": "settings",
+        "text": "password=settings.email_password,"
+      },
+      {
+        "file": "backend/app/services/invoice_service.py",
+        "line": 70,
+        "token": "settings",
+        "text": "folder=settings.imap_folder,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

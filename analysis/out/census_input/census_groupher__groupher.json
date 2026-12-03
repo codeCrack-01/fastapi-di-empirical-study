@@ -1,0 +1,220 @@
+{
+  "full_name": "groupher/groupher",
+  "commit_sha": "b244c6fdacc4e39421af6dd5bd9e2148fe30b18a",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 7,
+    "files_production": 4,
+    "files_test": 3,
+    "pct_production": 0.5714
+  },
+  "stars_gh": 5,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 7,
+    "py_loc": 858,
+    "import_table": {
+      "__future__": 5,
+      "fastapi": 5,
+      "markitdown": 3,
+      "typing": 3,
+      "pytest": 3,
+      "os": 2,
+      "starlette": 2,
+      "contracts": 2,
+      "conversion": 2,
+      "settings": 2,
+      "io": 2,
+      "dataclasses": 2,
+      "time": 1,
+      "pydantic": 1,
+      "pathlib": 1,
+      "tempfile": 1,
+      "zipfile": 1,
+      "docx": 1,
+      "openpyxl": 1,
+      "pptx": 1,
+      "app": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "backend/document-converter/app.py",
+        "line": 26,
+        "token": "settings",
+        "text": "from settings import Settings"
+      },
+      {
+        "file": "backend/document-converter/app.py",
+        "line": 31,
+        "token": "settings",
+        "text": "def _validate_origin(request: Request, settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/document-converter/app.py",
+        "line": 33,
+        "token": "settings",
+        "text": "if origin and settings.allowed_origins and origin not in settings.allowed_origins:"
+      },
+      {
+        "file": "backend/document-converter/app.py",
+        "line": 43,
+        "token": "settings",
+        "text": "settings: Settings | None = None,"
+      },
+      {
+        "file": "backend/document-converter/app.py",
+        "line": 46,
+        "token": "settings",
+        "text": "\"\"\"Build the converter app with injectable settings and converter for tests.\"\"\""
+      },
+      {
+        "file": "backend/document-converter/app.py",
+        "line": 47,
+        "token": "settings",
+        "text": "active_settings = settings or Settings.from_environment()"
+      },
+      {
+        "file": "backend/document-converter/app.py",
+        "line": 51,
+        "token": "settings",
+        "text": "if active_settings.allowed_origins:"
+      },
+      {
+        "file": "backend/document-converter/app.py",
+        "line": 52,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/document-converter/app.py",
+        "line": 54,
+        "token": "settings",
+        "text": "allow_origins=sorted(active_settings.allowed_origins),"
+      },
+      {
+        "file": "backend/document-converter/app.py",
+        "line": 116,
+        "token": "settings",
+        "text": "_validate_origin(request, active_settings)"
+      },
+      {
+        "file": "backend/document-converter/app.py",
+        "line": 121,
+        "token": "settings",
+        "text": "return await convert_upload(file, active_settings, active_converter)"
+      },
+      {
+        "file": "backend/document-converter/conversion.py",
+        "line": 35,
+        "token": "settings",
+        "text": "from settings import ALLOWED_MIME_TYPES, GENERIC_MIME_TYPE, OOXML_REQUIRED_MEMBERS, Settings"
+      },
+      {
+        "file": "backend/document-converter/conversion.py",
+        "line": 121,
+        "token": "settings",
+        "text": "def _validate_ooxml_archive(stream: BinaryIO, extension: str, settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/document-converter/conversion.py",
+        "line": 125,
+        "token": "settings",
+        "text": "if len(members) > settings.max_archive_entries:"
+      },
+      {
+        "file": "backend/document-converter/conversion.py",
+        "line": 149,
+        "token": "settings",
+        "text": "if total_size > settings.max_archive_bytes:"
+      },
+      {
+        "file": "backend/document-converter/conversion.py",
+        "line": 173,
+        "token": "settings",
+        "text": "def _validate_file_content(stream: BinaryIO, extension: str, settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/document-converter/conversion.py",
+        "line": 175,
+        "token": "settings",
+        "text": "_validate_ooxml_archive(stream, extension, settings)"
+      },
+      {
+        "file": "backend/document-converter/conversion.py",
+        "line": 207,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "backend/document-converter/conversion.py",
+        "line": 227,
+        "token": "settings",
+        "text": "with SpooledTemporaryFile(max_size=settings.spool_bytes, mode=\"w+b\") as stream:"
+      },
+      {
+        "file": "backend/document-converter/conversion.py",
+        "line": 228,
+        "token": "settings",
+        "text": "size = await _copy_upload(file, stream, settings.max_upload_bytes)"
+      },
+      {
+        "file": "backend/document-converter/conversion.py",
+        "line": 229,
+        "token": "settings",
+        "text": "_validate_file_content(stream, extension, settings)"
+      },
+      {
+        "file": "backend/document-converter/tests/test_app.py",
+        "line": 140,
+        "token": "settings",
+        "text": "settings = Settings(max_archive_bytes=128)"
+      },
+      {
+        "file": "backend/document-converter/tests/test_app.py",
+        "line": 141,
+        "token": "settings",
+        "text": "client = TestClient(create_app(settings=settings))"
+      },
+      {
+        "file": "backend/document-converter/tests/test_app.py",
+        "line": 168,
+        "token": "settings",
+        "text": "client = TestClient(create_app(settings=Settings(max_upload_bytes=8)))"
+      },
+      {
+        "file": "backend/document-converter/tests/test_app.py",
+        "line": 180,
+        "token": "settings",
+        "text": "settings = Settings(allowed_origins=frozenset({\"https://dash.groupher.com\"}))"
+      },
+      {
+        "file": "backend/document-converter/tests/test_app.py",
+        "line": 181,
+        "token": "settings",
+        "text": "client = TestClient(create_app(settings=settings))"
+      },
+      {
+        "file": "backend/document-converter/tests/test_app.py",
+        "line": 195,
+        "token": "settings",
+        "text": "settings = Settings(allowed_origins=frozenset({origin}))"
+      },
+      {
+        "file": "backend/document-converter/tests/test_app.py",
+        "line": 196,
+        "token": "settings",
+        "text": "client = TestClient(create_app(settings=settings))"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 28
+}

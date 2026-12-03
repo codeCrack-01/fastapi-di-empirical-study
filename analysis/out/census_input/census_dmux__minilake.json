@@ -1,0 +1,318 @@
+{
+  "full_name": "dmux/minilake",
+  "commit_sha": "93645a2fc923d32fbeae16bde812957672ae4b8b",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 96,
+    "files_production": 54,
+    "files_test": 42,
+    "pct_production": 0.5625
+  },
+  "stars_gh": 5,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 96,
+    "py_loc": 13998,
+    "import_table": {
+      "minilake": 96,
+      "databricks": 48,
+      "typing": 44,
+      "pytest": 40,
+      "logging": 20,
+      "fastapi": 20,
+      "uuid": 17,
+      "pathlib": 15,
+      "pydantic": 12,
+      "time": 11,
+      "asyncio": 10,
+      "mcp": 9,
+      "base64": 9,
+      "json": 8,
+      "cryptography": 8,
+      "os": 7,
+      "shutil": 5,
+      "re": 5,
+      "urllib": 5,
+      "importlib": 4,
+      "datetime": 4,
+      "pyspark": 4,
+      "enum": 4,
+      "requests": 4,
+      "subprocess": 3,
+      "io": 3,
+      "dataclasses": 2,
+      "docker": 2,
+      "httpx": 2,
+      "csv": 2,
+      "pyarrow": 2,
+      "threading": 1,
+      "traceback": 1,
+      "textwrap": 1,
+      "contextlib": 1,
+      "argparse": 1,
+      "sys": 1,
+      "uvicorn": 1,
+      "pydantic_settings": 1,
+      "duckdb": 1,
+      "ipaddress": 1,
+      "__future__": 1,
+      "a": 1,
+      "stat": 1,
+      "socket": 1,
+      "tempfile": 1,
+      "pandas": 1,
+      "deltalake": 1
+    },
+    "hits": [
+      {
+        "file": "src/minilake/app.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from minilake.config import settings"
+      },
+      {
+        "file": "src/minilake/app.py",
+        "line": 70,
+        "token": "settings",
+        "text": "f\" A local Databricks API emulator — v{__version__} — Port {settings.port}\","
+      },
+      {
+        "file": "src/minilake/app.py",
+        "line": 74,
+        "token": "settings",
+        "text": "if settings.mcp_enabled:"
+      },
+      {
+        "file": "src/minilake/app.py",
+        "line": 75,
+        "token": "settings",
+        "text": "lines.append(f\"  MCP:      http://localhost:{settings.port}{settings.mcp_path}\")"
+      },
+      {
+        "file": "src/minilake/app.py",
+        "line": 88,
+        "token": "app.state",
+        "text": "mcp_server = getattr(app.state, \"mcp_server\", None)"
+      },
+      {
+        "file": "src/minilake/app.py",
+        "line": 100,
+        "token": "settings",
+        "text": "_duckdb_pool = DuckDBPool(settings.data_dir)"
+      },
+      {
+        "file": "src/minilake/app.py",
+        "line": 116,
+        "token": "settings",
+        "text": "if settings.persist_state:"
+      },
+      {
+        "file": "src/minilake/app.py",
+        "line": 118,
+        "token": "settings",
+        "text": "await load_state(settings.resolved_snapshot_path, restore_funcs)"
+      },
+      {
+        "file": "src/minilake/app.py",
+        "line": 137,
+        "token": "settings",
+        "text": "if settings.persist_state:"
+      },
+      {
+        "file": "src/minilake/app.py",
+        "line": 139,
+        "token": "settings",
+        "text": "await save_state(settings.resolved_snapshot_path, get_funcs)"
+      },
+      {
+        "file": "src/minilake/app.py",
+        "line": 142,
+        "token": "app.state",
+        "text": "mcp_client = getattr(app.state, \"mcp_client\", None)"
+      },
+      {
+        "file": "src/minilake/app.py",
+        "line": 160,
+        "token": "include_router",
+        "text": "app.include_router(admin_router)"
+      },
+      {
+        "file": "src/minilake/app.py",
+        "line": 165,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "src/minilake/app.py",
+        "line": 170,
+        "token": "settings",
+        "text": "if settings.mcp_enabled:"
+      },
+      {
+        "file": "src/minilake/app.py",
+        "line": 175,
+        "token": "app.state",
+        "text": "# Stashed on app.state so the module-level lifespan can reach them: it needs"
+      },
+      {
+        "file": "src/minilake/app.py",
+        "line": 177,
+        "token": "app.state",
+        "text": "app.state.mcp_server, app.state.mcp_client = mounted"
+      },
+      {
+        "file": "src/minilake/cli.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from minilake.config import settings"
+      },
+      {
+        "file": "src/minilake/cli.py",
+        "line": 15,
+        "token": "settings",
+        "text": "level=logging.INFO if settings.verbose else logging.WARNING,"
+      },
+      {
+        "file": "src/minilake/cli.py",
+        "line": 20,
+        "token": "settings",
+        "text": "_UVICORN_LOG_LEVEL = \"info\" if settings.verbose else \"warning\""
+      },
+      {
+        "file": "src/minilake/cli.py",
+        "line": 40,
+        "token": "settings",
+        "text": "default=settings.port,"
+      },
+      {
+        "file": "src/minilake/cli.py",
+        "line": 41,
+        "token": "settings",
+        "text": "help=f\"Port to bind to (default: {settings.port})\","
+      },
+      {
+        "file": "src/minilake/cli.py",
+        "line": 46,
+        "token": "settings",
+        "text": "default=settings.bind_host,"
+      },
+      {
+        "file": "src/minilake/cli.py",
+        "line": 47,
+        "token": "settings",
+        "text": "help=f\"Host to bind to (default: {settings.bind_host})\","
+      },
+      {
+        "file": "src/minilake/cli.py",
+        "line": 57,
+        "token": "settings",
+        "text": "default=settings.tls_enabled,"
+      },
+      {
+        "file": "src/minilake/cli.py",
+        "line": 63,
+        "token": "settings",
+        "text": "default=settings.https_port,"
+      },
+      {
+        "file": "src/minilake/cli.py",
+        "line": 64,
+        "token": "settings",
+        "text": "help=f\"HTTPS port when --tls is set (default: {settings.https_port})\","
+      },
+      {
+        "file": "src/minilake/cli.py",
+        "line": 71,
+        "token": "settings",
+        "text": "# Fold the resolved CLI values back into settings so anything reading them later agrees"
+      },
+      {
+        "file": "src/minilake/cli.py",
+        "line": 74,
+        "token": "settings",
+        "text": "settings.port = args.port"
+      },
+      {
+        "file": "src/minilake/cli.py",
+        "line": 75,
+        "token": "settings",
+        "text": "settings.bind_host = args.host"
+      },
+      {
+        "file": "src/minilake/cli.py",
+        "line": 78,
+        "token": "settings",
+        "text": "logger.info(f\"Data directory: {settings.data_dir}\")"
+      },
+      {
+        "file": "src/minilake/cli.py",
+        "line": 92,
+        "token": "settings",
+        "text": "access_log=settings.verbose,"
+      },
+      {
+        "file": "src/minilake/cli.py",
+        "line": 112,
+        "token": "settings",
+        "text": "from minilake.config import settings as _s"
+      },
+      {
+        "file": "src/minilake/cli.py",
+        "line": 130,
+        "token": "settings",
+        "text": "access_log=settings.verbose,"
+      },
+      {
+        "file": "src/minilake/cli.py",
+        "line": 143,
+        "token": "settings",
+        "text": "access_log=settings.verbose,"
+      },
+      {
+        "file": "src/minilake/cli.py",
+        "line": 185,
+        "token": "settings",
+        "text": "logger.info(f\"Data directory: {settings.data_dir}\")"
+      },
+      {
+        "file": "src/minilake/cli.py",
+        "line": 200,
+        "token": "settings",
+        "text": "access_log=settings.verbose,"
+      },
+      {
+        "file": "src/minilake/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "src/minilake/config.py",
+        "line": 38,
+        "token": "settings",
+        "text": "# DuckDB settings"
+      },
+      {
+        "file": "src/minilake/config.py",
+        "line": 128,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "src/minilake/config.py",
+        "line": 146,
+        "token": "settings",
+        "text": "root = settings.data_dir"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

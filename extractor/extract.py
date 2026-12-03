@@ -186,6 +186,23 @@ def _compute_aggregate(
         agg.app_dep_total += len(fr.app_dep_calls)
         agg.override_total += len(fr.override_calls)
         agg.callable_class_dep_total += len(fr.callable_class_deps)
+        agg.route_handler_total += len(fr.route_handlers)
+        agg.route_handler_sync_total += sum(1 for rh in fr.route_handlers if not rh.is_async)
+        agg.route_handler_async_total += sum(1 for rh in fr.route_handlers if rh.is_async)
+        agg.route_collaborator_total += sum(rh.collaborator_count for rh in fr.route_handlers)
+        agg.cached_dependency_total += sum(1 for dc in fr.depends_calls if dc.is_cached)
+        _dep_names = [rh.dependency_names for rh in fr.route_handlers]
+        _all = [n for names in _dep_names for n in names]
+        agg.shared_dependency_total += len(set(n for n in _all if _all.count(n) > 1))
+        for rh in fr.route_handlers:
+            agg.handlers_with_any_dep += 1 if rh.collaborator_count > 0 else 0
+            has_sync = any(is_async is False for is_async in (rh.collaborator_is_async or []))
+            if has_sync:
+                agg.handlers_with_sync_dep += 1
+                if rh.is_async:
+                    agg.handlers_with_sync_dep_async_handler += 1
+                else:
+                    agg.handlers_with_sync_dep_sync_handler += 1
     agg.files_importing_fastapi = fastapi_files
     return agg
 

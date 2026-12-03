@@ -1,0 +1,297 @@
+{
+  "full_name": "khlaifiabilel/repo-steward",
+  "commit_sha": "d4aecf89502aa8a532502b76b20016e0151c9207",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 22,
+    "files_production": 13,
+    "files_test": 9,
+    "pct_production": 0.5909
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 22,
+    "py_loc": 2667,
+    "import_table": {
+      "repo_steward": 36,
+      "fastapi": 7,
+      "typing": 6,
+      "collections": 6,
+      "pydantic": 5,
+      "pytest": 5,
+      "httpx": 4,
+      "pathlib": 4,
+      "json": 4,
+      "asyncio": 4,
+      "jwt": 3,
+      "logging": 3,
+      "hashlib": 3,
+      "hmac": 3,
+      "re": 2,
+      "cryptography": 2,
+      "time": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "urllib": 1,
+      "datetime": 1,
+      "uuid": 1,
+      "starlette": 1,
+      "enum": 1,
+      "html": 1,
+      "dataclasses": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "src/repo_steward/app.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from repo_steward.config import Settings, get_settings"
+      },
+      {
+        "file": "src/repo_steward/app.py",
+        "line": 12,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "src/repo_steward/app.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "resolved = settings or get_settings()"
+      },
+      {
+        "file": "src/repo_steward/app.py",
+        "line": 20,
+        "token": "settings",
+        "text": "application.state.settings = resolved"
+      },
+      {
+        "file": "src/repo_steward/app.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "application.include_router(public_router)"
+      },
+      {
+        "file": "src/repo_steward/app.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "application.include_router(api_router)"
+      },
+      {
+        "file": "src/repo_steward/app.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "application.include_router(webhook_router)"
+      },
+      {
+        "file": "src/repo_steward/app.py",
+        "line": 29,
+        "token": "add_middleware",
+        "text": "application.add_middleware(SecurityMiddleware, max_body_bytes=resolved.max_request_body_bytes)"
+      },
+      {
+        "file": "src/repo_steward/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict"
+      },
+      {
+        "file": "src/repo_steward/config.py",
+        "line": 12,
+        "token": "settings",
+        "text": "\"\"\"Runtime settings. Secret values are represented by secret types.\"\"\""
+      },
+      {
+        "file": "src/repo_steward/config.py",
+        "line": 79,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 39,
+        "token": "app.state",
+        "text": "configured = request.app.state.settings.api_key"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 63,
+        "token": "app.state",
+        "text": "settings: Settings = request.app.state.settings"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 64,
+        "token": "settings",
+        "text": "if owner.casefold() not in settings.github_allowed_owners:"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 66,
+        "token": "settings",
+        "text": "if settings.github_token is None:"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 72,
+        "token": "settings",
+        "text": "async with asyncio.timeout(settings.github_owner_timeout_seconds):"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 74,
+        "token": "settings",
+        "text": "settings.github_token.get_secret_value(),"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 75,
+        "token": "settings",
+        "text": "base_url=settings.github_api_url,"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 76,
+        "token": "settings",
+        "text": "timeout=settings.github_request_timeout_seconds,"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 77,
+        "token": "settings",
+        "text": "max_pages=settings.github_max_pages,"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 78,
+        "token": "settings",
+        "text": "max_tree_requests=settings.github_max_tree_requests,"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 79,
+        "token": "settings",
+        "text": "max_repositories=settings.github_max_repositories,"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 80,
+        "token": "settings",
+        "text": "max_requests=settings.github_max_requests,"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 81,
+        "token": "settings",
+        "text": "max_response_bytes=settings.github_max_response_bytes,"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 82,
+        "token": "settings",
+        "text": "max_tree_entries=settings.github_max_tree_entries,"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 83,
+        "token": "settings",
+        "text": "max_queued_trees=settings.github_max_queued_trees,"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 84,
+        "token": "settings",
+        "text": "max_retained_paths=settings.github_max_retained_paths,"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 85,
+        "token": "settings",
+        "text": "allow_localhost_http=settings.environment.casefold() == \"test\","
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 90,
+        "token": "request.state",
+        "text": "\"GitHub read timed out\", extra={\"correlation_id\": request.state.correlation_id}"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 96,
+        "token": "request.state",
+        "text": "logger.warning(\"GitHub read failed\", extra={\"correlation_id\": request.state.correlation_id})"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 107,
+        "token": "app.state",
+        "text": "settings: Settings = request.app.state.settings"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 108,
+        "token": "settings",
+        "text": "if settings.github_app_id is None:"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 114,
+        "token": "settings",
+        "text": "private_key = settings.load_private_key()"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 118,
+        "token": "request.state",
+        "text": "extra={\"correlation_id\": request.state.correlation_id},"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 130,
+        "token": "settings",
+        "text": "async with asyncio.timeout(settings.github_owner_timeout_seconds):"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 131,
+        "token": "settings",
+        "text": "app_jwt = create_app_jwt(settings.github_app_id, private_key)"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 135,
+        "token": "settings",
+        "text": "base_url=settings.github_api_url,"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 136,
+        "token": "settings",
+        "text": "timeout=settings.github_request_timeout_seconds,"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 140,
+        "token": "settings",
+        "text": "base_url=settings.github_api_url,"
+      },
+      {
+        "file": "src/repo_steward/routes.py",
+        "line": 141,
+        "token": "settings",
+        "text": "timeout=settings.github_request_timeout_seconds,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

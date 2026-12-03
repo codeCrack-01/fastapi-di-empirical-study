@@ -1,0 +1,317 @@
+{
+  "full_name": "JoelYoung01/RecipeDB",
+  "commit_sha": "374543a52c2891e3eedd6e7fda26a9e5db97474f",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 16,
+    "security_total": 0,
+    "annotated_depends_total": 13,
+    "yield_dep_total": 1
+  },
+  "depends_total": 16,
+  "coverage": {
+    "files_total": 67,
+    "files_production": 66,
+    "files_test": 1,
+    "pct_production": 0.9851
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 67,
+    "py_loc": 11094,
+    "import_table": {
+      "api": 168,
+      "typing": 33,
+      "__future__": 29,
+      "sqlmodel": 27,
+      "fastapi": 25,
+      "sqlalchemy": 24,
+      "datetime": 20,
+      "alembic": 14,
+      "logging": 13,
+      "re": 9,
+      "secrets": 6,
+      "json": 6,
+      "hashlib": 5,
+      "dataclasses": 5,
+      "urllib": 3,
+      "os": 3,
+      "pathlib": 3,
+      "abc": 3,
+      "httpx": 3,
+      "pydantic": 2,
+      "math": 2,
+      "random": 2,
+      "requests": 2,
+      "base64": 2,
+      "uuid": 2,
+      "collections": 2,
+      "recipe_scrapers": 2,
+      "enum": 1,
+      "jwt": 1,
+      "google.auth": 1,
+      "google.oauth2": 1,
+      "warnings": 1,
+      "pydantic_settings": 1,
+      "typing_extensions": 1,
+      "smtplib": 1,
+      "email": 1,
+      "starlette": 1,
+      "hmac": 1,
+      "pwdlib": 1,
+      "mimetypes": 1,
+      "sys": 1,
+      "unittest": 1,
+      "asyncio": 1,
+      "threading": 1,
+      "ipaddress": 1,
+      "socket": 1,
+      "html": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from api.core.config import settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 36,
+        "token": "settings",
+        "text": "return str(settings.SQLITE_DATABASE_URL)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from api.core.config import settings"
+      },
+      {
+        "file": "api/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "if settings.ENVIRONMENT == \"development\":"
+      },
+      {
+        "file": "api/main.py",
+        "line": 26,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "api/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "allow_origins=settings.all_cors_origins,"
+      },
+      {
+        "file": "api/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "api_router.include_router(health_routes.router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "api_router.include_router(admin_routes.router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "api_router.include_router(recipe_routes.router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "api_router.include_router(recipe_routes.unauth_router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "api_router.include_router(auth_routes.router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "api_router.include_router(planned_recipe_routes.router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "api_router.include_router(meal_plan_wizard_routes.router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "api_router.include_router(ingredient_routes.router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "api_router.include_router(grocery_routes.router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 45,
+        "token": "include_router",
+        "text": "api_router.include_router(household_routes.router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "api_router.include_router(upload_routes.router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "api_router.include_router(user_routes.router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "app.mount(\"/uploads/\", StaticFiles(directory=settings.UPLOAD_DIR), name=\"uploads\")"
+      },
+      {
+        "file": "api/main.py",
+        "line": 63,
+        "token": "settings",
+        "text": "f\"{settings.APPLE_TEAM_ID}.{settings.APPLE_APP_BUNDLE_ID}\""
+      },
+      {
+        "file": "api/main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "if settings.APPLE_TEAM_ID"
+      },
+      {
+        "file": "api/main.py",
+        "line": 104,
+        "token": "settings",
+        "text": "if settings.ENVIRONMENT != \"development\":"
+      },
+      {
+        "file": "api/main.py",
+        "line": 106,
+        "token": "settings",
+        "text": "\"/\", StaticFiles(directory=settings.VUE_STATIC_DIR, html=True), name=\"frontend\""
+      },
+      {
+        "file": "api/core/authentication.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from api.core.config import settings"
+      },
+      {
+        "file": "api/core/authentication.py",
+        "line": 40,
+        "token": "settings",
+        "text": "token, settings.SECRET_KEY, algorithms=[settings.HASH_ALGORITHM]"
+      },
+      {
+        "file": "api/core/authentication.py",
+        "line": 91,
+        "token": "settings",
+        "text": "return f\"{settings.VERIFY_EMAIL_PATH}?{query}\""
+      },
+      {
+        "file": "api/core/authentication.py",
+        "line": 139,
+        "token": "settings",
+        "text": "return elapsed >= settings.EMAIL_OTP_RESEND_COOLDOWN_SECONDS"
+      },
+      {
+        "file": "api/core/authentication.py",
+        "line": 260,
+        "token": "settings",
+        "text": "if challenge.attempts >= settings.EMAIL_OTP_MAX_ATTEMPTS:"
+      },
+      {
+        "file": "api/core/authentication.py",
+        "line": 332,
+        "token": "settings",
+        "text": "+ timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES),"
+      },
+      {
+        "file": "api/core/authentication.py",
+        "line": 334,
+        "token": "settings",
+        "text": "settings.SECRET_KEY,"
+      },
+      {
+        "file": "api/core/authentication.py",
+        "line": 335,
+        "token": "settings",
+        "text": "algorithm=settings.HASH_ALGORITHM,"
+      },
+      {
+        "file": "api/core/authentication.py",
+        "line": 423,
+        "token": "settings",
+        "text": "access_token, settings.SECRET_KEY, algorithms=[settings.HASH_ALGORITHM]"
+      },
+      {
+        "file": "api/core/authentication.py",
+        "line": 453,
+        "token": "settings",
+        "text": "allowed_audiences = {settings.VITE_GOOGLE_CLIENT_ID}"
+      },
+      {
+        "file": "api/core/authentication.py",
+        "line": 454,
+        "token": "settings",
+        "text": "if settings.GOOGLE_IOS_CLIENT_ID:"
+      },
+      {
+        "file": "api/core/authentication.py",
+        "line": 455,
+        "token": "settings",
+        "text": "allowed_audiences.add(settings.GOOGLE_IOS_CLIENT_ID)"
+      },
+      {
+        "file": "api/core/authentication.py",
+        "line": 482,
+        "token": "settings",
+        "text": "audience=settings.APPLE_APP_BUNDLE_ID,"
+      },
+      {
+        "file": "api/core/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "api/core/config.py",
+        "line": 173,
+        "token": "settings",
+        "text": "settings = Settings()  # type: ignore"
+      },
+      {
+        "file": "api/core/database.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from api.core.config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

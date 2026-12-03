@@ -1,0 +1,311 @@
+{
+  "full_name": "glorden/OpenSOS",
+  "commit_sha": "e0aac475b4731d286b17f0c7719606a70a202820",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 55,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 55,
+  "coverage": {
+    "files_total": 57,
+    "files_production": 42,
+    "files_test": 15,
+    "pct_production": 0.7368
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 57,
+    "py_loc": 6409,
+    "import_table": {
+      "app": 119,
+      "sqlalchemy": 58,
+      "__future__": 25,
+      "datetime": 24,
+      "fastapi": 16,
+      "collections": 14,
+      "httpx": 12,
+      "typing": 8,
+      "alembic": 7,
+      "conftest": 6,
+      "enum": 5,
+      "structlog": 4,
+      "pytest": 4,
+      "pywebpush": 3,
+      "asyncio": 3,
+      "worker": 3,
+      "logging": 2,
+      "dataclasses": 2,
+      "json": 2,
+      "py_vapid": 2,
+      "contextlib": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "sys": 1,
+      "time": 1,
+      "starlette": 1,
+      "zoneinfo": 1,
+      "urllib": 1,
+      "re": 1,
+      "pydantic": 1,
+      "base64": 1,
+      "hashlib": 1,
+      "secrets": 1,
+      "math": 1,
+      "struct": 1,
+      "zlib": 1,
+      "pathlib": 1,
+      "cryptography": 1,
+      "asgi_lifespan": 1,
+      "types": 1,
+      "asyncpg": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 25,
+        "token": "settings",
+        "text": "# Опциональны, как и VK_*: без них /push/* отвечает 503, а /push/settings скрывает"
+      },
+      {
+        "file": "app/config.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/db.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/db.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/db.py",
+        "line": 10,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "configure_logging(log_level=settings.log_level)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 25,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "secret_key=settings.secret_key,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "https_only=settings.app_env == \"production\","
+      },
+      {
+        "file": "app/main.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(me.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(groups.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(push.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(sos.router)"
+      },
+      {
+        "file": "app/routers/auth.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/routers/auth.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/routers/auth.py",
+        "line": 28,
+        "token": "settings",
+        "text": "if not settings.vk_client_id or not settings.vk_redirect_uri:"
+      },
+      {
+        "file": "app/routers/auth.py",
+        "line": 37,
+        "token": "settings",
+        "text": "\"client_id\": settings.vk_client_id,"
+      },
+      {
+        "file": "app/routers/auth.py",
+        "line": 38,
+        "token": "settings",
+        "text": "\"redirect_uri\": settings.vk_redirect_uri,"
+      },
+      {
+        "file": "app/routers/auth.py",
+        "line": 56,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/routers/auth.py",
+        "line": 57,
+        "token": "settings",
+        "text": "if not settings.vk_client_id or not settings.vk_service_token or not settings.vk_redirect_uri:"
+      },
+      {
+        "file": "app/routers/auth.py",
+        "line": 74,
+        "token": "settings",
+        "text": "token_data = await exchange_code_for_token(settings, code, code_verifier, device_id, state)"
+      },
+      {
+        "file": "app/routers/auth.py",
+        "line": 78,
+        "token": "settings",
+        "text": "user_info = await fetch_vk_user_info(settings, access_token)"
+      },
+      {
+        "file": "app/routers/auth.py",
+        "line": 111,
+        "token": "settings",
+        "text": "destination = \"/me/settings\" if is_new_driver else \"/\""
+      },
+      {
+        "file": "app/routers/me.py",
+        "line": 30,
+        "token": "settings",
+        "text": "@router.get(\"/settings\")"
+      },
+      {
+        "file": "app/routers/me.py",
+        "line": 31,
+        "token": "get_settings",
+        "text": "async def get_settings_page("
+      },
+      {
+        "file": "app/routers/me.py",
+        "line": 39,
+        "token": "settings",
+        "text": "\"me_settings.html\","
+      },
+      {
+        "file": "app/routers/me.py",
+        "line": 49,
+        "token": "settings",
+        "text": "@router.post(\"/settings\")"
+      },
+      {
+        "file": "app/routers/me.py",
+        "line": 50,
+        "token": "settings",
+        "text": "async def post_settings("
+      },
+      {
+        "file": "app/routers/me.py",
+        "line": 90,
+        "token": "settings",
+        "text": "return RedirectResponse(\"/me/settings\", status_code=303)"
+      },
+      {
+        "file": "app/routers/push.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "app/routers/push.py",
+        "line": 35,
+        "token": "settings",
+        "text": "def _require_vapid_configured(settings: Settings) -> None:"
+      },
+      {
+        "file": "app/routers/push.py",
+        "line": 36,
+        "token": "settings",
+        "text": "if not (settings.vapid_private_key and settings.vapid_public_key and settings.vapid_subject):"
+      },
+      {
+        "file": "app/routers/push.py",
+        "line": 40,
+        "token": "settings",
+        "text": "@router.get(\"/settings\")"
+      },
+      {
+        "file": "app/routers/push.py",
+        "line": 41,
+        "token": "settings",
+        "text": "async def push_settings_page("
+      },
+      {
+        "file": "app/routers/push.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

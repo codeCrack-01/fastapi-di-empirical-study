@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "job": "s3_s4_census",
+  "description": "Full-population S3/S4 census scan (n=2179) with qwen3:14b. Attribution schema in analysis/llm_census.py.",
+  "model": "qwen3:14b",
+  "host": "",
+  "num_ctx": 8192,
+  "input_dir": "analysis/out/census_input",
+  "out": "analysis/out/census_out.jsonl",
+  "manifest": "corpus/manifest.json",
+  "runner": "analysis/llm_census.py",
+  "env_snapshot": "env_snapshot.txt",
+  "ollama_wait_timeout_s": 600,
+  "notes": [
+    "Evidence pack rendered locally (analysis/render_census_inputs.py).",
+    "census_out.jsonl is append-only and resumable: re-running skips repos already labeled.",
+    "import table = deterministic vocabulary; LLM does the S3 (manual) / S4 (external) reasoning.",
+    "model pinned to qwen3:14b only, temperature 0, seed 42 (per preregistration)."
+  ]
+}

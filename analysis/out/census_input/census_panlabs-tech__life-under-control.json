@@ -1,0 +1,241 @@
+{
+  "full_name": "panlabs-tech/life-under-control",
+  "commit_sha": "8a18846285459a83f7519df9e5758d375a87cda0",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 1,
+    "yield_dep_total": 0
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 192,
+    "files_production": 104,
+    "files_test": 88,
+    "pct_production": 0.5417
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 192,
+    "py_loc": 19974,
+    "import_table": {
+      "luc_api": 499,
+      "dataclasses": 74,
+      "datetime": 70,
+      "typing": 43,
+      "sqlalchemy": 38,
+      "pytest": 19,
+      "tests": 15,
+      "collections": 11,
+      "fastapi": 10,
+      "os": 8,
+      "re": 7,
+      "uuid": 6,
+      "alembic": 5,
+      "asyncio": 4,
+      "httpx": 4,
+      "logging": 3,
+      "botocore": 3,
+      "hashlib": 3,
+      "urllib": 2,
+      "jwt": 2,
+      "hmac": 2,
+      "__future__": 1,
+      "boto3": 1,
+      "mypy_boto3_s3": 1,
+      "the": 1,
+      "an": 1,
+      "http": 1,
+      "starlette": 1,
+      "zoneinfo": 1,
+      "these": 1,
+      "pathlib": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/src/luc_api/__init__.py",
+        "line": 5,
+        "token": "settings",
+        "text": "`http` (server edges), `health` (liveness edge), `settings` / `composition` /"
+      },
+      {
+        "file": "apps/api/src/luc_api/composition.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from luc_api.settings import Settings"
+      },
+      {
+        "file": "apps/api/src/luc_api/composition.py",
+        "line": 11,
+        "token": "settings",
+        "text": "__all__ = [\"provide_clock\", \"provide_settings\"]"
+      },
+      {
+        "file": "apps/api/src/luc_api/composition.py",
+        "line": 23,
+        "token": "settings",
+        "text": "def provide_settings() -> Settings:"
+      },
+      {
+        "file": "apps/api/src/luc_api/composition.py",
+        "line": 24,
+        "token": "settings",
+        "text": "\"\"\"Provides the environment-backed settings (fail-closed)."
+      },
+      {
+        "file": "apps/api/src/luc_api/composition.py",
+        "line": 27,
+        "token": "settings",
+        "text": "The resolved settings."
+      },
+      {
+        "file": "apps/api/src/luc_api/main.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from luc_api.composition import provide_settings"
+      },
+      {
+        "file": "apps/api/src/luc_api/main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from luc_api.settings import Settings"
+      },
+      {
+        "file": "apps/api/src/luc_api/main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "apps/api/src/luc_api/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "settings: Overrides the environment-backed settings (tests only)."
+      },
+      {
+        "file": "apps/api/src/luc_api/main.py",
+        "line": 23,
+        "token": "app.state",
+        "text": "app.state.settings = settings if settings is not None else provide_settings()"
+      },
+      {
+        "file": "apps/api/src/luc_api/main.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "apps/api/src/luc_api/main.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "app.include_router(me_router)"
+      },
+      {
+        "file": "apps/api/src/luc_api/settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"App settings: environment-backed configuration for the server edge.\"\"\""
+      },
+      {
+        "file": "apps/api/src/luc_api/settings.py",
+        "line": 20,
+        "token": "settings",
+        "text": "\"\"\"Reads the settings from the environment."
+      },
+      {
+        "file": "apps/api/src/luc_api/settings.py",
+        "line": 23,
+        "token": "settings",
+        "text": "The resolved settings."
+      },
+      {
+        "file": "apps/api/src/luc_api/http/identity.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from luc_api.settings import Settings"
+      },
+      {
+        "file": "apps/api/src/luc_api/http/identity.py",
+        "line": 53,
+        "token": "app.state",
+        "text": "settings: Settings = request.app.state.settings"
+      },
+      {
+        "file": "apps/api/src/luc_api/http/identity.py",
+        "line": 57,
+        "token": "settings",
+        "text": "settings.jwt_secret,"
+      },
+      {
+        "file": "apps/api/tests/test_composition.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from luc_api.composition import provide_clock, provide_settings"
+      },
+      {
+        "file": "apps/api/tests/test_composition.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from luc_api.settings import Settings"
+      },
+      {
+        "file": "apps/api/tests/test_composition.py",
+        "line": 15,
+        "token": "settings",
+        "text": "def test_provide_settings_reads_env(monkeypatch: pytest.MonkeyPatch) -> None:"
+      },
+      {
+        "file": "apps/api/tests/test_composition.py",
+        "line": 18,
+        "token": "settings",
+        "text": "assert provide_settings() == Settings(jwt_secret=\"abc\")"
+      },
+      {
+        "file": "apps/api/tests/test_settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"App settings: fail-closed boot when the internal JWT secret is missing.\"\"\""
+      },
+      {
+        "file": "apps/api/tests/test_settings.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from luc_api.settings import Settings"
+      },
+      {
+        "file": "apps/api/tests/http/test_identity.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from luc_api.settings import Settings"
+      },
+      {
+        "file": "apps/api/tests/http/test_identity.py",
+        "line": 32,
+        "token": "settings",
+        "text": "transport = ASGITransport(app=create_app(settings=Settings(jwt_secret=SECRET)))"
+      },
+      {
+        "file": "apps/api/tests/http/test_problems.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from luc_api.settings import Settings"
+      },
+      {
+        "file": "apps/api/tests/http/test_problems.py",
+        "line": 75,
+        "token": "settings",
+        "text": "app = create_app(settings=Settings(jwt_secret=\"problems-test-secret-0123456789abcdef\"))"
+      },
+      {
+        "file": "apps/api/tests/http/test_problems.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 30
+}

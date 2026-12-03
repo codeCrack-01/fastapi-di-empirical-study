@@ -1,0 +1,280 @@
+{
+  "full_name": "Kirov-Dynamics-Technology/kirov-secure-api-gateway",
+  "commit_sha": "4ad255b5451ea78b977e468fd23f51de474bfb64",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 2,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 2,
+  "coverage": {
+    "files_total": 11,
+    "files_production": 11,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 11,
+    "py_loc": 674,
+    "import_table": {
+      "server": 13,
+      "fastapi": 9,
+      "typing": 6,
+      "sqlalchemy": 5,
+      "starlette": 4,
+      "logging": 3,
+      "json": 3,
+      "pydantic": 2,
+      "datetime": 2,
+      "time": 2,
+      "collections": 2,
+      "re": 2,
+      "pydantic_settings": 1,
+      "openai": 1,
+      "hashlib": 1,
+      "jose": 1
+    },
+    "hits": [
+      {
+        "file": "server/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "server/config.py",
+        "line": 50,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "server/main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from server.config import settings"
+      },
+      {
+        "file": "server/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "level=logging.INFO if not settings.debug else logging.DEBUG,"
+      },
+      {
+        "file": "server/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, pool_pre_ping=True)"
+      },
+      {
+        "file": "server/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "server/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "server/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.debug else None,"
+      },
+      {
+        "file": "server/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "redoc_url=\"/redoc\" if settings.debug else None,"
+      },
+      {
+        "file": "server/main.py",
+        "line": 32,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "server/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "server/main.py",
+        "line": 39,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "server/main.py",
+        "line": 40,
+        "token": "add_middleware",
+        "text": "app.add_middleware(InputSanitizationMiddleware)"
+      },
+      {
+        "file": "server/main.py",
+        "line": 41,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RateLimitMiddleware)"
+      },
+      {
+        "file": "server/main.py",
+        "line": 42,
+        "token": "add_middleware",
+        "text": "app.add_middleware(AuditMiddleware)"
+      },
+      {
+        "file": "server/main.py",
+        "line": 54,
+        "token": "request.state",
+        "text": "request.state.db = db"
+      },
+      {
+        "file": "server/main.py",
+        "line": 87,
+        "token": "settings",
+        "text": "\"service\": settings.app_name,"
+      },
+      {
+        "file": "server/main.py",
+        "line": 88,
+        "token": "settings",
+        "text": "\"version\": settings.app_version,"
+      },
+      {
+        "file": "server/main.py",
+        "line": 95,
+        "token": "settings",
+        "text": "\"service\": settings.app_name,"
+      },
+      {
+        "file": "server/main.py",
+        "line": 96,
+        "token": "settings",
+        "text": "\"version\": settings.app_version,"
+      },
+      {
+        "file": "server/ai/anomaly_detector.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from server.config import settings"
+      },
+      {
+        "file": "server/ai/anomaly_detector.py",
+        "line": 14,
+        "token": "settings",
+        "text": "OPENAI_AVAILABLE = bool(settings.openai_api_key)"
+      },
+      {
+        "file": "server/ai/anomaly_detector.py",
+        "line": 71,
+        "token": "settings",
+        "text": "openai.api_key = settings.openai_api_key"
+      },
+      {
+        "file": "server/middleware/audit.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from server.config import settings"
+      },
+      {
+        "file": "server/middleware/audit.py",
+        "line": 46,
+        "token": "request.state",
+        "text": "if hasattr(request.state, \"db\"):"
+      },
+      {
+        "file": "server/middleware/audit.py",
+        "line": 47,
+        "token": "request.state",
+        "text": "db = request.state.db"
+      },
+      {
+        "file": "server/middleware/auth.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from server.config import settings"
+      },
+      {
+        "file": "server/middleware/auth.py",
+        "line": 26,
+        "token": "settings",
+        "text": "settings.jwt_secret,"
+      },
+      {
+        "file": "server/middleware/auth.py",
+        "line": 27,
+        "token": "settings",
+        "text": "algorithms=[settings.jwt_algorithm],"
+      },
+      {
+        "file": "server/middleware/auth.py",
+        "line": 83,
+        "token": "settings",
+        "text": "settings.jwt_secret,"
+      },
+      {
+        "file": "server/middleware/auth.py",
+        "line": 84,
+        "token": "settings",
+        "text": "algorithms=[settings.jwt_algorithm],"
+      },
+      {
+        "file": "server/middleware/rate_limit.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from server.config import settings"
+      },
+      {
+        "file": "server/middleware/rate_limit.py",
+        "line": 48,
+        "token": "settings",
+        "text": "settings.rate_limit_per_minute,"
+      },
+      {
+        "file": "server/middleware/rate_limit.py",
+        "line": 50,
+        "token": "settings",
+        "text": "burst=settings.rate_limit_burst,"
+      },
+      {
+        "file": "server/middleware/rate_limit.py",
+        "line": 56,
+        "token": "settings",
+        "text": "settings.rate_limit_per_minute,"
+      },
+      {
+        "file": "server/middleware/rate_limit.py",
+        "line": 58,
+        "token": "settings",
+        "text": "burst=settings.rate_limit_burst,"
+      },
+      {
+        "file": "server/middleware/rate_limit.py",
+        "line": 81,
+        "token": "settings",
+        "text": "headers={\"Retry-After\": \"60\", \"X-RateLimit-Limit\": str(settings.rate_limit_per_minute)},"
+      },
+      {
+        "file": "server/middleware/rate_limit.py",
+        "line": 85,
+        "token": "settings",
+        "text": "response.headers[\"X-RateLimit-Limit\"] = str(settings.rate_limit_per_minute)"
+      },
+      {
+        "file": "server/middleware/rate_limit.py",
+        "line": 87,
+        "token": "settings",
+        "text": "max(0, settings.rate_limit_burst - count)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 39
+}

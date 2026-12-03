@@ -1,0 +1,170 @@
+{
+  "full_name": "t2yijaeho/mars-rover-kata",
+  "commit_sha": "fcd8a983910958e217c9875eff5f709e8acab6ca",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 11,
+    "files_production": 7,
+    "files_test": 4,
+    "pct_production": 0.6364
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 12,
+    "py_loc": 844,
+    "import_table": {
+      "mars_rover": 17,
+      "__future__": 6,
+      "fastapi": 6,
+      "pathlib": 4,
+      "pytest": 3,
+      "json": 2,
+      "argparse": 1,
+      "re": 1,
+      "shutil": 1,
+      "subprocess": 1,
+      "sys": 1,
+      "logging": 1,
+      "functools": 1,
+      "agents": 1,
+      "os": 1,
+      "dataclasses": 1,
+      "collections": 1,
+      "typing": 1,
+      "pydantic": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "src/mars_rover/app.py",
+        "line": 24,
+        "token": "settings",
+        "text": "settings: Settings | None = None,"
+      },
+      {
+        "file": "src/mars_rover/app.py",
+        "line": 27,
+        "token": "settings",
+        "text": "runtime_settings = settings or Settings.from_env()"
+      },
+      {
+        "file": "src/mars_rover/app.py",
+        "line": 33,
+        "token": "settings",
+        "text": "application.state.autopilot = AutopilotService(runtime_settings)"
+      },
+      {
+        "file": "src/mars_rover/autopilot.py",
+        "line": 53,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "src/mars_rover/autopilot.py",
+        "line": 54,
+        "token": "settings",
+        "text": "settings.validate()"
+      },
+      {
+        "file": "src/mars_rover/autopilot.py",
+        "line": 55,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "src/mars_rover/autopilot.py",
+        "line": 59,
+        "token": "settings",
+        "text": "if not self.settings.enable_openai_autopilot or not self.settings.openai_model:"
+      },
+      {
+        "file": "src/mars_rover/autopilot.py",
+        "line": 63,
+        "token": "settings",
+        "text": "model=self.settings.openai_model,"
+      },
+      {
+        "file": "src/mars_rover/autopilot.py",
+        "line": 86,
+        "token": "settings",
+        "text": "if not self.settings.enable_openai_autopilot:"
+      },
+      {
+        "file": "src/mars_rover/autopilot.py",
+        "line": 114,
+        "token": "settings",
+        "text": "model=self.settings.openai_model,"
+      },
+      {
+        "file": "src/mars_rover/config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "\"\"\"Runtime settings sourced from process environment only.\"\"\""
+      },
+      {
+        "file": "src/mars_rover/config.py",
+        "line": 20,
+        "token": "settings",
+        "text": "settings = cls("
+      },
+      {
+        "file": "src/mars_rover/config.py",
+        "line": 25,
+        "token": "settings",
+        "text": "settings.validate()"
+      },
+      {
+        "file": "src/mars_rover/config.py",
+        "line": 26,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "def test_settings_are_network_off_by_default(monkeypatch: pytest.MonkeyPatch) -> None:"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "settings = Settings.from_env()"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 13,
+        "token": "settings",
+        "text": "assert settings.enable_openai_autopilot is False"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 32,
+        "token": "settings",
+        "text": "settings = Settings.from_env()"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 34,
+        "token": "settings",
+        "text": "assert settings.enable_openai_autopilot is True"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 35,
+        "token": "settings",
+        "text": "assert settings.openai_model == \"test-model\""
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 20
+}

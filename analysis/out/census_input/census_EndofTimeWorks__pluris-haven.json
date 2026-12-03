@@ -1,0 +1,306 @@
+{
+  "full_name": "EndofTimeWorks/pluris-haven",
+  "commit_sha": "e6fe1d7dd34bf3eeaa7acf63f077e1820c3fc0c2",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 8,
+    "security_total": 0,
+    "annotated_depends_total": 11,
+    "yield_dep_total": 1
+  },
+  "depends_total": 8,
+  "coverage": {
+    "files_total": 47,
+    "files_production": 35,
+    "files_test": 12,
+    "pct_production": 0.7447
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 47,
+    "py_loc": 5841,
+    "import_table": {
+      "pluris_server": 77,
+      "sqlalchemy": 43,
+      "fastapi": 19,
+      "collections": 17,
+      "alembic": 13,
+      "datetime": 12,
+      "asyncio": 9,
+      "pytest": 9,
+      "hashlib": 7,
+      "logging": 6,
+      "typing": 5,
+      "uuid": 4,
+      "dataclasses": 4,
+      "tests": 4,
+      "os": 2,
+      "re": 2,
+      "pathlib": 2,
+      "urllib": 2,
+      "pydantic": 2,
+      "jwt": 2,
+      "starlette": 2,
+      "ssl": 2,
+      "email": 2,
+      "enum": 2,
+      "json": 2,
+      "hmac": 2,
+      "math": 2,
+      "secrets": 2,
+      "__future__": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "smtplib": 1,
+      "contextlib": 1,
+      "pwdlib": 1,
+      "types": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "server/alembic/env.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from pluris_server.config import get_settings"
+      },
+      {
+        "file": "server/alembic/env.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url.replace(\"%\", \"%%\"))"
+      },
+      {
+        "file": "server/pluris_server/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict"
+      },
+      {
+        "file": "server/pluris_server/config.py",
+        "line": 117,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "server/pluris_server/database.py",
+        "line": 45,
+        "token": "app.state",
+        "text": "async with request.app.state.session_factory() as session:"
+      },
+      {
+        "file": "server/pluris_server/dependencies.py",
+        "line": 25,
+        "token": "settings",
+        "text": "def settings_from_request(request: Request) -> Settings:"
+      },
+      {
+        "file": "server/pluris_server/dependencies.py",
+        "line": 26,
+        "token": "app.state",
+        "text": "return request.app.state.settings"
+      },
+      {
+        "file": "server/pluris_server/dependencies.py",
+        "line": 32,
+        "token": "settings",
+        "text": "settings: Annotated[Settings, Depends(settings_from_request)],"
+      },
+      {
+        "file": "server/pluris_server/dependencies.py",
+        "line": 42,
+        "token": "settings",
+        "text": "payload = decode_access_token(credentials.credentials, settings)"
+      },
+      {
+        "file": "server/pluris_server/dependencies.py",
+        "line": 69,
+        "token": "settings",
+        "text": "def require_friends_enabled(settings: Annotated[Settings, Depends(settings_from_request)]) -> None:"
+      },
+      {
+        "file": "server/pluris_server/dependencies.py",
+        "line": 70,
+        "token": "settings",
+        "text": "if not settings.friends_enabled:"
+      },
+      {
+        "file": "server/pluris_server/dependencies.py",
+        "line": 76,
+        "token": "settings",
+        "text": "AppSettings = Annotated[Settings, Depends(settings_from_request)]"
+      },
+      {
+        "file": "server/pluris_server/mail.py",
+        "line": 30,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "server/pluris_server/mail.py",
+        "line": 31,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "server/pluris_server/mail.py",
+        "line": 37,
+        "token": "settings",
+        "text": "settings = self._settings"
+      },
+      {
+        "file": "server/pluris_server/mail.py",
+        "line": 39,
+        "token": "settings",
+        "text": "message[\"From\"] = settings.smtp_from_email"
+      },
+      {
+        "file": "server/pluris_server/mail.py",
+        "line": 44,
+        "token": "settings",
+        "text": "f\"Enter this reset token within {settings.password_reset_token_minutes} minutes:\\n\\n{token}\\n\""
+      },
+      {
+        "file": "server/pluris_server/mail.py",
+        "line": 46,
+        "token": "settings",
+        "text": "with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=15) as smtp:"
+      },
+      {
+        "file": "server/pluris_server/mail.py",
+        "line": 48,
+        "token": "settings",
+        "text": "if settings.smtp_username:"
+      },
+      {
+        "file": "server/pluris_server/mail.py",
+        "line": 49,
+        "token": "settings",
+        "text": "smtp.login(settings.smtp_username, settings.smtp_password)"
+      },
+      {
+        "file": "server/pluris_server/mail.py",
+        "line": 53,
+        "token": "settings",
+        "text": "def create_email_sender(settings: Settings) -> EmailSender:"
+      },
+      {
+        "file": "server/pluris_server/mail.py",
+        "line": 54,
+        "token": "settings",
+        "text": "if settings.smtp_host and settings.smtp_from_email:"
+      },
+      {
+        "file": "server/pluris_server/mail.py",
+        "line": 55,
+        "token": "settings",
+        "text": "return SmtpEmailSender(settings)"
+      },
+      {
+        "file": "server/pluris_server/main.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "from pluris_server.config import Settings, get_settings"
+      },
+      {
+        "file": "server/pluris_server/main.py",
+        "line": 36,
+        "token": "app.state",
+        "text": "async with app.state.session_factory() as cleanup_session:"
+      },
+      {
+        "file": "server/pluris_server/main.py",
+        "line": 39,
+        "token": "app.state",
+        "text": "app.state.backup_object_store,"
+      },
+      {
+        "file": "server/pluris_server/main.py",
+        "line": 41,
+        "token": "app.state",
+        "text": "await sweep_deleted_accounts(cleanup_session, app.state.backup_object_store)"
+      },
+      {
+        "file": "server/pluris_server/main.py",
+        "line": 44,
+        "token": "app.state",
+        "text": "app.state.backup_object_store,"
+      },
+      {
+        "file": "server/pluris_server/main.py",
+        "line": 45,
+        "token": "app.state",
+        "text": "ttl_seconds=app.state.settings.backup_incomplete_snapshot_ttl_seconds,"
+      },
+      {
+        "file": "server/pluris_server/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "server/pluris_server/main.py",
+        "line": 50,
+        "token": "get_settings",
+        "text": "active_settings = settings or get_settings()"
+      },
+      {
+        "file": "server/pluris_server/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "active_settings.validate_for_startup()"
+      },
+      {
+        "file": "server/pluris_server/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "if active_settings.database_url.startswith(\"sqlite\"):"
+      },
+      {
+        "file": "server/pluris_server/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "database_path = make_url(active_settings.database_url).database"
+      },
+      {
+        "file": "server/pluris_server/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "engine = create_engine(active_settings.database_url)"
+      },
+      {
+        "file": "server/pluris_server/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "if active_settings.environment != \"production\":"
+      },
+      {
+        "file": "server/pluris_server/main.py",
+        "line": 64,
+        "token": "app.state",
+        "text": "async with _app.state.session_factory() as cleanup_session:"
+      },
+      {
+        "file": "server/pluris_server/main.py",
+        "line": 67,
+        "token": "app.state",
+        "text": "_app.state.backup_object_store,"
+      },
+      {
+        "file": "server/pluris_server/main.py",
+        "line": 71,
+        "token": "app.state",
+        "text": "_app.state.backup_object_store,"
+      },
+      {
+        "file": "server/pluris_server/main.py",
+        "line": 72,
+        "token": "settings",
+        "text": "ttl_seconds=active_settings.backup_incomplete_snapshot_ttl_seconds,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

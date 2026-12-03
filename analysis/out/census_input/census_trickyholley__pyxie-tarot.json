@@ -1,0 +1,310 @@
+{
+  "full_name": "trickyholley/pyxie-tarot",
+  "commit_sha": "23e4f1f6ef43704b2e48d11bccd748af3971b811",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 80,
+    "security_total": 0,
+    "annotated_depends_total": 138,
+    "yield_dep_total": 1
+  },
+  "depends_total": 80,
+  "coverage": {
+    "files_total": 120,
+    "files_production": 90,
+    "files_test": 30,
+    "pct_production": 0.75
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 120,
+    "py_loc": 9066,
+    "import_table": {
+      "app": 219,
+      "sqlalchemy": 104,
+      "typing": 42,
+      "fastapi": 28,
+      "alembic": 28,
+      "datetime": 27,
+      "uuid": 24,
+      "pydantic": 15,
+      "pytest": 13,
+      "pathlib": 8,
+      "asyncio": 7,
+      "json": 4,
+      "sys": 4,
+      "logging": 4,
+      "enum": 4,
+      "urllib": 3,
+      "jose": 3,
+      "re": 3,
+      "collections": 2,
+      "contextlib": 2,
+      "httpx": 2,
+      "pwdlib": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "time": 1,
+      "boto3": 1,
+      "argparse": 1,
+      "starlette": 1,
+      "uvicorn": 1,
+      "redis": 1,
+      "random": 1,
+      "html": 1,
+      "resend": 1,
+      "hmac": 1,
+      "hashlib": 1,
+      "secrets": 1,
+      "os": 1,
+      "dotenv": 1,
+      "unittest": 1,
+      "subprocess": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 45,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 49,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 29,
+        "token": "settings",
+        "text": "engine_kwargs = {\"echo\": settings.DEBUG, \"connect_args\": {\"statement_cache_size\": 0}}"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 33,
+        "token": "settings",
+        "text": "if not settings.DATABASE_USE_IAM_AUTH:"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 34,
+        "token": "settings",
+        "text": "return create_async_engine(settings.DATABASE_URL, **engine_kwargs)"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 42,
+        "token": "settings",
+        "text": "f\"postgresql+asyncpg://{settings.DATABASE_APP_USER}@\""
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 43,
+        "token": "settings",
+        "text": "f\"{settings.DATABASE_HOST}:{settings.DATABASE_PORT}/{settings.DATABASE_NAME}?ssl=require\""
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 46,
+        "token": "settings",
+        "text": "rds_client = boto3.client(\"rds\", region_name=settings.AWS_REGION)"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 54,
+        "token": "settings",
+        "text": "DBHostname=settings.DATABASE_HOST,"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 55,
+        "token": "settings",
+        "text": "Port=settings.DATABASE_PORT,"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 56,
+        "token": "settings",
+        "text": "DBUsername=settings.DATABASE_APP_USER,"
+      },
+      {
+        "file": "backend/app/dev_seed.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/dev_seed.py",
+        "line": 36,
+        "token": "settings",
+        "text": "host = make_url(settings.DATABASE_URL).host"
+      },
+      {
+        "file": "backend/app/dev_seed.py",
+        "line": 37,
+        "token": "settings",
+        "text": "if host not in LOCAL_DB_HOSTS and not settings.ALLOW_SEED:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 138,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 172,
+        "token": "include_router",
+        "text": "app.include_router(api_v1_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/redis_client.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/redis_client.py",
+        "line": 6,
+        "token": "settings",
+        "text": "redis_client = redis.from_url(settings.REDIS_URL, decode_responses=True)"
+      },
+      {
+        "file": "backend/app/api/v1/auth.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/api/v1/auth.py",
+        "line": 88,
+        "token": "settings",
+        "text": "settings.ADMIN_ACCESS_TOKEN_EXPIRES_MINUTES"
+      },
+      {
+        "file": "backend/app/api/v1/auth.py",
+        "line": 90,
+        "token": "settings",
+        "text": "else settings.ACCESS_TOKEN_EXPIRES_MINUTES"
+      },
+      {
+        "file": "backend/app/api/v1/auth.py",
+        "line": 176,
+        "token": "settings",
+        "text": "expires_at=datetime.now(UTC) + timedelta(minutes=settings.PASSWORD_RESET_TOKEN_EXPIRES_MINUTES),"
+      },
+      {
+        "file": "backend/app/api/v1/auth.py",
+        "line": 181,
+        "token": "settings",
+        "text": "frontend_url = settings.FRONTEND_ADMIN_URL if payload.client == ClientType.ADMIN else settings.FRONTEND_APP_URL"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "api_v1_router.include_router(app_version_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "api_v1_router.include_router(auth_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "api_v1_router.include_router(billing_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 23,
+        "token": "include_router",
+        "text": "api_v1_router.include_router(contact_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "api_v1_router.include_router(users_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "api_v1_router.include_router(spreads_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "api_v1_router.include_router(decks_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "api_v1_router.include_router(diary_entries_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "api_v1_router.include_router(fonts_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "api_v1_router.include_router(admin_users_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "api_v1_router.include_router(admin_spreads_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "api_v1_router.include_router(admin_diary_entries_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "api_v1_router.include_router(admin_decks_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "api_v1_router.include_router(admin_deck_cards_router)"
+      },
+      {
+        "file": "backend/app/api/v1/users.py",
+        "line": 135,
+        "token": "settings",
+        "text": "current_theme = current_user.settings.get(\"theme\", {})"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

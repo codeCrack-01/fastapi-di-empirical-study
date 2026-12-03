@@ -1,0 +1,345 @@
+{
+  "full_name": "brandonwise/emerging-telemetry-research",
+  "commit_sha": "e7827c1719e4ccc7ce95c37edb56d379fc2d5a10",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 10,
+    "security_total": 0,
+    "annotated_depends_total": 20,
+    "yield_dep_total": 0
+  },
+  "depends_total": 10,
+  "coverage": {
+    "files_total": 153,
+    "files_production": 107,
+    "files_test": 46,
+    "pct_production": 0.6993
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 153,
+    "py_loc": 27768,
+    "import_table": {
+      "packages": 327,
+      "__future__": 85,
+      "pathlib": 82,
+      "typing": 65,
+      "json": 53,
+      "dataclasses": 42,
+      "datetime": 41,
+      "pytest": 27,
+      "os": 25,
+      "collections": 21,
+      "re": 18,
+      "urllib": 16,
+      "yaml": 16,
+      "apps": 15,
+      "fastapi": 12,
+      "decimal": 10,
+      "opentelemetry": 10,
+      "copy": 9,
+      "shutil": 8,
+      "asyncio": 8,
+      "httpx": 8,
+      "contextlib": 7,
+      "time": 6,
+      "subprocess": 6,
+      "hashlib": 5,
+      "tempfile": 5,
+      "sqlite3": 5,
+      "psycopg": 5,
+      "hmac": 4,
+      "ipaddress": 4,
+      "sys": 4,
+      "importlib": 4,
+      "multiprocessing": 4,
+      "email": 4,
+      "argparse": 4,
+      "pydantic": 3,
+      "base64": 3,
+      "io": 3,
+      "jinja2": 3,
+      "typer": 3,
+      "jsonschema": 3,
+      "html": 3,
+      "pydantic_settings": 2,
+      "csv": 2,
+      "shlex": 2,
+      "threading": 2,
+      "uuid": 2,
+      "psutil": 2,
+      "resource": 2,
+      "ssl": 2,
+      "math": 2,
+      "defusedxml": 2,
+      "zipfile": 2,
+      "stat": 2,
+      "botocore": 2,
+      "scripts": 2,
+      "secrets": 1,
+      "webbrowser": 1,
+      "uvicorn": 1,
+      "referencing": 1,
+      "smtplib": 1,
+      "platform": 1,
+      "zoneinfo": 1,
+      "http": 1,
+      "socket": 1,
+      "enum": 1,
+      "unicodedata": 1,
+      "bleach": 1,
+      "binascii": 1,
+      "keyring": 1,
+      "psycopg_pool": 1,
+      "boto3": 1,
+      "concurrent": 1,
+      "venv": 1,
+      "py_compile": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 96,
+        "token": "settings",
+        "text": "settings: ApiSettings | None = None,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 99,
+        "token": "settings",
+        "text": "api_settings = settings or ApiSettings()"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 101,
+        "token": "settings",
+        "text": "PostgresRepository(api_settings.database_url)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 102,
+        "token": "settings",
+        "text": "if api_settings.database_url"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 112,
+        "token": "settings",
+        "text": "application.state.settings = api_settings"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 172,
+        "token": "settings",
+        "text": "_role: Annotated[str, Depends(_authorize(api_settings, {\"operator\", \"orchestrator\"}))],"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 179,
+        "token": "settings",
+        "text": "\"external_delivery_enabled\": api_settings.external_delivery_enabled,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 186,
+        "token": "settings",
+        "text": "_role: Annotated[str, Depends(_authorize(api_settings, {\"orchestrator\"}))],"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 209,
+        "token": "settings",
+        "text": "_role: Annotated[str, Depends(_authorize(api_settings, {\"collector\"}))],"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 228,
+        "token": "settings",
+        "text": "_role: Annotated[str, Depends(_authorize(api_settings, {\"extractor\"}))],"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 250,
+        "token": "settings",
+        "text": "api_settings,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 275,
+        "token": "settings",
+        "text": "api_settings,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 292,
+        "token": "settings",
+        "text": "_role: Annotated[str, Depends(_authorize(api_settings, {\"publisher\"}))],"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 298,
+        "token": "settings",
+        "text": "api_settings.report_root / f\"{report_id}.json\","
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 301,
+        "token": "settings",
+        "text": "rendered = render_report(payload, api_settings.report_root / f\"{report_id}.html\")"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 320,
+        "token": "settings",
+        "text": "_role: Annotated[str, Depends(_authorize(api_settings, {\"publisher\"}))],"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 324,
+        "token": "settings",
+        "text": "if not api_settings.external_delivery_enabled:"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 338,
+        "token": "settings",
+        "text": "_role: Annotated[str, Depends(_authorize(api_settings, {\"operator\", \"orchestrator\"}))],"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 345,
+        "token": "settings",
+        "text": "_role: Annotated[str, Depends(_authorize(api_settings, {\"operator\", \"orchestrator\"}))],"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 355,
+        "token": "settings",
+        "text": "def __init__(self, settings: ApiSettings, allowed_roles: set[str]) -> None:"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 356,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 368,
+        "token": "settings",
+        "text": "if normalized_client not in self._settings.trusted_proxy_ips():"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 370,
+        "token": "settings",
+        "text": "identities = self._settings.identity_roles()"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 389,
+        "token": "settings",
+        "text": "def _authorize(settings: ApiSettings, allowed_roles: set[str]) -> RoleAuthorizer:"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 390,
+        "token": "settings",
+        "text": "return RoleAuthorizer(settings, allowed_roles)"
+      },
+      {
+        "file": "apps/portal/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "apps/portal/main.py",
+        "line": 134,
+        "token": "settings",
+        "text": "def create_app(settings: PortalSettings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "apps/portal/main.py",
+        "line": 135,
+        "token": "settings",
+        "text": "portal_settings = settings or PortalSettings()"
+      },
+      {
+        "file": "apps/portal/main.py",
+        "line": 136,
+        "token": "settings",
+        "text": "access_token = portal_settings.effective_access_token()"
+      },
+      {
+        "file": "apps/portal/main.py",
+        "line": 137,
+        "token": "settings",
+        "text": "store = AnalyticsStore(portal_settings.analytics_db)"
+      },
+      {
+        "file": "apps/portal/main.py",
+        "line": 138,
+        "token": "settings",
+        "text": "store.sync_reports(portal_settings.reports_root)"
+      },
+      {
+        "file": "apps/portal/main.py",
+        "line": 146,
+        "token": "settings",
+        "text": "title=f\"{portal_settings.title} portal\","
+      },
+      {
+        "file": "apps/portal/main.py",
+        "line": 152,
+        "token": "settings",
+        "text": "application.state.settings = portal_settings"
+      },
+      {
+        "file": "apps/portal/main.py",
+        "line": 165,
+        "token": "settings",
+        "text": "if not _client_allowed(request, portal_settings):"
+      },
+      {
+        "file": "apps/portal/main.py",
+        "line": 216,
+        "token": "settings",
+        "text": "settings=portal_settings,"
+      },
+      {
+        "file": "apps/portal/main.py",
+        "line": 231,
+        "token": "settings",
+        "text": "settings=portal_settings,"
+      },
+      {
+        "file": "apps/portal/main.py",
+        "line": 241,
+        "token": "settings",
+        "text": "secure=portal_settings.secure_cookie,"
+      },
+      {
+        "file": "apps/portal/main.py",
+        "line": 269,
+        "token": "settings",
+        "text": "settings=portal_settings,"
+      },
+      {
+        "file": "apps/portal/main.py",
+        "line": 295,
+        "token": "settings",
+        "text": "settings=portal_settings,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

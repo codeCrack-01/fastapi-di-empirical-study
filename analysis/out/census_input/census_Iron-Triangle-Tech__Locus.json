@@ -1,0 +1,303 @@
+{
+  "full_name": "Iron-Triangle-Tech/Locus",
+  "commit_sha": "e8c36587765ea1e437072580b55477bf14ae4d7e",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 49,
+    "files_production": 37,
+    "files_test": 12,
+    "pct_production": 0.7551
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 49,
+    "py_loc": 7031,
+    "import_table": {
+      "core": 72,
+      "__future__": 33,
+      "shared": 27,
+      "typing": 22,
+      "collections": 13,
+      "endpoint": 11,
+      "pathlib": 10,
+      "logging": 9,
+      "json": 8,
+      "pytest": 8,
+      "asyncio": 7,
+      "contextlib": 7,
+      "pydantic": 6,
+      "sqlalchemy": 5,
+      "pydantic_settings": 4,
+      "openai": 4,
+      "websockets": 4,
+      "os": 3,
+      "sys": 3,
+      "fastapi": 2,
+      "uuid": 2,
+      "anthropic": 2,
+      "google.": 2,
+      "httpx": 2,
+      "uvicorn": 1,
+      "datetime": 1,
+      "any": 1,
+      "anyio": 1,
+      "tomllib": 1,
+      "traceback": 1,
+      "argparse": 1,
+      "secrets": 1,
+      "io": 1
+    },
+    "hits": [
+      {
+        "file": "core/app.py",
+        "line": 21,
+        "token": "app.state",
+        "text": "* ``WS /link``               -- the core<->endpoint link. ``app.state`` carries"
+      },
+      {
+        "file": "core/app.py",
+        "line": 25,
+        "token": "settings",
+        "text": "``main()`` is the ``locus-core`` console entry point: build settings, build the"
+      },
+      {
+        "file": "core/app.py",
+        "line": 50,
+        "token": "get_settings",
+        "text": "from core.settings import CoreSettings, get_settings"
+      },
+      {
+        "file": "core/app.py",
+        "line": 102,
+        "token": "app.state",
+        "text": "``app.state`` so route handlers and the WS endpoint can reach it."
+      },
+      {
+        "file": "core/app.py",
+        "line": 105,
+        "token": "settings",
+        "text": "def __init__(self, settings: CoreSettings) -> None:"
+      },
+      {
+        "file": "core/app.py",
+        "line": 106,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "core/app.py",
+        "line": 107,
+        "token": "settings",
+        "text": "self.engine = create_engine(settings)"
+      },
+      {
+        "file": "core/app.py",
+        "line": 125,
+        "token": "settings",
+        "text": "# per settings.tools. ``resolve()`` on a config string is a one-shot"
+      },
+      {
+        "file": "core/app.py",
+        "line": 127,
+        "token": "settings",
+        "text": "agent_root = Path(self.settings.tools.agent_root).resolve()  # noqa: ASYNC240"
+      },
+      {
+        "file": "core/app.py",
+        "line": 132,
+        "token": "settings",
+        "text": "max_bytes=self.settings.tools.http_max_bytes,"
+      },
+      {
+        "file": "core/app.py",
+        "line": 133,
+        "token": "settings",
+        "text": "default_timeout=self.settings.tools.http_timeout,"
+      },
+      {
+        "file": "core/app.py",
+        "line": 172,
+        "token": "app.state",
+        "text": "app.state.locus = state"
+      },
+      {
+        "file": "core/app.py",
+        "line": 177,
+        "token": "settings",
+        "text": "def create_app(settings: CoreSettings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "core/app.py",
+        "line": 178,
+        "token": "settings",
+        "text": "\"\"\"Build a runnable app from ``settings`` (default: the on-disk config)."
+      },
+      {
+        "file": "core/app.py",
+        "line": 183,
+        "token": "get_settings",
+        "text": "s = settings or get_settings()"
+      },
+      {
+        "file": "core/app.py",
+        "line": 201,
+        "token": "settings",
+        "text": "provider = resolve_provider_name(req.provider, state.settings)"
+      },
+      {
+        "file": "core/app.py",
+        "line": 205,
+        "token": "settings",
+        "text": "model = req.model or state.settings.resolved_model(provider) or None"
+      },
+      {
+        "file": "core/app.py",
+        "line": 230,
+        "token": "settings",
+        "text": "expected = state.settings.link_token"
+      },
+      {
+        "file": "core/app.py",
+        "line": 243,
+        "token": "settings",
+        "text": "idle_timeout=state.settings.server.ws_idle_timeout,"
+      },
+      {
+        "file": "core/app.py",
+        "line": 253,
+        "token": "settings",
+        "text": "first (provider pinned from the message / settings default) so the loop"
+      },
+      {
+        "file": "core/app.py",
+        "line": 261,
+        "token": "settings",
+        "text": "provider = resolve_provider_name(provider_name, state.settings)"
+      },
+      {
+        "file": "core/app.py",
+        "line": 268,
+        "token": "settings",
+        "text": "model = state.settings.resolved_model(provider) or None"
+      },
+      {
+        "file": "core/app.py",
+        "line": 275,
+        "token": "settings",
+        "text": "# into; pin provider/model from the request / settings."
+      },
+      {
+        "file": "core/app.py",
+        "line": 276,
+        "token": "settings",
+        "text": "model = state.settings.resolved_model(provider) or None"
+      },
+      {
+        "file": "core/app.py",
+        "line": 280,
+        "token": "settings",
+        "text": "settings=state.settings,"
+      },
+      {
+        "file": "core/app.py",
+        "line": 315,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "core/app.py",
+        "line": 316,
+        "token": "settings",
+        "text": "app = create_app(settings)"
+      },
+      {
+        "file": "core/app.py",
+        "line": 319,
+        "token": "settings",
+        "text": "# and port come from the same settings everything else does, so a single"
+      },
+      {
+        "file": "core/app.py",
+        "line": 324,
+        "token": "settings",
+        "text": "host=settings.server.host,"
+      },
+      {
+        "file": "core/app.py",
+        "line": 325,
+        "token": "settings",
+        "text": "port=settings.server.port,"
+      },
+      {
+        "file": "core/settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Core service settings."
+      },
+      {
+        "file": "core/settings.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from pydantic_settings import ("
+      },
+      {
+        "file": "core/settings.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from pydantic_settings.sources import TomlConfigSettingsSource"
+      },
+      {
+        "file": "core/settings.py",
+        "line": 77,
+        "token": "settings",
+        "text": "\"\"\"Aggregated core settings."
+      },
+      {
+        "file": "core/settings.py",
+        "line": 99,
+        "token": "settings",
+        "text": "def settings_customise_sources("
+      },
+      {
+        "file": "core/settings.py",
+        "line": 101,
+        "token": "settings",
+        "text": "settings_cls: type[BaseSettings],"
+      },
+      {
+        "file": "core/settings.py",
+        "line": 102,
+        "token": "settings",
+        "text": "init_settings: PydanticBaseSettingsSource,"
+      },
+      {
+        "file": "core/settings.py",
+        "line": 103,
+        "token": "settings",
+        "text": "env_settings: PydanticBaseSettingsSource,"
+      },
+      {
+        "file": "core/settings.py",
+        "line": 104,
+        "token": "settings",
+        "text": "dotenv_settings: PydanticBaseSettingsSource,"
+      },
+      {
+        "file": "core/settings.py",
+        "line": 105,
+        "token": "settings",
+        "text": "file_secret_settings: PydanticBaseSettingsSource,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

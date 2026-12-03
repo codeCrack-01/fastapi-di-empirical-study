@@ -1,0 +1,195 @@
+{
+  "full_name": "cloudgrid-io/skills",
+  "commit_sha": "79fac8128b1faad09453d8842d46f0a218ef1196",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 7,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 7,
+  "coverage": {
+    "files_total": 18,
+    "files_production": 18,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 18,
+    "py_loc": 2143,
+    "import_table": {
+      "__future__": 15,
+      "os": 7,
+      "httpx": 5,
+      "fastapi": 5,
+      "pymongo": 5,
+      "datetime": 4,
+      "re": 3,
+      "typing": 2,
+      "io": 2,
+      "dataclasses": 2,
+      "json": 2,
+      "pypdf": 2,
+      "docx": 2,
+      "uvicorn": 1,
+      "hashlib": 1,
+      "secrets": 1,
+      "pydantic": 1,
+      "bson": 1,
+      "numpy": 1,
+      "sys": 1,
+      "app": 1
+    },
+    "hits": [
+      {
+        "file": "templates/semantic-search/services/backend/src/app/answer.py",
+        "line": 18,
+        "token": "settings",
+        "text": "doc = db.settings().find_one({\"_id\": \"features\"}) or {}"
+      },
+      {
+        "file": "templates/semantic-search/services/backend/src/app/db.py",
+        "line": 11,
+        "token": "settings",
+        "text": "settings   — feature flags, synonyms, catalog metadata (last_refresh)."
+      },
+      {
+        "file": "templates/semantic-search/services/backend/src/app/db.py",
+        "line": 80,
+        "token": "settings",
+        "text": "def settings():"
+      },
+      {
+        "file": "templates/semantic-search/services/backend/src/app/db.py",
+        "line": 81,
+        "token": "settings",
+        "text": "return get_db().settings"
+      },
+      {
+        "file": "templates/semantic-search/services/backend/src/app/indexing.py",
+        "line": 217,
+        "token": "settings",
+        "text": "db.settings().update_one("
+      },
+      {
+        "file": "templates/semantic-search/services/backend/src/app/main.py",
+        "line": 21,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "templates/semantic-search/services/backend/src/app/main.py",
+        "line": 62,
+        "token": "settings",
+        "text": "settings_doc = db.settings().find_one({\"_id\": \"catalog\"}) if mongo_ok else None"
+      },
+      {
+        "file": "templates/semantic-search/services/backend/src/app/main.py",
+        "line": 63,
+        "token": "settings",
+        "text": "features = db.settings().find_one({\"_id\": \"features\"}) if mongo_ok else None"
+      },
+      {
+        "file": "templates/semantic-search/services/backend/src/app/main.py",
+        "line": 72,
+        "token": "settings",
+        "text": "\"last_refresh\": (settings_doc or {}).get(\"last_refresh\"),"
+      },
+      {
+        "file": "templates/semantic-search/services/backend/src/app/main.py",
+        "line": 146,
+        "token": "settings",
+        "text": "@app.get(\"/backend/admin/settings\", dependencies=[Depends(auth.require_manager)])"
+      },
+      {
+        "file": "templates/semantic-search/services/backend/src/app/main.py",
+        "line": 147,
+        "token": "get_settings",
+        "text": "def get_settings():"
+      },
+      {
+        "file": "templates/semantic-search/services/backend/src/app/main.py",
+        "line": 148,
+        "token": "settings",
+        "text": "features = db.settings().find_one({\"_id\": \"features\"}) or {}"
+      },
+      {
+        "file": "templates/semantic-search/services/backend/src/app/main.py",
+        "line": 149,
+        "token": "settings",
+        "text": "synonyms = db.settings().find_one({\"_id\": \"synonyms\"}) or {}"
+      },
+      {
+        "file": "templates/semantic-search/services/backend/src/app/main.py",
+        "line": 150,
+        "token": "settings",
+        "text": "catalog = db.settings().find_one({\"_id\": \"catalog\"}) or {}"
+      },
+      {
+        "file": "templates/semantic-search/services/backend/src/app/main.py",
+        "line": 162,
+        "token": "settings",
+        "text": "@app.put(\"/backend/admin/settings\", dependencies=[Depends(auth.require_manager)])"
+      },
+      {
+        "file": "templates/semantic-search/services/backend/src/app/main.py",
+        "line": 163,
+        "token": "settings",
+        "text": "def update_settings(req: FeatureUpdate):"
+      },
+      {
+        "file": "templates/semantic-search/services/backend/src/app/main.py",
+        "line": 166,
+        "token": "settings",
+        "text": "db.settings().update_one({\"_id\": \"features\"}, {\"$set\": update}, upsert=True)"
+      },
+      {
+        "file": "templates/semantic-search/services/backend/src/app/main.py",
+        "line": 176,
+        "token": "settings",
+        "text": "db.settings().update_one({\"_id\": \"synonyms\"}, {\"$set\": {\"map\": req.map}}, upsert=True)"
+      },
+      {
+        "file": "templates/semantic-search/services/backend/src/app/main.py",
+        "line": 244,
+        "token": "settings",
+        "text": "\"last_refresh\": (db.settings().find_one({\"_id\": \"catalog\"}) or {}).get(\"last_refresh\"),"
+      },
+      {
+        "file": "templates/semantic-search/services/backend/src/app/search.py",
+        "line": 27,
+        "token": "settings",
+        "text": "doc = db.settings().find_one({\"_id\": \"synonyms\"}) or {}"
+      },
+      {
+        "file": "templates/semantic-search/services/refresh/src/app/db.py",
+        "line": 11,
+        "token": "settings",
+        "text": "settings   — feature flags, synonyms, catalog metadata (last_refresh)."
+      },
+      {
+        "file": "templates/semantic-search/services/refresh/src/app/db.py",
+        "line": 80,
+        "token": "settings",
+        "text": "def settings():"
+      },
+      {
+        "file": "templates/semantic-search/services/refresh/src/app/db.py",
+        "line": 81,
+        "token": "settings",
+        "text": "return get_db().settings"
+      },
+      {
+        "file": "templates/semantic-search/services/refresh/src/app/indexing.py",
+        "line": 217,
+        "token": "settings",
+        "text": "db.settings().update_one("
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 24
+}

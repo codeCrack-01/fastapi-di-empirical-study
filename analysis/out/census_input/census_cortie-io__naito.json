@@ -1,0 +1,302 @@
+{
+  "full_name": "cortie-io/naito",
+  "commit_sha": "7283fc6ed05e1becce134b83fb64251668bca151",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 9,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 9,
+  "coverage": {
+    "files_total": 30,
+    "files_production": 30,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 30,
+    "py_loc": 10699,
+    "import_table": {
+      "__future__": 29,
+      "typing": 21,
+      "re": 17,
+      "json": 16,
+      "config": 15,
+      "logging": 14,
+      "pathlib": 12,
+      "fastapi": 10,
+      "asyncio": 8,
+      "uuid": 5,
+      "dataclasses": 5,
+      "pydantic": 5,
+      "session": 5,
+      "workflow_services": 4,
+      "functools": 4,
+      "openai": 4,
+      "httpx": 3,
+      "chromadb": 3,
+      "sys": 3,
+      "collections": 3,
+      "time": 3,
+      "credential_filter": 3,
+      "datetime": 2,
+      "os": 2,
+      "urllib": 2,
+      "vector_db": 2,
+      "enrichment": 2,
+      "text_utils": 2,
+      "enum": 2,
+      "query_engine": 2,
+      "ontology_enhancer": 2,
+      "engine": 2,
+      "domain_ontology": 2,
+      "query_rewrite": 2,
+      "rank_bm25": 1,
+      "subprocess": 1,
+      "argparse": 1,
+      "templates": 1,
+      "changelog": 1,
+      "pipeline": 1,
+      "processors": 1,
+      "langchain_text_splitters": 1,
+      "pydantic_settings": 1,
+      "copy": 1,
+      "contextlib": 1,
+      "workspace": 1,
+      "node": 1,
+      "workflow": 1,
+      "error_patch": 1,
+      "reverse": 1,
+      "extension_hub": 1,
+      "intent_router": 1,
+      "reg_validator": 1,
+      "feature_services": 1,
+      "general_rag": 1,
+      "semantic_validator": 1
+    },
+    "hits": [
+      {
+        "file": "server/config.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "server/config.py",
+        "line": 43,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "server/engine.py",
+        "line": 55,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "server/engine.py",
+        "line": 58,
+        "token": "settings",
+        "text": "raw = Path(settings.chunks_jsonl_path)"
+      },
+      {
+        "file": "server/engine.py",
+        "line": 92,
+        "token": "settings",
+        "text": "openai_api_key=settings.openai_api_key,"
+      },
+      {
+        "file": "server/engine.py",
+        "line": 93,
+        "token": "settings",
+        "text": "embed_model=settings.embed_model,"
+      },
+      {
+        "file": "server/feature_services.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "server/general_rag.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "server/intent_router.py",
+        "line": 84,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "server/intent_router.py",
+        "line": 88,
+        "token": "settings",
+        "text": "target_model = model[len(\"openai:\"):] if model.startswith(\"openai:\") else settings.llm_model"
+      },
+      {
+        "file": "server/intent_router.py",
+        "line": 89,
+        "token": "settings",
+        "text": "api_key = openai_api_key or settings.openai_api_key"
+      },
+      {
+        "file": "server/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "server/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "if not settings.openai_api_key:"
+      },
+      {
+        "file": "server/main.py",
+        "line": 58,
+        "token": "settings",
+        "text": "client = AsyncOpenAI(api_key=settings.openai_api_key)"
+      },
+      {
+        "file": "server/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "model=settings.llm_model,"
+      },
+      {
+        "file": "server/main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "log.info(\"[LLM] OpenAI 연결 확인 완료: %s\", settings.llm_model)"
+      },
+      {
+        "file": "server/main.py",
+        "line": 85,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "server/main.py",
+        "line": 94,
+        "token": "include_router",
+        "text": "app.include_router(workspace.router,   prefix=\"/api/workspace\",  tags=[\"Workspace\"])"
+      },
+      {
+        "file": "server/main.py",
+        "line": 95,
+        "token": "include_router",
+        "text": "app.include_router(node.router,        prefix=\"/api/node\",        tags=[\"Node\"])"
+      },
+      {
+        "file": "server/main.py",
+        "line": 96,
+        "token": "include_router",
+        "text": "app.include_router(workflow.router,    prefix=\"/api/workflow\",    tags=[\"Workflow\"])"
+      },
+      {
+        "file": "server/main.py",
+        "line": 97,
+        "token": "include_router",
+        "text": "app.include_router(error_patch.router, prefix=\"/api/error\",       tags=[\"ErrorPatch\"])"
+      },
+      {
+        "file": "server/main.py",
+        "line": 98,
+        "token": "include_router",
+        "text": "app.include_router(reverse.router,     prefix=\"/api/workflow\",    tags=[\"Reverse\"])"
+      },
+      {
+        "file": "server/reg_validator.py",
+        "line": 58,
+        "token": "settings",
+        "text": "\"id\", \"connections\", \"nodes\", \"settings\", \"staticData\","
+      },
+      {
+        "file": "server/session.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "server/session.py",
+        "line": 28,
+        "token": "settings",
+        "text": "return (time.time() - self.timestamp) > settings.snapshot_ttl_seconds"
+      },
+      {
+        "file": "server/workflow.py",
+        "line": 192,
+        "token": "settings",
+        "text": "\"settings\": req.workflow_json.get(\"settings\", {\"executionOrder\": \"v1\"}),"
+      },
+      {
+        "file": "server/workflow_services.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "server/workflow_services.py",
+        "line": 459,
+        "token": "settings",
+        "text": "\"settings\": {{\"executionOrder\": \"v1\"}}"
+      },
+      {
+        "file": "server/workflow_services.py",
+        "line": 775,
+        "token": "settings",
+        "text": "model 이 'openai:'로 시작하면 그 모델명을, 아니면 서버 기본 모델(settings.llm_model)을 사용."
+      },
+      {
+        "file": "server/workflow_services.py",
+        "line": 776,
+        "token": "settings",
+        "text": "openai_api_key 가 없으면 서버 기본 키(settings.openai_api_key, BYOK 미지정 시)를 사용."
+      },
+      {
+        "file": "server/workflow_services.py",
+        "line": 780,
+        "token": "settings",
+        "text": "model_name = model[len(\"openai:\"):] if model.startswith(\"openai:\") else settings.llm_model"
+      },
+      {
+        "file": "server/workflow_services.py",
+        "line": 781,
+        "token": "settings",
+        "text": "api_key = openai_api_key or settings.openai_api_key"
+      },
+      {
+        "file": "server/workspace.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "server/workspace.py",
+        "line": 149,
+        "token": "settings",
+        "text": "model = req.model[len(\"openai:\"):] if req.model.startswith(\"openai:\") else settings.llm_model"
+      },
+      {
+        "file": "server/workspace.py",
+        "line": 157,
+        "token": "settings",
+        "text": "client = AsyncOpenAI(api_key=settings.openai_api_key)"
+      },
+      {
+        "file": "server/workspace.py",
+        "line": 317,
+        "token": "settings",
+        "text": "\"model\":           req.model or settings.llm_model,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 36
+}

@@ -1,0 +1,328 @@
+{
+  "full_name": "yatochkaa/DocSift-Agent",
+  "commit_sha": "db61ddd5dfcc489103c22cfbc5252df0586c4444",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 34,
+    "security_total": 0,
+    "annotated_depends_total": 3,
+    "yield_dep_total": 1
+  },
+  "depends_total": 34,
+  "coverage": {
+    "files_total": 129,
+    "files_production": 92,
+    "files_test": 37,
+    "pct_production": 0.7132
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 131,
+    "py_loc": 21702,
+    "import_table": {
+      "docsift": 291,
+      "__future__": 100,
+      "typing": 62,
+      "sqlalchemy": 33,
+      "datetime": 33,
+      "pathlib": 32,
+      "pytest": 30,
+      "uuid": 28,
+      "openpyxl": 27,
+      "io": 27,
+      "fastapi": 24,
+      "decimal": 24,
+      "dataclasses": 17,
+      "json": 16,
+      "pydantic": 13,
+      "re": 13,
+      "collections": 10,
+      "os": 10,
+      "logging": 8,
+      "asyncio": 7,
+      "argparse": 7,
+      "time": 6,
+      "urllib": 6,
+      "hashlib": 5,
+      "httpx": 5,
+      "PIL": 5,
+      "copy": 5,
+      "sys": 5,
+      "fitz": 4,
+      "alembic": 3,
+      "eval": 3,
+      "pytest_asyncio": 3,
+      "contextlib": 2,
+      "enum": 2,
+      "tempfile": 2,
+      "zipfile": 2,
+      "inspect": 2,
+      "pdfplumber": 2,
+      "pypdf": 2,
+      "pdfminer": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "anyio": 1,
+      "weakref": 1,
+      "difflib": 1,
+      "importlib": 1,
+      "csv": 1,
+      "math": 1,
+      "xlrd": 1,
+      "pytesseract": 1,
+      "cv2": 1,
+      "numpy": 1,
+      "hmac": 1,
+      "secrets": 1,
+      "yaml": 1,
+      "types": 1,
+      "tests": 1,
+      "traceback": 1
+    },
+    "hits": [
+      {
+        "file": "migrations/env.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from docsift.core.config import get_settings"
+      },
+      {
+        "file": "migrations/env.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "url=get_settings().database_url,"
+      },
+      {
+        "file": "migrations/env.py",
+        "line": 41,
+        "token": "get_settings",
+        "text": "section[\"sqlalchemy.url\"] = get_settings().database_url"
+      },
+      {
+        "file": "migrations/versions/20260725_0001_initial.py",
+        "line": 72,
+        "token": "settings",
+        "text": "sa.Column(\"provider_settings\", postgresql.JSONB(astext_type=sa.Text()), nullable=False),"
+      },
+      {
+        "file": "src/docsift/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from docsift.core.config import Settings, get_settings"
+      },
+      {
+        "file": "src/docsift/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "async def _warmup_llm(settings: Settings) -> None:"
+      },
+      {
+        "file": "src/docsift/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "if not settings.llm_warmup:"
+      },
+      {
+        "file": "src/docsift/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "provider = build_llm_provider(settings)"
+      },
+      {
+        "file": "src/docsift/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "src/docsift/main.py",
+        "line": 40,
+        "token": "get_settings",
+        "text": "app_settings = settings or get_settings()"
+      },
+      {
+        "file": "src/docsift/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "engine = build_engine(app_settings)"
+      },
+      {
+        "file": "src/docsift/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "app_settings.storage_path.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "src/docsift/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "await _warmup_llm(app_settings)"
+      },
+      {
+        "file": "src/docsift/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "app = FastAPI(title=app_settings.app_name, lifespan=lifespan)"
+      },
+      {
+        "file": "src/docsift/main.py",
+        "line": 51,
+        "token": "app.state",
+        "text": "app.state.settings = app_settings"
+      },
+      {
+        "file": "src/docsift/main.py",
+        "line": 52,
+        "token": "app.state",
+        "text": "app.state.session_factory = build_session_factory(engine)"
+      },
+      {
+        "file": "src/docsift/main.py",
+        "line": 53,
+        "token": "app.state",
+        "text": "app.state.gateway = SqlAlchemyGateway(app.state.session_factory)"
+      },
+      {
+        "file": "src/docsift/main.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "src/docsift/main.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "app.include_router(documents_router)"
+      },
+      {
+        "file": "src/docsift/api/dependencies.py",
+        "line": 15,
+        "token": "settings",
+        "text": "def get_app_settings(request: Request) -> Settings:"
+      },
+      {
+        "file": "src/docsift/api/dependencies.py",
+        "line": 16,
+        "token": "app.state",
+        "text": "return request.app.state.settings"
+      },
+      {
+        "file": "src/docsift/api/dependencies.py",
+        "line": 20,
+        "token": "app.state",
+        "text": "async with request.app.state.session_factory() as session:"
+      },
+      {
+        "file": "src/docsift/api/dependencies.py",
+        "line": 25,
+        "token": "settings",
+        "text": "SettingsDep = Annotated[Settings, Depends(get_app_settings)]"
+      },
+      {
+        "file": "src/docsift/api/dependencies.py",
+        "line": 30,
+        "token": "settings",
+        "text": "settings: SettingsDep,"
+      },
+      {
+        "file": "src/docsift/api/dependencies.py",
+        "line": 34,
+        "token": "settings",
+        "text": "storage=LocalFileStorage(settings.storage_path),"
+      },
+      {
+        "file": "src/docsift/api/dependencies.py",
+        "line": 35,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "src/docsift/core/config.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/docsift/core/config.py",
+        "line": 112,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/docsift/db/session.py",
+        "line": 13,
+        "token": "settings",
+        "text": "def build_engine(settings: Settings) -> AsyncEngine:"
+      },
+      {
+        "file": "src/docsift/db/session.py",
+        "line": 14,
+        "token": "settings",
+        "text": "return create_async_engine(settings.database_url, pool_pre_ping=True)"
+      },
+      {
+        "file": "src/docsift/db/models/extraction.py",
+        "line": 73,
+        "token": "settings",
+        "text": "provider_settings: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, nullable=False)"
+      },
+      {
+        "file": "src/docsift/pipeline/ingest.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "from docsift.core.config import Settings, get_settings"
+      },
+      {
+        "file": "src/docsift/pipeline/ingest.py",
+        "line": 120,
+        "token": "settings",
+        "text": "эти поля из ``provider_settings``."
+      },
+      {
+        "file": "src/docsift/pipeline/ingest.py",
+        "line": 150,
+        "token": "settings",
+        "text": "session: AsyncSession, settings: Settings"
+      },
+      {
+        "file": "src/docsift/pipeline/ingest.py",
+        "line": 158,
+        "token": "settings",
+        "text": "provider = build_llm_provider(settings)"
+      },
+      {
+        "file": "src/docsift/pipeline/ingest.py",
+        "line": 164,
+        "token": "settings",
+        "text": "prompt_version=settings.llm_prompt_version,"
+      },
+      {
+        "file": "src/docsift/pipeline/ingest.py",
+        "line": 174,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "src/docsift/pipeline/ingest.py",
+        "line": 177,
+        "token": "settings",
+        "text": "return build_pricing_table(settings).cost_usd(model, input_tokens, output_tokens)"
+      },
+      {
+        "file": "src/docsift/pipeline/ingest.py",
+        "line": 184,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "src/docsift/pipeline/ingest.py",
+        "line": 194,
+        "token": "settings",
+        "text": "provider=settings.llm_provider,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

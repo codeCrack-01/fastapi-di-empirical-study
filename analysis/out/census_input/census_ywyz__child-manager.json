@@ -1,0 +1,343 @@
+{
+  "full_name": "ywyz/child-manager",
+  "commit_sha": "52432295377c7b88f490822664cfaed0412d3836",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 15,
+    "security_total": 0,
+    "annotated_depends_total": 15,
+    "yield_dep_total": 0
+  },
+  "depends_total": 15,
+  "coverage": {
+    "files_total": 364,
+    "files_production": 189,
+    "files_test": 175,
+    "pct_production": 0.5192
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 370,
+    "py_loc": 64977,
+    "import_table": {
+      "packages": 363,
+      "uuid": 144,
+      "typing": 143,
+      "tests": 124,
+      "datetime": 118,
+      "pytest": 111,
+      "__future__": 105,
+      "apps": 93,
+      "collections": 91,
+      "kindergarten_manager": 88,
+      "psycopg": 85,
+      "fastapi": 76,
+      "dataclasses": 68,
+      "sqlalchemy": 66,
+      "pathlib": 65,
+      "alembic": 55,
+      "importlib": 50,
+      "json": 39,
+      "os": 35,
+      "hashlib": 32,
+      "nicegui": 31,
+      "pydantic": 30,
+      "PySide6": 23,
+      "docx": 20,
+      "logging": 19,
+      "copy": 18,
+      "types": 17,
+      "base64": 15,
+      "dramatiq": 15,
+      "socket": 13,
+      "threading": 11,
+      "yaml": 11,
+      "urllib": 10,
+      "time": 10,
+      "httpx": 9,
+      "asyncio": 9,
+      "contextlib": 8,
+      "re": 7,
+      "secrets": 7,
+      "io": 7,
+      "sqlite3": 7,
+      "structlog": 6,
+      "ipaddress": 6,
+      "unicodedata": 6,
+      "cryptography": 6,
+      "subprocess": 6,
+      "argparse": 5,
+      "argon2": 5,
+      "webauthn": 5,
+      "tempfile": 5,
+      "redis": 4,
+      "hmac": 4,
+      "enum": 4,
+      "inspect": 4,
+      "starlette": 3,
+      "xml": 3,
+      "zipfile": 3,
+      "sys": 3,
+      "ast": 3,
+      "pytestqt": 3,
+      "qrcode": 2,
+      "chinese_calendar": 2,
+      "stat": 2,
+      "errno": 2,
+      "openapi_spec_validator": 2,
+      "playwright": 2,
+      "uvicorn": 1,
+      "contextvars": 1,
+      "math": 1,
+      "jwt": 1,
+      "struct": 1,
+      "httpx2": 1,
+      "concurrent": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/app.py",
+        "line": 16,
+        "token": "RequestContext",
+        "text": "from apps.api.middleware import RequestContextMiddleware"
+      },
+      {
+        "file": "apps/api/app.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from apps.api.routers.settings import router as settings_router"
+      },
+      {
+        "file": "apps/api/app.py",
+        "line": 72,
+        "token": "request.state",
+        "text": "return UUID(str(request.state.request_id))"
+      },
+      {
+        "file": "apps/api/app.py",
+        "line": 132,
+        "token": "RequestContext",
+        "text": "application.add_middleware(RequestContextMiddleware)"
+      },
+      {
+        "file": "apps/api/app.py",
+        "line": 138,
+        "token": "include_router",
+        "text": "application.include_router(auth_router)"
+      },
+      {
+        "file": "apps/api/app.py",
+        "line": 139,
+        "token": "include_router",
+        "text": "application.include_router(exports_router)"
+      },
+      {
+        "file": "apps/api/app.py",
+        "line": 140,
+        "token": "include_router",
+        "text": "application.include_router(users_router)"
+      },
+      {
+        "file": "apps/api/app.py",
+        "line": 141,
+        "token": "include_router",
+        "text": "application.include_router(settings_router)"
+      },
+      {
+        "file": "apps/api/app.py",
+        "line": 142,
+        "token": "include_router",
+        "text": "application.include_router(plans_router)"
+      },
+      {
+        "file": "apps/api/app.py",
+        "line": 143,
+        "token": "include_router",
+        "text": "application.include_router(prompts_router)"
+      },
+      {
+        "file": "apps/api/app.py",
+        "line": 144,
+        "token": "include_router",
+        "text": "application.include_router(jobs_router)"
+      },
+      {
+        "file": "apps/api/dependencies.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from packages.backend.settings.ai_models import AiModelService"
+      },
+      {
+        "file": "apps/api/dependencies.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from packages.backend.settings.service import SettingsService"
+      },
+      {
+        "file": "apps/api/dependencies.py",
+        "line": 129,
+        "token": "settings",
+        "text": "def settings_service() -> SettingsService:"
+      },
+      {
+        "file": "apps/api/dependencies.py",
+        "line": 133,
+        "token": "settings",
+        "text": "SettingsServiceDependency = Annotated[SettingsService, Depends(settings_service)]"
+      },
+      {
+        "file": "apps/api/middleware.py",
+        "line": 21,
+        "token": "RequestContext",
+        "text": "class RequestContextMiddleware:"
+      },
+      {
+        "file": "apps/api/openapi.py",
+        "line": 807,
+        "token": "settings",
+        "text": "document[\"paths\"][\"/api/v1/settings/ai-model-profiles/{profile_id}\"][\"parameters\"] = ["
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 60,
+        "token": "request.state",
+        "text": "return UUID(str(request.state.request_id))"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 137,
+        "token": "settings",
+        "text": "settings_service: SettingsServiceDependency,"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 146,
+        "token": "settings",
+        "text": "\"capabilities\": settings_service.capabilities_for(session),"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 171,
+        "token": "app.state",
+        "text": "trusted_bff_peers=request.app.state.trusted_bff_peers,"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 186,
+        "token": "app.state",
+        "text": "throttle = request.app.state.auth_throttle"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 189,
+        "token": "app.state",
+        "text": "now = request.app.state.clock()"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 217,
+        "token": "app.state",
+        "text": "now = request.app.state.clock()"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 219,
+        "token": "app.state",
+        "text": "request.app.state.auth_throttle.record_failure("
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 227,
+        "token": "app.state",
+        "text": "now = request.app.state.clock()"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 230,
+        "token": "app.state",
+        "text": "request.app.state.auth_throttle.record_success("
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 392,
+        "token": "settings",
+        "text": "settings_service: SettingsServiceDependency,"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 414,
+        "token": "settings",
+        "text": "\"user\": _payload(service, settings_service, result.session),"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 462,
+        "token": "settings",
+        "text": "settings_service: SettingsServiceDependency,"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 492,
+        "token": "settings",
+        "text": "return _payload(service, settings_service, result.session)"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 510,
+        "token": "settings",
+        "text": "settings_service: SettingsServiceDependency,"
+      },
+      {
+        "file": "apps/api/routers/auth.py",
+        "line": 512,
+        "token": "settings",
+        "text": "return _payload(service, settings_service, session)"
+      },
+      {
+        "file": "apps/api/routers/exports.py",
+        "line": 30,
+        "token": "request.state",
+        "text": "return UUID(str(request.state.request_id))"
+      },
+      {
+        "file": "apps/api/routers/jobs.py",
+        "line": 24,
+        "token": "request.state",
+        "text": "return UUID(str(request.state.request_id))"
+      },
+      {
+        "file": "apps/api/routers/plans.py",
+        "line": 169,
+        "token": "request.state",
+        "text": "return UUID(str(request.state.request_id))"
+      },
+      {
+        "file": "apps/api/routers/prompts.py",
+        "line": 228,
+        "token": "request.state",
+        "text": "request_id=UUID(str(request.state.request_id)),"
+      },
+      {
+        "file": "apps/api/routers/settings.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from packages.backend.settings.repository import ("
+      },
+      {
+        "file": "apps/api/routers/settings.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from packages.contracts.settings import ("
+      },
+      {
+        "file": "apps/api/routers/settings.py",
+        "line": 46,
+        "token": "settings",
+        "text": "router = APIRouter(prefix=\"/api/v1/settings\", tags=[\"Settings\"])"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

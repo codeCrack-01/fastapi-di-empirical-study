@@ -1,0 +1,311 @@
+{
+  "full_name": "Yamatoeth/Jarvis",
+  "commit_sha": "b396e557fab18d0c9d367057fce931306357867d",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 11,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 11,
+  "coverage": {
+    "files_total": 53,
+    "files_production": 45,
+    "files_test": 8,
+    "pct_production": 0.8491
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 53,
+    "py_loc": 5562,
+    "import_table": {
+      "app": 105,
+      "typing": 27,
+      "sqlalchemy": 25,
+      "logging": 17,
+      "fastapi": 17,
+      "asyncio": 15,
+      "datetime": 10,
+      "json": 10,
+      "pydantic": 9,
+      "__future__": 6,
+      "uuid": 5,
+      "pathlib": 4,
+      "httpx": 4,
+      "os": 4,
+      "alembic": 3,
+      "sentry_sdk": 3,
+      "slowapi": 3,
+      "re": 3,
+      "pytest": 3,
+      "sys": 2,
+      "dataclasses": 2,
+      "functools": 2,
+      "aiohttp": 2,
+      "celery": 2,
+      "passlib": 1,
+      "jwt": 1,
+      "contextlib": 1,
+      "pythonjsonlogger": 1,
+      "base64": 1,
+      "pydantic_settings": 1,
+      "pinecone": 1,
+      "redis": 1,
+      "urllib": 1,
+      "io": 1,
+      "threading": 1,
+      "importlib": 1,
+      "kokoro_onnx": 1,
+      "soundfile": 1,
+      "time": 1,
+      "traceback": 1,
+      "websockets": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 27,
+        "token": "settings",
+        "text": "# Override sqlalchemy.url with our settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 28,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 41,
+        "token": "settings",
+        "text": "expires_delta or timedelta(minutes=settings.access_token_expire_minutes)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 44,
+        "token": "settings",
+        "text": "token = jwt.encode(to_encode, settings.secret_key, algorithm=settings.jwt_algorithm)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 55,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.secret_key, algorithms=[settings.jwt_algorithm])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "logging.root.setLevel(logging.DEBUG if settings.debug else logging.INFO)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "if settings.sentry_dsn:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "dsn=settings.sentry_dsn,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 101,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 107,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 111,
+        "token": "include_router",
+        "text": "app.include_router(conversations_router, prefix=\"/api/v1\", tags=[\"conversations\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 112,
+        "token": "include_router",
+        "text": "app.include_router(voice_router, prefix=\"/api/v1\", tags=[\"voice\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 113,
+        "token": "include_router",
+        "text": "app.include_router(knowledge_router, prefix=\"/api/v1\", tags=[\"knowledge\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 114,
+        "token": "include_router",
+        "text": "app.include_router(onboarding_router, prefix=\"/api/v1\", tags=[\"onboarding\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 115,
+        "token": "include_router",
+        "text": "app.include_router(auth_router, prefix=\"/api/v1\", tags=[\"auth\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 116,
+        "token": "include_router",
+        "text": "app.include_router(memory_router, prefix=\"/api/v1\", tags=[\"memory\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 117,
+        "token": "include_router",
+        "text": "app.include_router(notifications_router, prefix=\"/api/v1\", tags=[\"notifications\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 118,
+        "token": "include_router",
+        "text": "app.include_router(users_router, prefix=\"/api/v1\", tags=[\"users\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 119,
+        "token": "include_router",
+        "text": "app.include_router(conversations_rest_router, prefix=\"/api/v1\", tags=[\"conversations_rest\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 120,
+        "token": "include_router",
+        "text": "app.include_router(messages_router, prefix=\"/api/v1\", tags=[\"messages\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 123,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 125,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_allowed_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 126,
+        "token": "settings",
+        "text": "allow_credentials=\"*\" not in settings.cors_allowed_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 156,
+        "token": "settings",
+        "text": "\"version\": settings.app_version,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 157,
+        "token": "settings",
+        "text": "\"debug\": settings.debug,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 164,
+        "token": "settings",
+        "text": "return {\"message\": f\"{settings.app_name} API is running\"}"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 181,
+        "token": "settings",
+        "text": "\"version\": settings.app_version,"
+      },
+      {
+        "file": "backend/app/providers.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/providers.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/providers.py",
+        "line": 57,
+        "token": "settings",
+        "text": "if settings.test_mode:"
+      },
+      {
+        "file": "backend/app/providers.py",
+        "line": 59,
+        "token": "settings",
+        "text": "if not settings.deepgram_api_key or not audio_bytes:"
+      },
+      {
+        "file": "backend/app/providers.py",
+        "line": 63,
+        "token": "settings",
+        "text": "\"model\": settings.deepgram_stt_model,"
+      },
+      {
+        "file": "backend/app/providers.py",
+        "line": 68,
+        "token": "settings",
+        "text": "\"Authorization\": f\"Token {settings.deepgram_api_key}\","
+      },
+      {
+        "file": "backend/app/providers.py",
+        "line": 95,
+        "token": "settings",
+        "text": "if settings.test_mode:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

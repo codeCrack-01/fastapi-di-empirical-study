@@ -1,0 +1,299 @@
+{
+  "full_name": "getfamulus/famulus",
+  "commit_sha": "6e6db0dd818bba384e805b221a38f71558820c40",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 83,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 83,
+  "coverage": {
+    "files_total": 66,
+    "files_production": 52,
+    "files_test": 14,
+    "pct_production": 0.7879
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 66,
+    "py_loc": 6046,
+    "import_table": {
+      "app": 113,
+      "sqlalchemy": 57,
+      "uuid": 25,
+      "alembic": 14,
+      "fastapi": 14,
+      "datetime": 13,
+      "typing": 12,
+      "httpx": 12,
+      "logging": 10,
+      "pydantic": 10,
+      "collections": 5,
+      "pytest": 5,
+      "json": 4,
+      "os": 4,
+      "asyncio": 4,
+      "hashlib": 4,
+      "cryptography": 4,
+      "apscheduler": 3,
+      "tests": 3,
+      "hmac": 2,
+      "contextlib": 2,
+      "re": 2,
+      "base64": 2,
+      "pydantic_settings": 1,
+      "sys": 1,
+      "enum": 1,
+      "weakref": 1,
+      "urllib": 1,
+      "io": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 21,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 20,
+        "token": "settings",
+        "text": "return tokens_match(token, settings.auth_token) or tokens_match(token, settings.worker_token)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 32,
+        "token": "settings",
+        "text": "if not settings.auth_token and not settings.worker_token:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 54,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 10,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, echo=False)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.api import auth_routes, imports, integrations, queue, settings as settings_api, tasks, templates, workspaces, ws"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "alembic_cfg.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "if not settings.auth_token and not settings.allow_no_auth:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "if settings.scheduler_enabled:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 65,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 67,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 73,
+        "token": "include_router",
+        "text": "app.include_router(tasks.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 74,
+        "token": "include_router",
+        "text": "app.include_router(queue.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(templates.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "app.include_router(workspaces.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 77,
+        "token": "include_router",
+        "text": "app.include_router(auth_routes.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 78,
+        "token": "include_router",
+        "text": "app.include_router(imports.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 79,
+        "token": "include_router",
+        "text": "app.include_router(integrations.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 80,
+        "token": "include_router",
+        "text": "app.include_router(settings_api.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 81,
+        "token": "include_router",
+        "text": "app.include_router(ws.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 93,
+        "token": "settings",
+        "text": "if not settings.seed_demo:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 128,
+        "token": "settings",
+        "text": "key=f\"{settings.task_key_prefix}-{128 - i}\","
+      },
+      {
+        "file": "backend/app/api/auth_routes.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/api/auth_routes.py",
+        "line": 120,
+        "token": "settings",
+        "text": "if user_count and settings.auth_token and not tokens_match(_request_token(request), settings.auth_token):"
+      },
+      {
+        "file": "backend/app/api/auth_routes.py",
+        "line": 135,
+        "token": "settings",
+        "text": "return AuthResponse(token=settings.auth_token, user=_serialize_user(user))"
+      },
+      {
+        "file": "backend/app/api/auth_routes.py",
+        "line": 158,
+        "token": "settings",
+        "text": "return AuthResponse(token=settings.auth_token, user=_serialize_user(user))"
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 10,
+        "token": "settings",
+        "text": "router = APIRouter(prefix=\"/settings\", tags=[\"settings\"], dependencies=[Depends(require_auth)])"
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "async def get_settings(session: AsyncSession = Depends(get_session)) -> AppSettings:"
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 40,
+        "token": "settings",
+        "text": "\"\"\"Return application-level settings.\"\"\""
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 46,
+        "token": "settings",
+        "text": "async def update_settings("
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 50,
+        "token": "settings",
+        "text": "\"\"\"Update application-level settings. Only provided fields are changed."
+      },
+      {
+        "file": "backend/app/api/ws.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/api/ws.py",
+        "line": 124,
+        "token": "settings",
+        "text": "if await _authenticate(websocket, settings.effective_worker_token) is None:"
+      },
+      {
+        "file": "backend/app/api/ws.py",
+        "line": 159,
+        "token": "settings",
+        "text": "if await _authenticate(websocket, settings.effective_worker_token) is None:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

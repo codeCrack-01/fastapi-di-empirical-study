@@ -1,0 +1,301 @@
+{
+  "full_name": "infotact-soar-team/soar-incident-containment-engine",
+  "commit_sha": "31ad58b9f6e948629b2a929cfda5f2512a01ec27",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 12,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 12,
+  "coverage": {
+    "files_total": 119,
+    "files_production": 63,
+    "files_test": 56,
+    "pct_production": 0.5294
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 119,
+    "py_loc": 3375,
+    "import_table": {
+      "app": 212,
+      "fastapi": 25,
+      "sqlalchemy": 17,
+      "unittest": 14,
+      "datetime": 11,
+      "uuid": 11,
+      "typing": 9,
+      "pydantic": 8,
+      "pytest": 8,
+      "os": 5,
+      "pathlib": 3,
+      "json": 3,
+      "httpx": 3,
+      "logging": 2,
+      "time": 2,
+      "jose": 2,
+      "tenacity": 2,
+      "geoip2": 2,
+      "yaml": 2,
+      "alembic": 1,
+      "passlib": 1,
+      "celery": 1,
+      "dotenv": 1,
+      "pydantic_settings": 1,
+      "sys": 1,
+      "collections": 1,
+      "redis": 1,
+      "enum": 1,
+      "boto3": 1,
+      "moto": 1,
+      "re": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 10,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.DATABASE_URL)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "app.include_router(webhook_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "app.include_router(incidents_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(iocs_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "app.include_router(playbook_control_router)"
+      },
+      {
+        "file": "backend/app/api/health.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/health.py",
+        "line": 13,
+        "token": "settings",
+        "text": "\"api_key_configured\": bool(settings.ABUSEIPDB_API_KEY),"
+      },
+      {
+        "file": "backend/app/api/health.py",
+        "line": 16,
+        "token": "settings",
+        "text": "\"api_key_configured\": bool(settings.VIRUSTOTAL_API_KEY),"
+      },
+      {
+        "file": "backend/app/api/health.py",
+        "line": 19,
+        "token": "settings",
+        "text": "\"database_file_found\": os.path.isfile(settings.GEOLITE2_DB_PATH),"
+      },
+      {
+        "file": "backend/app/api/health.py",
+        "line": 20,
+        "token": "settings",
+        "text": "\"expected_path\": settings.GEOLITE2_DB_PATH,"
+      },
+      {
+        "file": "backend/app/auth/jwt.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/auth/jwt.py",
+        "line": 5,
+        "token": "settings",
+        "text": "# Secret key and algorithm from your settings"
+      },
+      {
+        "file": "backend/app/auth/jwt.py",
+        "line": 6,
+        "token": "settings",
+        "text": "SECRET_KEY = getattr(settings, \"JWT_SECRET_KEY\", \"supersecretkey\")"
+      },
+      {
+        "file": "backend/app/auth/jwt.py",
+        "line": 7,
+        "token": "settings",
+        "text": "ALGORITHM = getattr(settings, \"JWT_ALGORITHM\", \"HS256\")"
+      },
+      {
+        "file": "backend/app/auth/jwt.py",
+        "line": 8,
+        "token": "settings",
+        "text": "ACCESS_TOKEN_EXPIRE_MINUTES = getattr(settings, \"ACCESS_TOKEN_EXPIRE_MINUTES\", 60)"
+      },
+      {
+        "file": "backend/app/auth/jwt_handler.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/auth/jwt_handler.py",
+        "line": 7,
+        "token": "settings",
+        "text": "expire = datetime.utcnow() + timedelta(minutes=settings.JWT_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "backend/app/auth/jwt_handler.py",
+        "line": 9,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM)"
+      },
+      {
+        "file": "backend/app/auth/jwt_handler.py",
+        "line": 14,
+        "token": "settings",
+        "text": "return jwt.decode(token, settings.JWT_SECRET_KEY, algorithms=[settings.JWT_ALGORITHM])"
+      },
+      {
+        "file": "backend/app/core/celery_app.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/core/celery_app.py",
+        "line": 6,
+        "token": "settings",
+        "text": "broker=settings.REDIS_URL,"
+      },
+      {
+        "file": "backend/app/core/celery_app.py",
+        "line": 7,
+        "token": "settings",
+        "text": "backend=settings.REDIS_URL,"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 10,
+        "token": "settings",
+        "text": "# Pydantic settings configuration"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 13,
+        "token": "settings",
+        "text": "# Core app settings"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 37,
+        "token": "settings",
+        "text": "# Instantiate settings object"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 38,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/core/redis_client.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/core/redis_client.py",
+        "line": 5,
+        "token": "settings",
+        "text": "settings.REDIS_URL,"
+      },
+      {
+        "file": "backend/app/database/session.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/database/session.py",
+        "line": 5,
+        "token": "settings",
+        "text": "engine = create_engine(settings.DATABASE_URL, pool_pre_ping=True)"
+      },
+      {
+        "file": "backend/app/integrations/abuseipdb.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/integrations/abuseipdb.py",
+        "line": 18,
+        "token": "settings",
+        "text": "if not settings.ABUSEIPDB_API_KEY:"
+      },
+      {
+        "file": "backend/app/integrations/abuseipdb.py",
+        "line": 21,
+        "token": "settings",
+        "text": "headers = {\"Key\": settings.ABUSEIPDB_API_KEY, \"Accept\": \"application/json\"}"
+      },
+      {
+        "file": "backend/app/integrations/geoip.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/integrations/geoip.py",
+        "line": 13,
+        "token": "settings",
+        "text": "with geoip2.database.Reader(settings.GEOLITE2_DB_PATH) as reader:"
+      },
+      {
+        "file": "backend/app/integrations/geoip.py",
+        "line": 31,
+        "token": "settings",
+        "text": "f\"GeoLite2 database not found at {settings.GEOLITE2_DB_PATH}.\""
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

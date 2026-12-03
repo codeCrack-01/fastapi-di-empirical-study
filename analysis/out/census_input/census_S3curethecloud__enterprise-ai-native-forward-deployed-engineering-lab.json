@@ -1,0 +1,296 @@
+{
+  "full_name": "S3curethecloud/enterprise-ai-native-forward-deployed-engineering-lab",
+  "commit_sha": "8d2b0ec68f283a9449fab35963b5ceb6a7c70606",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 8,
+    "security_total": 0,
+    "annotated_depends_total": 14,
+    "yield_dep_total": 0
+  },
+  "depends_total": 8,
+  "coverage": {
+    "files_total": 108,
+    "files_production": 60,
+    "files_test": 48,
+    "pct_production": 0.5556
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 108,
+    "py_loc": 20467,
+    "import_table": {
+      "incident_diagnostic_api": 270,
+      "typing": 57,
+      "pydantic": 51,
+      "pytest": 38,
+      "datetime": 33,
+      "fastapi": 15,
+      "dataclasses": 14,
+      "enum": 12,
+      "tests": 10,
+      "__future__": 6,
+      "hashlib": 5,
+      "types": 5,
+      "re": 4,
+      "collections": 4,
+      "math": 4,
+      "pathlib": 3,
+      "uvicorn": 2,
+      "json": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "uuid": 1,
+      "starlette": 1,
+      "threading": 1,
+      "copy": 1,
+      "yaml": 1,
+      "asyncio": 1
+    },
+    "hits": [
+      {
+        "file": "src/incident_diagnostic_api/main.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from incident_diagnostic_api.services.gateway import app, settings"
+      },
+      {
+        "file": "src/incident_diagnostic_api/main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "host=settings.host,"
+      },
+      {
+        "file": "src/incident_diagnostic_api/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "port=settings.port,"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/app.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from incident_diagnostic_api.core.config import Settings, get_settings"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/app.py",
+        "line": 17,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/app.py",
+        "line": 18,
+        "token": "settings",
+        "text": "\"\"\"Create one local service with explicit immutable settings.\"\"\""
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/app.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "resolved_settings = settings if settings is not None else get_settings()"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/app.py",
+        "line": 23,
+        "token": "settings",
+        "text": "title=(f\"{resolved_settings.application_name} — {resolved_settings.service_name}\"),"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/app.py",
+        "line": 24,
+        "token": "settings",
+        "text": "version=resolved_settings.application_version,"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/app.py",
+        "line": 35,
+        "token": "settings",
+        "text": "application.state.settings = resolved_settings"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/app.py",
+        "line": 36,
+        "token": "add_middleware",
+        "text": "application.add_middleware(CorrelationIdMiddleware)"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/app.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "application.include_router(health_router)"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/app.py",
+        "line": 43,
+        "token": "settings",
+        "text": "if resolved_settings.service_name == \"gateway\":"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/app.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "application.include_router(contract_validation_router)"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/app.py",
+        "line": 46,
+        "token": "settings",
+        "text": "if resolved_settings.service_name == \"runtime\":"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/app.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "application.include_router(runtime_router)"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 20,
+        "token": "settings",
+        "text": "def get_app_settings(request: Request) -> Settings:"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 21,
+        "token": "settings",
+        "text": "\"\"\"Return the immutable settings bound to this application.\"\"\""
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 23,
+        "token": "app.state",
+        "text": "settings = getattr(request.app.state, \"settings\", None)"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 25,
+        "token": "settings",
+        "text": "if not isinstance(settings, Settings):"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 26,
+        "token": "settings",
+        "text": "raise RuntimeError(\"application settings are not initialized\")"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 28,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 31,
+        "token": "settings",
+        "text": "SettingsDependency = Annotated[Settings, Depends(get_app_settings)]"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 35,
+        "token": "settings",
+        "text": "def capability_posture(settings: Settings) -> CapabilityPosture:"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 36,
+        "token": "settings",
+        "text": "\"\"\"Build an explicit authority posture from fail-closed settings.\"\"\""
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 39,
+        "token": "settings",
+        "text": "external_model_enabled=settings.external_model_enabled,"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 40,
+        "token": "settings",
+        "text": "enterprise_retrieval_enabled=settings.enterprise_retrieval_enabled,"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 41,
+        "token": "settings",
+        "text": "tool_execution_enabled=settings.tool_execution_enabled,"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 42,
+        "token": "settings",
+        "text": "infrastructure_mutation_enabled=settings.infrastructure_mutation_enabled,"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 43,
+        "token": "settings",
+        "text": "cloud_deployment_enabled=settings.cloud_deployment_enabled,"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 44,
+        "token": "settings",
+        "text": "production_deployment_enabled=settings.production_deployment_enabled,"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 54,
+        "token": "settings",
+        "text": "settings: SettingsDependency,"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 60,
+        "token": "settings",
+        "text": "service=settings.service_name,"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 62,
+        "token": "settings",
+        "text": "version=settings.application_version,"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 63,
+        "token": "settings",
+        "text": "environment=settings.environment,"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 66,
+        "token": "settings",
+        "text": "capability_posture=capability_posture(settings),"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 76,
+        "token": "settings",
+        "text": "settings: SettingsDependency,"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 85,
+        "token": "settings",
+        "text": "detail=\"Immutable local settings loaded.\","
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 110,
+        "token": "settings",
+        "text": "service=settings.service_name,"
+      },
+      {
+        "file": "src/incident_diagnostic_api/api/health.py",
+        "line": 112,
+        "token": "settings",
+        "text": "version=settings.application_version,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

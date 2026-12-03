@@ -1,0 +1,274 @@
+{
+  "full_name": "thejoresp/ChatBot-Vinoteca",
+  "commit_sha": "b5b2353f8a315583cd9f04de219bd1ebf472d5c4",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 19,
+    "files_production": 14,
+    "files_test": 5,
+    "pct_production": 0.7368
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 19,
+    "py_loc": 1621,
+    "import_table": {
+      "app": 27,
+      "fastapi": 6,
+      "logging": 5,
+      "pathlib": 4,
+      "collections": 4,
+      "numpy": 4,
+      "pytest": 4,
+      "dataclasses": 3,
+      "typing": 3,
+      "ollama": 2,
+      "re": 2,
+      "json": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "pydantic": 1,
+      "time": 1,
+      "uuid": 1,
+      "threading": 1,
+      "hashlib": 1,
+      "pandas": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 47,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.config import BASE_DIR, get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 35,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 37,
+        "token": "app.state",
+        "text": "app.state.sessions = SessionStore("
+      },
+      {
+        "file": "app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "max_turns=settings.max_history_turns, ttl_seconds=settings.session_ttl_seconds"
+      },
+      {
+        "file": "app/main.py",
+        "line": 40,
+        "token": "app.state",
+        "text": "app.state.llm = OllamaChat("
+      },
+      {
+        "file": "app/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "model=settings.chat_model,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "host=settings.ollama_host,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 43,
+        "token": "settings",
+        "text": "temperature=settings.temperature,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 45,
+        "token": "app.state",
+        "text": "app.state.retriever = None"
+      },
+      {
+        "file": "app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "documentos = cargar_documentos(settings.data_dir)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "provider = OllamaEmbeddings(model=settings.embedding_model, host=settings.ollama_host)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 52,
+        "token": "app.state",
+        "text": "app.state.retriever = CosineRetriever.desde_documentos("
+      },
+      {
+        "file": "app/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "cache_dir=settings.cache_dir,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "model_name=settings.embedding_model,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "threshold=settings.similarity_threshold,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 77,
+        "token": "get_settings",
+        "text": "_settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 81,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 83,
+        "token": "settings",
+        "text": "allow_origins=_settings.cors_origins,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 89,
+        "token": "include_router",
+        "text": "app.include_router(chat_router)"
+      },
+      {
+        "file": "app/routes/chat.py",
+        "line": 37,
+        "token": "app.state",
+        "text": "estado = request.app.state"
+      },
+      {
+        "file": "app/routes/chat.py",
+        "line": 55,
+        "token": "settings",
+        "text": "resultados = retriever.search(pregunta, top_k=estado.settings.top_k)"
+      },
+      {
+        "file": "app/routes/chat.py",
+        "line": 106,
+        "token": "app.state",
+        "text": "estado = request.app.state"
+      },
+      {
+        "file": "app/routes/chat.py",
+        "line": 108,
+        "token": "settings",
+        "text": "settings = estado.settings"
+      },
+      {
+        "file": "app/routes/chat.py",
+        "line": 118,
+        "token": "settings",
+        "text": "chat_model=settings.chat_model,"
+      },
+      {
+        "file": "app/routes/chat.py",
+        "line": 120,
+        "token": "settings",
+        "text": "embedding_model=settings.embedding_model,"
+      },
+      {
+        "file": "app/routes/chat.py",
+        "line": 127,
+        "token": "settings",
+        "text": "m == settings.chat_model or m.startswith(f\"{settings.chat_model}:\") for m in modelos"
+      },
+      {
+        "file": "app/routes/chat.py",
+        "line": 133,
+        "token": "settings",
+        "text": "f\"El modelo '{settings.chat_model}' no está descargado. \""
+      },
+      {
+        "file": "app/routes/chat.py",
+        "line": 134,
+        "token": "settings",
+        "text": "f\"Corré `ollama pull {settings.chat_model}`.\""
+      },
+      {
+        "file": "app/routes/chat.py",
+        "line": 142,
+        "token": "settings",
+        "text": "chat_model=settings.chat_model,"
+      },
+      {
+        "file": "app/routes/chat.py",
+        "line": 144,
+        "token": "settings",
+        "text": "embedding_model=settings.embedding_model,"
+      },
+      {
+        "file": "tests/test_chat_api.py",
+        "line": 85,
+        "token": "app.state",
+        "text": "app.state.settings = Settings()"
+      },
+      {
+        "file": "tests/test_chat_api.py",
+        "line": 86,
+        "token": "app.state",
+        "text": "app.state.sessions = SessionStore(max_turns=10, ttl_seconds=3600)"
+      },
+      {
+        "file": "tests/test_chat_api.py",
+        "line": 87,
+        "token": "app.state",
+        "text": "app.state.llm = llm or FakeLLM()"
+      },
+      {
+        "file": "tests/test_chat_api.py",
+        "line": 88,
+        "token": "app.state",
+        "text": "app.state.retriever = retriever"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 37
+}

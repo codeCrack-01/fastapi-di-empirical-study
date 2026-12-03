@@ -1,0 +1,168 @@
+{
+  "full_name": "demonewgenij-maker/realtime-team-chat",
+  "commit_sha": "572da31953fd9088925f96e5b8335eee906d4511",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 11,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 11,
+  "coverage": {
+    "files_total": 20,
+    "files_production": 14,
+    "files_test": 6,
+    "pct_production": 0.7
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 20,
+    "py_loc": 791,
+    "import_table": {
+      "__future__": 17,
+      "fastapi": 10,
+      "sqlite3": 5,
+      "os": 4,
+      "dataclasses": 2,
+      "pytest": 2,
+      "contextlib": 1,
+      "pathlib": 1,
+      "typing": 1,
+      "asyncio": 1,
+      "collections": 1,
+      "pydantic": 1,
+      "hashlib": 1,
+      "hmac": 1,
+      "datetime": 1,
+      "jwt": 1,
+      "server": 1,
+      "starlette": 1
+    },
+    "hits": [
+      {
+        "file": "server/app.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "server/app.py",
+        "line": 29,
+        "token": "app.state",
+        "text": "app.state.hub = ConnectionManager()"
+      },
+      {
+        "file": "server/app.py",
+        "line": 31,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "server/app.py",
+        "line": 32,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "server/app.py",
+        "line": 34,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins or [\"*\"],"
+      },
+      {
+        "file": "server/app.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "server/app.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(channels.router)"
+      },
+      {
+        "file": "server/app.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "app.include_router(messages.router)"
+      },
+      {
+        "file": "server/app.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(ws.router)"
+      },
+      {
+        "file": "server/config.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "server/config.py",
+        "line": 20,
+        "token": "settings",
+        "text": "\"\"\"Build settings from the current environment (not cached -> test-friendly).\"\"\""
+      },
+      {
+        "file": "server/db.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "server/db.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "conn = sqlite3.connect(get_settings().database_path, check_same_thread=False)"
+      },
+      {
+        "file": "server/hub.py",
+        "line": 3,
+        "token": "app.state",
+        "text": "A singleton ConnectionManager held on ``app.state`` tracks live WebSocket"
+      },
+      {
+        "file": "server/security.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "server/security.py",
+        "line": 42,
+        "token": "get_settings",
+        "text": "s = get_settings()"
+      },
+      {
+        "file": "server/security.py",
+        "line": 57,
+        "token": "get_settings",
+        "text": "token, get_settings().secret_key, algorithms=[_ALGO]"
+      },
+      {
+        "file": "server/routers/messages.py",
+        "line": 83,
+        "token": "app.state",
+        "text": "await request.app.state.hub.broadcast(channel_id, out.model_dump())"
+      },
+      {
+        "file": "server/routers/ws.py",
+        "line": 28,
+        "token": "app.state",
+        "text": "hub = ws.app.state.hub"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "``config.get_settings()`` reads env fresh each call, so every test gets a"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 20
+}

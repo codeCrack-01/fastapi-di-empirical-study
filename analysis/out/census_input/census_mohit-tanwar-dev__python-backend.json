@@ -1,0 +1,150 @@
+{
+  "full_name": "mohit-tanwar-dev/python-backend",
+  "commit_sha": "80fbbb6d89e273ac938f893aacf674fd9fda0cd0",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 12,
+    "files_production": 10,
+    "files_test": 2,
+    "pct_production": 0.8333
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 12,
+    "py_loc": 238,
+    "import_table": {
+      "app": 9,
+      "__future__": 6,
+      "fastapi": 4,
+      "collections": 1,
+      "contextlib": 1,
+      "time": 1,
+      "typing": 1,
+      "functools": 1,
+      "pydantic": 1,
+      "pydantic_settings": 1,
+      "logging": 1,
+      "sys": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 30,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "debug=settings.debug,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.api_v1_prefix)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(api_router, include_in_schema=False, prefix=\"\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "\"service\": settings.app_name,"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "api_router.include_router(health.router, tags=[\"health\"])"
+      },
+      {
+        "file": "app/api/v1/endpoints/health.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/api/v1/endpoints/health.py",
+        "line": 40,
+        "token": "settings",
+        "text": "\"app\": settings.app_name,"
+      },
+      {
+        "file": "app/api/v1/endpoints/health.py",
+        "line": 42,
+        "token": "settings",
+        "text": "\"env\": settings.app_env,"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application configuration via pydantic-settings."
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "All settings are loaded from environment variables (or a local .env file)."
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 51,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 13,
+        "token": "settings",
+        "text": "level = getattr(logging, settings.log_level.upper(), logging.INFO)"
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 30,
+        "token": "settings",
+        "text": "logging.WARNING if not settings.debug else logging.INFO"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 18
+}

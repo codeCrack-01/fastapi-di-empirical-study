@@ -1,0 +1,312 @@
+{
+  "full_name": "godnix7/SIH-Internal",
+  "commit_sha": "ee83a390fee861e55e367e613fb41d5290dd75a5",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 119,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 119,
+  "coverage": {
+    "files_total": 89,
+    "files_production": 85,
+    "files_test": 4,
+    "pct_production": 0.9551
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 89,
+    "py_loc": 7437,
+    "import_table": {
+      "app": 198,
+      "sqlalchemy": 133,
+      "typing": 49,
+      "uuid": 40,
+      "datetime": 35,
+      "fastapi": 24,
+      "alembic": 21,
+      "logging": 19,
+      "geoalchemy2": 15,
+      "json": 11,
+      "pydantic": 11,
+      "httpx": 9,
+      "os": 7,
+      "base64": 6,
+      "asyncio": 5,
+      "hashlib": 5,
+      "sys": 4,
+      "cryptography": 4,
+      "jwt": 4,
+      "redis": 3,
+      "passlib": 2,
+      "bcrypt": 2,
+      "socketio": 2,
+      "xml": 2,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "subprocess": 1,
+      "starlette": 1,
+      "time": 1,
+      "pytest": 1,
+      "random": 1,
+      "secrets": 1,
+      "re": 1,
+      "math": 1,
+      "shapely": 1,
+      "twilio": 1,
+      "apscheduler": 1,
+      "abc": 1,
+      "csv": 1,
+      "io": 1,
+      "dateutil": 1,
+      "argparse": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 23,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", str(settings.async_database_url))"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 66,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 70,
+        "token": "settings",
+        "text": "if settings.SECRET_KEY == \"CHANGE_ME_IN_PRODUCTION_extremely_secret_key_for_jwt\":"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "if \"postgresql\" in settings.async_database_url:"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 11,
+        "token": "settings",
+        "text": "settings.async_database_url,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 64,
+        "token": "request.state",
+        "text": "request.state.correlation_id = correlation_id"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 82,
+        "token": "settings",
+        "text": "title=settings.PROJECT_NAME,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 83,
+        "token": "settings",
+        "text": "version=settings.VERSION,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 84,
+        "token": "settings",
+        "text": "openapi_url=f\"{settings.API_V1_STR}/openapi.json\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 88,
+        "token": "add_middleware",
+        "text": "app.add_middleware(StructuredLoggingMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 90,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 100,
+        "token": "include_router",
+        "text": "api_router.include_router(system_router, prefix=\"/system\", tags=[\"system\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 101,
+        "token": "include_router",
+        "text": "api_router.include_router(blockchain.router, prefix=\"/blockchain\", tags=[\"blockchain\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 103,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 105,
+        "token": "include_router",
+        "text": "app.include_router(auth_router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 106,
+        "token": "include_router",
+        "text": "app.include_router(trips_router, prefix=f\"{settings.API_V1_STR}/trips\", tags=[\"trips\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 107,
+        "token": "include_router",
+        "text": "app.include_router(zones_router, prefix=f\"{settings.API_V1_STR}/zones\", tags=[\"zones\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 108,
+        "token": "include_router",
+        "text": "app.include_router(locations_router, prefix=f\"{settings.API_V1_STR}/locations\", tags=[\"locations\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 109,
+        "token": "include_router",
+        "text": "app.include_router(identity_router, prefix=f\"{settings.API_V1_STR}/identity\", tags=[\"identity\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 110,
+        "token": "include_router",
+        "text": "app.include_router(users_router, prefix=f\"{settings.API_V1_STR}/users\", tags=[\"users\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 111,
+        "token": "include_router",
+        "text": "app.include_router(sos_router, prefix=f\"{settings.API_V1_STR}/sos\", tags=[\"sos\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 112,
+        "token": "include_router",
+        "text": "app.include_router(incidents_router, prefix=f\"{settings.API_V1_STR}/incidents\", tags=[\"incidents\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 113,
+        "token": "include_router",
+        "text": "app.include_router(facilities_router, prefix=f\"{settings.API_V1_STR}/facilities\", tags=[\"facilities\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 114,
+        "token": "include_router",
+        "text": "app.include_router(risk_router, prefix=f\"{settings.API_V1_STR}/risk\", tags=[\"risk\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 115,
+        "token": "include_router",
+        "text": "app.include_router(analytics_router, prefix=f\"{settings.API_V1_STR}/analytics\", tags=[\"analytics\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 116,
+        "token": "include_router",
+        "text": "app.include_router(voice_router, prefix=f\"{settings.API_V1_STR}/voice\", tags=[\"voice\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 117,
+        "token": "include_router",
+        "text": "app.include_router(faqs_router, prefix=f\"{settings.API_V1_STR}/faqs\", tags=[\"faqs\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 118,
+        "token": "include_router",
+        "text": "app.include_router(healthcare_router, prefix=f\"{settings.API_V1_STR}/healthcare\", tags=[\"healthcare\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 125,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", str(uuid.uuid4()))"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 133,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", str(uuid.uuid4()))"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 151,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", str(uuid.uuid4()))"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 172,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", str(uuid.uuid4()))"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 192,
+        "token": "request.state",
+        "text": "request.state.request_id = request_id"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 196,
+        "token": "request.state",
+        "text": "request.state.correlation_id = correlation_id"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 209,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"version\": settings.VERSION}"
+      },
+      {
+        "file": "backend/app/api/v1/auth.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,270 @@
+{
+  "full_name": "imbus/testbench-ai-service",
+  "commit_sha": "f41d1babd60d1218f23764eb279892433258f36f",
+  "catalog_baseline": "C1; C2; C4",
+  "aggregate": {
+    "depends_total": 20,
+    "security_total": 2,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 20,
+  "coverage": {
+    "files_total": 117,
+    "files_production": 54,
+    "files_test": 63,
+    "pct_production": 0.4615
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 117,
+    "py_loc": 16785,
+    "import_table": {
+      "testbench_ai_service": 339,
+      "unittest": 35,
+      "pytest": 34,
+      "fastapi": 26,
+      "pathlib": 24,
+      "requests": 22,
+      "testbench_cli_reporter": 20,
+      "typing": 15,
+      "pydantic": 15,
+      "testbench2robotframework": 15,
+      "tests": 10,
+      "json": 9,
+      "enum": 8,
+      "tempfile": 8,
+      "re": 6,
+      "zipfile": 6,
+      "dataclasses": 6,
+      "openai": 6,
+      "time": 5,
+      "asyncio": 5,
+      "datetime": 5,
+      "os": 5,
+      "__future__": 4,
+      "sys": 4,
+      "jwt": 4,
+      "dotenv": 4,
+      "logging": 4,
+      "starlette": 4,
+      "abc": 4,
+      "types": 4,
+      "argparse": 3,
+      "collections": 3,
+      "importlib": 3,
+      "yaml": 3,
+      "html": 3,
+      "jinja2": 3,
+      "zoneinfo": 3,
+      "textwrap": 3,
+      "shutil": 2,
+      "contextlib": 2,
+      "functools": 2,
+      "anthropic": 2,
+      "httpx": 2,
+      "azure.core": 2,
+      "azure.identity": 2,
+      "io": 2,
+      "platform": 1,
+      "subprocess": 1,
+      "PyInstaller": 1,
+      "math": 1,
+      "ssl": 1,
+      "uvicorn": 1,
+      "inspect": 1,
+      "urllib": 1,
+      "urllib3": 1,
+      "jsonschema": 1,
+      "pydantic_core": 1,
+      "parameter": 1,
+      "the": 1,
+      "tomli_w": 1,
+      "tomllib": 1,
+      "tomli": 1,
+      "socket": 1,
+      "struct": 1,
+      "threading": 1,
+      "builtins": 1
+    },
+    "hits": [
+      {
+        "file": "testbench_ai_service/auth.py",
+        "line": 151,
+        "token": "app.state",
+        "text": "config: AppConfig = request.app.state.config"
+      },
+      {
+        "file": "testbench_ai_service/dependencies.py",
+        "line": 10,
+        "token": "app.state",
+        "text": "config: AppConfig = request.app.state.config"
+      },
+      {
+        "file": "testbench_ai_service/dependencies.py",
+        "line": 26,
+        "token": "app.state",
+        "text": "factory: LLMFactory = request.app.state.llm_factory"
+      },
+      {
+        "file": "testbench_ai_service/main.py",
+        "line": 25,
+        "token": "app.state",
+        "text": "app.state.llm_factory = LLMFactory()"
+      },
+      {
+        "file": "testbench_ai_service/main.py",
+        "line": 26,
+        "token": "app.state",
+        "text": "app.state.llm_factory.init_clients([app.state.config.llm_config])"
+      },
+      {
+        "file": "testbench_ai_service/main.py",
+        "line": 35,
+        "token": "app.state",
+        "text": "await app.state.llm_factory.close_clients()"
+      },
+      {
+        "file": "testbench_ai_service/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "testbench_ai_service/main.py",
+        "line": 43,
+        "token": "app.state",
+        "text": "agent_routers = get_agent_routers(app.state.config)"
+      },
+      {
+        "file": "testbench_ai_service/main.py",
+        "line": 45,
+        "token": "include_router",
+        "text": "app.include_router(agent_router)"
+      },
+      {
+        "file": "testbench_ai_service/main.py",
+        "line": 57,
+        "token": "add_middleware",
+        "text": "app.add_middleware(LoggingMiddleware)"
+      },
+      {
+        "file": "testbench_ai_service/main.py",
+        "line": 58,
+        "token": "app.state",
+        "text": "OutboundRequestLoggingMiddleware.install(app.state.config.tb_server_url)"
+      },
+      {
+        "file": "testbench_ai_service/main.py",
+        "line": 78,
+        "token": "app.state",
+        "text": "app.state.config = config"
+      },
+      {
+        "file": "tests/integration/test_defect_explainer.py",
+        "line": 111,
+        "token": "app.state",
+        "text": "app.state.config = AppConfig("
+      },
+      {
+        "file": "tests/integration/test_test_case_set_describer.py",
+        "line": 110,
+        "token": "app.state",
+        "text": "app.state.config = AppConfig("
+      },
+      {
+        "file": "tests/integration/test_test_case_set_reviewer.py",
+        "line": 111,
+        "token": "app.state",
+        "text": "app.state.config = AppConfig("
+      },
+      {
+        "file": "tests/unit/test_auth.py",
+        "line": 25,
+        "token": "app.state",
+        "text": "mock_request.app.state.config = config"
+      },
+      {
+        "file": "tests/unit/test_dependencies.py",
+        "line": 20,
+        "token": "app.state",
+        "text": "request.app.state.config = mock_config"
+      },
+      {
+        "file": "tests/unit/test_dependencies.py",
+        "line": 31,
+        "token": "app.state",
+        "text": "request.app.state.llm_factory = mock_factory"
+      },
+      {
+        "file": "tests/unit/test_main.py",
+        "line": 65,
+        "token": "app.state",
+        "text": "assert app.state.config is config"
+      },
+      {
+        "file": "tests/unit/test_main.py",
+        "line": 71,
+        "token": "app.state",
+        "text": "app.state.config.llm_config = MagicMock()"
+      },
+      {
+        "file": "tests/unit/test_main.py",
+        "line": 78,
+        "token": "app.state",
+        "text": "assert app.state.llm_factory is mock_factory"
+      },
+      {
+        "file": "tests/unit/test_main.py",
+        "line": 85,
+        "token": "app.state",
+        "text": "app.state.llm_factory.close_clients = AsyncMock()"
+      },
+      {
+        "file": "tests/unit/test_main.py",
+        "line": 89,
+        "token": "app.state",
+        "text": "app.state.llm_factory.close_clients.assert_awaited_once()"
+      },
+      {
+        "file": "tests/unit/test_main.py",
+        "line": 98,
+        "token": "include_router",
+        "text": "app.include_router.assert_called()"
+      },
+      {
+        "file": "tests/unit/test_main.py",
+        "line": 107,
+        "token": "include_router",
+        "text": "assert app.include_router.call_count >= 2"
+      },
+      {
+        "file": "tests/unit/test_main.py",
+        "line": 114,
+        "token": "app.state",
+        "text": "app.state.config.llm_config = MagicMock()"
+      },
+      {
+        "file": "tests/unit/test_middlewares.py",
+        "line": 11,
+        "token": "add_middleware",
+        "text": "app.add_middleware(LoggingMiddleware)"
+      },
+      {
+        "file": "tests/unit/test_middlewares.py",
+        "line": 38,
+        "token": "add_middleware",
+        "text": "app.add_middleware(LoggingMiddleware)"
+      },
+      {
+        "file": "tests/unit/test_transport.py",
+        "line": 183,
+        "token": "settings",
+        "text": "# environment or in the Windows internet settings."
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 29
+}

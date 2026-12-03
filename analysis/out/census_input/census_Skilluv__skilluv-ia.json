@@ -1,0 +1,316 @@
+{
+  "full_name": "Skilluv/skilluv-ia",
+  "commit_sha": "a85162fddd498d786dc11ef6f0b0f924ebf7bb6a",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 97,
+    "files_production": 61,
+    "files_test": 36,
+    "pct_production": 0.6289
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 97,
+    "py_loc": 12741,
+    "import_table": {
+      "src": 303,
+      "__future__": 32,
+      "pytest": 27,
+      "typing": 16,
+      "grpc": 16,
+      "json": 13,
+      "unittest": 13,
+      "datetime": 11,
+      "pydantic": 10,
+      "time": 8,
+      "os": 7,
+      "redis": 5,
+      "asyncio": 4,
+      "httpx": 4,
+      "minio": 4,
+      "fastapi": 3,
+      "pathlib": 3,
+      "io": 3,
+      "tempfile": 3,
+      "google.protobuf": 3,
+      "arq": 2,
+      "prometheus_client": 2,
+      "collections": 2,
+      "grpc_health": 2,
+      "grpc_reflection": 2,
+      "anthropic": 2,
+      "jsonschema": 2,
+      "hashlib": 2,
+      "functools": 2,
+      "numpy": 2,
+      "sentence_transformers": 2,
+      "pytest_asyncio": 2,
+      "pydantic_settings": 1,
+      "uvicorn": 1,
+      "starlette": 1,
+      "dataclasses": 1,
+      "enum": 1,
+      "PIL": 1,
+      "re": 1,
+      "importlib": 1,
+      "tree_sitter": 1,
+      "ffmpeg": 1,
+      "logging": 1,
+      "sys": 1,
+      "structlog": 1,
+      "fakeredis": 1
+    },
+    "hits": [
+      {
+        "file": "src/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "src/config.py",
+        "line": 92,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "src/main.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from src.config import settings"
+      },
+      {
+        "file": "src/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "port=settings.api_port,"
+      },
+      {
+        "file": "src/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "log_level=settings.log_level.lower(),"
+      },
+      {
+        "file": "src/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "from src.workers.settings import get_redis_settings"
+      },
+      {
+        "file": "src/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "\"redis_settings\": get_redis_settings(),"
+      },
+      {
+        "file": "src/main.py",
+        "line": 62,
+        "token": "settings",
+        "text": "\"max_jobs\": settings.arq_max_jobs,"
+      },
+      {
+        "file": "src/main.py",
+        "line": 63,
+        "token": "settings",
+        "text": "\"job_timeout\": settings.arq_job_timeout,"
+      },
+      {
+        "file": "src/main.py",
+        "line": 73,
+        "token": "settings",
+        "text": "environment=settings.environment,"
+      },
+      {
+        "file": "src/main.py",
+        "line": 74,
+        "token": "settings",
+        "text": "api_port=settings.api_port,"
+      },
+      {
+        "file": "src/main.py",
+        "line": 75,
+        "token": "settings",
+        "text": "grpc_port=settings.grpc_port,"
+      },
+      {
+        "file": "src/api/health.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from src.config import settings"
+      },
+      {
+        "file": "src/api/health.py",
+        "line": 19,
+        "token": "settings",
+        "text": "redis = Redis.from_url(settings.redis_url, decode_responses=True)"
+      },
+      {
+        "file": "src/api/health.py",
+        "line": 54,
+        "token": "settings",
+        "text": "\"environment\": settings.environment,"
+      },
+      {
+        "file": "src/api/router.py",
+        "line": 15,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "src/grpc_server/plagiarism_servicer.py",
+        "line": 60,
+        "token": "settings",
+        "text": "# sinon le flagged du service (basé sur settings.plagiarism_threshold)."
+      },
+      {
+        "file": "src/grpc_server/server.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from src.config import settings"
+      },
+      {
+        "file": "src/grpc_server/server.py",
+        "line": 76,
+        "token": "settings",
+        "text": "if settings.environment == \"development\":"
+      },
+      {
+        "file": "src/grpc_server/server.py",
+        "line": 108,
+        "token": "settings",
+        "text": "listen_addr = f\"0.0.0.0:{settings.grpc_port}\""
+      },
+      {
+        "file": "src/grpc_server/server.py",
+        "line": 111,
+        "token": "settings",
+        "text": "logger.info(\"grpc_server_started\", port=settings.grpc_port)"
+      },
+      {
+        "file": "src/llm/claude_provider.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from src.config import settings"
+      },
+      {
+        "file": "src/llm/claude_provider.py",
+        "line": 39,
+        "token": "settings",
+        "text": "self._client = anthropic.AsyncAnthropic(api_key=settings.anthropic_api_key)"
+      },
+      {
+        "file": "src/llm/factory.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from src.config import settings"
+      },
+      {
+        "file": "src/llm/factory.py",
+        "line": 32,
+        "token": "settings",
+        "text": "if settings.mock_llm:"
+      },
+      {
+        "file": "src/llm/factory.py",
+        "line": 41,
+        "token": "settings",
+        "text": "_provider = _create_provider(settings.llm_provider)"
+      },
+      {
+        "file": "src/llm/factory.py",
+        "line": 45,
+        "token": "settings",
+        "text": "source_env=settings.llm_provider,"
+      },
+      {
+        "file": "src/llm/ollama_provider.py",
+        "line": 26,
+        "token": "settings",
+        "text": "from src.config import settings"
+      },
+      {
+        "file": "src/llm/ollama_provider.py",
+        "line": 45,
+        "token": "settings",
+        "text": "self._endpoint = getattr(settings, \"ollama_endpoint\", _DEFAULT_ENDPOINT).rstrip(\"/\")"
+      },
+      {
+        "file": "src/llm/ollama_provider.py",
+        "line": 48,
+        "token": "settings",
+        "text": "settings, \"ollama_model_premium\", \"qwen2.5-coder:14b-instruct-q4_K_M\""
+      },
+      {
+        "file": "src/llm/ollama_provider.py",
+        "line": 51,
+        "token": "settings",
+        "text": "settings, \"ollama_model_standard\", \"qwen2.5-coder:7b-instruct-q4_K_M\""
+      },
+      {
+        "file": "src/llm/ollama_provider.py",
+        "line": 54,
+        "token": "settings",
+        "text": "settings, \"ollama_model_fast\", \"qwen2.5-coder:7b-instruct-q4_K_M\""
+      },
+      {
+        "file": "src/llm/ollama_provider.py",
+        "line": 58,
+        "token": "settings",
+        "text": "self._max_retries = getattr(settings, \"ollama_max_retries\", _DEFAULT_MAX_RETRIES)"
+      },
+      {
+        "file": "src/services/plagiarism_detector.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from src.config import settings"
+      },
+      {
+        "file": "src/services/plagiarism_detector.py",
+        "line": 44,
+        "token": "settings",
+        "text": "flagged = highest_score >= settings.plagiarism_threshold"
+      },
+      {
+        "file": "src/services/plagiarism_detector.py",
+        "line": 79,
+        "token": "settings",
+        "text": "settings.plagiarism_ast_weight * ast_sim"
+      },
+      {
+        "file": "src/services/plagiarism_detector.py",
+        "line": 80,
+        "token": "settings",
+        "text": "+ settings.plagiarism_embedding_weight * emb_sim"
+      },
+      {
+        "file": "src/services/plagiarism_detector.py",
+        "line": 89,
+        "token": "settings",
+        "text": "is_plagiarism=combined >= settings.plagiarism_threshold,"
+      },
+      {
+        "file": "src/services/recommender.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from src.config import settings"
+      },
+      {
+        "file": "src/services/recommender.py",
+        "line": 34,
+        "token": "settings",
+        "text": "_client = anthropic.AsyncAnthropic(api_key=settings.anthropic_api_key)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

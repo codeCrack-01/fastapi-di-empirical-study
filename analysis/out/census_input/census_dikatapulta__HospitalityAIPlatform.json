@@ -1,0 +1,324 @@
+{
+  "full_name": "dikatapulta/HospitalityAIPlatform",
+  "commit_sha": "6bf3c3d9956da88847d60b006c395a6ab33000d5",
+  "catalog_baseline": "C1; C2; C3",
+  "aggregate": {
+    "depends_total": 7,
+    "security_total": 2,
+    "annotated_depends_total": 10,
+    "yield_dep_total": 0
+  },
+  "depends_total": 7,
+  "coverage": {
+    "files_total": 234,
+    "files_production": 139,
+    "files_test": 95,
+    "pct_production": 0.594
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 234,
+    "py_loc": 38562,
+    "import_table": {
+      "hospitality": 964,
+      "__future__": 206,
+      "sqlalchemy": 130,
+      "uuid": 112,
+      "pytest": 72,
+      "typing": 67,
+      "datetime": 49,
+      "fastapi": 45,
+      "collections": 30,
+      "tests": 30,
+      "httpx": 30,
+      "alembic": 26,
+      "pydantic": 22,
+      "asyncio": 18,
+      "structlog": 15,
+      "dataclasses": 13,
+      "starlette": 12,
+      "enum": 11,
+      "re": 11,
+      "json": 10,
+      "pathlib": 10,
+      "prometheus_client": 8,
+      "sys": 7,
+      "decimal": 7,
+      "hashlib": 7,
+      "sentry_sdk": 7,
+      "time": 6,
+      "secrets": 6,
+      "argparse": 6,
+      "functools": 5,
+      "contextlib": 5,
+      "zoneinfo": 5,
+      "types": 4,
+      "urllib": 4,
+      "asyncpg": 4,
+      "html": 3,
+      "redis": 3,
+      "math": 3,
+      "anthropic": 2,
+      "argon2": 2,
+      "pydantic_settings": 2,
+      "logging": 2,
+      "os": 2,
+      "tomllib": 2,
+      "random": 1,
+      "bcrypt": 1,
+      "ipaddress": 1,
+      "contextvars": 1,
+      "segno": 1,
+      "jinja2": 1,
+      "getpass": 1,
+      "pkgutil": 1,
+      "subprocess": 1,
+      "_pytest": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "from hospitality.shared.config import get_settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 38,
+        "token": "get_settings",
+        "text": "return configured if configured else get_settings().postgres_dsn_async"
+      },
+      {
+        "file": "src/hospitality/app.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "from hospitality.shared.config import get_settings"
+      },
+      {
+        "file": "src/hospitality/app.py",
+        "line": 36,
+        "token": "get_settings",
+        "text": "configure_logging(get_settings().log_level)"
+      },
+      {
+        "file": "src/hospitality/app.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "init_sentry(get_settings())"
+      },
+      {
+        "file": "src/hospitality/app.py",
+        "line": 52,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/hospitality/app.py",
+        "line": 58,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CorrelationIdMiddleware)"
+      },
+      {
+        "file": "src/hospitality/app.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "src/hospitality/app.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(metrics_router)"
+      },
+      {
+        "file": "src/hospitality/app.py",
+        "line": 70,
+        "token": "include_router",
+        "text": "app.include_router(legal_router)"
+      },
+      {
+        "file": "src/hospitality/app.py",
+        "line": 71,
+        "token": "include_router",
+        "text": "app.include_router(requests_router)"
+      },
+      {
+        "file": "src/hospitality/app.py",
+        "line": 74,
+        "token": "include_router",
+        "text": "app.include_router(telegram_router)"
+      },
+      {
+        "file": "src/hospitality/app.py",
+        "line": 78,
+        "token": "include_router",
+        "text": "app.include_router(web_router)"
+      },
+      {
+        "file": "src/hospitality/app.py",
+        "line": 81,
+        "token": "include_router",
+        "text": "app.include_router(web_bind_router)"
+      },
+      {
+        "file": "src/hospitality/app.py",
+        "line": 85,
+        "token": "include_router",
+        "text": "app.include_router(staff_portal_router)"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "Подписчики регистрируются здесь явно — это аналог include_router в app.py:"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 54,
+        "token": "get_settings",
+        "text": "from hospitality.shared.config import get_settings"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 81,
+        "token": "include_router",
+        "text": "публикующий событие, о подписчиках не знает (P-6). Аналог `include_router`."
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 90,
+        "token": "get_settings",
+        "text": "default_staff_chat_id=get_settings().telegram_staff_chat_id,"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 102,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 103,
+        "token": "settings",
+        "text": "if not alerting_configured(settings):  # fail-fast на полузаполненной паре — внутри"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 112,
+        "token": "get_settings",
+        "text": "await send_alert(get_settings(), text)"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 126,
+        "token": "get_settings",
+        "text": "sender = build_telegram_sender(get_settings())"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 133,
+        "token": "get_settings",
+        "text": "last_cleanup_at = utc_now() - timedelta(seconds=get_settings().worker_cleanup_interval_seconds)"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 135,
+        "token": "get_settings",
+        "text": "seconds=get_settings().worker_reminder_interval_seconds"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 138,
+        "token": "get_settings",
+        "text": "seconds=get_settings().worker_retention_interval_seconds"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 141,
+        "token": "get_settings",
+        "text": "seconds=get_settings().worker_dead_letter_alert_interval_seconds"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 147,
+        "token": "get_settings",
+        "text": "seconds=get_settings().worker_heartbeat_interval_seconds"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 162,
+        "token": "get_settings",
+        "text": "heartbeat_interval = get_settings().worker_heartbeat_interval_seconds"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 174,
+        "token": "get_settings",
+        "text": "cleanup_interval = get_settings().worker_cleanup_interval_seconds"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 186,
+        "token": "get_settings",
+        "text": "alert_interval = get_settings().worker_dead_letter_alert_interval_seconds"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 200,
+        "token": "get_settings",
+        "text": "reminder_interval = get_settings().worker_reminder_interval_seconds"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 205,
+        "token": "get_settings",
+        "text": "default_staff_chat_id=get_settings().telegram_staff_chat_id,"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 215,
+        "token": "get_settings",
+        "text": "retention_interval = get_settings().worker_retention_interval_seconds"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 228,
+        "token": "get_settings",
+        "text": "await asyncio.sleep(get_settings().worker_poll_interval_seconds)"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 232,
+        "token": "get_settings",
+        "text": "configure_logging(get_settings().log_level)"
+      },
+      {
+        "file": "src/hospitality/worker.py",
+        "line": 235,
+        "token": "get_settings",
+        "text": "init_sentry(get_settings())"
+      },
+      {
+        "file": "src/hospitality/ai/evals/bakeoff.py",
+        "line": 35,
+        "token": "get_settings",
+        "text": "from hospitality.shared.config import get_settings"
+      },
+      {
+        "file": "src/hospitality/ai/evals/bakeoff.py",
+        "line": 185,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/hospitality/ai/evals/bakeoff.py",
+        "line": 186,
+        "token": "settings",
+        "text": "if not settings.anthropic_api_key:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

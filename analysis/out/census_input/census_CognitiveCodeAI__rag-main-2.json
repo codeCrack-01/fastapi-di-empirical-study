@@ -1,0 +1,348 @@
+{
+  "full_name": "CognitiveCodeAI/rag-main-2",
+  "commit_sha": "d032c103455a76153523523b063c658a8f78d973",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 45,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 45,
+  "coverage": {
+    "files_total": 231,
+    "files_production": 158,
+    "files_test": 73,
+    "pct_production": 0.684
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 231,
+    "py_loc": 47016,
+    "import_table": {
+      "app": 426,
+      "typing": 115,
+      "logging": 69,
+      "sqlalchemy": 61,
+      "pathlib": 57,
+      "os": 41,
+      "sys": 41,
+      "dataclasses": 40,
+      "json": 36,
+      "re": 33,
+      "datetime": 31,
+      "dotenv": 27,
+      "pytest": 27,
+      "fastapi": 26,
+      "time": 23,
+      "pymilvus": 23,
+      "hashlib": 18,
+      "unittest": 18,
+      "uuid": 15,
+      "alembic": 14,
+      "__future__": 14,
+      "pydantic": 12,
+      "minio": 11,
+      "traceback": 11,
+      "argparse": 10,
+      "urllib": 10,
+      "io": 8,
+      "main": 8,
+      "openai": 7,
+      "fitz": 7,
+      "requests": 7,
+      "tests": 7,
+      "httpx": 6,
+      "subprocess": 5,
+      "tiktoken": 5,
+      "reportlab": 5,
+      "types": 5,
+      "enum": 4,
+      "base64": 4,
+      "inspect": 4,
+      "celery": 3,
+      "docling": 3,
+      "concurrent": 3,
+      "collections": 3,
+      "docx": 3,
+      "mimetypes": 3,
+      "contextlib": 2,
+      "redis": 2,
+      "threading": 2,
+      "jwt": 2,
+      "math": 2,
+      "unicodedata": 2,
+      "urllib3": 2,
+      "pandas": 2,
+      "markdown": 2,
+      "cryptography": 2,
+      "psycopg2": 2,
+      "jsonschema": 2,
+      "signal": 1,
+      "socket": 1,
+      "uvicorn": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "different": 1,
+      "tempfile": 1,
+      "contextvars": 1,
+      "abc": 1,
+      "bs4": 1,
+      "pdfplumber": 1,
+      "the": 1,
+      "verified": 1,
+      "html": 1,
+      "difflib": 1,
+      "starlette": 1,
+      "numpy": 1,
+      "neo4j": 1,
+      "opensearchpy": 1,
+      "npr_contracts": 1
+    },
+    "hits": [
+      {
+        "file": "backend/main.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from app.routes import settings as settings_routes"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "settings.app_name,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "settings.app_version,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "settings.vendor_name,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "settings.vendor_website.replace(\"https://\", \"\"),"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "logger.info(\"CORS origins: %s\", settings.cors_origins)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "settings.log_configuration_summary()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "# Check for missing required settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "missing = settings.validate_required_for_embeddings()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "logger.warning(\"Missing required settings: %s\", \", \".join(missing))"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "if settings.is_production:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "problems = settings.validate_production_security()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 67,
+        "token": "settings",
+        "text": "logger.info(\"Shutting down %s\", settings.app_name)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 71,
+        "token": "settings",
+        "text": "title=f\"{settings.app_name} — {settings.vendor_name}\","
+      },
+      {
+        "file": "backend/main.py",
+        "line": 73,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 78,
+        "token": "settings",
+        "text": "# (audit L-1). Origins remain restricted via settings.cors_origins."
+      },
+      {
+        "file": "backend/main.py",
+        "line": 79,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 81,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 105,
+        "token": "include_router",
+        "text": "app.include_router(ingest.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 106,
+        "token": "include_router",
+        "text": "app.include_router(embed.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 107,
+        "token": "include_router",
+        "text": "app.include_router(retrieve.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 108,
+        "token": "include_router",
+        "text": "app.include_router(qa.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 109,
+        "token": "include_router",
+        "text": "app.include_router(documents.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 110,
+        "token": "include_router",
+        "text": "app.include_router(prompts.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 111,
+        "token": "include_router",
+        "text": "app.include_router(acl.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 112,
+        "token": "include_router",
+        "text": "app.include_router(settings_routes.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 119,
+        "token": "settings",
+        "text": "\"name\": settings.app_name,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 120,
+        "token": "settings",
+        "text": "\"version\": settings.app_version,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 131,
+        "token": "settings",
+        "text": "\"app\": settings.app_name,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 132,
+        "token": "settings",
+        "text": "\"version\": settings.app_version,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 133,
+        "token": "settings",
+        "text": "\"vendor\": settings.vendor_name,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 134,
+        "token": "settings",
+        "text": "\"website\": settings.vendor_website,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 135,
+        "token": "settings",
+        "text": "\"developer\": settings.vendor_developer,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 151,
+        "token": "settings",
+        "text": "missing = settings.validate_required_for_embeddings()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 153,
+        "token": "settings",
+        "text": "warnings.append(f\"Missing required settings: {', '.join(missing)}\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 188,
+        "token": "settings",
+        "text": "connections.connect(alias, host=settings.milvus_host, port=settings.milvus_port, timeout=5)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 200,
+        "token": "settings",
+        "text": "settings.minio_endpoint,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 201,
+        "token": "settings",
+        "text": "access_key=settings.minio_access_key,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

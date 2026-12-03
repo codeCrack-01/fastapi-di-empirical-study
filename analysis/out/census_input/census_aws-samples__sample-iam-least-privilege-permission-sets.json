@@ -1,0 +1,308 @@
+{
+  "full_name": "aws-samples/sample-iam-least-privilege-permission-sets",
+  "commit_sha": "f5bb944f2f476512ac8a3591b469ee73b8ad2069",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 8,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 8,
+  "coverage": {
+    "files_total": 80,
+    "files_production": 51,
+    "files_test": 29,
+    "pct_production": 0.6375
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 80,
+    "py_loc": 14367,
+    "import_table": {
+      "lp2ps": 133,
+      "__future__": 78,
+      "json": 35,
+      "boto3": 32,
+      "typing": 27,
+      "botocore": 20,
+      "os": 18,
+      "fastapi": 16,
+      "re": 14,
+      "lp2ps_api": 14,
+      "pytest": 13,
+      "logging": 12,
+      "pydantic": 12,
+      "moto": 11,
+      "datetime": 8,
+      "io": 7,
+      "time": 6,
+      "hashlib": 5,
+      "csv": 4,
+      "pathlib": 4,
+      "dataclasses": 4,
+      "pyarrow": 4,
+      "functools": 3,
+      "decimal": 3,
+      "hcl2": 2,
+      "mangum": 1,
+      "importlib": 1,
+      "urllib": 1,
+      "argparse": 1,
+      "sys": 1,
+      "yaml": 1,
+      "fnmatch": 1,
+      "html": 1,
+      "jinja2": 1,
+      "secrets": 1,
+      "base64": 1,
+      "ast": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "backend/lp2ps_api/app.py",
+        "line": 21,
+        "token": "settings",
+        "text": "from .routers import accounts, assistant, catalog, cleanup, iac, metrics, reports, runs, schedule, settings"
+      },
+      {
+        "file": "backend/lp2ps_api/app.py",
+        "line": 87,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/lp2ps_api/app.py",
+        "line": 90,
+        "token": "settings",
+        "text": "# PUT 포함 — /settings/ai·/schedule 이 PUT 이다(누락 시 브라우저 preflight 차단으로 저장 실패)."
+      },
+      {
+        "file": "backend/lp2ps_api/app.py",
+        "line": 106,
+        "token": "include_router",
+        "text": "app.include_router(runs.router, dependencies=_auth)"
+      },
+      {
+        "file": "backend/lp2ps_api/app.py",
+        "line": 107,
+        "token": "include_router",
+        "text": "app.include_router(schedule.router, dependencies=_auth)"
+      },
+      {
+        "file": "backend/lp2ps_api/app.py",
+        "line": 108,
+        "token": "include_router",
+        "text": "app.include_router(settings.router, dependencies=_auth)"
+      },
+      {
+        "file": "backend/lp2ps_api/app.py",
+        "line": 109,
+        "token": "include_router",
+        "text": "app.include_router(accounts.router, dependencies=_auth)"
+      },
+      {
+        "file": "backend/lp2ps_api/app.py",
+        "line": 110,
+        "token": "include_router",
+        "text": "app.include_router(metrics.router, dependencies=_auth)"
+      },
+      {
+        "file": "backend/lp2ps_api/app.py",
+        "line": 111,
+        "token": "include_router",
+        "text": "app.include_router(catalog.router, dependencies=_auth)"
+      },
+      {
+        "file": "backend/lp2ps_api/app.py",
+        "line": 112,
+        "token": "include_router",
+        "text": "app.include_router(cleanup.router, dependencies=_auth)"
+      },
+      {
+        "file": "backend/lp2ps_api/app.py",
+        "line": 113,
+        "token": "include_router",
+        "text": "app.include_router(reports.router, dependencies=_auth)"
+      },
+      {
+        "file": "backend/lp2ps_api/app.py",
+        "line": 114,
+        "token": "include_router",
+        "text": "app.include_router(assistant.router, dependencies=_auth)"
+      },
+      {
+        "file": "backend/lp2ps_api/app.py",
+        "line": 115,
+        "token": "include_router",
+        "text": "app.include_router(iac.router, dependencies=_auth)"
+      },
+      {
+        "file": "backend/lp2ps_api/customer_config.py",
+        "line": 34,
+        "token": "settings",
+        "text": "- 대시보드의 PS 마이그레이션 지표를 '해당 없음' 으로 표시한다 — GET /settings/deployment"
+      },
+      {
+        "file": "backend/lp2ps_api/deps.py",
+        "line": 37,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/lp2ps_api/repositories.py",
+        "line": 65,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/lp2ps_api/repositories.py",
+        "line": 68,
+        "token": "settings",
+        "text": "self.s = settings"
+      },
+      {
+        "file": "backend/lp2ps_api/repositories.py",
+        "line": 69,
+        "token": "settings",
+        "text": "self._ddb = boto3.resource(\"dynamodb\", region_name=settings.region)"
+      },
+      {
+        "file": "backend/lp2ps_api/repositories.py",
+        "line": 76,
+        "token": "settings",
+        "text": "region_name=settings.region,"
+      },
+      {
+        "file": "backend/lp2ps_api/repositories.py",
+        "line": 77,
+        "token": "settings",
+        "text": "endpoint_url=f\"https://s3.{settings.region}.amazonaws.com\","
+      },
+      {
+        "file": "backend/lp2ps_api/routers/__init__.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from ..deps import get_settings"
+      },
+      {
+        "file": "backend/lp2ps_api/routers/__init__.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "return Repositories(get_settings())"
+      },
+      {
+        "file": "backend/lp2ps_api/routers/assistant.py",
+        "line": 32,
+        "token": "settings",
+        "text": "# 활성 여부는 런타임 토글(SSM, settings 라우터)로 판단 — 대시보드에서 즉시 on/off."
+      },
+      {
+        "file": "backend/lp2ps_api/routers/assistant.py",
+        "line": 33,
+        "token": "settings",
+        "text": "from .settings import ai_enabled"
+      },
+      {
+        "file": "backend/lp2ps_api/routers/catalog.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "from ..deps import get_settings, valid_persona"
+      },
+      {
+        "file": "backend/lp2ps_api/routers/runs.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from ..deps import get_settings, valid_run_id"
+      },
+      {
+        "file": "backend/lp2ps_api/routers/runs.py",
+        "line": 48,
+        "token": "get_settings",
+        "text": "s = get_settings()"
+      },
+      {
+        "file": "backend/lp2ps_api/routers/runs.py",
+        "line": 83,
+        "token": "get_settings",
+        "text": "s = get_settings()"
+      },
+      {
+        "file": "backend/lp2ps_api/routers/schedule.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "from ..deps import get_settings"
+      },
+      {
+        "file": "backend/lp2ps_api/routers/schedule.py",
+        "line": 65,
+        "token": "get_settings",
+        "text": "return boto3.client(\"events\", region_name=get_settings().region)"
+      },
+      {
+        "file": "backend/lp2ps_api/routers/schedule.py",
+        "line": 71,
+        "token": "get_settings",
+        "text": "s = get_settings()"
+      },
+      {
+        "file": "backend/lp2ps_api/routers/schedule.py",
+        "line": 95,
+        "token": "get_settings",
+        "text": "s = get_settings()"
+      },
+      {
+        "file": "backend/lp2ps_api/routers/settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"GET /settings/deployment — 화면 구성을 가르는 배포 성격(읽기 전용)."
+      },
+      {
+        "file": "backend/lp2ps_api/routers/settings.py",
+        "line": 3,
+        "token": "settings",
+        "text": "GET /settings/ai · PUT /settings/ai — AI 개입 기능 런타임 ON/OFF."
+      },
+      {
+        "file": "backend/lp2ps_api/routers/settings.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "from ..deps import get_settings"
+      },
+      {
+        "file": "backend/lp2ps_api/routers/settings.py",
+        "line": 28,
+        "token": "settings",
+        "text": "router = APIRouter(tags=[\"settings\"])"
+      },
+      {
+        "file": "backend/lp2ps_api/routers/settings.py",
+        "line": 42,
+        "token": "settings",
+        "text": "@router.get(\"/settings/deployment\")"
+      },
+      {
+        "file": "backend/lp2ps_api/routers/settings.py",
+        "line": 43,
+        "token": "settings",
+        "text": "def get_deployment_settings() -> DeploymentSettings:"
+      },
+      {
+        "file": "backend/lp2ps_api/routers/settings.py",
+        "line": 55,
+        "token": "get_settings",
+        "text": "return f\"/lp2ps/{get_settings().customer}/ai_enabled\""
+      },
+      {
+        "file": "backend/lp2ps_api/routers/settings.py",
+        "line": 59,
+        "token": "get_settings",
+        "text": "return boto3.client(\"ssm\", region_name=get_settings().region)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

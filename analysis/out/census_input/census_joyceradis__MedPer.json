@@ -1,0 +1,298 @@
+{
+  "full_name": "joyceradis/MedPer",
+  "commit_sha": "7182f1360b9b92b0d6340b13c8dec2405100f4cf",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 39,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 39,
+  "coverage": {
+    "files_total": 38,
+    "files_production": 28,
+    "files_test": 10,
+    "pct_production": 0.7368
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 38,
+    "py_loc": 3305,
+    "import_table": {
+      "app": 38,
+      "sqlalchemy": 31,
+      "fastapi": 22,
+      "os": 9,
+      "datetime": 8,
+      "alembic": 7,
+      "cryptography": 5,
+      "logging": 4,
+      "json": 4,
+      "uuid": 4,
+      "pathlib": 4,
+      "__future__": 3,
+      "hashlib": 3,
+      "pytest": 3,
+      "time": 2,
+      "pydantic": 2,
+      "secrets": 2,
+      "argon2": 2,
+      "io": 2,
+      "pydantic_settings": 1,
+      "smtplib": 1,
+      "email": 1,
+      "urllib": 1,
+      "collections": 1,
+      "threading": 1,
+      "jwt": 1,
+      "argparse": 1,
+      "sys": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 9,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 16,
+        "token": "settings",
+        "text": "context.configure(url=settings.database_url, target_metadata=target_metadata, literal_binds=True, compare_type=True)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 81,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 5,
+        "token": "settings",
+        "text": "connect_args = {\"check_same_thread\": False} if settings.database_url.startswith(\"sqlite\") else {}"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 6,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, pool_pre_ping=True, connect_args=connect_args)"
+      },
+      {
+        "file": "backend/app/mailer.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/mailer.py",
+        "line": 12,
+        "token": "settings",
+        "text": "if not settings.smtp_enabled:"
+      },
+      {
+        "file": "backend/app/mailer.py",
+        "line": 17,
+        "token": "settings",
+        "text": "link = f\"{settings.public_frontend_url.rstrip('/')}?{query}\""
+      },
+      {
+        "file": "backend/app/mailer.py",
+        "line": 20,
+        "token": "settings",
+        "text": "message[\"From\"] = settings.smtp_from"
+      },
+      {
+        "file": "backend/app/mailer.py",
+        "line": 24,
+        "token": "settings",
+        "text": "f\"Abra o endereço abaixo dentro de {settings.password_reset_minutes} minutos:\\n{link}\\n\\n\""
+      },
+      {
+        "file": "backend/app/mailer.py",
+        "line": 28,
+        "token": "settings",
+        "text": "with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=20) as client:"
+      },
+      {
+        "file": "backend/app/mailer.py",
+        "line": 29,
+        "token": "settings",
+        "text": "if settings.smtp_starttls:"
+      },
+      {
+        "file": "backend/app/mailer.py",
+        "line": 31,
+        "token": "settings",
+        "text": "if settings.smtp_username:"
+      },
+      {
+        "file": "backend/app/mailer.py",
+        "line": 32,
+        "token": "settings",
+        "text": "client.login(settings.smtp_username, settings.smtp_password)"
+      },
+      {
+        "file": "backend/app/mailer.py",
+        "line": 60,
+        "token": "settings",
+        "text": "if not settings.smtp_enabled:"
+      },
+      {
+        "file": "backend/app/mailer.py",
+        "line": 70,
+        "token": "settings",
+        "text": "message[\"From\"] = settings.smtp_from"
+      },
+      {
+        "file": "backend/app/mailer.py",
+        "line": 75,
+        "token": "settings",
+        "text": "f\"Abra a perícia: {settings.public_frontend_url.rstrip('/')}/app.html#/case/{aviso['case_id']}/delimitation\\n\\n\""
+      },
+      {
+        "file": "backend/app/mailer.py",
+        "line": 79,
+        "token": "settings",
+        "text": "with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=20) as client:"
+      },
+      {
+        "file": "backend/app/mailer.py",
+        "line": 80,
+        "token": "settings",
+        "text": "if settings.smtp_starttls:"
+      },
+      {
+        "file": "backend/app/mailer.py",
+        "line": 82,
+        "token": "settings",
+        "text": "if settings.smtp_username:"
+      },
+      {
+        "file": "backend/app/mailer.py",
+        "line": 83,
+        "token": "settings",
+        "text": "client.login(settings.smtp_username, settings.smtp_password)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "logging.basicConfig(level=getattr(logging, settings.log_level.upper(), logging.INFO), format=\"%(message)s\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 17,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "settings.assert_secure_startup()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(cases.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(imports.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(files.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 72,
+        "token": "settings",
+        "text": "issues = settings.security_issues()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 77,
+        "token": "settings",
+        "text": "\"fileStorage\": \"ready\" if settings.file_encryption_key_is_valid else \"disabled\","
+      },
+      {
+        "file": "backend/app/payload_crypto.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/payload_crypto.py",
+        "line": 33,
+        "token": "settings",
+        "text": "return bool(settings.file_encryption_key) and settings.file_encryption_key_is_valid"
+      },
+      {
+        "file": "backend/app/payload_crypto.py",
+        "line": 37,
+        "token": "settings",
+        "text": "return Fernet(settings.file_encryption_key.encode(\"ascii\"))"
+      },
+      {
+        "file": "backend/app/payload_crypto.py",
+        "line": 44,
+        "token": "settings",
+        "text": "if getattr(settings, \"file_storage_required\", False):"
+      },
+      {
+        "file": "backend/app/rate_limit.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from .config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

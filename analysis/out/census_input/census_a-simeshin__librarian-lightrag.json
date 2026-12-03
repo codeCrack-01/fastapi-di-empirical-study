@@ -1,0 +1,311 @@
+{
+  "full_name": "a-simeshin/librarian-lightrag",
+  "commit_sha": "e95d46f071b1162e203856f016ed919c39dfce5c",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 104,
+    "files_production": 72,
+    "files_test": 32,
+    "pct_production": 0.6923
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 104,
+    "py_loc": 9079,
+    "import_table": {
+      "librarian_lightrag": 116,
+      "__future__": 81,
+      "dataclasses": 40,
+      "pathlib": 30,
+      "typing": 27,
+      "pytest": 18,
+      "collections": 17,
+      "asyncio": 15,
+      "json": 13,
+      "re": 10,
+      "pydantic": 9,
+      "lightrag": 9,
+      "hashlib": 7,
+      "numpy": 7,
+      "os": 6,
+      "uuid": 5,
+      "time": 5,
+      "logging": 5,
+      "fastapi": 4,
+      "httpx": 4,
+      "contextlib": 3,
+      "enum": 3,
+      "sys": 2,
+      "math": 2,
+      "datetime": 2,
+      "random": 2,
+      "networkx": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "uvicorn": 1,
+      "starlette": 1,
+      "argparse": 1,
+      "datasketch": 1,
+      "unicodedata": 1,
+      "sentence_transformers": 1,
+      "string": 1,
+      "yaml": 1,
+      "structlog": 1,
+      "prometheus_client": 1,
+      "neo4j": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "librarian_lightrag/settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Process-wide settings. Reads env (zshrc-exported) + optional .env file."
+      },
+      {
+        "file": "librarian_lightrag/settings.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "librarian_lightrag/settings.py",
+        "line": 21,
+        "token": "settings",
+        "text": "\"\"\"Application settings; values come from environment variables."
+      },
+      {
+        "file": "librarian_lightrag/settings.py",
+        "line": 85,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "librarian_lightrag/settings.py",
+        "line": 86,
+        "token": "settings",
+        "text": "\"\"\"Memoised settings accessor.\"\"\""
+      },
+      {
+        "file": "librarian_lightrag/api/__main__.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from librarian_lightrag.settings import get_settings"
+      },
+      {
+        "file": "librarian_lightrag/api/__main__.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "librarian_lightrag/api/__main__.py",
+        "line": 14,
+        "token": "settings",
+        "text": "host=settings.api_host,"
+      },
+      {
+        "file": "librarian_lightrag/api/__main__.py",
+        "line": 15,
+        "token": "settings",
+        "text": "port=settings.api_port,"
+      },
+      {
+        "file": "librarian_lightrag/api/__main__.py",
+        "line": 16,
+        "token": "settings",
+        "text": "log_level=settings.log_level.lower(),"
+      },
+      {
+        "file": "librarian_lightrag/api/deps.py",
+        "line": 4,
+        "token": "app.state",
+        "text": "LightRAG instance into a single ``AppState`` object hung off ``app.state``."
+      },
+      {
+        "file": "librarian_lightrag/api/deps.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from librarian_lightrag.settings import Settings"
+      },
+      {
+        "file": "librarian_lightrag/api/deps.py",
+        "line": 31,
+        "token": "settings",
+        "text": "settings: Settings"
+      },
+      {
+        "file": "librarian_lightrag/api/deps.py",
+        "line": 55,
+        "token": "settings",
+        "text": "dedup = DocDedup(self.settings.agent_data_dir / \"dedup_doc.json\")"
+      },
+      {
+        "file": "librarian_lightrag/api/deps.py",
+        "line": 72,
+        "token": "settings",
+        "text": "async def build_app_state(settings: Settings) -> AppState:"
+      },
+      {
+        "file": "librarian_lightrag/api/deps.py",
+        "line": 75,
+        "token": "settings",
+        "text": "registry = ModelRegistry.load(settings.models_config, settings.routing_config)"
+      },
+      {
+        "file": "librarian_lightrag/api/deps.py",
+        "line": 76,
+        "token": "settings",
+        "text": "router = build_router(settings, registry)"
+      },
+      {
+        "file": "librarian_lightrag/api/deps.py",
+        "line": 78,
+        "token": "settings",
+        "text": "profile = load_profile(settings.agent_profile, settings.agents_dir)"
+      },
+      {
+        "file": "librarian_lightrag/api/deps.py",
+        "line": 79,
+        "token": "settings",
+        "text": "storage_cfg = build_storage_config(settings)"
+      },
+      {
+        "file": "librarian_lightrag/api/deps.py",
+        "line": 89,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "librarian_lightrag/api/deps.py",
+        "line": 101,
+        "token": "settings",
+        "text": "def runs_dir(settings: Settings) -> Path:"
+      },
+      {
+        "file": "librarian_lightrag/api/deps.py",
+        "line": 102,
+        "token": "settings",
+        "text": "return settings.runs_dir"
+      },
+      {
+        "file": "librarian_lightrag/api/main.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "from librarian_lightrag.settings import Settings, get_settings"
+      },
+      {
+        "file": "librarian_lightrag/api/main.py",
+        "line": 66,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "librarian_lightrag/api/main.py",
+        "line": 67,
+        "token": "settings",
+        "text": "configure_logging(level=settings.log_level, json=True)"
+      },
+      {
+        "file": "librarian_lightrag/api/main.py",
+        "line": 68,
+        "token": "settings",
+        "text": "state = await build_app_state(settings)"
+      },
+      {
+        "file": "librarian_lightrag/api/main.py",
+        "line": 69,
+        "token": "app.state",
+        "text": "app.state.app_state = state"
+      },
+      {
+        "file": "librarian_lightrag/api/main.py",
+        "line": 70,
+        "token": "app.state",
+        "text": "app.state.bench_scheduler = ScheduledBenchState(period_seconds=3600.0)"
+      },
+      {
+        "file": "librarian_lightrag/api/main.py",
+        "line": 71,
+        "token": "settings",
+        "text": "log.info(\"api.startup\", profile=settings.agent_profile, storage=settings.storage_mode)"
+      },
+      {
+        "file": "librarian_lightrag/api/main.py",
+        "line": 76,
+        "token": "app.state",
+        "text": "sched: ScheduledBenchState | None = getattr(app.state, \"bench_scheduler\", None)"
+      },
+      {
+        "file": "librarian_lightrag/api/main.py",
+        "line": 84,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "librarian_lightrag/api/main.py",
+        "line": 85,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "librarian_lightrag/api/main.py",
+        "line": 87,
+        "token": "add_middleware",
+        "text": "app.add_middleware(ApiKeyMiddleware, expected_key=settings.api_key.get_secret_value())"
+      },
+      {
+        "file": "librarian_lightrag/api/main.py",
+        "line": 93,
+        "token": "app.state",
+        "text": "s: AppState | None = getattr(request.app.state, \"app_state\", None)"
+      },
+      {
+        "file": "librarian_lightrag/api/main.py",
+        "line": 103,
+        "token": "settings",
+        "text": "return HealthResponse(status=\"ok\", version=APP_VERSION, profile=s.settings.agent_profile)"
+      },
+      {
+        "file": "librarian_lightrag/api/main.py",
+        "line": 156,
+        "token": "settings",
+        "text": "profile_name = req.profile or s.settings.agent_profile"
+      },
+      {
+        "file": "librarian_lightrag/api/main.py",
+        "line": 215,
+        "token": "app.state",
+        "text": "sched: ScheduledBenchState = request.app.state.bench_scheduler"
+      },
+      {
+        "file": "librarian_lightrag/api/main.py",
+        "line": 221,
+        "token": "app.state",
+        "text": "sched: ScheduledBenchState = request.app.state.bench_scheduler"
+      },
+      {
+        "file": "librarian_lightrag/api/main.py",
+        "line": 227,
+        "token": "app.state",
+        "text": "sched: ScheduledBenchState = request.app.state.bench_scheduler"
+      },
+      {
+        "file": "librarian_lightrag/api/main.py",
+        "line": 241,
+        "token": "settings",
+        "text": "agents_dir=s.settings.agents_dir,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

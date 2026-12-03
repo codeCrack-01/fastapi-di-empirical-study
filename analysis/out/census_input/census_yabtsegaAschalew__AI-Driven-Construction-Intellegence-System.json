@@ -1,0 +1,313 @@
+{
+  "full_name": "yabtsegaAschalew/AI-Driven-Construction-Intellegence-System",
+  "commit_sha": "cd257a05b6e2ca56152ec81cc1a62cd784fcc8c6",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 110,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 110,
+  "coverage": {
+    "files_total": 109,
+    "files_production": 88,
+    "files_test": 21,
+    "pct_production": 0.8073
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 109,
+    "py_loc": 11783,
+    "import_table": {
+      "app": 264,
+      "sqlalchemy": 95,
+      "datetime": 39,
+      "uuid": 35,
+      "fastapi": 30,
+      "pydantic": 18,
+      "httpx": 16,
+      "__future__": 14,
+      "alembic": 13,
+      "typing": 12,
+      "pytest": 12,
+      "pathlib": 8,
+      "enum": 5,
+      "json": 5,
+      "asyncio": 4,
+      "openai": 4,
+      "logging": 3,
+      "contextlib": 3,
+      "collections": 3,
+      "time": 3,
+      "inspect": 3,
+      "pydantic_settings": 2,
+      "jose": 2,
+      "passlib": 2,
+      "io": 2,
+      "pytest_asyncio": 2,
+      "subprocess": 2,
+      "sys": 2,
+      "uvicorn": 2,
+      "functools": 1,
+      "re": 1,
+      "hashlib": 1,
+      "dataclasses": 1,
+      "pdfplumber": 1,
+      "docx": 1,
+      "openpyxl": 1,
+      "random": 1,
+      "locust": 1,
+      "tests": 1,
+      "types": 1,
+      "importlib": 1,
+      "os": 1,
+      "ast": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 27,
+        "token": "settings",
+        "text": "# Always read the URL from settings/.env, overriding alembic.ini"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 28,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 29,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.DATABASE_URL)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 70,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.DATABASE_URL, echo=False)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 30,
+        "token": "app.state",
+        "text": "app.state.http_client = httpx.AsyncClient("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "get_settings",
+        "text": "timeout=get_settings().COST_ENGINE_TIMEOUT_SECONDS"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "app.state",
+        "text": "await app.state.http_client.aclose()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "cors_origins = settings.cors_origins_list"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(public.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(projects.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(profiles.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(user_documents.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(bids.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 64,
+        "token": "include_router",
+        "text": "app.include_router(estimation.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 65,
+        "token": "include_router",
+        "text": "app.include_router(cost_engine.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(dashboard.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(documents.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 68,
+        "token": "include_router",
+        "text": "app.include_router(risk.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 69,
+        "token": "include_router",
+        "text": "app.include_router(notifications.router)"
+      },
+      {
+        "file": "backend/app/services/auth.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/services/auth.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/services/auth.py",
+        "line": 21,
+        "token": "settings",
+        "text": "expire = datetime.now(timezone.utc) + timedelta(minutes=settings.JWT_EXPIRATION_MINUTES)"
+      },
+      {
+        "file": "backend/app/services/auth.py",
+        "line": 23,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM)"
+      },
+      {
+        "file": "backend/app/services/auth.py",
+        "line": 29,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.JWT_SECRET_KEY, algorithms=[settings.JWT_ALGORITHM])"
+      },
+      {
+        "file": "backend/app/services/cloudinary_client.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/services/cloudinary_client.py",
+        "line": 177,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "backend/app/services/cloudinary_client.py",
+        "line": 186,
+        "token": "settings",
+        "text": "\"cloud_name_len\": len(settings.CLOUDINARY_CLOUD_NAME or \"\"),"
+      },
+      {
+        "file": "backend/app/services/cloudinary_client.py",
+        "line": 187,
+        "token": "settings",
+        "text": "\"api_key_set\": bool(settings.CLOUDINARY_API_KEY),"
+      },
+      {
+        "file": "backend/app/services/cloudinary_client.py",
+        "line": 188,
+        "token": "settings",
+        "text": "\"api_secret_set\": bool(settings.CLOUDINARY_API_SECRET),"
+      },
+      {
+        "file": "backend/app/services/cloudinary_client.py",
+        "line": 190,
+        "token": "app.state",
+        "text": "\"lifespan_client_present\": getattr(request.app.state, \"http_client\", None) is not None,"
+      },
+      {
+        "file": "backend/app/services/cloudinary_client.py",
+        "line": 196,
+        "token": "settings",
+        "text": "cloud_name=settings.CLOUDINARY_CLOUD_NAME,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

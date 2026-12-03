@@ -1,0 +1,311 @@
+{
+  "full_name": "ehzawad/flowpilot-odoo",
+  "commit_sha": "9a3f38d6a14e542b9edc2f0831886ada31d129a2",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 3,
+    "yield_dep_total": 1
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 61,
+    "files_production": 54,
+    "files_test": 7,
+    "pct_production": 0.8852
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 61,
+    "py_loc": 5152,
+    "import_table": {
+      "flowpilot": 138,
+      "__future__": 46,
+      "sqlalchemy": 34,
+      "typing": 20,
+      "datetime": 14,
+      "asyncio": 7,
+      "json": 7,
+      "uuid": 6,
+      "time": 6,
+      "fastapi": 6,
+      "decimal": 6,
+      "pathlib": 5,
+      "logging": 4,
+      "hashlib": 4,
+      "dataclasses": 4,
+      "agents": 4,
+      "collections": 4,
+      "psycopg": 4,
+      "odoo": 3,
+      "functools": 3,
+      "contextlib": 3,
+      "pytest": 3,
+      "tempfile": 2,
+      "alembic": 2,
+      "hmac": 2,
+      "jwt": 2,
+      "pydantic": 2,
+      "prometheus_client": 2,
+      "httpx": 2,
+      "mcp": 2,
+      "os": 2,
+      "locust": 1,
+      "requests": 1,
+      "pydantic_settings": 1,
+      "uvicorn": 1,
+      "pgvector": 1,
+      "random": 1,
+      "math": 1,
+      "re": 1,
+      "socket": 1,
+      "secrets": 1
+    },
+    "hits": [
+      {
+        "file": "evals/run_local.py",
+        "line": 24,
+        "token": "settings",
+        "text": "settings = Settings("
+      },
+      {
+        "file": "evals/run_local.py",
+        "line": 34,
+        "token": "settings",
+        "text": "seed_demo(settings)"
+      },
+      {
+        "file": "evals/run_local.py",
+        "line": 36,
+        "token": "settings",
+        "text": "with session_scope(database_url, organization_id=settings.demo_tenant_id) as session:"
+      },
+      {
+        "file": "evals/run_local.py",
+        "line": 40,
+        "token": "settings",
+        "text": "select(Case).where(Case.organization_id == settings.demo_tenant_id)"
+      },
+      {
+        "file": "evals/run_local.py",
+        "line": 49,
+        "token": "settings",
+        "text": "with session_scope(database_url, organization_id=settings.demo_tenant_id) as session:"
+      },
+      {
+        "file": "evals/run_local.py",
+        "line": 55,
+        "token": "settings",
+        "text": "organization_id=settings.demo_tenant_id,"
+      },
+      {
+        "file": "evals/run_local.py",
+        "line": 57,
+        "token": "settings",
+        "text": "user_id=settings.demo_user_id,"
+      },
+      {
+        "file": "evals/run_local.py",
+        "line": 59,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "evals/run_local.py",
+        "line": 74,
+        "token": "settings",
+        "text": "with session_scope(database_url, organization_id=settings.demo_tenant_id) as session:"
+      },
+      {
+        "file": "migrations/env.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from flowpilot.config import get_settings"
+      },
+      {
+        "file": "migrations/env.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "src/flowpilot/auth.py",
+        "line": 22,
+        "token": "settings",
+        "text": "def actor_from_request(request: Request, settings: Settings) -> Actor:"
+      },
+      {
+        "file": "src/flowpilot/auth.py",
+        "line": 23,
+        "token": "settings",
+        "text": "if settings.auth_mode == \"demo\":"
+      },
+      {
+        "file": "src/flowpilot/auth.py",
+        "line": 24,
+        "token": "settings",
+        "text": "if settings.environment == \"production\":"
+      },
+      {
+        "file": "src/flowpilot/auth.py",
+        "line": 27,
+        "token": "settings",
+        "text": "tenant_id=request.headers.get(\"X-Tenant-ID\", settings.demo_tenant_id),"
+      },
+      {
+        "file": "src/flowpilot/auth.py",
+        "line": 28,
+        "token": "settings",
+        "text": "user_id=request.headers.get(\"X-User-ID\", settings.demo_user_id),"
+      },
+      {
+        "file": "src/flowpilot/auth.py",
+        "line": 29,
+        "token": "settings",
+        "text": "email=request.headers.get(\"X-User-Email\", settings.demo_user_email),"
+      },
+      {
+        "file": "src/flowpilot/auth.py",
+        "line": 36,
+        "token": "settings",
+        "text": "if not settings.oidc_jwks_url or not settings.oidc_audience or not settings.oidc_issuer:"
+      },
+      {
+        "file": "src/flowpilot/auth.py",
+        "line": 40,
+        "token": "settings",
+        "text": "signing_key = _jwk_client(settings.oidc_jwks_url).get_signing_key_from_jwt(token)"
+      },
+      {
+        "file": "src/flowpilot/auth.py",
+        "line": 45,
+        "token": "settings",
+        "text": "audience=settings.oidc_audience,"
+      },
+      {
+        "file": "src/flowpilot/auth.py",
+        "line": 46,
+        "token": "settings",
+        "text": "issuer=settings.oidc_issuer,"
+      },
+      {
+        "file": "src/flowpilot/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/flowpilot/config.py",
+        "line": 153,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/flowpilot/config.py",
+        "line": 154,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "src/flowpilot/config.py",
+        "line": 155,
+        "token": "settings",
+        "text": "settings.ensure_local_directories()"
+      },
+      {
+        "file": "src/flowpilot/config.py",
+        "line": 156,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "src/flowpilot/config.py",
+        "line": 159,
+        "token": "settings",
+        "text": "def reset_settings_cache() -> None:"
+      },
+      {
+        "file": "src/flowpilot/config.py",
+        "line": 160,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      },
+      {
+        "file": "src/flowpilot/agent/context.py",
+        "line": 14,
+        "token": "settings",
+        "text": "settings: Settings"
+      },
+      {
+        "file": "src/flowpilot/agent/factory.py",
+        "line": 9,
+        "token": "settings",
+        "text": "def create_runtime(settings: Settings) -> AgentRuntime:"
+      },
+      {
+        "file": "src/flowpilot/agent/factory.py",
+        "line": 10,
+        "token": "settings",
+        "text": "if settings.agent_runtime == \"openai\":"
+      },
+      {
+        "file": "src/flowpilot/agent/openai_runtime.py",
+        "line": 36,
+        "token": "settings",
+        "text": "settings = context.settings"
+      },
+      {
+        "file": "src/flowpilot/agent/openai_runtime.py",
+        "line": 37,
+        "token": "settings",
+        "text": "if not settings.openai_api_key:"
+      },
+      {
+        "file": "src/flowpilot/agent/openai_runtime.py",
+        "line": 135,
+        "token": "settings",
+        "text": "model=settings.openai_compaction_model,"
+      },
+      {
+        "file": "src/flowpilot/agent/openai_runtime.py",
+        "line": 139,
+        "token": "settings",
+        "text": ">= settings.agent_compaction_trigger_items,"
+      },
+      {
+        "file": "src/flowpilot/agent/openai_runtime.py",
+        "line": 146,
+        "token": "settings",
+        "text": "if settings.odoo_mcp_url:"
+      },
+      {
+        "file": "src/flowpilot/agent/openai_runtime.py",
+        "line": 150,
+        "token": "settings",
+        "text": "\"url\": settings.odoo_mcp_url,"
+      },
+      {
+        "file": "src/flowpilot/agent/openai_runtime.py",
+        "line": 152,
+        "token": "settings",
+        "text": "\"Authorization\": f\"Bearer {settings.odoo_mcp_service_token}\","
+      },
+      {
+        "file": "src/flowpilot/agent/openai_runtime.py",
+        "line": 175,
+        "token": "settings",
+        "text": "if settings.third_party_mcp_enabled and settings.third_party_mcp_url:"
+      },
+      {
+        "file": "src/flowpilot/agent/openai_runtime.py",
+        "line": 177,
+        "token": "settings",
+        "text": "if settings.third_party_mcp_bearer_token:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

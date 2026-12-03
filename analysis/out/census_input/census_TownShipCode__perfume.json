@@ -1,0 +1,310 @@
+{
+  "full_name": "TownShipCode/perfume",
+  "commit_sha": "0a4142771df4efb62801436307bf392183dae985",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 22,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 22,
+  "coverage": {
+    "files_total": 63,
+    "files_production": 48,
+    "files_test": 15,
+    "pct_production": 0.7619
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 63,
+    "py_loc": 9936,
+    "import_table": {
+      "src": 225,
+      "__future__": 55,
+      "fastapi": 26,
+      "asyncio": 21,
+      "decimal": 13,
+      "typing": 12,
+      "pathlib": 10,
+      "pydantic": 10,
+      "datetime": 10,
+      "os": 9,
+      "json": 8,
+      "logging": 6,
+      "sys": 5,
+      "docx": 4,
+      "hashlib": 4,
+      "secrets": 4,
+      "urllib": 4,
+      "aiohttp": 4,
+      "dataclasses": 3,
+      "asyncpg": 3,
+      "re": 3,
+      "time": 3,
+      "hmac": 3,
+      "pytest": 3,
+      "matplotlib": 2,
+      "calendar": 2,
+      "types": 2,
+      "io": 1,
+      "functools": 1,
+      "dotenv": 1,
+      "subprocess": 1,
+      "contextlib": 1,
+      "sqlite3": 1,
+      "collections": 1,
+      "uuid": 1,
+      "enum": 1,
+      "tempfile": 1,
+      "argparse": 1,
+      "requests": 1,
+      "bs4": 1
+    },
+    "hits": [
+      {
+        "file": "startup_check.py",
+        "line": 59,
+        "token": "get_settings",
+        "text": "from src.config import get_settings"
+      },
+      {
+        "file": "startup_check.py",
+        "line": 60,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "startup_check.py",
+        "line": 61,
+        "token": "settings",
+        "text": "check(settings.store_name != \"Example Store\", f\"STORE_NAME is set: {settings.store_name}\")"
+      },
+      {
+        "file": "startup_check.py",
+        "line": 62,
+        "token": "settings",
+        "text": "check(settings.whatsapp_provider in (\"kapso\", \"meta\"), f\"WHATSAPP_PROVIDER: {settings.whatsapp_provider}\")"
+      },
+      {
+        "file": "startup_check.py",
+        "line": 63,
+        "token": "settings",
+        "text": "check(settings.whatsapp_send_mode in (\"dry_run\", \"live\", \"off\"), f\"WHATSAPP_SEND_MODE: {settings.whatsapp_send_mode}\")"
+      },
+      {
+        "file": "startup_check.py",
+        "line": 64,
+        "token": "settings",
+        "text": "check(settings.courier_fee >= 0, f\"COURIER_FEE: R{settings.courier_fee}\")"
+      },
+      {
+        "file": "startup_check.py",
+        "line": 65,
+        "token": "settings",
+        "text": "check(settings.commission_percent >= 0, f\"COMMISSION_PERCENT: {settings.commission_percent}%\")"
+      },
+      {
+        "file": "startup_check.py",
+        "line": 67,
+        "token": "settings",
+        "text": "if settings.whatsapp_send_mode == \"live\":"
+      },
+      {
+        "file": "startup_check.py",
+        "line": 68,
+        "token": "settings",
+        "text": "if not check(bool(settings.whatsapp_api_key), \"WHATSAPP_API_KEY is set for live mode\", \"error\"):"
+      },
+      {
+        "file": "startup_check.py",
+        "line": 73,
+        "token": "settings",
+        "text": "check(True, f\"Send mode '{settings.whatsapp_send_mode}' — safe for testing\")"
+      },
+      {
+        "file": "startup_check.py",
+        "line": 75,
+        "token": "settings",
+        "text": "if settings.app_env == \"production\":"
+      },
+      {
+        "file": "startup_check.py",
+        "line": 76,
+        "token": "settings",
+        "text": "check(settings.whatsapp_verify_token is not None, \"WHATSAPP_VERIFY_TOKEN set for production\")"
+      },
+      {
+        "file": "startup_check.py",
+        "line": 77,
+        "token": "settings",
+        "text": "check(settings.whatsapp_app_secret is not None, \"WHATSAPP_APP_SECRET set for production\")"
+      },
+      {
+        "file": "startup_check.py",
+        "line": 78,
+        "token": "settings",
+        "text": "check(settings.dashboard_api_key is not None, \"DASHBOARD_API_KEY set for production\")"
+      },
+      {
+        "file": "startup_check.py",
+        "line": 80,
+        "token": "settings",
+        "text": "check(True, f\"APP_ENV='{settings.app_env}' — relaxed security\")"
+      },
+      {
+        "file": "backend/scripts/seed.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from src.config import get_settings"
+      },
+      {
+        "file": "backend/scripts/seed.py",
+        "line": 73,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/scripts/seed.py",
+        "line": 74,
+        "token": "settings",
+        "text": "database = await connect_database(settings)"
+      },
+      {
+        "file": "backend/scripts/seed.py",
+        "line": 178,
+        "token": "settings",
+        "text": "print(f\"Seed complete using {settings.database_mode} mode\")"
+      },
+      {
+        "file": "backend/scripts/seed_focus_logic.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from src.config import get_settings"
+      },
+      {
+        "file": "backend/scripts/seed_focus_logic.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/scripts/seed_focus_logic.py",
+        "line": 28,
+        "token": "settings",
+        "text": "database = await connect_database(settings)"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 113,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 149,
+        "token": "settings",
+        "text": "settings = Settings("
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 202,
+        "token": "settings",
+        "text": "validate_settings(settings)"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 203,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 206,
+        "token": "settings",
+        "text": "def validate_settings(settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 207,
+        "token": "settings",
+        "text": "if settings.whatsapp_provider not in {\"meta\", \"kapso\"}:"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 209,
+        "token": "settings",
+        "text": "if settings.is_production:"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 210,
+        "token": "settings",
+        "text": "if settings.whatsapp_send_mode == \"live\" and not settings.whatsapp_api_key:"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 212,
+        "token": "settings",
+        "text": "if \"yoco\" in settings.payment_methods_enabled and not settings.yoco_secret_key:"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 214,
+        "token": "settings",
+        "text": "if not settings.account_number:"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 217,
+        "token": "settings",
+        "text": "if settings.is_production:"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 219,
+        "token": "settings",
+        "text": "\"DATABASE_URL\": settings.database_url,"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 220,
+        "token": "settings",
+        "text": "\"DASHBOARD_API_KEY\": settings.dashboard_api_key,"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 222,
+        "token": "settings",
+        "text": "if settings.whatsapp_provider == \"meta\":"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 224,
+        "token": "settings",
+        "text": "\"WHATSAPP_API_KEY\": settings.whatsapp_api_key,"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 225,
+        "token": "settings",
+        "text": "\"WHATSAPP_PHONE_NUMBER_ID\": settings.whatsapp_phone_number_id,"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 226,
+        "token": "settings",
+        "text": "\"WHATSAPP_VERIFY_TOKEN\": settings.whatsapp_verify_token,"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 227,
+        "token": "settings",
+        "text": "\"WHATSAPP_APP_SECRET\": settings.whatsapp_app_secret,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,318 @@
+{
+  "full_name": "huzjie/moe-bench-studio",
+  "commit_sha": "0051f8f6fc941360913d4b3e91e2aa70f062b647",
+  "catalog_baseline": "C1; C2; C4",
+  "aggregate": {
+    "depends_total": 52,
+    "security_total": 1,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 52,
+  "coverage": {
+    "files_total": 116,
+    "files_production": 104,
+    "files_test": 12,
+    "pct_production": 0.8966
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 116,
+    "py_loc": 6992,
+    "import_table": {
+      "app": 107,
+      "eval": 89,
+      "typing": 58,
+      "sqlalchemy": 28,
+      "pathlib": 24,
+      "sys": 21,
+      "logging": 18,
+      "inference": 18,
+      "fastapi": 14,
+      "json": 11,
+      "random": 10,
+      "argparse": 9,
+      "os": 9,
+      "datetime": 9,
+      "pydantic": 7,
+      "httpx": 7,
+      "cli": 7,
+      "re": 6,
+      "time": 5,
+      "pytest": 5,
+      "dataclasses": 5,
+      "transformers": 4,
+      "collections": 3,
+      "abc": 3,
+      "math": 3,
+      "torch": 3,
+      "vllm": 3,
+      "alembic": 2,
+      "hashlib": 2,
+      "subprocess": 2,
+      "ast": 2,
+      "contextlib": 1,
+      "redis": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "hmac": 1,
+      "secrets": 1,
+      "bcrypt": 1,
+      "jwt": 1,
+      "celery": 1,
+      "runpy": 1,
+      "sqlite3": 1,
+      "uvicorn": 1,
+      "datasets": 1,
+      "tiktoken": 1,
+      "yaml": 1,
+      "base64": 1,
+      "urllib": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings  # noqa: E402"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 23,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.sqlalchemy_url.replace(\"%\", \"%%\"))"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "setup_logging(settings.log_dir, app_name=settings.app_name.lower().replace(\" \", \"-\"))"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 30,
+        "token": "settings",
+        "text": "logger.info(\"%s v%s started (env=%s)\", settings.app_name, settings.app_version, settings.environment)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 65,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 69,
+        "token": "settings",
+        "text": "return {\"name\": settings.app_name, \"docs\": \"/docs\", \"api\": settings.api_prefix}"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 16,
+        "token": "include_router",
+        "text": "api_router.include_router(health.router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "api_router.include_router(prometheus.router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "api_router.include_router(models.router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "api_router.include_router(benchmarks.router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "api_router.include_router(metrics.router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "api_router.include_router(jobs.router)"
+      },
+      {
+        "file": "backend/app/api/v1/endpoints/health.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/api/v1/endpoints/health.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/v1/endpoints/health.py",
+        "line": 35,
+        "token": "settings",
+        "text": "r = redis_lib.from_url(settings.redis_url)"
+      },
+      {
+        "file": "backend/app/api/v1/endpoints/health.py",
+        "line": 42,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "backend/app/api/v1/endpoints/health.py",
+        "line": 59,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/v1/endpoints/health.py",
+        "line": 60,
+        "token": "settings",
+        "text": "return {\"name\": settings.app_name, \"version\": settings.app_version}"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application configuration via pydantic-settings."
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "All settings can be overridden with environment variables"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 89,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 90,
+        "token": "settings",
+        "text": "\"\"\"Return the cached singleton settings instance.\"\"\""
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 91,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 92,
+        "token": "settings",
+        "text": "settings.ensure_dirs()"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 93,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 38,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 40,
+        "token": "settings",
+        "text": "minutes=expires_minutes or settings.access_token_expire_minutes"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 50,
+        "token": "settings",
+        "text": "payload, settings.secret_key, algorithm=settings.jwt_algorithm"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 56,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

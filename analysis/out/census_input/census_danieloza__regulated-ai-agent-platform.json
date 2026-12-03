@@ -1,0 +1,207 @@
+{
+  "full_name": "danieloza/regulated-ai-agent-platform",
+  "commit_sha": "afca6a09417a9c155d70771468251c92d809d539",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 45,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 45,
+  "coverage": {
+    "files_total": 26,
+    "files_production": 16,
+    "files_test": 10,
+    "pct_production": 0.6154
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 26,
+    "py_loc": 12259,
+    "import_table": {
+      "app": 21,
+      "json": 16,
+      "__future__": 12,
+      "hashlib": 12,
+      "fastapi": 12,
+      "os": 8,
+      "typing": 7,
+      "sqlalchemy": 7,
+      "pytest": 7,
+      "pathlib": 6,
+      "reportlab": 6,
+      "hmac": 5,
+      "datetime": 5,
+      "re": 4,
+      "alembic": 4,
+      "time": 3,
+      "urllib": 3,
+      "jwt": 3,
+      "logging": 2,
+      "starlette": 2,
+      "io": 2,
+      "base64": 2,
+      "cryptography": 2,
+      "math": 1,
+      "contextlib": 1,
+      "uuid": 1,
+      "prometheus_client": 1,
+      "pydantic": 1,
+      "dataclasses": 1,
+      "html": 1,
+      "openpyxl": 1,
+      "collections": 1,
+      "redis": 1,
+      "httpx": 1,
+      "langgraph": 1,
+      "subprocess": 1,
+      "sys": 1,
+      "argparse": 1,
+      "PIL": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 1224,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware, allowed_hosts=ALLOWED_HOSTS)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 1225,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 1235,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", f\"req_{uuid4().hex[:10]}\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 1270,
+        "token": "request.state",
+        "text": "request.state.request_id = request_id"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 1271,
+        "token": "request.state",
+        "text": "request.state.correlation_id = correlation_id"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 3699,
+        "token": "settings",
+        "text": "\"tools\": [{\"name\": name, **settings} for name, settings in TOOL_SCOPES.items()],"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 5753,
+        "token": "settings",
+        "text": "settings[\"category\"]: {\"added\": 0, \"changed\": 0, \"unchanged\": 0}"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 5754,
+        "token": "settings",
+        "text": "for settings in REGISTRY_SHEETS.values()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 5820,
+        "token": "settings",
+        "text": "categories = {settings[\"category\"]: [] for settings in REGISTRY_SHEETS.values()}"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 7270,
+        "token": "settings",
+        "text": "settings = TOOL_SCOPES[tool_name]"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 7281,
+        "token": "settings",
+        "text": "{\"scope\": settings[\"scope\"], \"request_id\": restriction.id, \"subject_ref\": restriction.subject_ref, \"policy_version\": POLICY_VERSION},"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 7284,
+        "token": "settings",
+        "text": "if settings[\"approval\"]:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 7295,
+        "token": "settings",
+        "text": "{\"scope\": settings[\"scope\"], \"tool_name\": tool_name, \"payload\": redact_value(request.payload), \"policy_version\": POLICY_VERSION},"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 7309,
+        "token": "settings",
+        "text": "{\"scope\": settings[\"scope\"], \"tool_name\": tool_name, \"payload\": redact_value(request.payload), \"policy_version\": POLICY_VERSION},"
+      },
+      {
+        "file": "backend/app/services/governance_registry.py",
+        "line": 55,
+        "token": "settings",
+        "text": "for sheet_name, settings in REGISTRY_SHEETS.items():"
+      },
+      {
+        "file": "backend/app/services/governance_registry.py",
+        "line": 60,
+        "token": "settings",
+        "text": "headers = [_normalize_header(sheet.cell(row=4, column=index + 1).value) for index in range(len(settings[\"headers\"]))]"
+      },
+      {
+        "file": "backend/app/services/governance_registry.py",
+        "line": 61,
+        "token": "settings",
+        "text": "if headers != settings[\"headers\"]:"
+      },
+      {
+        "file": "backend/app/services/governance_registry.py",
+        "line": 67,
+        "token": "settings",
+        "text": "\"message\": f\"Expected headers: {', '.join(settings['headers'])}.\","
+      },
+      {
+        "file": "backend/app/services/governance_registry.py",
+        "line": 81,
+        "token": "settings",
+        "text": "row_errors = _validate_row(sheet_name, row_number, data, settings, seen_ids)"
+      },
+      {
+        "file": "backend/app/services/governance_registry.py",
+        "line": 89,
+        "token": "settings",
+        "text": "\"category\": settings[\"category\"],"
+      },
+      {
+        "file": "backend/app/services/governance_registry.py",
+        "line": 116,
+        "token": "settings",
+        "text": "def _validate_row(sheet: str, row: int, data: dict, settings: dict, seen_ids: set[str]) -> list[dict]:"
+      },
+      {
+        "file": "backend/app/services/governance_registry.py",
+        "line": 122,
+        "token": "settings",
+        "text": "for field in settings[\"required\"]:"
+      },
+      {
+        "file": "backend/app/services/governance_registry.py",
+        "line": 132,
+        "token": "settings",
+        "text": "for field, accepted in settings[\"enums\"].items():"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 23
+}

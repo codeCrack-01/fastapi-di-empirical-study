@@ -1,0 +1,359 @@
+{
+  "full_name": "cvsz/zeaz",
+  "commit_sha": "f1264a38ea823ddc61568da6839466dd912907a4",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 43,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 43,
+  "coverage": {
+    "files_total": 271,
+    "files_production": 206,
+    "files_test": 65,
+    "pct_production": 0.7601
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 271,
+    "py_loc": 33747,
+    "import_table": {
+      "ztrader": 225,
+      "typing": 94,
+      "__future__": 75,
+      "pathlib": 66,
+      "sqlalchemy": 61,
+      "os": 54,
+      "unittest": 54,
+      "zkbtrader": 46,
+      "json": 45,
+      "datetime": 44,
+      "logging": 43,
+      "fastapi": 33,
+      "urllib": 31,
+      "tempfile": 31,
+      "threading": 24,
+      "dataclasses": 23,
+      "pydantic": 22,
+      "numpy": 20,
+      "app": 20,
+      "http": 17,
+      "sys": 17,
+      "arin_app": 17,
+      "base64": 15,
+      "collections": 15,
+      "asyncio": 14,
+      "uuid": 13,
+      "cryptography": 12,
+      "hashlib": 11,
+      "argparse": 11,
+      "re": 10,
+      "importlib": 10,
+      "pytest": 10,
+      "sqlite3": 9,
+      "abc": 8,
+      "secrets": 7,
+      "time": 7,
+      "contextlib": 7,
+      "yaml": 7,
+      "ccxt": 7,
+      "subprocess": 7,
+      "alembic": 6,
+      "enum": 6,
+      "httpx": 6,
+      "hmac": 5,
+      "concurrent": 5,
+      "shutil": 4,
+      "prometheus_client": 4,
+      "sklearn": 4,
+      "dashboard": 4,
+      "math": 3,
+      "html": 3,
+      "gdown": 3,
+      "pydantic_settings": 3,
+      "psycopg2": 3,
+      "core": 3,
+      "scripts": 3,
+      "migrations": 2,
+      "ast": 2,
+      "traceback": 2,
+      "celery": 2,
+      "io": 2,
+      "pickle": 2,
+      "starlette": 2,
+      "telegram": 2,
+      "pandas": 2,
+      "tradingagents": 2,
+      "cyclonedx": 2,
+      "ssl": 1,
+      "glob": 1,
+      "src": 1,
+      "prometheus_fastapi_instrumentator": 1,
+      "csv": 1,
+      "psutil": 1,
+      "redis": 1,
+      "google_auth_oauthlib": 1,
+      "google.auth": 1,
+      "google.oauth2": 1,
+      "signal": 1,
+      "pythonjsonlogger": 1,
+      "qrcode": 1,
+      "tenacity": 1,
+      "functools": 1,
+      "pytest_asyncio": 1,
+      "types": 1,
+      "random": 1,
+      "trace": 1,
+      "binascii": 1,
+      "socket": 1,
+      "inspect": 1
+    },
+    "hits": [
+      {
+        "file": "app.py",
+        "line": 5,
+        "token": "settings",
+        "text": "first start it imports legacy data/orders.json and data/settings.json safely."
+      },
+      {
+        "file": "app.py",
+        "line": 153,
+        "token": "settings",
+        "text": "if con.execute(\"SELECT COUNT(*) FROM settings\").fetchone()[0]: return"
+      },
+      {
+        "file": "app.py",
+        "line": 154,
+        "token": "settings",
+        "text": "legacy_settings = load_legacy(DATA / \"settings.json\", {})"
+      },
+      {
+        "file": "app.py",
+        "line": 155,
+        "token": "settings",
+        "text": "config = {**DEFAULT_SETTINGS, **legacy_settings}"
+      },
+      {
+        "file": "app.py",
+        "line": 156,
+        "token": "settings",
+        "text": "for key, value in config.items(): con.execute(\"INSERT INTO settings VALUES (?,?)\", (key, json.dumps(value, ensure_ascii=False)))"
+      },
+      {
+        "file": "app.py",
+        "line": 213,
+        "token": "settings",
+        "text": "result = DEFAULT_SETTINGS | {row[\"key\"]: json.loads(row[\"value\"]) for row in con.execute(\"SELECT key,value FROM settings\")}"
+      },
+      {
+        "file": "app.py",
+        "line": 265,
+        "token": "settings",
+        "text": "def set_setting(con, key, value): con.execute(\"INSERT INTO settings(key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value\", (key, json.dum"
+      },
+      {
+        "file": "app.py",
+        "line": 2334,
+        "token": "settings",
+        "text": "con.execute(\"SELECT 1 FROM settings LIMIT 1\").fetchone()"
+      },
+      {
+        "file": "app.py",
+        "line": 2364,
+        "token": "settings",
+        "text": "return self.json({\"menu\":conf[\"menu\"],\"settings\":{k:conf[k] for k in (\"slot_capacity\",\"advance_days\",\"pickup_slots\")}})"
+      },
+      {
+        "file": "app.py",
+        "line": 2572,
+        "token": "settings",
+        "text": "if path==\"/api/admin/settings\":return self.update_settings(form,role)"
+      },
+      {
+        "file": "app.py",
+        "line": 2602,
+        "token": "settings",
+        "text": "return self.json({\"summary\":summary(orders),\"orders\":orders,\"settings\":conf,\"payments\":payments,\"audit\":recent})"
+      },
+      {
+        "file": "app.py",
+        "line": 3077,
+        "token": "settings",
+        "text": "def update_settings(self,form,role):"
+      },
+      {
+        "file": "app.py",
+        "line": 3088,
+        "token": "settings",
+        "text": "audit(con,role,\"update\",\"settings\",\"store\",{\"keys\":changed})"
+      },
+      {
+        "file": "app.py",
+        "line": 3089,
+        "token": "settings",
+        "text": "response={\"settings\":config(con)}"
+      },
+      {
+        "file": "apps/ztrader/backend/alembic/source/env.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from zkbtrader.config import get_settings"
+      },
+      {
+        "file": "apps/ztrader/backend/alembic/source/env.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "apps/ztrader/backend/alembic/source/alembic/env.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from zkbtrader.config import get_settings"
+      },
+      {
+        "file": "apps/ztrader/backend/alembic/source/alembic/env.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/main.py",
+        "line": 23,
+        "token": "add_middleware",
+        "text": "app.add_middleware(AuditMiddleware)"
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/main.py",
+        "line": 24,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(trading.router)"
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "app.include_router(webhooks.router)"
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(platform.router)"
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/main.py",
+        "line": 45,
+        "token": "include_router",
+        "text": "app.include_router(ta_router)"
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/worker.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from ztrader.core.config import settings"
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/worker.py",
+        "line": 13,
+        "token": "settings",
+        "text": "broker=settings.REDIS_URL,"
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/worker.py",
+        "line": 14,
+        "token": "settings",
+        "text": "backend=settings.REDIS_URL"
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/abt/api/auth_endpoints.py",
+        "line": 78,
+        "token": "request.state",
+        "text": "if request.state not in csrf_states:"
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/abt/api/auth_endpoints.py",
+        "line": 82,
+        "token": "request.state",
+        "text": "del csrf_states[request.state]"
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/abt/api/tradingview_endpoints.py",
+        "line": 142,
+        "token": "settings",
+        "text": "2. In alert settings, set Webhook URL to:"
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/abt/binance_perp_bot/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/abt/services/audit_middleware.py",
+        "line": 26,
+        "token": "request.state",
+        "text": "if hasattr(request.state, \"user_id\"):"
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/abt/services/audit_middleware.py",
+        "line": 27,
+        "token": "request.state",
+        "text": "return request.state.user_id"
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/abt/services/notification_service.py",
+        "line": 92,
+        "token": "settings",
+        "text": "Please review your trading strategy and risk settings."
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/api/v1/admin.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from ztrader.core.config import settings"
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/api/v1/admin.py",
+        "line": 28,
+        "token": "settings",
+        "text": "expected_token = settings.ADMIN_API_TOKEN"
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/api/v1/admin.py",
+        "line": 47,
+        "token": "settings",
+        "text": "settings.GLOBAL_KILL_SWITCH = req.active"
+      },
+      {
+        "file": "apps/ztrader/backend/src/ztrader/api/v1/admin.py",
+        "line": 52,
+        "token": "settings",
+        "text": "\"kill_switch_active\": settings.GLOBAL_KILL_SWITCH"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

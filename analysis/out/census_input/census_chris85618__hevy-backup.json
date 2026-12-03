@@ -1,0 +1,173 @@
+{
+  "full_name": "chris85618/hevy-backup",
+  "commit_sha": "6a5f351ae9b8bce345a8af637b9fa6406f98a62a",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 16,
+    "files_production": 16,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 16,
+    "py_loc": 2156,
+    "import_table": {
+      "__future__": 9,
+      "typing": 8,
+      "logging": 4,
+      "os": 3,
+      "fastapi": 3,
+      "json": 2,
+      "threading": 2,
+      "datetime": 2,
+      "apscheduler": 2,
+      "pydantic": 2,
+      "httpx": 2,
+      "re": 2,
+      "sqlite3": 1,
+      "contextlib": 1,
+      "yaml": 1,
+      "hashlib": 1,
+      "unicodedata": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "# Env vars seed the settings table on first boot; the GUI can override later."
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 43,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 63,
+        "token": "settings",
+        "text": "\"INSERT OR IGNORE INTO settings(key, value) VALUES(?, ?)\","
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 239,
+        "token": "settings",
+        "text": "# --- settings --------------------------------------------------------------"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 242,
+        "token": "settings",
+        "text": "row = _db().execute(\"SELECT value FROM settings WHERE key=?\", (key,)).fetchone()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 249,
+        "token": "settings",
+        "text": "\"INSERT OR REPLACE INTO settings(key, value) VALUES(?,?)\", (key, value)"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 254,
+        "token": "settings",
+        "text": "def all_settings() -> dict[str, str]:"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 255,
+        "token": "settings",
+        "text": "rows = _db().execute(\"SELECT key, value FROM settings\").fetchall()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 25,
+        "token": "settings",
+        "text": "settings = db.all_settings()"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 30,
+        "token": "settings",
+        "text": "\"last_sync\": settings.get(\"hevy_last_sync\", \"\"),"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 33,
+        "token": "settings",
+        "text": "\"hevy\": bool(settings.get(\"hevy_api_key\")),"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 34,
+        "token": "settings",
+        "text": "\"wger\": bool(settings.get(\"wger_base_url\") and settings.get(\"wger_api_key\")),"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 124,
+        "token": "settings",
+        "text": "@router.get(\"/settings\")"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 125,
+        "token": "get_settings",
+        "text": "def get_settings() -> dict[str, str]:"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 126,
+        "token": "settings",
+        "text": "settings = db.all_settings()"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 129,
+        "token": "settings",
+        "text": "value = settings.get(key, \"\")"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 136,
+        "token": "settings",
+        "text": "@router.put(\"/settings\")"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 137,
+        "token": "settings",
+        "text": "def put_settings(update: SettingsUpdate) -> dict[str, str]:"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 148,
+        "token": "get_settings",
+        "text": "return get_settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 21
+}

@@ -1,0 +1,303 @@
+{
+  "full_name": "ndwcgz/Agent-Powered-Food-Ordering-Mini-Program",
+  "commit_sha": "50402b6c19637c4a62fd31ceb89ddbe4705abce9",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 149,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 149,
+  "coverage": {
+    "files_total": 23,
+    "files_production": 23,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 23,
+    "py_loc": 6911,
+    "import_table": {
+      "sqlalchemy": 23,
+      "fastapi": 11,
+      "logging": 10,
+      "datetime": 8,
+      "typing": 6,
+      "decimal": 5,
+      "__future__": 4,
+      "os": 3,
+      "random": 3,
+      "re": 3,
+      "httpx": 3,
+      "json": 3,
+      "uuid": 3,
+      "collections": 2,
+      "time": 2,
+      "secrets": 1,
+      "sys": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "dataclasses": 1,
+      "contextlib": 1,
+      "pydantic": 1,
+      "bcrypt": 1,
+      "jose": 1,
+      "asyncio": 1,
+      "ipaddress": 1,
+      "socket": 1,
+      "urllib": 1,
+      "pypdf": 1,
+      "bs4": 1,
+      "openai": 1,
+      "string": 1,
+      "pathlib": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 89,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 97,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 16,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 21,
+        "token": "settings",
+        "text": "if settings.database_url.startswith(\"sqlite\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "logger.info(\"服务启动完成 | LLM=%s | 微信=%s\", settings.llm_enabled, settings.wechat_enabled)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "if not settings.llm_enabled:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(customer.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(models.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(knowledge.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "app.include_router(upload.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "llm_configured=settings.llm_enabled,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "extra={\"model\": settings.llm_model if settings.llm_enabled else None},"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 78,
+        "token": "settings",
+        "text": "\"name\": settings.app_name,"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 28,
+        "token": "settings",
+        "text": "return jwt.encode(data, settings.secret_key, algorithm=settings.algorithm)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 33,
+        "token": "settings",
+        "text": "return jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 40,
+        "token": "settings",
+        "text": "{\"sub\": username, \"role\": \"admin\"}, settings.admin_token_expire_hours"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 52,
+        "token": "settings",
+        "text": "settings.customer_token_expire_hours,"
+      },
+      {
+        "file": "backend/app/agent/knowledge_extract.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/agent/knowledge_extract.py",
+        "line": 280,
+        "token": "settings",
+        "text": "if settings.ssrf_guard and _is_blocked_host(host):"
+      },
+      {
+        "file": "backend/app/agent/knowledge_extract.py",
+        "line": 299,
+        "token": "settings",
+        "text": "verify=settings.web_verify_tls,"
+      },
+      {
+        "file": "backend/app/agent/llm.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/agent/llm.py",
+        "line": 45,
+        "token": "settings",
+        "text": "timeout=settings.llm_timeout,"
+      },
+      {
+        "file": "backend/app/agent/service.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/routers/admin.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/routers/admin.py",
+        "line": 111,
+        "token": "settings",
+        "text": "expires_in=settings.admin_token_expire_hours * 3600,"
+      },
+      {
+        "file": "backend/app/routers/customer.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/routers/customer.py",
+        "line": 66,
+        "token": "settings",
+        "text": "if not settings.wechat_enabled:"
+      },
+      {
+        "file": "backend/app/routers/customer.py",
+        "line": 67,
+        "token": "settings",
+        "text": "if settings.allow_dev_login and code:"
+      },
+      {
+        "file": "backend/app/routers/customer.py",
+        "line": 74,
+        "token": "settings",
+        "text": "\"appid\": settings.wechat_appid,"
+      },
+      {
+        "file": "backend/app/routers/customer.py",
+        "line": 75,
+        "token": "settings",
+        "text": "\"secret\": settings.wechat_secret,"
+      },
+      {
+        "file": "backend/app/routers/knowledge.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/routers/knowledge.py",
+        "line": 40,
+        "token": "settings",
+        "text": "base = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), settings.knowledge_dir)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

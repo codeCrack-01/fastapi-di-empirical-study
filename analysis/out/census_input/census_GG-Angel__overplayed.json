@@ -1,0 +1,303 @@
+{
+  "full_name": "GG-Angel/overplayed",
+  "commit_sha": "0ae33e785f611238c276f8b65586d9cce945a76f",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 40,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 2
+  },
+  "depends_total": 40,
+  "coverage": {
+    "files_total": 90,
+    "files_production": 80,
+    "files_test": 10,
+    "pct_production": 0.8889
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 90,
+    "py_loc": 5242,
+    "import_table": {
+      "src": 105,
+      "app": 69,
+      "fastapi": 27,
+      "typing": 22,
+      "asyncio": 18,
+      "pydantic": 17,
+      "collections": 16,
+      "redis": 16,
+      "loguru": 16,
+      "sqlalchemy": 13,
+      "datetime": 12,
+      "slowapi": 8,
+      "shared": 8,
+      "pytest": 7,
+      "aiohttp": 6,
+      "spotipy": 6,
+      "dataclasses": 5,
+      "fakeredis": 5,
+      "logging": 3,
+      "alembic": 3,
+      "cryptography": 3,
+      "urllib": 3,
+      "types": 3,
+      "uvicorn": 2,
+      "prometheus_fastapi_instrumentator": 2,
+      "contextlib": 2,
+      "pydantic_settings": 2,
+      "secrets": 2,
+      "time": 1,
+      "resend": 1,
+      "heapq": 1,
+      "os": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/alembic/env.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from src.settings import settings"
+      },
+      {
+        "file": "apps/api/alembic/env.py",
+        "line": 16,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.postgres_url)"
+      },
+      {
+        "file": "apps/api/src/server.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from src.settings import APP_STATE_KEY, settings"
+      },
+      {
+        "file": "apps/api/src/server.py",
+        "line": 25,
+        "token": "settings",
+        "text": "db_engine = build_engine(settings)"
+      },
+      {
+        "file": "apps/api/src/server.py",
+        "line": 27,
+        "token": "settings",
+        "text": "redis_pool = build_redis_pool(settings)"
+      },
+      {
+        "file": "apps/api/src/server.py",
+        "line": 33,
+        "token": "settings",
+        "text": "build_spotify_cache(RedisClient(redis), settings),"
+      },
+      {
+        "file": "apps/api/src/server.py",
+        "line": 34,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "apps/api/src/server.py",
+        "line": 38,
+        "token": "app.state",
+        "text": "app.state[APP_STATE_KEY] = State("
+      },
+      {
+        "file": "apps/api/src/server.py",
+        "line": 39,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "apps/api/src/server.py",
+        "line": 62,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "apps/api/src/server.py",
+        "line": 66,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/src/server.py",
+        "line": 68,
+        "token": "settings",
+        "text": "allow_origins=[settings.app_frontend_url],"
+      },
+      {
+        "file": "apps/api/src/server.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "root.include_router(auth.router, prefix=\"/auth\", tags=[\"auth\"])"
+      },
+      {
+        "file": "apps/api/src/server.py",
+        "line": 77,
+        "token": "include_router",
+        "text": "root.include_router(users.router, prefix=\"/users\", tags=[\"users\"])"
+      },
+      {
+        "file": "apps/api/src/server.py",
+        "line": 78,
+        "token": "include_router",
+        "text": "root.include_router(playlists.router, prefix=\"/playlists\", tags=[\"playlists\"])"
+      },
+      {
+        "file": "apps/api/src/server.py",
+        "line": 79,
+        "token": "include_router",
+        "text": "root.include_router(previews.router, prefix=\"/previews\", tags=[\"previews\"])"
+      },
+      {
+        "file": "apps/api/src/server.py",
+        "line": 80,
+        "token": "include_router",
+        "text": "root.include_router(stats.router, prefix=\"/stats\", tags=[\"stats\"])"
+      },
+      {
+        "file": "apps/api/src/server.py",
+        "line": 90,
+        "token": "include_router",
+        "text": "app.include_router(root)"
+      },
+      {
+        "file": "apps/api/src/settings.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "apps/api/src/settings.py",
+        "line": 8,
+        "token": "settings",
+        "text": "# App settings"
+      },
+      {
+        "file": "apps/api/src/settings.py",
+        "line": 13,
+        "token": "settings",
+        "text": "# Spotify settings"
+      },
+      {
+        "file": "apps/api/src/settings.py",
+        "line": 18,
+        "token": "settings",
+        "text": "# Postgres settings"
+      },
+      {
+        "file": "apps/api/src/settings.py",
+        "line": 25,
+        "token": "settings",
+        "text": "# Redis settings"
+      },
+      {
+        "file": "apps/api/src/settings.py",
+        "line": 69,
+        "token": "settings",
+        "text": "settings = Settings()  # pyright: ignore[reportCallIssue]"
+      },
+      {
+        "file": "apps/api/src/state.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from src.settings import APP_STATE_KEY, Settings"
+      },
+      {
+        "file": "apps/api/src/state.py",
+        "line": 16,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "apps/api/src/state.py",
+        "line": 23,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "apps/api/src/state.py",
+        "line": 36,
+        "token": "app.state",
+        "text": "return request.app.state[APP_STATE_KEY]"
+      },
+      {
+        "file": "apps/api/src/state.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "def get_settings(state: State = Depends(get_state)) -> Settings:"
+      },
+      {
+        "file": "apps/api/src/state.py",
+        "line": 40,
+        "token": "settings",
+        "text": "return state.settings"
+      },
+      {
+        "file": "apps/api/src/core/database.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from src.settings import Settings"
+      },
+      {
+        "file": "apps/api/src/core/database.py",
+        "line": 18,
+        "token": "settings",
+        "text": "def build_engine(settings: Settings) -> AsyncEngine:"
+      },
+      {
+        "file": "apps/api/src/core/database.py",
+        "line": 19,
+        "token": "settings",
+        "text": "return create_async_engine(settings.postgres_url, echo=False, future=True)"
+      },
+      {
+        "file": "apps/api/src/core/limiter.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from src.settings import settings"
+      },
+      {
+        "file": "apps/api/src/core/limiter.py",
+        "line": 8,
+        "token": "settings",
+        "text": "enabled=not settings.app_debug,"
+      },
+      {
+        "file": "apps/api/src/core/oauth.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from src.settings import settings"
+      },
+      {
+        "file": "apps/api/src/core/oauth.py",
+        "line": 17,
+        "token": "settings",
+        "text": "client_id=settings.spotify_client_id,"
+      },
+      {
+        "file": "apps/api/src/core/oauth.py",
+        "line": 18,
+        "token": "settings",
+        "text": "client_secret=settings.spotify_client_secret,"
+      },
+      {
+        "file": "apps/api/src/core/oauth.py",
+        "line": 19,
+        "token": "settings",
+        "text": "redirect_uri=f\"{settings.app_api_url}/api/auth/callback\","
+      },
+      {
+        "file": "apps/api/src/core/oauth.py",
+        "line": 20,
+        "token": "settings",
+        "text": "scope=settings.spotify_scope,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

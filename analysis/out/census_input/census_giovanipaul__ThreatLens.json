@@ -1,0 +1,298 @@
+{
+  "full_name": "giovanipaul/ThreatLens",
+  "commit_sha": "53b562db4e66144838ad983fb016551bee097132",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 7,
+    "security_total": 0,
+    "annotated_depends_total": 9,
+    "yield_dep_total": 0
+  },
+  "depends_total": 7,
+  "coverage": {
+    "files_total": 52,
+    "files_production": 32,
+    "files_test": 20,
+    "pct_production": 0.6154
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 52,
+    "py_loc": 4791,
+    "import_table": {
+      "app": 89,
+      "datetime": 24,
+      "sqlalchemy": 17,
+      "fastapi": 12,
+      "pytest": 10,
+      "pathlib": 9,
+      "collections": 8,
+      "pydantic": 8,
+      "ipaddress": 6,
+      "alembic": 6,
+      "os": 4,
+      "json": 4,
+      "hmac": 3,
+      "enum": 3,
+      "logging": 3,
+      "typing": 3,
+      "hashlib": 2,
+      "dataclasses": 2,
+      "time": 2,
+      "uuid": 2,
+      "re": 2,
+      "csv": 2,
+      "io": 2,
+      "base64": 1,
+      "secrets": 1,
+      "contextlib": 1,
+      "prometheus_client": 1,
+      "sys": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "detection_settings: DetectionSettings | None = None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "settings = detection_settings or DetectionSettings.from_environment()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 86,
+        "token": "settings",
+        "text": "application.state.detection_settings = settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 90,
+        "token": "include_router",
+        "text": "application.include_router(router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 106,
+        "token": "request.state",
+        "text": "request.state.request_id = request_id"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 12,
+        "token": "app.state",
+        "text": "return request.app.state.repository"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 15,
+        "token": "settings",
+        "text": "def get_detection_settings(request: Request) -> DetectionSettings:"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 16,
+        "token": "app.state",
+        "text": "return request.app.state.detection_settings"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 23,
+        "token": "app.state",
+        "text": "token = request.cookies.get(request.app.state.session_cookie_name)"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 45,
+        "token": "app.state",
+        "text": "cookie_token = request.cookies.get(request.app.state.csrf_cookie_name)"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 22,
+        "token": "settings",
+        "text": "get_detection_settings,"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 60,
+        "token": "settings",
+        "text": "Depends(get_detection_settings),"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 78,
+        "token": "settings",
+        "text": "settings: SettingsDependency,"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 92,
+        "token": "settings",
+        "text": "contents = await file.read(settings.max_upload_bytes + 1)"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 93,
+        "token": "settings",
+        "text": "if len(contents) > settings.max_upload_bytes:"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 96,
+        "token": "settings",
+        "text": "detail=f\"Log file must not exceed {settings.max_upload_mb} MB.\","
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 107,
+        "token": "settings",
+        "text": "if len(lines) > settings.max_log_lines:"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 111,
+        "token": "settings",
+        "text": "f\"Log file must not exceed {settings.max_log_lines:,} lines.\""
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 118,
+        "token": "settings",
+        "text": "failure_threshold=settings.brute_force_threshold,"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 119,
+        "token": "settings",
+        "text": "window=timedelta(seconds=settings.brute_force_window_seconds),"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 122,
+        "token": "settings",
+        "text": "username_threshold=settings.password_spray_user_threshold,"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 123,
+        "token": "settings",
+        "text": "window=timedelta(seconds=settings.password_spray_window_seconds),"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 126,
+        "token": "settings",
+        "text": "failure_threshold=settings.suspicious_success_failure_threshold,"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 128,
+        "token": "settings",
+        "text": "seconds=settings.suspicious_success_window_seconds"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 149,
+        "token": "app.state",
+        "text": "request.app.state.observability.record_import("
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 156,
+        "token": "app.state",
+        "text": "request.app.state.logger.info("
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 159,
+        "token": "request.state",
+        "text": "\"request_id\": request.state.request_id,"
+      },
+      {
+        "file": "tests/test_auth.py",
+        "line": 140,
+        "token": "app.state",
+        "text": "repository = client.app.state.repository"
+      },
+      {
+        "file": "tests/test_auth.py",
+        "line": 231,
+        "token": "app.state",
+        "text": "repository = client.app.state.repository"
+      },
+      {
+        "file": "tests/test_auth.py",
+        "line": 372,
+        "token": "app.state",
+        "text": "entries = client.app.state.repository.list_audit_entries()"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 20,
+        "token": "settings",
+        "text": "settings = DetectionSettings.from_environment()"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 22,
+        "token": "settings",
+        "text": "assert settings == DetectionSettings()"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 23,
+        "token": "settings",
+        "text": "assert settings.max_upload_bytes == 2 * 1024 * 1024"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 26,
+        "token": "settings",
+        "text": "def test_loads_detection_and_upload_settings("
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 38,
+        "token": "settings",
+        "text": "settings = DetectionSettings.from_environment()"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 40,
+        "token": "settings",
+        "text": "assert settings.brute_force_threshold == 8"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 41,
+        "token": "settings",
+        "text": "assert settings.brute_force_window_seconds == 120"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 42,
+        "token": "settings",
+        "text": "assert settings.password_spray_user_threshold == 7"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 43,
+        "token": "settings",
+        "text": "assert settings.password_spray_window_seconds == 240"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 44,
+        "token": "settings",
+        "text": "assert settings.suspicious_success_failure_threshold == 4"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

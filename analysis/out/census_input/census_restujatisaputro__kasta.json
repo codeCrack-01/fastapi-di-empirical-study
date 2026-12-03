@@ -1,0 +1,328 @@
+{
+  "full_name": "restujatisaputro/kasta",
+  "commit_sha": "66e93951feca9192b36616abec84b10aeaa59ac1",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 75,
+    "security_total": 0,
+    "annotated_depends_total": 75,
+    "yield_dep_total": 1
+  },
+  "depends_total": 75,
+  "coverage": {
+    "files_total": 192,
+    "files_production": 169,
+    "files_test": 23,
+    "pct_production": 0.8802
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 193,
+    "py_loc": 31076,
+    "import_table": {
+      "kasta_api": 521,
+      "sqlalchemy": 111,
+      "uuid": 108,
+      "datetime": 78,
+      "fastapi": 56,
+      "typing": 49,
+      "decimal": 41,
+      "__future__": 39,
+      "collections": 34,
+      "pytest": 20,
+      "alembic": 19,
+      "starlette": 19,
+      "pydantic": 18,
+      "tests": 15,
+      "dataclasses": 13,
+      "io": 11,
+      "logging": 10,
+      "enum": 10,
+      "asyncio": 7,
+      "json": 6,
+      "re": 6,
+      "pathlib": 5,
+      "PIL": 5,
+      "urllib": 4,
+      "minio": 4,
+      "zipfile": 4,
+      "time": 3,
+      "os": 3,
+      "secrets": 3,
+      "csv": 3,
+      "sys": 2,
+      "argparse": 2,
+      "ipaddress": 2,
+      "functools": 2,
+      "email": 2,
+      "jwt": 2,
+      "argon2": 2,
+      "unicodedata": 2,
+      "warnings": 2,
+      "xml": 2,
+      "httpx": 2,
+      "hypothesis": 2,
+      "selectors": 1,
+      "contextlib": 1,
+      "pydantic_settings": 1,
+      "contextvars": 1,
+      "http": 1,
+      "struct": 1,
+      "smtplib": 1,
+      "base64": 1,
+      "hashlib": 1,
+      "hmac": 1,
+      "cryptography": 1,
+      "email_validator": 1,
+      "zoneinfo": 1,
+      "math": 1,
+      "calendar": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/migrations/env.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from kasta_api.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/migrations/env.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "database_url = get_settings().database_url.replace(\"%\", \"%%\")"
+      },
+      {
+        "file": "apps/api/src/kasta_api/main.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from kasta_api.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/src/kasta_api/main.py",
+        "line": 17,
+        "token": "RequestContext",
+        "text": "from kasta_api.core.middleware import ErrorHandlingMiddleware, RequestContextMiddleware"
+      },
+      {
+        "file": "apps/api/src/kasta_api/main.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/src/kasta_api/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "if settings.mail_enabled or settings.whatsapp_enabled:"
+      },
+      {
+        "file": "apps/api/src/kasta_api/main.py",
+        "line": 30,
+        "token": "settings",
+        "text": "delivery_task = asyncio.create_task(run_delivery_worker(settings))"
+      },
+      {
+        "file": "apps/api/src/kasta_api/main.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/src/kasta_api/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level, settings.log_format)"
+      },
+      {
+        "file": "apps/api/src/kasta_api/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.expose_api_docs else None,"
+      },
+      {
+        "file": "apps/api/src/kasta_api/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "redoc_url=\"/redoc\" if settings.expose_api_docs else None,"
+      },
+      {
+        "file": "apps/api/src/kasta_api/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "openapi_url=\"/openapi.json\" if settings.expose_api_docs else None,"
+      },
+      {
+        "file": "apps/api/src/kasta_api/main.py",
+        "line": 60,
+        "token": "add_middleware",
+        "text": "app.add_middleware(ErrorHandlingMiddleware)"
+      },
+      {
+        "file": "apps/api/src/kasta_api/main.py",
+        "line": 61,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/src/kasta_api/main.py",
+        "line": 63,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_strings,"
+      },
+      {
+        "file": "apps/api/src/kasta_api/main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "allow_credentials=settings.cors_allow_credentials,"
+      },
+      {
+        "file": "apps/api/src/kasta_api/main.py",
+        "line": 66,
+        "token": "settings",
+        "text": "allow_headers=[\"Authorization\", \"Content-Type\", settings.request_id_header],"
+      },
+      {
+        "file": "apps/api/src/kasta_api/main.py",
+        "line": 67,
+        "token": "settings",
+        "text": "expose_headers=[settings.request_id_header],"
+      },
+      {
+        "file": "apps/api/src/kasta_api/main.py",
+        "line": 69,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware, production=settings.environment == \"production\")"
+      },
+      {
+        "file": "apps/api/src/kasta_api/main.py",
+        "line": 70,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RateLimitMiddleware, settings=settings)"
+      },
+      {
+        "file": "apps/api/src/kasta_api/main.py",
+        "line": 71,
+        "token": "RequestContext",
+        "text": "app.add_middleware(RequestContextMiddleware, header_name=settings.request_id_header)"
+      },
+      {
+        "file": "apps/api/src/kasta_api/main.py",
+        "line": 73,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "apps/api/src/kasta_api/seed_demo.py",
+        "line": 1044,
+        "token": "get_settings",
+        "text": "from kasta_api.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/src/kasta_api/seed_demo.py",
+        "line": 1046,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/src/kasta_api/seed_demo.py",
+        "line": 1047,
+        "token": "settings",
+        "text": "if settings.environment == \"production\":"
+      },
+      {
+        "file": "apps/api/src/kasta_api/api/dependencies.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from kasta_api.core.config import Settings, get_settings"
+      },
+      {
+        "file": "apps/api/src/kasta_api/api/dependencies.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "SettingsDependency = Annotated[Settings, Depends(get_settings)]"
+      },
+      {
+        "file": "apps/api/src/kasta_api/api/router.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "api_router.include_router(health.router, prefix=\"/health\", tags=[\"system\"])"
+      },
+      {
+        "file": "apps/api/src/kasta_api/api/router.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router, tags=[\"auth\"])"
+      },
+      {
+        "file": "apps/api/src/kasta_api/api/router.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "api_router.include_router(businesses.router, tags=[\"businesses\"])"
+      },
+      {
+        "file": "apps/api/src/kasta_api/api/router.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "api_router.include_router(inventory, tags=[\"inventory\"])"
+      },
+      {
+        "file": "apps/api/src/kasta_api/api/router.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "api_router.include_router(accounting, tags=[\"accounting\"])"
+      },
+      {
+        "file": "apps/api/src/kasta_api/api/router.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "api_router.include_router(transactions, tags=[\"transactions\"])"
+      },
+      {
+        "file": "apps/api/src/kasta_api/api/router.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "api_router.include_router(ocr, tags=[\"ocr\"])"
+      },
+      {
+        "file": "apps/api/src/kasta_api/api/router.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "api_router.include_router(privacy, tags=[\"privacy\"])"
+      },
+      {
+        "file": "apps/api/src/kasta_api/api/router.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "api_router.include_router(obligations)"
+      },
+      {
+        "file": "apps/api/src/kasta_api/api/router.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "api_router.include_router(closing, tags=[\"closing\"])"
+      },
+      {
+        "file": "apps/api/src/kasta_api/api/router.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "api_router.include_router(reports, tags=[\"reports\"])"
+      },
+      {
+        "file": "apps/api/src/kasta_api/api/router.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "api_router.include_router(sync.router)"
+      },
+      {
+        "file": "apps/api/src/kasta_api/api/router.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "api_router.include_router(mentors)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

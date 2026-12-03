@@ -1,0 +1,305 @@
+{
+  "full_name": "danimall/file_migration",
+  "commit_sha": "15cda8d3316131e827d0760c0effe486f7eccdd0",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 55,
+    "files_production": 39,
+    "files_test": 16,
+    "pct_production": 0.7091
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 55,
+    "py_loc": 6616,
+    "import_table": {
+      "filemig": 170,
+      "__future__": 46,
+      "asyncio": 11,
+      "pytest": 10,
+      "pathlib": 9,
+      "httpx": 9,
+      "fastapi": 8,
+      "hashlib": 8,
+      "typing": 5,
+      "json": 4,
+      "collections": 4,
+      "os": 4,
+      "dataclasses": 4,
+      "secrets": 3,
+      "datetime": 3,
+      "contextlib": 2,
+      "time": 2,
+      "urllib": 2,
+      "base64": 2,
+      "sqlite3": 2,
+      "hmac": 1,
+      "starlette": 1,
+      "argparse": 1,
+      "uvicorn": 1,
+      "functools": 1,
+      "pydantic": 1,
+      "pydantic_settings": 1,
+      "random": 1,
+      "importlib": 1,
+      "enum": 1,
+      "shutil": 1,
+      "pytest_asyncio": 1,
+      "respx": 1,
+      "stat": 1,
+      "tests": 1
+    },
+    "hits": [
+      {
+        "file": "src/filemig/app.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "from filemig.config import Settings, get_settings"
+      },
+      {
+        "file": "src/filemig/app.py",
+        "line": 26,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "src/filemig/app.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "src/filemig/app.py",
+        "line": 31,
+        "token": "settings",
+        "text": "service = MigrationService(settings)"
+      },
+      {
+        "file": "src/filemig/app.py",
+        "line": 32,
+        "token": "app.state",
+        "text": "app.state.service = service"
+      },
+      {
+        "file": "src/filemig/app.py",
+        "line": 40,
+        "token": "app.state",
+        "text": "app.state.csrf_token = secrets.token_urlsafe(32)"
+      },
+      {
+        "file": "src/filemig/app.py",
+        "line": 47,
+        "token": "app.state",
+        "text": "supplied, request.app.state.csrf_token"
+      },
+      {
+        "file": "src/filemig/app.py",
+        "line": 61,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware, allowed_hosts=[settings.host])"
+      },
+      {
+        "file": "src/filemig/app.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "src/filemig/cli.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from filemig.config import LOOPBACK_HOST, get_settings"
+      },
+      {
+        "file": "src/filemig/cli.py",
+        "line": 47,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/filemig/cli.py",
+        "line": 48,
+        "token": "settings",
+        "text": "host = args.host or settings.host"
+      },
+      {
+        "file": "src/filemig/cli.py",
+        "line": 49,
+        "token": "settings",
+        "text": "port = args.port or settings.port"
+      },
+      {
+        "file": "src/filemig/cli.py",
+        "line": 57,
+        "token": "get_settings",
+        "text": "service = MigrationService(get_settings())"
+      },
+      {
+        "file": "src/filemig/cli.py",
+        "line": 76,
+        "token": "get_settings",
+        "text": "service = MigrationService(get_settings())"
+      },
+      {
+        "file": "src/filemig/config.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/filemig/config.py",
+        "line": 130,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/filemig/service.py",
+        "line": 37,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "src/filemig/service.py",
+        "line": 38,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "src/filemig/service.py",
+        "line": 39,
+        "token": "settings",
+        "text": "self.db = Database(settings.db_path)"
+      },
+      {
+        "file": "src/filemig/service.py",
+        "line": 40,
+        "token": "settings",
+        "text": "self.tokens = TokenStore(settings.secrets_dir)"
+      },
+      {
+        "file": "src/filemig/service.py",
+        "line": 41,
+        "token": "settings",
+        "text": "self.auth = AuthManager(settings, self.tokens)"
+      },
+      {
+        "file": "src/filemig/service.py",
+        "line": 44,
+        "token": "settings",
+        "text": "_pool = max(20, settings.worker_concurrency * 4)"
+      },
+      {
+        "file": "src/filemig/service.py",
+        "line": 61,
+        "token": "settings",
+        "text": "self.settings.ensure_dirs()"
+      },
+      {
+        "file": "src/filemig/service.py",
+        "line": 68,
+        "token": "settings",
+        "text": "await recover(store, self.settings, self.run)"
+      },
+      {
+        "file": "src/filemig/service.py",
+        "line": 105,
+        "token": "settings",
+        "text": "settings=self.settings, store=self.store, dropbox=self.dropbox,"
+      },
+      {
+        "file": "src/filemig/service.py",
+        "line": 153,
+        "token": "settings",
+        "text": "return await scheduler.propose_batch(self.store, self.settings, self.run)"
+      },
+      {
+        "file": "src/filemig/service.py",
+        "line": 160,
+        "token": "settings",
+        "text": "self.store, self.settings, self.run, path_lowers)"
+      },
+      {
+        "file": "src/filemig/service.py",
+        "line": 167,
+        "token": "settings",
+        "text": "self.store, self.settings, self.run, path_lowers)"
+      },
+      {
+        "file": "src/filemig/service.py",
+        "line": 172,
+        "token": "settings",
+        "text": "return await scheduler.plan_all_remaining(self.store, self.settings, self.run)"
+      },
+      {
+        "file": "src/filemig/service.py",
+        "line": 238,
+        "token": "settings",
+        "text": "return await scheduler.quota_status(self.store, self.settings, self.run.id)"
+      },
+      {
+        "file": "src/filemig/clients/auth.py",
+        "line": 19,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, store: TokenStore) -> None:"
+      },
+      {
+        "file": "src/filemig/clients/auth.py",
+        "line": 20,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "src/filemig/clients/auth.py",
+        "line": 48,
+        "token": "settings",
+        "text": "self._settings, token.refresh_token)"
+      },
+      {
+        "file": "src/filemig/clients/auth.py",
+        "line": 51,
+        "token": "settings",
+        "text": "self._settings, token.refresh_token)"
+      },
+      {
+        "file": "src/filemig/clients/oauth_dropbox.py",
+        "line": 31,
+        "token": "settings",
+        "text": "def build_authorize_url(settings: Settings, state: str) -> str:"
+      },
+      {
+        "file": "src/filemig/clients/oauth_dropbox.py",
+        "line": 33,
+        "token": "settings",
+        "text": "\"client_id\": settings.dropbox_app_key,"
+      },
+      {
+        "file": "src/filemig/clients/oauth_dropbox.py",
+        "line": 35,
+        "token": "settings",
+        "text": "\"redirect_uri\": settings.dropbox_redirect_uri,"
+      },
+      {
+        "file": "src/filemig/clients/oauth_dropbox.py",
+        "line": 44,
+        "token": "settings",
+        "text": "settings: Settings, store: TokenStore, code: str"
+      },
+      {
+        "file": "src/filemig/clients/oauth_dropbox.py",
+        "line": 52,
+        "token": "settings",
+        "text": "\"redirect_uri\": settings.dropbox_redirect_uri,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

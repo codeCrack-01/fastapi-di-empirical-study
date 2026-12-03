@@ -1,0 +1,300 @@
+{
+  "full_name": "pete-builds/plex-tautulli-letterboxd",
+  "commit_sha": "6fc52ca5a86eb1502a03246d3f6b9a2dd32d23f8",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 19,
+    "security_total": 0,
+    "annotated_depends_total": 38,
+    "yield_dep_total": 0
+  },
+  "depends_total": 19,
+  "coverage": {
+    "files_total": 35,
+    "files_production": 25,
+    "files_test": 10,
+    "pct_production": 0.7143
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 35,
+    "py_loc": 3611,
+    "import_table": {
+      "boxd_bridge": 83,
+      "__future__": 29,
+      "fastapi": 12,
+      "typing": 11,
+      "datetime": 11,
+      "httpx": 9,
+      "pytest": 8,
+      "zoneinfo": 6,
+      "collections": 5,
+      "dataclasses": 3,
+      "cryptography": 3,
+      "csv": 3,
+      "io": 3,
+      "time": 2,
+      "json": 2,
+      "asyncio": 2,
+      "tests": 2,
+      "enum": 1,
+      "functools": 1,
+      "pydantic": 1,
+      "pydantic_settings": 1,
+      "uuid": 1,
+      "contextlib": 1,
+      "pathlib": 1,
+      "urllib": 1,
+      "threading": 1,
+      "base64": 1,
+      "re": 1,
+      "math": 1,
+      "unicodedata": 1
+    },
+    "hits": [
+      {
+        "file": "src/boxd_bridge/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings and the start-up validation that enforces each mode's contract."
+      },
+      {
+        "file": "src/boxd_bridge/config.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/boxd_bridge/config.py",
+        "line": 145,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/boxd_bridge/deps.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "def get_settings_dep(request: Request) -> Settings:"
+      },
+      {
+        "file": "src/boxd_bridge/deps.py",
+        "line": 27,
+        "token": "app.state",
+        "text": "return request.app.state.settings"
+      },
+      {
+        "file": "src/boxd_bridge/deps.py",
+        "line": 31,
+        "token": "app.state",
+        "text": "return request.app.state.http_client"
+      },
+      {
+        "file": "src/boxd_bridge/deps.py",
+        "line": 35,
+        "token": "app.state",
+        "text": "codec = request.app.state.session_codec"
+      },
+      {
+        "file": "src/boxd_bridge/deps.py",
+        "line": 45,
+        "token": "app.state",
+        "text": "return request.app.state.rate_limiter"
+      },
+      {
+        "file": "src/boxd_bridge/deps.py",
+        "line": 49,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings_dep)],"
+      },
+      {
+        "file": "src/boxd_bridge/deps.py",
+        "line": 55,
+        "token": "settings",
+        "text": "product=settings.app_product_name,"
+      },
+      {
+        "file": "src/boxd_bridge/deps.py",
+        "line": 56,
+        "token": "app.state",
+        "text": "client_identifier=request.app.state.client_identifier,"
+      },
+      {
+        "file": "src/boxd_bridge/deps.py",
+        "line": 81,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "src/boxd_bridge/deps.py",
+        "line": 91,
+        "token": "settings",
+        "text": "if settings.auth_mode is AuthMode.PLEX_OAUTH:"
+      },
+      {
+        "file": "src/boxd_bridge/deps.py",
+        "line": 112,
+        "token": "settings",
+        "text": "rating_policy=RatingPolicy(settings.export_ratings, None),"
+      },
+      {
+        "file": "src/boxd_bridge/deps.py",
+        "line": 115,
+        "token": "settings",
+        "text": "if settings.source_kind is SourceKind.TAUTULLI:"
+      },
+      {
+        "file": "src/boxd_bridge/deps.py",
+        "line": 117,
+        "token": "settings",
+        "text": "settings.tautulli_url or \"\","
+      },
+      {
+        "file": "src/boxd_bridge/deps.py",
+        "line": 118,
+        "token": "settings",
+        "text": "settings.tautulli_apikey or \"\","
+      },
+      {
+        "file": "src/boxd_bridge/deps.py",
+        "line": 120,
+        "token": "settings",
+        "text": "completion_threshold=settings.completion_threshold,"
+      },
+      {
+        "file": "src/boxd_bridge/deps.py",
+        "line": 123,
+        "token": "settings",
+        "text": "rating_policy=RatingPolicy(settings.export_ratings, None),"
+      },
+      {
+        "file": "src/boxd_bridge/deps.py",
+        "line": 126,
+        "token": "settings",
+        "text": "settings.plex_url or \"\","
+      },
+      {
+        "file": "src/boxd_bridge/deps.py",
+        "line": 127,
+        "token": "settings",
+        "text": "settings.plex_token or \"\","
+      },
+      {
+        "file": "src/boxd_bridge/deps.py",
+        "line": 132,
+        "token": "settings",
+        "text": "rating_policy=RatingPolicy(settings.export_ratings, PLEX_OWNER_ACCOUNT_ID),"
+      },
+      {
+        "file": "src/boxd_bridge/main.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from boxd_bridge.config import AuthMode, Settings, get_settings"
+      },
+      {
+        "file": "src/boxd_bridge/main.py",
+        "line": 25,
+        "token": "app.state",
+        "text": "settings: Settings = app.state.settings"
+      },
+      {
+        "file": "src/boxd_bridge/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "timeout=settings.request_timeout_seconds,"
+      },
+      {
+        "file": "src/boxd_bridge/main.py",
+        "line": 31,
+        "token": "app.state",
+        "text": "app.state.http_client = client"
+      },
+      {
+        "file": "src/boxd_bridge/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "src/boxd_bridge/main.py",
+        "line": 36,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "src/boxd_bridge/main.py",
+        "line": 45,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "src/boxd_bridge/main.py",
+        "line": 46,
+        "token": "app.state",
+        "text": "app.state.templates = Jinja2Templates(directory=str(_PACKAGE_DIR / \"templates\"))"
+      },
+      {
+        "file": "src/boxd_bridge/main.py",
+        "line": 47,
+        "token": "app.state",
+        "text": "app.state.rate_limiter = RateLimiter("
+      },
+      {
+        "file": "src/boxd_bridge/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "settings.rate_limit_requests, settings.rate_limit_window_seconds"
+      },
+      {
+        "file": "src/boxd_bridge/main.py",
+        "line": 50,
+        "token": "app.state",
+        "text": "app.state.client_identifier = str(uuid.uuid4())"
+      },
+      {
+        "file": "src/boxd_bridge/main.py",
+        "line": 51,
+        "token": "app.state",
+        "text": "app.state.session_codec = ("
+      },
+      {
+        "file": "src/boxd_bridge/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "SessionCodec(settings.session_secret or \"\", settings.session_ttl_seconds)"
+      },
+      {
+        "file": "src/boxd_bridge/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "if settings.auth_mode is AuthMode.PLEX_OAUTH"
+      },
+      {
+        "file": "src/boxd_bridge/main.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "src/boxd_bridge/main.py",
+        "line": 64,
+        "token": "include_router",
+        "text": "app.include_router(pages.router)"
+      },
+      {
+        "file": "src/boxd_bridge/main.py",
+        "line": 65,
+        "token": "include_router",
+        "text": "app.include_router(export.router)"
+      },
+      {
+        "file": "src/boxd_bridge/main.py",
+        "line": 66,
+        "token": "settings",
+        "text": "if settings.auth_mode is AuthMode.PLEX_OAUTH:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

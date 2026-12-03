@@ -1,0 +1,306 @@
+{
+  "full_name": "aadil-zikre/HelloAgain",
+  "commit_sha": "7de929d994b24110b7655112bae3c5b85b49b4a4",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 67,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 67,
+  "coverage": {
+    "files_total": 34,
+    "files_production": 29,
+    "files_test": 5,
+    "pct_production": 0.8529
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 34,
+    "py_loc": 3375,
+    "import_table": {
+      "app": 79,
+      "sqlalchemy": 28,
+      "datetime": 17,
+      "fastapi": 14,
+      "uuid": 11,
+      "logging": 6,
+      "alembic": 5,
+      "typing": 5,
+      "os": 2,
+      "functools": 2,
+      "pathlib": 2,
+      "pydantic": 2,
+      "psycopg": 2,
+      "flask": 1,
+      "flask_cors": 1,
+      "flask_pymongo": 1,
+      "dotenv": 1,
+      "openai": 1,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "enum": 1,
+      "hashlib": 1,
+      "secrets": 1,
+      "bcrypt": 1,
+      "jwt": 1,
+      "difflib": 1,
+      "re": 1,
+      "dataclasses": 1,
+      "the": 1,
+      "json": 1,
+      "random": 1,
+      "threading": 1,
+      "time": 1,
+      "concurrent": 1,
+      "llama_cpp": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 74,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 10,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, pool_pre_ping=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.routers import anecdotes, auth, cadences, checkins, dev, drafts, interactions, people, settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 14,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 15,
+        "token": "include_router",
+        "text": "app.include_router(people.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 16,
+        "token": "include_router",
+        "text": "app.include_router(anecdotes.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "app.include_router(cadences.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "app.include_router(checkins.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "app.include_router(drafts.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "app.include_router(interactions.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "app.include_router(dev.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "app.include_router(settings.router)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "return jwt.encode(payload, get_settings().secret_key, algorithm=\"HS256\")"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 37,
+        "token": "get_settings",
+        "text": "payload = jwt.decode(token, get_settings().secret_key, algorithms=[\"HS256\"])"
+      },
+      {
+        "file": "backend/app/routers/auth.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/routers/auth.py",
+        "line": 76,
+        "token": "get_settings",
+        "text": "reset_link = f\"{get_settings().password_reset_base_url}?token={raw_token}\""
+      },
+      {
+        "file": "backend/app/routers/settings.py",
+        "line": 13,
+        "token": "settings",
+        "text": "router = APIRouter(prefix=\"/v1/settings\", tags=[\"settings\"])"
+      },
+      {
+        "file": "backend/app/routers/settings.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "def get_settings_profile(user: User = Depends(get_current_user)) -> User:"
+      },
+      {
+        "file": "backend/app/routers/settings.py",
+        "line": 22,
+        "token": "settings",
+        "text": "def update_settings_profile("
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 37,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 49,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 50,
+        "token": "settings",
+        "text": "if settings.use_stub_llm:"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 52,
+        "token": "settings",
+        "text": "return Path(settings.local_llm_model_path).stem"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 63,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 65,
+        "token": "settings",
+        "text": "if settings.local_llm_n_threads is not None:"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 66,
+        "token": "settings",
+        "text": "kwargs[\"n_threads\"] = settings.local_llm_n_threads"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 67,
+        "token": "settings",
+        "text": "kwargs[\"n_threads_batch\"] = settings.local_llm_n_threads"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 69,
+        "token": "settings",
+        "text": "model_path=settings.local_llm_model_path,"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 70,
+        "token": "settings",
+        "text": "n_ctx=settings.local_llm_n_ctx,"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 71,
+        "token": "settings",
+        "text": "n_gpu_layers=settings.local_llm_n_gpu_layers,"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 105,
+        "token": "settings",
+        "text": "\"\"\"Settings → personality/age/gender (app/routers/settings.py) — a"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 164,
+        "token": "get_settings",
+        "text": "if get_settings().use_stub_llm:"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 196,
+        "token": "get_settings",
+        "text": "if get_settings().use_stub_llm:"
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "# engine at import time from get_settings()."
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

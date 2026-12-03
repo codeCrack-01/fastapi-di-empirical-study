@@ -1,0 +1,315 @@
+{
+  "full_name": "PedroooAlmeida/something",
+  "commit_sha": "86f7f4185bbac49396d4cc7a76a59260eae53203",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 52,
+    "files_production": 41,
+    "files_test": 11,
+    "pct_production": 0.7885
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 52,
+    "py_loc": 5499,
+    "import_table": {
+      "gordon": 31,
+      "json": 26,
+      "__future__": 22,
+      "os": 14,
+      "urllib": 9,
+      "re": 8,
+      "fastapi": 8,
+      "pytest": 8,
+      "capture": 8,
+      "argparse": 7,
+      "time": 6,
+      "pathlib": 5,
+      "pydantic": 5,
+      "sys": 5,
+      "uuid": 5,
+      "threading": 4,
+      "asyncio": 4,
+      "dataclasses": 4,
+      "httpx": 4,
+      "base64": 3,
+      "datetime": 3,
+      "anthropic": 3,
+      "numpy": 3,
+      "Quartz": 3,
+      "collections": 2,
+      "typing": 2,
+      "mcp": 1,
+      "sqlite3": 1,
+      "contextlib": 1,
+      "xml": 1,
+      "http": 1,
+      "shutil": 1,
+      "tempfile": 1,
+      "app": 1,
+      "queue": 1,
+      "io": 1,
+      "Vision": 1,
+      "Foundation": 1,
+      "mss": 1,
+      "AppKit": 1,
+      "PIL": 1,
+      "statistics": 1,
+      "string": 1,
+      "functools": 1,
+      "hashlib": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/db.py",
+        "line": 64,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS settings ("
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 97,
+        "token": "settings",
+        "text": "row = c.execute(\"SELECT value FROM settings WHERE key=?\", (key,)).fetchone()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 104,
+        "token": "settings",
+        "text": "\"INSERT INTO settings(key,value) VALUES(?,?) \""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CORSMiddleware, allow_origins=[\"*\"], allow_methods=[\"*\"], allow_headers=[\"*\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 116,
+        "token": "settings",
+        "text": "@app.get(\"/api/settings/personality\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 121,
+        "token": "settings",
+        "text": "@app.put(\"/api/settings/personality\")"
+      },
+      {
+        "file": "backend/scripts/reset_demo.py",
+        "line": 40,
+        "token": "settings",
+        "text": "call(args.base, \"PUT\", \"/api/settings/personality\", {\"personality_id\": \"angry_chef\"})"
+      },
+      {
+        "file": "backend/tests/test_smoke.py",
+        "line": 90,
+        "token": "settings",
+        "text": "client.put(\"/api/settings/personality\", json={\"personality_id\": \"prof\"})"
+      },
+      {
+        "file": "backend/tests/test_smoke.py",
+        "line": 91,
+        "token": "settings",
+        "text": "assert client.get(\"/api/settings/personality\").json()[\"personality_id\"] == \"prof\""
+      },
+      {
+        "file": "backend/tests/test_smoke.py",
+        "line": 94,
+        "token": "settings",
+        "text": "client.put(\"/api/settings/personality\", json={\"personality_id\": \"angry_chef\"})"
+      },
+      {
+        "file": "src/gordon/config.py",
+        "line": 101,
+        "token": "settings",
+        "text": "\"\"\"Re-read env-derived settings (used by tests and the M7 fallback drill).\"\"\""
+      },
+      {
+        "file": "src/gordon/engine.py",
+        "line": 87,
+        "token": "settings",
+        "text": "settings = personality.voice_settings(config.SYNTH_DEFAULT_SEVERITY)"
+      },
+      {
+        "file": "src/gordon/engine.py",
+        "line": 88,
+        "token": "settings",
+        "text": "return safe, voice.start_synthesis(safe, personality.voice_id, settings)"
+      },
+      {
+        "file": "src/gordon/harness.py",
+        "line": 125,
+        "token": "settings",
+        "text": "[(config.SAFE_FALLBACK_ROAST, persona.voice_id, persona.voice_settings(2))]"
+      },
+      {
+        "file": "src/gordon/personalities.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Personality registry: style_note, voice_id, severity -> voice settings."
+      },
+      {
+        "file": "src/gordon/personalities.py",
+        "line": 21,
+        "token": "settings",
+        "text": "# severity (1..3) -> ElevenLabs voice_settings"
+      },
+      {
+        "file": "src/gordon/personalities.py",
+        "line": 22,
+        "token": "settings",
+        "text": "severity_voice_settings: dict[int, dict[str, float | bool]] = field(default_factory=dict)"
+      },
+      {
+        "file": "src/gordon/personalities.py",
+        "line": 28,
+        "token": "settings",
+        "text": "def voice_settings(self, severity: int) -> dict[str, float | bool]:"
+      },
+      {
+        "file": "src/gordon/personalities.py",
+        "line": 29,
+        "token": "settings",
+        "text": "return dict(self.severity_voice_settings.get(severity, self.severity_voice_settings[2]))"
+      },
+      {
+        "file": "src/gordon/personalities.py",
+        "line": 42,
+        "token": "settings",
+        "text": "severity_voice_settings={"
+      },
+      {
+        "file": "src/gordon/personalities.py",
+        "line": 59,
+        "token": "settings",
+        "text": "severity_voice_settings={"
+      },
+      {
+        "file": "src/gordon/voice.py",
+        "line": 9,
+        "token": "settings",
+        "text": "{text, model_id, voice_settings}; low-latency tier model is eleven_flash_v2_5."
+      },
+      {
+        "file": "src/gordon/voice.py",
+        "line": 49,
+        "token": "settings",
+        "text": "def cache_key(text: str, voice_id: str, settings: dict, model_id: str) -> str:"
+      },
+      {
+        "file": "src/gordon/voice.py",
+        "line": 53,
+        "token": "settings",
+        "text": "{\"text\": text, \"voice_id\": voice_id, \"settings\": settings, \"model_id\": model_id},"
+      },
+      {
+        "file": "src/gordon/voice.py",
+        "line": 74,
+        "token": "settings",
+        "text": "def start_synthesis(text: str, voice_id: str, settings: dict) -> SynthHandle:"
+      },
+      {
+        "file": "src/gordon/voice.py",
+        "line": 82,
+        "token": "settings",
+        "text": "key = cache_key(text, voice_id, settings, config.ELEVENLABS_MODEL_ID)"
+      },
+      {
+        "file": "src/gordon/voice.py",
+        "line": 89,
+        "token": "settings",
+        "text": "return SynthHandle(key, \"streaming\", _spawn(key, _synthesize(text, voice_id, settings, key)))"
+      },
+      {
+        "file": "src/gordon/voice.py",
+        "line": 111,
+        "token": "settings",
+        "text": "async def _synthesize(text: str, voice_id: str, settings: dict, key: str) -> Path | None:"
+      },
+      {
+        "file": "src/gordon/voice.py",
+        "line": 115,
+        "token": "settings",
+        "text": "await _elevenlabs_stream(text, voice_id, settings, dest)"
+      },
+      {
+        "file": "src/gordon/voice.py",
+        "line": 121,
+        "token": "settings",
+        "text": "if exc.response.status_code == 422 and \"speed\" in settings:"
+      },
+      {
+        "file": "src/gordon/voice.py",
+        "line": 122,
+        "token": "settings",
+        "text": "retry = {k: v for k, v in settings.items() if k != \"speed\"}"
+      },
+      {
+        "file": "src/gordon/voice.py",
+        "line": 135,
+        "token": "settings",
+        "text": "async def _elevenlabs_stream(text: str, voice_id: str, settings: dict, dest: Path) -> None:"
+      },
+      {
+        "file": "src/gordon/voice.py",
+        "line": 149,
+        "token": "settings",
+        "text": "\"voice_settings\": settings,"
+      },
+      {
+        "file": "src/gordon/voice.py",
+        "line": 217,
+        "token": "settings",
+        "text": "\"\"\"Synthesize (text, voice_id, settings) tuples ahead of the demo; returns keys.\"\"\""
+      },
+      {
+        "file": "src/gordon/voice.py",
+        "line": 219,
+        "token": "settings",
+        "text": "for text, voice_id, settings in items:"
+      },
+      {
+        "file": "src/gordon/voice.py",
+        "line": 220,
+        "token": "settings",
+        "text": "handle = start_synthesis(text, voice_id, settings)"
+      },
+      {
+        "file": "tests/test_engine.py",
+        "line": 57,
+        "token": "settings",
+        "text": "def fake_start(text: str, voice_id: str, settings: dict) -> voice.SynthHandle:"
+      },
+      {
+        "file": "tests/test_engine.py",
+        "line": 58,
+        "token": "settings",
+        "text": "calls.append({\"text\": text, \"voice_id\": voice_id, \"settings\": settings})"
+      },
+      {
+        "file": "tests/test_voice.py",
+        "line": 73,
+        "token": "settings",
+        "text": "if \"speed\" in body[\"voice_settings\"]:"
+      },
+      {
+        "file": "tests/test_voice.py",
+        "line": 81,
+        "token": "settings",
+        "text": "assert \"speed\" in bodies[0][\"voice_settings\"] and \"speed\" not in bodies[1][\"voice_settings\"]"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

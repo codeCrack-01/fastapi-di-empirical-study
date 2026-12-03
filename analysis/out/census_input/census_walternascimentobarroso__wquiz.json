@@ -1,0 +1,260 @@
+{
+  "full_name": "walternascimentobarroso/wquiz",
+  "commit_sha": "5e08d6a440b585932bbbb61957f3bd01fa153a56",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 35,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 35,
+  "coverage": {
+    "files_total": 28,
+    "files_production": 28,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 28,
+    "py_loc": 5319,
+    "import_table": {
+      "app": 47,
+      "sqlalchemy": 12,
+      "fastapi": 10,
+      "json": 8,
+      "__future__": 8,
+      "typing": 7,
+      "pathlib": 7,
+      "collections": 5,
+      "datetime": 5,
+      "re": 5,
+      "pydantic": 3,
+      "random": 3,
+      "functools": 2,
+      "enum": 2,
+      "difflib": 2,
+      "seed_explanations": 2,
+      "sys": 2,
+      "contextlib": 1,
+      "pydantic_settings": 1,
+      "jose": 1,
+      "passlib": 1,
+      "export_udemy_csv": 1,
+      "subprocess": 1,
+      "tempfile": 1,
+      "csv": 1,
+      "hashlib": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "app.include_router(quizzes.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(sessions.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(admin.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "\"name\": settings.app_name,"
+      },
+      {
+        "file": "backend/app/api/sessions.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/api/sessions.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/sessions.py",
+        "line": 24,
+        "token": "settings",
+        "text": "limit_minutes = getattr(session, \"time_limit_minutes\", None) or settings.session_time_limit_minutes"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 59,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/core/database.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/core/database.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/core/database.py",
+        "line": 9,
+        "token": "settings",
+        "text": "database_url = settings.sqlalchemy_database_url"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 22,
+        "token": "settings",
+        "text": "expire = datetime.now(UTC) + timedelta(minutes=settings.access_token_expire_minutes)"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 26,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 31,
+        "token": "settings",
+        "text": "return jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])"
+      },
+      {
+        "file": "backend/app/services/bootstrap.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/services/bootstrap.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/services/bootstrap.py",
+        "line": 36,
+        "token": "settings",
+        "text": "if admin.email != settings.admin_email:"
+      },
+      {
+        "file": "backend/app/services/bootstrap.py",
+        "line": 37,
+        "token": "settings",
+        "text": "admin.email = settings.admin_email"
+      },
+      {
+        "file": "backend/app/services/bootstrap.py",
+        "line": 39,
+        "token": "settings",
+        "text": "if not verify_password(settings.admin_password, admin.hashed_password):"
+      },
+      {
+        "file": "backend/app/services/bootstrap.py",
+        "line": 40,
+        "token": "settings",
+        "text": "admin.hashed_password = hash_password(settings.admin_password)"
+      },
+      {
+        "file": "backend/app/services/bootstrap.py",
+        "line": 47,
+        "token": "settings",
+        "text": "email=settings.admin_email,"
+      },
+      {
+        "file": "backend/app/services/bootstrap.py",
+        "line": 48,
+        "token": "settings",
+        "text": "hashed_password=hash_password(settings.admin_password),"
+      },
+      {
+        "file": "backend/app/services/sessions.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/services/sessions.py",
+        "line": 73,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/services/sessions.py",
+        "line": 96,
+        "token": "settings",
+        "text": "else settings.session_time_limit_minutes"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 34
+}

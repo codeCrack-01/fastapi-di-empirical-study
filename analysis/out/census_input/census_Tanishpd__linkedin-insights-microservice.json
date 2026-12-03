@@ -1,0 +1,200 @@
+{
+  "full_name": "Tanishpd/linkedin-insights-microservice",
+  "commit_sha": "118f5d4c7cb2ef4ca367313e50adfab2712fd434",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 2,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 2,
+  "coverage": {
+    "files_total": 18,
+    "files_production": 17,
+    "files_test": 1,
+    "pct_production": 0.9444
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 18,
+    "py_loc": 1604,
+    "import_table": {
+      "app": 24,
+      "typing": 11,
+      "datetime": 7,
+      "selenium": 6,
+      "beanie": 5,
+      "pydantic": 5,
+      "fastapi": 3,
+      "json": 2,
+      "requests": 1,
+      "pydantic_settings": 1,
+      "motor": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "math": 1,
+      "openai": 1,
+      "redis": 1,
+      "asyncio": 1,
+      "re": 1,
+      "bs4": 1,
+      "time": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "app/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "\"\"\"Application configuration settings\"\"\""
+      },
+      {
+        "file": "app/config.py",
+        "line": 37,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/database.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 19,
+        "token": "settings",
+        "text": "db.client = AsyncIOMotorClient(settings.mongodb_url)"
+      },
+      {
+        "file": "app/database.py",
+        "line": 21,
+        "token": "settings",
+        "text": "database=db.client[settings.database_name],"
+      },
+      {
+        "file": "app/database.py",
+        "line": 24,
+        "token": "settings",
+        "text": "print(f\"✅ Connected to MongoDB: {settings.database_name}\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 66,
+        "token": "settings",
+        "text": "host=settings.app_host,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 67,
+        "token": "settings",
+        "text": "port=settings.app_port,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 68,
+        "token": "settings",
+        "text": "reload=settings.debug"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 22,
+        "token": "settings",
+        "text": "email=settings.linkedin_email,"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 23,
+        "token": "settings",
+        "text": "password=settings.linkedin_password"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 152,
+        "token": "settings",
+        "text": "posts_data = await scraper.scrape_company_posts(page_id, max_posts=settings.max_posts_per_page)"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 441,
+        "token": "settings",
+        "text": "posts_data = await scraper.scrape_company_posts(page_id, max_posts=settings.max_posts_per_page)"
+      },
+      {
+        "file": "app/services/ai_service.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/ai_service.py",
+        "line": 11,
+        "token": "settings",
+        "text": "if settings.openai_api_key:"
+      },
+      {
+        "file": "app/services/ai_service.py",
+        "line": 12,
+        "token": "settings",
+        "text": "self.client = AsyncOpenAI(api_key=settings.openai_api_key)"
+      },
+      {
+        "file": "app/services/cache.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/cache.py",
+        "line": 17,
+        "token": "settings",
+        "text": "f\"redis://{settings.redis_host}:{settings.redis_port}/{settings.redis_db}\","
+      },
+      {
+        "file": "app/services/cache.py",
+        "line": 22,
+        "token": "settings",
+        "text": "print(f\"✅ Connected to Redis: {settings.redis_host}:{settings.redis_port}\")"
+      },
+      {
+        "file": "app/services/cache.py",
+        "line": 53,
+        "token": "settings",
+        "text": "ttl = ttl or settings.cache_ttl"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 25
+}

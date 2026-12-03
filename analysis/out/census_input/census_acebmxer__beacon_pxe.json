@@ -1,0 +1,303 @@
+{
+  "full_name": "acebmxer/beacon_pxe",
+  "commit_sha": "b1ec93e8d72e9670e653ebd86535b2c94551f66d",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 93,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 93,
+  "coverage": {
+    "files_total": 38,
+    "files_production": 31,
+    "files_test": 7,
+    "pct_production": 0.8158
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 39,
+    "py_loc": 6580,
+    "import_table": {
+      "sqlalchemy": 35,
+      "fastapi": 25,
+      "app": 24,
+      "pathlib": 11,
+      "logging": 7,
+      "__future__": 7,
+      "os": 6,
+      "shutil": 6,
+      "pytest": 6,
+      "datetime": 5,
+      "re": 5,
+      "urllib": 5,
+      "secrets": 4,
+      "json": 4,
+      "starlette": 4,
+      "tempfile": 4,
+      "threading": 4,
+      "subprocess": 4,
+      "time": 4,
+      "the": 3,
+      "ipaddress": 2,
+      "hashlib": 2,
+      "sqlite3": 2,
+      "passlib": 1,
+      "contextlib": 1,
+      "asyncio": 1,
+      "random": 1,
+      "string": 1,
+      "stat": 1,
+      "zipfile": 1,
+      "pyotp": 1,
+      "segno": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "web/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "All mutable runtime settings (DHCP mode, theme, service toggles, ...) live in the"
+      },
+      {
+        "file": "web/app/config.py",
+        "line": 109,
+        "token": "settings",
+        "text": "# Defaults for first-run / settings, sourced from env so .env can seed them."
+      },
+      {
+        "file": "web/app/deps.py",
+        "line": 94,
+        "token": "request.state",
+        "text": "\"csp_nonce\": getattr(request.state, \"csp_nonce\", \"\"),"
+      },
+      {
+        "file": "web/app/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from .routers import (auth, dashboard, settings, images, drivers, users, setup,"
+      },
+      {
+        "file": "web/app/main.py",
+        "line": 114,
+        "token": "request.state",
+        "text": "request.state.csp_nonce = nonce"
+      },
+      {
+        "file": "web/app/main.py",
+        "line": 155,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SessionMiddleware, secret_key=config.SECRET_KEY,"
+      },
+      {
+        "file": "web/app/main.py",
+        "line": 160,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "web/app/main.py",
+        "line": 161,
+        "token": "include_router",
+        "text": "app.include_router(setup.router)"
+      },
+      {
+        "file": "web/app/main.py",
+        "line": 162,
+        "token": "include_router",
+        "text": "app.include_router(dashboard.router)"
+      },
+      {
+        "file": "web/app/main.py",
+        "line": 163,
+        "token": "include_router",
+        "text": "app.include_router(settings.router)"
+      },
+      {
+        "file": "web/app/main.py",
+        "line": 164,
+        "token": "include_router",
+        "text": "app.include_router(images.router)"
+      },
+      {
+        "file": "web/app/main.py",
+        "line": 165,
+        "token": "include_router",
+        "text": "app.include_router(drivers.router)"
+      },
+      {
+        "file": "web/app/main.py",
+        "line": 166,
+        "token": "include_router",
+        "text": "app.include_router(users.router)"
+      },
+      {
+        "file": "web/app/main.py",
+        "line": 167,
+        "token": "include_router",
+        "text": "app.include_router(track.router)"
+      },
+      {
+        "file": "web/app/main.py",
+        "line": 168,
+        "token": "include_router",
+        "text": "app.include_router(updates.router)"
+      },
+      {
+        "file": "web/app/models.py",
+        "line": 61,
+        "token": "settings",
+        "text": "__tablename__ = \"settings\""
+      },
+      {
+        "file": "web/app/store.py",
+        "line": 39,
+        "token": "settings",
+        "text": "def all_settings(db: Session) -> dict[str, str]:"
+      },
+      {
+        "file": "web/app/routers/dashboard.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from ..store import all_settings"
+      },
+      {
+        "file": "web/app/routers/dashboard.py",
+        "line": 21,
+        "token": "settings",
+        "text": "settings = all_settings(db)"
+      },
+      {
+        "file": "web/app/routers/dashboard.py",
+        "line": 27,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "web/app/routers/dashboard.py",
+        "line": 139,
+        "token": "settings",
+        "text": "settings = all_settings(db)"
+      },
+      {
+        "file": "web/app/routers/dashboard.py",
+        "line": 145,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "web/app/routers/settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Server settings: DHCP mode, services, boot menu, theme, backup/restore.\"\"\""
+      },
+      {
+        "file": "web/app/routers/settings.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from ..store import all_settings, set_setting, strip_control_chars"
+      },
+      {
+        "file": "web/app/routers/settings.py",
+        "line": 32,
+        "token": "settings",
+        "text": "@router.get(\"/settings\")"
+      },
+      {
+        "file": "web/app/routers/settings.py",
+        "line": 33,
+        "token": "settings",
+        "text": "def settings_page(request: Request, user: User = Depends(require_admin),"
+      },
+      {
+        "file": "web/app/routers/settings.py",
+        "line": 35,
+        "token": "settings",
+        "text": "return render(request, db, \"settings.html\","
+      },
+      {
+        "file": "web/app/routers/settings.py",
+        "line": 36,
+        "token": "settings",
+        "text": "active=\"settings\", settings=all_settings(db), saved=False,"
+      },
+      {
+        "file": "web/app/routers/settings.py",
+        "line": 40,
+        "token": "settings",
+        "text": "@router.post(\"/settings\")"
+      },
+      {
+        "file": "web/app/routers/settings.py",
+        "line": 41,
+        "token": "settings",
+        "text": "async def settings_save(request: Request, user: User = Depends(require_admin),"
+      },
+      {
+        "file": "web/app/routers/settings.py",
+        "line": 66,
+        "token": "settings",
+        "text": "return render(request, db, \"settings.html\","
+      },
+      {
+        "file": "web/app/routers/settings.py",
+        "line": 67,
+        "token": "settings",
+        "text": "active=\"settings\", settings=all_settings(db), saved=True,"
+      },
+      {
+        "file": "web/app/routers/settings.py",
+        "line": 75,
+        "token": "settings",
+        "text": "current = all_settings(db).get(\"theme\", \"dark\")"
+      },
+      {
+        "file": "web/app/routers/setup.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from ..store import all_settings, set_setting, strip_control_chars"
+      },
+      {
+        "file": "web/app/routers/setup.py",
+        "line": 25,
+        "token": "settings",
+        "text": "return render(request, db, \"setup.html\", settings=all_settings(db),"
+      },
+      {
+        "file": "web/app/services/bootstrap.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"First-start bootstrap: seed settings and create the default admin account.\"\"\""
+      },
+      {
+        "file": "web/app/services/bootstrap.py",
+        "line": 44,
+        "token": "settings",
+        "text": "# Seed default settings that aren't present yet."
+      },
+      {
+        "file": "web/app/services/dnsmasq.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Generate dnsmasq.conf from current settings (proxyDHCP or full DHCP).\"\"\""
+      },
+      {
+        "file": "web/app/services/dnsmasq.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from ..store import all_settings"
+      },
+      {
+        "file": "web/app/services/dnsmasq.py",
+        "line": 69,
+        "token": "settings",
+        "text": "def build_config(settings: dict) -> str:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

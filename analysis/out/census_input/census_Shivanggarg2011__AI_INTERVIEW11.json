@@ -1,0 +1,296 @@
+{
+  "full_name": "Shivanggarg2011/AI_INTERVIEW11",
+  "commit_sha": "e1b916a2cc5ecf44d3666e3123ac052a617a5f03",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 13,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 13,
+  "coverage": {
+    "files_total": 39,
+    "files_production": 39,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 39,
+    "py_loc": 2349,
+    "import_table": {
+      "app": 81,
+      "sqlalchemy": 18,
+      "datetime": 9,
+      "fastapi": 7,
+      "uuid": 4,
+      "pydantic": 4,
+      "functools": 3,
+      "asyncio": 3,
+      "httpx": 2,
+      "json": 2,
+      "io": 2,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "contextlib": 1,
+      "enum": 1,
+      "random": 1,
+      "re": 1,
+      "fitz": 1,
+      "faster_whisper": 1,
+      "wave": 1,
+      "pathlib": 1,
+      "piper": 1,
+      "logging": 1,
+      "sys": 1,
+      "base64": 1,
+      "Phase": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 42,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 10,
+        "token": "settings",
+        "text": "_is_sqlite = settings.database_url.startswith(\"sqlite\")"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 13,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, connect_args=_connect_args)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "allow_origins=[o.strip() for o in settings.cors_allow_origins.split(\",\") if o.strip()],"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "app.include_router(interview_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(interview_ws_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(coding_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "include_router",
+        "text": "app.include_router(resume_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "app.include_router(coaching_router)"
+      },
+      {
+        "file": "backend/app/services/interview_engine.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/services/interview_engine.py",
+        "line": 166,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/services/interview_engine.py",
+        "line": 169,
+        "token": "settings",
+        "text": "interview.question_count >= settings.max_questions_per_interview"
+      },
+      {
+        "file": "backend/app/services/judge0_service.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/services/judge0_service.py",
+        "line": 31,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/services/judge0_service.py",
+        "line": 33,
+        "token": "settings",
+        "text": "if settings.judge0_api_key:"
+      },
+      {
+        "file": "backend/app/services/judge0_service.py",
+        "line": 34,
+        "token": "settings",
+        "text": "headers[\"X-RapidAPI-Key\"] = settings.judge0_api_key"
+      },
+      {
+        "file": "backend/app/services/judge0_service.py",
+        "line": 35,
+        "token": "settings",
+        "text": "if settings.judge0_api_host:"
+      },
+      {
+        "file": "backend/app/services/judge0_service.py",
+        "line": 36,
+        "token": "settings",
+        "text": "headers[\"X-RapidAPI-Host\"] = settings.judge0_api_host"
+      },
+      {
+        "file": "backend/app/services/judge0_service.py",
+        "line": 42,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/services/judge0_service.py",
+        "line": 47,
+        "token": "settings",
+        "text": "url = f\"{settings.judge0_base_url.rstrip('/')}/submissions\""
+      },
+      {
+        "file": "backend/app/services/judge0_service.py",
+        "line": 55,
+        "token": "settings",
+        "text": "async with httpx.AsyncClient(timeout=settings.judge0_request_timeout_seconds) as client:"
+      },
+      {
+        "file": "backend/app/services/judge0_service.py",
+        "line": 66,
+        "token": "settings",
+        "text": "raise Judge0ServiceError(f\"Could not reach Judge0 at {settings.judge0_base_url}: {exc}\") from exc"
+      },
+      {
+        "file": "backend/app/services/judge0_service.py",
+        "line": 90,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/services/judge0_service.py",
+        "line": 91,
+        "token": "settings",
+        "text": "semaphore = asyncio.Semaphore(settings.judge0_max_concurrent_submissions)"
+      },
+      {
+        "file": "backend/app/services/llm_service.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/services/llm_service.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/services/llm_service.py",
+        "line": 44,
+        "token": "settings",
+        "text": "url = f\"{settings.ollama_base_url.rstrip('/')}/api/generate\""
+      },
+      {
+        "file": "backend/app/services/llm_service.py",
+        "line": 46,
+        "token": "settings",
+        "text": "\"model\": settings.ollama_model,"
+      },
+      {
+        "file": "backend/app/services/llm_service.py",
+        "line": 54,
+        "token": "settings",
+        "text": "async with httpx.AsyncClient(timeout=settings.ollama_request_timeout_seconds) as client:"
+      },
+      {
+        "file": "backend/app/services/llm_service.py",
+        "line": 59,
+        "token": "settings",
+        "text": "raise LLMServiceError(f\"Could not reach Ollama at {settings.ollama_base_url}: {exc}\") from exc"
+      },
+      {
+        "file": "backend/app/services/stt_service.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/services/stt_service.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/services/stt_service.py",
+        "line": 22,
+        "token": "settings",
+        "text": "settings.whisper_model_size,"
+      },
+      {
+        "file": "backend/app/services/stt_service.py",
+        "line": 23,
+        "token": "settings",
+        "text": "settings.whisper_device,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

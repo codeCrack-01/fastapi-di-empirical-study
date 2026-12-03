@@ -1,0 +1,186 @@
+{
+  "full_name": "srimanchaudhuri/Momentum-AI",
+  "commit_sha": "ee77098b2eab942e4a9ea95ab9a170a6ad4806d3",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 33,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 33,
+  "coverage": {
+    "files_total": 39,
+    "files_production": 39,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 39,
+    "py_loc": 2771,
+    "import_table": {
+      "app": 39,
+      "datetime": 20,
+      "bson": 16,
+      "models": 15,
+      "fastapi": 14,
+      "typing": 9,
+      "services": 9,
+      "pydantic": 9,
+      "middleware": 8,
+      "jose": 3,
+      "pymongo": 2,
+      "routers": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "logging": 1,
+      "sys": 1,
+      "passlib": 1,
+      "uuid": 1
+    },
+    "hits": [
+      {
+        "file": "main.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "title=settings.APP_NAME,"
+      },
+      {
+        "file": "main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=\"/api/auth\", tags=[\"Auth\"])"
+      },
+      {
+        "file": "main.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "app.include_router(users.router, prefix=\"/api/users\", tags=[\"Users\"])"
+      },
+      {
+        "file": "main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(goals.router, prefix=\"/api/goals\", tags=[\"Goals\"])"
+      },
+      {
+        "file": "main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(onboarding.router, prefix=\"/api/onboarding\", tags=[\"Onboarding\"])"
+      },
+      {
+        "file": "main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(plans.router, prefix=\"/api/goals\", tags=[\"Plans & Resources\"])"
+      },
+      {
+        "file": "main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(progress.router, prefix=\"/api/goals\", tags=[\"Progress\"])"
+      },
+      {
+        "file": "main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(notifications.router, prefix=\"/api/notifications\", tags=[\"Notifications\"])"
+      },
+      {
+        "file": "main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(dashboard.router, prefix=\"/api/dashboard\", tags=[\"Dashboard\"])"
+      },
+      {
+        "file": "app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "app/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "\"\"\"Application settings with validation and environment variable loading.\"\"\""
+      },
+      {
+        "file": "app/config.py",
+        "line": 23,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/database.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 31,
+        "token": "settings",
+        "text": "_client = AsyncMongoClient(settings.DB_URL)"
+      },
+      {
+        "file": "app/database.py",
+        "line": 32,
+        "token": "settings",
+        "text": "_database = _client[settings.DB_NAME]"
+      },
+      {
+        "file": "app/database.py",
+        "line": 36,
+        "token": "settings",
+        "text": "logger.info(\"Connected to MongoDB: %s\", settings.DB_NAME)"
+      },
+      {
+        "file": "app/security.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/security.py",
+        "line": 34,
+        "token": "settings",
+        "text": "minutes=settings.JWT_ACCESS_TOKEN_EXPIRE_MINUTES"
+      },
+      {
+        "file": "app/security.py",
+        "line": 37,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM)"
+      },
+      {
+        "file": "app/security.py",
+        "line": 43,
+        "token": "settings",
+        "text": "days=settings.JWT_REFRESH_TOKEN_EXPIRE_DAYS"
+      },
+      {
+        "file": "app/security.py",
+        "line": 46,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM)"
+      },
+      {
+        "file": "app/security.py",
+        "line": 55,
+        "token": "settings",
+        "text": "return jwt.decode(token, settings.JWT_SECRET_KEY, algorithms=[settings.JWT_ALGORITHM])"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 23
+}

@@ -1,0 +1,320 @@
+{
+  "full_name": "nattakit2580/Agent-Invest",
+  "commit_sha": "16dec801c486cd2a87e94729b591aa9f7b6a628a",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 22,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 22,
+  "coverage": {
+    "files_total": 61,
+    "files_production": 60,
+    "files_test": 1,
+    "pct_production": 0.9836
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 69,
+    "py_loc": 11430,
+    "import_table": {
+      "models": 64,
+      "services": 59,
+      "sqlalchemy": 43,
+      "database": 32,
+      "datetime": 31,
+      "fetchers": 25,
+      "config": 24,
+      "agents": 21,
+      "__future__": 21,
+      "fastapi": 16,
+      "typing": 13,
+      "json": 12,
+      "api": 12,
+      "uuid": 10,
+      "time": 8,
+      "collections": 5,
+      "threading": 5,
+      "os": 4,
+      "httpx": 4,
+      "pandas": 4,
+      "pathlib": 4,
+      "apscheduler": 4,
+      "sys": 3,
+      "concurrent": 3,
+      "pydantic": 3,
+      "io": 3,
+      "utils": 3,
+      "re": 3,
+      "yfinance": 3,
+      "requests": 3,
+      "zoneinfo": 3,
+      "dataclasses": 3,
+      "matplotlib": 3,
+      "tasks": 2,
+      "secrets": 2,
+      "feedparser": 2,
+      "xml": 2,
+      "pgvector": 2,
+      "argparse": 2,
+      "pydantic_settings": 1,
+      "functools": 1,
+      "urllib": 1,
+      "contextlib": 1,
+      "hashlib": 1,
+      "ta": 1,
+      "random": 1,
+      "mplfinance": 1,
+      "tempfile": 1,
+      "unittest": 1,
+      "main": 1
+    },
+    "hits": [
+      {
+        "file": "backend/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 77,
+        "token": "settings",
+        "text": "# runtime (stored in the agent_settings table, takes precedence over these)."
+      },
+      {
+        "file": "backend/config.py",
+        "line": 108,
+        "token": "settings",
+        "text": "# RAG settings"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 119,
+        "token": "settings",
+        "text": "# Backward-compatible name. Kept so older env files do not break settings."
+      },
+      {
+        "file": "backend/config.py",
+        "line": 139,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from config import get_settings"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 9,
+        "token": "settings",
+        "text": "if settings.database_url.startswith((\"postgresql\", \"postgres\"))"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 13,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "from config import get_settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "if settings.telegram_bot_token:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 76,
+        "token": "settings",
+        "text": "_cors_origins = [settings.frontend_url, \"http://localhost:3000\"]"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 77,
+        "token": "settings",
+        "text": "_cors_origins += [o.strip() for o in settings.cors_allow_origins.split(\",\") if o.strip()]"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 79,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 82,
+        "token": "settings",
+        "text": "allow_origin_regex=settings.cors_allow_origin_regex or None,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 88,
+        "token": "include_router",
+        "text": "app.include_router(analyze_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 89,
+        "token": "include_router",
+        "text": "app.include_router(predictions_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 90,
+        "token": "include_router",
+        "text": "app.include_router(accuracy_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 91,
+        "token": "include_router",
+        "text": "app.include_router(export_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 92,
+        "token": "include_router",
+        "text": "app.include_router(telegram_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 93,
+        "token": "include_router",
+        "text": "app.include_router(economic_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 94,
+        "token": "include_router",
+        "text": "app.include_router(calendar_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 95,
+        "token": "include_router",
+        "text": "app.include_router(rag_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 96,
+        "token": "include_router",
+        "text": "app.include_router(dataset_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 97,
+        "token": "include_router",
+        "text": "app.include_router(admin_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 98,
+        "token": "include_router",
+        "text": "app.include_router(deep_research_router)"
+      },
+      {
+        "file": "backend/agents/base_agent.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from config import get_settings"
+      },
+      {
+        "file": "backend/agents/base_agent.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/agents/base_agent.py",
+        "line": 23,
+        "token": "settings",
+        "text": "if settings.use_local_model:"
+      },
+      {
+        "file": "backend/agents/base_agent.py",
+        "line": 25,
+        "token": "settings",
+        "text": "url = f\"{settings.local_model_url.rstrip('/')}/chat/completions\""
+      },
+      {
+        "file": "backend/agents/base_agent.py",
+        "line": 27,
+        "token": "settings",
+        "text": "\"model\": settings.local_model_name,"
+      },
+      {
+        "file": "backend/agents/base_agent.py",
+        "line": 36,
+        "token": "settings",
+        "text": "url = f\"{settings.openrouter_base_url}/chat/completions\""
+      },
+      {
+        "file": "backend/agents/base_agent.py",
+        "line": 46,
+        "token": "settings",
+        "text": "\"Authorization\": f\"Bearer {settings.openrouter_api_key}\","
+      },
+      {
+        "file": "backend/agents/base_agent.py",
+        "line": 48,
+        "token": "settings",
+        "text": "\"HTTP-Referer\": settings.frontend_url,"
+      },
+      {
+        "file": "backend/agents/orchestrator.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from agents.base_agent import BaseAgent, settings"
+      },
+      {
+        "file": "backend/api/admin.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from config import get_settings"
+      },
+      {
+        "file": "backend/api/admin.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "expected = get_settings().admin_password"
+      },
+      {
+        "file": "backend/api/admin.py",
+        "line": 74,
+        "token": "get_config",
+        "text": "def get_config(x_admin_password: str | None = Header(default=None)):"
+      },
+      {
+        "file": "backend/api/analyze.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from config import get_settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

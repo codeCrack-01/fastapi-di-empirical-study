@@ -1,0 +1,308 @@
+{
+  "full_name": "localzet/caine-companion",
+  "commit_sha": "f890edd24510845c2286df060b76f2ba88f392b3",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 44,
+    "files_production": 33,
+    "files_test": 11,
+    "pct_production": 0.75
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 44,
+    "py_loc": 5169,
+    "import_table": {
+      "caine_companion": 107,
+      "__future__": 27,
+      "pathlib": 12,
+      "datetime": 10,
+      "pydantic": 8,
+      "json": 7,
+      "uuid": 7,
+      "collections": 7,
+      "re": 6,
+      "logging": 6,
+      "httpx": 6,
+      "fastapi": 5,
+      "asyncio": 5,
+      "typing": 5,
+      "pytest": 4,
+      "hashlib": 3,
+      "os": 3,
+      "uvicorn": 3,
+      "urllib": 3,
+      "yaml": 2,
+      "sqlalchemy": 2,
+      "pymongo": 2,
+      "ast": 1,
+      "shutil": 1,
+      "signal": 1,
+      "subprocess": 1,
+      "tempfile": 1,
+      "argparse": 1,
+      "ipaddress": 1,
+      "socket": 1,
+      "xml": 1,
+      "html": 1,
+      "neo4j": 1,
+      "time": 1,
+      "contextlib": 1,
+      "dataclasses": 1,
+      "enum": 1,
+      "math": 1
+    },
+    "hits": [
+      {
+        "file": "src/caine_companion/config.py",
+        "line": 131,
+        "token": "settings",
+        "text": "def load_settings(path: Path) -> Settings:"
+      },
+      {
+        "file": "src/caine_companion/config.py",
+        "line": 133,
+        "token": "settings",
+        "text": "settings = Settings.model_validate(_read_yaml(config_path))"
+      },
+      {
+        "file": "src/caine_companion/config.py",
+        "line": 135,
+        "token": "settings",
+        "text": "data_dir = settings.app.data_dir"
+      },
+      {
+        "file": "src/caine_companion/config.py",
+        "line": 136,
+        "token": "settings",
+        "text": "profile_path = settings.character.profile_path"
+      },
+      {
+        "file": "src/caine_companion/config.py",
+        "line": 141,
+        "token": "settings",
+        "text": "return settings.model_copy("
+      },
+      {
+        "file": "src/caine_companion/config.py",
+        "line": 143,
+        "token": "settings",
+        "text": "\"app\": settings.app.model_copy(update={\"data_dir\": data_dir}),"
+      },
+      {
+        "file": "src/caine_companion/config.py",
+        "line": 144,
+        "token": "settings",
+        "text": "\"character\": settings.character.model_copy(update={\"profile_path\": profile_path}),"
+      },
+      {
+        "file": "src/caine_companion/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from caine_companion.config import load_settings"
+      },
+      {
+        "file": "src/caine_companion/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "settings = load_settings(args.config)"
+      },
+      {
+        "file": "src/caine_companion/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "create_app(settings),"
+      },
+      {
+        "file": "src/caine_companion/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "host=settings.app.host,"
+      },
+      {
+        "file": "src/caine_companion/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "port=settings.app.port,"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 84,
+        "token": "settings",
+        "text": "def _build_services(settings: Settings) -> ApplicationServices:"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 85,
+        "token": "settings",
+        "text": "store = SqliteCompanionStore(settings.app.data_dir / \"companion.db\")"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 87,
+        "token": "settings",
+        "text": "llm = OpenAICompatibleLlm(settings.llm)"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 88,
+        "token": "settings",
+        "text": "profile = load_character(settings.character.profile_path)"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 90,
+        "token": "settings",
+        "text": "autonomy = AutonomyService(store=store, profile=profile, config=settings.autonomy)"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 92,
+        "token": "settings",
+        "text": "config=settings.knowledge,"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 97,
+        "token": "settings",
+        "text": "config=settings.improvement,"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 104,
+        "token": "settings",
+        "text": "config=settings.code_improvement,"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 107,
+        "token": "settings",
+        "text": "verifier=HttpCodeLabClient(settings.code_improvement),"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 113,
+        "token": "settings",
+        "text": "client=ResearchWorkerClient(settings.research),"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 114,
+        "token": "settings",
+        "text": "config=settings.research,"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 121,
+        "token": "settings",
+        "text": "memory=MemoryEngine(minimum_relevance=settings.memory.minimum_relevance),"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 124,
+        "token": "settings",
+        "text": "reflection=ReflectionEngine(llm, temperature=settings.llm.reflection_temperature),"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 125,
+        "token": "settings",
+        "text": "llm_config=settings.llm,"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 126,
+        "token": "settings",
+        "text": "memory_config=settings.memory,"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 141,
+        "token": "settings",
+        "text": "def create_app(settings: Settings) -> FastAPI:"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 142,
+        "token": "settings",
+        "text": "services = _build_services(settings)"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 181,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app.name, version=\"0.1.0\", lifespan=lifespan)"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 229,
+        "token": "settings",
+        "text": "response = await client.get(f\"{settings.llm.base_url.rstrip('/')}/health\")"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 427,
+        "token": "settings",
+        "text": "\"id\": settings.llm.model,"
+      },
+      {
+        "file": "src/caine_companion/api/app.py",
+        "line": 457,
+        "token": "settings",
+        "text": "\"model\": settings.llm.model,"
+      },
+      {
+        "file": "tests/test_api.py",
+        "line": 16,
+        "token": "settings",
+        "text": "settings = Settings("
+      },
+      {
+        "file": "tests/test_api.py",
+        "line": 22,
+        "token": "settings",
+        "text": "with TestClient(create_app(settings)) as client:"
+      },
+      {
+        "file": "tests/test_api.py",
+        "line": 71,
+        "token": "settings",
+        "text": "settings = Settings("
+      },
+      {
+        "file": "tests/test_api.py",
+        "line": 77,
+        "token": "settings",
+        "text": "with TestClient(create_app(settings)) as client:"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from caine_companion.config import LlmConfig, load_character, load_settings"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 32,
+        "token": "settings",
+        "text": "settings = load_settings(config)"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 34,
+        "token": "settings",
+        "text": "assert settings.app.data_dir == (tmp_path / \"state\").resolve()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

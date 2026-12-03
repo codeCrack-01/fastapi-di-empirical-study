@@ -1,0 +1,311 @@
+{
+  "full_name": "NoLogLeftBehind-AI/switchboard",
+  "commit_sha": "83925d808102150bd4c298faa7ec67a95603f6c7",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 1,
+    "yield_dep_total": 0
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 96,
+    "files_production": 48,
+    "files_test": 48,
+    "pct_production": 0.5
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 96,
+    "py_loc": 11179,
+    "import_table": {
+      "switchboard": 190,
+      "benchmarks": 32,
+      "collections": 28,
+      "json": 27,
+      "httpx": 26,
+      "pytest": 25,
+      "tests": 22,
+      "pydantic": 17,
+      "pathlib": 16,
+      "typing": 15,
+      "fastapi": 15,
+      "respx": 13,
+      "time": 11,
+      "asyncio": 11,
+      "numpy": 10,
+      "dataclasses": 9,
+      "__future__": 8,
+      "fakeredis": 8,
+      "structlog": 5,
+      "argparse": 4,
+      "sys": 4,
+      "random": 4,
+      "redis": 4,
+      "re": 3,
+      "uuid": 3,
+      "hashlib": 3,
+      "prometheus_client": 3,
+      "matplotlib": 2,
+      "contextlib": 2,
+      "sentence_transformers": 2,
+      "openai": 2,
+      "ast": 1,
+      "string": 1,
+      "base64": 1,
+      "yaml": 1,
+      "pydantic_settings": 1,
+      "logging": 1,
+      "abc": 1,
+      "math": 1,
+      "enum": 1,
+      "os": 1
+    },
+    "hits": [
+      {
+        "file": "src/switchboard/api/app.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from switchboard.config.settings import Settings"
+      },
+      {
+        "file": "src/switchboard/api/app.py",
+        "line": 55,
+        "token": "settings",
+        "text": "settings: Settings | None = None,"
+      },
+      {
+        "file": "src/switchboard/api/app.py",
+        "line": 64,
+        "token": "settings",
+        "text": "settings and config."
+      },
+      {
+        "file": "src/switchboard/api/app.py",
+        "line": 66,
+        "token": "settings",
+        "text": "resolved_settings = settings if settings is not None else Settings()"
+      },
+      {
+        "file": "src/switchboard/api/app.py",
+        "line": 67,
+        "token": "settings",
+        "text": "configure_logging(json_logs=resolved_settings.json_logs)"
+      },
+      {
+        "file": "src/switchboard/api/app.py",
+        "line": 71,
+        "token": "settings",
+        "text": "registry = load_models(resolved_settings.models_config_path)"
+      },
+      {
+        "file": "src/switchboard/api/app.py",
+        "line": 72,
+        "token": "settings",
+        "text": "routing = load_routing(resolved_settings.routing_config_path, registry)"
+      },
+      {
+        "file": "src/switchboard/api/app.py",
+        "line": 75,
+        "token": "settings",
+        "text": "resolved_settings.request_timeout_s,"
+      },
+      {
+        "file": "src/switchboard/api/app.py",
+        "line": 76,
+        "token": "settings",
+        "text": "connect=resolved_settings.connect_timeout_s,"
+      },
+      {
+        "file": "src/switchboard/api/app.py",
+        "line": 78,
+        "token": "settings",
+        "text": "limits=httpx.Limits(max_connections=resolved_settings.max_connections),"
+      },
+      {
+        "file": "src/switchboard/api/app.py",
+        "line": 80,
+        "token": "settings",
+        "text": "adapters = build_adapters(resolved_settings, http)"
+      },
+      {
+        "file": "src/switchboard/api/app.py",
+        "line": 90,
+        "token": "settings",
+        "text": "if routing.reliability.request_budget_s <= resolved_settings.request_timeout_s:"
+      },
+      {
+        "file": "src/switchboard/api/app.py",
+        "line": 96,
+        "token": "settings",
+        "text": "request_timeout_s=resolved_settings.request_timeout_s,"
+      },
+      {
+        "file": "src/switchboard/api/app.py",
+        "line": 137,
+        "token": "settings",
+        "text": "resolved_settings.redis_url,"
+      },
+      {
+        "file": "src/switchboard/api/app.py",
+        "line": 140,
+        "token": "settings",
+        "text": "socket_connect_timeout=resolved_settings.redis_timeout_s,"
+      },
+      {
+        "file": "src/switchboard/api/app.py",
+        "line": 141,
+        "token": "settings",
+        "text": "socket_timeout=resolved_settings.redis_timeout_s,"
+      },
+      {
+        "file": "src/switchboard/api/app.py",
+        "line": 146,
+        "token": "settings",
+        "text": "resolved_embedder = MiniLMEmbedder(resolved_settings.embedding_model)"
+      },
+      {
+        "file": "src/switchboard/api/app.py",
+        "line": 149,
+        "token": "app.state",
+        "text": "app.state.gateway = GatewayState("
+      },
+      {
+        "file": "src/switchboard/api/app.py",
+        "line": 150,
+        "token": "settings",
+        "text": "settings=resolved_settings,"
+      },
+      {
+        "file": "src/switchboard/api/app.py",
+        "line": 172,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "src/switchboard/api/routes.py",
+        "line": 110,
+        "token": "app.state",
+        "text": "state: GatewayState | None = getattr(request.app.state, \"gateway\", None)"
+      },
+      {
+        "file": "src/switchboard/api/state.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from switchboard.config.settings import Settings"
+      },
+      {
+        "file": "src/switchboard/api/state.py",
+        "line": 18,
+        "token": "settings",
+        "text": "settings: Settings"
+      },
+      {
+        "file": "src/switchboard/api/state.py",
+        "line": 29,
+        "token": "app.state",
+        "text": "state: GatewayState = request.app.state.gateway"
+      },
+      {
+        "file": "src/switchboard/config/__init__.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Configuration: model registry, routing policy, and runtime settings.\"\"\""
+      },
+      {
+        "file": "src/switchboard/config/__init__.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from switchboard.config.settings import Settings"
+      },
+      {
+        "file": "src/switchboard/config/settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Runtime settings from environment variables (12-factor)."
+      },
+      {
+        "file": "src/switchboard/config/settings.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/switchboard/providers/registry.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from switchboard.config.settings import Settings"
+      },
+      {
+        "file": "src/switchboard/providers/registry.py",
+        "line": 14,
+        "token": "settings",
+        "text": "settings: Settings, http: httpx.AsyncClient"
+      },
+      {
+        "file": "src/switchboard/providers/registry.py",
+        "line": 17,
+        "token": "settings",
+        "text": "\"groq\": GroqAdapter(http, api_key=settings.groq_api_key, base_url=settings.groq_base_url),"
+      },
+      {
+        "file": "src/switchboard/providers/registry.py",
+        "line": 19,
+        "token": "settings",
+        "text": "http, api_key=settings.openai_api_key, base_url=settings.openai_base_url"
+      },
+      {
+        "file": "src/switchboard/providers/registry.py",
+        "line": 22,
+        "token": "settings",
+        "text": "http, api_key=settings.anthropic_api_key, base_url=settings.anthropic_base_url"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from switchboard.config.settings import Settings"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 24,
+        "token": "settings",
+        "text": "def make_test_settings(**overrides: object) -> Settings:"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 40,
+        "token": "settings",
+        "text": "def settings() -> Settings:"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 41,
+        "token": "settings",
+        "text": "return make_test_settings()"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 50,
+        "token": "settings",
+        "text": "def client(settings: Settings) -> Iterator[TestClient]:"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 56,
+        "token": "settings",
+        "text": "app = create_app(settings, redis_client=fakeredis.FakeRedis(), embedder=None)"
+      },
+      {
+        "file": "tests/benchmarks/conftest.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from tests.conftest import make_test_settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

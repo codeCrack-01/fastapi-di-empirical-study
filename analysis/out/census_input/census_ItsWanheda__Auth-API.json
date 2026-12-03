@@ -1,0 +1,298 @@
+{
+  "full_name": "ItsWanheda/Auth-API",
+  "commit_sha": "7e8a851737543547dd9b6f197aa29a2ef2a23415",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 29,
+    "security_total": 0,
+    "annotated_depends_total": 56,
+    "yield_dep_total": 1
+  },
+  "depends_total": 29,
+  "coverage": {
+    "files_total": 52,
+    "files_production": 47,
+    "files_test": 5,
+    "pct_production": 0.9038
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 52,
+    "py_loc": 2855,
+    "import_table": {
+      "app": 138,
+      "__future__": 37,
+      "sqlalchemy": 34,
+      "typing": 19,
+      "fastapi": 15,
+      "uuid": 15,
+      "datetime": 13,
+      "starlette": 8,
+      "pydantic": 5,
+      "pytest": 4,
+      "collections": 3,
+      "logging": 2,
+      "structlog": 2,
+      "time": 2,
+      "asyncio": 2,
+      "jwt": 2,
+      "argon2": 2,
+      "alembic": 2,
+      "contextlib": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "sys": 1,
+      "os": 1,
+      "pytest_asyncio": 1,
+      "httpx": 1,
+      "hashlib": 1,
+      "secrets": 1,
+      "re": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config.settings import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "app=settings.APP_NAME, env=settings.APP_ENV,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 30,
+        "token": "settings",
+        "text": "debug=settings.DEBUG, version=app.version)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "title=settings.APP_NAME,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if not settings.is_production else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "redoc_url=\"/redoc\" if not settings.is_production else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "openapi_url=\"/openapi.json\" if not settings.is_production else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 55,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 56,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RateLimitMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 57,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 59,
+        "token": "settings",
+        "text": "allow_origins=settings.CORS_ORIGINS,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "allow_credentials=settings.CORS_ALLOW_CREDENTIALS,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "allow_methods=settings.CORS_ALLOW_METHODS,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 62,
+        "token": "settings",
+        "text": "allow_headers=settings.CORS_ALLOW_HEADERS,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "if settings.is_production:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 65,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 67,
+        "token": "add_middleware",
+        "text": "app.add_middleware(LoggingMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 73,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 74,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=settings.API_V1_PREFIX)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(user.router, prefix=settings.API_V1_PREFIX)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 80,
+        "token": "settings",
+        "text": "\"name\": settings.APP_NAME,"
+      },
+      {
+        "file": "app/config/settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from environment variables."
+      },
+      {
+        "file": "app/config/settings.py",
+        "line": 3,
+        "token": "settings",
+        "text": "All settings are type-checked via Pydantic v2 and can be overridden via"
+      },
+      {
+        "file": "app/config/settings.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config/settings.py",
+        "line": 17,
+        "token": "settings",
+        "text": "\"\"\"Strongly-typed application settings.\"\"\""
+      },
+      {
+        "file": "app/config/settings.py",
+        "line": 104,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/config/settings.py",
+        "line": 105,
+        "token": "settings",
+        "text": "\"\"\"Return cached settings (loaded once per process).\"\"\""
+      },
+      {
+        "file": "app/config/settings.py",
+        "line": 109,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/core/database.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from app.config.settings import settings"
+      },
+      {
+        "file": "app/core/database.py",
+        "line": 31,
+        "token": "settings",
+        "text": "settings.DATABASE_URL,"
+      },
+      {
+        "file": "app/core/database.py",
+        "line": 32,
+        "token": "settings",
+        "text": "echo=settings.DATABASE_ECHO,"
+      },
+      {
+        "file": "app/core/database.py",
+        "line": 33,
+        "token": "settings",
+        "text": "pool_size=settings.DATABASE_POOL_SIZE,"
+      },
+      {
+        "file": "app/core/database.py",
+        "line": 34,
+        "token": "settings",
+        "text": "max_overflow=settings.DATABASE_MAX_OVERFLOW,"
+      },
+      {
+        "file": "app/core/database.py",
+        "line": 35,
+        "token": "settings",
+        "text": "pool_timeout=settings.DATABASE_POOL_TIMEOUT,"
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config.settings import settings"
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 32,
+        "token": "settings",
+        "text": "\"\"\"Configure stdlib + structlog according to settings.\"\"\""
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 34,
+        "token": "settings",
+        "text": "renderer = structlog.processors.JSONRenderer() if settings.LOG_FORMAT == \"json\" \\"
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 54,
+        "token": "settings",
+        "text": "root.setLevel(settings.LOG_LEVEL)"
+      },
+      {
+        "file": "app/middleware/rate_limit.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.config.settings import settings"
+      },
+      {
+        "file": "app/middleware/rate_limit.py",
+        "line": 35,
+        "token": "settings",
+        "text": "self.default_per_min = default_per_min or settings.RATE_LIMIT_PER_MINUTE"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

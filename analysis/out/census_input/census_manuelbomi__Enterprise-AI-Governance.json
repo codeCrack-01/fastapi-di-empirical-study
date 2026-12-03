@@ -1,0 +1,201 @@
+{
+  "full_name": "manuelbomi/Enterprise-AI-Governance",
+  "commit_sha": "363d0f23b4ad23d7d8b4ec6e431f752308932b93",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 30,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 30,
+  "coverage": {
+    "files_total": 25,
+    "files_production": 20,
+    "files_test": 5,
+    "pct_production": 0.8
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 25,
+    "py_loc": 1783,
+    "import_table": {
+      "app": 44,
+      "sqlalchemy": 15,
+      "__future__": 11,
+      "dataclasses": 6,
+      "datetime": 4,
+      "pytest": 4,
+      "collections": 3,
+      "fastapi": 3,
+      "re": 3,
+      "tests": 3,
+      "prometheus_client": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "pathlib": 1,
+      "contextlib": 1,
+      "time": 1,
+      "uuid": 1,
+      "pydantic": 1,
+      "hmac": 1,
+      "os": 1,
+      "httpx": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/database.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/database.py",
+        "line": 12,
+        "token": "settings",
+        "text": "if settings.database_url.startswith(\"sqlite\"):"
+      },
+      {
+        "file": "app/database.py",
+        "line": 17,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, pool_pre_ping=True, connect_args=connect_args)"
+      },
+      {
+        "file": "app/pipeline.py",
+        "line": 34,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/pipeline.py",
+        "line": 64,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/pipeline.py",
+        "line": 113,
+        "token": "settings",
+        "text": "decision = evaluate_policy(classification, pii, sensitive, injection, risk, settings, target_model_approved)"
+      },
+      {
+        "file": "app/policy_engine.py",
+        "line": 36,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "app/policy_engine.py",
+        "line": 53,
+        "token": "settings",
+        "text": "if risk.score >= settings.block_risk_threshold:"
+      },
+      {
+        "file": "app/policy_engine.py",
+        "line": 59,
+        "token": "settings",
+        "text": "if risk.score >= settings.review_risk_threshold:"
+      },
+      {
+        "file": "app/policy_engine.py",
+        "line": 69,
+        "token": "settings",
+        "text": "always_review = {c.strip() for c in settings.always_review_categories.split(\",\") if c.strip()}"
+      },
+      {
+        "file": "app/security.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/security.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/security.py",
+        "line": 10,
+        "token": "settings",
+        "text": "if not settings.require_api_key:"
+      },
+      {
+        "file": "app/security.py",
+        "line": 12,
+        "token": "settings",
+        "text": "if x_api_key is None or not hmac.compare_digest(x_api_key, settings.api_key):"
+      },
+      {
+        "file": "tests/test_detectors.py",
+        "line": 64,
+        "token": "settings",
+        "text": "settings = Settings(api_key=\"x\", require_api_key=False)"
+      },
+      {
+        "file": "tests/test_detectors.py",
+        "line": 68,
+        "token": "settings",
+        "text": "decision = evaluate(c, p, s, inj, risk, settings)"
+      },
+      {
+        "file": "tests/test_detectors.py",
+        "line": 74,
+        "token": "settings",
+        "text": "settings = Settings(api_key=\"x\", require_api_key=False)"
+      },
+      {
+        "file": "tests/test_detectors.py",
+        "line": 82,
+        "token": "settings",
+        "text": "decision = evaluate(c, p, s, inj, risk, settings, target_model_approved=False)"
+      },
+      {
+        "file": "tests/test_detectors.py",
+        "line": 88,
+        "token": "settings",
+        "text": "settings = Settings(api_key=\"x\", require_api_key=False)"
+      },
+      {
+        "file": "tests/test_detectors.py",
+        "line": 96,
+        "token": "settings",
+        "text": "decision = evaluate(c, p, s, inj, risk, settings)"
+      },
+      {
+        "file": "tests/test_detectors.py",
+        "line": 101,
+        "token": "settings",
+        "text": "settings = Settings(api_key=\"x\", require_api_key=False)"
+      },
+      {
+        "file": "tests/test_detectors.py",
+        "line": 110,
+        "token": "settings",
+        "text": "decision = evaluate(c, p, s, inj, risk, settings)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 25
+}

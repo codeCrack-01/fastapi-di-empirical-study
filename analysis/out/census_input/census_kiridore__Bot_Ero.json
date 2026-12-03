@@ -1,0 +1,321 @@
+{
+  "full_name": "kiridore/Bot_Ero",
+  "commit_sha": "b48d79a61ef67f676b82383ee25fbd81a2641fc6",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 33,
+    "security_total": 0,
+    "annotated_depends_total": 66,
+    "yield_dep_total": 0
+  },
+  "depends_total": 33,
+  "coverage": {
+    "files_total": 153,
+    "files_production": 131,
+    "files_test": 22,
+    "pct_production": 0.8562
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 153,
+    "py_loc": 17581,
+    "import_table": {
+      "core": 312,
+      "datetime": 47,
+      "__future__": 39,
+      "plugins": 33,
+      "pathlib": 33,
+      "os": 29,
+      "typing": 27,
+      "unittest": 26,
+      "sys": 22,
+      "sqlite3": 21,
+      "fastapi": 18,
+      "json": 15,
+      "random": 14,
+      "gallery": 11,
+      "re": 8,
+      "PIL": 7,
+      "test": 7,
+      "argparse": 6,
+      "uvicorn": 6,
+      "pydantic": 6,
+      "importlib": 6,
+      "requests": 6,
+      "dataclasses": 6,
+      "threading": 5,
+      "time": 4,
+      "shutil": 4,
+      "profile": 4,
+      "uuid": 3,
+      "websocket": 2,
+      "hashlib": 2,
+      "math": 2,
+      "openai": 2,
+      "calendar": 2,
+      "tempfile": 2,
+      "alarms": 1,
+      "queue": 1,
+      "collections": 1,
+      "base64": 1,
+      "hmac": 1,
+      "logging": 1,
+      "functools": 1,
+      "secrets": 1,
+      "enum": 1,
+      "pkgutil": 1,
+      "zoneinfo": 1,
+      "psutil": 1,
+      "io": 1,
+      "subprocess": 1,
+      "git": 1,
+      "string": 1,
+      "ntpath": 1
+    },
+    "hits": [
+      {
+        "file": "core/config.py",
+        "line": 20,
+        "token": "settings",
+        "text": "\"BOTERO_USER_SETTINGS_ROOT\", PROJECT_ROOT / \"server_data\" / \"user_settings\""
+      },
+      {
+        "file": "core/user_settings.py",
+        "line": 3,
+        "token": "settings",
+        "text": "每用户一个 JSON 文件：server_data/user_settings/<user_id>.json"
+      },
+      {
+        "file": "core/user_settings.py",
+        "line": 21,
+        "token": "settings",
+        "text": "SETTINGS_ROOT = Path(os.environ.get(\"BOTERO_USER_SETTINGS_ROOT\", \"server_data/user_settings\"))"
+      },
+      {
+        "file": "core/user_settings.py",
+        "line": 31,
+        "token": "settings",
+        "text": "def _settings_path(user_id) -> Path:"
+      },
+      {
+        "file": "core/user_settings.py",
+        "line": 64,
+        "token": "get_settings",
+        "text": "def get_settings(user_id) -> dict:"
+      },
+      {
+        "file": "core/user_settings.py",
+        "line": 65,
+        "token": "settings",
+        "text": "return _read(_settings_path(user_id))"
+      },
+      {
+        "file": "core/user_settings.py",
+        "line": 68,
+        "token": "settings",
+        "text": "def update_settings(user_id, patch: dict) -> dict:"
+      },
+      {
+        "file": "core/user_settings.py",
+        "line": 69,
+        "token": "settings",
+        "text": "path = _settings_path(user_id)"
+      },
+      {
+        "file": "core/user_settings.py",
+        "line": 77,
+        "token": "get_settings",
+        "text": "return bool(get_settings(user_id).get(\"privacy\", {}).get(\"char_public\", True))"
+      },
+      {
+        "file": "plugins/group_manager/__init__.py",
+        "line": 12,
+        "token": "get_config",
+        "text": "def _get_config(group_id: int) -> set[str]:"
+      },
+      {
+        "file": "plugins/group_manager/__init__.py",
+        "line": 39,
+        "token": "get_config",
+        "text": "enabled = _get_config(group_id)"
+      },
+      {
+        "file": "plugins/group_manager/__init__.py",
+        "line": 54,
+        "token": "get_config",
+        "text": "enabled = _get_config(group_id)"
+      },
+      {
+        "file": "profile/app.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from core import user_settings as user_settings_mod"
+      },
+      {
+        "file": "profile/app.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from profile.title_settings import ("
+      },
+      {
+        "file": "profile/app.py",
+        "line": 22,
+        "token": "settings",
+        "text": "get_title_settings,"
+      },
+      {
+        "file": "profile/app.py",
+        "line": 159,
+        "token": "settings",
+        "text": "def _title_settings_or_400(fn, user_id: str, *args):"
+      },
+      {
+        "file": "profile/app.py",
+        "line": 204,
+        "token": "settings",
+        "text": "@app.get(\"/api/me/titles/settings\")"
+      },
+      {
+        "file": "profile/app.py",
+        "line": 205,
+        "token": "settings",
+        "text": "def api_title_settings(user_id: Annotated[str, Depends(get_current_user_id)]):"
+      },
+      {
+        "file": "profile/app.py",
+        "line": 206,
+        "token": "settings",
+        "text": "return get_title_settings(user_id)"
+      },
+      {
+        "file": "profile/app.py",
+        "line": 214,
+        "token": "settings",
+        "text": "return _title_settings_or_400(set_equipped_titles, user_id, body.title_ids)"
+      },
+      {
+        "file": "profile/app.py",
+        "line": 222,
+        "token": "settings",
+        "text": "return _title_settings_or_400(equip_title, user_id, body.title_id)"
+      },
+      {
+        "file": "profile/app.py",
+        "line": 235,
+        "token": "settings",
+        "text": "return _title_settings_or_400(unequip_title, user_id, title_id)"
+      },
+      {
+        "file": "profile/app.py",
+        "line": 238,
+        "token": "settings",
+        "text": "@app.get(\"/api/me/settings\", response_model=SettingsOut)"
+      },
+      {
+        "file": "profile/app.py",
+        "line": 239,
+        "token": "settings",
+        "text": "def api_my_settings(user_id: Annotated[str, Depends(get_current_user_id)]):"
+      },
+      {
+        "file": "profile/app.py",
+        "line": 240,
+        "token": "get_settings",
+        "text": "settings = user_settings_mod.get_settings(user_id)"
+      },
+      {
+        "file": "profile/app.py",
+        "line": 241,
+        "token": "settings",
+        "text": "return SettingsOut(privacy=settings.get(\"privacy\", {}))"
+      },
+      {
+        "file": "profile/app.py",
+        "line": 244,
+        "token": "settings",
+        "text": "@app.put(\"/api/me/settings\", response_model=SettingsOut)"
+      },
+      {
+        "file": "profile/app.py",
+        "line": 245,
+        "token": "settings",
+        "text": "def api_update_settings("
+      },
+      {
+        "file": "profile/app.py",
+        "line": 250,
+        "token": "settings",
+        "text": "merged = user_settings_mod.update_settings(user_id, patch)"
+      },
+      {
+        "file": "profile/app.py",
+        "line": 278,
+        "token": "settings",
+        "text": "@app.get(\"/settings\")"
+      },
+      {
+        "file": "profile/app.py",
+        "line": 279,
+        "token": "settings",
+        "text": "def settings_page():"
+      },
+      {
+        "file": "profile/app.py",
+        "line": 280,
+        "token": "settings",
+        "text": "page = STATIC_DIR / \"settings.html\""
+      },
+      {
+        "file": "profile/title_settings.py",
+        "line": 37,
+        "token": "settings",
+        "text": "def get_title_settings(user_id: str) -> dict:"
+      },
+      {
+        "file": "profile/title_settings.py",
+        "line": 96,
+        "token": "settings",
+        "text": "return get_title_settings(user_id)"
+      },
+      {
+        "file": "profile/title_settings.py",
+        "line": 108,
+        "token": "settings",
+        "text": "return get_title_settings(user_id)"
+      },
+      {
+        "file": "profile/title_settings.py",
+        "line": 117,
+        "token": "settings",
+        "text": "return get_title_settings(user_id)"
+      },
+      {
+        "file": "profile/title_settings.py",
+        "line": 134,
+        "token": "settings",
+        "text": "return get_title_settings(user_id)"
+      },
+      {
+        "file": "test/test_user_settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"测试 core.user_settings 通用个人设置模块。"
+      },
+      {
+        "file": "test/test_user_settings.py",
+        "line": 3,
+        "token": "settings",
+        "text": "运行: python test/test_user_settings.py"
+      },
+      {
+        "file": "test/test_user_settings.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from core import user_settings as us"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

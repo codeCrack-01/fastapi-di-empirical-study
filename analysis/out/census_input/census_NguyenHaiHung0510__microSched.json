@@ -1,0 +1,346 @@
+{
+  "full_name": "NguyenHaiHung0510/microSched",
+  "commit_sha": "e5eab80b52f23d7e049183f7873fd883e2d5c9f5",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 32,
+    "security_total": 0,
+    "annotated_depends_total": 32,
+    "yield_dep_total": 1
+  },
+  "depends_total": 32,
+  "coverage": {
+    "files_total": 147,
+    "files_production": 83,
+    "files_test": 64,
+    "pct_production": 0.5646
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 151,
+    "py_loc": 46190,
+    "import_table": {
+      "app": 350,
+      "sqlalchemy": 125,
+      "datetime": 72,
+      "asyncio": 55,
+      "pytest": 49,
+      "uuid": 48,
+      "pathlib": 38,
+      "os": 36,
+      "typing": 35,
+      "fastapi": 33,
+      "asyncpg": 31,
+      "alembic": 29,
+      "scripts": 22,
+      "base64": 21,
+      "json": 21,
+      "pydantic": 20,
+      "collections": 18,
+      "__future__": 18,
+      "time": 15,
+      "logging": 14,
+      "httpx": 13,
+      "sys": 13,
+      "contract": 13,
+      "unittest": 12,
+      "re": 11,
+      "hashlib": 11,
+      "contextlib": 10,
+      "decimal": 10,
+      "secrets": 9,
+      "dataclasses": 9,
+      "argparse": 8,
+      "starlette": 7,
+      "shutil": 7,
+      "cell": 7,
+      "cryptography": 6,
+      "types": 6,
+      "common": 6,
+      "pydantic_settings": 5,
+      "sqlmodel": 5,
+      "functools": 5,
+      "enum": 4,
+      "urllib": 4,
+      "subprocess": 4,
+      "receipt_validation": 4,
+      "pgvector": 3,
+      "heapq": 3,
+      "ipaddress": 3,
+      "zoneinfo": 3,
+      "authlib": 3,
+      "receipt": 3,
+      "tempfile": 3,
+      "argon2": 2,
+      "calendar": 2,
+      "inspect": 2,
+      "envelope": 2,
+      "manifest": 2,
+      "math": 1,
+      "socket": 1,
+      "pywebpush": 1,
+      "hmac": 1,
+      "pydantic_core": 1,
+      "contextvars": 1,
+      "dotenv": 1,
+      "shlex": 1,
+      "threading": 1,
+      "importlib": 1,
+      "tomllib": 1,
+      "textwrap": 1,
+      "gzip": 1,
+      "stat": 1,
+      "winreg": 1,
+      "pwd": 1,
+      "jsonschema": 1,
+      "copy": 1,
+      "sqlite3": 1,
+      "psycopg": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "from app.core.settings import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "from app.web.routers.settings import router as settings_router"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "app.state",
+        "text": "if not getattr(app.state, \"cron_runtime_enabled\", False):"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "app.state",
+        "text": "# Event, app.state fields, or timer database setup exists in that path."
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 46,
+        "token": "app.state",
+        "text": "app.state.cron_timer = timer"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "app.state",
+        "text": "app.state.cron_timer_task = None"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "if timer is None:  # pragma: no cover - settings gate above makes this unreachable."
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 56,
+        "token": "app.state",
+        "text": "app.state.cron_timer_task = task_group.create_task("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 123,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 124,
+        "token": "settings",
+        "text": "cron_runtime_enabled = settings.enable_inprocess_cron"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 125,
+        "token": "settings",
+        "text": "if cron_runtime_enabled and not settings.database_url:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 132,
+        "token": "settings",
+        "text": "oauth_state_secret = settings.oauth_state_secret"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 138,
+        "token": "settings",
+        "text": "# link between two individually correct settings."
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 139,
+        "token": "settings",
+        "text": "if settings.is_production:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 146,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name, version=settings.app_version, lifespan=lifespan)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 148,
+        "token": "app.state",
+        "text": "app.state.cron_runtime_enabled = True"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 154,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 160,
+        "token": "settings",
+        "text": "https_only=settings.session_cookie_secure,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 210,
+        "token": "app.state",
+        "text": "timer = getattr(request.app.state, \"cron_timer\", None)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 218,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 219,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 224,
+        "token": "include_router",
+        "text": "protected_api.include_router(me_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 225,
+        "token": "include_router",
+        "text": "protected_api.include_router(private_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 226,
+        "token": "include_router",
+        "text": "protected_api.include_router(tasks_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 227,
+        "token": "include_router",
+        "text": "protected_api.include_router(notes_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 228,
+        "token": "include_router",
+        "text": "protected_api.include_router(calendar_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 229,
+        "token": "include_router",
+        "text": "protected_api.include_router(annotations_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 230,
+        "token": "include_router",
+        "text": "protected_api.include_router(tracker_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 231,
+        "token": "include_router",
+        "text": "protected_api.include_router(subscription_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 232,
+        "token": "include_router",
+        "text": "protected_api.include_router(settings_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 233,
+        "token": "include_router",
+        "text": "protected_api.include_router(push_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 234,
+        "token": "include_router",
+        "text": "protected_api.include_router(reminders_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 241,
+        "token": "include_router",
+        "text": "app.include_router(protected_api)"
+      },
+      {
+        "file": "backend/app/core/cron_timer.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from app.core.settings import get_settings"
+      },
+      {
+        "file": "backend/app/core/cron_timer.py",
+        "line": 36,
+        "token": "settings",
+        "text": "from app.domain.settings import expiry_lead_days"
+      },
+      {
+        "file": "backend/app/core/cron_timer.py",
+        "line": 213,
+        "token": "get_settings",
+        "text": "get_settings().git_sha,"
+      },
+      {
+        "file": "backend/app/core/cron_timer.py",
+        "line": 234,
+        "token": "get_settings",
+        "text": "database_url = get_settings().database_url"
+      },
+      {
+        "file": "backend/app/core/cron_timer.py",
+        "line": 1630,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/core/cron_timer.py",
+        "line": 1631,
+        "token": "settings",
+        "text": "if not settings.enable_inprocess_cron:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,113 @@
+{
+  "full_name": "manuelbomi/Consulting-AI-Studio",
+  "commit_sha": "f289491bbc97fbe3319947409437e110f1b77796",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 7,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 7,
+  "coverage": {
+    "files_total": 20,
+    "files_production": 17,
+    "files_test": 3,
+    "pct_production": 0.85
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 20,
+    "py_loc": 903,
+    "import_table": {
+      "app": 29,
+      "__future__": 8,
+      "sqlalchemy": 7,
+      "re": 5,
+      "fastapi": 3,
+      "pytest": 3,
+      "prometheus_client": 2,
+      "datetime": 2,
+      "typing": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "pathlib": 1,
+      "time": 1,
+      "uuid": 1,
+      "contextlib": 1,
+      "pydantic": 1,
+      "hmac": 1,
+      "abc": 1,
+      "dataclasses": 1,
+      "os": 1,
+      "httpx": 1,
+      "tests": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/database.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/database.py",
+        "line": 12,
+        "token": "settings",
+        "text": "if settings.database_url.startswith(\"sqlite\"):"
+      },
+      {
+        "file": "app/database.py",
+        "line": 17,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, pool_pre_ping=True, connect_args=connect_args)"
+      },
+      {
+        "file": "app/security.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/security.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/security.py",
+        "line": 10,
+        "token": "settings",
+        "text": "if not settings.require_api_key:"
+      },
+      {
+        "file": "app/security.py",
+        "line": 12,
+        "token": "settings",
+        "text": "if x_api_key is None or not hmac.compare_digest(x_api_key, settings.api_key):"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 10
+}

@@ -1,0 +1,241 @@
+{
+  "full_name": "capstone-team-24/Applicant-Tracking-Assistance-Platform",
+  "commit_sha": "02c8dff77ff7fc39837d36a250a307f27384f8d7",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 15,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 15,
+  "coverage": {
+    "files_total": 16,
+    "files_production": 12,
+    "files_test": 4,
+    "pct_production": 0.75
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 16,
+    "py_loc": 3855,
+    "import_table": {
+      "app": 15,
+      "typing": 8,
+      "logging": 8,
+      "sqlalchemy": 7,
+      "json": 7,
+      "llama_index": 7,
+      "os": 4,
+      "re": 4,
+      "uuid": 4,
+      "httpx": 3,
+      "fastapi": 3,
+      "datetime": 3,
+      "time": 3,
+      "threading": 2,
+      "kafka": 2,
+      "hashlib": 2,
+      "pydantic": 2,
+      "fitz": 2,
+      "pytest": 2,
+      "requests": 2,
+      "pydantic_settings": 1,
+      "socket": 1,
+      "py_eureka_client": 1,
+      "abc": 1,
+      "groq": 1,
+      "contextlib": 1,
+      "math": 1,
+      "pathlib": 1,
+      "sentence_transformers": 1,
+      "uvicorn": 1,
+      "quopri": 1
+    },
+    "hits": [
+      {
+        "file": "ml/assessment-service/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "ml/assessment-service/app/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from environment variables.\"\"\""
+      },
+      {
+        "file": "ml/assessment-service/app/config.py",
+        "line": 48,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "ml/assessment-service/app/database.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "ml/assessment-service/app/database.py",
+        "line": 9,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "ml/assessment-service/app/eureka_registration.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "ml/assessment-service/app/eureka_registration.py",
+        "line": 40,
+        "token": "settings",
+        "text": "f\"http://{settings.EUREKA_HOST}:{settings.EUREKA_PORT}/eureka/\""
+      },
+      {
+        "file": "ml/assessment-service/app/eureka_registration.py",
+        "line": 46,
+        "token": "settings",
+        "text": "instance_port=settings.SERVICE_PORT,"
+      },
+      {
+        "file": "ml/assessment-service/app/eureka_registration.py",
+        "line": 53,
+        "token": "settings",
+        "text": "f\"(port {settings.SERVICE_PORT})\""
+      },
+      {
+        "file": "ml/assessment-service/app/llm_adapter.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "ml/assessment-service/app/llm_adapter.py",
+        "line": 323,
+        "token": "settings",
+        "text": "return settings.GROQ_MODEL if hasattr(settings, \"GROQ_MODEL\") and settings.GROQ_MODEL else self.MODEL"
+      },
+      {
+        "file": "ml/assessment-service/app/llm_adapter.py",
+        "line": 388,
+        "token": "settings",
+        "text": "One of \"mock\", \"openai\", \"claude\", \"groq\". Defaults to settings.LLM_PROVIDER."
+      },
+      {
+        "file": "ml/assessment-service/app/llm_adapter.py",
+        "line": 390,
+        "token": "settings",
+        "text": "provider = (provider or settings.LLM_PROVIDER).lower().strip()"
+      },
+      {
+        "file": "ml/assessment-service/app/llm_adapter.py",
+        "line": 393,
+        "token": "settings",
+        "text": "if not settings.OPENAI_API_KEY:"
+      },
+      {
+        "file": "ml/assessment-service/app/llm_adapter.py",
+        "line": 397,
+        "token": "settings",
+        "text": "return OpenAIAdapter(api_key=settings.OPENAI_API_KEY)"
+      },
+      {
+        "file": "ml/assessment-service/app/llm_adapter.py",
+        "line": 400,
+        "token": "settings",
+        "text": "if not settings.ANTHROPIC_API_KEY:"
+      },
+      {
+        "file": "ml/assessment-service/app/llm_adapter.py",
+        "line": 404,
+        "token": "settings",
+        "text": "return ClaudeAdapter(api_key=settings.ANTHROPIC_API_KEY)"
+      },
+      {
+        "file": "ml/assessment-service/app/llm_adapter.py",
+        "line": 407,
+        "token": "settings",
+        "text": "groq_key = getattr(settings, \"GROQ_API_KEY\", None)"
+      },
+      {
+        "file": "ml/assessment-service/app/main.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "ml/assessment-service/app/routes.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "ml/assessment-service/app/routes.py",
+        "line": 112,
+        "token": "settings",
+        "text": "url = f\"{settings.JOBS_SERVICE_URL.rstrip('/')}/internal/assessment-disqualifications\""
+      },
+      {
+        "file": "ml/assessment-service/app/routes.py",
+        "line": 113,
+        "token": "settings",
+        "text": "headers = {\"X-Internal-Service-Token\": settings.INTERNAL_SERVICE_TOKEN}"
+      },
+      {
+        "file": "ml/assessment-service/app/routes.py",
+        "line": 550,
+        "token": "settings",
+        "text": "if x_internal_service_token != settings.INTERNAL_SERVICE_TOKEN:"
+      },
+      {
+        "file": "ml/assessment-service/app/routes.py",
+        "line": 729,
+        "token": "settings",
+        "text": "if not settings.GROQ_API_KEY:"
+      },
+      {
+        "file": "ml/assessment-service/app/routes.py",
+        "line": 733,
+        "token": "settings",
+        "text": "job_resp = httpx.get(f\"{settings.JOBS_SERVICE_URL.rstrip('/')}/api/v1/jobs/{payload.jobId}\")"
+      },
+      {
+        "file": "ml/assessment-service/app/routes.py",
+        "line": 793,
+        "token": "settings",
+        "text": "\"model\": settings.GROQ_MODEL or \"llama-3.3-70b-versatile\","
+      },
+      {
+        "file": "ml/assessment-service/app/routes.py",
+        "line": 802,
+        "token": "settings",
+        "text": "\"Authorization\": f\"Bearer {settings.GROQ_API_KEY}\","
+      },
+      {
+        "file": "ml/assessment-service/app/scoring_service.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "ml/assessment-service/app/scoring_service.py",
+        "line": 79,
+        "token": "settings",
+        "text": "adapter = get_llm_adapter(settings.LLM_PROVIDER)"
+      },
+      {
+        "file": "ml/assessment-service/app/scoring_service.py",
+        "line": 84,
+        "token": "settings",
+        "text": "if getattr(settings, \"GROQ_API_KEY\", None):"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 30
+}

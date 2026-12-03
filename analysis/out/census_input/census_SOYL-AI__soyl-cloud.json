@@ -1,0 +1,327 @@
+{
+  "full_name": "SOYL-AI/soyl-cloud",
+  "commit_sha": "9622fba294481311f75ddc2485a5ba028a32f2d6",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 43,
+    "security_total": 0,
+    "annotated_depends_total": 72,
+    "yield_dep_total": 2
+  },
+  "depends_total": 43,
+  "coverage": {
+    "files_total": 149,
+    "files_production": 116,
+    "files_test": 33,
+    "pct_production": 0.7785
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 149,
+    "py_loc": 22516,
+    "import_table": {
+      "soyl": 284,
+      "__future__": 121,
+      "sqlalchemy": 116,
+      "uuid": 65,
+      "collections": 29,
+      "typing": 27,
+      "dataclasses": 24,
+      "pytest": 24,
+      "datetime": 21,
+      "logging": 19,
+      "fastapi": 19,
+      "pydantic": 17,
+      "tests": 17,
+      "openai": 16,
+      "decimal": 14,
+      "asyncio": 12,
+      "httpx": 12,
+      "json": 10,
+      "redis": 9,
+      "alembic": 8,
+      "re": 6,
+      "sys": 5,
+      "pathlib": 4,
+      "time": 4,
+      "pymupdf": 4,
+      "asyncpg": 4,
+      "a": 4,
+      "pydantic_settings": 3,
+      "evals": 3,
+      "os": 3,
+      "hashlib": 3,
+      "the": 3,
+      "math": 3,
+      "arq": 3,
+      "statistics": 2,
+      "contextlib": 2,
+      "functools": 2,
+      "hmac": 2,
+      "argon2": 2,
+      "botocore": 2,
+      "it": 1,
+      "tomllib": 1,
+      "argparse": 1,
+      "path": 1,
+      "unicodedata": 1,
+      "secrets": 1,
+      "its": 1,
+      "characters": 1,
+      "tiktoken": 1,
+      "aioboto3": 1,
+      "starlette": 1,
+      "csv": 1,
+      "io": 1,
+      "leaving": 1,
+      "at": 1,
+      "scripts": 1,
+      "inspect": 1
+    },
+    "hits": [
+      {
+        "file": "services/api/alembic/env.py",
+        "line": 21,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "services/api/alembic/versions/001_core_tenancy_and_leads.py",
+        "line": 74,
+        "token": "settings",
+        "text": "sa.Column(\"settings\", postgresql.JSONB(), server_default=\"{}\", nullable=False),"
+      },
+      {
+        "file": "services/api/evals/run.py",
+        "line": 57,
+        "token": "get_settings",
+        "text": "from soyl.settings import get_settings"
+      },
+      {
+        "file": "services/api/evals/run.py",
+        "line": 142,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/api/evals/run.py",
+        "line": 149,
+        "token": "settings",
+        "text": "if not (settings.azure_openai_endpoint and settings.azure_openai_api_key):"
+      },
+      {
+        "file": "services/api/evals/run.py",
+        "line": 152,
+        "token": "settings",
+        "text": "embeddings = build_embedding_provider(settings)"
+      },
+      {
+        "file": "services/api/evals/run.py",
+        "line": 153,
+        "token": "settings",
+        "text": "questions_provider = build_question_provider(settings)"
+      },
+      {
+        "file": "services/api/evals/run.py",
+        "line": 154,
+        "token": "settings",
+        "text": "reranker = build_rerank_provider(settings)"
+      },
+      {
+        "file": "services/api/evals/run.py",
+        "line": 156,
+        "token": "settings",
+        "text": "embeddings = FakeEmbeddings(dimensions=settings.embedding_dimensions)"
+      },
+      {
+        "file": "services/api/evals/run.py",
+        "line": 161,
+        "token": "settings",
+        "text": "answer_provider = build_answer_provider(settings) if azure else FakeAnswers()"
+      },
+      {
+        "file": "services/api/evals/run.py",
+        "line": 165,
+        "token": "settings",
+        "text": "engine = create_engine(str(settings.database_url))"
+      },
+      {
+        "file": "services/api/evals/run.py",
+        "line": 168,
+        "token": "settings",
+        "text": "endpoint_url=str(settings.storage_endpoint_url) if settings.storage_endpoint_url else None,"
+      },
+      {
+        "file": "services/api/evals/run.py",
+        "line": 169,
+        "token": "settings",
+        "text": "region=settings.storage_region,"
+      },
+      {
+        "file": "services/api/evals/run.py",
+        "line": 170,
+        "token": "settings",
+        "text": "bucket=settings.storage_bucket,"
+      },
+      {
+        "file": "services/api/evals/run.py",
+        "line": 171,
+        "token": "settings",
+        "text": "access_key=settings.storage_access_key,"
+      },
+      {
+        "file": "services/api/evals/run.py",
+        "line": 172,
+        "token": "settings",
+        "text": "secret_key=settings.storage_secret_key,"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 5,
+        "token": "app.state",
+        "text": "``app.state``. No module-level singletons: a test needs to build an app against"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "from soyl.settings import Settings, get_settings"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 35,
+        "token": "app.state",
+        "text": "settings: Settings = app.state.settings"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "engine = create_engine(str(settings.database_url))"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 38,
+        "token": "app.state",
+        "text": "app.state.engine = engine"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 39,
+        "token": "app.state",
+        "text": "app.state.session_factory = create_session_factory(engine)"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 40,
+        "token": "app.state",
+        "text": "app.state.redis = Redis.from_url(str(settings.redis_url), decode_responses=True)"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 43,
+        "token": "app.state",
+        "text": "app.state.embeddings = build_embedding_provider(settings)"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 44,
+        "token": "app.state",
+        "text": "app.state.questions = build_question_provider(settings)"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 45,
+        "token": "app.state",
+        "text": "app.state.answers = build_answer_provider(settings)"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 46,
+        "token": "app.state",
+        "text": "app.state.reranker = build_rerank_provider(settings)"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 47,
+        "token": "app.state",
+        "text": "app.state.advisor = build_advisor_provider(settings)"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 48,
+        "token": "app.state",
+        "text": "app.state.conversational_advisor = build_conversational_advisor_provider(settings)"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 49,
+        "token": "app.state",
+        "text": "app.state.storage = S3Storage("
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "endpoint_url=str(settings.storage_endpoint_url) if settings.storage_endpoint_url else None,"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "region=settings.storage_region,"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "bucket=settings.storage_bucket,"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "access_key=settings.storage_access_key,"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "secret_key=settings.storage_secret_key,"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 56,
+        "token": "app.state",
+        "text": "app.state.email_sender = EmailSender("
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "api_key=settings.resend_api_key, from_address=settings.email_from"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 63,
+        "token": "app.state",
+        "text": "await app.state.redis.aclose()"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 67,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "services/api/soyl/main.py",
+        "line": 68,
+        "token": "get_settings",
+        "text": "resolved = settings or get_settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

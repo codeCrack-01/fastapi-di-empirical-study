@@ -1,0 +1,206 @@
+{
+  "full_name": "kuotunyu/fhir-care-copilot",
+  "commit_sha": "974caed93b1aa113824d770ae0d093f2f0750eaf",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 8,
+    "security_total": 0,
+    "annotated_depends_total": 9,
+    "yield_dep_total": 0
+  },
+  "depends_total": 8,
+  "coverage": {
+    "files_total": 111,
+    "files_production": 71,
+    "files_test": 40,
+    "pct_production": 0.6396
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 111,
+    "py_loc": 16554,
+    "import_table": {
+      "fhir_copilot": 298,
+      "__future__": 72,
+      "typing": 52,
+      "pathlib": 43,
+      "logging": 27,
+      "collections": 27,
+      "pytest": 24,
+      "json": 23,
+      "os": 21,
+      "pydantic": 19,
+      "tests": 19,
+      "sys": 16,
+      "argparse": 14,
+      "time": 14,
+      "fastapi": 14,
+      "datetime": 10,
+      "urllib": 9,
+      "subprocess": 8,
+      "psycopg": 8,
+      "hashlib": 7,
+      "re": 7,
+      "dataclasses": 7,
+      "opentelemetry": 7,
+      "yaml": 6,
+      "io": 5,
+      "threading": 5,
+      "_env": 4,
+      "hmac": 4,
+      "shutil": 3,
+      "statistics": 3,
+      "enum": 3,
+      "starlette": 3,
+      "playwright": 2,
+      "zipfile": 2,
+      "functools": 2,
+      "secrets": 2,
+      "concurrent": 2,
+      "glob": 1,
+      "fnmatch": 1,
+      "tempfile": 1,
+      "huggingface_hub": 1,
+      "run_loadtest": 1,
+      "contextvars": 1,
+      "prometheus_client": 1,
+      "uuid": 1,
+      "math": 1,
+      "google.": 1,
+      "google.genai": 1,
+      "random": 1,
+      "openai": 1,
+      "builtins": 1,
+      "download_or_generate_synthea": 1,
+      "generate_model_comparison": 1,
+      "publish_to_hf": 1,
+      "struct": 1,
+      "tomllib": 1
+    },
+    "hits": [
+      {
+        "file": "scripts/publish_to_hf.py",
+        "line": 440,
+        "token": "get_provider",
+        "text": "# 拿不到金鑰——而 resolve_provider_name() 沒金鑰就退回 mock,get_provider_name()"
+      },
+      {
+        "file": "src/fhir_copilot/api/app.py",
+        "line": 32,
+        "token": "add_middleware",
+        "text": "app.add_middleware(ObservabilityMiddleware, metrics=metrics)"
+      },
+      {
+        "file": "src/fhir_copilot/api/app.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "src/fhir_copilot/api/dependencies.py",
+        "line": 100,
+        "token": "get_provider",
+        "text": "def get_provider_name() -> str:"
+      },
+      {
+        "file": "src/fhir_copilot/api/dependencies.py",
+        "line": 123,
+        "token": "get_provider",
+        "text": "return providers[get_provider_name()].model_id"
+      },
+      {
+        "file": "src/fhir_copilot/api/dependencies.py",
+        "line": 132,
+        "token": "get_config",
+        "text": "budget_config = get_ops().budget"
+      },
+      {
+        "file": "src/fhir_copilot/api/dependencies.py",
+        "line": 135,
+        "token": "get_config",
+        "text": "budget_config.estimated_input_tokens_per_request,"
+      },
+      {
+        "file": "src/fhir_copilot/api/dependencies.py",
+        "line": 136,
+        "token": "get_config",
+        "text": "budget_config.estimated_output_tokens_per_request,"
+      },
+      {
+        "file": "src/fhir_copilot/api/dependencies.py",
+        "line": 143,
+        "token": "get_provider",
+        "text": "def get_provider() -> Provider:"
+      },
+      {
+        "file": "src/fhir_copilot/api/dependencies.py",
+        "line": 153,
+        "token": "get_provider",
+        "text": "name = get_provider_name()"
+      },
+      {
+        "file": "src/fhir_copilot/api/dependencies.py",
+        "line": 289,
+        "token": "get_provider",
+        "text": "get_provider().model_id,"
+      },
+      {
+        "file": "src/fhir_copilot/api/dependencies.py",
+        "line": 329,
+        "token": "get_provider",
+        "text": "get_provider_name.cache_clear()"
+      },
+      {
+        "file": "src/fhir_copilot/api/dependencies.py",
+        "line": 330,
+        "token": "get_provider",
+        "text": "get_provider.cache_clear()"
+      },
+      {
+        "file": "src/fhir_copilot/api/routes.py",
+        "line": 18,
+        "token": "get_provider",
+        "text": "get_provider,"
+      },
+      {
+        "file": "src/fhir_copilot/api/routes.py",
+        "line": 19,
+        "token": "get_provider",
+        "text": "get_provider_name,"
+      },
+      {
+        "file": "src/fhir_copilot/api/routes.py",
+        "line": 67,
+        "token": "Depends(get_provider",
+        "text": "ProviderDep = Annotated[Provider, Depends(get_provider)]"
+      },
+      {
+        "file": "src/fhir_copilot/api/routes.py",
+        "line": 87,
+        "token": "get_provider",
+        "text": "provider_name = get_provider_name()"
+      },
+      {
+        "file": "src/fhir_copilot/ops/instrumented_provider.py",
+        "line": 6,
+        "token": "get_provider",
+        "text": "組裝的地方在 ``api/dependencies.get_provider()``,loop 一行都不用動。"
+      },
+      {
+        "file": "tests/test_publish_to_hf.py",
+        "line": 123,
+        "token": "get_provider",
+        "text": "而 `get_provider_name()` 是 `@lru_cache`,解析成 mock 就固定到 process 結束。"
+      },
+      {
+        "file": "tests/test_publish_to_hf.py",
+        "line": 380,
+        "token": "settings",
+        "text": "for path in (\".env\", \".claude/settings.local.json\"):"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 20
+}

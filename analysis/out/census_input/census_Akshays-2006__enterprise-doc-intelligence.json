@@ -1,0 +1,302 @@
+{
+  "full_name": "Akshays-2006/enterprise-doc-intelligence",
+  "commit_sha": "c4609993a01f8b4f2da77dab269b8999e427da07",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 31,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 31,
+  "coverage": {
+    "files_total": 68,
+    "files_production": 56,
+    "files_test": 12,
+    "pct_production": 0.8235
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 68,
+    "py_loc": 2848,
+    "import_table": {
+      "app": 152,
+      "sqlalchemy": 31,
+      "logging": 15,
+      "fastapi": 9,
+      "pytest": 7,
+      "datetime": 6,
+      "abc": 5,
+      "os": 5,
+      "typing": 4,
+      "numpy": 4,
+      "uuid": 4,
+      "hashlib": 3,
+      "threading": 3,
+      "dataclasses": 3,
+      "pydantic": 3,
+      "contextlib": 2,
+      "json": 2,
+      "sentence_transformers": 2,
+      "pypdf": 2,
+      "tests": 2,
+      "alembic": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "redis": 1,
+      "collections": 1,
+      "enum": 1,
+      "re": 1,
+      "rank_bm25": 1,
+      "faiss": 1,
+      "time": 1,
+      "sys": 1,
+      "pythonjsonlogger": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "app/config.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 66,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/config.py",
+        "line": 67,
+        "token": "settings",
+        "text": "\"\"\"Cached settings singleton — avoids re-parsing env on every request.\"\"\""
+      },
+      {
+        "file": "app/main.py",
+        "line": 7,
+        "token": "app.state",
+        "text": "`app.state`. Route handlers never construct these directly; they retrieve"
+      },
+      {
+        "file": "app/main.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 38,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "logger.info(\"Starting %s (environment=%s)\", settings.app_name, settings.environment)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 44,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 45,
+        "token": "app.state",
+        "text": "app.state.redis_cache = RedisCache(settings.redis_url)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 46,
+        "token": "app.state",
+        "text": "app.state.embedder = BGEEmbedder("
+      },
+      {
+        "file": "app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "model_name=settings.embedding_model_name, dimension=settings.embedding_dimension"
+      },
+      {
+        "file": "app/main.py",
+        "line": 49,
+        "token": "app.state",
+        "text": "app.state.parser = PyPDFParser()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 50,
+        "token": "app.state",
+        "text": "app.state.chunker = FixedWindowChunker("
+      },
+      {
+        "file": "app/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "chunk_size_tokens=settings.chunk_size_tokens, chunk_overlap_tokens=settings.chunk_overlap_tokens"
+      },
+      {
+        "file": "app/main.py",
+        "line": 53,
+        "token": "app.state",
+        "text": "app.state.fusion_strategy = WeightedLinearFusion("
+      },
+      {
+        "file": "app/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "bm25_weight=settings.bm25_weight, vector_weight=settings.vector_weight"
+      },
+      {
+        "file": "app/main.py",
+        "line": 56,
+        "token": "app.state",
+        "text": "app.state.reranker = CrossEncoderReranker() if settings.enable_reranker else NoOpReranker()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 58,
+        "token": "settings",
+        "text": "faiss_index = FAISSIndex(dimension=settings.embedding_dimension, index_type=settings.faiss_index_type)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 59,
+        "token": "settings",
+        "text": "loaded = faiss_index.load(settings.faiss_index_path, settings.faiss_id_map_path)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 73,
+        "token": "app.state",
+        "text": "vectors = app.state.embedder.embed_texts(texts)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 81,
+        "token": "app.state",
+        "text": "app.state.faiss_index = faiss_index"
+      },
+      {
+        "file": "app/main.py",
+        "line": 82,
+        "token": "app.state",
+        "text": "app.state.bm25_index = bm25_index"
+      },
+      {
+        "file": "app/main.py",
+        "line": 94,
+        "token": "app.state",
+        "text": "app.state.faiss_index.save(settings.faiss_index_path, settings.faiss_id_map_path)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 101,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 104,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 113,
+        "token": "include_router",
+        "text": "app.include_router(documents.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 114,
+        "token": "include_router",
+        "text": "app.include_router(search.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 115,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 116,
+        "token": "include_router",
+        "text": "app.include_router(system.router)"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 6,
+        "token": "app.state",
+        "text": "main.py's lifespan handler) and stored on `app.state`. These `Depends`"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "def get_settings_dep() -> Settings:"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 31,
+        "token": "get_settings",
+        "text": "return get_settings()"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 35,
+        "token": "app.state",
+        "text": "return request.app.state.redis_cache"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 39,
+        "token": "app.state",
+        "text": "return request.app.state.embedder"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 43,
+        "token": "app.state",
+        "text": "return request.app.state.bm25_index"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 47,
+        "token": "app.state",
+        "text": "return request.app.state.faiss_index"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

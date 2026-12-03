@@ -1,0 +1,316 @@
+{
+  "full_name": "jonasotoaguilar/raguard",
+  "commit_sha": "0f9c5e8f845bbd2d3ffac09b0a7ed7182b785b87",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 27,
+    "security_total": 0,
+    "annotated_depends_total": 50,
+    "yield_dep_total": 3
+  },
+  "depends_total": 27,
+  "coverage": {
+    "files_total": 97,
+    "files_production": 52,
+    "files_test": 45,
+    "pct_production": 0.5361
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 97,
+    "py_loc": 11631,
+    "import_table": {
+      "raguard_api": 266,
+      "sqlalchemy": 62,
+      "uuid": 49,
+      "pytest": 45,
+      "raguard_worker": 24,
+      "fastapi": 22,
+      "typing": 17,
+      "collections": 17,
+      "asyncio": 14,
+      "httpx": 13,
+      "dataclasses": 11,
+      "datetime": 11,
+      "logging": 10,
+      "alembic": 7,
+      "os": 7,
+      "pydantic": 6,
+      "arq": 6,
+      "pgvector": 5,
+      "json": 5,
+      "openai": 5,
+      "pathlib": 5,
+      "hashlib": 5,
+      "pypdf": 4,
+      "jwt": 3,
+      "argon2": 3,
+      "math": 3,
+      "io": 3,
+      "__future__": 3,
+      "raguard_eval": 3,
+      "pydantic_settings": 2,
+      "re": 2,
+      "random": 2,
+      "types": 2,
+      "functools": 1,
+      "time": 1,
+      "enum": 1,
+      "settings": 1,
+      "boto3": 1,
+      "sys": 1,
+      "zlib": 1,
+      "the": 1,
+      "verified": 1,
+      "a": 1,
+      "struct": 1,
+      "importlib": 1,
+      "conftest": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/alembic/versions/0001_identity_tables.py",
+        "line": 20,
+        "token": "settings",
+        "text": "\"capabilities <@ ARRAY['org.settings.manage', 'users.manage', \""
+      },
+      {
+        "file": "apps/api/src/raguard_api/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings from environment (task 2.5)."
+      },
+      {
+        "file": "apps/api/src/raguard_api/config.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "apps/api/src/raguard_api/config.py",
+        "line": 22,
+        "token": "settings",
+        "text": "\"\"\"Startup guard: chat provider settings must satisfy the design bounds (task 3.2).\"\"\""
+      },
+      {
+        "file": "apps/api/src/raguard_api/config.py",
+        "line": 45,
+        "token": "settings",
+        "text": "\"\"\"Startup guard: retrieval settings must satisfy the design bounds (task 1.5).\"\"\""
+      },
+      {
+        "file": "apps/api/src/raguard_api/config.py",
+        "line": 138,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 3,
+        "token": "settings",
+        "text": "Builds the application from a settings object and a session factory: standard"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 6,
+        "token": "settings",
+        "text": "receives real adapters (boto3 S3 and Arq/Redis) constructed from settings,"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "from raguard_api.config import Settings, get_settings"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "def create_app(*, settings: Settings, session_factory: async_sessionmaker[AsyncSession]) -> FastAPI:"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "app.dependency_overrides[get_settings] = lambda: settings"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(create_auth_router(settings=settings, session_factory=session_factory))"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(create_org_router(session_factory=session_factory))"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "store = S3ObjectStore(create_s3_client(settings), bucket=settings.object_store_bucket)"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "redis_url=settings.job_queue_redis_url,"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "function_name=settings.job_queue_function_name,"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router("
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "session_factory=session_factory, settings=settings, store=store, queue=queue"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "api_key=settings.openai_api_key,"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "model=settings.embedding_model,"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "timeout_seconds=settings.provider_timeout_seconds,"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router("
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "session_factory=session_factory, settings=settings, embedder=embedder"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "api_key=settings.openai_api_key,"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "model=settings.chat_model,"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 58,
+        "token": "settings",
+        "text": "max_output_tokens=settings.chat_max_output_tokens,"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 59,
+        "token": "settings",
+        "text": "timeout_seconds=settings.provider_timeout_seconds,"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "retries=settings.chat_retries,"
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router("
+      },
+      {
+        "file": "apps/api/src/raguard_api/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "apps/api/src/raguard_api/auth/dependencies.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from raguard_api.config import Settings, get_settings"
+      },
+      {
+        "file": "apps/api/src/raguard_api/auth/dependencies.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "request: Request, settings: Annotated[Settings, Depends(get_settings)]"
+      },
+      {
+        "file": "apps/api/src/raguard_api/auth/dependencies.py",
+        "line": 20,
+        "token": "settings",
+        "text": "token = request.cookies.get(settings.session_cookie_name)"
+      },
+      {
+        "file": "apps/api/src/raguard_api/auth/dependencies.py",
+        "line": 24,
+        "token": "settings",
+        "text": "return decode_access_token(token, settings)"
+      },
+      {
+        "file": "apps/api/src/raguard_api/auth/jwt.py",
+        "line": 35,
+        "token": "settings",
+        "text": "def create_access_token(*, user_id: uuid.UUID, tenant_id: uuid.UUID, settings: Settings) -> str:"
+      },
+      {
+        "file": "apps/api/src/raguard_api/auth/jwt.py",
+        "line": 40,
+        "token": "settings",
+        "text": "\"iss\": settings.jwt_issuer,"
+      },
+      {
+        "file": "apps/api/src/raguard_api/auth/jwt.py",
+        "line": 41,
+        "token": "settings",
+        "text": "\"aud\": settings.jwt_audience,"
+      },
+      {
+        "file": "apps/api/src/raguard_api/auth/jwt.py",
+        "line": 43,
+        "token": "settings",
+        "text": "\"exp\": now + timedelta(minutes=settings.jwt_expiry_minutes),"
+      },
+      {
+        "file": "apps/api/src/raguard_api/auth/jwt.py",
+        "line": 46,
+        "token": "settings",
+        "text": "return pyjwt.encode(payload, settings.jwt_secret, algorithm=\"HS256\")"
+      },
+      {
+        "file": "apps/api/src/raguard_api/auth/jwt.py",
+        "line": 49,
+        "token": "settings",
+        "text": "def decode_access_token(token: str, settings: Settings) -> TokenClaims:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,327 @@
+{
+  "full_name": "HyxiaoGe/auth-service",
+  "commit_sha": "b387f771cd68fe4c075059023075f61e2648ac99",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 42,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 42,
+  "coverage": {
+    "files_total": 89,
+    "files_production": 47,
+    "files_test": 42,
+    "pct_production": 0.5281
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 89,
+    "py_loc": 17792,
+    "import_table": {
+      "app": 208,
+      "sqlalchemy": 41,
+      "fastapi": 41,
+      "json": 26,
+      "pytest": 24,
+      "uuid": 18,
+      "pathlib": 16,
+      "urllib": 13,
+      "time": 13,
+      "asyncio": 12,
+      "jwt": 12,
+      "cryptography": 11,
+      "logging": 10,
+      "collections": 10,
+      "datetime": 10,
+      "httpx": 10,
+      "auth_service_client": 10,
+      "alembic": 9,
+      "sys": 7,
+      "secrets": 7,
+      "ipaddress": 6,
+      "pydantic": 6,
+      "email": 6,
+      "types": 6,
+      "starlette": 5,
+      "os": 5,
+      "redis": 5,
+      "hmac": 5,
+      "dataclasses": 5,
+      "contextlib": 4,
+      "re": 4,
+      "unittest": 4,
+      "typing": 3,
+      "hashlib": 3,
+      "__future__": 3,
+      "stat": 3,
+      "authlib": 2,
+      "argparse": 2,
+      "tomllib": 2,
+      "tomli": 2,
+      "scripts": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "base64": 1,
+      "pwdlib": 1,
+      "smtplib": 1,
+      "ssl": 1,
+      "html": 1,
+      "email_validator": 1,
+      "tldextract": 1,
+      "math": 1,
+      "tarfile": 1,
+      "zipfile": 1,
+      "subprocess": 1,
+      "importlib": 1,
+      "ast": 1,
+      "fakeredis": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 19,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url_sync)"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 47,
+        "token": "settings",
+        "text": "{\"sqlalchemy.url\": settings.database_url},"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 61,
+        "token": "settings",
+        "text": "{\"sqlalchemy.url\": settings.database_url_sync},"
+      },
+      {
+        "file": "app/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "app/config.py",
+        "line": 321,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/database.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, echo=settings.app_debug, pool_pre_ping=True)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "if settings.email_login_ready:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "email_sender.monitor_smtp_verification(settings),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 62,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 77,
+        "token": "include_router",
+        "text": "target_app.include_router("
+      },
+      {
+        "file": "app/main.py",
+        "line": 86,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 87,
+        "token": "include_router",
+        "text": "app.include_router(oauth.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 88,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 89,
+        "token": "settings",
+        "text": "include_password_auth_router(app, settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 109,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"service\": settings.app_name}"
+      },
+      {
+        "file": "app/main.py",
+        "line": 156,
+        "token": "settings",
+        "text": "content={\"status\": \"not_ready\", \"service\": settings.app_name},"
+      },
+      {
+        "file": "app/main.py",
+        "line": 158,
+        "token": "settings",
+        "text": "return {\"status\": \"ready\", \"service\": settings.app_name}"
+      },
+      {
+        "file": "app/main.py",
+        "line": 166,
+        "token": "settings",
+        "text": "if not settings.email_login_enabled:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 168,
+        "token": "settings",
+        "text": "return {\"status\": \"disabled\", \"service\": settings.app_name}"
+      },
+      {
+        "file": "app/main.py",
+        "line": 169,
+        "token": "settings",
+        "text": "if not settings.email_login_ready:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 173,
+        "token": "settings",
+        "text": "content={\"status\": \"misconfigured\", \"service\": settings.app_name},"
+      },
+      {
+        "file": "app/main.py",
+        "line": 178,
+        "token": "settings",
+        "text": "settings.resend_timeout_seconds if settings.resend_api_key else settings.smtp_timeout_seconds"
+      },
+      {
+        "file": "app/main.py",
+        "line": 180,
+        "token": "settings",
+        "text": "provider_phases = 1 if settings.resend_api_key else EMAIL_DELIVERY_VERIFICATION_SMTP_PHASES"
+      },
+      {
+        "file": "app/main.py",
+        "line": 195,
+        "token": "settings",
+        "text": "content={\"status\": \"not_ready\", \"service\": settings.app_name},"
+      },
+      {
+        "file": "app/main.py",
+        "line": 199,
+        "token": "settings",
+        "text": "\"service\": settings.app_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 201,
+        "token": "settings",
+        "text": "\"resend_api_accepted_only\" if settings.resend_api_key else \"smtp_accepted_only\""
+      },
+      {
+        "file": "app/routers/admin.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/routers/admin.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/routers/admin.py",
+        "line": 27,
+        "token": "settings",
+        "text": "return await email_usage.get_email_usage(settings)"
+      },
+      {
+        "file": "app/routers/auth.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/routers/auth.py",
+        "line": 46,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/routers/auth.py",
+        "line": 69,
+        "token": "settings",
+        "text": "email_login_available = email_sender.is_email_login_available(settings)"
+      },
+      {
+        "file": "app/routers/auth.py",
+        "line": 74,
+        "token": "settings",
+        "text": "and settings.email_headless_login_enabled"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

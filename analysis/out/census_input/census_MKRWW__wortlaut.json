@@ -1,0 +1,314 @@
+{
+  "full_name": "MKRWW/wortlaut",
+  "commit_sha": "ff66a3ccec642d8c71a1afb0ca8b5780e642ec5b",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 1,
+    "yield_dep_total": 1
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 102,
+    "files_production": 54,
+    "files_test": 48,
+    "pct_production": 0.5294
+  },
+  "stars_gh": 13,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 102,
+    "py_loc": 13059,
+    "import_table": {
+      "wortlaut": 221,
+      "__future__": 69,
+      "sqlalchemy": 59,
+      "pytest": 35,
+      "datetime": 31,
+      "collections": 27,
+      "typing": 22,
+      "dataclasses": 18,
+      "uuid": 17,
+      "unittest": 15,
+      "httpx": 13,
+      "pathlib": 11,
+      "asyncio": 10,
+      "hashlib": 8,
+      "alembic": 7,
+      "sys": 7,
+      "logging": 7,
+      "pydantic": 7,
+      "urllib": 6,
+      "fastapi": 6,
+      "pydantic_settings": 5,
+      "re": 4,
+      "time": 4,
+      "argparse": 4,
+      "testcontainers": 4,
+      "pymupdf": 3,
+      "rfc3161_client": 3,
+      "types": 3,
+      "json": 2,
+      "contextlib": 2,
+      "socket": 2,
+      "minio": 2,
+      "cryptography": 2,
+      "os": 1,
+      "uvicorn": 1,
+      "ipaddress": 1,
+      "io": 1,
+      "functools": 1,
+      "importlib": 1,
+      "hmac": 1,
+      "pgvector": 1,
+      "subprocess": 1,
+      "ast": 1,
+      "inspect": 1
+    },
+    "hits": [
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from wortlaut.archive.settings import ArchiveSettings"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 28,
+        "token": "settings",
+        "text": "from wortlaut.ingest.settings import DipSettings"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 31,
+        "token": "settings",
+        "text": "from wortlaut.serving.settings import ApiSettings"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 35,
+        "token": "settings",
+        "text": "from wortlaut.store.settings import DbSettings, WormSettings"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 39,
+        "token": "settings",
+        "text": "from wortlaut.timestamp.settings import TimestampSettings"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 83,
+        "token": "settings",
+        "text": "loaded = _load_settings()"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 86,
+        "token": "settings",
+        "text": "db_settings, worm_settings, dip_settings, archive_settings = loaded"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 92,
+        "token": "settings",
+        "text": "credentials = _ia_credentials(archive_settings)"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 96,
+        "token": "settings",
+        "text": "engine = create_async_engine_from(db_settings)"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 98,
+        "token": "settings",
+        "text": "adapter = DipPlenarprotokollAdapter(dip_settings)"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 99,
+        "token": "settings",
+        "text": "worm = MinioWormStore(worm_settings)"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 100,
+        "token": "settings",
+        "text": "wayback, atoday_inner, atoday = _build_archivers(archive_settings, credentials)"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 106,
+        "token": "settings",
+        "text": "await upgrade_head(db_settings.dsn)"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 120,
+        "token": "settings",
+        "text": "if not await _preflight_ok(args, archive_settings, wayback):"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 138,
+        "token": "settings",
+        "text": "breaker_limit = archive_settings.consecutive_failure_limit"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 191,
+        "token": "settings",
+        "text": "db_settings = DbSettings()"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 192,
+        "token": "settings",
+        "text": "worm_settings = WormSettings()"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 193,
+        "token": "settings",
+        "text": "tsa_settings = TimestampSettings()"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 196,
+        "token": "settings",
+        "text": "Rfc3161Tsa(load_profile(name), timeout_seconds=tsa_settings.timeout_seconds)"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 197,
+        "token": "settings",
+        "text": "for name in tsa_settings.profile_names()"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 204,
+        "token": "settings",
+        "text": "engine = create_async_engine_from(db_settings)"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 206,
+        "token": "settings",
+        "text": "worm = MinioWormStore(worm_settings)"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 211,
+        "token": "settings",
+        "text": "await upgrade_head(db_settings.dsn)"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 224,
+        "token": "settings",
+        "text": "breaker_limit = tsa_settings.consecutive_failure_limit"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 297,
+        "token": "settings",
+        "text": "def _load_settings() -> tuple[DbSettings, WormSettings, DipSettings, ArchiveSettings] | None:"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 328,
+        "token": "settings",
+        "text": "args: argparse.Namespace, settings: ArchiveSettings, wayback: WaybackArchiver"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 339,
+        "token": "settings",
+        "text": "if args.no_preflight or args.dry_run or not settings.preflight_enabled:"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 354,
+        "token": "settings",
+        "text": "def _ia_credentials(settings: ArchiveSettings) -> IaCredentials | None:"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 361,
+        "token": "settings",
+        "text": "if settings.ia_access_key is None or settings.ia_secret is None:"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 364,
+        "token": "settings",
+        "text": "access_key=settings.ia_access_key.get_secret_value(),"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 365,
+        "token": "settings",
+        "text": "secret=settings.ia_secret.get_secret_value(),"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 370,
+        "token": "settings",
+        "text": "settings: ArchiveSettings,"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 380,
+        "token": "settings",
+        "text": "limiter=RateLimiter(settings.wayback_min_interval_seconds),"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 382,
+        "token": "settings",
+        "text": "attempts=settings.retry_attempts,"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 383,
+        "token": "settings",
+        "text": "base_delay_seconds=settings.retry_base_delay_seconds,"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 384,
+        "token": "settings",
+        "text": "poll_interval_seconds=settings.spn2_poll_interval_seconds,"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 385,
+        "token": "settings",
+        "text": "poll_timeout_seconds=settings.spn2_poll_timeout_seconds,"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 389,
+        "token": "settings",
+        "text": "limiter=RateLimiter(settings.archive_today_min_interval_seconds),"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 390,
+        "token": "settings",
+        "text": "attempts=settings.retry_attempts,"
+      },
+      {
+        "file": "src/wortlaut/cli.py",
+        "line": 391,
+        "token": "settings",
+        "text": "base_delay_seconds=settings.retry_base_delay_seconds,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

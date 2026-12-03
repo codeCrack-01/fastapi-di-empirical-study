@@ -1,0 +1,302 @@
+{
+  "full_name": "rmayen/cerberus",
+  "commit_sha": "53fe4b1ac02d0468a4fc79b5830b37e95f1b049c",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 50,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 50,
+  "coverage": {
+    "files_total": 69,
+    "files_production": 53,
+    "files_test": 16,
+    "pct_production": 0.7681
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 69,
+    "py_loc": 4683,
+    "import_table": {
+      "app": 123,
+      "sqlalchemy": 49,
+      "fastapi": 24,
+      "typing": 21,
+      "dataclasses": 12,
+      "collections": 11,
+      "tests": 11,
+      "io": 10,
+      "pytest": 10,
+      "alembic": 8,
+      "datetime": 6,
+      "starlette": 3,
+      "hashlib": 3,
+      "pathlib": 3,
+      "os": 2,
+      "jwt": 2,
+      "argon2": 2,
+      "re": 2,
+      "time": 2,
+      "fpdf": 2,
+      "pydantic_settings": 1,
+      "enum": 1,
+      "pydantic": 1,
+      "secrets": 1,
+      "cryptography": 1,
+      "ipaddress": 1,
+      "json": 1,
+      "the": 1,
+      "html": 1,
+      "csv": 1,
+      "concurrent": 1,
+      "logging": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 34,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 26,
+        "token": "settings",
+        "text": "_connect_args = {\"check_same_thread\": False} if settings.database_url.startswith(\"sqlite\") else {}"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 28,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, connect_args=_connect_args, future=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"service\": \"Cerberus\", \"environment\": settings.environment}"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "app.include_router(users.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(cases.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(samples.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "include_router",
+        "text": "app.include_router(jobs.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "app.include_router(differential.router)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 34,
+        "token": "settings",
+        "text": "\"exp\": now + timedelta(minutes=settings.access_token_ttl_minutes),"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 36,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 42,
+        "token": "settings",
+        "text": "token, settings.jwt_secret, algorithms=[settings.jwt_algorithm]"
+      },
+      {
+        "file": "backend/app/storage.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/storage.py",
+        "line": 34,
+        "token": "settings",
+        "text": "storage = SampleStorage(settings.sample_storage_dir, settings.storage_key)"
+      },
+      {
+        "file": "backend/app/api/samples.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/api/samples.py",
+        "line": 47,
+        "token": "settings",
+        "text": "data = await _read_limited(file, settings.max_upload_bytes)"
+      },
+      {
+        "file": "backend/app/services/auth_service.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/services/auth_service.py",
+        "line": 54,
+        "token": "settings",
+        "text": "if user.failed_login_count >= settings.login_max_failures:"
+      },
+      {
+        "file": "backend/app/services/auth_service.py",
+        "line": 55,
+        "token": "settings",
+        "text": "user.locked_until = now + timedelta(minutes=settings.lockout_minutes)"
+      },
+      {
+        "file": "backend/app/services/auth_service.py",
+        "line": 78,
+        "token": "settings",
+        "text": "expires_at=datetime.now(UTC) + timedelta(days=settings.refresh_token_ttl_days),"
+      },
+      {
+        "file": "backend/app/services/auth_service.py",
+        "line": 131,
+        "token": "settings",
+        "text": "expires_at = datetime.now(UTC) + timedelta(minutes=settings.reset_token_ttl_minutes)"
+      },
+      {
+        "file": "backend/app/services/sample_service.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/services/sample_service.py",
+        "line": 78,
+        "token": "settings",
+        "text": "if len(data) > settings.max_upload_bytes:"
+      },
+      {
+        "file": "backend/app/services/sample_service.py",
+        "line": 82,
+        "token": "settings",
+        "text": "if detected not in settings.allowed_types:"
+      },
+      {
+        "file": "backend/migrations/env.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/migrations/env.py",
+        "line": 11,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "backend/migrations/env.py",
+        "line": 21,
+        "token": "settings",
+        "text": "url=settings.database_url,"
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 21,
+        "token": "settings",
+        "text": "store = SampleStorage(str(tmp_path / \"samples\"), settings.storage_key)"
+      },
+      {
+        "file": "backend/tests/test_auth.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/tests/test_auth.py",
+        "line": 60,
+        "token": "settings",
+        "text": "for _ in range(settings.login_max_failures):"
+      },
+      {
+        "file": "backend/tests/test_samples.py",
+        "line": 56,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/tests/test_samples.py",
+        "line": 58,
+        "token": "settings",
+        "text": "monkeypatch.setattr(settings, \"allowed_file_types\", \"pe\")  # only PE allowed now"
+      },
+      {
+        "file": "backend/tests/test_storage.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

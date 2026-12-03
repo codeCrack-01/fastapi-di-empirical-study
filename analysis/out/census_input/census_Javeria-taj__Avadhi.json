@@ -1,0 +1,298 @@
+{
+  "full_name": "Javeria-taj/Avadhi",
+  "commit_sha": "e0a6c0a131dd4ee4fdb48e1313b5e7ec5e93d065",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 33,
+    "files_production": 26,
+    "files_test": 7,
+    "pct_production": 0.7879
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 33,
+    "py_loc": 4235,
+    "import_table": {
+      "api": 86,
+      "__future__": 26,
+      "json": 17,
+      "datetime": 14,
+      "pathlib": 13,
+      "logging": 11,
+      "fastapi": 11,
+      "io": 6,
+      "reportlab": 5,
+      "pytest": 5,
+      "os": 4,
+      "typing": 3,
+      "tempfile": 3,
+      "sys": 3,
+      "re": 2,
+      "threading": 2,
+      "urllib": 2,
+      "mlx_lm": 2,
+      "pypdf": 2,
+      "contextlib": 1,
+      "enum": 1,
+      "pydantic": 1,
+      "the": 1,
+      "faster_whisper": 1,
+      "subprocess": 1,
+      "secrets": 1,
+      "base64": 1,
+      "argparse": 1
+    },
+    "hits": [
+      {
+        "file": "api/config.py",
+        "line": 52,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "api/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "api/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "if settings.mock_mode:"
+      },
+      {
+        "file": "api/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "logging.info(\"Warming %s backend at %s\", settings.backend, settings.llm_base_url)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "logging.info(\"Loading ASR model %s (first run downloads weights)\", settings.asr_model)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 49,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "api/main.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "app.include_router(intake.router, prefix=\"/api\")"
+      },
+      {
+        "file": "api/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(cases.router, prefix=\"/api\")"
+      },
+      {
+        "file": "api/main.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(profile.router, prefix=\"/api\")"
+      },
+      {
+        "file": "api/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(document.router, prefix=\"/api\")"
+      },
+      {
+        "file": "api/main.py",
+        "line": 81,
+        "token": "settings",
+        "text": "backend=\"mock\" if settings.mock_mode else settings.backend,"
+      },
+      {
+        "file": "api/main.py",
+        "line": 82,
+        "token": "settings",
+        "text": "model_name=settings.model_name,"
+      },
+      {
+        "file": "api/main.py",
+        "line": 83,
+        "token": "settings",
+        "text": "deployment=settings.deployment,"
+      },
+      {
+        "file": "api/services/asr.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "api/services/asr.py",
+        "line": 27,
+        "token": "settings",
+        "text": "log.info(\"Loading ASR model: %s\", settings.asr_model)"
+      },
+      {
+        "file": "api/services/asr.py",
+        "line": 28,
+        "token": "settings",
+        "text": "_model = WhisperModel(settings.asr_model, device=\"cpu\", compute_type=\"int8\")"
+      },
+      {
+        "file": "api/services/asr.py",
+        "line": 47,
+        "token": "settings",
+        "text": "settings.whispercpp_bin,"
+      },
+      {
+        "file": "api/services/asr.py",
+        "line": 48,
+        "token": "settings",
+        "text": "\"-m\", settings.whispercpp_model,"
+      },
+      {
+        "file": "api/services/asr.py",
+        "line": 60,
+        "token": "settings",
+        "text": "f\"whisper.cpp binary not found at {settings.whispercpp_bin}. \""
+      },
+      {
+        "file": "api/services/asr.py",
+        "line": 73,
+        "token": "settings",
+        "text": "detected = payload.get(\"result\", {}).get(\"language\") or lang or settings.language"
+      },
+      {
+        "file": "api/services/asr.py",
+        "line": 90,
+        "token": "settings",
+        "text": "if settings.mock_mode:"
+      },
+      {
+        "file": "api/services/asr.py",
+        "line": 91,
+        "token": "settings",
+        "text": "chosen = lang or settings.language"
+      },
+      {
+        "file": "api/services/asr.py",
+        "line": 94,
+        "token": "settings",
+        "text": "if settings.asr_backend == \"whispercpp\":"
+      },
+      {
+        "file": "api/services/asr.py",
+        "line": 99,
+        "token": "settings",
+        "text": "detected = getattr(info, \"language\", None) or lang or settings.language"
+      },
+      {
+        "file": "api/services/asr.py",
+        "line": 114,
+        "token": "settings",
+        "text": "if settings.mock_mode:"
+      },
+      {
+        "file": "api/services/asr.py",
+        "line": 116,
+        "token": "settings",
+        "text": "if settings.asr_backend == \"whispercpp\":"
+      },
+      {
+        "file": "api/services/asr.py",
+        "line": 117,
+        "token": "settings",
+        "text": "return Path(settings.whispercpp_bin).exists()"
+      },
+      {
+        "file": "api/services/asr.py",
+        "line": 127,
+        "token": "settings",
+        "text": "if settings.mock_mode:"
+      },
+      {
+        "file": "api/services/asr.py",
+        "line": 129,
+        "token": "settings",
+        "text": "if settings.asr_backend == \"whispercpp\":"
+      },
+      {
+        "file": "api/services/asr.py",
+        "line": 130,
+        "token": "settings",
+        "text": "return Path(settings.whispercpp_bin).exists()"
+      },
+      {
+        "file": "api/services/cases.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "api/services/cases.py",
+        "line": 38,
+        "token": "settings",
+        "text": "return Path(settings.data_dir) / \"cases.json\""
+      },
+      {
+        "file": "api/services/cases.py",
+        "line": 42,
+        "token": "settings",
+        "text": "return Path(settings.data_dir) / \"photos\""
+      },
+      {
+        "file": "api/services/document_scan.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "api/services/document_scan.py",
+        "line": 135,
+        "token": "settings",
+        "text": "if settings.mock_mode:"
+      },
+      {
+        "file": "api/services/explain.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "api/services/explain.py",
+        "line": 51,
+        "token": "settings",
+        "text": "if settings.mock_mode:"
+      },
+      {
+        "file": "api/services/extract.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "api/services/extract.py",
+        "line": 112,
+        "token": "settings",
+        "text": "if settings.mock_mode:"
+      },
+      {
+        "file": "api/services/llm.py",
+        "line": 38,
+        "token": "settings",
+        "text": "from api.config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

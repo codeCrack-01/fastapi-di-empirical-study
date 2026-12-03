@@ -1,0 +1,292 @@
+{
+  "full_name": "Sagargupta16/orbit",
+  "commit_sha": "72efbf1126f662664c84239832668f9183200515",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 8,
+    "yield_dep_total": 1
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 25,
+    "files_production": 24,
+    "files_test": 1,
+    "pct_production": 0.96
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 25,
+    "py_loc": 1419,
+    "import_table": {
+      "orbit": 33,
+      "sqlalchemy": 12,
+      "fastapi": 9,
+      "typing": 6,
+      "datetime": 4,
+      "httpx": 3,
+      "collections": 3,
+      "logging": 3,
+      "secrets": 2,
+      "alembic": 2,
+      "pydantic": 2,
+      "mangum": 1,
+      "contextlib": 1,
+      "urllib": 1,
+      "base64": 1,
+      "hashlib": 1,
+      "hmac": 1,
+      "time": 1,
+      "warnings": 1,
+      "pydantic_settings": 1,
+      "jwt": 1,
+      "__future__": 1
+    },
+    "hits": [
+      {
+        "file": "backend/src/orbit/api/deps.py",
+        "line": 56,
+        "token": "app.state",
+        "text": "Uses the lifespan-created client on app.state when present (local/uvicorn)."
+      },
+      {
+        "file": "backend/src/orbit/api/deps.py",
+        "line": 57,
+        "token": "app.state",
+        "text": "On Vercel, Mangum runs with lifespan=\"off\" so app.state.http_client is never"
+      },
+      {
+        "file": "backend/src/orbit/api/deps.py",
+        "line": 58,
+        "token": "app.state",
+        "text": "set -- create one lazily and cache it on app.state so OAuth callbacks work."
+      },
+      {
+        "file": "backend/src/orbit/api/deps.py",
+        "line": 60,
+        "token": "app.state",
+        "text": "client: httpx.AsyncClient | None = getattr(request.app.state, \"http_client\", None)"
+      },
+      {
+        "file": "backend/src/orbit/api/deps.py",
+        "line": 63,
+        "token": "app.state",
+        "text": "request.app.state.http_client = client"
+      },
+      {
+        "file": "backend/src/orbit/api/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from orbit.config.settings import settings"
+      },
+      {
+        "file": "backend/src/orbit/api/main.py",
+        "line": 25,
+        "token": "app.state",
+        "text": "app.state.http_client = httpx.AsyncClient(timeout=10.0)"
+      },
+      {
+        "file": "backend/src/orbit/api/main.py",
+        "line": 27,
+        "token": "app.state",
+        "text": "await app.state.http_client.aclose()"
+      },
+      {
+        "file": "backend/src/orbit/api/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "# settings.frontend_url. Auth is Bearer-header (no cookies), so credentials off."
+      },
+      {
+        "file": "backend/src/orbit/api/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "_cors_origins = list(settings.cors_origins)"
+      },
+      {
+        "file": "backend/src/orbit/api/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "if settings.frontend_url:"
+      },
+      {
+        "file": "backend/src/orbit/api/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "_parsed = urlparse(settings.frontend_url)"
+      },
+      {
+        "file": "backend/src/orbit/api/main.py",
+        "line": 41,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/src/orbit/api/main.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "backend/src/orbit/api/main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(oauth_router)"
+      },
+      {
+        "file": "backend/src/orbit/api/main.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "app.include_router(contacts_router)"
+      },
+      {
+        "file": "backend/src/orbit/api/oauth.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from orbit.config.settings import settings"
+      },
+      {
+        "file": "backend/src/orbit/api/oauth.py",
+        "line": 48,
+        "token": "settings",
+        "text": "return settings.jwt_secret_key.encode()"
+      },
+      {
+        "file": "backend/src/orbit/api/oauth.py",
+        "line": 95,
+        "token": "settings",
+        "text": "return f\"{settings.frontend_url}/auth/callback/{provider}\""
+      },
+      {
+        "file": "backend/src/orbit/api/oauth.py",
+        "line": 103,
+        "token": "settings",
+        "text": "if settings.github_client_id:"
+      },
+      {
+        "file": "backend/src/orbit/api/oauth.py",
+        "line": 107,
+        "token": "settings",
+        "text": "client_id=settings.github_client_id,"
+      },
+      {
+        "file": "backend/src/orbit/api/oauth.py",
+        "line": 115,
+        "token": "settings",
+        "text": "if settings.google_client_id:"
+      },
+      {
+        "file": "backend/src/orbit/api/oauth.py",
+        "line": 119,
+        "token": "settings",
+        "text": "client_id=settings.google_client_id,"
+      },
+      {
+        "file": "backend/src/orbit/api/oauth.py",
+        "line": 157,
+        "token": "settings",
+        "text": "if not settings.github_client_id or not settings.github_client_secret:"
+      },
+      {
+        "file": "backend/src/orbit/api/oauth.py",
+        "line": 167,
+        "token": "settings",
+        "text": "\"client_id\": settings.github_client_id,"
+      },
+      {
+        "file": "backend/src/orbit/api/oauth.py",
+        "line": 168,
+        "token": "settings",
+        "text": "\"client_secret\": settings.github_client_secret,"
+      },
+      {
+        "file": "backend/src/orbit/api/oauth.py",
+        "line": 241,
+        "token": "settings",
+        "text": "if not settings.google_client_id or not settings.google_client_secret:"
+      },
+      {
+        "file": "backend/src/orbit/api/oauth.py",
+        "line": 251,
+        "token": "settings",
+        "text": "\"client_id\": settings.google_client_id,"
+      },
+      {
+        "file": "backend/src/orbit/api/oauth.py",
+        "line": 252,
+        "token": "settings",
+        "text": "\"client_secret\": settings.google_client_secret,"
+      },
+      {
+        "file": "backend/src/orbit/config/__init__.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from orbit.config.settings import settings"
+      },
+      {
+        "file": "backend/src/orbit/config/__init__.py",
+        "line": 3,
+        "token": "settings",
+        "text": "__all__ = [\"settings\"]"
+      },
+      {
+        "file": "backend/src/orbit/config/settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings and configuration."
+      },
+      {
+        "file": "backend/src/orbit/config/settings.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/src/orbit/config/settings.py",
+        "line": 19,
+        "token": "settings",
+        "text": "\"\"\"Application settings (env prefix ORBIT_).\"\"\""
+      },
+      {
+        "file": "backend/src/orbit/config/settings.py",
+        "line": 57,
+        "token": "settings",
+        "text": "# GitHub: https://github.com/settings/developers"
+      },
+      {
+        "file": "backend/src/orbit/config/settings.py",
+        "line": 74,
+        "token": "settings",
+        "text": "def validate_production_settings(self) -> list[str]:"
+      },
+      {
+        "file": "backend/src/orbit/config/settings.py",
+        "line": 92,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/src/orbit/config/settings.py",
+        "line": 96,
+        "token": "settings",
+        "text": "if settings.environment == \"development\" and not settings.jwt_secret_key:"
+      },
+      {
+        "file": "backend/src/orbit/config/settings.py",
+        "line": 97,
+        "token": "settings",
+        "text": "settings.jwt_secret_key = secrets.token_urlsafe(48)"
+      },
+      {
+        "file": "backend/src/orbit/config/settings.py",
+        "line": 99,
+        "token": "settings",
+        "text": "if settings.environment != \"development\":"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,315 @@
+{
+  "full_name": "iyadmak/flash",
+  "commit_sha": "c0ce07653e04d42e560aad79db5002946e14941c",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 29,
+    "security_total": 0,
+    "annotated_depends_total": 24,
+    "yield_dep_total": 1
+  },
+  "depends_total": 29,
+  "coverage": {
+    "files_total": 116,
+    "files_production": 86,
+    "files_test": 30,
+    "pct_production": 0.7414
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 116,
+    "py_loc": 6934,
+    "import_table": {
+      "flash": 208,
+      "sqlalchemy": 54,
+      "typing": 37,
+      "fastapi": 18,
+      "collections": 16,
+      "alembic": 14,
+      "pydantic": 12,
+      "structlog": 11,
+      "datetime": 11,
+      "pytest": 11,
+      "asyncio": 9,
+      "httpx": 8,
+      "decimal": 7,
+      "aiokafka": 6,
+      "functools": 6,
+      "kombu": 5,
+      "redis": 5,
+      "pymongo": 4,
+      "uuid": 4,
+      "limits": 4,
+      "contextlib": 3,
+      "time": 3,
+      "pytest_asyncio": 3,
+      "logging": 2,
+      "asyncpg": 2,
+      "jwt": 2,
+      "argon2": 2,
+      "json": 2,
+      "unittest": 2,
+      "pydantic_settings": 1,
+      "starlette": 1,
+      "base64": 1,
+      "binascii": 1,
+      "concurrent": 1,
+      "enum": 1,
+      "hashlib": 1,
+      "secrets": 1,
+      "celery": 1,
+      "os": 1,
+      "testcontainers": 1,
+      "types": 1,
+      "pathlib": 1,
+      "reads": 1,
+      "itertools": 1,
+      "tests": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from flash.core.config import get_settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 17,
+        "token": "settings",
+        "text": "# Override sqlalchemy.url with value from application settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().real_database_url)"
+      },
+      {
+        "file": "src/flash/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from flash.core.config import get_settings"
+      },
+      {
+        "file": "src/flash/main.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/flash/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "app_name=settings.app_name,"
+      },
+      {
+        "file": "src/flash/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "debug=settings.debug,"
+      },
+      {
+        "file": "src/flash/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "log_level=settings.log_level,"
+      },
+      {
+        "file": "src/flash/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "producer = AIOKafkaProducer(bootstrap_servers=settings.kafka_bootstrap_servers)"
+      },
+      {
+        "file": "src/flash/main.py",
+        "line": 31,
+        "token": "app.state",
+        "text": "_app.state.kafka_producer = producer"
+      },
+      {
+        "file": "src/flash/main.py",
+        "line": 37,
+        "token": "get_settings",
+        "text": "app = FastAPI(title=get_settings().app_name, lifespan=lifespan)"
+      },
+      {
+        "file": "src/flash/main.py",
+        "line": 38,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestLoggingMiddleware)"
+      },
+      {
+        "file": "src/flash/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "src/flash/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(v1_router, prefix=\"/api\")"
+      },
+      {
+        "file": "src/flash/api/deps.py",
+        "line": 46,
+        "token": "app.state",
+        "text": "return KafkaEventStreamPublisher(request.app.state.kafka_producer)"
+      },
+      {
+        "file": "src/flash/api/v1/router.py",
+        "line": 15,
+        "token": "include_router",
+        "text": "router.include_router(auth_routes.router)"
+      },
+      {
+        "file": "src/flash/api/v1/router.py",
+        "line": 16,
+        "token": "include_router",
+        "text": "router.include_router(item_routes.router)"
+      },
+      {
+        "file": "src/flash/api/v1/router.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "router.include_router(user_routes.router)"
+      },
+      {
+        "file": "src/flash/api/v1/router.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "router.include_router(restaurant_routes.router)"
+      },
+      {
+        "file": "src/flash/api/v1/router.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "router.include_router(order_routes.router)"
+      },
+      {
+        "file": "src/flash/api/v1/router.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "router.include_router(analytics_routes.router)"
+      },
+      {
+        "file": "src/flash/consumers/analytics.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from flash.core.config import get_settings"
+      },
+      {
+        "file": "src/flash/consumers/analytics.py",
+        "line": 60,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/flash/consumers/analytics.py",
+        "line": 70,
+        "token": "settings",
+        "text": "bootstrap_servers=settings.kafka_bootstrap_servers,"
+      },
+      {
+        "file": "src/flash/consumers/analytics_lag_monitor.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from flash.core.config import get_settings"
+      },
+      {
+        "file": "src/flash/consumers/analytics_lag_monitor.py",
+        "line": 59,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/flash/consumers/analytics_lag_monitor.py",
+        "line": 60,
+        "token": "settings",
+        "text": "admin = AIOKafkaAdminClient(bootstrap_servers=settings.kafka_bootstrap_servers)"
+      },
+      {
+        "file": "src/flash/consumers/analytics_lag_monitor.py",
+        "line": 64,
+        "token": "settings",
+        "text": "TOPIC, bootstrap_servers=settings.kafka_bootstrap_servers"
+      },
+      {
+        "file": "src/flash/consumers/order_notifications.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from flash.core.config import get_settings"
+      },
+      {
+        "file": "src/flash/consumers/order_notifications.py",
+        "line": 98,
+        "token": "get_settings",
+        "text": "with Connection(get_settings().rabbitmq_url) as connection:"
+      },
+      {
+        "file": "src/flash/core/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/flash/core/config.py",
+        "line": 41,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/flash/core/consumer_db.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from flash.core.config import get_settings"
+      },
+      {
+        "file": "src/flash/core/consumer_db.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "consumer_engine = create_async_engine(get_settings().database_url, poolclass=NullPool)"
+      },
+      {
+        "file": "src/flash/core/db.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from flash.core.config import get_settings"
+      },
+      {
+        "file": "src/flash/core/db.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "get_settings().database_url,"
+      },
+      {
+        "file": "src/flash/core/db.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "echo=get_settings().debug,"
+      },
+      {
+        "file": "src/flash/core/db.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "pool_size=get_settings().db_pool_size,"
+      },
+      {
+        "file": "src/flash/core/db.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "max_overflow=get_settings().db_max_overflow,"
+      },
+      {
+        "file": "src/flash/core/db.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "pool_timeout=get_settings().db_pool_timeout,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

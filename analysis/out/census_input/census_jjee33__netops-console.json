@@ -1,0 +1,317 @@
+{
+  "full_name": "jjee33/netops-console",
+  "commit_sha": "0f8bcf9c3d371ab201edd868947ab404bc67d023",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 0,
+    "annotated_depends_total": 3,
+    "yield_dep_total": 1
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 92,
+    "files_production": 62,
+    "files_test": 30,
+    "pct_production": 0.6739
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 92,
+    "py_loc": 12271,
+    "import_table": {
+      "app": 206,
+      "__future__": 80,
+      "sqlalchemy": 55,
+      "typing": 32,
+      "datetime": 23,
+      "pytest": 23,
+      "logging": 22,
+      "fastapi": 21,
+      "pathlib": 15,
+      "ipaddress": 13,
+      "httpx": 13,
+      "collections": 12,
+      "dataclasses": 12,
+      "starlette": 10,
+      "re": 7,
+      "alembic": 7,
+      "asyncio": 6,
+      "tests": 6,
+      "os": 5,
+      "sys": 3,
+      "base64": 3,
+      "time": 3,
+      "json": 3,
+      "asyncssh": 3,
+      "subprocess": 3,
+      "contextlib": 2,
+      "functools": 2,
+      "pydantic": 2,
+      "signal": 2,
+      "secrets": 2,
+      "argon2": 2,
+      "importlib": 1,
+      "argparse": 1,
+      "sqlite3": 1,
+      "pydantic_settings": 1,
+      "cryptography": 1,
+      "hashlib": 1,
+      "shutil": 1,
+      "enum": 1,
+      "urllib": 1,
+      "string": 1,
+      "hmac": 1,
+      "shlex": 1,
+      "socket": 1,
+      "defusedxml": 1,
+      "pytest_asyncio": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "app/cli.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/cli.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/cli.py",
+        "line": 40,
+        "token": "settings",
+        "text": "supplied = settings.admin_password"
+      },
+      {
+        "file": "app/cli.py",
+        "line": 44,
+        "token": "settings",
+        "text": "username=settings.admin_username,"
+      },
+      {
+        "file": "app/cli.py",
+        "line": 56,
+        "token": "settings",
+        "text": "f\"\\n[bootstrap] Initial admin account '{settings.admin_username}' created \""
+      },
+      {
+        "file": "app/cli.py",
+        "line": 66,
+        "token": "settings",
+        "text": "f\"\\n      username:  {settings.admin_username}\\n\""
+      },
+      {
+        "file": "app/cli.py",
+        "line": 76,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/cli.py",
+        "line": 77,
+        "token": "settings",
+        "text": "target = username or settings.admin_username"
+      },
+      {
+        "file": "app/cli.py",
+        "line": 104,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/cli.py",
+        "line": 111,
+        "token": "settings",
+        "text": "with sqlite3.connect(f\"file:{settings.db_path}?mode=ro\", uri=True) as conn:"
+      },
+      {
+        "file": "app/cli.py",
+        "line": 117,
+        "token": "settings",
+        "text": "f\"         {settings.crypto_key_file} separately — storing it alongside\\n\""
+      },
+      {
+        "file": "app/main.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "from app.modules.settings.routes import router as settings_router"
+      },
+      {
+        "file": "app/main.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "logger.info(\"netops-console %s starting (db=%s)\", __version__, settings.db_path)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 67,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 82,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 85,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CSRFMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 87,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 89,
+        "token": "settings",
+        "text": "secret_key=settings.read_secret_key(),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 95,
+        "token": "settings",
+        "text": "https_only=settings.environment == \"production\","
+      },
+      {
+        "file": "app/main.py",
+        "line": 102,
+        "token": "include_router",
+        "text": "app.include_router(actions_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 103,
+        "token": "include_router",
+        "text": "app.include_router(audit_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 104,
+        "token": "include_router",
+        "text": "app.include_router(credentials_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 105,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 106,
+        "token": "include_router",
+        "text": "app.include_router(devices_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 107,
+        "token": "include_router",
+        "text": "app.include_router(diagnostics_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 108,
+        "token": "include_router",
+        "text": "app.include_router(discovery_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 109,
+        "token": "include_router",
+        "text": "app.include_router(settings_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 139,
+        "token": "settings",
+        "text": "if settings.environment != \"production\":"
+      },
+      {
+        "file": "app/main.py",
+        "line": 141,
+        "token": "settings",
+        "text": "\"running with environment=%s — not a production configuration\", settings.environment"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings, driven by environment variables."
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 42,
+        "token": "settings",
+        "text": "# -- Defaults seeded into the settings table on first run ---------------"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 44,
+        "token": "settings",
+        "text": "# `NoDecode` is load-bearing. pydantic-settings tries to JSON-decode any"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 116,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/core/crypto.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/core/crypto.py",
+        "line": 41,
+        "token": "get_settings",
+        "text": "key = get_settings().read_crypto_key()"
+      },
+      {
+        "file": "app/core/db.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/core/db.py",
+        "line": 51,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,303 @@
+{
+  "full_name": "pafful/fastapi-app-main",
+  "commit_sha": "439247f16d70753cff265d4232a86c98192447d0",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 10,
+    "security_total": 0,
+    "annotated_depends_total": 5,
+    "yield_dep_total": 1
+  },
+  "depends_total": 10,
+  "coverage": {
+    "files_total": 46,
+    "files_production": 29,
+    "files_test": 17,
+    "pct_production": 0.6304
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 47,
+    "py_loc": 2934,
+    "import_table": {
+      "app": 68,
+      "sqlmodel": 24,
+      "fastapi": 20,
+      "tests": 11,
+      "sqlalchemy": 10,
+      "typing": 9,
+      "uuid": 6,
+      "alembic": 6,
+      "logging": 5,
+      "datetime": 5,
+      "pydantic": 5,
+      "jwt": 5,
+      "pwdlib": 5,
+      "unittest": 4,
+      "pathlib": 3,
+      "tenacity": 2,
+      "collections": 2,
+      "json": 1,
+      "sentry_sdk": 1,
+      "starlette": 1,
+      "dataclasses": 1,
+      "emails": 1,
+      "jinja2": 1,
+      "os": 1,
+      "secrets": 1,
+      "warnings": 1,
+      "pydantic_settings": 1,
+      "typing_extensions": 1,
+      "pytest": 1,
+      "random": 1,
+      "string": 1,
+      "re": 1,
+      "sys": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "if settings.SENTRY_DSN and settings.ENVIRONMENT != \"local\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "sentry_sdk.init(dsn=str(settings.SENTRY_DSN), enable_tracing=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "#     title=settings.PROJECT_NAME,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "#     openapi_url=f\"{settings.API_V1_STR}/openapi.json\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "title=settings.PROJECT_NAME,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "if settings.all_cors_origins:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "allow_origins=settings.all_cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 39,
+        "token": "settings",
+        "text": "assert settings.emails_enabled, \"no provided configuration for email variables\""
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 43,
+        "token": "settings",
+        "text": "mail_from=(settings.EMAILS_FROM_NAME, settings.EMAILS_FROM_EMAIL),"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 45,
+        "token": "settings",
+        "text": "smtp_options = {\"host\": settings.SMTP_HOST, \"port\": settings.SMTP_PORT}"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 46,
+        "token": "settings",
+        "text": "if settings.SMTP_TLS:"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 48,
+        "token": "settings",
+        "text": "elif settings.SMTP_SSL:"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 50,
+        "token": "settings",
+        "text": "if settings.SMTP_USER:"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 51,
+        "token": "settings",
+        "text": "smtp_options[\"user\"] = settings.SMTP_USER"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 52,
+        "token": "settings",
+        "text": "if settings.SMTP_PASSWORD:"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 53,
+        "token": "settings",
+        "text": "smtp_options[\"password\"] = settings.SMTP_PASSWORD"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 59,
+        "token": "settings",
+        "text": "project_name = settings.PROJECT_NAME"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 63,
+        "token": "settings",
+        "text": "context={\"project_name\": settings.PROJECT_NAME, \"email\": email_to},"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 69,
+        "token": "settings",
+        "text": "project_name = settings.PROJECT_NAME"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 71,
+        "token": "settings",
+        "text": "link = f\"{settings.FRONTEND_HOST}/reset-password?token={token}\""
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 75,
+        "token": "settings",
+        "text": "\"project_name\": settings.PROJECT_NAME,"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 78,
+        "token": "settings",
+        "text": "\"valid_hours\": settings.EMAIL_RESET_TOKEN_EXPIRE_HOURS,"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 88,
+        "token": "settings",
+        "text": "project_name = settings.PROJECT_NAME"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 93,
+        "token": "settings",
+        "text": "\"project_name\": settings.PROJECT_NAME,"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 97,
+        "token": "settings",
+        "text": "\"link\": settings.FRONTEND_HOST,"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 104,
+        "token": "settings",
+        "text": "delta = timedelta(hours=settings.EMAIL_RESET_TOKEN_EXPIRE_HOURS)"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 110,
+        "token": "settings",
+        "text": "settings.SECRET_KEY,"
+      },
+      {
+        "file": "backend/app/utils.py",
+        "line": 119,
+        "token": "settings",
+        "text": "token, settings.SECRET_KEY, algorithms=[security.ALGORITHM]"
+      },
+      {
+        "file": "backend/app/alembic/env.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from app.core.config import settings # noqa"
+      },
+      {
+        "file": "backend/app/alembic/env.py",
+        "line": 34,
+        "token": "settings",
+        "text": "return str(settings.SQLALCHEMY_DATABASE_URI)"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 17,
+        "token": "settings",
+        "text": "tokenUrl=f\"{settings.API_V1_STR}/login/access-token\""
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 33,
+        "token": "settings",
+        "text": "token, settings.SECRET_KEY, algorithms=[security.ALGORITHM]"
+      },
+      {
+        "file": "backend/app/api/main.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/main.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "api_router.include_router(login.router)"
+      },
+      {
+        "file": "backend/app/api/main.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "api_router.include_router(users.router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

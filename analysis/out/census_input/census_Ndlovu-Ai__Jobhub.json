@@ -1,0 +1,228 @@
+{
+  "full_name": "Ndlovu-Ai/Jobhub",
+  "commit_sha": "b0d09ddffd98c575ee08fd6cbcdf959c8cc0c73a",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 10,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 10,
+  "coverage": {
+    "files_total": 27,
+    "files_production": 24,
+    "files_test": 3,
+    "pct_production": 0.8889
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 27,
+    "py_loc": 1128,
+    "import_table": {
+      "app": 32,
+      "sqlalchemy": 24,
+      "fastapi": 10,
+      "datetime": 9,
+      "uuid": 8,
+      "enum": 6,
+      "typing": 4,
+      "pydantic": 2,
+      "json": 1,
+      "os": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "jose": 1,
+      "passlib": 1,
+      "logging": 1,
+      "alembic": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 12,
+        "token": "settings",
+        "text": "# JSON arrays.  pydantic-settings expects JSON arrays for List[str] fields,"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 28,
+        "token": "settings",
+        "text": "\"\"\"Application settings from environment variables.\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 98,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 11,
+        "token": "settings",
+        "text": "settings.DATABASE_URL,"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 12,
+        "token": "settings",
+        "text": "echo=settings.DATABASE_ECHO,"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 13,
+        "token": "settings",
+        "text": "poolclass=NullPool if settings.ENVIRONMENT == \"testing\" else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "allow_origins=settings.CORS_ORIGINS,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "allowed_hosts=settings.ALLOWED_HOSTS,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "app.include_router(health.router, tags=[\"health\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(users.router, prefix=\"/api/v1/users\", tags=[\"users\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(employers.router, prefix=\"/api/v1/employers\", tags=[\"employers\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "app.include_router(jobs.router, prefix=\"/api/v1/jobs\", tags=[\"jobs\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(applications.router, prefix=\"/api/v1/applications\", tags=[\"applications\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "port=settings.PORT,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 62,
+        "token": "settings",
+        "text": "reload=settings.DEBUG,"
+      },
+      {
+        "file": "backend/app/security/auth.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/security/auth.py",
+        "line": 33,
+        "token": "settings",
+        "text": "hours=settings.JWT_EXPIRATION_HOURS"
+      },
+      {
+        "file": "backend/app/security/auth.py",
+        "line": 39,
+        "token": "settings",
+        "text": "settings.JWT_SECRET,"
+      },
+      {
+        "file": "backend/app/security/auth.py",
+        "line": 40,
+        "token": "settings",
+        "text": "algorithm=settings.JWT_ALGORITHM,"
+      },
+      {
+        "file": "backend/app/security/auth.py",
+        "line": 50,
+        "token": "settings",
+        "text": "settings.JWT_SECRET,"
+      },
+      {
+        "file": "backend/app/security/auth.py",
+        "line": 51,
+        "token": "settings",
+        "text": "algorithms=[settings.JWT_ALGORITHM],"
+      },
+      {
+        "file": "backend/migrations/env.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/migrations/env.py",
+        "line": 21,
+        "token": "settings",
+        "text": "url = settings.DATABASE_URL"
+      },
+      {
+        "file": "backend/migrations/env.py",
+        "line": 36,
+        "token": "settings",
+        "text": "configuration[\"sqlalchemy.url\"] = settings.DATABASE_URL"
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 30
+}

@@ -1,0 +1,316 @@
+{
+  "full_name": "Feberdin/local-multi-agent-company",
+  "commit_sha": "49ddc218facffd3c38cc608066e78a220a1ed492",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 122,
+    "files_production": 77,
+    "files_test": 45,
+    "pct_production": 0.6311
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 122,
+    "py_loc": 40935,
+    "import_table": {
+      "services": 317,
+      "__future__": 99,
+      "pathlib": 51,
+      "fastapi": 29,
+      "datetime": 25,
+      "pytest": 25,
+      "json": 24,
+      "typing": 24,
+      "httpx": 24,
+      "asyncio": 16,
+      "importlib": 16,
+      "re": 13,
+      "os": 11,
+      "subprocess": 11,
+      "pydantic": 11,
+      "collections": 11,
+      "dataclasses": 10,
+      "logging": 8,
+      "urllib": 7,
+      "enum": 7,
+      "uuid": 7,
+      "unicodedata": 5,
+      "sqlalchemy": 5,
+      "contextlib": 4,
+      "yaml": 4,
+      "sys": 4,
+      "functools": 3,
+      "slugify": 3,
+      "types": 3,
+      "ast": 2,
+      "hashlib": 2,
+      "time": 2,
+      "io": 2,
+      "zipfile": 2,
+      "shutil": 1,
+      "base64": 1,
+      "langgraph": 1,
+      "pydantic_settings": 1,
+      "difflib": 1,
+      "sqlite3": 1,
+      "smtplib": 1,
+      "email": 1,
+      "tempfile": 1,
+      "shlex": 1,
+      "statistics": 1,
+      "zoneinfo": 1
+    },
+    "hits": [
+      {
+        "file": "scripts/ollama_batch_eval.py",
+        "line": 133,
+        "token": "settings",
+        "text": "def _provider_targets(settings: Settings) -> tuple[ProviderTarget, ...]:"
+      },
+      {
+        "file": "scripts/ollama_batch_eval.py",
+        "line": 139,
+        "token": "settings",
+        "text": "base_url=settings.mistral_base_url,"
+      },
+      {
+        "file": "scripts/ollama_batch_eval.py",
+        "line": 140,
+        "token": "settings",
+        "text": "model_name=settings.mistral_model_name,"
+      },
+      {
+        "file": "scripts/ollama_batch_eval.py",
+        "line": 144,
+        "token": "settings",
+        "text": "base_url=settings.qwen_base_url,"
+      },
+      {
+        "file": "scripts/ollama_batch_eval.py",
+        "line": 145,
+        "token": "settings",
+        "text": "model_name=settings.qwen_model_name,"
+      },
+      {
+        "file": "scripts/ollama_batch_eval.py",
+        "line": 236,
+        "token": "settings",
+        "text": "async def _run_batch(settings: Settings) -> list[ProbeResult]:"
+      },
+      {
+        "file": "scripts/ollama_batch_eval.py",
+        "line": 247,
+        "token": "settings",
+        "text": "total = len(_provider_targets(settings)) * len(PROBE_TEMPLATES) * REPETITIONS_PER_TEMPLATE"
+      },
+      {
+        "file": "scripts/ollama_batch_eval.py",
+        "line": 260,
+        "token": "settings",
+        "text": "for provider in _provider_targets(settings)"
+      },
+      {
+        "file": "scripts/ollama_batch_eval.py",
+        "line": 341,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "scripts/ollama_batch_eval.py",
+        "line": 342,
+        "token": "settings",
+        "text": "results = await _run_batch(settings)"
+      },
+      {
+        "file": "scripts/ollama_batch_eval.py",
+        "line": 344,
+        "token": "settings",
+        "text": "timestamped_path, latest_path = _write_report(report, settings.reports_dir)"
+      },
+      {
+        "file": "services/architecture_worker/app.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from services.shared.agentic_lab.config import get_settings"
+      },
+      {
+        "file": "services/architecture_worker/app.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/architecture_worker/app.py",
+        "line": 26,
+        "token": "settings",
+        "text": "logger = configure_logging(settings.service_name, settings.log_level)"
+      },
+      {
+        "file": "services/architecture_worker/app.py",
+        "line": 27,
+        "token": "settings",
+        "text": "llm = LLMClient(settings)"
+      },
+      {
+        "file": "services/architecture_worker/app.py",
+        "line": 28,
+        "token": "settings",
+        "text": "worker_governance = WorkerGovernanceService(settings)"
+      },
+      {
+        "file": "services/architecture_worker/app.py",
+        "line": 62,
+        "token": "settings",
+        "text": "report_path = write_report(settings.task_report_dir(request.task_id), \"architecture.json\", outputs)"
+      },
+      {
+        "file": "services/architecture_worker/app.py",
+        "line": 79,
+        "token": "settings",
+        "text": "report_path = write_report(settings.task_report_dir(request.task_id), \"architecture.json\", outputs)"
+      },
+      {
+        "file": "services/architecture_worker/app.py",
+        "line": 124,
+        "token": "settings",
+        "text": "report_path = write_report(settings.task_report_dir(request.task_id), \"architecture.json\", outputs)"
+      },
+      {
+        "file": "services/coding_worker/app.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "from services.shared.agentic_lab.config import get_settings"
+      },
+      {
+        "file": "services/coding_worker/app.py",
+        "line": 54,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/coding_worker/app.py",
+        "line": 55,
+        "token": "settings",
+        "text": "logger = configure_logging(settings.service_name, settings.log_level)"
+      },
+      {
+        "file": "services/coding_worker/app.py",
+        "line": 56,
+        "token": "settings",
+        "text": "llm = LLMClient(settings)"
+      },
+      {
+        "file": "services/coding_worker/app.py",
+        "line": 57,
+        "token": "settings",
+        "text": "worker_governance = WorkerGovernanceService(settings)"
+      },
+      {
+        "file": "services/coding_worker/app.py",
+        "line": 75,
+        "token": "settings",
+        "text": "workspace_root=settings.workspace_root,"
+      },
+      {
+        "file": "services/coding_worker/app.py",
+        "line": 89,
+        "token": "settings",
+        "text": "if settings.coding_provider == \"openhands\":"
+      },
+      {
+        "file": "services/coding_worker/app.py",
+        "line": 140,
+        "token": "settings",
+        "text": "report_path = write_report(settings.task_report_dir(request.task_id), \"coding-revert-report.json\", report)"
+      },
+      {
+        "file": "services/coding_worker/app.py",
+        "line": 180,
+        "token": "settings",
+        "text": "if not settings.has_llm_backend():"
+      },
+      {
+        "file": "services/coding_worker/app.py",
+        "line": 305,
+        "token": "settings",
+        "text": "report_path = write_report(settings.task_report_dir(request.task_id), \"coding-report.json\", report)"
+      },
+      {
+        "file": "services/coding_worker/app.py",
+        "line": 381,
+        "token": "settings",
+        "text": "report_path = write_report(settings.task_report_dir(request.task_id), \"coding-report.json\", report)"
+      },
+      {
+        "file": "services/coding_worker/app.py",
+        "line": 434,
+        "token": "settings",
+        "text": "report_path = write_report(settings.task_report_dir(request.task_id), \"coding-report.json\", report)"
+      },
+      {
+        "file": "services/coding_worker/app.py",
+        "line": 492,
+        "token": "settings",
+        "text": "report_path = write_report(settings.task_report_dir(request.task_id), \"coding-report.json\", report)"
+      },
+      {
+        "file": "services/coding_worker/app.py",
+        "line": 550,
+        "token": "settings",
+        "text": "report_path = write_report(settings.task_report_dir(request.task_id), \"coding-report.json\", report)"
+      },
+      {
+        "file": "services/coding_worker/app.py",
+        "line": 691,
+        "token": "settings",
+        "text": "report_path = write_report(settings.task_report_dir(request.task_id), \"coding-report.json\", report)"
+      },
+      {
+        "file": "services/coding_worker/app.py",
+        "line": 1945,
+        "token": "settings",
+        "text": "settings.task_report_dir(request.task_id),"
+      },
+      {
+        "file": "services/coding_worker/app.py",
+        "line": 1996,
+        "token": "settings",
+        "text": "if not settings.openhands_enabled:"
+      },
+      {
+        "file": "services/coding_worker/app.py",
+        "line": 2018,
+        "token": "settings",
+        "text": "response = await client.post(f\"{settings.openhands_base_url.rstrip('/')}/api/run\", json=payload)"
+      },
+      {
+        "file": "services/coding_worker/app.py",
+        "line": 2032,
+        "token": "settings",
+        "text": "settings.task_report_dir(request.task_id),"
+      },
+      {
+        "file": "services/cost_worker/app.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from services.shared.agentic_lab.config import get_settings"
+      },
+      {
+        "file": "services/cost_worker/app.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

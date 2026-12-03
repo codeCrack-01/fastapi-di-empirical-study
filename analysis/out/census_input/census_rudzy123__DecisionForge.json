@@ -1,0 +1,183 @@
+{
+  "full_name": "rudzy123/DecisionForge",
+  "commit_sha": "bebeea1e8322892ad8d886d1854bda855c40c168",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 5,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 5,
+  "coverage": {
+    "files_total": 40,
+    "files_production": 30,
+    "files_test": 10,
+    "pct_production": 0.75
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 40,
+    "py_loc": 2846,
+    "import_table": {
+      "app": 99,
+      "__future__": 24,
+      "fastapi": 7,
+      "pydantic": 7,
+      "typing": 7,
+      "pytest": 7,
+      "dataclasses": 5,
+      "logging": 5,
+      "json": 5,
+      "enum": 3,
+      "re": 3,
+      "pathlib": 2,
+      "sqlite3": 2,
+      "os": 1,
+      "functools": 1,
+      "argparse": 1,
+      "asyncio": 1,
+      "sys": 1,
+      "httpx": 1,
+      "uuid": 1,
+      "datetime": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "allow_origins=list(settings.cors_origins),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 17,
+        "token": "settings",
+        "text": "def settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "return get_settings()"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 23,
+        "token": "settings",
+        "text": "return SqliteDecisionRepository(settings().db_path)"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 28,
+        "token": "settings",
+        "text": "cfg = settings()"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 36,
+        "token": "settings",
+        "text": "cfg = settings()"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 115,
+        "token": "settings",
+        "text": "return HealthResponse(status=\"ok\", model_provider=deps.settings().model_provider)"
+      },
+      {
+        "file": "backend/app/llm/ollama.py",
+        "line": 4,
+        "token": "settings",
+        "text": "MockModelClient; switch via DEPENDENCY settings when Ollama is available."
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 37,
+        "token": "settings",
+        "text": "deps.settings.cache_clear()"
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 55,
+        "token": "settings",
+        "text": "deps.settings.cache_clear()"
+      },
+      {
+        "file": "backend/tests/test_api_fake_ollama.py",
+        "line": 22,
+        "token": "settings",
+        "text": "deps.settings.cache_clear()"
+      },
+      {
+        "file": "backend/tests/test_api_fake_ollama.py",
+        "line": 44,
+        "token": "settings",
+        "text": "deps.settings.cache_clear()"
+      },
+      {
+        "file": "backend/tests/test_model_unavailable.py",
+        "line": 32,
+        "token": "settings",
+        "text": "deps.settings.cache_clear()"
+      },
+      {
+        "file": "backend/tests/test_model_unavailable.py",
+        "line": 49,
+        "token": "settings",
+        "text": "deps.settings.cache_clear()"
+      },
+      {
+        "file": "backend/tests/test_model_unavailable.py",
+        "line": 68,
+        "token": "settings",
+        "text": "deps.settings.cache_clear()"
+      },
+      {
+        "file": "backend/tests/test_model_unavailable.py",
+        "line": 87,
+        "token": "settings",
+        "text": "deps.settings.cache_clear()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 22
+}

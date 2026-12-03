@@ -1,0 +1,307 @@
+{
+  "full_name": "atk0309/project_ContenderOS",
+  "commit_sha": "7e5a877c32d5561e7f9d86e8a8028a908d40f28a",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 95,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 95,
+  "coverage": {
+    "files_total": 97,
+    "files_production": 73,
+    "files_test": 24,
+    "pct_production": 0.7526
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 97,
+    "py_loc": 16802,
+    "import_table": {
+      "app": 398,
+      "__future__": 90,
+      "sqlalchemy": 46,
+      "typing": 33,
+      "fastapi": 32,
+      "pydantic": 25,
+      "collections": 23,
+      "pytest": 18,
+      "asyncio": 16,
+      "tests": 16,
+      "dataclasses": 11,
+      "logging": 10,
+      "anthropic": 9,
+      "datetime": 8,
+      "json": 7,
+      "uuid": 7,
+      "openai": 6,
+      "httpx2": 6,
+      "cryptography": 5,
+      "starlette": 4,
+      "enum": 4,
+      "pathlib": 3,
+      "httpx": 3,
+      "os": 3,
+      "sys": 2,
+      "io": 2,
+      "pypdf": 2,
+      "time": 2,
+      "authlib": 2,
+      "re": 2,
+      "base64": 2,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "hashlib": 1,
+      "itsdangerous": 1,
+      "the": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Runtime configuration — service, database, auth, and session settings."
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 138,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/logging_config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "(`app.config.settings.log_format_resolved`); local dev defaults to readable `console`."
+      },
+      {
+        "file": "backend/app/logging_config.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/logging_config.py",
+        "line": 29,
+        "token": "settings",
+        "text": "when `None` the mode is read from settings at format time.\"\"\""
+      },
+      {
+        "file": "backend/app/logging_config.py",
+        "line": 36,
+        "token": "settings",
+        "text": "return self._output or settings.log_format_resolved"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "if settings.environment != \"development\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "settings",
+        "text": "_ = settings.fernet_key"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "settings.require_database_url()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "if settings.database_url:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "if settings.database_url:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 96,
+        "token": "settings",
+        "text": "title=f\"{settings.app_name} API\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 102,
+        "token": "settings",
+        "text": "# Auth session cookie (signed). SameSite/Secure come from settings so cross-site FE/BE on"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 104,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 106,
+        "token": "settings",
+        "text": "secret_key=settings.signing_secret,  # fails closed outside dev (see config.signing_secret)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 107,
+        "token": "settings",
+        "text": "session_cookie=settings.session_cookie_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 108,
+        "token": "settings",
+        "text": "max_age=settings.session_ttl_seconds,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 109,
+        "token": "settings",
+        "text": "same_site=settings.cookie_samesite,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 110,
+        "token": "settings",
+        "text": "https_only=settings.cookie_secure,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 114,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 116,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 125,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 126,
+        "token": "include_router",
+        "text": "app.include_router(meta.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 127,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 129,
+        "token": "include_router",
+        "text": "app.include_router(ai.router, dependencies=[Depends(current_user)])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 131,
+        "token": "include_router",
+        "text": "app.include_router(cv.router, dependencies=[Depends(current_user)])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 133,
+        "token": "include_router",
+        "text": "app.include_router(applications.router, dependencies=[Depends(current_user)])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 135,
+        "token": "include_router",
+        "text": "app.include_router(master.router, dependencies=[Depends(current_user)])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 137,
+        "token": "include_router",
+        "text": "app.include_router(ingest.router, dependencies=[Depends(current_user)])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 139,
+        "token": "include_router",
+        "text": "app.include_router(admin.router, dependencies=[Depends(current_user)])"
+      },
+      {
+        "file": "backend/app/auth/allowlist.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/auth/allowlist.py",
+        "line": 11,
+        "token": "settings",
+        "text": "return email.strip().lower() in settings.allowlist"
+      },
+      {
+        "file": "backend/app/auth/entra.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/auth/entra.py",
+        "line": 17,
+        "token": "settings",
+        "text": "settings.auth_microsoft_entra_id_id"
+      },
+      {
+        "file": "backend/app/auth/entra.py",
+        "line": 18,
+        "token": "settings",
+        "text": "and settings.auth_microsoft_entra_id_secret"
+      },
+      {
+        "file": "backend/app/auth/entra.py",
+        "line": 19,
+        "token": "settings",
+        "text": "and settings.auth_microsoft_entra_id_tenant_id"
+      },
+      {
+        "file": "backend/app/auth/entra.py",
+        "line": 28,
+        "token": "settings",
+        "text": "tenant = settings.auth_microsoft_entra_id_tenant_id"
+      },
+      {
+        "file": "backend/app/auth/entra.py",
+        "line": 31,
+        "token": "settings",
+        "text": "client_id=settings.auth_microsoft_entra_id_id,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

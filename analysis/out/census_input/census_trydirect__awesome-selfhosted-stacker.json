@@ -1,0 +1,210 @@
+{
+  "full_name": "trydirect/awesome-selfhosted-stacker",
+  "commit_sha": "8a9504d7a8ab8e0838cc3c340008c8d266bea12d",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 21,
+    "files_production": 13,
+    "files_test": 8,
+    "pct_production": 0.619
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 21,
+    "py_loc": 2173,
+    "import_table": {
+      "app": 25,
+      "fastapi": 10,
+      "httpx": 8,
+      "json": 7,
+      "__future__": 7,
+      "pytest": 7,
+      "pytest_asyncio": 4,
+      "datetime": 3,
+      "unittest": 3,
+      "os": 2,
+      "re": 2,
+      "sys": 2,
+      "pathlib": 2,
+      "asyncpg": 2,
+      "typing": 2,
+      "logging": 2,
+      "urllib": 2,
+      "argparse": 1,
+      "subprocess": 1,
+      "time": 1,
+      "pydantic_settings": 1,
+      "asyncio": 1,
+      "redis": 1,
+      "pgvector": 1,
+      "hashlib": 1,
+      "contextlib": 1,
+      "pydantic": 1,
+      "uuid": 1,
+      "inspect": 1,
+      "http": 1
+    },
+    "hits": [
+      {
+        "file": "stacker-projects/stackpilot/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/config.py",
+        "line": 19,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/database.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/database.py",
+        "line": 17,
+        "token": "settings",
+        "text": "_pool = await asyncpg.create_pool(settings.database_url, min_size=2, max_size=10)"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/database.py",
+        "line": 74,
+        "token": "settings",
+        "text": "settings    JSONB DEFAULT '{}',"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/database.py",
+        "line": 89,
+        "token": "settings",
+        "text": "_redis = aioredis.from_url(settings.redis_url, decode_responses=True)"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/knowledge.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/knowledge.py",
+        "line": 34,
+        "token": "settings",
+        "text": "f\"{settings.ollama_base_url}/api/embeddings\","
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/knowledge.py",
+        "line": 35,
+        "token": "settings",
+        "text": "json={\"model\": settings.ollama_embed_model, \"prompt\": text},"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/main.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "app.include_router(widget.router)"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/main.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(webhooks.router)"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/rag.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/rag.py",
+        "line": 46,
+        "token": "settings",
+        "text": "f\"{settings.ollama_base_url}/api/chat\","
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/rag.py",
+        "line": 48,
+        "token": "settings",
+        "text": "\"model\": settings.ollama_model,"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/rag.py",
+        "line": 67,
+        "token": "settings",
+        "text": "resp = await client.get(f\"{settings.ollama_base_url}/api/tags\")"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/rag.py",
+        "line": 77,
+        "token": "settings",
+        "text": "f\"{settings.ollama_base_url}/api/pull\","
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/rag.py",
+        "line": 88,
+        "token": "settings",
+        "text": "resp = await client.get(f\"{settings.ollama_base_url}/api/tags\")"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/rag.py",
+        "line": 97,
+        "token": "settings",
+        "text": "if not settings.n8n_webhook_url:"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/rag.py",
+        "line": 102,
+        "token": "settings",
+        "text": "settings.n8n_webhook_url,"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/routes/admin.py",
+        "line": 29,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/routes/admin.py",
+        "line": 31,
+        "token": "settings",
+        "text": "return auth == settings.secret_key"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/routes/admin.py",
+        "line": 130,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/routes/admin.py",
+        "line": 132,
+        "token": "settings",
+        "text": "if password == settings.admin_password:"
+      },
+      {
+        "file": "stacker-projects/stackpilot/app/routes/admin.py",
+        "line": 134,
+        "token": "settings",
+        "text": "resp.set_cookie(\"sp_auth\", settings.secret_key, httponly=True, max_age=86400)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 25
+}

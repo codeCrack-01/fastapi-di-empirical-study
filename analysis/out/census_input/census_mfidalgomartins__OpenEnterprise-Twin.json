@@ -1,0 +1,323 @@
+{
+  "full_name": "mfidalgomartins/OpenEnterprise-Twin",
+  "commit_sha": "2a9fa3eeb1084ae386e28c80161f43cce9a3e2a4",
+  "catalog_baseline": "C1; C2; C3; C4",
+  "aggregate": {
+    "depends_total": 9,
+    "security_total": 19,
+    "annotated_depends_total": 12,
+    "yield_dep_total": 1
+  },
+  "depends_total": 9,
+  "coverage": {
+    "files_total": 134,
+    "files_production": 79,
+    "files_test": 55,
+    "pct_production": 0.5896
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 134,
+    "py_loc": 33411,
+    "import_table": {
+      "openenterprise_twin": 479,
+      "sqlalchemy": 67,
+      "datetime": 53,
+      "typing": 51,
+      "pytest": 44,
+      "pydantic": 41,
+      "collections": 37,
+      "__future__": 24,
+      "fastapi": 24,
+      "pathlib": 20,
+      "dataclasses": 17,
+      "json": 16,
+      "decimal": 16,
+      "time": 15,
+      "alembic": 14,
+      "hashlib": 14,
+      "starlette": 9,
+      "os": 9,
+      "math": 8,
+      "re": 8,
+      "types": 8,
+      "jwt": 8,
+      "uuid": 7,
+      "tests": 7,
+      "statistics": 6,
+      "numpy": 6,
+      "logging": 5,
+      "contextlib": 5,
+      "threading": 5,
+      "concurrent": 4,
+      "http": 4,
+      "httpx": 3,
+      "cryptography": 3,
+      "itertools": 2,
+      "gzip": 2,
+      "secrets": 2,
+      "csv": 1,
+      "io": 1,
+      "argparse": 1,
+      "sys": 1,
+      "signal": 1,
+      "errno": 1,
+      "tempfile": 1,
+      "pydantic_settings": 1,
+      "inspect": 1,
+      "pydantic_core": 1,
+      "base64": 1,
+      "urllib": 1,
+      "httpx2": 1,
+      "copy": 1,
+      "runpy": 1,
+      "ast": 1,
+      "importlib": 1
+    },
+    "hits": [
+      {
+        "file": "backend/migrations/env.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from openenterprise_twin.infrastructure.settings import Settings"
+      },
+      {
+        "file": "backend/migrations/env.py",
+        "line": 16,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/migrations/env.py",
+        "line": 17,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url.replace(\"%\", \"%%\"))"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 42,
+        "token": "settings",
+        "text": "from openenterprise_twin.infrastructure.settings import Settings"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 45,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 48,
+        "token": "settings",
+        "text": "resolved_settings = settings or Settings()"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 49,
+        "token": "settings",
+        "text": "engine = create_database_engine(resolved_settings)"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 50,
+        "token": "settings",
+        "text": "if make_url(resolved_settings.database_url).get_backend_name() == \"sqlite\":"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 53,
+        "token": "settings",
+        "text": "artifact_store = FileArtifactStore(resolved_settings.artifact_directory)"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 58,
+        "token": "settings",
+        "text": "resolved_settings.replication_workers_per_experiment"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 60,
+        "token": "settings",
+        "text": "max_dataset_observations=resolved_settings.max_dataset_observations,"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 62,
+        "token": "settings",
+        "text": "resolved_settings.max_optimization_evaluations"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 64,
+        "token": "settings",
+        "text": "max_optimization_periods=resolved_settings.max_optimization_periods,"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 65,
+        "token": "settings",
+        "text": "max_adaptive_periods=resolved_settings.max_adaptive_periods,"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 75,
+        "token": "settings",
+        "text": "seconds=resolved_settings.job_lease_seconds"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 78,
+        "token": "settings",
+        "text": "seconds=resolved_settings.job_heartbeat_seconds"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 81,
+        "token": "settings",
+        "text": "seconds=resolved_settings.job_retry_delay_seconds"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 84,
+        "token": "settings",
+        "text": "for _ in range(resolved_settings.job_workers)"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 87,
+        "token": "settings",
+        "text": "seconds=resolved_settings.job_poll_interval_seconds"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 90,
+        "token": "settings",
+        "text": "if resolved_settings.job_worker_mode == \"embedded\""
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 105,
+        "token": "settings",
+        "text": "resolved_settings.job_shutdown_timeout_seconds"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 109,
+        "token": "settings",
+        "text": "expose_docs = resolved_settings.deployment_environment != \"production\""
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 118,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 120,
+        "token": "settings",
+        "text": "max_body_bytes=resolved_settings.max_request_body_bytes,"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 122,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 124,
+        "token": "settings",
+        "text": "allowed_hosts=list(resolved_settings.trusted_hosts),"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 126,
+        "token": "settings",
+        "text": "if resolved_settings.cors_allowed_origins:"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 127,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 131,
+        "token": "settings",
+        "text": "for origin in resolved_settings.cors_allowed_origins"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 144,
+        "token": "app.state",
+        "text": "app.state.services = AppInfrastructure("
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 147,
+        "token": "settings",
+        "text": "max_experiment_periods=resolved_settings.max_experiment_periods,"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 148,
+        "token": "settings",
+        "text": "max_adaptive_periods=resolved_settings.max_adaptive_periods,"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 150,
+        "token": "app.state",
+        "text": "app.state.settings = resolved_settings"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 151,
+        "token": "app.state",
+        "text": "app.state.job_handlers = handlers"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 152,
+        "token": "app.state",
+        "text": "app.state.job_worker_pool = worker_pool"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 153,
+        "token": "app.state",
+        "text": "app.state.identity_provider = build_identity_provider(resolved_settings)"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 155,
+        "token": "include_router",
+        "text": "app.include_router(public_router)"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 156,
+        "token": "include_router",
+        "text": "app.include_router(public_system_router)"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 157,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "backend/src/openenterprise_twin/api/app.py",
+        "line": 158,
+        "token": "include_router",
+        "text": "app.include_router(system_router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,244 @@
+{
+  "full_name": "orkun-soylu/calivi",
+  "commit_sha": "cba65686dcb71ff59d8f72f9d1abe86af0916eaf",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 59,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 59,
+  "coverage": {
+    "files_total": 49,
+    "files_production": 31,
+    "files_test": 18,
+    "pct_production": 0.6327
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 49,
+    "py_loc": 6192,
+    "import_table": {
+      "app": 117,
+      "sqlalchemy": 18,
+      "pytest": 14,
+      "fastapi": 11,
+      "asyncio": 8,
+      "json": 7,
+      "os": 6,
+      "httpx": 6,
+      "time": 5,
+      "dataclasses": 5,
+      "yaml": 5,
+      "conftest": 5,
+      "cryptography": 4,
+      "collections": 4,
+      "secrets": 3,
+      "datetime": 3,
+      "sys": 3,
+      "io": 3,
+      "contextlib": 3,
+      "mcp": 3,
+      "logging": 2,
+      "docx": 2,
+      "pydantic": 2,
+      "tests": 2,
+      "bcrypt": 1,
+      "jwt": 1,
+      "base64": 1,
+      "pypdf": 1,
+      "pathlib": 1,
+      "the": 1,
+      "re": 1,
+      "typing": 1,
+      "tempfile": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/crypto.py",
+        "line": 91,
+        "token": "settings",
+        "text": "# raising is deliberate: one unreadable secret must not 500 the whole settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 56,
+        "token": "settings",
+        "text": "# Create the single settings row if absent (registration open by default)."
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 58,
+        "token": "settings",
+        "text": "\"INSERT INTO settings (id, registration_enabled) VALUES (1, 1) \""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 24,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(users.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(servers.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(chats.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(config.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(extract.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "app.include_router(mcp.router)"
+      },
+      {
+        "file": "backend/app/models.py",
+        "line": 30,
+        "token": "settings",
+        "text": "\"\"\"Single-row (id=1) application settings.\"\"\""
+      },
+      {
+        "file": "backend/app/models.py",
+        "line": 31,
+        "token": "settings",
+        "text": "__tablename__ = \"settings\""
+      },
+      {
+        "file": "backend/app/routers/auth.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "def _get_settings(db: Session) -> models.Setting:"
+      },
+      {
+        "file": "backend/app/routers/auth.py",
+        "line": 42,
+        "token": "get_settings",
+        "text": "return schemas.AuthConfigOut(registration_enabled=_get_settings(db).registration_enabled)"
+      },
+      {
+        "file": "backend/app/routers/auth.py",
+        "line": 56,
+        "token": "get_settings",
+        "text": "if user_count > 0 and not _get_settings(db).registration_enabled:"
+      },
+      {
+        "file": "backend/app/routers/config.py",
+        "line": 34,
+        "token": "get_config",
+        "text": "def get_config(name: str):"
+      },
+      {
+        "file": "backend/app/routers/config.py",
+        "line": 47,
+        "token": "get_config",
+        "text": "def get_config_default(name: str):"
+      },
+      {
+        "file": "backend/app/routers/servers.py",
+        "line": 45,
+        "token": "settings",
+        "text": "return None  # settings changed → the old result no longer represents this server"
+      },
+      {
+        "file": "backend/app/routers/servers.py",
+        "line": 124,
+        "token": "settings",
+        "text": "\"\"\"Partially updates server settings (fields not sent are preserved).\"\"\""
+      },
+      {
+        "file": "backend/app/routers/servers.py",
+        "line": 132,
+        "token": "settings",
+        "text": "# After editing settings the user wants to see \"does it work now\" → always probe live."
+      },
+      {
+        "file": "backend/app/routers/users.py",
+        "line": 132,
+        "token": "settings",
+        "text": "@router.get(\"/settings\", response_model=schemas.AuthConfigOut)"
+      },
+      {
+        "file": "backend/app/routers/users.py",
+        "line": 133,
+        "token": "get_settings",
+        "text": "def get_settings(_admin: models.User = Depends(auth.require_admin), db: Session = Depends(get_db)):"
+      },
+      {
+        "file": "backend/app/routers/users.py",
+        "line": 138,
+        "token": "settings",
+        "text": "@router.patch(\"/settings\", response_model=schemas.AuthConfigOut)"
+      },
+      {
+        "file": "backend/app/routers/users.py",
+        "line": 139,
+        "token": "settings",
+        "text": "def update_settings("
+      },
+      {
+        "file": "backend/tests/test_admin_gating.py",
+        "line": 44,
+        "token": "settings",
+        "text": "async def test_regular_user_cannot_change_settings(admin, user_client):"
+      },
+      {
+        "file": "backend/tests/test_admin_gating.py",
+        "line": 46,
+        "token": "settings",
+        "text": "assert (await user_client.patch(\"/api/settings\", json={\"registration_enabled\": False})).status_code == 403"
+      },
+      {
+        "file": "backend/tests/test_auth.py",
+        "line": 86,
+        "token": "settings",
+        "text": "await admin.patch(\"/api/settings\", json={\"registration_enabled\": False})"
+      },
+      {
+        "file": "backend/tests/test_probe_cache.py",
+        "line": 61,
+        "token": "settings",
+        "text": "async def test_changing_server_settings_forces_a_reprobe(probe):"
+      },
+      {
+        "file": "backend/tests/test_secret_encryption.py",
+        "line": 105,
+        "token": "settings",
+        "text": "\"\"\"One unreadable secret must not take the settings page down with it.\"\"\""
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 30
+}

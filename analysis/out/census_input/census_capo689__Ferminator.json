@@ -1,0 +1,340 @@
+{
+  "full_name": "capo689/Ferminator",
+  "commit_sha": "4592e310caefa928bbb0f664851d64de9a33412f",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 109,
+    "files_production": 62,
+    "files_test": 47,
+    "pct_production": 0.5688
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 109,
+    "py_loc": 21164,
+    "import_table": {
+      "ferminator": 182,
+      "public": 61,
+      "__future__": 60,
+      "pathlib": 37,
+      "anthropic_tracker": 31,
+      "json": 27,
+      "psycopg": 26,
+      "datetime": 23,
+      "re": 20,
+      "typing": 19,
+      "pytest": 19,
+      "dataclasses": 17,
+      "os": 16,
+      "fastapi": 16,
+      "rich": 14,
+      "hashlib": 12,
+      "sys": 9,
+      "sqlite3": 9,
+      "time": 9,
+      "httpx": 9,
+      "click": 9,
+      "argparse": 8,
+      "collections": 8,
+      "urllib": 8,
+      "html": 7,
+      "yaml": 6,
+      "pydantic": 6,
+      "types": 5,
+      "uuid": 5,
+      "csv": 4,
+      "contextlib": 4,
+      "logging": 4,
+      "concurrent": 3,
+      "bs4": 3,
+      "effective_profile": 3,
+      "respx": 3,
+      "random": 2,
+      "subprocess": 2,
+      "base64": 2,
+      "functools": 2,
+      "ranked": 2,
+      "effective_matches": 2,
+      "importlib": 2,
+      "tests": 2,
+      "information_schema": 1,
+      "cand": 1,
+      "smtplib": 1,
+      "email": 1,
+      "enum": 1,
+      "math": 1,
+      "zipfile": 1,
+      "unicodedata": 1,
+      "difflib": 1,
+      "psycopg_pool": 1,
+      "reference": 1,
+      "latest_match": 1,
+      "current_matches": 1,
+      "jsonb_array_elements_text": 1,
+      "secrets": 1,
+      "statistics": 1,
+      "starlette": 1,
+      "binascii": 1,
+      "abc": 1,
+      "copy": 1,
+      "ast": 1,
+      "unittest": 1,
+      "threading": 1,
+      "uvicorn": 1,
+      "scripts": 1,
+      "inspect": 1
+    },
+    "hits": [
+      {
+        "file": "src/anthropic_tracker/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "# HTTP settings"
+      },
+      {
+        "file": "src/ferminator/auth.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from ferminator.settings import Settings"
+      },
+      {
+        "file": "src/ferminator/auth.py",
+        "line": 57,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings):"
+      },
+      {
+        "file": "src/ferminator/auth.py",
+        "line": 58,
+        "token": "settings",
+        "text": "if not settings.supabase_url or not settings.supabase_publishable_key:"
+      },
+      {
+        "file": "src/ferminator/auth.py",
+        "line": 60,
+        "token": "settings",
+        "text": "self.base_url = settings.supabase_url.rstrip(\"/\")"
+      },
+      {
+        "file": "src/ferminator/auth.py",
+        "line": 61,
+        "token": "settings",
+        "text": "self.publishable_key = settings.supabase_publishable_key"
+      },
+      {
+        "file": "src/ferminator/auth.py",
+        "line": 62,
+        "token": "settings",
+        "text": "self.secret_key = settings.supabase_secret_key"
+      },
+      {
+        "file": "src/ferminator/cli.py",
+        "line": 743,
+        "token": "settings",
+        "text": "raise click.ClickException(f\"Missing email settings: {', '.join(missing)}\")"
+      },
+      {
+        "file": "src/ferminator/settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Environment-backed application settings with safe defaults.\"\"\""
+      },
+      {
+        "file": "src/ferminator/settings.py",
+        "line": 86,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "from ferminator.settings import get_settings"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 90,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 91,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level)"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 92,
+        "token": "settings",
+        "text": "settings.validate_runtime()"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 93,
+        "token": "settings",
+        "text": "load_profile(settings.profile_path)"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 94,
+        "token": "settings",
+        "text": "database_host = urlsplit(settings.database_url).hostname if settings.database_url else None"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 118,
+        "token": "request.state",
+        "text": "request.state.request_id = request_id"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 120,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 124,
+        "token": "settings",
+        "text": "if settings.auth_mode == \"shared_password\" and not public_path:"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 143,
+        "token": "settings",
+        "text": "if not settings.valid_alpha_password(_alpha_password(request)):"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 161,
+        "token": "settings",
+        "text": "if settings.auth_mode == \"supabase\" and not public_path:"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 162,
+        "token": "settings",
+        "text": "if request.method not in {\"GET\", \"HEAD\", \"OPTIONS\"} and settings.is_production:"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 163,
+        "token": "settings",
+        "text": "expected_origin = settings.public_base_url.rstrip(\"/\")"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 168,
+        "token": "settings",
+        "text": "auth_client = SupabaseAuthClient(settings)"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 183,
+        "token": "request.state",
+        "text": "request.state.account = account"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 224,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 226,
+        "token": "get_settings",
+        "text": "secret_key=get_settings().session_secret or \"ferminator-development-session-secret\","
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 230,
+        "token": "get_settings",
+        "text": "https_only=get_settings().is_production,"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 236,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", safe_request_id(None))"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 261,
+        "token": "get_settings",
+        "text": "if request is not None and get_settings().auth_mode == \"supabase\":"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 262,
+        "token": "request.state",
+        "text": "account = getattr(request.state, \"account\", None)"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 270,
+        "token": "get_settings",
+        "text": "return load_profile(get_settings().profile_path)"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 280,
+        "token": "get_settings",
+        "text": "\"demo_mode\": get_settings().demo_mode,"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 282,
+        "token": "get_settings",
+        "text": "\"authenticated\": get_settings().auth_mode == \"supabase\","
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 313,
+        "token": "get_settings",
+        "text": "database_url = get_settings().database_url"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 374,
+        "token": "get_settings",
+        "text": "if get_settings().demo_mode:"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 655,
+        "token": "get_settings",
+        "text": "if get_settings().auth_mode != \"supabase\":"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 666,
+        "token": "get_settings",
+        "text": "if get_settings().auth_mode != \"supabase\":"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 697,
+        "token": "get_settings",
+        "text": "auth_client = SupabaseAuthClient(get_settings())"
+      },
+      {
+        "file": "src/ferminator/web.py",
+        "line": 728,
+        "token": "get_settings",
+        "text": "if get_settings().auth_mode != \"supabase\":"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

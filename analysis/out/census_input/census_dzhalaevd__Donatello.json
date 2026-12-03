@@ -1,0 +1,315 @@
+{
+  "full_name": "dzhalaevd/Donatello",
+  "commit_sha": "8470c4542a57e0ad25f05da1619d9cfc6a32f111",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 99,
+    "files_production": 89,
+    "files_test": 10,
+    "pct_production": 0.899
+  },
+  "stars_gh": 135,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 101,
+    "py_loc": 3146,
+    "import_table": {
+      "aiogram": 21,
+      "sqlalchemy": 17,
+      "typing": 14,
+      "fastapi": 13,
+      "module": 13,
+      "structlog": 12,
+      "collections": 11,
+      "infra": 9,
+      "opentelemetry": 8,
+      "starlette": 8,
+      "logging": 7,
+      "uuid": 7,
+      "contextlib": 6,
+      "time": 6,
+      "asyncio": 5,
+      "presentation": 5,
+      "dishka": 5,
+      "dataclasses": 4,
+      "config": 4,
+      "datetime": 3,
+      "environs": 3,
+      "orjson": 3,
+      "pydantic": 3,
+      "jwt": 3,
+      "uvicorn": 2,
+      "alembic": 2,
+      "sys": 2,
+      "json": 2,
+      "urllib": 2,
+      "prometheus_client": 2,
+      "aiohttp": 2,
+      "bot": 2,
+      "bot_types": 2,
+      "os": 1,
+      "pydantic_settings": 1,
+      "enum": 1,
+      "hashlib": 1,
+      "hmac": 1,
+      "httpx": 1,
+      "proxy_pool": 1,
+      "pathlib": 1,
+      "apscheduler": 1,
+      "redis": 1
+    },
+    "hits": [
+      {
+        "file": "backend/src/infra/db/config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "This class holds the settings for the database, such as host, password, port, etc."
+      },
+      {
+        "file": "backend/src/module/auth/application/auth_service.py",
+        "line": 85,
+        "token": "request.state",
+        "text": "#     auth_service = await request.state.dishka_container.get(AuthService)"
+      },
+      {
+        "file": "backend/src/module/auth/infra/config/zitadel_cfg.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/telegram.py",
+        "line": 13,
+        "token": "settings",
+        "text": "def __init__(self, settings: AuthConfig) -> None:"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/telegram.py",
+        "line": 14,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/telegram.py",
+        "line": 17,
+        "token": "settings",
+        "text": "if not self._settings.telegram_bot_token:"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/telegram.py",
+        "line": 34,
+        "token": "settings",
+        "text": "if time.time() - auth_timestamp > self._settings.telegram_auth_ttl_seconds:"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/telegram.py",
+        "line": 41,
+        "token": "settings",
+        "text": "secret_key = hashlib.sha256(self._settings.telegram_bot_token.encode()).digest()"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 23,
+        "token": "settings",
+        "text": "def __init__(self, settings: AuthConfig) -> None:"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 24,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 30,
+        "token": "settings",
+        "text": "if not self._settings.client_id:"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 35,
+        "token": "settings",
+        "text": "\"client_id\": self._settings.client_id,"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 36,
+        "token": "settings",
+        "text": "\"redirect_uri\": self._settings.redirect_uri_url,"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 38,
+        "token": "settings",
+        "text": "\"scope\": self._settings.scopes,"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 45,
+        "token": "settings",
+        "text": "return f\"{self._settings.issuer_url}/oauth/v2/authorize?{urlencode(params)}\""
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 48,
+        "token": "settings",
+        "text": "if not self._settings.client_id:"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 56,
+        "token": "settings",
+        "text": "\"redirect_uri\": self._settings.redirect_uri_url,"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 57,
+        "token": "settings",
+        "text": "\"client_id\": self._settings.client_id,"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 62,
+        "token": "settings",
+        "text": "if self._settings.client_secret:"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 63,
+        "token": "settings",
+        "text": "auth = (self._settings.client_id, self._settings.client_secret)"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 65,
+        "token": "settings",
+        "text": "async with httpx.AsyncClient(timeout=self._settings.http_timeout_seconds) as client:"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 75,
+        "token": "settings",
+        "text": "async with httpx.AsyncClient(timeout=self._settings.http_timeout_seconds) as client:"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 95,
+        "token": "settings",
+        "text": "options = {\"verify_aud\": self._settings.audience is not None}"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 104,
+        "token": "settings",
+        "text": "audience=self._settings.audience,"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 105,
+        "token": "settings",
+        "text": "issuer=self._settings.issuer_url,"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 117,
+        "token": "settings",
+        "text": "url = f\"{self._settings.issuer_url}/.well-known/openid-configuration\""
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 118,
+        "token": "settings",
+        "text": "async with httpx.AsyncClient(timeout=self._settings.http_timeout_seconds) as client:"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 145,
+        "token": "settings",
+        "text": "if self._jwks is not None and now - self._jwks_loaded_at < self._settings.jwks_cache_ttl_seconds:"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 149,
+        "token": "settings",
+        "text": "async with httpx.AsyncClient(timeout=self._settings.http_timeout_seconds) as client:"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 162,
+        "token": "settings",
+        "text": "def __init__(self, zitadel_client: ZitadelOidcClient, settings: AuthConfig) -> None:"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 164,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 194,
+        "token": "settings",
+        "text": "if not self._settings.casdoor_issuer:"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 198,
+        "token": "settings",
+        "text": "issuer = str(self._settings.casdoor_issuer).rstrip(\"/\")"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 209,
+        "token": "settings",
+        "text": "async with httpx.AsyncClient(timeout=self._settings.http_timeout_seconds) as client:"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 234,
+        "token": "settings",
+        "text": "options={\"verify_aud\": self._settings.casdoor_audience is not None},"
+      },
+      {
+        "file": "backend/src/module/auth/infra/oidc/zitadel.py",
+        "line": 235,
+        "token": "settings",
+        "text": "audience=self._settings.casdoor_audience,"
+      },
+      {
+        "file": "backend/src/presentation/rest/main.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(auth_router, prefix=f\"{prefix}/auth\", tags=[\"Authorization\"])"
+      },
+      {
+        "file": "backend/src/presentation/rest/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(healthcheck_router, prefix=f\"{prefix}/healthcheck\", tags=[\"Healthcheck\"])"
+      },
+      {
+        "file": "backend/src/presentation/rest/main.py",
+        "line": 70,
+        "token": "add_middleware",
+        "text": "app.add_middleware(BaseHTTPMiddleware, dispatch=logging_middleware)"
+      },
+      {
+        "file": "backend/src/presentation/rest/main.py",
+        "line": 72,
+        "token": "add_middleware",
+        "text": "app.add_middleware(PrometheusMiddleware)"
+      }
+    ]
+  },
+  "di_lib_hits": [
+    "dishka"
+  ],
+  "n_manual_hits": 40
+}

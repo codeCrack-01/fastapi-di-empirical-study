@@ -1,0 +1,209 @@
+{
+  "full_name": "Teetwothefirst/Tools",
+  "commit_sha": "b7c5cd173b6919cc2cf171a30d0060ae6dae876a",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 20,
+    "files_production": 20,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 20,
+    "py_loc": 1138,
+    "import_table": {
+      "app": 27,
+      "os": 10,
+      "fastapi": 9,
+      "logging": 8,
+      "pathlib": 6,
+      "shutil": 4,
+      "asyncio": 2,
+      "time": 2,
+      "uuid": 2,
+      "typing": 2,
+      "fitz": 2,
+      "subprocess": 2,
+      "uvicorn": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "re": 1,
+      "unicodedata": 1,
+      "threading": 1,
+      "importlib": 1,
+      "ocrmypdf": 1,
+      "pdf2docx": 1,
+      "csv": 1,
+      "datetime": 1
+    },
+    "hits": [
+      {
+        "file": "PDFConverter/backend/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "PDFConverter/backend/app/config.py",
+        "line": 35,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "PDFConverter/backend/app/config.py",
+        "line": 38,
+        "token": "settings",
+        "text": "settings.UPLOAD_DIR.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "PDFConverter/backend/app/config.py",
+        "line": 39,
+        "token": "settings",
+        "text": "settings.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "PDFConverter/backend/app/main.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "PDFConverter/backend/app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "title=settings.PROJECT_NAME,"
+      },
+      {
+        "file": "PDFConverter/backend/app/main.py",
+        "line": 44,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "PDFConverter/backend/app/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "PDFConverter/backend/app/main.py",
+        "line": 58,
+        "token": "settings",
+        "text": "\"service\": settings.PROJECT_NAME,"
+      },
+      {
+        "file": "PDFConverter/backend/app/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "\"max_file_size_mb\": settings.MAX_FILE_SIZE_BYTES // (1024 * 1024),"
+      },
+      {
+        "file": "PDFConverter/backend/app/api/v1/router.py",
+        "line": 6,
+        "token": "include_router",
+        "text": "api_router.include_router(convert.router, tags=[\"Conversion\"])"
+      },
+      {
+        "file": "PDFConverter/backend/app/api/v1/router.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "api_router.include_router(repair.router, tags=[\"Repair\"])"
+      },
+      {
+        "file": "PDFConverter/backend/app/api/v1/router.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "api_router.include_router(ocr.router, prefix=\"/ocr\", tags=[\"OCR Engine\"])"
+      },
+      {
+        "file": "PDFConverter/backend/app/api/v1/router.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "api_router.include_router(tasks.router, tags=[\"Tasks & Downloads\"])"
+      },
+      {
+        "file": "PDFConverter/backend/app/api/v1/tasks.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "PDFConverter/backend/app/api/v1/tasks.py",
+        "line": 27,
+        "token": "settings",
+        "text": "download_url = f\"{settings.API_V1_STR}/download/{filename}\""
+      },
+      {
+        "file": "PDFConverter/backend/app/api/v1/tasks.py",
+        "line": 42,
+        "token": "settings",
+        "text": "file_path = settings.OUTPUT_DIR / filename"
+      },
+      {
+        "file": "PDFConverter/backend/app/core/security.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "PDFConverter/backend/app/core/security.py",
+        "line": 31,
+        "token": "settings",
+        "text": "def validate_file_size(file: UploadFile, max_bytes: int = settings.MAX_FILE_SIZE_BYTES):"
+      },
+      {
+        "file": "PDFConverter/backend/app/core/storage.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "PDFConverter/backend/app/core/storage.py",
+        "line": 14,
+        "token": "settings",
+        "text": "self.upload_dir = settings.UPLOAD_DIR"
+      },
+      {
+        "file": "PDFConverter/backend/app/core/storage.py",
+        "line": 15,
+        "token": "settings",
+        "text": "self.output_dir = settings.OUTPUT_DIR"
+      },
+      {
+        "file": "PDFConverter/backend/app/core/storage.py",
+        "line": 16,
+        "token": "settings",
+        "text": "self.cleanup_seconds = settings.EPHEMERAL_CLEANUP_SECONDS"
+      },
+      {
+        "file": "PDFConverter/backend/app/tasks/celery_app.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "PDFConverter/backend/app/tasks/celery_app.py",
+        "line": 19,
+        "token": "settings",
+        "text": "celery_app = Celery(\"pdf_converter\", broker=settings.REDIS_URL, backend=settings.REDIS_URL)"
+      },
+      {
+        "file": "PDFConverter/backend/app/tasks/celery_app.py",
+        "line": 41,
+        "token": "settings",
+        "text": "self.use_celery = settings.USE_CELERY"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 26
+}

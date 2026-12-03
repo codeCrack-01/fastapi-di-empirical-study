@@ -1,0 +1,291 @@
+{
+  "full_name": "Brhiza/daymark",
+  "commit_sha": "6ae61dbfb094494f5b1fd53befb40a08b59a2e90",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 8,
+    "files_production": 7,
+    "files_test": 1,
+    "pct_production": 0.875
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 8,
+    "py_loc": 1984,
+    "import_table": {
+      "json": 5,
+      "os": 5,
+      "fastapi": 5,
+      "app": 5,
+      "contextlib": 4,
+      "typing": 4,
+      "datetime": 4,
+      "base64": 3,
+      "hashlib": 3,
+      "hmac": 3,
+      "pathlib": 3,
+      "sqlite3": 3,
+      "zoneinfo": 3,
+      "httpx": 2,
+      "asyncio": 2,
+      "lunardate": 2,
+      "urllib": 2,
+      "secrets": 1,
+      "time": 1,
+      "pydantic": 1,
+      "calendar": 1
+    },
+    "hits": [
+      {
+        "file": "app/db.py",
+        "line": 60,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS settings ("
+      },
+      {
+        "file": "app/db.py",
+        "line": 96,
+        "token": "settings",
+        "text": "settings_columns = {row[1] for row in conn.execute(\"PRAGMA table_info(settings)\").fetchall()}"
+      },
+      {
+        "file": "app/db.py",
+        "line": 97,
+        "token": "settings",
+        "text": "settings_migrations = {"
+      },
+      {
+        "file": "app/db.py",
+        "line": 98,
+        "token": "settings",
+        "text": "\"notification_channel\": \"ALTER TABLE settings ADD COLUMN notification_channel TEXT NOT NULL DEFAULT 'auto'\","
+      },
+      {
+        "file": "app/db.py",
+        "line": 99,
+        "token": "settings",
+        "text": "\"telegram_bot_token\": \"ALTER TABLE settings ADD COLUMN telegram_bot_token TEXT NOT NULL DEFAULT ''\","
+      },
+      {
+        "file": "app/db.py",
+        "line": 100,
+        "token": "settings",
+        "text": "\"telegram_chat_id\": \"ALTER TABLE settings ADD COLUMN telegram_chat_id TEXT NOT NULL DEFAULT ''\","
+      },
+      {
+        "file": "app/db.py",
+        "line": 102,
+        "token": "settings",
+        "text": "for column, statement in settings_migrations.items():"
+      },
+      {
+        "file": "app/db.py",
+        "line": 103,
+        "token": "settings",
+        "text": "if column not in settings_columns:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "get_settings,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "timezone_from_settings,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 160,
+        "token": "settings",
+        "text": "@app.get(\"/api/auth/settings\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 161,
+        "token": "settings",
+        "text": "def auth_settings_show():"
+      },
+      {
+        "file": "app/main.py",
+        "line": 169,
+        "token": "settings",
+        "text": "@app.put(\"/api/auth/settings\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 170,
+        "token": "settings",
+        "text": "def auth_settings_update(payload: AuthSettingsInput, request: Request, response: Response):"
+      },
+      {
+        "file": "app/main.py",
+        "line": 334,
+        "token": "get_settings",
+        "text": "\"webhook_configured\": get_settings()[\"webhook_configured\"],"
+      },
+      {
+        "file": "app/main.py",
+        "line": 338,
+        "token": "settings",
+        "text": "@app.get(\"/api/settings\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 339,
+        "token": "settings",
+        "text": "def settings_show():"
+      },
+      {
+        "file": "app/main.py",
+        "line": 340,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 341,
+        "token": "settings",
+        "text": "settings[\"webhook_secret\"] = \"\""
+      },
+      {
+        "file": "app/main.py",
+        "line": 342,
+        "token": "settings",
+        "text": "settings[\"telegram_bot_token\"] = \"\""
+      },
+      {
+        "file": "app/main.py",
+        "line": 343,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 346,
+        "token": "settings",
+        "text": "@app.put(\"/api/settings\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 347,
+        "token": "settings",
+        "text": "def settings_update(payload: SettingsInput):"
+      },
+      {
+        "file": "app/main.py",
+        "line": 352,
+        "token": "get_settings",
+        "text": "current = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 357,
+        "token": "settings",
+        "text": "\"\"\"UPDATE settings SET notification_channel=?,webhook_url=?,webhook_secret=?,telegram_bot_token=?,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 364,
+        "token": "settings",
+        "text": "return {\"settings\": settings_show()}"
+      },
+      {
+        "file": "app/main.py",
+        "line": 367,
+        "token": "settings",
+        "text": "@app.post(\"/api/settings/test\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 368,
+        "token": "settings",
+        "text": "async def settings_test():"
+      },
+      {
+        "file": "app/main.py",
+        "line": 381,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 382,
+        "token": "settings",
+        "text": "now = datetime.now(timezone_from_settings(settings)).replace(tzinfo=None)"
+      },
+      {
+        "file": "app/service.py",
+        "line": 187,
+        "token": "get_settings",
+        "text": "def get_settings() -> dict[str, Any]:"
+      },
+      {
+        "file": "app/service.py",
+        "line": 189,
+        "token": "settings",
+        "text": "row = conn.execute(\"SELECT * FROM settings WHERE id = 1\").fetchone()"
+      },
+      {
+        "file": "app/service.py",
+        "line": 192,
+        "token": "settings",
+        "text": "conn.execute(\"INSERT INTO settings (id, updated_at) VALUES (1, ?)\", (now,))"
+      },
+      {
+        "file": "app/service.py",
+        "line": 193,
+        "token": "settings",
+        "text": "row = conn.execute(\"SELECT * FROM settings WHERE id = 1\").fetchone()"
+      },
+      {
+        "file": "app/service.py",
+        "line": 203,
+        "token": "settings",
+        "text": "def timezone_from_settings(settings: dict[str, Any] | None = None) -> ZoneInfo:"
+      },
+      {
+        "file": "app/service.py",
+        "line": 204,
+        "token": "get_settings",
+        "text": "name = (settings or get_settings())[\"timezone\"]"
+      },
+      {
+        "file": "app/service.py",
+        "line": 212,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/service.py",
+        "line": 213,
+        "token": "settings",
+        "text": "local_now = datetime.now(timezone_from_settings(settings)).replace(tzinfo=None)"
+      },
+      {
+        "file": "app/service.py",
+        "line": 251,
+        "token": "settings",
+        "text": "def resolve_channel(settings: dict[str, Any]) -> str:"
+      },
+      {
+        "file": "app/service.py",
+        "line": 252,
+        "token": "settings",
+        "text": "configured = settings.get(\"notification_channel\", \"auto\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

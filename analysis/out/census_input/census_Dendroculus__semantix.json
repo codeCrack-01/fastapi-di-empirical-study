@@ -1,0 +1,317 @@
+{
+  "full_name": "Dendroculus/semantix",
+  "commit_sha": "aa78f55b1ad0ab3103ad6ce3f62b2f9204d4257a",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 11,
+    "security_total": 0,
+    "annotated_depends_total": 11,
+    "yield_dep_total": 0
+  },
+  "depends_total": 11,
+  "coverage": {
+    "files_total": 219,
+    "files_production": 126,
+    "files_test": 93,
+    "pct_production": 0.5753
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 219,
+    "py_loc": 27698,
+    "import_table": {
+      "app": 533,
+      "collections": 60,
+      "typing": 51,
+      "pytest": 49,
+      "tests": 39,
+      "fastapi": 35,
+      "datetime": 33,
+      "asyncpg": 31,
+      "httpx": 29,
+      "pydantic": 26,
+      "dataclasses": 22,
+      "asyncio": 21,
+      "json": 17,
+      "uuid": 16,
+      "hashlib": 12,
+      "math": 12,
+      "os": 11,
+      "numpy": 10,
+      "logging": 9,
+      "__future__": 9,
+      "time": 8,
+      "contextlib": 7,
+      "re": 7,
+      "starlette": 6,
+      "urllib": 5,
+      "threading": 5,
+      "tenacity": 4,
+      "semantix_client": 4,
+      "slowapi": 3,
+      "types": 3,
+      "sys": 3,
+      "pathlib": 3,
+      "gzip": 3,
+      "ipaddress": 2,
+      "pydantic_settings": 2,
+      "importlib": 2,
+      "http": 2,
+      "symspellpy": 2,
+      "secrets": 2,
+      "socket": 2,
+      "subprocess": 2,
+      "statistics": 1,
+      "functools": 1,
+      "hmac": 1,
+      "select": 1,
+      "unittest": 1,
+      "enum": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/factory.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/factory.py",
+        "line": 38,
+        "token": "settings",
+        "text": "settings: Settings | None = None,"
+      },
+      {
+        "file": "backend/app/factory.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "resolved_settings = settings or get_settings()"
+      },
+      {
+        "file": "backend/app/factory.py",
+        "line": 45,
+        "token": "settings",
+        "text": "resolved_settings"
+      },
+      {
+        "file": "backend/app/factory.py",
+        "line": 48,
+        "token": "settings",
+        "text": "resolved_settings.embedding_provider,"
+      },
+      {
+        "file": "backend/app/factory.py",
+        "line": 49,
+        "token": "settings",
+        "text": "resolved_settings.generation_provider,"
+      },
+      {
+        "file": "backend/app/factory.py",
+        "line": 52,
+        "token": "settings",
+        "text": "resolved_settings.configured_secrets() + resolved_registry.configured_secrets()"
+      },
+      {
+        "file": "backend/app/factory.py",
+        "line": 56,
+        "token": "settings",
+        "text": "resolved_settings.log_level,"
+      },
+      {
+        "file": "backend/app/factory.py",
+        "line": 64,
+        "token": "settings",
+        "text": "resolved_settings,"
+      },
+      {
+        "file": "backend/app/factory.py",
+        "line": 69,
+        "token": "settings",
+        "text": "application.state.settings = resolved_settings"
+      },
+      {
+        "file": "backend/app/factory.py",
+        "line": 77,
+        "token": "settings",
+        "text": "_configure_middleware(application, resolved_settings)"
+      },
+      {
+        "file": "backend/app/factory.py",
+        "line": 83,
+        "token": "include_router",
+        "text": "application.include_router(api_router)"
+      },
+      {
+        "file": "backend/app/factory.py",
+        "line": 88,
+        "token": "settings",
+        "text": "def _configure_middleware(application: FastAPI, settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/app/factory.py",
+        "line": 89,
+        "token": "add_middleware",
+        "text": "application.add_middleware("
+      },
+      {
+        "file": "backend/app/factory.py",
+        "line": 91,
+        "token": "settings",
+        "text": "allow_origins=settings.allowed_origins,"
+      },
+      {
+        "file": "backend/app/factory.py",
+        "line": 96,
+        "token": "add_middleware",
+        "text": "application.add_middleware("
+      },
+      {
+        "file": "backend/app/factory.py",
+        "line": 98,
+        "token": "settings",
+        "text": "max_body_bytes=settings.max_request_body_bytes,"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 41,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 50,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level, logging_secrets)"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 52,
+        "token": "settings",
+        "text": "enabled=settings.prompt_typo_correction_enabled,"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 53,
+        "token": "settings",
+        "text": "max_edit_distance=settings.prompt_typo_max_edit_distance,"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 57,
+        "token": "settings",
+        "text": "settings.provider_timeout_seconds,"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 63,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 72,
+        "token": "settings",
+        "text": "database_pool_lifespan(settings) as database_pool,"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 74,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 82,
+        "token": "settings",
+        "text": "if settings.evaluation_dataset_storage == \"postgres\":"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 90,
+        "token": "settings",
+        "text": "settings.evaluation_dataset_max_persisted_per_namespace"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 93,
+        "token": "settings",
+        "text": "settings.evaluation_dataset_cleanup_batch_size"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 98,
+        "token": "settings",
+        "text": "if settings.evaluation_run_history_storage == \"postgres\":"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 103,
+        "token": "settings",
+        "text": "retention_days = settings.evaluation_run_history_retention_days"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 105,
+        "token": "settings",
+        "text": "settings.evaluation_run_history_max_per_namespace"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 108,
+        "token": "settings",
+        "text": "settings.evaluation_run_history_cleanup_batch_size"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 116,
+        "token": "settings",
+        "text": "\"Evaluation run history settings were not validated\""
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 128,
+        "token": "settings",
+        "text": "settings.similarity_threshold,"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 144,
+        "token": "settings",
+        "text": "max_cache_size=settings.max_cache_size,"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 145,
+        "token": "settings",
+        "text": "cache_ttl_seconds=settings.cache_ttl_seconds,"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 160,
+        "token": "settings",
+        "text": "if settings.prompt_typo_correction_enabled"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 167,
+        "token": "settings",
+        "text": "if settings.prompt_typo_correction_enabled"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 171,
+        "token": "settings",
+        "text": "settings.prompt_typo_max_edit_distance"
+      },
+      {
+        "file": "backend/app/lifecycle.py",
+        "line": 172,
+        "token": "settings",
+        "text": "if settings.prompt_typo_correction_enabled"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

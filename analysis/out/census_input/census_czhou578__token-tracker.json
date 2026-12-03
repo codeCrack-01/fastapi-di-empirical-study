@@ -1,0 +1,252 @@
+{
+  "full_name": "czhou578/token-tracker",
+  "commit_sha": "d769db153c40ee94cd00768b2f93aa975b15c5cb",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 2,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 2,
+  "coverage": {
+    "files_total": 18,
+    "files_production": 14,
+    "files_test": 4,
+    "pct_production": 0.7778
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 18,
+    "py_loc": 1449,
+    "import_table": {
+      "tokentracker": 19,
+      "__future__": 10,
+      "pathlib": 6,
+      "datetime": 5,
+      "subprocess": 4,
+      "fastapi": 4,
+      "sys": 3,
+      "sqlite3": 3,
+      "typing": 3,
+      "json": 2,
+      "typer": 2,
+      "time": 2,
+      "urllib": 2,
+      "os": 2,
+      "pytest": 1,
+      "importlib": 1,
+      "uvicorn": 1,
+      "webbrowser": 1,
+      "shlex": 1,
+      "shutil": 1,
+      "dataclasses": 1,
+      "collections": 1,
+      "pydantic": 1,
+      "signal": 1
+    },
+    "hits": [
+      {
+        "file": "tests/test_database.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from tokentracker.collector.config import get_settings"
+      },
+      {
+        "file": "tests/test_database.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "tests/test_database.py",
+        "line": 41,
+        "token": "settings",
+        "text": "assert settings.hermes_db == tmp_path / \"custom.db\""
+      },
+      {
+        "file": "tokentracker/api/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from tokentracker.collector.config import get_settings"
+      },
+      {
+        "file": "tokentracker/api/main.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "tokentracker/api/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "UsageDatabase(settings.db_path)"
+      },
+      {
+        "file": "tokentracker/api/main.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "app.include_router(router, prefix=\"/api\")"
+      },
+      {
+        "file": "tokentracker/api/main.py",
+        "line": 35,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "tokentracker/api/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "uvicorn.run(\"tokentracker.api.main:app\", host=settings.host, port=settings.port, log_level=\"warning\")"
+      },
+      {
+        "file": "tokentracker/api/routes.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from tokentracker.collector.config import get_settings"
+      },
+      {
+        "file": "tokentracker/api/routes.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "return UsageDatabase(get_settings().db_path)"
+      },
+      {
+        "file": "tokentracker/api/routes.py",
+        "line": 72,
+        "token": "settings",
+        "text": "@router.get(\"/settings\")"
+      },
+      {
+        "file": "tokentracker/api/routes.py",
+        "line": 73,
+        "token": "settings",
+        "text": "def settings() -> dict:"
+      },
+      {
+        "file": "tokentracker/api/routes.py",
+        "line": 75,
+        "token": "get_settings",
+        "text": "values = get_settings()"
+      },
+      {
+        "file": "tokentracker/api/routes.py",
+        "line": 76,
+        "token": "settings",
+        "text": "return database.settings() | {"
+      },
+      {
+        "file": "tokentracker/cli/cli.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "from tokentracker.collector.config import Settings, get_settings"
+      },
+      {
+        "file": "tokentracker/cli/cli.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "tokentracker/cli/cli.py",
+        "line": 35,
+        "token": "settings",
+        "text": "url = f\"http://{settings.host}:{settings.port}\""
+      },
+      {
+        "file": "tokentracker/cli/cli.py",
+        "line": 36,
+        "token": "settings",
+        "text": "_ensure_server(url, settings)"
+      },
+      {
+        "file": "tokentracker/cli/cli.py",
+        "line": 41,
+        "token": "settings",
+        "text": "def _ensure_server(url: str, settings: Settings | None = None) -> None:"
+      },
+      {
+        "file": "tokentracker/cli/cli.py",
+        "line": 46,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "tokentracker/cli/cli.py",
+        "line": 47,
+        "token": "settings",
+        "text": "settings.data_dir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "tokentracker/cli/cli.py",
+        "line": 48,
+        "token": "settings",
+        "text": "log_file = settings.data_dir / \"server.log\""
+      },
+      {
+        "file": "tokentracker/collector/config.py",
+        "line": 51,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "tokentracker/collector/database.py",
+        "line": 156,
+        "token": "settings",
+        "text": "def settings(self) -> dict[str, Any]:"
+      },
+      {
+        "file": "tokentracker/collector/service.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from tokentracker.collector.config import get_settings"
+      },
+      {
+        "file": "tokentracker/collector/service.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "self.settings = get_settings()"
+      },
+      {
+        "file": "tokentracker/collector/service.py",
+        "line": 26,
+        "token": "settings",
+        "text": "self.root = root or self.settings.claude_dir"
+      },
+      {
+        "file": "tokentracker/collector/service.py",
+        "line": 27,
+        "token": "settings",
+        "text": "self.cline_db = cline_db or self.settings.cline_db"
+      },
+      {
+        "file": "tokentracker/collector/service.py",
+        "line": 28,
+        "token": "settings",
+        "text": "self.cline_task_history = cline_task_history or self.settings.cline_task_history"
+      },
+      {
+        "file": "tokentracker/collector/service.py",
+        "line": 29,
+        "token": "settings",
+        "text": "self.hermes_db = hermes_db or self.settings.hermes_db"
+      },
+      {
+        "file": "tokentracker/collector/service.py",
+        "line": 30,
+        "token": "settings",
+        "text": "self.database = UsageDatabase(self.settings.db_path)"
+      },
+      {
+        "file": "tokentracker/collector/service.py",
+        "line": 57,
+        "token": "settings",
+        "text": "time.sleep(self.settings.poll_seconds)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 33
+}

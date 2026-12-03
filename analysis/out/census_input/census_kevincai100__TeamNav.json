@@ -1,0 +1,306 @@
+{
+  "full_name": "kevincai100/TeamNav",
+  "commit_sha": "942fb67e0867004783003a88320deb894a6f3f24",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 89,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 89,
+  "coverage": {
+    "files_total": 40,
+    "files_production": 32,
+    "files_test": 8,
+    "pct_production": 0.8
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 40,
+    "py_loc": 5708,
+    "import_table": {
+      "app": 80,
+      "sqlalchemy": 36,
+      "fastapi": 10,
+      "typing": 9,
+      "datetime": 8,
+      "httpx": 7,
+      "pytest": 7,
+      "alembic": 6,
+      "urllib": 6,
+      "collections": 5,
+      "dataclasses": 5,
+      "time": 4,
+      "pydantic": 4,
+      "asyncio": 3,
+      "base64": 3,
+      "hashlib": 3,
+      "hmac": 3,
+      "json": 3,
+      "logging": 2,
+      "uuid": 2,
+      "secrets": 2,
+      "html": 2,
+      "pathlib": 2,
+      "__future__": 2,
+      "contextlib": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "bcrypt": 1,
+      "ipaddress": 1,
+      "socket": 1,
+      "importlib": 1,
+      "os": 1,
+      "signal": 1,
+      "subprocess": 1,
+      "sys": 1,
+      "threading": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/alembic/env.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/alembic/env.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "apps/api/alembic/versions/20260729_0004_link_maintenance.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Add link health and workspace maintenance settings.\"\"\""
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None, database: Database | None = None) -> FastAPI:"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "current_settings = settings or get_settings()"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "current_database = database or create_database(current_settings.database_url)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "if current_settings.link_check_scheduler_enabled:"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "maintenance_loop(current_database, current_settings),"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "title=current_settings.app_name,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 45,
+        "token": "app.state",
+        "text": "app.state.settings = current_settings"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 46,
+        "token": "app.state",
+        "text": "app.state.database = current_database"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 47,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "allow_origins=current_settings.cors_origin_list,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 82,
+        "token": "include_router",
+        "text": "app.include_router(sites_router)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 83,
+        "token": "include_router",
+        "text": "app.include_router(manage_router)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 84,
+        "token": "include_router",
+        "text": "app.include_router(admin_router)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 85,
+        "token": "include_router",
+        "text": "app.include_router(account_router)"
+      },
+      {
+        "file": "apps/api/app/api/account.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.api.deps import settings_from_request"
+      },
+      {
+        "file": "apps/api/app/api/account.py",
+        "line": 19,
+        "token": "settings",
+        "text": "def set_account_cookie(response: Response, token: str, settings: Settings) -> None:"
+      },
+      {
+        "file": "apps/api/app/api/account.py",
+        "line": 23,
+        "token": "settings",
+        "text": "max_age=settings.account_session_days * 86400,"
+      },
+      {
+        "file": "apps/api/app/api/account.py",
+        "line": 25,
+        "token": "settings",
+        "text": "secure=settings.cookie_secure,"
+      },
+      {
+        "file": "apps/api/app/api/account.py",
+        "line": 36,
+        "token": "settings",
+        "text": "settings: Settings = Depends(settings_from_request),"
+      },
+      {
+        "file": "apps/api/app/api/account.py",
+        "line": 39,
+        "token": "settings",
+        "text": "user, token, csrf = await AccountAuth(session, settings).register(data.email, data.password)"
+      },
+      {
+        "file": "apps/api/app/api/account.py",
+        "line": 42,
+        "token": "settings",
+        "text": "set_account_cookie(response, token, settings)"
+      },
+      {
+        "file": "apps/api/app/api/account.py",
+        "line": 51,
+        "token": "settings",
+        "text": "settings: Settings = Depends(settings_from_request),"
+      },
+      {
+        "file": "apps/api/app/api/account.py",
+        "line": 54,
+        "token": "settings",
+        "text": "user, token, csrf = await AccountAuth(session, settings).login(data.email, data.password)"
+      },
+      {
+        "file": "apps/api/app/api/account.py",
+        "line": 57,
+        "token": "settings",
+        "text": "set_account_cookie(response, token, settings)"
+      },
+      {
+        "file": "apps/api/app/api/account.py",
+        "line": 66,
+        "token": "settings",
+        "text": "settings: Settings = Depends(settings_from_request),"
+      },
+      {
+        "file": "apps/api/app/api/account.py",
+        "line": 72,
+        "token": "settings",
+        "text": "user, csrf = await AccountAuth(session, settings).restore(token)"
+      },
+      {
+        "file": "apps/api/app/api/account.py",
+        "line": 78,
+        "token": "settings",
+        "text": "set_account_cookie(response, token, settings)"
+      },
+      {
+        "file": "apps/api/app/api/account.py",
+        "line": 88,
+        "token": "settings",
+        "text": "settings: Settings = Depends(settings_from_request),"
+      },
+      {
+        "file": "apps/api/app/api/account.py",
+        "line": 90,
+        "token": "settings",
+        "text": "await AccountAuth(session, settings).logout(request.cookies.get(\"teamnav_account\"))"
+      },
+      {
+        "file": "apps/api/app/api/account.py",
+        "line": 98,
+        "token": "settings",
+        "text": "settings: Settings = Depends(settings_from_request),"
+      },
+      {
+        "file": "apps/api/app/api/account.py",
+        "line": 101,
+        "token": "settings",
+        "text": "user, _ = await AccountAuth(session, settings).authenticate("
+      },
+      {
+        "file": "apps/api/app/api/admin.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.api.deps import settings_from_request"
+      },
+      {
+        "file": "apps/api/app/api/admin.py",
+        "line": 19,
+        "token": "settings",
+        "text": "def authorize_admin(request: Request, settings: Settings, *, mutation: bool) -> None:"
+      },
+      {
+        "file": "apps/api/app/api/admin.py",
+        "line": 20,
+        "token": "settings",
+        "text": "auth = AdminAuth(settings)"
+      },
+      {
+        "file": "apps/api/app/api/admin.py",
+        "line": 35,
+        "token": "settings",
+        "text": "settings: Settings = Depends(settings_from_request),"
+      },
+      {
+        "file": "apps/api/app/api/admin.py",
+        "line": 38,
+        "token": "settings",
+        "text": "session_token, csrf_token = AdminAuth(settings).exchange(data.token)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

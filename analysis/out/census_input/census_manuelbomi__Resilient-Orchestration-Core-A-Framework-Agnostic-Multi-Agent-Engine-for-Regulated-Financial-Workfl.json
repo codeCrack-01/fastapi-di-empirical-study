@@ -1,0 +1,298 @@
+{
+  "full_name": "manuelbomi/Resilient-Orchestration-Core-A-Framework-Agnostic-Multi-Agent-Engine-for-Regulated-Financial-Workfl",
+  "commit_sha": "95b207a780d759836663095a1c837ba926338736",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 1,
+    "yield_dep_total": 0
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 37,
+    "files_production": 28,
+    "files_test": 9,
+    "pct_production": 0.7568
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 37,
+    "py_loc": 3667,
+    "import_table": {
+      "orchestrator": 69,
+      "__future__": 29,
+      "typing": 12,
+      "logging": 9,
+      "datetime": 7,
+      "collections": 6,
+      "sqlalchemy": 6,
+      "dataclasses": 5,
+      "pytest": 5,
+      "fastapi": 4,
+      "time": 4,
+      "tests": 4,
+      "uuid": 3,
+      "contextlib": 3,
+      "json": 3,
+      "pathlib": 3,
+      "pydantic": 2,
+      "hashlib": 2,
+      "re": 2,
+      "sys": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "threading": 1,
+      "enum": 1,
+      "the": 1,
+      "tenacity": 1,
+      "contextvars": 1,
+      "argparse": 1
+    },
+    "hits": [
+      {
+        "file": "orchestrator/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "Why pydantic-settings: a regulated financial institution's platform team"
+      },
+      {
+        "file": "orchestrator/config.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "orchestrator/config.py",
+        "line": 24,
+        "token": "settings",
+        "text": "\"\"\"Typed, validated application settings sourced from the environment."
+      },
+      {
+        "file": "orchestrator/config.py",
+        "line": 81,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "orchestrator/config.py",
+        "line": 85,
+        "token": "settings",
+        "text": "and settings are immutable for the lifetime of a process -- tests that"
+      },
+      {
+        "file": "orchestrator/config.py",
+        "line": 86,
+        "token": "settings",
+        "text": "need different settings should construct ``Settings(...)`` directly"
+      },
+      {
+        "file": "orchestrator/api/deps.py",
+        "line": 4,
+        "token": "app.state",
+        "text": "(see ``main.py``'s app factory) and stored on ``app.state``; these"
+      },
+      {
+        "file": "orchestrator/api/deps.py",
+        "line": 21,
+        "token": "app.state",
+        "text": "return request.app.state.workflow_service"
+      },
+      {
+        "file": "orchestrator/api/main.py",
+        "line": 5,
+        "token": "app.state",
+        "text": "via ``app.state`` for the dependency-injection functions in ``deps.py``."
+      },
+      {
+        "file": "orchestrator/api/main.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "from orchestrator.config import Settings, get_settings"
+      },
+      {
+        "file": "orchestrator/api/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "def _wire_application(app: FastAPI, settings: Settings) -> None:"
+      },
+      {
+        "file": "orchestrator/api/main.py",
+        "line": 33,
+        "token": "app.state",
+        "text": "\"\"\"Construct the process-wide singletons and attach them to app.state."
+      },
+      {
+        "file": "orchestrator/api/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "db_engine = build_engine(settings)"
+      },
+      {
+        "file": "orchestrator/api/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "step_retry_max_attempts=settings.step_retry_max_attempts,"
+      },
+      {
+        "file": "orchestrator/api/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "step_retry_base_delay_seconds=settings.step_retry_base_delay_seconds,"
+      },
+      {
+        "file": "orchestrator/api/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "circuit_breaker_failure_threshold=settings.circuit_breaker_failure_threshold,"
+      },
+      {
+        "file": "orchestrator/api/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "circuit_breaker_reset_timeout_seconds=settings.circuit_breaker_reset_timeout_seconds,"
+      },
+      {
+        "file": "orchestrator/api/main.py",
+        "line": 51,
+        "token": "app.state",
+        "text": "app.state.db_engine = db_engine"
+      },
+      {
+        "file": "orchestrator/api/main.py",
+        "line": 52,
+        "token": "app.state",
+        "text": "app.state.repository = repository"
+      },
+      {
+        "file": "orchestrator/api/main.py",
+        "line": 53,
+        "token": "app.state",
+        "text": "app.state.workflow_engine = engine"
+      },
+      {
+        "file": "orchestrator/api/main.py",
+        "line": 54,
+        "token": "app.state",
+        "text": "app.state.workflow_service = WorkflowService(repository, engine)"
+      },
+      {
+        "file": "orchestrator/api/main.py",
+        "line": 59,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "orchestrator/api/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "configure_logging(level=settings.log_level, json_output=settings.log_json)"
+      },
+      {
+        "file": "orchestrator/api/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "_wire_application(app, settings)"
+      },
+      {
+        "file": "orchestrator/api/main.py",
+        "line": 62,
+        "token": "settings",
+        "text": "logger.info(\"application.startup\", extra={\"environment\": settings.environment})"
+      },
+      {
+        "file": "orchestrator/api/main.py",
+        "line": 110,
+        "token": "include_router",
+        "text": "app.include_router(workflows_router)"
+      },
+      {
+        "file": "orchestrator/api/main.py",
+        "line": 134,
+        "token": "app.state",
+        "text": "db_engine = request.app.state.db_engine"
+      },
+      {
+        "file": "orchestrator/core/mock_llm.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "from orchestrator.config import Settings, get_settings"
+      },
+      {
+        "file": "orchestrator/core/mock_llm.py",
+        "line": 92,
+        "token": "settings",
+        "text": "def get_llm_client(settings: Settings | None = None) -> LLMClient:"
+      },
+      {
+        "file": "orchestrator/core/mock_llm.py",
+        "line": 96,
+        "token": "settings",
+        "text": "1. ``settings.llm_provider == \"mock\"`` (the default) -> ``MockLLM``."
+      },
+      {
+        "file": "orchestrator/core/mock_llm.py",
+        "line": 105,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "orchestrator/core/mock_llm.py",
+        "line": 106,
+        "token": "settings",
+        "text": "provider = settings.llm_provider.lower()"
+      },
+      {
+        "file": "orchestrator/core/mock_llm.py",
+        "line": 110,
+        "token": "settings",
+        "text": "if provider == \"openai\" and settings.openai_api_key:"
+      },
+      {
+        "file": "orchestrator/core/mock_llm.py",
+        "line": 116,
+        "token": "settings",
+        "text": "\"implement OpenAILLMClient(api_key=settings.openai_api_key) here.\""
+      },
+      {
+        "file": "orchestrator/core/mock_llm.py",
+        "line": 118,
+        "token": "settings",
+        "text": "if provider == \"anthropic\" and settings.anthropic_api_key:"
+      },
+      {
+        "file": "orchestrator/core/mock_llm.py",
+        "line": 121,
+        "token": "settings",
+        "text": "\"implement AnthropicLLMClient(api_key=settings.anthropic_api_key) here.\""
+      },
+      {
+        "file": "orchestrator/infrastructure/db.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "from orchestrator.config import Settings, get_settings"
+      },
+      {
+        "file": "orchestrator/infrastructure/db.py",
+        "line": 23,
+        "token": "settings",
+        "text": "def build_engine(settings: Settings | None = None) -> Engine:"
+      },
+      {
+        "file": "orchestrator/infrastructure/db.py",
+        "line": 31,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "orchestrator/infrastructure/db.py",
+        "line": 33,
+        "token": "settings",
+        "text": "if settings.database_url.startswith(\"sqlite\"):"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

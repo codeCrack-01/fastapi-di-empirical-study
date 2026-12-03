@@ -1,0 +1,331 @@
+{
+  "full_name": "Mohamed-Abdelaziz3/wholesale-order-parser",
+  "commit_sha": "cb6e89070817f9e1c1e36a51321cddf4c4df30e4",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 43,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 43,
+  "coverage": {
+    "files_total": 62,
+    "files_production": 36,
+    "files_test": 26,
+    "pct_production": 0.5806
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 62,
+    "py_loc": 21787,
+    "import_table": {
+      "app": 92,
+      "pathlib": 35,
+      "os": 26,
+      "json": 26,
+      "__future__": 22,
+      "sys": 22,
+      "hashlib": 19,
+      "pytest": 19,
+      "evaluation": 17,
+      "typing": 16,
+      "re": 15,
+      "fastapi": 14,
+      "decimal": 11,
+      "csv": 9,
+      "time": 9,
+      "tests": 9,
+      "logging": 7,
+      "argparse": 6,
+      "io": 5,
+      "openpyxl": 5,
+      "datetime": 5,
+      "urllib": 5,
+      "rapidfuzz": 5,
+      "dataclasses": 4,
+      "math": 4,
+      "sqlite3": 4,
+      "random": 4,
+      "tempfile": 3,
+      "uuid": 3,
+      "threading": 3,
+      "collections": 3,
+      "dotenv": 3,
+      "concurrent": 3,
+      "secrets": 2,
+      "contextlib": 2,
+      "base64": 2,
+      "subprocess": 2,
+      "ctypes": 2,
+      "sentence_transformers": 2,
+      "numpy": 2,
+      "sklearn": 2,
+      "unittest": 2,
+      "google.": 1,
+      "google.genai": 1,
+      "starlette": 1,
+      "pydantic": 1,
+      "ipaddress": 1,
+      "binascii": 1,
+      "hmac": 1,
+      "unicodedata": 1,
+      "scipy": 1,
+      "google.generativeai": 1,
+      "groq": 1,
+      "traceback": 1,
+      "torch": 1,
+      "platform": 1,
+      "rank_bm25": 1,
+      "http": 1,
+      "inspect": 1,
+      "zlib": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "app/database.py",
+        "line": 948,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS shop_settings ("
+      },
+      {
+        "file": "app/database.py",
+        "line": 1075,
+        "token": "settings",
+        "text": "\"shop_settings\","
+      },
+      {
+        "file": "app/database.py",
+        "line": 1193,
+        "token": "settings",
+        "text": "def default_shop_settings() -> Dict[str, Any]:"
+      },
+      {
+        "file": "app/database.py",
+        "line": 1208,
+        "token": "settings",
+        "text": "def get_shop_settings(db_path: Optional[DatabasePath] = None) -> Dict[str, Any]:"
+      },
+      {
+        "file": "app/database.py",
+        "line": 1209,
+        "token": "settings",
+        "text": "\"\"\"Read the single settings row, falling back to defaults when unset.\"\"\""
+      },
+      {
+        "file": "app/database.py",
+        "line": 1210,
+        "token": "settings",
+        "text": "settings = default_shop_settings()"
+      },
+      {
+        "file": "app/database.py",
+        "line": 1212,
+        "token": "settings",
+        "text": "if not _table_exists(conn, \"shop_settings\"):"
+      },
+      {
+        "file": "app/database.py",
+        "line": 1213,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 1214,
+        "token": "settings",
+        "text": "row = conn.execute(\"SELECT * FROM shop_settings WHERE id=1\").fetchone()"
+      },
+      {
+        "file": "app/database.py",
+        "line": 1216,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 1219,
+        "token": "settings",
+        "text": "settings[key] = stored.get(key) or \"\""
+      },
+      {
+        "file": "app/database.py",
+        "line": 1220,
+        "token": "settings",
+        "text": "settings[\"document_title\"] = settings[\"document_title\"] or DEFAULT_DOCUMENT_TITLE"
+      },
+      {
+        "file": "app/database.py",
+        "line": 1221,
+        "token": "settings",
+        "text": "settings[\"updated_at\"] = stored.get(\"updated_at\")"
+      },
+      {
+        "file": "app/database.py",
+        "line": 1222,
+        "token": "settings",
+        "text": "settings[\"updated_by\"] = stored.get(\"updated_by\")"
+      },
+      {
+        "file": "app/database.py",
+        "line": 1223,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 1226,
+        "token": "settings",
+        "text": "def save_shop_settings("
+      },
+      {
+        "file": "app/database.py",
+        "line": 1232,
+        "token": "settings",
+        "text": "\"\"\"Upsert the single settings row. ``shop_name`` and ``document_title`` are required.\"\"\""
+      },
+      {
+        "file": "app/database.py",
+        "line": 1241,
+        "token": "settings",
+        "text": "INSERT INTO shop_settings ("
+      },
+      {
+        "file": "app/database.py",
+        "line": 1269,
+        "token": "settings",
+        "text": "return get_shop_settings(db_path)"
+      },
+      {
+        "file": "app/documents.py",
+        "line": 13,
+        "token": "settings",
+        "text": "settings is reproduced as display text only. It asserts nothing."
+      },
+      {
+        "file": "app/documents.py",
+        "line": 18,
+        "token": "settings",
+        "text": "``tests/test_document_and_settings.py`` enforces exactly that by stripping this"
+      },
+      {
+        "file": "app/documents.py",
+        "line": 131,
+        "token": "settings",
+        "text": "settings: Dict[str, Any],"
+      },
+      {
+        "file": "app/documents.py",
+        "line": 188,
+        "token": "settings",
+        "text": "\"name\": settings.get(\"shop_name\") or \"\","
+      },
+      {
+        "file": "app/documents.py",
+        "line": 189,
+        "token": "settings",
+        "text": "\"address\": settings.get(\"shop_address\") or \"\","
+      },
+      {
+        "file": "app/documents.py",
+        "line": 190,
+        "token": "settings",
+        "text": "\"phone\": settings.get(\"shop_phone\") or \"\","
+      },
+      {
+        "file": "app/documents.py",
+        "line": 191,
+        "token": "settings",
+        "text": "\"tax_id\": settings.get(\"tax_id\") or \"\","
+      },
+      {
+        "file": "app/documents.py",
+        "line": 192,
+        "token": "settings",
+        "text": "\"footer_note\": settings.get(\"footer_note\") or \"\","
+      },
+      {
+        "file": "app/documents.py",
+        "line": 193,
+        "token": "settings",
+        "text": "\"logo_data_url\": settings.get(\"logo_data_url\") or \"\","
+      },
+      {
+        "file": "app/documents.py",
+        "line": 195,
+        "token": "settings",
+        "text": "\"document_title\": settings.get(\"document_title\") or \"إذن صرف\","
+      },
+      {
+        "file": "app/main.py",
+        "line": 170,
+        "token": "app.state",
+        "text": "return request.app.state.catalog_state"
+      },
+      {
+        "file": "app/main.py",
+        "line": 175,
+        "token": "app.state",
+        "text": "return request.app.state.database_path"
+      },
+      {
+        "file": "app/main.py",
+        "line": 622,
+        "token": "app.state",
+        "text": "config = request.app.state.auth_config"
+      },
+      {
+        "file": "app/main.py",
+        "line": 623,
+        "token": "app.state",
+        "text": "throttle = request.app.state.login_throttle"
+      },
+      {
+        "file": "app/main.py",
+        "line": 671,
+        "token": "app.state",
+        "text": "\"catalog_loaded\": len(request.app.state.catalog_state),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 693,
+        "token": "app.state",
+        "text": "\"catalog_count\": len(request.app.state.catalog_state),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 1317,
+        "token": "settings",
+        "text": "settings = database.get_shop_settings(db_path)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 1318,
+        "token": "settings",
+        "text": "workbook = build_order_workbook(export_data, settings, order_id)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 1319,
+        "token": "settings",
+        "text": "stem = f\"{filename_stem(export_data, settings, order_id)}-{export_date(export_data)}\""
+      },
+      {
+        "file": "app/main.py",
+        "line": 1351,
+        "token": "settings",
+        "text": "@router.get(\"/api/settings\", response_model=ShopSettings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 1352,
+        "token": "settings",
+        "text": "def read_shop_settings("
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,363 @@
+{
+  "full_name": "tbcsec/Flagpost",
+  "commit_sha": "050028591e62f99f48598bedfe6c27b6c056a91a",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 546,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 546,
+  "coverage": {
+    "files_total": 463,
+    "files_production": 349,
+    "files_test": 114,
+    "pct_production": 0.7538
+  },
+  "stars_gh": 3,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 469,
+    "py_loc": 87797,
+    "import_table": {
+      "models": 563,
+      "sqlalchemy": 416,
+      "utils": 378,
+      "__future__": 263,
+      "db": 206,
+      "auth": 129,
+      "datetime": 105,
+      "tests": 90,
+      "alembic": 81,
+      "routers": 75,
+      "schemas": 72,
+      "fastapi": 70,
+      "config": 67,
+      "typing": 63,
+      "pydantic": 57,
+      "logging": 43,
+      "pytest": 43,
+      "uuid": 41,
+      "storage": 38,
+      "asyncio": 33,
+      "realtime": 32,
+      "json": 31,
+      "plugins": 30,
+      "re": 26,
+      "dataclasses": 25,
+      "io": 20,
+      "httpx": 19,
+      "secrets": 18,
+      "collections": 17,
+      "time": 17,
+      "base64": 17,
+      "cryptography": 16,
+      "pathlib": 15,
+      "main": 15,
+      "ratelimit": 14,
+      "urllib": 12,
+      "os": 10,
+      "yaml": 10,
+      "zipfile": 9,
+      "jwt": 7,
+      "onelogin": 7,
+      "ipaddress": 6,
+      "sys": 6,
+      "hashlib": 6,
+      "PIL": 6,
+      "ldap3": 6,
+      "weasyprint": 5,
+      "pwdlib": 4,
+      "functools": 4,
+      "redis": 4,
+      "csv": 4,
+      "sdk": 4,
+      "random": 3,
+      "the": 3,
+      "enum": 3,
+      "socket": 3,
+      "prometheus_client": 3,
+      "contextlib": 2,
+      "concurrent": 2,
+      "workers": 2,
+      "math": 2,
+      "binascii": 2,
+      "jinja2": 2,
+      "a": 2,
+      "argparse": 2,
+      "minio": 2,
+      "types": 2,
+      "struct": 2,
+      "ssl": 2,
+      "pydantic_settings": 1,
+      "importlib": 1,
+      "colorsys": 1,
+      "clobbering": 1,
+      "tempfile": 1,
+      "pytest_asyncio": 1,
+      "copy": 1,
+      "has": 1,
+      "sqlite3": 1,
+      "subprocess": 1,
+      "competitors": 1,
+      "zlib": 1,
+      "competition": 1,
+      "contextvars": 1,
+      "starlette": 1,
+      "regex": 1,
+      "email": 1,
+      "aiosmtplib": 1,
+      "hmac": 1,
+      "abc": 1,
+      "graph": 1,
+      "markdown": 1,
+      "statistics": 1,
+      "websockets": 1
+    },
+    "hits": [
+      {
+        "file": "backend/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings, loaded from the environment."
+      },
+      {
+        "file": "backend/config.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 122,
+        "token": "settings",
+        "text": "# their own trusted keys via the marketplace settings regardless."
+      },
+      {
+        "file": "backend/config.py",
+        "line": 221,
+        "token": "settings",
+        "text": "# auth runs — otherwise an oversized body (e.g. to /site-settings/import) is"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 344,
+        "token": "settings",
+        "text": "# the two key settings are ignored. Only meaningful against real S3 —"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 520,
+        "token": "settings",
+        "text": "# all — the storage client ignores the key settings this check"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 555,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/db.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "backend/db.py",
+        "line": 111,
+        "token": "settings",
+        "text": "pool_size = settings.db_pool_size"
+      },
+      {
+        "file": "backend/db.py",
+        "line": 112,
+        "token": "settings",
+        "text": "max_overflow = settings.db_max_overflow"
+      },
+      {
+        "file": "backend/db.py",
+        "line": 113,
+        "token": "settings",
+        "text": "if settings.web_concurrency > 1:"
+      },
+      {
+        "file": "backend/db.py",
+        "line": 117,
+        "token": "settings",
+        "text": "pool_size = max(5, settings.db_connection_budget // settings.web_concurrency)"
+      },
+      {
+        "file": "backend/db.py",
+        "line": 124,
+        "token": "settings",
+        "text": "\"pool_timeout\": settings.db_pool_timeout,"
+      },
+      {
+        "file": "backend/db.py",
+        "line": 129,
+        "token": "settings",
+        "text": "settings.database_url, future=True, **build_engine_kwargs(settings.database_url)"
+      },
+      {
+        "file": "backend/demo_simulator.py",
+        "line": 13,
+        "token": "settings",
+        "text": "settings — so it can never hammer a real deployment. Every competitor it creates"
+      },
+      {
+        "file": "backend/demo_simulator.py",
+        "line": 173,
+        "token": "settings",
+        "text": "r = await client.get(f\"{BASE_URL}/api/site-settings\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 67,
+        "token": "settings",
+        "text": "if settings.demo_mode and not settings.bootstrap_backup_file.strip():"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 97,
+        "token": "settings",
+        "text": "if automation_scheduler.runs_in_process(settings):"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 99,
+        "token": "settings",
+        "text": "SessionLocal, settings.automation_scheduler_interval_seconds"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 101,
+        "token": "settings",
+        "text": "elif not settings.scheduler_enabled:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 120,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 122,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 130,
+        "token": "add_middleware",
+        "text": "app.add_middleware(GZipMiddleware, minimum_size=1024)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 133,
+        "token": "add_middleware",
+        "text": "app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_request_body_bytes)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 139,
+        "token": "settings",
+        "text": "if settings.metrics_enabled:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 143,
+        "token": "add_middleware",
+        "text": "app.add_middleware(metrics.MetricsMiddleware)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 151,
+        "token": "include_router",
+        "text": "app.include_router(auth_router.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 152,
+        "token": "include_router",
+        "text": "app.include_router(realtime_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 153,
+        "token": "include_router",
+        "text": "app.include_router(modules_router.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 154,
+        "token": "include_router",
+        "text": "app.include_router(modules_router.catalog_router)"
+      },
+      {
+        "file": "backend/scheduler.py",
+        "line": 34,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "backend/scheduler.py",
+        "line": 50,
+        "token": "settings",
+        "text": "SessionLocal, settings.automation_scheduler_interval_seconds"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Alembic environment — async, driven by the application settings."
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 3,
+        "token": "settings",
+        "text": "Reads the database URL from ``config.settings`` (not alembic.ini) and targets"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 29,
+        "token": "settings",
+        "text": "url=settings.database_url,"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 51,
+        "token": "settings",
+        "text": "connectable = create_async_engine(settings.database_url, future=True)"
+      },
+      {
+        "file": "backend/alembic/versions/2026-07-22_e5f6a7b8c9d0_site_settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"site settings"
+      },
+      {
+        "file": "backend/alembic/versions/2026-07-22_e5f6a7b8c9d0_site_settings.py",
+        "line": 22,
+        "token": "settings",
+        "text": "'site_settings',"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

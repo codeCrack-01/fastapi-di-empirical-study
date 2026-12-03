@@ -1,0 +1,302 @@
+{
+  "full_name": "nonooktk/namilog",
+  "commit_sha": "7bda80f109ed3f1f017884f1c5efb8e7a2a5db67",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 34,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 34,
+  "coverage": {
+    "files_total": 55,
+    "files_production": 34,
+    "files_test": 21,
+    "pct_production": 0.6182
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 55,
+    "py_loc": 5729,
+    "import_table": {
+      "__future__": 51,
+      "app": 24,
+      "public": 23,
+      "datetime": 16,
+      "fastapi": 15,
+      "_fakes": 12,
+      "json": 11,
+      "typing": 11,
+      "conftest": 11,
+      "psycopg": 9,
+      "asyncio": 8,
+      "httpx": 4,
+      "pytest": 4,
+      "contextlib": 2,
+      "jwt": 2,
+      "os": 2,
+      "uuid": 2,
+      "pydantic_settings": 1,
+      "psycopg_pool": 1,
+      "pydantic": 1,
+      "zoneinfo": 1,
+      "hmac": 1,
+      "dataclasses": 1,
+      "re": 1,
+      "math": 1,
+      "hashlib": 1,
+      "struct": 1,
+      "subprocess": 1,
+      "time": 1,
+      "urllib": 1,
+      "sys": 1,
+      "traceback": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 89,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 26,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 40,
+        "token": "settings",
+        "text": "conninfo=settings.supabase_db_url,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "settings.assert_secure_jwt_config()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "app.include_router(profile.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(records.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(factors.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "app.include_router(home.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(history.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(feedback.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "app.include_router(mi.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "app.include_router(predictions.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "app.include_router(notes.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(digest.router)"
+      },
+      {
+        "file": "backend/app/deps/auth.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/deps/auth.py",
+        "line": 24,
+        "token": "settings",
+        "text": "_jwk_client = jwt.PyJWKClient(settings.supabase_jwks_url)"
+      },
+      {
+        "file": "backend/app/deps/auth.py",
+        "line": 30,
+        "token": "settings",
+        "text": "if settings.supabase_jwks_url:"
+      },
+      {
+        "file": "backend/app/deps/auth.py",
+        "line": 36,
+        "token": "settings",
+        "text": "audience=settings.jwt_audience,"
+      },
+      {
+        "file": "backend/app/deps/auth.py",
+        "line": 42,
+        "token": "settings",
+        "text": "settings.supabase_jwt_secret,"
+      },
+      {
+        "file": "backend/app/deps/auth.py",
+        "line": 44,
+        "token": "settings",
+        "text": "audience=settings.jwt_audience,"
+      },
+      {
+        "file": "backend/app/deps/batch.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/deps/batch.py",
+        "line": 23,
+        "token": "settings",
+        "text": "expected = settings.batch_internal_token"
+      },
+      {
+        "file": "backend/app/routers/mi.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/routers/mi.py",
+        "line": 52,
+        "token": "settings",
+        "text": "raw = await client.complete_text(system=build_mi_system_prompt({\"turn_count\": 0, \"theme\": body.theme}), user=wrap_user_data(body.theme or \"話したいテーマはまだ決まっていません。\","
+      },
+      {
+        "file": "backend/app/routers/mi.py",
+        "line": 96,
+        "token": "settings",
+        "text": "raw = await client.complete_text(system=build_mi_system_prompt({**state, \"turn_count\": session[\"turn_count\"]}), user=user_prompt, max_tokens=500, model=settings"
+      },
+      {
+        "file": "backend/app/routers/mi.py",
+        "line": 130,
+        "token": "settings",
+        "text": "summary = await client.complete_text(system=\"あなたはMIセッションの終了要約器です。診断や助言をせず、与えられた要約だけから短い日本語の要約を書いてください。\", user=wrap_user_data(\"\\n\".join(row[\"content\"] for row in"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 12,
+        "token": "settings",
+        "text": "- OPENAI_API_KEY は settings 経由（.env）でのみ受け取り、ログ・例外メッセージに出さない。"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 67,
+        "token": "settings",
+        "text": "self._base_url = (base_url or settings.openai_base_url).rstrip(\"/\")"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 68,
+        "token": "settings",
+        "text": "self._chat_model = chat_model or settings.openai_chat_model"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 69,
+        "token": "settings",
+        "text": "self._embed_model = embed_model or settings.openai_embed_model"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 70,
+        "token": "settings",
+        "text": "self._timeout = timeout if timeout is not None else settings.external_http_timeout"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 141,
+        "token": "settings",
+        "text": "\"\"\"settings に基づき実クライアントを生成する。キー未設定なら None（degrade）。\"\"\""
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 142,
+        "token": "settings",
+        "text": "if not settings.openai_api_key:"
+      },
+      {
+        "file": "backend/app/services/llm.py",
+        "line": 144,
+        "token": "settings",
+        "text": "return OpenAIClient(settings.openai_api_key)"
+      },
+      {
+        "file": "backend/app/services/openmeteo.py",
+        "line": 28,
+        "token": "settings",
+        "text": "from ..config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

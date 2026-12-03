@@ -1,0 +1,310 @@
+{
+  "full_name": "rezaghr/npm-sentinel",
+  "commit_sha": "75cb9bc4502433acc8f46a8b05eb2e7dbbe1e385",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 13,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 13,
+  "coverage": {
+    "files_total": 93,
+    "files_production": 64,
+    "files_test": 29,
+    "pct_production": 0.6882
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 93,
+    "py_loc": 6878,
+    "import_table": {
+      "app": 191,
+      "sqlalchemy": 19,
+      "pathlib": 19,
+      "typing": 13,
+      "datetime": 12,
+      "pytest": 12,
+      "logging": 8,
+      "alembic": 8,
+      "fastapi": 8,
+      "dataclasses": 8,
+      "collections": 6,
+      "httpx": 6,
+      "re": 4,
+      "asyncio": 4,
+      "os": 3,
+      "pydantic": 3,
+      "urllib": 3,
+      "uuid": 2,
+      "__future__": 2,
+      "tempfile": 2,
+      "pythonjsonlogger": 2,
+      "enum": 2,
+      "base64": 2,
+      "hashlib": 2,
+      "kombu": 2,
+      "tarfile": 2,
+      "json": 2,
+      "signal": 2,
+      "pytest_asyncio": 2,
+      "contextlib": 1,
+      "time": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "sys": 1,
+      "binascii": 1,
+      "hmac": 1,
+      "celery": 1,
+      "shutil": 1,
+      "io": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "return environ.get(\"DATABASE_URL\") or get_settings().database_url"
+      },
+      {
+        "file": "app/main.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "configure_logging(settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "logger.info(\"service_starting\", extra={\"service\": settings.service_name})"
+      },
+      {
+        "file": "app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "await check_database_connection(settings.database_url)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "logger.info(\"database_connection_ready\", extra={\"service\": settings.service_name})"
+      },
+      {
+        "file": "app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "logger.info(\"service_stopping\", extra={\"service\": settings.service_name})"
+      },
+      {
+        "file": "app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(router, prefix=API_V1_PREFIX)"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 48,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 50,
+        "token": "settings",
+        "text": "source_url=settings.top_packages_source_url,"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 51,
+        "token": "settings",
+        "text": "timeout_seconds=settings.top_packages_source_timeout_seconds,"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 61,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 62,
+        "token": "settings",
+        "text": "return HealthResponse(status=\"ok\", service=settings.service_name)"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 114,
+        "token": "get_settings",
+        "text": "payload = ScanBatchRequest(limit=limit or get_settings().top_package_limit, reason=reason)"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 42,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 14,
+        "token": "settings",
+        "text": "def configure_logging(settings: Settings) -> None:"
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 25,
+        "token": "settings",
+        "text": "root_logger.setLevel(settings.log_level.upper())"
+      },
+      {
+        "file": "app/infrastructure/db/session.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/infrastructure/db/session.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/infrastructure/db/session.py",
+        "line": 11,
+        "token": "settings",
+        "text": "return create_async_engine(database_url or settings.database_url, pool_pre_ping=True)"
+      },
+      {
+        "file": "app/scheduler/main.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/scheduler/main.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/scheduler/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "source_url=settings.top_packages_source_url,"
+      },
+      {
+        "file": "app/scheduler/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "timeout_seconds=settings.top_packages_source_timeout_seconds,"
+      },
+      {
+        "file": "app/scheduler/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "base_url=settings.npm_registry_base_url,"
+      },
+      {
+        "file": "app/scheduler/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "timeout_seconds=settings.npm_registry_timeout_seconds,"
+      },
+      {
+        "file": "app/scheduler/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "top_package_limit=settings.top_package_limit,"
+      },
+      {
+        "file": "app/scheduler/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "metadata_concurrency=settings.scheduler_metadata_concurrency,"
+      },
+      {
+        "file": "app/scheduler/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "skip_running_scans=settings.scheduler_skip_running_scans,"
+      },
+      {
+        "file": "app/scheduler/main.py",
+        "line": 59,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/scheduler/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "configure_logging(settings)"
+      },
+      {
+        "file": "app/scheduler/main.py",
+        "line": 66,
+        "token": "settings",
+        "text": "extra={\"service\": settings.service_name, \"signal\": signum},"
+      },
+      {
+        "file": "app/scheduler/main.py",
+        "line": 73,
+        "token": "settings",
+        "text": "await check_database_connection(settings.database_url)"
+      },
+      {
+        "file": "app/scheduler/main.py",
+        "line": 74,
+        "token": "settings",
+        "text": "logger.info(\"scheduler_started\", extra={\"service\": settings.service_name})"
+      },
+      {
+        "file": "app/scheduler/main.py",
+        "line": 82,
+        "token": "settings",
+        "text": "\"service\": settings.service_name,"
+      },
+      {
+        "file": "app/scheduler/main.py",
+        "line": 92,
+        "token": "settings",
+        "text": "logger.exception(\"scheduler_tick_failed\", extra={\"service\": settings.service_name})"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

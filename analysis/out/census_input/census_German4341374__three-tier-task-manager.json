@@ -1,0 +1,150 @@
+{
+  "full_name": "German4341374/three-tier-task-manager",
+  "commit_sha": "60bf0b49f4fd220db96606e3ac04e9cd8e9dadac",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 1,
+    "yield_dep_total": 1
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 17,
+    "files_production": 13,
+    "files_test": 4,
+    "pct_production": 0.7647
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 17,
+    "py_loc": 445,
+    "import_table": {
+      "app": 20,
+      "sqlalchemy": 15,
+      "pydantic": 4,
+      "fastapi": 4,
+      "structlog": 3,
+      "pytest": 3,
+      "logging": 2,
+      "alembic": 2,
+      "typing": 2,
+      "time": 2,
+      "datetime": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "sys": 1,
+      "uuid": 1,
+      "contextlib": 1,
+      "os": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", str(get_settings().database_url))"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 14,
+        "token": "settings",
+        "text": "engine = create_engine(str(settings.database_url), pool_pre_ping=True, pool_size=5, max_overflow=5)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "logger.info(\"application_started\", environment=settings.environment)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_hosts_list)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "app.include_router(tasks_router)"
+      },
+      {
+        "file": "backend/tests/unit/test_config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "def test_settings_parse_allowed_hosts() -> None:"
+      },
+      {
+        "file": "backend/tests/unit/test_config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "settings = Settings("
+      },
+      {
+        "file": "backend/tests/unit/test_config.py",
+        "line": 12,
+        "token": "settings",
+        "text": "assert settings.allowed_hosts_list == [\"localhost\", \"tasks.example.test\"]"
+      },
+      {
+        "file": "backend/tests/unit/test_config.py",
+        "line": 15,
+        "token": "settings",
+        "text": "def test_settings_reject_invalid_environment() -> None:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 17
+}

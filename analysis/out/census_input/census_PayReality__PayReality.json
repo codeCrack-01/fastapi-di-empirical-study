@@ -1,0 +1,343 @@
+{
+  "full_name": "PayReality/PayReality",
+  "commit_sha": "90e41df47a385b8a4b018500fd0e68b58e06f7d4",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 548,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 548,
+  "coverage": {
+    "files_total": 339,
+    "files_production": 220,
+    "files_test": 119,
+    "pct_production": 0.649
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 339,
+    "py_loc": 62269,
+    "import_table": {
+      "app": 1088,
+      "sqlalchemy": 361,
+      "uuid": 143,
+      "datetime": 120,
+      "typing": 86,
+      "payreality": 72,
+      "pytest": 72,
+      "alembic": 43,
+      "fastapi": 43,
+      "dataclasses": 42,
+      "json": 33,
+      "pydantic": 26,
+      "base64": 22,
+      "nacl": 22,
+      "logging": 20,
+      "time": 17,
+      "__future__": 13,
+      "inspect": 12,
+      "os": 11,
+      "pathlib": 8,
+      "httpx": 8,
+      "hashlib": 8,
+      "threading": 8,
+      "requests": 6,
+      "sys": 5,
+      "importlib": 5,
+      "the": 5,
+      "secrets": 5,
+      "enum": 5,
+      "urllib": 4,
+      "re": 4,
+      "azure.identity": 4,
+      "ast": 4,
+      "a": 3,
+      "io": 3,
+      "openpyxl": 3,
+      "docx": 3,
+      "azure.search": 3,
+      "psycopg": 3,
+      "argparse": 2,
+      "hmac": 2,
+      "contextlib": 2,
+      "collections": 2,
+      "decimal": 2,
+      "anthropic": 2,
+      "csv": 2,
+      "azure.ai": 2,
+      "asyncio": 2,
+      "submitting": 1,
+      "pydantic_settings": 1,
+      "verify_agent_signature": 1,
+      "concurrent": 1,
+      "azure.monitor": 1,
+      "opentelemetry": 1,
+      "pypdf": 1,
+      "Phase": 1,
+      "already": 1,
+      "bcrypt": 1,
+      "azure.storage": 1,
+      "anything": 1,
+      "one": 1,
+      "get_dashboard": 1,
+      "exactly": 1,
+      "shutil": 1,
+      "socket": 1,
+      "subprocess": 1,
+      "copy": 1,
+      "using": 1,
+      "Capability": 1,
+      "routers": 1,
+      "every": 1,
+      "starlette": 1,
+      "runtime_policy_service": 1
+    },
+    "hits": [
+      {
+        "file": "server/alembic/env.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "server/alembic/env.py",
+        "line": 14,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "server/alembic/versions/2d5a7c9e1f43_add_rbac_and_organisation_tables.py",
+        "line": 39,
+        "token": "settings",
+        "text": "sa.Column('settings', postgresql.JSONB(), nullable=False, server_default='{}'),"
+      },
+      {
+        "file": "server/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "server/app/config.py",
+        "line": 63,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "server/app/dependencies.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "server/app/dependencies.py",
+        "line": 111,
+        "token": "settings",
+        "text": "if not settings.admin_api_key:"
+      },
+      {
+        "file": "server/app/dependencies.py",
+        "line": 113,
+        "token": "settings",
+        "text": "if not hmac.compare_digest(x_payreality_operator_key, settings.admin_api_key):"
+      },
+      {
+        "file": "server/app/dependencies.py",
+        "line": 219,
+        "token": "settings",
+        "text": "if not settings.admin_api_key or not hmac.compare_digest("
+      },
+      {
+        "file": "server/app/dependencies.py",
+        "line": 220,
+        "token": "settings",
+        "text": "x_payreality_operator_key, settings.admin_api_key"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "configure_logging(level=\"INFO\" if settings.environment == \"production\" else \"DEBUG\")"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "if not settings.evidence_signing_key_b64:"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 70,
+        "token": "settings",
+        "text": "public_key = public_key_b64_from_signing_key_b64(settings.evidence_signing_key_b64)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 71,
+        "token": "settings",
+        "text": "ensure_current_key_registered(db, settings.evidence_signing_key_id, public_key)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 114,
+        "token": "settings",
+        "text": "reconcile_opa_with_active_policies(db, opa_url=settings.opa_url)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 149,
+        "token": "settings",
+        "text": "if settings.environment != \"production\":"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 152,
+        "token": "settings",
+        "text": "if not settings.evidence_signing_key_b64:"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 154,
+        "token": "settings",
+        "text": "if not settings.admin_api_key:"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 156,
+        "token": "settings",
+        "text": "if not settings.cors_origin or settings.cors_origin == \"http://localhost:5173\":"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 184,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 186,
+        "token": "settings",
+        "text": "allow_origins=[settings.cors_origin],"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 282,
+        "token": "include_router",
+        "text": "app.include_router(principals.router)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 283,
+        "token": "include_router",
+        "text": "app.include_router(agents.router)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 284,
+        "token": "include_router",
+        "text": "app.include_router(policies.router)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 285,
+        "token": "include_router",
+        "text": "app.include_router(intents.router)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 286,
+        "token": "include_router",
+        "text": "app.include_router(evidence.router)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 287,
+        "token": "include_router",
+        "text": "app.include_router(runtime_policies.router)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 288,
+        "token": "include_router",
+        "text": "app.include_router(runtime_policy_lifecycle.router)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 289,
+        "token": "include_router",
+        "text": "app.include_router(runtime_policy_lifecycle.dashboard_router)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 290,
+        "token": "include_router",
+        "text": "app.include_router(integration_contracts.router)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 291,
+        "token": "include_router",
+        "text": "app.include_router(integration_identities.router)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 292,
+        "token": "include_router",
+        "text": "app.include_router(enforcement_bindings.router)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 293,
+        "token": "include_router",
+        "text": "app.include_router(integration_runtime.router)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 294,
+        "token": "include_router",
+        "text": "app.include_router(policy_simulation.router)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 295,
+        "token": "include_router",
+        "text": "app.include_router(ai_policy_builder.router)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 296,
+        "token": "include_router",
+        "text": "app.include_router(ai_authority_builder.router)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 297,
+        "token": "include_router",
+        "text": "app.include_router(policy_drafting.router)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 298,
+        "token": "include_router",
+        "text": "app.include_router(auth_router.router)"
+      },
+      {
+        "file": "server/app/main.py",
+        "line": 299,
+        "token": "include_router",
+        "text": "app.include_router(users_router.router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,270 @@
+match_id,repo,target,file,route_file,route_line,route_name,route_is_async,route_like,n_users,snippet,rater1_decision,rater1_reason,rater2_decision,rater2_reason,adjudication,notes
+P1-01,URBREATH__idra-ai-chatbot,require_admin_authorization,app/auth.py,app/main.py,137,run_ingestion,yes,yes,1,"def require_admin_authorization(authorization: str | None = Header(default=None)) -> str:
+    """"""Validate admin token (simple Bearer token, not JWT).""""""
+    expected_token = os.getenv(""ADMIN_TOKEN"")
+    if not expected_token:
+        raise HTTPException(status_code=401, detail=""Admin token not configured"")
+    if not authorization or not authorization.startswith(""Bearer ""):
+        raise HTTPException(status_code=401, detail=""Missing or invalid Authorization header"")
+    token = authorization.removeprefix(""Bearer "").strip()
+    if token != expected_token:
+        raise HTTPException(status_code=403, detail=""Invalid admin token"")
+    return token",,,,,,
+P1-02,Temp-orgo__AWS-Internship,require_api_key,ai_service/app.py,ai_service/app.py,377,parse_job_endpoint,yes,yes,9,"def require_api_key(
+    x_ai_service_key: str | None = Header(default=None, alias=""X-AI-Service-Key""),
+) -> None:
+    if not AI_SERVICE_API_KEY:
+        return
+    if x_ai_service_key != AI_SERVICE_API_KEY:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=""Invalid or missing AI service API key"",
+        )",,,,,,
+P1-03,DMX-RGIT__DMX-Website-25,rate_limit_submit,backend/app/routers/gamescores.py,backend/app/routers/gamescores.py,40,submit_score,yes,yes,1,"def rate_limit_submit(request: Request):
+    ip = request.client.host if request.client else ""unknown""
+    now = time.time()
+    # Keep only requests from the last 60 seconds
+    ip_records[ip] = [t for t in ip_records[ip] if now - t < 60]
+    if len(ip_records[ip]) >= 10:
+        raise HTTPException(status_code=429, detail=""Too many score submissions. Please wait a minute."")
+    ip_records[ip].append(now)",,,,,,
+P1-04,Forhath-Hosain-Ome__offline-dev-rag,get_create_user,examples/sample_fastapi/app/api/routes/users.py,examples/sample_fastapi/app/api/routes/users.py,13,create_user,yes,yes,1,"def get_create_user() -> CreateUser:
+    raise NotImplementedError",,,,,,
+P1-05,iknowkungfubar__neur-os,get_store,backend/deps.py,backend/routes/brain.py,20,brain_dump,yes,yes,45,"def get_store() -> DataStore:
+    global _store
+    if _store is None:
+        s = SqliteStore(DB_PATH)
+        s.init_schema()
+        s._seed_defaults()
+        _store = s
+    return _store",,,,,,
+P1-06,timothy-voiuhy__AWE,get_settings,awe-backend/awe_backend/config.py,awe-backend/awe_backend/api.py,3097,create_browser_session,yes,yes,31,"def get_settings() -> Settings:
+    return Settings()",,,,,,
+P1-07,Marvinjon__track-maintenance,get_traccar,backend/app/services/traccar.py,backend/app/api/auth.py,52,login,yes,yes,24,"def get_traccar() -> TraccarService:
+    settings = get_settings()
+    return TraccarService(settings.traccar_url)",,,,,,
+P1-08,getfamulus__famulus,get_repo,backend/app/api/tasks.py,backend/app/api/tasks.py,64,list_tasks,yes,yes,29,"def get_repo(session: AsyncSession = Depends(get_session)) -> TaskRepository:
+    return TaskRepository(session)",,,,,,
+P1-09,misterberns__kidschores,get_db,backend/app/database.py,backend/app/routers/api_tokens.py,53,list_tokens,yes,yes,102,"def get_db():
+    """"""Dependency to get database session.""""""
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()",,,,,,
+P1-10,ald1897__aegisflow,get_settings,apps/agent-runtime/src/aegisflow_agent_runtime/config.py,apps/gateway-api/src/aegisflow_gateway/api/routes.py,307,health,yes,yes,7,"def get_settings() -> Settings:
+    return Settings()",,,,,,
+P1-11,liuhuanhuan0302-collab__Consultation_agent,get_db,backend/app/db/database.py,backend/app/api/v1/endpoints/admin/api_gateway.py,151,test_search_gateway,yes,yes,51,"def get_db() -> Generator[Session, None, None]:
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()",,,,,,
+P1-12,jm-sky__company-hub,get_db,app/db/database.py,app/api/v1/endpoints/auth.py,31,login,yes,yes,5,"def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()",,,,,,
+P1-13,Peter-McCann-Strain__Personal_Execution_OS,get_anthropic_client,src/app/api/deps.py,src/app/api/routes/agent_runs.py,443,approve_agent_run_request,yes,yes,9,"def get_anthropic_client(request: Request) -> Any:
+    """"""Compatibility alias while route type hints migrate to LLMProvider.""""""
+    provider = getattr(request.app.state, ""llm_provider"", None)
+    if provider is not None:
+        return get_llm_provider(request)
+    client = getattr(request.app.state, ""anthropic_client"", None)
+    if client is None:
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                ""This feature requires a model provider. Configure ANTHROPIC_API_KEY ""
+                ""and LLM_PROVIDER=anthropic, then restart the service.""
+            ),
+        )
+    return client",,,,,,
+P1-14,Nebur692__ha-login-approval,require_admin,app/routers/admin/_auth.py,app/routers/admin/accounts.py,19,accounts_page,yes,yes,10,"def require_admin(credentials: HTTPBasicCredentials = Depends(security)) -> str:
+    # Compared as bytes: on str, compare_digest raises TypeError the moment a
+    # credential contains a non-ASCII character, so a password with an accent
+    # in it would turn every login into a 500 instead of a 401.
+    user_ok = secrets.compare_digest(
+        credentials.username.encode(""utf-8""), settings.admin_username.encode(""utf-8"")
+    )
+    pass_ok = secrets.compare_digest(
+        credentials.password.encode(""utf-8""), settings.admin_password.encode(""utf-8"")
+    )
+    if not (user_ok and pass_ok):
+        raise HTTPException(status_code=401, detail=""Unauthorized"", headers={""WWW-Authenticate"": ""Basic""})
+    return credentials.username",,,,,,
+P1-15,infinite2004__LastknownGood,get_db,apps/backend/app/db/session.py,apps/backend/app/api/routes/all_routes.py,316,serial_connect,yes,yes,57,"def get_db() -> Iterator[Session]:
+    session = get_session_factory()()
+    try:
+        yield session
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+    finally:
+        session.close()",,,,,,
+P1-16,GRID-check__grid-oib-agent,_require_ingestor,frontends/aiq_api/src/aiq_api/routes/collections.py,frontends/aiq_api/src/aiq_api/routes/collections.py,36,create_collection,yes,yes,15,"def _require_ingestor() -> BaseIngestor:
+    from aiq_agent.knowledge.factory import get_active_ingestor
+
+    ingestor = get_active_ingestor()
+    if ingestor is None:
+        raise HTTPException(status_code=503, detail=""Knowledge API not configured"")
+    return ingestor",,,,,,
+P1-17,AfzalVE__PreSalesAIAgent,get_db,backend/app/api/v1/admin/admin_router.py,backend/app/api/v1/admin/admin_router.py,20,get_dashboard_stats,yes,yes,47,"def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()",,,,,,
+P1-18,GautamChaudhri__Marquee,get_rate_limiter,marquee/api/deps.py,marquee/api/routes/pipeline.py,181,run_pipeline,yes,yes,6,"def get_rate_limiter(request: Request) -> RateLimiter:
+    """"""Shared limiter for expensive endpoints (created in the app lifespan).""""""
+    return request.app.state.op_rate_limiter",,,,,,
+P1-19,moy-boy__agenticdb-registry,get_app_state,app/state.py,app/routes/agents.py,21,add_agent,yes,yes,7,"def get_app_state(request: Request) -> AppState:
+    return request.app.state.app_state",,,,,,
+P1-20,aws-samples__sample-agent-platform-with-agentcore,get_current_user,backend/app/dependencies.py,backend/app/api/evals.py,55,start_run,yes,yes,51,"def get_current_user(authorization: str = Header(default="""")) -> Principal:
+    """"""Resolve the caller's identity (username + roles).
+
+    Auth modes, in priority order:
+      1. Generic OIDC (``PLATFORM_OIDC_ISSUER`` set) — verify the Bearer
+         access token against the issuer's JWKS, identity =
+         ``preferred_username`` (falls back to ``sub``).
+      2. Cognito (``PLATFORM_COGNITO_POOL_ID`` set) — verify the Bearer ID
+         token, identity = the Cognito username.
+      3. Static token (``PLATFORM_API_TOKEN`` set) — exact Bearer match.
+      4. Open — local development only.
+
+    Admin role: membership of ``settings.admin_group`` in the token's group
+    claims, or the username appearing in ``settings.admin_users``. Super-admin
+    (``is_super_admin``): the same test against ``super_admin_group`` /
+    ``super_admin_users`` — the tier that may manage other users' schedules.
+    Modes 3/4
+    have no IdP and are development modes — the caller is treated as admin so
+    a local backend behaves like the pre-RBAC platform.
+    """"""
+    if settings.oidc_issuer:
+        if not authorization.startswith(""Bearer ""):
+            raise HTTPException(status_code=401, detail=""Missi",,,,,,
+P1-21,agustinpic72__alphawave-taskd,get_db,backend/app/core/db.py,backend/app/api/routes.py,340,validate_trello_manual_credentials,yes,yes,103,"def get_db() -> Generator[Session, None, None]:
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()",,,,,,
+P1-22,Tabsi1998__THE-LION_SQUAD-eSPORT-Webseite,require_admin,backend/auth.py,backend/routes/access_link_routes.py,86,list_access_links,yes,yes,130,"def require_admin():
+    """"""Admin = tournament_admin | club_admin | superadmin.""""""
+    async def dep(user: dict = Depends(require_role(""tournament_admin"", ""club_admin"", ""superadmin""))) -> dict:
+        if not user.get(""mfa_enabled"") or not user.get(""auth_mfa_verified""):
+            raise HTTPException(status_code=403, detail=""Für den Adminbereich ist eine bestätigte Zwei-Faktor-Anmeldung erforderlich."")
+        return user
+    return dep",,,,,,
+P1-23,NguyenHaiHung0510__microSched,get_session_store,backend/app/web/deps.py,backend/app/web/routers/auth.py,182,auth_callback,yes,yes,4,"def get_session_store() -> SessionStore | None:
+    """"""Return the session store, or None when the database is not configured.
+
+    Constructing the store opens no connection, so this stays cheap enough to
+    resolve before the guard has decided whether a request is worth a lookup.
+    Tests override this with an in-memory double.
+    """"""
+    factory = get_sessionmaker()
+    if factory is None:
+        return None
+
+    return PostgresSessionStore(factory, get_settings().session_ttl_days)",,,,,,
+P1-24,erum007__TheBridgeSchool_Project,get_db,backend/dependencies.py,backend/routers/action_items.py,148,complete_action_item,yes,yes,69,"def get_db() -> Generator[Session, None, None]:
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()",,,,,,
+P1-25,glorden__OpenSOS,get_settings,app/config.py,app/routers/push.py,41,push_settings_page,yes,yes,3,"def get_settings() -> Settings:
+    return Settings()",,,,,,
+P1-26,TryCaspian__caspian-sdk,get_session,server/src/comm_gateway/auth.py,server/src/comm_gateway/routes/billing.py,196,stripe_webhook,yes,yes,58,"def get_session(request: Request) -> Iterator[Session]:
+    with request.app.state.session_factory() as session:
+        yield session",,,,,,
+P1-27,leerobber__leerobber,get_db,database.py,main.py,1035,login,yes,yes,9,"def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()",,,,,,
+P1-28,Hardonian__truthcore,verify_api_key,src/truthcore/server.py,src/truthcore/server.py,500,status,yes,yes,8,"def verify_api_key(
+    credentials: HTTPAuthorizationCredentials | None = SECURITY_BEARER_DEPENDENCY,
+    api_key: str | None = None,
+) -> bool:
+    """"""Verify API key authentication.
+
+    Args:
+        credentials: Bearer token from Authorization header
+        api_key: Optional API key from query parameter
+
+    Returns:
+        True if authentication successful or disabled
+
+    Raises:
+        AuthenticationError: If authentication fails and is required
+    """"""
+    # Get expected API key from environment
+    expected_key = os.environ.get(""TRUTHCORE_API_KEY"")
+
+    # If no API key configured, authentication is disabled (with warning)
+    if not expected_key:
+        return True
+
+    # Check for API key in header or query param
+    provided_key = None
+    if credentials and credentials.credentials:
+        provided_key = credentials.credentials
+    elif api_key:
+        provided_key = api_key
+
+    if not provided_key:
+        raise HTTPException(
+            status_code=http_status.HTTP_401_UNAUTHORIZED,
+            detail=""API key required. Provide via Authorization: Bearer *** header or ?api_key= query parameter"",
+            headers={""WWW-Authenticate"": ""Bearer""},
+        )
+
+    ",,,,,,
+P1-29,ailinone__collective-intelligence,_require_rate_limit,model-stack/serving/aggregation/coord_serving.py,model-stack/serving/aggregation/coord_serving.py,641,decide,yes,yes,1,"def _require_rate_limit(request: Request) -> None:
+    """"""FastAPI dependency: throttle per-IP via token bucket.
+
+    Disabled when COORD_RATE_LIMIT_RPS=0 (the default). Operator opts
+    in by setting it to a positive number. Burst defaults to 2*rps but
+    is independently configurable.
+
+    Rejected requests get 429 Too Many Requests with a `Retry-After`
+    header indicating ~1s (long enough to refill, short enough that
+    well-behaved clients converge quickly).
+    """"""
+    rps = float(os.environ.get(""COORD_RATE_LIMIT_RPS"", ""0""))
+    if rps <= 0:
+        return  # rate limiting disabled
+    burst = float(os.environ.get(""COORD_RATE_LIMIT_BURST"", str(rps * 2)))
+
+    # Trust the X-Forwarded-For header from the gateway when present
+    # (proxy_headers=True on uvicorn already populated request.client
+    # accordingly). Falls back to the direct client address.
+    client = request.client
+    key = client.host if client else ""unknown""
+
+    if not _RATE_LIMIT_REGISTRY.consume(key, rps=rps, burst=burst):
+        raise HTTPException(
+            status_code=429,
+            detail=""rate limit exceeded"",
+            headers={""Retry-After"": ""1""},
+        )",,,,,,
+P1-30,moranch__grok-register,verify_api_key,apps/console/platforms/_vendor_aar/tavily/browser_register.py,vendor/grok2api/app/products/openai/router.py,65,list_models,yes,yes,9,"def verify_api_key(api_key: str, timeout: int = 30) -> bool:
+    try:
+        response = requests.post(
+            ""https://api.tavily.com/search"",
+            json={
+                ""api_key"": api_key,
+                ""query"": ""api key verification"",
+                ""max_results"": 1,
+            },
+            timeout=timeout,
+        )
+    except Exception:
+        return False
+
+    return response.status_code == 200",,,,,,

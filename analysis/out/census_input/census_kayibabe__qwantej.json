@@ -1,0 +1,321 @@
+{
+  "full_name": "kayibabe/qwantej",
+  "commit_sha": "9f8efdb56efc8ae3ba4352f66efd310d6b7645c9",
+  "catalog_baseline": "C1; C2; C3; C4",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 1,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 1
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 209,
+    "files_production": 145,
+    "files_test": 64,
+    "pct_production": 0.6938
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 209,
+    "py_loc": 37777,
+    "import_table": {
+      "backend": 355,
+      "sqlalchemy": 199,
+      "qwantej": 181,
+      "__future__": 118,
+      "datetime": 107,
+      "pytest": 59,
+      "dataclasses": 54,
+      "uuid": 50,
+      "collections": 44,
+      "math": 35,
+      "typing": 34,
+      "alembic": 29,
+      "fastapi": 23,
+      "enum": 21,
+      "decimal": 21,
+      "json": 17,
+      "logging": 16,
+      "sys": 16,
+      "pathlib": 14,
+      "argparse": 10,
+      "scripts": 10,
+      "urllib": 9,
+      "hashlib": 9,
+      "subprocess": 9,
+      "numpy": 8,
+      "pydantic": 7,
+      "time": 6,
+      "psycopg": 5,
+      "unittest": 5,
+      "re": 4,
+      "os": 4,
+      "gzip": 4,
+      "scipy": 3,
+      "zoneinfo": 2,
+      "threading": 2,
+      "random": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "contextvars": 1,
+      "secrets": 1,
+      "the": 1,
+      "signal": 1,
+      "importlib": 1,
+      "tempfile": 1,
+      "that": 1,
+      "itertools": 1,
+      "types": 1,
+      "sklearn": 1,
+      "statistics": 1,
+      "a": 1
+    },
+    "hits": [
+      {
+        "file": "backend/main.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "from backend.core.config import get_settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 37,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "configure_logging(log_level=settings.log_level, log_format=settings.log_format)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.environment != \"production\" else None,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "redoc_url=\"/redoc\" if settings.environment != \"production\" else None,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 52,
+        "token": "add_middleware",
+        "text": "application.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "allow_origins=[\"*\"] if settings.environment != \"production\" else settings.cors_origin_list,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 69,
+        "token": "request.state",
+        "text": "request.state.request_id = request_id"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 99,
+        "token": "include_router",
+        "text": "application.include_router(health.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 100,
+        "token": "include_router",
+        "text": "application.include_router(predictions.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 101,
+        "token": "include_router",
+        "text": "application.include_router(settlements.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 102,
+        "token": "include_router",
+        "text": "application.include_router(accumulators.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 103,
+        "token": "include_router",
+        "text": "application.include_router(performance.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 104,
+        "token": "include_router",
+        "text": "application.include_router(models.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 105,
+        "token": "include_router",
+        "text": "application.include_router(audit.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 106,
+        "token": "include_router",
+        "text": "application.include_router(dashboard.router)"
+      },
+      {
+        "file": "backend/api/routes/health.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from backend.core.config import get_settings"
+      },
+      {
+        "file": "backend/api/routes/health.py",
+        "line": 31,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/api/routes/health.py",
+        "line": 32,
+        "token": "settings",
+        "text": "notifier = TelegramNotifier.from_settings(settings)"
+      },
+      {
+        "file": "backend/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings, loaded from environment variables / .env."
+      },
+      {
+        "file": "backend/core/config.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/core/config.py",
+        "line": 55,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/core/db.py",
+        "line": 3,
+        "token": "settings",
+        "text": "throwaway Postgres) without touching application settings."
+      },
+      {
+        "file": "backend/core/db.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from backend.core.config import get_settings"
+      },
+      {
+        "file": "backend/core/db.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "return create_engine(url or get_settings().database_url, pool_pre_ping=True)"
+      },
+      {
+        "file": "backend/core/db.py",
+        "line": 25,
+        "token": "settings",
+        "text": "\"\"\"The process-wide engine, built from application settings on first use.\"\"\""
+      },
+      {
+        "file": "backend/core/security.py",
+        "line": 4,
+        "token": "settings",
+        "text": "``API_KEY`` is configured in settings.  If ``API_KEY`` is empty (default in"
+      },
+      {
+        "file": "backend/core/security.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "from backend.core.config import get_settings"
+      },
+      {
+        "file": "backend/core/security.py",
+        "line": 35,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/core/security.py",
+        "line": 36,
+        "token": "settings",
+        "text": "configured = settings.api_key.strip()"
+      },
+      {
+        "file": "backend/core/security.py",
+        "line": 40,
+        "token": "settings",
+        "text": "if settings.environment == \"production\":"
+      },
+      {
+        "file": "backend/core/security.py",
+        "line": 46,
+        "token": "settings",
+        "text": "if settings.environment == \"production\" and settings.secret_key.strip() in {"
+      },
+      {
+        "file": "backend/models/migrations/env.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from backend.core.config import get_settings  # noqa: E402"
+      },
+      {
+        "file": "backend/models/migrations/env.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "backend/services/api_football_client.py",
+        "line": 126,
+        "token": "settings",
+        "text": "def from_settings("
+      },
+      {
+        "file": "backend/services/api_football_client.py",
+        "line": 127,
+        "token": "settings",
+        "text": "cls, settings: Settings, *, transport: JsonTransport | None = None"
+      },
+      {
+        "file": "backend/services/api_football_client.py",
+        "line": 130,
+        "token": "settings",
+        "text": "api_key=settings.api_football_key,"
+      },
+      {
+        "file": "backend/services/api_football_client.py",
+        "line": 131,
+        "token": "settings",
+        "text": "base_url=settings.api_football_base_url,"
+      },
+      {
+        "file": "backend/services/api_football_client.py",
+        "line": 132,
+        "token": "settings",
+        "text": "timeout_seconds=settings.api_football_timeout_seconds,"
+      },
+      {
+        "file": "backend/services/notifier.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "notifier = TelegramNotifier.from_settings(get_settings())"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

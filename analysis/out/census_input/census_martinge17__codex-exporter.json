@@ -1,0 +1,290 @@
+{
+  "full_name": "martinge17/codex-exporter",
+  "commit_sha": "d21e382f8ea4060c32ba566e97949a7a42bf0c61",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 12,
+    "files_production": 5,
+    "files_test": 7,
+    "pct_production": 0.4167
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 14,
+    "py_loc": 1062,
+    "import_table": {
+      "app": 12,
+      "asyncio": 4,
+      "time": 4,
+      "pytest": 4,
+      "json": 3,
+      "logging": 3,
+      "dataclasses": 3,
+      "httpx": 3,
+      "base64": 2,
+      "typing": 2,
+      "collections": 2,
+      "fastapi": 2,
+      "contextlib": 2,
+      "os": 2,
+      "sys": 1,
+      "uvicorn": 1,
+      "math": 1,
+      "tempfile": 1,
+      "pathlib": 1,
+      "stat": 1
+    },
+    "hits": [
+      {
+        "file": "app/codex.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from .settings import Settings"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 52,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, token_store: TokenStore):"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 53,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 65,
+        "token": "settings",
+        "text": "access_token=self.settings.access_token,"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 66,
+        "token": "settings",
+        "text": "refresh_token=self.settings.refresh_token,"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 67,
+        "token": "settings",
+        "text": "id_token=self.settings.id_token,"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 68,
+        "token": "settings",
+        "text": "expires_at=parse_jwt_expiry(self.settings.access_token) or parse_jwt_expiry(self.settings.id_token),"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 81,
+        "token": "settings",
+        "text": "if self.token_state.valid_access_token(self.settings.token_refresh_margin_seconds):"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 108,
+        "token": "settings",
+        "text": "async with httpx.AsyncClient(timeout=self.settings.request_timeout_seconds, follow_redirects=False) as client:"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 109,
+        "token": "settings",
+        "text": "resp = await client.get(self.settings.usage_url, headers=headers)"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 110,
+        "token": "settings",
+        "text": "if resp.status_code == 404 and self.settings.usage_fallback_url:"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 111,
+        "token": "settings",
+        "text": "resp = await client.get(self.settings.usage_fallback_url, headers=headers)"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 125,
+        "token": "settings",
+        "text": "\"client_id\": self.settings.client_id,"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 126,
+        "token": "settings",
+        "text": "\"scope\": self.settings.scope,"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 128,
+        "token": "settings",
+        "text": "async with httpx.AsyncClient(timeout=self.settings.request_timeout_seconds, follow_redirects=False) as client:"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 129,
+        "token": "settings",
+        "text": "resp = await client.post(self.settings.token_url, data=form, headers={\"User-Agent\": CODEX_CLI_USER_AGENT})"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 171,
+        "token": "settings",
+        "text": "url = self.settings.device_usercode_url or f\"{self.settings.issuer_url}/api/accounts/deviceauth/usercode\""
+      },
+      {
+        "file": "app/codex.py",
+        "line": 173,
+        "token": "settings",
+        "text": "payload = {\"client_id\": self.settings.client_id}"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 174,
+        "token": "settings",
+        "text": "async with httpx.AsyncClient(timeout=self.settings.request_timeout_seconds, follow_redirects=False) as client:"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 179,
+        "token": "settings",
+        "text": "data.setdefault(\"verification_url\", f\"{self.settings.issuer_url}/codex/device\")"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 184,
+        "token": "settings",
+        "text": "url = self.settings.device_token_url or f\"{self.settings.issuer_url}/api/accounts/deviceauth/token\""
+      },
+      {
+        "file": "app/codex.py",
+        "line": 186,
+        "token": "settings",
+        "text": "async with httpx.AsyncClient(timeout=self.settings.request_timeout_seconds, follow_redirects=False) as client:"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 201,
+        "token": "settings",
+        "text": "redirect_uri = f\"{self.settings.issuer_url}/deviceauth/callback\""
+      },
+      {
+        "file": "app/codex.py",
+        "line": 206,
+        "token": "settings",
+        "text": "\"client_id\": self.settings.client_id,"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 209,
+        "token": "settings",
+        "text": "async with httpx.AsyncClient(timeout=self.settings.request_timeout_seconds, follow_redirects=False) as client:"
+      },
+      {
+        "file": "app/codex.py",
+        "line": 211,
+        "token": "settings",
+        "text": "self.settings.token_url,"
+      },
+      {
+        "file": "app/exporter.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from .settings import Settings"
+      },
+      {
+        "file": "app/exporter.py",
+        "line": 17,
+        "token": "settings",
+        "text": "def __init__(self, client: CodexClient, settings: Settings):"
+      },
+      {
+        "file": "app/exporter.py",
+        "line": 19,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "app/exporter.py",
+        "line": 31,
+        "token": "settings",
+        "text": "cache_fresh = usage is not None and now - self.cached_at < self.settings.cache_ttl_seconds"
+      },
+      {
+        "file": "app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from .settings import load_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "level=getattr(logging, settings.log_level.upper(), logging.INFO), format=\"%(asctime)s %(levelname)s %(name)s %(message)s\""
+      },
+      {
+        "file": "app/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "\"issuer_url\": settings.issuer_url,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "\"device_usercode_url\": settings.device_usercode_url or f\"{settings.issuer_url}/api/accounts/deviceauth/usercode\","
+      },
+      {
+        "file": "app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "\"device_token_url\": settings.device_token_url or f\"{settings.issuer_url}/api/accounts/deviceauth/token\","
+      },
+      {
+        "file": "app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "\"token_url\": settings.token_url,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "\"usage_url\": settings.usage_url,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "client = CodexClient(settings, TokenStore(settings.token_state_path))"
+      },
+      {
+        "file": "app/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "exporter_state = ExporterState(client, settings)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

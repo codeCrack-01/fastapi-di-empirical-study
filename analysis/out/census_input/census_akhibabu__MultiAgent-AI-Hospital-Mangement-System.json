@@ -1,0 +1,341 @@
+{
+  "full_name": "akhibabu/MultiAgent-AI-Hospital-Mangement-System",
+  "commit_sha": "b6e12b65ef64bb00faeafe1a86ef6abfea55026c",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 41,
+    "security_total": 0,
+    "annotated_depends_total": 79,
+    "yield_dep_total": 0
+  },
+  "depends_total": 41,
+  "coverage": {
+    "files_total": 224,
+    "files_production": 222,
+    "files_test": 2,
+    "pct_production": 0.9911
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 224,
+    "py_loc": 38212,
+    "import_table": {
+      "app": 635,
+      "typing": 170,
+      "__future__": 137,
+      "uuid": 108,
+      "fastapi": 63,
+      "datetime": 52,
+      "pydantic": 49,
+      "httpx": 23,
+      "dataclasses": 19,
+      "time": 17,
+      "pathlib": 13,
+      "rate_limit": 13,
+      "json": 12,
+      "re": 11,
+      "enum": 10,
+      "sys": 10,
+      "abc": 8,
+      "threading": 8,
+      "adapters": 8,
+      "os": 7,
+      "io": 6,
+      "math": 6,
+      "backend_bridge": 6,
+      "PIL": 5,
+      "functools": 4,
+      "medical_report_catalog": 4,
+      "pytesseract": 3,
+      "fitz": 3,
+      "collections": 3,
+      "starlette": 3,
+      "decimal": 3,
+      "argparse": 3,
+      "case_loader": 3,
+      "contextlib": 2,
+      "itertools": 2,
+      "dotenv": 2,
+      "yaml": 2,
+      "hashlib": 2,
+      "jwt": 2,
+      "logging": 2,
+      "supabase": 2,
+      "ground_truth_loader": 2,
+      "write_medical_report_reports": 2,
+      "concurrent": 2,
+      "paddleocr": 1,
+      "tempfile": 1,
+      "pdf2image": 1,
+      "pdfplumber": 1,
+      "adding": 1,
+      "types": 1,
+      "pydantic_core": 1,
+      "status": 1,
+      "pydantic_settings": 1,
+      "copy": 1,
+      "aggregate_metrics": 1,
+      "base_validator": 1,
+      "validator_registry": 1,
+      "random": 1,
+      "diagnosis_catalog": 1,
+      "intake_catalog": 1,
+      "research_catalog": 1,
+      "prescription_catalog": 1,
+      "results": 1,
+      "write_intake_reports": 1,
+      "write_diagnosis_reports": 1,
+      "write_research_reports": 1,
+      "write_prescription_reports": 1,
+      "shutil": 1,
+      "run_evaluation": 1,
+      "codeset_validator": 1,
+      "terminology": 1
+    },
+    "hits": [
+      {
+        "file": "hospital-ai/backend/app/main.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "hospital-ai/backend/app/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "hospital-ai/backend/app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "setup_logging(settings.log_level)"
+      },
+      {
+        "file": "hospital-ai/backend/app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "settings.app_name,"
+      },
+      {
+        "file": "hospital-ai/backend/app/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "settings.app_version,"
+      },
+      {
+        "file": "hospital-ai/backend/app/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "settings.app_env,"
+      },
+      {
+        "file": "hospital-ai/backend/app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "logger.info(\"Shutting down %s\", settings.app_name)"
+      },
+      {
+        "file": "hospital-ai/backend/app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "hospital-ai/backend/app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "hospital-ai/backend/app/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "debug=settings.app_debug,"
+      },
+      {
+        "file": "hospital-ai/backend/app/main.py",
+        "line": 45,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "hospital-ai/backend/app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins_list,"
+      },
+      {
+        "file": "hospital-ai/backend/app/main.py",
+        "line": 52,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SupabaseJWTMiddleware)"
+      },
+      {
+        "file": "hospital-ai/backend/app/main.py",
+        "line": 53,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestLoggingMiddleware)"
+      },
+      {
+        "file": "hospital-ai/backend/app/main.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "hospital-ai/backend/app/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "\"message\": f\"Welcome to {settings.app_name}\","
+      },
+      {
+        "file": "hospital-ai/backend/app/main.py",
+        "line": 63,
+        "token": "settings",
+        "text": "\"version\": settings.app_version,"
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/intake/agent.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/intake/agent.py",
+        "line": 40,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/intake/agent.py",
+        "line": 41,
+        "token": "settings",
+        "text": "settings.require_supabase()"
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/intake/agent.py",
+        "line": 43,
+        "token": "settings",
+        "text": "\"apikey\": settings.supabase_service_role_key,"
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/intake/agent.py",
+        "line": 44,
+        "token": "settings",
+        "text": "\"Authorization\": f\"Bearer {settings.supabase_service_role_key}\","
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/intake/agent.py",
+        "line": 52,
+        "token": "get_settings",
+        "text": "return get_settings().supabase_url.rstrip(\"/\")"
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/intake/agent.py",
+        "line": 127,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/intake/agent.py",
+        "line": 129,
+        "token": "settings",
+        "text": "f\"{settings.supabase_url.rstrip('/')}/storage/v1/object/{BUCKET}/{storage_path}\""
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/intake/agent.py",
+        "line": 135,
+        "token": "settings",
+        "text": "\"apikey\": settings.supabase_service_role_key,"
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/intake/agent.py",
+        "line": 136,
+        "token": "settings",
+        "text": "\"Authorization\": f\"Bearer {settings.supabase_service_role_key}\","
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/ocr/factory.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/ocr/factory.py",
+        "line": 46,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/ocr/factory.py",
+        "line": 47,
+        "token": "settings",
+        "text": "key = (name or settings.ocr_provider or \"stub\").strip().lower()"
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/ocr/factory.py",
+        "line": 56,
+        "token": "settings",
+        "text": "return GoogleVisionOCRAdapter(settings.google_vision_api_key)"
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/ocr/factory.py",
+        "line": 58,
+        "token": "settings",
+        "text": "return AzureOCRAdapter(settings.azure_ocr_endpoint, settings.azure_ocr_key)"
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/orchestrator/cache_manager.py",
+        "line": 235,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/orchestrator/cache_manager.py",
+        "line": 237,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/orchestrator/cache_manager.py",
+        "line": 239,
+        "token": "settings",
+        "text": "ttl_seconds=getattr(settings, \"ai_cache_ttl_seconds\", 300)"
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/orchestrator/orchestrator.py",
+        "line": 61,
+        "token": "get_provider",
+        "text": "get_provider_orchestrator,"
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/orchestrator/orchestrator.py",
+        "line": 143,
+        "token": "get_provider",
+        "text": "self._providers = provider_orchestrator or get_provider_orchestrator()"
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/orchestrator/orchestrator.py",
+        "line": 165,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/orchestrator/orchestrator.py",
+        "line": 167,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "hospital-ai/backend/app/ai/orchestrator/orchestrator.py",
+        "line": 179,
+        "token": "settings",
+        "text": "timeout=getattr(settings, \"ai_queue_wait_timeout_seconds\", 60.0),"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

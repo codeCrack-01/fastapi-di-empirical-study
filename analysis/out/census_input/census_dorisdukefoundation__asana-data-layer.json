@@ -1,0 +1,286 @@
+{
+  "full_name": "dorisdukefoundation/asana-data-layer",
+  "commit_sha": "a8a782c5816fac06ccf384791930c47d2148aa7f",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 7,
+    "files_production": 7,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 7,
+    "py_loc": 2035,
+    "import_table": {
+      "urllib": 13,
+      "json": 5,
+      "os": 5,
+      "pathlib": 5,
+      "csv": 4,
+      "time": 4,
+      "fastapi": 3,
+      "live_sync_service": 2,
+      "socket": 2,
+      "typing": 2,
+      "sys": 2,
+      "datetime": 1,
+      "hashlib": 1,
+      "hmac": 1,
+      "threading": 1,
+      "dataclasses": 1
+    },
+    "hits": [
+      {
+        "file": "export_asana_workspace_full.py",
+        "line": 88,
+        "token": "settings",
+        "text": "\"custom_field_settings.gid\","
+      },
+      {
+        "file": "export_asana_workspace_full.py",
+        "line": 89,
+        "token": "settings",
+        "text": "\"custom_field_settings.custom_field.gid\","
+      },
+      {
+        "file": "export_asana_workspace_full.py",
+        "line": 90,
+        "token": "settings",
+        "text": "\"custom_field_settings.custom_field.name\","
+      },
+      {
+        "file": "export_asana_workspace_full.py",
+        "line": 213,
+        "token": "settings",
+        "text": "custom_field_settings = project.get(\"custom_field_settings\") or []"
+      },
+      {
+        "file": "export_asana_workspace_full.py",
+        "line": 249,
+        "token": "settings",
+        "text": "cfs.get(\"gid\", \"\") for cfs in custom_field_settings if cfs.get(\"gid\")"
+      },
+      {
+        "file": "export_asana_workspace_full.py",
+        "line": 253,
+        "token": "settings",
+        "text": "for cfs in custom_field_settings"
+      },
+      {
+        "file": "export_asana_workspace_full.py",
+        "line": 258,
+        "token": "settings",
+        "text": "for cfs in custom_field_settings"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 95,
+        "token": "settings",
+        "text": "\"custom_field_settings.gid\","
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 96,
+        "token": "settings",
+        "text": "\"custom_field_settings.custom_field.gid\","
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 97,
+        "token": "settings",
+        "text": "\"custom_field_settings.custom_field.name\","
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 492,
+        "token": "settings",
+        "text": "settings = Settings.from_env()"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 493,
+        "token": "settings",
+        "text": "asana = AsanaClient(settings.asana_access_token, settings.workspace_gid)"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 494,
+        "token": "settings",
+        "text": "airtable = AirtableClient(settings.airtable_token, settings.airtable_base_id)"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 497,
+        "token": "settings",
+        "text": "settings = Settings("
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 521,
+        "token": "settings",
+        "text": "settings.webhook_secret_store,"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 523,
+        "token": "settings",
+        "text": "table_name=settings.webhook_secrets_table,"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 529,
+        "token": "settings",
+        "text": "if settings.admin_api_key and x_admin_key != settings.admin_api_key:"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 581,
+        "token": "settings",
+        "text": "if not settings.enable_tasks:"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 583,
+        "token": "settings",
+        "text": "if airtable.get_field_map(settings.tasks_table):"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 585,
+        "token": "settings",
+        "text": "if not settings.auto_create_tasks_table:"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 589,
+        "token": "settings",
+        "text": "settings.tasks_table,"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 685,
+        "token": "settings",
+        "text": "deleted = delete_from_airtable(settings.goals_table, \"goal_gid\", goal_gid)"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 696,
+        "token": "settings",
+        "text": "\"workspace_gid\": settings.workspace_gid,"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 733,
+        "token": "settings",
+        "text": "filtered = filter_for_existing_fields(settings.goals_table, row)"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 734,
+        "token": "settings",
+        "text": "airtable.upsert_records(settings.goals_table, \"goal_gid\", [filtered])"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 744,
+        "token": "settings",
+        "text": "deleted = delete_from_airtable(settings.projects_table, \"project_gid\", project_gid)"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 754,
+        "token": "settings",
+        "text": "custom_field_settings = project.get(\"custom_field_settings\") or []"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 756,
+        "token": "settings",
+        "text": "\"workspace_gid\": settings.workspace_gid,"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 789,
+        "token": "settings",
+        "text": "cfs.get(\"gid\", \"\") for cfs in custom_field_settings if cfs.get(\"gid\")"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 793,
+        "token": "settings",
+        "text": "for cfs in custom_field_settings"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 798,
+        "token": "settings",
+        "text": "for cfs in custom_field_settings"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 805,
+        "token": "settings",
+        "text": "filtered = filter_for_existing_fields(settings.projects_table, row)"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 806,
+        "token": "settings",
+        "text": "airtable.upsert_records(settings.projects_table, \"project_gid\", [filtered])"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 816,
+        "token": "settings",
+        "text": "deleted = delete_from_airtable(settings.teams_table, \"team_gid\", team_gid)"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 833,
+        "token": "settings",
+        "text": "filtered = filter_for_existing_fields(settings.teams_table, row)"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 834,
+        "token": "settings",
+        "text": "airtable.upsert_records(settings.teams_table, \"team_gid\", [filtered])"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 841,
+        "token": "settings",
+        "text": "if not settings.enable_tasks:"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 848,
+        "token": "settings",
+        "text": "deleted = delete_from_airtable(settings.tasks_table, \"task_gid\", task_gid)"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 862,
+        "token": "settings",
+        "text": "\"workspace_gid\": workspace.get(\"gid\") or settings.workspace_gid,"
+      },
+      {
+        "file": "live_sync_service.py",
+        "line": 896,
+        "token": "settings",
+        "text": "filtered = filter_for_existing_fields(settings.tasks_table, row)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

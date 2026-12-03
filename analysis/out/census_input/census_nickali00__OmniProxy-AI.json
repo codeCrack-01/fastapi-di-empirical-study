@@ -1,0 +1,316 @@
+{
+  "full_name": "nickali00/OmniProxy-AI",
+  "commit_sha": "6582c031409dd0a3de31284de57cc0fddefc549e",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 23,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 23,
+  "coverage": {
+    "files_total": 37,
+    "files_production": 28,
+    "files_test": 9,
+    "pct_production": 0.7568
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 37,
+    "py_loc": 12911,
+    "import_table": {
+      "app": 59,
+      "homeassistant": 29,
+      "__future__": 18,
+      "fastapi": 15,
+      "typing": 12,
+      "json": 10,
+      "collections": 8,
+      "re": 7,
+      "dataclasses": 6,
+      "httpx": 6,
+      "asyncio": 5,
+      "pathlib": 5,
+      "hashlib": 5,
+      "logging": 4,
+      "urllib": 4,
+      "pytest": 4,
+      "starlette": 3,
+      "time": 3,
+      "uuid": 3,
+      "datetime": 3,
+      "functools": 2,
+      "pydantic": 2,
+      "secrets": 2,
+      "contextlib": 2,
+      "os": 2,
+      "cryptography": 2,
+      "math": 2,
+      "http": 2,
+      "sqlite3": 2,
+      "argparse": 1,
+      "pydantic_settings": 1,
+      "aiosqlite": 1,
+      "difflib": 1,
+      "tiktoken": 1,
+      "base64": 1,
+      "hmac": 1,
+      "aiohttp": 1,
+      "voluptuous": 1,
+      "unicodedata": 1,
+      "subprocess": 1,
+      "threading": 1,
+      "importlib": 1,
+      "struct": 1,
+      "sys": 1,
+      "types": 1,
+      "zoneinfo": 1
+    },
+    "hits": [
+      {
+        "file": "app/auth.py",
+        "line": 53,
+        "token": "request.state",
+        "text": "request.state.api_key_id = api_key.id"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 54,
+        "token": "request.state",
+        "text": "request.state.api_key_name = api_key.name"
+      },
+      {
+        "file": "app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 70,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/config.py",
+        "line": 74,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/database.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 318,
+        "token": "settings",
+        "text": "connection = await aiosqlite.connect(str(settings.database_path))"
+      },
+      {
+        "file": "app/database.py",
+        "line": 329,
+        "token": "settings",
+        "text": "database_path = Path(settings.database_path)"
+      },
+      {
+        "file": "app/database.py",
+        "line": 405,
+        "token": "get_provider",
+        "text": "async def get_provider_connection("
+      },
+      {
+        "file": "app/database.py",
+        "line": 466,
+        "token": "get_provider",
+        "text": "record = await get_provider_connection(provider)"
+      },
+      {
+        "file": "app/database.py",
+        "line": 539,
+        "token": "settings",
+        "text": "raw_key = settings.bootstrap_api_key.strip()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 91,
+        "token": "settings",
+        "text": "level=getattr(logging, settings.log_level.upper(), logging.INFO),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 126,
+        "token": "settings",
+        "text": "read=settings.ollama_request_timeout_seconds,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 132,
+        "token": "settings",
+        "text": "settings.ollama_base_url.rstrip(\"/\"),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 137,
+        "token": "app.state",
+        "text": "app.state.ollama_http_clients = ["
+      },
+      {
+        "file": "app/main.py",
+        "line": 140,
+        "token": "settings",
+        "text": "broker_timeout = httpx.Timeout(settings.provider_broker_timeout_seconds)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 141,
+        "token": "app.state",
+        "text": "app.state.codex_broker_http = httpx.AsyncClient("
+      },
+      {
+        "file": "app/main.py",
+        "line": 142,
+        "token": "settings",
+        "text": "base_url=settings.codex_broker_url.rstrip(\"/\"),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 145,
+        "token": "app.state",
+        "text": "app.state.gemini_broker_http = httpx.AsyncClient("
+      },
+      {
+        "file": "app/main.py",
+        "line": 146,
+        "token": "settings",
+        "text": "base_url=settings.gemini_broker_url.rstrip(\"/\"),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 149,
+        "token": "app.state",
+        "text": "app.state.claude_broker_http = httpx.AsyncClient("
+      },
+      {
+        "file": "app/main.py",
+        "line": 150,
+        "token": "settings",
+        "text": "base_url=settings.claude_broker_url.rstrip(\"/\"),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 153,
+        "token": "app.state",
+        "text": "app.state.maintenance_http = httpx.AsyncClient("
+      },
+      {
+        "file": "app/main.py",
+        "line": 154,
+        "token": "settings",
+        "text": "base_url=settings.maintenance_runner_url.rstrip(\"/\"),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 157,
+        "token": "app.state",
+        "text": "app.state.build_activities = {}"
+      },
+      {
+        "file": "app/main.py",
+        "line": 162,
+        "token": "app.state",
+        "text": "*[client.aclose() for client in app.state.ollama_http_clients],"
+      },
+      {
+        "file": "app/main.py",
+        "line": 163,
+        "token": "app.state",
+        "text": "app.state.codex_broker_http.aclose(),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 164,
+        "token": "app.state",
+        "text": "app.state.gemini_broker_http.aclose(),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 165,
+        "token": "app.state",
+        "text": "app.state.claude_broker_http.aclose(),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 166,
+        "token": "app.state",
+        "text": "app.state.maintenance_http.aclose(),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 171,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 172,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 180,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 184,
+        "token": "settings",
+        "text": "for host in settings.dashboard_allowed_hosts.split(\",\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 192,
+        "token": "add_middleware",
+        "text": "app.add_middleware(ApiKeyAuthMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 198,
+        "token": "settings",
+        "text": "not settings.build_enabled"
+      },
+      {
+        "file": "app/main.py",
+        "line": 323,
+        "token": "settings",
+        "text": "\"build_enabled\": settings.build_enabled,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 333,
+        "token": "app.state",
+        "text": "_broker_available(request.app.state.codex_broker_http),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 334,
+        "token": "app.state",
+        "text": "_broker_available(request.app.state.gemini_broker_http),"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

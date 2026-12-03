@@ -1,0 +1,324 @@
+{
+  "full_name": "vins13pattar/banking-support-chatbot",
+  "commit_sha": "3c73a508f62754c1267c7a397c9eb97a0ba9bd77",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 10,
+    "security_total": 0,
+    "annotated_depends_total": 10,
+    "yield_dep_total": 1
+  },
+  "depends_total": 10,
+  "coverage": {
+    "files_total": 103,
+    "files_production": 93,
+    "files_test": 10,
+    "pct_production": 0.9029
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 103,
+    "py_loc": 10879,
+    "import_table": {
+      "src": 183,
+      "__future__": 32,
+      "langchain_core": 29,
+      "typing": 28,
+      "pydantic": 25,
+      "datetime": 24,
+      "sqlmodel": 19,
+      "collections": 15,
+      "json": 15,
+      "langgraph": 15,
+      "uuid": 13,
+      "sqlalchemy": 11,
+      "pathlib": 11,
+      "fastapi": 9,
+      "pytest": 9,
+      "database": 6,
+      "alembic": 5,
+      "time": 5,
+      "argparse": 5,
+      "asyncio": 5,
+      "httpx": 5,
+      "langchain": 5,
+      "os": 4,
+      "logging": 4,
+      "jwt": 4,
+      "dataclasses": 4,
+      "decimal": 4,
+      "enum": 4,
+      "hashlib": 4,
+      "types": 3,
+      "tempfile": 3,
+      "operator": 3,
+      "typing_extensions": 3,
+      "hmac": 3,
+      "sys": 2,
+      "statistics": 2,
+      "cryptography": 2,
+      "re": 2,
+      "starlette": 2,
+      "base64": 2,
+      "secrets": 2,
+      "functools": 2,
+      "langchain_openai": 2,
+      "importlib": 1,
+      "yaml": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "urllib": 1,
+      "copy": 1,
+      "inspect": 1,
+      "langgraph_sdk": 1,
+      "sqlite3": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "backend/src/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "\"\"\"Central application settings."
+      },
+      {
+        "file": "backend/src/config.py",
+        "line": 125,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from src.config import settings"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "security_errors = settings.production_security_errors()"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 30,
+        "token": "app.state",
+        "text": "app.state.graph_client = httpx.AsyncClient("
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "base_url=settings.langgraph_api_url.rstrip(\"/\"),"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "timeout=httpx.Timeout(settings.bff_upstream_timeout_seconds),"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 37,
+        "token": "app.state",
+        "text": "await app.state.graph_client.aclose()"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 49,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(agent_proxy_router, prefix=\"/api/v1/agent\")"
+      },
+      {
+        "file": "backend/src/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "uvicorn.run(\"src.main:app\", host=settings.api_host, port=settings.api_port, reload=True)"
+      },
+      {
+        "file": "backend/src/api/agent_proxy.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from src.config import settings"
+      },
+      {
+        "file": "backend/src/api/agent_proxy.py",
+        "line": 67,
+        "token": "settings",
+        "text": "accepted_values=settings.workforce_step_up_values,"
+      },
+      {
+        "file": "backend/src/api/agent_proxy.py",
+        "line": 68,
+        "token": "settings",
+        "text": "max_age_seconds=settings.workforce_step_up_max_age_seconds,"
+      },
+      {
+        "file": "backend/src/api/agent_proxy.py",
+        "line": 69,
+        "token": "settings",
+        "text": "clock_skew_seconds=settings.oidc_clock_skew_seconds,"
+      },
+      {
+        "file": "backend/src/api/agent_proxy.py",
+        "line": 83,
+        "token": "settings",
+        "text": "if int(declared) > settings.bff_max_request_body_bytes:"
+      },
+      {
+        "file": "backend/src/api/agent_proxy.py",
+        "line": 94,
+        "token": "settings",
+        "text": "if len(body) > settings.bff_max_request_body_bytes:"
+      },
+      {
+        "file": "backend/src/api/agent_proxy.py",
+        "line": 136,
+        "token": "app.state",
+        "text": "client: httpx.AsyncClient = request.app.state.graph_client"
+      },
+      {
+        "file": "backend/src/database/__init__.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from src.config import settings"
+      },
+      {
+        "file": "backend/src/database/__init__.py",
+        "line": 10,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "backend/src/graphs/flagship_graph.py",
+        "line": 15,
+        "token": "get_config",
+        "text": "from langgraph.config import get_config"
+      },
+      {
+        "file": "backend/src/graphs/flagship_graph.py",
+        "line": 21,
+        "token": "settings",
+        "text": "from src.config import settings"
+      },
+      {
+        "file": "backend/src/graphs/flagship_graph.py",
+        "line": 150,
+        "token": "settings",
+        "text": "else settings.flagship_approval_signing_secret.get_secret_value()"
+      },
+      {
+        "file": "backend/src/graphs/flagship_graph.py",
+        "line": 1022,
+        "token": "get_config",
+        "text": "result = await node(state, get_config()) if accepts_config else await node(state)"
+      },
+      {
+        "file": "backend/src/graphs/flagship_graph.py",
+        "line": 1078,
+        "token": "settings",
+        "text": "if settings.app_environment.lower() == \"production\":"
+      },
+      {
+        "file": "backend/src/graphs/flagship_graph.py",
+        "line": 1083,
+        "token": "settings",
+        "text": "ledger_path = Path(settings.flagship_operation_ledger_path)"
+      },
+      {
+        "file": "backend/src/security/dependencies.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from src.config import settings"
+      },
+      {
+        "file": "backend/src/security/dependencies.py",
+        "line": 22,
+        "token": "settings",
+        "text": "jwks_url=settings.oidc_jwks_url,"
+      },
+      {
+        "file": "backend/src/security/dependencies.py",
+        "line": 23,
+        "token": "settings",
+        "text": "issuer=settings.oidc_issuer,"
+      },
+      {
+        "file": "backend/src/security/dependencies.py",
+        "line": 24,
+        "token": "settings",
+        "text": "audience=settings.oidc_audience,"
+      },
+      {
+        "file": "backend/src/security/dependencies.py",
+        "line": 25,
+        "token": "settings",
+        "text": "algorithms=settings.oidc_allowed_algorithms,"
+      },
+      {
+        "file": "backend/src/security/dependencies.py",
+        "line": 26,
+        "token": "settings",
+        "text": "roles_claim=settings.oidc_roles_claim,"
+      },
+      {
+        "file": "backend/src/security/dependencies.py",
+        "line": 27,
+        "token": "settings",
+        "text": "tenant_claim=settings.oidc_tenant_claim,"
+      },
+      {
+        "file": "backend/src/security/dependencies.py",
+        "line": 28,
+        "token": "settings",
+        "text": "customer_id_claim=settings.oidc_customer_id_claim,"
+      },
+      {
+        "file": "backend/src/security/dependencies.py",
+        "line": 29,
+        "token": "settings",
+        "text": "assurance_claim=settings.oidc_assurance_claim,"
+      },
+      {
+        "file": "backend/src/security/dependencies.py",
+        "line": 30,
+        "token": "settings",
+        "text": "session_id_claim=settings.oidc_session_id_claim,"
+      },
+      {
+        "file": "backend/src/security/dependencies.py",
+        "line": 31,
+        "token": "settings",
+        "text": "authentication_time_claim=settings.oidc_authentication_time_claim,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

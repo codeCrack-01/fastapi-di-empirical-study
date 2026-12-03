@@ -1,0 +1,264 @@
+{
+  "full_name": "loryanstrant/AgentQualityReporter",
+  "commit_sha": "f7b61a04a09d39ed19c1cc57b5bfbf5173c3bf20",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 29,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 29,
+  "coverage": {
+    "files_total": 45,
+    "files_production": 39,
+    "files_test": 6,
+    "pct_production": 0.8667
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 45,
+    "py_loc": 6049,
+    "import_table": {
+      "shared": 51,
+      "__future__": 35,
+      "sqlalchemy": 29,
+      "engine": 12,
+      "fastapi": 10,
+      "typing": 10,
+      "logging": 9,
+      "alembic": 9,
+      "api": 9,
+      "collections": 7,
+      "worker": 6,
+      "datetime": 5,
+      "json": 5,
+      "asyncio": 5,
+      "os": 5,
+      "hashlib": 5,
+      "httpx": 4,
+      "pathlib": 4,
+      "pytest": 4,
+      "pydantic": 3,
+      "yaml": 3,
+      "re": 3,
+      "base64": 2,
+      "dataclasses": 2,
+      "msal": 2,
+      "functools": 2,
+      "apscheduler": 2,
+      "jwt": 1,
+      "binascii": 1,
+      "time": 1,
+      "contextlib": 1,
+      "openai": 1,
+      "html": 1,
+      "math": 1,
+      "xml": 1,
+      "getpass": 1,
+      "sys": 1,
+      "pydantic_settings": 1,
+      "cryptography": 1,
+      "bcrypt": 1,
+      "pytest_asyncio": 1,
+      "statistics": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from shared.config import settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 20,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 30,
+        "token": "settings",
+        "text": "url=settings.database_url,"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from shared.config import settings"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 34,
+        "token": "settings",
+        "text": "minutes=settings.access_token_expire_minutes"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 37,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.secret_key, algorithm=_ALGORITHM)"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 60,
+        "token": "settings",
+        "text": "creds.credentials, settings.secret_key, algorithms=[_ALGORITHM]"
+      },
+      {
+        "file": "api/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from shared.config import settings"
+      },
+      {
+        "file": "api/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "logging.basicConfig(level=settings.log_level)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "if not (settings.admin_username and settings.admin_password):"
+      },
+      {
+        "file": "api/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "username=settings.admin_username,"
+      },
+      {
+        "file": "api/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "password_hash=hash_password(settings.admin_password),"
+      },
+      {
+        "file": "api/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "logger.info(\"Seeded initial admin user '%s'.\", settings.admin_username)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 105,
+        "token": "settings",
+        "text": "\"environment\": settings.app_env,"
+      },
+      {
+        "file": "api/main.py",
+        "line": 114,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 115,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 116,
+        "token": "include_router",
+        "text": "app.include_router(reports.router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 123,
+        "token": "settings",
+        "text": "dist = settings.frontend_dist"
+      },
+      {
+        "file": "api/routers/admin.py",
+        "line": 61,
+        "token": "get_config",
+        "text": "async def get_config(session: AsyncSession = Depends(get_session)) -> AppConfigOut:"
+      },
+      {
+        "file": "engine/llm_judge.py",
+        "line": 120,
+        "token": "settings",
+        "text": "settings) when present, otherwise from the AZURE_OPENAI_* environment vars."
+      },
+      {
+        "file": "shared/config.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "shared/config.py",
+        "line": 52,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "shared/config.py",
+        "line": 56,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "shared/crypto.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from shared.config import settings"
+      },
+      {
+        "file": "shared/crypto.py",
+        "line": 36,
+        "token": "settings",
+        "text": "if not settings.fernet_key:"
+      },
+      {
+        "file": "shared/crypto.py",
+        "line": 42,
+        "token": "settings",
+        "text": "return Fernet(coerce_fernet_key(settings.fernet_key))"
+      },
+      {
+        "file": "shared/db.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from shared.config import settings"
+      },
+      {
+        "file": "shared/db.py",
+        "line": 22,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "shared/models.py",
+        "line": 31,
+        "token": "settings",
+        "text": "\"\"\"Single-row global settings. Secrets stored Fernet-encrypted."
+      },
+      {
+        "file": "worker/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from shared.config import settings"
+      },
+      {
+        "file": "worker/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "logging.basicConfig(level=settings.log_level)"
+      },
+      {
+        "file": "worker/main.py",
+        "line": 90,
+        "token": "settings",
+        "text": "logger.info(\"Worker started (env=%s).\", settings.app_env)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 32
+}

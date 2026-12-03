@@ -1,0 +1,318 @@
+{
+  "full_name": "IanShaw027/openmail",
+  "commit_sha": "96566a710d5440d1ec5d1729e96b2b42754c735c",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 27,
+    "security_total": 0,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 1
+  },
+  "depends_total": 27,
+  "coverage": {
+    "files_total": 91,
+    "files_production": 46,
+    "files_test": 45,
+    "pct_production": 0.5055
+  },
+  "stars_gh": 14,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 91,
+    "py_loc": 26021,
+    "import_table": {
+      "app": 341,
+      "__future__": 85,
+      "sqlalchemy": 39,
+      "fastapi": 31,
+      "datetime": 28,
+      "typing": 25,
+      "pytest": 24,
+      "unittest": 24,
+      "base64": 22,
+      "os": 18,
+      "json": 18,
+      "hashlib": 17,
+      "types": 15,
+      "time": 14,
+      "re": 12,
+      "hmac": 11,
+      "email": 11,
+      "importlib": 10,
+      "logging": 9,
+      "pydantic": 7,
+      "threading": 7,
+      "dataclasses": 7,
+      "pathlib": 6,
+      "urllib": 6,
+      "httpx": 6,
+      "collections": 4,
+      "uuid": 4,
+      "html": 4,
+      "ssl": 4,
+      "fcntl": 4,
+      "contextlib": 3,
+      "starlette": 3,
+      "imaplib": 3,
+      "socket": 3,
+      "functools": 2,
+      "secrets": 2,
+      "ipaddress": 2,
+      "pydantic_settings": 1,
+      "cryptography": 1,
+      "enum": 1,
+      "curl_cffi": 1,
+      "smtplib": 1,
+      "a": 1,
+      "concurrent": 1,
+      "socksio": 1,
+      "tempfile": 1,
+      "stat": 1,
+      "sqlite3": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from environment variables.\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 39,
+        "token": "settings",
+        "text": "# No cookie/session settings live here any more: the app authenticates with"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 261,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 79,
+        "token": "settings",
+        "text": "def _all_decrypt_keys(settings: Settings) -> list[tuple[str, AESGCM]]:"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 83,
+        "token": "settings",
+        "text": "primary = (settings.openmail_master_key or \"\").strip()"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 85,
+        "token": "settings",
+        "text": "getattr(settings, \"openmail_master_key_fallbacks\", None)"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 103,
+        "token": "settings",
+        "text": "def get_aesgcm(settings: Settings | None = None) -> AESGCM:"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 105,
+        "token": "get_settings",
+        "text": "s = settings or get_settings()"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 109,
+        "token": "settings",
+        "text": "def encrypt_bytes(plaintext: bytes, *, settings: Settings | None = None) -> bytes:"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 113,
+        "token": "settings",
+        "text": "aesgcm = get_aesgcm(settings)"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 119,
+        "token": "settings",
+        "text": "def decrypt_bytes(blob: bytes, *, settings: Settings | None = None) -> bytes:"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 123,
+        "token": "get_settings",
+        "text": "s = settings or get_settings()"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 135,
+        "token": "settings",
+        "text": "def encrypt_str(plaintext: str, *, settings: Settings | None = None) -> str:"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 137,
+        "token": "settings",
+        "text": "raw = encrypt_bytes(plaintext.encode(\"utf-8\"), settings=settings)"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 141,
+        "token": "settings",
+        "text": "def decrypt_str(token: str, *, settings: Settings | None = None) -> str:"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 146,
+        "token": "settings",
+        "text": "return decrypt_bytes(blob, settings=settings).decode(\"utf-8\")"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 149,
+        "token": "settings",
+        "text": "def decrypt_str_or_plain(token: str | None, *, settings: Settings | None = None) -> str | None:"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 154,
+        "token": "settings",
+        "text": "return decrypt_str(token, settings=settings)"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 159,
+        "token": "settings",
+        "text": "def is_encrypted_str(token: str | None, *, settings: Settings | None = None) -> bool:"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 164,
+        "token": "settings",
+        "text": "decrypt_str(token, settings=settings)"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 170,
+        "token": "settings",
+        "text": "def encrypt_json(value: Any, *, settings: Settings | None = None) -> str:"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 175,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 179,
+        "token": "settings",
+        "text": "def decrypt_json(token: str, *, settings: Settings | None = None) -> Any:"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 182,
+        "token": "settings",
+        "text": "return json.loads(decrypt_str(token, settings=settings))"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 185,
+        "token": "settings",
+        "text": "def reencrypt_token(token: str | None, *, settings: Settings | None = None) -> str | None:"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 195,
+        "token": "settings",
+        "text": "plain = decrypt_str(token, settings=settings)"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 198,
+        "token": "settings",
+        "text": "return encrypt_str(plain, settings=settings)"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 201,
+        "token": "settings",
+        "text": "def master_key_configured(settings: Settings | None = None) -> bool:"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 202,
+        "token": "get_settings",
+        "text": "s = settings or get_settings()"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 213,
+        "token": "settings",
+        "text": "\"\"\"Drop cached AESGCM instances (tests / after settings reload).\"\"\""
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 22,
+        "token": "settings",
+        "text": "url = settings.database_url"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 398,
+        "token": "settings",
+        "text": "# Runtime overrides for settings that no longer exist. `admin_password` is the"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 400,
+        "token": "settings",
+        "text": "# reading the row, which left a credential sitting in app_settings as plaintext"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 412,
+        "token": "settings",
+        "text": "def _purge_dead_settings_overrides(conn, tables: set[str]) -> None:  # type: ignore[no-untyped-def]"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 413,
+        "token": "settings",
+        "text": "if \"app_settings\" not in tables:"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 417,
+        "token": "settings",
+        "text": "text(\"DELETE FROM app_settings WHERE key IN :keys\").bindparams("
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

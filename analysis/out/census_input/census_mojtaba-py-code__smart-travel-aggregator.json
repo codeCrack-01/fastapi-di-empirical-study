@@ -1,0 +1,309 @@
+{
+  "full_name": "mojtaba-py-code/smart-travel-aggregator",
+  "commit_sha": "b75ad9d07a4a717e0e6213f8d78b89761d620d80",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 36,
+    "security_total": 0,
+    "annotated_depends_total": 54,
+    "yield_dep_total": 1
+  },
+  "depends_total": 36,
+  "coverage": {
+    "files_total": 77,
+    "files_production": 61,
+    "files_test": 16,
+    "pct_production": 0.7922
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 77,
+    "py_loc": 5163,
+    "import_table": {
+      "app": 182,
+      "__future__": 65,
+      "typing": 22,
+      "fastapi": 19,
+      "datetime": 19,
+      "sqlalchemy": 17,
+      "httpx": 13,
+      "uuid": 12,
+      "collections": 10,
+      "pytest": 10,
+      "asyncio": 9,
+      "pydantic": 9,
+      "time": 8,
+      "starlette": 7,
+      "dataclasses": 5,
+      "enum": 4,
+      "redis": 3,
+      "hashlib": 3,
+      "tests": 3,
+      "logging": 2,
+      "alembic": 2,
+      "json": 2,
+      "structlog": 2,
+      "argon2": 2,
+      "random": 2,
+      "pathlib": 2,
+      "pytest_asyncio": 2,
+      "contextlib": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "sys": 1,
+      "contextvars": 1,
+      "prometheus_client": 1,
+      "jwt": 1,
+      "statistics": 1,
+      "smtplib": 1,
+      "email": 1,
+      "base64": 1,
+      "celery": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 3,
+        "token": "settings",
+        "text": "Reads the database URL from application settings so migrations always target"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().sqlalchemy_url())"
+      },
+      {
+        "file": "app/container.py",
+        "line": 31,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, *, cache: Cache | None = None) -> None:"
+      },
+      {
+        "file": "app/container.py",
+        "line": 32,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "app/container.py",
+        "line": 33,
+        "token": "settings",
+        "text": "self.engine = create_engine(settings)"
+      },
+      {
+        "file": "app/container.py",
+        "line": 41,
+        "token": "settings",
+        "text": "limit=settings.rate_limit_per_minute"
+      },
+      {
+        "file": "app/container.py",
+        "line": 43,
+        "token": "settings",
+        "text": "elif settings.redis_url is not None:"
+      },
+      {
+        "file": "app/container.py",
+        "line": 44,
+        "token": "settings",
+        "text": "self._redis = Redis.from_url(str(settings.redis_url))"
+      },
+      {
+        "file": "app/container.py",
+        "line": 46,
+        "token": "settings",
+        "text": "self.rate_limiter = RedisRateLimiter(self._redis, limit=settings.rate_limit_per_minute)"
+      },
+      {
+        "file": "app/container.py",
+        "line": 49,
+        "token": "settings",
+        "text": "self.rate_limiter = InMemoryRateLimiter(limit=settings.rate_limit_per_minute)"
+      },
+      {
+        "file": "app/container.py",
+        "line": 52,
+        "token": "settings",
+        "text": "# Swap for SmtpNotifier in production (wired from settings)."
+      },
+      {
+        "file": "app/container.py",
+        "line": 55,
+        "token": "settings",
+        "text": "self._http = httpx.AsyncClient(timeout=settings.http_timeout_seconds)"
+      },
+      {
+        "file": "app/container.py",
+        "line": 59,
+        "token": "settings",
+        "text": "base_url=settings.weather_base_url,"
+      },
+      {
+        "file": "app/container.py",
+        "line": 60,
+        "token": "settings",
+        "text": "cache_ttl=settings.provider_cache_ttl,"
+      },
+      {
+        "file": "app/container.py",
+        "line": 64,
+        "token": "settings",
+        "text": "base_url=settings.currency_base_url,"
+      },
+      {
+        "file": "app/container.py",
+        "line": 65,
+        "token": "settings",
+        "text": "cache_ttl=settings.provider_cache_ttl,"
+      },
+      {
+        "file": "app/container.py",
+        "line": 87,
+        "token": "settings",
+        "text": "max_retries=self.settings.http_max_retries,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 18,
+        "token": "RequestContext",
+        "text": "from app.core.middleware import RequestContextMiddleware, SecurityHeadersMiddleware"
+      },
+      {
+        "file": "app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None, *, container: Container | None = None) -> FastAPI:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "settings = settings or (container.settings if container else get_settings())"
+      },
+      {
+        "file": "app/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "configure_logging(json_logs=settings.is_production, level=\"DEBUG\" if settings.debug else \"INFO\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 32,
+        "token": "Container(",
+        "text": "active = container or Container(settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 33,
+        "token": "app.state",
+        "text": "app.state.container = active"
+      },
+      {
+        "file": "app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "logger.info(\"app_started\", environment=settings.environment, version=__version__)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 43,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 51,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 52,
+        "token": "add_middleware",
+        "text": "app.add_middleware(PrometheusMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 53,
+        "token": "RequestContext",
+        "text": "app.add_middleware(RequestContextMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 54,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "app/prestart.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/prestart.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "engine = create_engine(get_settings())"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"FastAPI dependencies: settings, DB session, current user, rate limiting."
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 3,
+        "token": "app.state",
+        "text": "Everything is resolved from the :class:`Container` on ``app.state`` so tests"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 31,
+        "token": "get_container",
+        "text": "def get_container(request: Request) -> Container:"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 32,
+        "token": "app.state",
+        "text": "container: Container = request.app.state.container"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 36,
+        "token": "Depends(get_container",
+        "text": "def get_settings_dep(container: Annotated[Container, Depends(get_container)]) -> Settings:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,206 @@
+{
+  "full_name": "ashusnapx/furni-cost",
+  "commit_sha": "54b250c9e4454ecaec801f889822891d4ba27c61",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 31,
+    "files_production": 24,
+    "files_test": 7,
+    "pct_production": 0.7742
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 31,
+    "py_loc": 2011,
+    "import_table": {
+      "app": 46,
+      "__future__": 16,
+      "fastapi": 8,
+      "neo4j": 7,
+      "decimal": 6,
+      "functools": 3,
+      "dataclasses": 3,
+      "pytest": 2,
+      "pydantic_settings": 1,
+      "numpy": 1,
+      "typing": 1,
+      "langfuse": 1,
+      "pydantic": 1,
+      "logging": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "\"\"\"Application settings. Override via environment or backend/.env.\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 47,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 51,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "debug=settings.debug,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 18,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.api_v1_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 30,
+        "token": "settings",
+        "text": "return {\"app\": settings.app_name, \"docs\": \"/docs\"}"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "api_router.include_router(health.router)"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "api_router.include_router(catalog.router)"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "api_router.include_router(estimates.router)"
+      },
+      {
+        "file": "backend/app/obs/__init__.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/obs/__init__.py",
+        "line": 15,
+        "token": "settings",
+        "text": "if not settings.langfuse_enabled or not settings.langfuse_secret_key:"
+      },
+      {
+        "file": "backend/app/obs/__init__.py",
+        "line": 20,
+        "token": "settings",
+        "text": "public_key=settings.langfuse_public_key,"
+      },
+      {
+        "file": "backend/app/obs/__init__.py",
+        "line": 21,
+        "token": "settings",
+        "text": "secret_key=settings.langfuse_secret_key,"
+      },
+      {
+        "file": "backend/app/obs/__init__.py",
+        "line": 22,
+        "token": "settings",
+        "text": "host=settings.langfuse_host,"
+      },
+      {
+        "file": "backend/app/services/costing_service.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/services/costing_service.py",
+        "line": 27,
+        "token": "settings",
+        "text": "settings.neo4j_uri, auth=(settings.neo4j_user, settings.neo4j_password)"
+      },
+      {
+        "file": "backend/app/services/costing_service.py",
+        "line": 30,
+        "token": "settings",
+        "text": "kg = KGQueries(driver, settings.neo4j_database)"
+      },
+      {
+        "file": "backend/tests/test_kg_loader.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/tests/test_kg_loader.py",
+        "line": 30,
+        "token": "settings",
+        "text": "d = GraphDatabase.driver(settings.neo4j_uri, auth=(settings.neo4j_user, settings.neo4j_password))"
+      },
+      {
+        "file": "backend/tests/test_kg_loader.py",
+        "line": 41,
+        "token": "settings",
+        "text": "load_catalog(driver, settings.neo4j_database)"
+      },
+      {
+        "file": "backend/tests/test_kg_loader.py",
+        "line": 42,
+        "token": "settings",
+        "text": "return KGQueries(driver, settings.neo4j_database)"
+      },
+      {
+        "file": "backend/tests/test_kg_loader.py",
+        "line": 46,
+        "token": "settings",
+        "text": "counts = load_catalog(driver, settings.neo4j_database)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 27
+}

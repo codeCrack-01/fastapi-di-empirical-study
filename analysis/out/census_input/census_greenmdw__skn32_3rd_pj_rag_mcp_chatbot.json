@@ -1,0 +1,326 @@
+{
+  "full_name": "greenmdw/skn32_3rd_pj_rag_mcp_chatbot",
+  "commit_sha": "07158186c216f85241ca136b4fa03becd213ff85",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 1,
+    "yield_dep_total": 0
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 148,
+    "files_production": 124,
+    "files_test": 24,
+    "pct_production": 0.8378
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 148,
+    "py_loc": 13742,
+    "import_table": {
+      "app": 166,
+      "__future__": 95,
+      "mcp_servers": 60,
+      "typing": 47,
+      "pathlib": 36,
+      "etl": 33,
+      "ingestion": 31,
+      "fastapi": 20,
+      "pymysql": 20,
+      "pandas": 16,
+      "pytest": 15,
+      "asyncio": 14,
+      "sys": 13,
+      "tests": 12,
+      "logging": 10,
+      "json": 10,
+      "dataclasses": 9,
+      "os": 8,
+      "datetime": 7,
+      "time": 7,
+      "collections": 6,
+      "hashlib": 6,
+      "numpy": 5,
+      "pydantic": 5,
+      "copy": 4,
+      "uuid": 3,
+      "re": 3,
+      "openpyxl": 3,
+      "functools": 2,
+      "decimal": 2,
+      "urllib": 2,
+      "base64": 2,
+      "hmac": 2,
+      "openai": 2,
+      "dotenv": 2,
+      "faiss": 2,
+      "mcp": 2,
+      "argparse": 2,
+      "random": 2,
+      "unittest": 2,
+      "contextlib": 1,
+      "langgraph": 1,
+      "pydantic_settings": 1,
+      "dbutils": 1,
+      "contextvars": 1,
+      "sentence_transformers": 1,
+      "pypdf": 1,
+      "threading": 1,
+      "math": 1,
+      "statistics": 1,
+      "shutil": 1,
+      "tempfile": 1,
+      "string": 1,
+      "subprocess": 1,
+      "reportlab": 1,
+      "scripts": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 49,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 50,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "app_dependencies.auth_secret = settings.auth_secret_key"
+      },
+      {
+        "file": "app/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "app_dependencies.auth_expire_minutes = settings.auth_access_token_expire_minutes"
+      },
+      {
+        "file": "app/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "app_dependencies.auth_cookie_secure = settings.auth_cookie_secure"
+      },
+      {
+        "file": "app/main.py",
+        "line": 79,
+        "token": "request.state",
+        "text": "request.state.request_id = str(uuid.uuid4())"
+      },
+      {
+        "file": "app/main.py",
+        "line": 80,
+        "token": "request.state",
+        "text": "request.state.stage_timings = {}"
+      },
+      {
+        "file": "app/main.py",
+        "line": 81,
+        "token": "request.state",
+        "text": "request_id_token = set_request_id(request.state.request_id)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 87,
+        "token": "request.state",
+        "text": "request.state.stage_timings[\"app_total\"] = total_ms"
+      },
+      {
+        "file": "app/main.py",
+        "line": 88,
+        "token": "request.state",
+        "text": "response.headers[\"X-Request-ID\"] = request.state.request_id"
+      },
+      {
+        "file": "app/main.py",
+        "line": 89,
+        "token": "request.state",
+        "text": "response.headers[\"Server-Timing\"] = server_timing_header(request.state.stage_timings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 94,
+        "token": "request.state",
+        "text": "request.state.request_id,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 109,
+        "token": "include_router",
+        "text": "application.include_router(chat_router, prefix=\"/api\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 110,
+        "token": "include_router",
+        "text": "application.include_router(documents_router, prefix=\"/api\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 111,
+        "token": "include_router",
+        "text": "application.include_router(auth_router, prefix=\"/api\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 112,
+        "token": "include_router",
+        "text": "application.include_router(system_router, prefix=\"/api\")"
+      },
+      {
+        "file": "app/agent/llm.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/agent/llm.py",
+        "line": 173,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/agent/llm.py",
+        "line": 174,
+        "token": "settings",
+        "text": "_default_client = LLMClient(api_key=settings.openai_api_key, model=settings.openai_model)"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 17,
+        "token": "app.state",
+        "text": "if len(request.app.state.auth_secret) < 32 or request.app.state.auth_secret.startswith(\"replace-\"):"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 19,
+        "token": "app.state",
+        "text": "context = request.app.state.auth_service.authenticate(body.username, body.password)"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 22,
+        "token": "app.state",
+        "text": "token = issue_session(context, request.app.state.auth_secret, request.app.state.auth_expire_minutes)"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 23,
+        "token": "app.state",
+        "text": "session_id = read_session(token, request.app.state.auth_secret)[\"sid\"]"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 24,
+        "token": "app.state",
+        "text": "request.app.state.dependencies.session_store.issue(str(session_id))"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 25,
+        "token": "app.state",
+        "text": "response.set_cookie(SESSION_COOKIE_NAME, token, httponly=True, secure=request.app.state.auth_cookie_secure,"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 26,
+        "token": "app.state",
+        "text": "samesite=\"lax\", max_age=request.app.state.auth_expire_minutes * 60, path=\"/\")"
+      },
+      {
+        "file": "app/api/auth.py",
+        "line": 33,
+        "token": "app.state",
+        "text": "request.app.state.dependencies.session_store.revoke(str(user[\"session_id\"]))"
+      },
+      {
+        "file": "app/api/chat.py",
+        "line": 57,
+        "token": "request.state",
+        "text": "request_id = http_request.state.request_id"
+      },
+      {
+        "file": "app/api/chat.py",
+        "line": 58,
+        "token": "request.state",
+        "text": "timings = http_request.state.stage_timings"
+      },
+      {
+        "file": "app/api/chat.py",
+        "line": 67,
+        "token": "app.state",
+        "text": "state.update(http_request.app.state.cache_key_context)"
+      },
+      {
+        "file": "app/api/chat.py",
+        "line": 68,
+        "token": "app.state",
+        "text": "cache_repository = http_request.app.state.dependencies.cache"
+      },
+      {
+        "file": "app/api/chat.py",
+        "line": 94,
+        "token": "app.state",
+        "text": "result_state = await http_request.app.state.graph.ainvoke(state)"
+      },
+      {
+        "file": "app/api/chat.py",
+        "line": 127,
+        "token": "app.state",
+        "text": "if index_version and index_version != http_request.app.state.cache_key_context.get(\"document_index_version\"):"
+      },
+      {
+        "file": "app/api/chat.py",
+        "line": 128,
+        "token": "app.state",
+        "text": "http_request.app.state.cache_key_context[\"document_index_version\"] = index_version"
+      },
+      {
+        "file": "app/api/documents.py",
+        "line": 24,
+        "token": "app.state",
+        "text": "mcp = request.app.state.dependencies.mcp"
+      },
+      {
+        "file": "app/auth/dependencies.py",
+        "line": 20,
+        "token": "app.state",
+        "text": "secret = request.app.state.auth_secret"
+      },
+      {
+        "file": "app/auth/dependencies.py",
+        "line": 33,
+        "token": "app.state",
+        "text": "if not request.app.state.dependencies.session_store.is_active(session_id):"
+      },
+      {
+        "file": "app/auth/repository.py",
+        "line": 72,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/auth/repository.py",
+        "line": 73,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/auth/repository.py",
+        "line": 74,
+        "token": "settings",
+        "text": "self._repository = MySQLAccountRepository(settings.account_db_host, settings.account_db_port,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

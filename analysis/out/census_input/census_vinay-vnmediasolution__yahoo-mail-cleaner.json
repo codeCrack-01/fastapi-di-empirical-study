@@ -1,0 +1,308 @@
+{
+  "full_name": "vinay-vnmediasolution/yahoo-mail-cleaner",
+  "commit_sha": "d1e1383fe60778ef96216be72fe057aa5e525f6c",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 64,
+    "security_total": 0,
+    "annotated_depends_total": 128,
+    "yield_dep_total": 1
+  },
+  "depends_total": 64,
+  "coverage": {
+    "files_total": 106,
+    "files_production": 83,
+    "files_test": 23,
+    "pct_production": 0.783
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 106,
+    "py_loc": 13791,
+    "import_table": {
+      "ymc_api": 163,
+      "ymc_core": 89,
+      "__future__": 87,
+      "sqlalchemy": 54,
+      "typing": 27,
+      "datetime": 25,
+      "ymc_yahoo": 24,
+      "collections": 23,
+      "fastapi": 19,
+      "logging": 12,
+      "alembic": 12,
+      "json": 12,
+      "dataclasses": 12,
+      "secrets": 11,
+      "pathlib": 8,
+      "pydantic": 8,
+      "pytest": 7,
+      "re": 6,
+      "enum": 5,
+      "threading": 4,
+      "sys": 3,
+      "os": 3,
+      "starlette": 3,
+      "hashlib": 3,
+      "contextlib": 2,
+      "keyring": 2,
+      "ssl": 2,
+      "tracemalloc": 1,
+      "pydantic_settings": 1,
+      "stat": 1,
+      "urllib": 1,
+      "time": 1,
+      "base64": 1,
+      "csv": 1,
+      "io": 1,
+      "binascii": 1,
+      "email": 1,
+      "imaplib": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/alembic/env.py",
+        "line": 28,
+        "token": "get_settings",
+        "text": "from ymc_api.config import get_settings  # noqa: E402"
+      },
+      {
+        "file": "apps/api/alembic/env.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/alembic/env.py",
+        "line": 40,
+        "token": "settings",
+        "text": "if settings.database_path is not None:"
+      },
+      {
+        "file": "apps/api/alembic/env.py",
+        "line": 41,
+        "token": "settings",
+        "text": "settings.database_path.parent.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "apps/api/alembic/env.py",
+        "line": 42,
+        "token": "settings",
+        "text": "return settings.database_url"
+      },
+      {
+        "file": "apps/api/alembic/versions/0002_accounts_folders.py",
+        "line": 31,
+        "token": "settings",
+        "text": "sa.Column(\"settings_json\", sa.Text(), nullable=False),"
+      },
+      {
+        "file": "apps/api/tests/conftest.py",
+        "line": 16,
+        "token": "settings",
+        "text": "# Isolate settings before application imports."
+      },
+      {
+        "file": "apps/api/tests/conftest.py",
+        "line": 35,
+        "token": "settings",
+        "text": "def settings(db_path: Path, monkeypatch: pytest.MonkeyPatch) -> Generator[object, None, None]:"
+      },
+      {
+        "file": "apps/api/tests/conftest.py",
+        "line": 40,
+        "token": "get_settings",
+        "text": "from ymc_api.config import Settings, get_settings"
+      },
+      {
+        "file": "apps/api/tests/conftest.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      },
+      {
+        "file": "apps/api/tests/conftest.py",
+        "line": 49,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      },
+      {
+        "file": "apps/api/tests/conftest.py",
+        "line": 63,
+        "token": "settings",
+        "text": "def engine(settings: object) -> Engine:"
+      },
+      {
+        "file": "apps/api/tests/conftest.py",
+        "line": 69,
+        "token": "settings",
+        "text": "assert isinstance(settings, Settings)"
+      },
+      {
+        "file": "apps/api/tests/conftest.py",
+        "line": 70,
+        "token": "settings",
+        "text": "eng = init_engine(settings)"
+      },
+      {
+        "file": "apps/api/tests/conftest.py",
+        "line": 72,
+        "token": "settings",
+        "text": "cfg.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "apps/api/tests/conftest.py",
+        "line": 79,
+        "token": "settings",
+        "text": "settings: object, engine: Engine, fake_server: object"
+      },
+      {
+        "file": "apps/api/tests/conftest.py",
+        "line": 81,
+        "token": "get_settings",
+        "text": "from ymc_api.config import Settings, get_settings"
+      },
+      {
+        "file": "apps/api/tests/conftest.py",
+        "line": 86,
+        "token": "settings",
+        "text": "assert isinstance(settings, Settings)"
+      },
+      {
+        "file": "apps/api/tests/conftest.py",
+        "line": 88,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      },
+      {
+        "file": "apps/api/tests/conftest.py",
+        "line": 90,
+        "token": "settings",
+        "text": "app = create_app(settings)"
+      },
+      {
+        "file": "apps/api/tests/conftest.py",
+        "line": 92,
+        "token": "app.state",
+        "text": "app.state.transport_factory = lambda: FakeImapTransport(server=fake_server)"
+      },
+      {
+        "file": "apps/api/tests/conftest.py",
+        "line": 93,
+        "token": "app.state",
+        "text": "app.state.auto_process_jobs = False"
+      },
+      {
+        "file": "apps/api/tests/conftest.py",
+        "line": 95,
+        "token": "app.state",
+        "text": "token = app.state.local_api_token"
+      },
+      {
+        "file": "apps/api/tests/conftest.py",
+        "line": 112,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      },
+      {
+        "file": "apps/api/tests/test_actions.py",
+        "line": 19,
+        "token": "app.state",
+        "text": "client.app.state.auto_process_jobs = False"
+      },
+      {
+        "file": "apps/api/tests/test_actions.py",
+        "line": 46,
+        "token": "app.state",
+        "text": "settings = client.app.state.settings"
+      },
+      {
+        "file": "apps/api/tests/test_actions.py",
+        "line": 49,
+        "token": "settings",
+        "text": "credential_store=get_credential_store(settings),"
+      },
+      {
+        "file": "apps/api/tests/test_actions.py",
+        "line": 50,
+        "token": "app.state",
+        "text": "provider_factory=default_provider_factory(client.app.state.transport_factory),"
+      },
+      {
+        "file": "apps/api/tests/test_actions.py",
+        "line": 88,
+        "token": "app.state",
+        "text": "client.app.state.settings.mutations_enabled = True"
+      },
+      {
+        "file": "apps/api/tests/test_actions.py",
+        "line": 104,
+        "token": "app.state",
+        "text": "credential_store=get_credential_store(client.app.state.settings),"
+      },
+      {
+        "file": "apps/api/tests/test_actions.py",
+        "line": 105,
+        "token": "app.state",
+        "text": "provider_factory=default_provider_factory(client.app.state.transport_factory),"
+      },
+      {
+        "file": "apps/api/tests/test_actions.py",
+        "line": 122,
+        "token": "app.state",
+        "text": "client.app.state.settings.mutations_enabled = False"
+      },
+      {
+        "file": "apps/api/tests/test_actions.py",
+        "line": 142,
+        "token": "app.state",
+        "text": "client.app.state.settings.mutations_enabled = True"
+      },
+      {
+        "file": "apps/api/tests/test_actions.py",
+        "line": 157,
+        "token": "app.state",
+        "text": "credential_store=get_credential_store(client.app.state.settings),"
+      },
+      {
+        "file": "apps/api/tests/test_actions.py",
+        "line": 158,
+        "token": "app.state",
+        "text": "provider_factory=default_provider_factory(client.app.state.transport_factory),"
+      },
+      {
+        "file": "apps/api/tests/test_actions.py",
+        "line": 170,
+        "token": "app.state",
+        "text": "credential_store=get_credential_store(client.app.state.settings),"
+      },
+      {
+        "file": "apps/api/tests/test_actions.py",
+        "line": 171,
+        "token": "app.state",
+        "text": "provider_factory=default_provider_factory(client.app.state.transport_factory),"
+      },
+      {
+        "file": "apps/api/tests/test_actions.py",
+        "line": 180,
+        "token": "app.state",
+        "text": "client.app.state.settings.mutations_enabled = True"
+      },
+      {
+        "file": "apps/api/tests/test_actions.py",
+        "line": 197,
+        "token": "app.state",
+        "text": "credential_store=get_credential_store(client.app.state.settings),"
+      },
+      {
+        "file": "apps/api/tests/test_actions.py",
+        "line": 198,
+        "token": "app.state",
+        "text": "provider_factory=default_provider_factory(client.app.state.transport_factory),"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

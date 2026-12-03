@@ -1,0 +1,305 @@
+{
+  "full_name": "adilsonsg/sigarp",
+  "commit_sha": "46c5c5ff8e8bc68bef3fc602f5b68282bfabfa61",
+  "catalog_baseline": "C1; C2; C3; C4",
+  "aggregate": {
+    "depends_total": 33,
+    "security_total": 1,
+    "annotated_depends_total": 46,
+    "yield_dep_total": 1
+  },
+  "depends_total": 33,
+  "coverage": {
+    "files_total": 136,
+    "files_production": 110,
+    "files_test": 26,
+    "pct_production": 0.8088
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 136,
+    "py_loc": 10643,
+    "import_table": {
+      "app": 266,
+      "sqlalchemy": 85,
+      "datetime": 42,
+      "typing": 40,
+      "fastapi": 31,
+      "collections": 23,
+      "decimal": 17,
+      "pydantic": 15,
+      "asyncio": 13,
+      "alembic": 12,
+      "pytest": 12,
+      "logging": 11,
+      "json": 10,
+      "httpx": 8,
+      "argparse": 7,
+      "starlette": 4,
+      "dataclasses": 4,
+      "pathlib": 3,
+      "__future__": 3,
+      "unicodedata": 3,
+      "hashlib": 3,
+      "re": 3,
+      "email": 2,
+      "time": 2,
+      "enum": 2,
+      "io": 2,
+      "pypdf": 2,
+      "math": 1,
+      "random": 1,
+      "abc": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "uuid": 1,
+      "hmac": 1,
+      "zipfile": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 16,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "backend/app/application.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/application.py",
+        "line": 17,
+        "token": "RequestContext",
+        "text": "from app.middleware.request_context import RequestContextMiddleware"
+      },
+      {
+        "file": "backend/app/application.py",
+        "line": 26,
+        "token": "settings",
+        "text": "title=f\"{settings.app_name} API\","
+      },
+      {
+        "file": "backend/app/application.py",
+        "line": 27,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "backend/app/application.py",
+        "line": 32,
+        "token": "RequestContext",
+        "text": "application.add_middleware(RequestContextMiddleware)"
+      },
+      {
+        "file": "backend/app/application.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "application.include_router(system_router)"
+      },
+      {
+        "file": "backend/app/application.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "application.include_router(auth_router, deprecated=True)"
+      },
+      {
+        "file": "backend/app/application.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "application.include_router(organizations_router, deprecated=True)"
+      },
+      {
+        "file": "backend/app/application.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "application.include_router(pncp_router, deprecated=True)"
+      },
+      {
+        "file": "backend/app/application.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "application.include_router(opportunities_router, deprecated=True)"
+      },
+      {
+        "file": "backend/app/application.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "application.include_router(api_v1_router)"
+      },
+      {
+        "file": "backend/app/api/error_handlers.py",
+        "line": 19,
+        "token": "request.state",
+        "text": "return str(getattr(request.state, \"request_id\", \"unknown\"))"
+      },
+      {
+        "file": "backend/app/api/error_handlers.py",
+        "line": 146,
+        "token": "request.state",
+        "text": "\"request_id\": getattr(request.state, \"request_id\", None),"
+      },
+      {
+        "file": "backend/app/api/routes/system.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/routes/system.py",
+        "line": 11,
+        "token": "settings",
+        "text": "\"application\": settings.app_name,"
+      },
+      {
+        "file": "backend/app/api/routes/system.py",
+        "line": 12,
+        "token": "settings",
+        "text": "\"version\": settings.app_version,"
+      },
+      {
+        "file": "backend/app/api/routes/system.py",
+        "line": 13,
+        "token": "settings",
+        "text": "\"environment\": settings.app_env,"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 13,
+        "token": "include_router",
+        "text": "router.include_router("
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "router.include_router("
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "router.include_router(organizations_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "router.include_router("
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "router.include_router(opportunities_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "router.include_router(price_registries_router)"
+      },
+      {
+        "file": "backend/app/collectors/pncp/client.py",
+        "line": 22,
+        "token": "settings",
+        "text": "self.config = config or PNCPConfig.from_settings()"
+      },
+      {
+        "file": "backend/app/collectors/pncp/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import Settings, settings"
+      },
+      {
+        "file": "backend/app/collectors/pncp/config.py",
+        "line": 15,
+        "token": "settings",
+        "text": "def from_settings(cls, source: Settings = settings) -> \"PNCPConfig\":"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 48,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 52,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/core/logging.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/core/logging.py",
+        "line": 43,
+        "token": "settings",
+        "text": "root_logger.setLevel(settings.log_level.upper())"
+      },
+      {
+        "file": "backend/app/database/session.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/database/session.py",
+        "line": 7,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "backend/app/middleware/request_context.py",
+        "line": 12,
+        "token": "RequestContext",
+        "text": "class RequestContextMiddleware(BaseHTTPMiddleware):"
+      },
+      {
+        "file": "backend/app/middleware/request_context.py",
+        "line": 15,
+        "token": "request.state",
+        "text": "request.state.request_id = request_id"
+      },
+      {
+        "file": "backend/app/security/authentication.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/security/authentication.py",
+        "line": 26,
+        "token": "settings",
+        "text": "for configured in settings.auth_principals:"
+      },
+      {
+        "file": "backend/app/services/pncp_document_content_service.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

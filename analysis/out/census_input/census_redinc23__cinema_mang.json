@@ -1,0 +1,188 @@
+{
+  "full_name": "redinc23/cinema_mang",
+  "commit_sha": "140054879c503dd409ab2517a956521841123342",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 4,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 4,
+  "coverage": {
+    "files_total": 20,
+    "files_production": 19,
+    "files_test": 1,
+    "pct_production": 0.95
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 20,
+    "py_loc": 858,
+    "import_table": {
+      "cse_orchestrator": 47,
+      "__future__": 19,
+      "typing": 11,
+      "sqlalchemy": 11,
+      "logging": 5,
+      "temporalio": 5,
+      "fastapi": 4,
+      "dataclasses": 3,
+      "datetime": 3,
+      "json": 2,
+      "uvicorn": 1,
+      "re": 1,
+      "enum": 1,
+      "pydantic": 1,
+      "contextlib": 1,
+      "uuid": 1,
+      "boto3": 1,
+      "botocore": 1,
+      "pydantic_settings": 1,
+      "asyncio": 1
+    },
+    "hits": [
+      {
+        "file": "src/cse_orchestrator/api/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from cse_orchestrator.utils.settings import settings"
+      },
+      {
+        "file": "src/cse_orchestrator/api/main.py",
+        "line": 23,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/cse_orchestrator/api/main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(jobs_router, prefix=\"/v1\")"
+      },
+      {
+        "file": "src/cse_orchestrator/api/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "ensure_bucket_exists(settings.s3_bucket)"
+      },
+      {
+        "file": "src/cse_orchestrator/api/routers/jobs.py",
+        "line": 27,
+        "token": "settings",
+        "text": "from cse_orchestrator.utils.settings import settings"
+      },
+      {
+        "file": "src/cse_orchestrator/api/routers/jobs.py",
+        "line": 34,
+        "token": "settings",
+        "text": "return await Client.connect(settings.temporal_address)"
+      },
+      {
+        "file": "src/cse_orchestrator/api/routers/jobs.py",
+        "line": 99,
+        "token": "settings",
+        "text": "task_queue=settings.temporal_task_queue,"
+      },
+      {
+        "file": "src/cse_orchestrator/core/artifacts.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from cse_orchestrator.utils.settings import settings"
+      },
+      {
+        "file": "src/cse_orchestrator/core/artifacts.py",
+        "line": 17,
+        "token": "settings",
+        "text": "return S3Location(bucket=settings.s3_bucket, key=artifact_key(job_id, artifact))"
+      },
+      {
+        "file": "src/cse_orchestrator/utils/db.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from cse_orchestrator.utils.settings import settings"
+      },
+      {
+        "file": "src/cse_orchestrator/utils/db.py",
+        "line": 11,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, pool_pre_ping=True)"
+      },
+      {
+        "file": "src/cse_orchestrator/utils/s3.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from cse_orchestrator.utils.settings import settings"
+      },
+      {
+        "file": "src/cse_orchestrator/utils/s3.py",
+        "line": 22,
+        "token": "settings",
+        "text": "region_name=settings.s3_region,"
+      },
+      {
+        "file": "src/cse_orchestrator/utils/s3.py",
+        "line": 23,
+        "token": "settings",
+        "text": "endpoint_url=settings.s3_endpoint_url,"
+      },
+      {
+        "file": "src/cse_orchestrator/utils/s3.py",
+        "line": 24,
+        "token": "settings",
+        "text": "aws_access_key_id=\"test\" if settings.local_dev_assume_s3 else None,"
+      },
+      {
+        "file": "src/cse_orchestrator/utils/s3.py",
+        "line": 25,
+        "token": "settings",
+        "text": "aws_secret_access_key=\"test\" if settings.local_dev_assume_s3 else None,"
+      },
+      {
+        "file": "src/cse_orchestrator/utils/settings.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/cse_orchestrator/utils/settings.py",
+        "line": 20,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "src/cse_orchestrator/worker/run_worker.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from cse_orchestrator.utils.settings import settings"
+      },
+      {
+        "file": "src/cse_orchestrator/worker/run_worker.py",
+        "line": 24,
+        "token": "settings",
+        "text": "ensure_bucket_exists(settings.s3_bucket)"
+      },
+      {
+        "file": "src/cse_orchestrator/worker/run_worker.py",
+        "line": 28,
+        "token": "settings",
+        "text": "client = await Client.connect(settings.temporal_address)"
+      },
+      {
+        "file": "src/cse_orchestrator/worker/run_worker.py",
+        "line": 31,
+        "token": "settings",
+        "text": "task_queue=settings.temporal_task_queue,"
+      },
+      {
+        "file": "src/cse_orchestrator/worker/run_worker.py",
+        "line": 40,
+        "token": "settings",
+        "text": "log.info(\"Worker started task_queue=%s\", settings.temporal_task_queue)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 23
+}

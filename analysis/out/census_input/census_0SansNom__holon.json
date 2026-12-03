@@ -1,0 +1,339 @@
+{
+  "full_name": "0SansNom/holon",
+  "commit_sha": "77d0d648139f05efc69c9332cdc71a5b36a4863f",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 335,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 335,
+  "coverage": {
+    "files_total": 334,
+    "files_production": 169,
+    "files_test": 165,
+    "pct_production": 0.506
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 334,
+    "py_loc": 54504,
+    "import_table": {
+      "__future__": 308,
+      "holon_common": 211,
+      "urllib": 137,
+      "json": 113,
+      "typing": 113,
+      "pytest": 94,
+      "conftest": 84,
+      "time": 79,
+      "pathlib": 78,
+      "asyncpg": 75,
+      "sys": 65,
+      "asyncio": 62,
+      "os": 56,
+      "fastapi": 56,
+      "logging": 50,
+      "app": 47,
+      "uuid": 46,
+      "pydantic": 30,
+      "httpx": 28,
+      "datetime": 27,
+      "pyiceberg": 25,
+      "types": 23,
+      "re": 20,
+      "unittest": 12,
+      "pyarrow": 11,
+      "base64": 9,
+      "holon_sdk": 9,
+      "dataclasses": 8,
+      "opentelemetry": 8,
+      "starlette": 6,
+      "contextlib": 6,
+      "aiokafka": 5,
+      "hashlib": 5,
+      "secrets": 5,
+      "qdrant_client": 5,
+      "functools": 4,
+      "onelogin": 4,
+      "cryptography": 4,
+      "jwt": 3,
+      "prometheus_client": 3,
+      "socket": 3,
+      "importlib": 3,
+      "io": 3,
+      "http": 3,
+      "holon_osdk": 2,
+      "boto3": 2,
+      "collections": 2,
+      "duckdb": 2,
+      "csv": 2,
+      "ast": 2,
+      "argparse": 1,
+      "ipaddress": 1,
+      "new": 1,
+      "random": 1,
+      "inspect": 1,
+      "enum": 1,
+      "kubernetes": 1,
+      "decimal": 1,
+      "voyageai": 1,
+      "sentence_transformers": 1,
+      "anthropic": 1,
+      "botocore": 1,
+      "joblib": 1,
+      "what": 1,
+      "copy": 1,
+      "being": 1,
+      "pymongo": 1,
+      "xml": 1,
+      "subprocess": 1
+    },
+    "hits": [
+      {
+        "file": "libs/holon_common/observability.py",
+        "line": 93,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "libs/holon_common/observability.py",
+        "line": 110,
+        "token": "add_middleware",
+        "text": "app.add_middleware(_MetricsMiddleware, service_name=service_name)"
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 69,
+        "token": "app.state",
+        "text": "app.state.pool = await create_pool(DB_URL)"
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 70,
+        "token": "app.state",
+        "text": "async with app.state.pool.acquire() as conn:"
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 74,
+        "token": "app.state",
+        "text": "await run_migrations(app.state.pool, Path(__file__).parent / \"migrations\")"
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 77,
+        "token": "app.state",
+        "text": "install_durable_audit(app.state.pool)"
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 79,
+        "token": "app.state",
+        "text": "app.state.authz = PermissionClient(SPICEDB_URL, SPICEDB_PRESHARED_KEY, OPA_URL)"
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 81,
+        "token": "app.state",
+        "text": "app.state.producer = EventProducer(KAFKA_BOOTSTRAP)"
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 82,
+        "token": "app.state",
+        "text": "await app.state.producer.start()"
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 83,
+        "token": "app.state",
+        "text": "relay_task = asyncio.create_task(outbox.relay_forever(app.state.pool, app.state.producer, dlq_producer=app.state.producer))"
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 86,
+        "token": "app.state",
+        "text": "KAFKA_BOOTSTRAP, topics=[\"knowledge\"], group_id=\"automation-platform\", dlq_producer=app.state.producer"
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 90,
+        "token": "app.state",
+        "text": "app.state.pool,"
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 103,
+        "token": "app.state",
+        "text": "dlq_producer=app.state.producer,"
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 110,
+        "token": "app.state",
+        "text": "KAFKA_BOOTSTRAP, service_name=SERVICE_NAME, dlq_producer=app.state.producer"
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 112,
+        "token": "app.state",
+        "text": "status_task = asyncio.create_task(consume_identity_auth_events(status_consumer, authz=app.state.authz))"
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 124,
+        "token": "app.state",
+        "text": "await app.state.producer.stop()"
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 125,
+        "token": "app.state",
+        "text": "await app.state.authz.aclose()"
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 126,
+        "token": "app.state",
+        "text": "await app.state.pool.close()"
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 137,
+        "token": "app.state",
+        "text": "decision = await app.state.authz.authorize("
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 161,
+        "token": "app.state",
+        "text": "check_postgres(app.state.pool),"
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 164,
+        "token": "app.state",
+        "text": "check_kafka_producer(app.state.producer),"
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 182,
+        "token": "app.state",
+        "text": "app.state.pool,"
+      },
+      {
+        "file": "services/automation/app/main.py",
+        "line": 197,
+        "token": "app.state",
+        "text": "execution = await workflow.get_workflow_execution(app.state.pool, approval_id)"
+      },
+      {
+        "file": "services/connectivity/app/main.py",
+        "line": 97,
+        "token": "app.state",
+        "text": "app.state.pool = await create_pool(DB_URL)"
+      },
+      {
+        "file": "services/connectivity/app/main.py",
+        "line": 98,
+        "token": "app.state",
+        "text": "deps.pool = app.state.pool"
+      },
+      {
+        "file": "services/connectivity/app/main.py",
+        "line": 99,
+        "token": "app.state",
+        "text": "async with app.state.pool.acquire() as conn:"
+      },
+      {
+        "file": "services/connectivity/app/main.py",
+        "line": 110,
+        "token": "app.state",
+        "text": "await run_migrations(app.state.pool, Path(__file__).parent / \"migrations\")"
+      },
+      {
+        "file": "services/connectivity/app/main.py",
+        "line": 113,
+        "token": "app.state",
+        "text": "install_durable_audit(app.state.pool)"
+      },
+      {
+        "file": "services/connectivity/app/main.py",
+        "line": 115,
+        "token": "app.state",
+        "text": "app.state.authz = PermissionClient(SPICEDB_URL, SPICEDB_PRESHARED_KEY, OPA_URL)"
+      },
+      {
+        "file": "services/connectivity/app/main.py",
+        "line": 116,
+        "token": "app.state",
+        "text": "deps.authz = app.state.authz"
+      },
+      {
+        "file": "services/connectivity/app/main.py",
+        "line": 118,
+        "token": "app.state",
+        "text": "app.state.producer = EventProducer(KAFKA_BOOTSTRAP)"
+      },
+      {
+        "file": "services/connectivity/app/main.py",
+        "line": 119,
+        "token": "app.state",
+        "text": "await app.state.producer.start()"
+      },
+      {
+        "file": "services/connectivity/app/main.py",
+        "line": 120,
+        "token": "app.state",
+        "text": "relay_task = asyncio.create_task(outbox.relay_forever(app.state.pool, app.state.producer, dlq_producer=app.state.producer))"
+      },
+      {
+        "file": "services/connectivity/app/main.py",
+        "line": 123,
+        "token": "app.state",
+        "text": "for source in await kafka_stream_registry.list_all_active(app.state.pool):"
+      },
+      {
+        "file": "services/connectivity/app/main.py",
+        "line": 126,
+        "token": "app.state",
+        "text": "scheduler_task = asyncio.create_task(run_scheduler_forever(app.state.pool))"
+      },
+      {
+        "file": "services/connectivity/app/main.py",
+        "line": 129,
+        "token": "app.state",
+        "text": "KAFKA_BOOTSTRAP, service_name=SERVICE_NAME, dlq_producer=app.state.producer"
+      },
+      {
+        "file": "services/connectivity/app/main.py",
+        "line": 131,
+        "token": "app.state",
+        "text": "status_task = asyncio.create_task(consume_identity_auth_events(status_consumer, authz=app.state.authz))"
+      },
+      {
+        "file": "services/connectivity/app/main.py",
+        "line": 142,
+        "token": "app.state",
+        "text": "await app.state.producer.stop()"
+      },
+      {
+        "file": "services/connectivity/app/main.py",
+        "line": 143,
+        "token": "app.state",
+        "text": "await app.state.authz.aclose()"
+      },
+      {
+        "file": "services/connectivity/app/main.py",
+        "line": 144,
+        "token": "app.state",
+        "text": "await app.state.pool.close()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,340 @@
+{
+  "full_name": "bluesky/bluesky-httpserver",
+  "commit_sha": "a8093be87a8dddca6175b12c64b59581cf5a97fb",
+  "catalog_baseline": "C1; C2",
+  "aggregate": {
+    "depends_total": 60,
+    "security_total": 69,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 60,
+  "coverage": {
+    "files_total": 48,
+    "files_production": 30,
+    "files_test": 18,
+    "pct_production": 0.625
+  },
+  "stars_gh": 19,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 49,
+    "py_loc": 15269,
+    "import_table": {
+      "bluesky_httpserver": 39,
+      "sqlalchemy": 23,
+      "fastapi": 21,
+      "bluesky_queueserver": 16,
+      "time": 13,
+      "pytest": 13,
+      "os": 11,
+      "pprint": 11,
+      "datetime": 11,
+      "pydantic": 11,
+      "logging": 10,
+      "asyncio": 9,
+      "uuid": 9,
+      "typing": 9,
+      "copy": 7,
+      "collections": 6,
+      "secrets": 6,
+      "alembic": 6,
+      "hashlib": 5,
+      "jose": 5,
+      "httpx": 5,
+      "starlette": 5,
+      "json": 5,
+      "re": 4,
+      "packaging": 4,
+      "sys": 4,
+      "yaml": 4,
+      "respx": 4,
+      "threading": 4,
+      "functools": 3,
+      "bluesky_queueserver_api": 3,
+      "pydantic_settings": 3,
+      "ldap3": 3,
+      "pathlib": 3,
+      "jsonschema": 3,
+      "requests": 3,
+      "cryptography": 3,
+      "websockets": 3,
+      "importlib": 2,
+      "onelogin": 2,
+      "enum": 2,
+      "contextlib": 2,
+      "xprocess": 2,
+      "unittest": 2,
+      "socket": 2,
+      "sphinx_rtd_theme": 1,
+      "urllib": 1,
+      "warnings": 1,
+      "base64": 1,
+      "cachetools": 1,
+      "pamela": 1,
+      "the": 1,
+      "inspect": 1,
+      "queue": 1,
+      "dateutil": 1,
+      "msgpack": 1,
+      "numpy": 1,
+      "abc": 1,
+      "dataclasses": 1,
+      "argparse": 1,
+      "uvicorn": 1,
+      "builtins": 1,
+      "operator": 1,
+      "orjson": 1,
+      "random": 1,
+      "tempfile": 1,
+      "subprocess": 1,
+      "io": 1,
+      "pandas": 1,
+      "__future__": 1
+    },
+    "hits": [
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "from .settings import get_settings"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 110,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 115,
+        "token": "settings",
+        "text": "def build_app(authentication=None, api_access=None, resource_access=None, server_settings=None):"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 123,
+        "token": "settings",
+        "text": "server_settings: dict, optional"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 133,
+        "token": "settings",
+        "text": "server_settings = server_settings or {}"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 137,
+        "token": "app.state",
+        "text": "app.state.allow_origins = []"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 140,
+        "token": "include_router",
+        "text": "app.include_router(core_api.router)"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 145,
+        "token": "settings",
+        "text": "if \"custom_routers\" in server_settings[\"server_configuration\"]:"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 146,
+        "token": "settings",
+        "text": "router_names = server_settings[\"server_configuration\"][\"custom_routers\"]"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 171,
+        "token": "include_router",
+        "text": "authentication_router.include_router(base_authentication_router)"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 188,
+        "token": "app.state",
+        "text": "app.state.provider = provider"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 191,
+        "token": "include_router",
+        "text": "for custom_router in getattr(authenticator, \"include_routers\", []):"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 192,
+        "token": "include_router",
+        "text": "authentication_router.include_router(custom_router, prefix=f\"/provider/{provider}\")"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 195,
+        "token": "include_router",
+        "text": "app.include_router(authentication_router, prefix=\"/api/auth\")"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 200,
+        "token": "get_settings",
+        "text": "settings = app.dependency_overrides[get_settings]()"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 201,
+        "token": "settings",
+        "text": "single_user_api_key = settings.single_user_api_key"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 217,
+        "token": "app.state",
+        "text": "app.state.tasks = []"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 225,
+        "token": "app.state",
+        "text": "app.state.tasks.append(asyncio_task)"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 227,
+        "token": "settings",
+        "text": "if settings.database_uri is not None:"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 242,
+        "token": "settings",
+        "text": "if settings.database_uri.startswith(\"sqlite\"):"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 245,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_uri, connect_args=connect_args)"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 279,
+        "token": "app.state",
+        "text": "app.state.tasks.append(asyncio.create_task(purge_expired_sessions_and_api_keys()))"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 314,
+        "token": "settings",
+        "text": "zmq_control_addr = server_settings[\"qserver_zmq_configuration\"].get(\"control_address\", zmq_control_addr)"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 315,
+        "token": "settings",
+        "text": "zmq_info_addr = server_settings[\"qserver_zmq_configuration\"].get(\"info_address\", zmq_info_addr)"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 316,
+        "token": "settings",
+        "text": "zmq_encoding = server_settings[\"qserver_zmq_configuration\"].get(\"encoding\", zmq_encoding)"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 321,
+        "token": "settings",
+        "text": "zmq_public_key = server_settings[\"qserver_zmq_configuration\"].get(\"public_key\", zmq_public_key)"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 367,
+        "token": "settings",
+        "text": "if \"custom_modules\" in server_settings[\"server_configuration\"]:"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 368,
+        "token": "settings",
+        "text": "module_names = server_settings[\"server_configuration\"][\"custom_modules\"]"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 399,
+        "token": "app.state",
+        "text": "for task in getattr(app.state, \"tasks\", []):"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 432,
+        "token": "get_settings",
+        "text": "def override_get_settings():"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 433,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 434,
+        "token": "settings",
+        "text": "settings.authentication_provider_names = [_[\"provider\"] for _ in authentication_providers]"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 444,
+        "token": "settings",
+        "text": "setattr(settings, item, authentication[item])"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 446,
+        "token": "settings",
+        "text": "settings.single_user_api_key_generated = False"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 448,
+        "token": "settings",
+        "text": "if server_settings.get(item) is not None:"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 449,
+        "token": "settings",
+        "text": "setattr(settings, item, server_settings[item])"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 450,
+        "token": "settings",
+        "text": "database = server_settings.get(\"database\", {})"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 452,
+        "token": "settings",
+        "text": "settings.database_uri = database[\"uri\"]"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 454,
+        "token": "settings",
+        "text": "settings.database_pool_size = database[\"pool_size\"]"
+      },
+      {
+        "file": "src/bluesky_httpserver/app.py",
+        "line": 456,
+        "token": "settings",
+        "text": "settings.database_pool_pre_ping = database[\"pool_pre_ping\"]"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

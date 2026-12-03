@@ -1,0 +1,293 @@
+{
+  "full_name": "MettaSurendhar/agent-template-conversational-data-intermediate",
+  "commit_sha": "b6a23fb5ec82ee7417cefc0da59bd492f279bad1",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 32,
+    "files_production": 29,
+    "files_test": 3,
+    "pct_production": 0.9062
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 32,
+    "py_loc": 1319,
+    "import_table": {
+      "api": 35,
+      "fastapi": 10,
+      "sqlalchemy": 10,
+      "os": 3,
+      "openai": 2,
+      "jwt": 2,
+      "datetime": 2,
+      "pydantic": 2,
+      "app": 2,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "dotenv": 1,
+      "json": 1,
+      "re": 1,
+      "requests": 1,
+      "enum": 1,
+      "time": 1,
+      "random": 1,
+      "uuid": 1,
+      "hashlib": 1,
+      "tempfile": 1,
+      "unittest": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "src/app.py",
+        "line": 23,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/app.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "src/app.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(query.router)"
+      },
+      {
+        "file": "src/app.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(history.router)"
+      },
+      {
+        "file": "src/app.py",
+        "line": 47,
+        "token": "settings",
+        "text": "from api import settings"
+      },
+      {
+        "file": "src/app.py",
+        "line": 49,
+        "token": "settings",
+        "text": "uvicorn.run(\"app:app\", host=settings.app_host, port=settings.app_port, reload=True)"
+      },
+      {
+        "file": "src/api/__init__.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings, loaded from environment variables.\"\"\""
+      },
+      {
+        "file": "src/api/__init__.py",
+        "line": 48,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "src/api/__init__.py",
+        "line": 50,
+        "token": "settings",
+        "text": "__all__ = [\"settings\"]"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from api import settings"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 50,
+        "token": "settings",
+        "text": "if settings.llm_provider == \"groq\":"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 52,
+        "token": "settings",
+        "text": "elif settings.llm_provider == \"ollama\":"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 54,
+        "token": "settings",
+        "text": "elif settings.llm_provider == \"openai\":"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 57,
+        "token": "settings",
+        "text": "raise ValueError(f\"Unknown LLM_PROVIDER: {settings.llm_provider}\")"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 70,
+        "token": "settings",
+        "text": "if not settings.groq_api_key:"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 80,
+        "token": "settings",
+        "text": "client = OpenAI(api_key=settings.groq_api_key, base_url=settings.groq_base_url)"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 82,
+        "token": "settings",
+        "text": "model=settings.groq_model,"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 84,
+        "token": "settings",
+        "text": "temperature=settings.llm_temperature,"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 90,
+        "token": "settings",
+        "text": "if not settings.openai_api_key:"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 100,
+        "token": "settings",
+        "text": "client = OpenAI(api_key=settings.openai_api_key)"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 102,
+        "token": "settings",
+        "text": "model=settings.openai_model,"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 104,
+        "token": "settings",
+        "text": "temperature=settings.llm_temperature,"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 112,
+        "token": "settings",
+        "text": "f\"{settings.ollama_base_url}/api/chat\","
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 114,
+        "token": "settings",
+        "text": "\"model\": settings.ollama_model,"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 118,
+        "token": "settings",
+        "text": "\"options\": {\"temperature\": settings.llm_temperature},"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 128,
+        "token": "settings",
+        "text": "details=f\"Is Ollama running at {settings.ollama_base_url}? Start it with `ollama serve`, \""
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 129,
+        "token": "settings",
+        "text": "f\"and make sure you've pulled the model: `ollama pull {settings.ollama_model}`. ({e})\","
+      },
+      {
+        "file": "src/api/middleware/auth_middleware.py",
+        "line": 4,
+        "token": "request.state",
+        "text": "carry a valid bearer token; the decoded user_id is attached to `request.state.user_id`"
+      },
+      {
+        "file": "src/api/middleware/auth_middleware.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from api import settings"
+      },
+      {
+        "file": "src/api/middleware/auth_middleware.py",
+        "line": 18,
+        "token": "request.state",
+        "text": "\"\"\"Verify the bearer token and attach the user_id to request.state.\"\"\""
+      },
+      {
+        "file": "src/api/middleware/auth_middleware.py",
+        "line": 30,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.jwt_secret, algorithms=[settings.jwt_algorithm])"
+      },
+      {
+        "file": "src/api/middleware/auth_middleware.py",
+        "line": 31,
+        "token": "request.state",
+        "text": "request.state.user_id = payload[\"user_id\"]"
+      },
+      {
+        "file": "src/api/routers/auth.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from api import settings"
+      },
+      {
+        "file": "src/api/routers/auth.py",
+        "line": 17,
+        "token": "settings",
+        "text": "expiry = datetime.now(timezone.utc) + timedelta(minutes=settings.jwt_expiry_minutes)"
+      },
+      {
+        "file": "src/api/routers/auth.py",
+        "line": 18,
+        "token": "settings",
+        "text": "return jwt.encode({\"user_id\": user_id, \"exp\": expiry}, settings.jwt_secret, algorithm=settings.jwt_algorithm)"
+      },
+      {
+        "file": "src/api/routers/history.py",
+        "line": 13,
+        "token": "request.state",
+        "text": "user_id = request.state.user_id"
+      },
+      {
+        "file": "src/api/routers/query.py",
+        "line": 22,
+        "token": "request.state",
+        "text": "user_id = request.state.user_id"
+      },
+      {
+        "file": "src/api/utils/cache.py",
+        "line": 4,
+        "token": "settings",
+        "text": "question again within `settings.cache_ttl_seconds`, skip classification and querying"
+      },
+      {
+        "file": "src/api/utils/cache.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from api import settings"
+      },
+      {
+        "file": "src/api/utils/cache.py",
+        "line": 26,
+        "token": "settings",
+        "text": "if settings.cache_ttl_seconds <= 0:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

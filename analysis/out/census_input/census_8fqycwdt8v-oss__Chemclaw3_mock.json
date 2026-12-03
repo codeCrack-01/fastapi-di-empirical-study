@@ -1,0 +1,292 @@
+{
+  "full_name": "8fqycwdt8v-oss/Chemclaw3_mock",
+  "commit_sha": "b42572ffed64efc25d0d6c52e6882435863408a7",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 23,
+    "files_production": 17,
+    "files_test": 6,
+    "pct_production": 0.7391
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 23,
+    "py_loc": 2830,
+    "import_table": {
+      "app": 33,
+      "typing": 7,
+      "fastapi": 6,
+      "jwt": 5,
+      "datetime": 4,
+      "pathlib": 3,
+      "__future__": 3,
+      "pytest": 3,
+      "json": 2,
+      "cryptography": 2,
+      "time": 2,
+      "os": 1,
+      "contextlib": 1,
+      "csv": 1,
+      "base64": 1,
+      "pydantic": 1,
+      "dataclasses": 1,
+      "mcp": 1,
+      "socket": 1,
+      "threading": 1,
+      "httpx": 1,
+      "uvicorn": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Env-driven settings for the mock backend itself."
+      },
+      {
+        "file": "app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "Deliberately separate from Chemclaw3's own `CHEMCLAW_*` settings: this process is a stand-in"
+      },
+      {
+        "file": "app/config.py",
+        "line": 83,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "if settings.eln_seed_on_startup:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(eln_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(entra_router)"
+      },
+      {
+        "file": "app/eln/router.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/eln/router.py",
+        "line": 22,
+        "token": "settings",
+        "text": "return settings.eln_export_dir if source == \"json\" else settings.ord_export_dir"
+      },
+      {
+        "file": "app/eln/seed.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/eln/seed.py",
+        "line": 44,
+        "token": "settings",
+        "text": "_clear_dir(settings.eln_export_dir)"
+      },
+      {
+        "file": "app/eln/seed.py",
+        "line": 45,
+        "token": "settings",
+        "text": "_clear_dir(settings.ord_export_dir)"
+      },
+      {
+        "file": "app/eln/seed.py",
+        "line": 47,
+        "token": "settings",
+        "text": "settings.eln_export_dir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "app/eln/seed.py",
+        "line": 48,
+        "token": "settings",
+        "text": "settings.ord_export_dir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "app/eln/seed.py",
+        "line": 52,
+        "token": "settings",
+        "text": "_write_json(settings.eln_export_dir / f\"{record['id']}.json\", record)"
+      },
+      {
+        "file": "app/eln/seed.py",
+        "line": 56,
+        "token": "settings",
+        "text": "_write_json(settings.eln_export_dir / f\"{record['id']}.json\", record)"
+      },
+      {
+        "file": "app/eln/seed.py",
+        "line": 60,
+        "token": "settings",
+        "text": "_write_json(settings.ord_export_dir / f\"{record['reactionId']}.json\", record)"
+      },
+      {
+        "file": "app/eln/seed.py",
+        "line": 63,
+        "token": "settings",
+        "text": "max_per_dataset=settings.hte_max_records_per_dataset or None"
+      },
+      {
+        "file": "app/eln/seed.py",
+        "line": 67,
+        "token": "settings",
+        "text": "_write_json(settings.ord_export_dir / f\"{record['reactionId']}.json\", record)"
+      },
+      {
+        "file": "app/eln/seed.py",
+        "line": 111,
+        "token": "settings",
+        "text": "settings.eln_export_dir,"
+      },
+      {
+        "file": "app/eln/seed.py",
+        "line": 114,
+        "token": "settings",
+        "text": "seq = len(list(settings.eln_export_dir.glob(\"*.json\"))) + 1"
+      },
+      {
+        "file": "app/eln/seed.py",
+        "line": 118,
+        "token": "settings",
+        "text": "_write_json(settings.eln_export_dir / f\"{entry['id']}.json\", entry)"
+      },
+      {
+        "file": "app/eln/seed.py",
+        "line": 127,
+        "token": "settings",
+        "text": "settings.ord_export_dir,"
+      },
+      {
+        "file": "app/eln/seed.py",
+        "line": 132,
+        "token": "settings",
+        "text": "seq = len(list(settings.ord_export_dir.glob(\"*.json\"))) + 1"
+      },
+      {
+        "file": "app/eln/seed.py",
+        "line": 138,
+        "token": "settings",
+        "text": "_write_json(settings.ord_export_dir / f\"{entry['reactionId']}.json\", entry)"
+      },
+      {
+        "file": "app/entra/faults.py",
+        "line": 29,
+        "token": "settings",
+        "text": "Not the environment variable: `app/config.py` builds `settings` once at import and reads the"
+      },
+      {
+        "file": "app/entra/faults.py",
+        "line": 39,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/entra/faults.py",
+        "line": 67,
+        "token": "settings",
+        "text": "the value comes from settings frozen at import, and the only writer of it in a running process"
+      },
+      {
+        "file": "app/entra/faults.py",
+        "line": 70,
+        "token": "settings",
+        "text": "return _armed if settings.entra_fault_injection else \"none\""
+      },
+      {
+        "file": "app/entra/keys.py",
+        "line": 26,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/entra/keys.py",
+        "line": 40,
+        "token": "settings",
+        "text": "_PUBLISHED = _load_or_generate(settings.entra_private_key_pem)"
+      },
+      {
+        "file": "app/entra/router.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/entra/router.py",
+        "line": 33,
+        "token": "settings",
+        "text": "return settings.entra_issuer"
+      },
+      {
+        "file": "app/entra/router.py",
+        "line": 40,
+        "token": "settings",
+        "text": "Chemclaw3 does not read this — it derives the JWKS and issuer from its own settings — so this"
+      },
+      {
+        "file": "app/entra/router.py",
+        "line": 83,
+        "token": "settings",
+        "text": "if not settings.entra_enabled:"
+      },
+      {
+        "file": "app/entra/router.py",
+        "line": 88,
+        "token": "settings",
+        "text": "\"aud\": request.audience or settings.entra_audience,"
+      },
+      {
+        "file": "app/entra/router.py",
+        "line": 144,
+        "token": "settings",
+        "text": "if not settings.entra_fault_injection:"
+      },
+      {
+        "file": "app/mcp_tools/vendor_server.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/mcp_tools/vendor_server.py",
+        "line": 20,
+        "token": "settings",
+        "text": "server = FastMCP(\"mock-vendor\", host=settings.mcp_vendor_host, port=settings.mcp_vendor_port)"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

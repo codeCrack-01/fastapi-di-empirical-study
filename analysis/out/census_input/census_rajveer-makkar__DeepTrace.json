@@ -1,0 +1,289 @@
+{
+  "full_name": "rajveer-makkar/DeepTrace",
+  "commit_sha": "26ba24e54fa817ce5ac6b440ce0653d9204d01bc",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 10,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 10,
+  "coverage": {
+    "files_total": 31,
+    "files_production": 31,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 31,
+    "py_loc": 1654,
+    "import_table": {
+      "app": 48,
+      "sqlalchemy": 21,
+      "json": 8,
+      "asyncio": 5,
+      "fastapi": 4,
+      "alembic": 3,
+      "datetime": 3,
+      "logging": 2,
+      "typing": 2,
+      "pydantic": 2,
+      "dataclasses": 2,
+      "httpx": 2,
+      "abc": 2,
+      "pydantic_settings": 1,
+      "sse_starlette": 1,
+      "uuid": 1,
+      "enum": 1,
+      "openai": 1,
+      "anthropic": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.models.settings import UserSettings"
+      },
+      {
+        "file": "backend/alembic/versions/001_initial.py",
+        "line": 93,
+        "token": "settings",
+        "text": "\"user_settings\","
+      },
+      {
+        "file": "backend/alembic/versions/001_initial.py",
+        "line": 108,
+        "token": "settings",
+        "text": "op.drop_table(\"user_settings\")"
+      },
+      {
+        "file": "backend/alembic/versions/9784e0814924_add_report_column.py",
+        "line": 59,
+        "token": "settings",
+        "text": "op.alter_column('user_settings', 'config_json',"
+      },
+      {
+        "file": "backend/alembic/versions/9784e0814924_add_report_column.py",
+        "line": 63,
+        "token": "settings",
+        "text": "op.alter_column('user_settings', 'updated_at',"
+      },
+      {
+        "file": "backend/alembic/versions/9784e0814924_add_report_column.py",
+        "line": 72,
+        "token": "settings",
+        "text": "op.alter_column('user_settings', 'updated_at',"
+      },
+      {
+        "file": "backend/alembic/versions/9784e0814924_add_report_column.py",
+        "line": 76,
+        "token": "settings",
+        "text": "op.alter_column('user_settings', 'config_json',"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 16,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, echo=False)"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 18,
+        "token": "settings",
+        "text": "if \"sqlite\" in settings.database_url:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.api.settings import router as settings_router"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins.split(\",\"),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "app.include_router(research_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "app.include_router(settings_router)"
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.models.settings import UserSettings, SETTINGS_DEFAULTS"
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 9,
+        "token": "settings",
+        "text": "router = APIRouter(prefix=\"/api/settings\", tags=[\"settings\"])"
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "async def get_settings(db: AsyncSession = Depends(get_db)):"
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 27,
+        "token": "settings",
+        "text": "settings = result.scalar_one_or_none()"
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 28,
+        "token": "settings",
+        "text": "if not settings:"
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 29,
+        "token": "settings",
+        "text": "settings = UserSettings(id=\"default\")"
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 30,
+        "token": "settings",
+        "text": "db.add(settings)"
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 32,
+        "token": "settings",
+        "text": "await db.refresh(settings)"
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 34,
+        "token": "settings",
+        "text": "config = settings.config"
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 49,
+        "token": "settings",
+        "text": "async def update_settings(update: SettingsUpdate, db: AsyncSession = Depends(get_db)):"
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 51,
+        "token": "settings",
+        "text": "settings = result.scalar_one_or_none()"
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 52,
+        "token": "settings",
+        "text": "if not settings:"
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 53,
+        "token": "settings",
+        "text": "settings = UserSettings(id=\"default\")"
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 54,
+        "token": "settings",
+        "text": "db.add(settings)"
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 56,
+        "token": "settings",
+        "text": "current = settings.config"
+      },
+      {
+        "file": "backend/app/api/settings.py",
+        "line": 59,
+        "token": "settings",
+        "text": "settings.config = current"
+      },
+      {
+        "file": "backend/app/models/settings.py",
+        "line": 22,
+        "token": "settings",
+        "text": "__tablename__ = \"user_settings\""
+      },
+      {
+        "file": "backend/app/orchestration/orchestrator.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.models.settings import UserSettings"
+      },
+      {
+        "file": "backend/app/orchestration/orchestrator.py",
+        "line": 105,
+        "token": "settings",
+        "text": "settings = await db.get(UserSettings, \"default\")"
+      },
+      {
+        "file": "backend/app/orchestration/orchestrator.py",
+        "line": 106,
+        "token": "settings",
+        "text": "if not settings:"
+      },
+      {
+        "file": "backend/app/orchestration/orchestrator.py",
+        "line": 107,
+        "token": "settings",
+        "text": "settings = UserSettings(id=\"default\")"
+      },
+      {
+        "file": "backend/app/orchestration/orchestrator.py",
+        "line": 108,
+        "token": "settings",
+        "text": "db.add(settings)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

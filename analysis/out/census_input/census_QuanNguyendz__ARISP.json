@@ -1,0 +1,292 @@
+{
+  "full_name": "QuanNguyendz/ARISP",
+  "commit_sha": "f58b38da26297f1c6886065e7993d0e0f2daf757",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 28,
+    "files_production": 20,
+    "files_test": 8,
+    "pct_production": 0.7143
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 28,
+    "py_loc": 1981,
+    "import_table": {
+      "app": 46,
+      "__future__": 15,
+      "json": 7,
+      "fastapi": 5,
+      "langchain_openai": 3,
+      "uuid": 3,
+      "asyncio": 3,
+      "contextlib": 2,
+      "langchain_core": 2,
+      "pydantic": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "ssl": 1,
+      "asyncpg": 1,
+      "hashlib": 1,
+      "random": 1,
+      "re": 1,
+      "typing": 1,
+      "langgraph": 1,
+      "datetime": 1,
+      "dataclasses": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "rag-service/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Cấu hình service đọc từ biến môi trường (pydantic-settings)."
+      },
+      {
+        "file": "rag-service/app/config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "rag-service/app/config.py",
+        "line": 59,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "rag-service/app/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "rag-service/app/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(ingest.router)"
+      },
+      {
+        "file": "rag-service/app/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(retrieve.router)"
+      },
+      {
+        "file": "rag-service/app/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(interview.router)"
+      },
+      {
+        "file": "rag-service/app/main.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "rag-service/app/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "\"env\": settings.app_env,"
+      },
+      {
+        "file": "rag-service/app/main.py",
+        "line": 43,
+        "token": "settings",
+        "text": "\"mock_mode\": settings.use_mock,"
+      },
+      {
+        "file": "rag-service/app/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "\"embedding_model\": settings.embedding_model,"
+      },
+      {
+        "file": "rag-service/app/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "\"chat_model\": settings.chat_model,"
+      },
+      {
+        "file": "rag-service/app/api/interview.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "rag-service/app/api/interview.py",
+        "line": 41,
+        "token": "get_settings",
+        "text": "if get_settings().use_mock:"
+      },
+      {
+        "file": "rag-service/app/core/db.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "rag-service/app/core/db.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "rag-service/app/core/db.py",
+        "line": 26,
+        "token": "settings",
+        "text": "if settings.database_sslmode in (\"disable\", \"allow\", \"prefer\"):"
+      },
+      {
+        "file": "rag-service/app/core/db.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "rag-service/app/core/db.py",
+        "line": 49,
+        "token": "settings",
+        "text": "if settings.database_url:"
+      },
+      {
+        "file": "rag-service/app/core/db.py",
+        "line": 51,
+        "token": "settings",
+        "text": "_pool = await asyncpg.create_pool(dsn=settings.database_url, **common)"
+      },
+      {
+        "file": "rag-service/app/core/db.py",
+        "line": 56,
+        "token": "settings",
+        "text": "\"host\": settings.database_host,"
+      },
+      {
+        "file": "rag-service/app/core/db.py",
+        "line": 57,
+        "token": "settings",
+        "text": "\"port\": settings.database_port,"
+      },
+      {
+        "file": "rag-service/app/core/db.py",
+        "line": 58,
+        "token": "settings",
+        "text": "\"user\": settings.database_user,"
+      },
+      {
+        "file": "rag-service/app/core/db.py",
+        "line": 59,
+        "token": "settings",
+        "text": "\"database\": settings.database_name,"
+      },
+      {
+        "file": "rag-service/app/core/db.py",
+        "line": 61,
+        "token": "settings",
+        "text": "conn_kwargs[\"pass\" + \"word\"] = settings.database_password  # từ env DATABASE_PASSWORD"
+      },
+      {
+        "file": "rag-service/app/core/embeddings.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "rag-service/app/core/embeddings.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "rag-service/app/core/embeddings.py",
+        "line": 23,
+        "token": "settings",
+        "text": "model=settings.embedding_model,"
+      },
+      {
+        "file": "rag-service/app/core/embeddings.py",
+        "line": 24,
+        "token": "settings",
+        "text": "api_key=settings.openai_api_key,"
+      },
+      {
+        "file": "rag-service/app/core/embeddings.py",
+        "line": 31,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "rag-service/app/core/embeddings.py",
+        "line": 34,
+        "token": "settings",
+        "text": "return [rnd.random() for _ in range(settings.embedding_dim)]"
+      },
+      {
+        "file": "rag-service/app/core/embeddings.py",
+        "line": 38,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "rag-service/app/core/embeddings.py",
+        "line": 39,
+        "token": "settings",
+        "text": "if settings.use_mock:"
+      },
+      {
+        "file": "rag-service/app/core/embeddings.py",
+        "line": 45,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "rag-service/app/core/embeddings.py",
+        "line": 46,
+        "token": "settings",
+        "text": "if settings.use_mock:"
+      },
+      {
+        "file": "rag-service/app/core/llm.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "rag-service/app/core/llm.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "rag-service/app/core/llm.py",
+        "line": 24,
+        "token": "settings",
+        "text": "model=settings.chat_model,"
+      },
+      {
+        "file": "rag-service/app/core/llm.py",
+        "line": 25,
+        "token": "settings",
+        "text": "api_key=settings.openai_api_key,"
+      },
+      {
+        "file": "rag-service/app/core/llm.py",
+        "line": 38,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

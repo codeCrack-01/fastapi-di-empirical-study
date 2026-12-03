@@ -1,0 +1,292 @@
+{
+  "full_name": "julienpillaud/python-web-frameworks",
+  "commit_sha": "4c1f684884e0012931ef52ba05fd5f817427f23b",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 9,
+    "security_total": 0,
+    "annotated_depends_total": 18,
+    "yield_dep_total": 2
+  },
+  "depends_total": 9,
+  "coverage": {
+    "files_total": 87,
+    "files_production": 65,
+    "files_test": 22,
+    "pct_production": 0.7471
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 87,
+    "py_loc": 1732,
+    "import_table": {
+      "app": 116,
+      "tests": 19,
+      "typing": 17,
+      "django": 16,
+      "sqlalchemy": 16,
+      "fastapi": 10,
+      "pydantic": 10,
+      "pytest": 10,
+      "uuid": 9,
+      "starlette": 8,
+      "flask": 8,
+      "collections": 7,
+      "fast_depends": 6,
+      "functools": 4,
+      "logging": 4,
+      "json": 3,
+      "contextlib": 2,
+      "werkzeug": 2,
+      "enum": 1,
+      "pydantic_settings": 1,
+      "random": 1,
+      "string": 1
+    },
+    "hits": [
+      {
+        "file": "app/api/dependencies.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.settings import Settings"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/api/django/dependencies.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.api.dependencies import get_settings"
+      },
+      {
+        "file": "app/api/django/dependencies.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.settings import Settings"
+      },
+      {
+        "file": "app/api/django/dependencies.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "def get_context(settings: Annotated[Settings, Depends(get_settings)]) -> Context:"
+      },
+      {
+        "file": "app/api/django/dependencies.py",
+        "line": 11,
+        "token": "settings",
+        "text": "return Context(settings=settings)"
+      },
+      {
+        "file": "app/api/fastapi/app.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.settings import Settings"
+      },
+      {
+        "file": "app/api/fastapi/app.py",
+        "line": 10,
+        "token": "settings",
+        "text": "def create_fastapi_app(settings: Settings) -> FastAPI:"
+      },
+      {
+        "file": "app/api/fastapi/app.py",
+        "line": 11,
+        "token": "settings",
+        "text": "app = FastAPI(lifespan=lifespan_factory(settings=settings))"
+      },
+      {
+        "file": "app/api/fastapi/app.py",
+        "line": 14,
+        "token": "include_router",
+        "text": "app.include_router(items_router)"
+      },
+      {
+        "file": "app/api/fastapi/app.py",
+        "line": 15,
+        "token": "include_router",
+        "text": "app.include_router(dev_router)"
+      },
+      {
+        "file": "app/api/fastapi/dependencies.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.api.dependencies import get_settings"
+      },
+      {
+        "file": "app/api/fastapi/dependencies.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.core.settings import Settings"
+      },
+      {
+        "file": "app/api/fastapi/dependencies.py",
+        "line": 14,
+        "token": "app.state",
+        "text": "with request.app.state.sql_resource.session() as session:"
+      },
+      {
+        "file": "app/api/fastapi/dependencies.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "app/api/fastapi/dependencies.py",
+        "line": 22,
+        "token": "settings",
+        "text": "return Context(settings=settings, sql_session=sql_session)"
+      },
+      {
+        "file": "app/api/fastapi/lifespan.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.settings import Settings"
+      },
+      {
+        "file": "app/api/fastapi/lifespan.py",
+        "line": 12,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "app/api/fastapi/lifespan.py",
+        "line": 17,
+        "token": "settings",
+        "text": "sql_resource = SQLResource.from_settings(settings)"
+      },
+      {
+        "file": "app/api/fastapi/lifespan.py",
+        "line": 18,
+        "token": "app.state",
+        "text": "app.state.sql_resource = sql_resource"
+      },
+      {
+        "file": "app/api/fastapi/dev/router.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.settings import AppEnvironment"
+      },
+      {
+        "file": "app/api/flask/app.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.settings import Settings"
+      },
+      {
+        "file": "app/api/flask/app.py",
+        "line": 10,
+        "token": "settings",
+        "text": "def create_flask_app(settings: Settings) -> Flask:"
+      },
+      {
+        "file": "app/api/flask/app.py",
+        "line": 16,
+        "token": "settings",
+        "text": "init_app(settings=settings, app=app)"
+      },
+      {
+        "file": "app/api/flask/dependencies.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.api.dependencies import get_settings"
+      },
+      {
+        "file": "app/api/flask/dependencies.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.core.settings import Settings"
+      },
+      {
+        "file": "app/api/flask/dependencies.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "app/api/flask/dependencies.py",
+        "line": 22,
+        "token": "settings",
+        "text": "return Context(settings=settings, sql_session=sql_session)"
+      },
+      {
+        "file": "app/api/flask/utils.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.settings import Settings"
+      },
+      {
+        "file": "app/api/flask/utils.py",
+        "line": 7,
+        "token": "settings",
+        "text": "def init_app(settings: Settings, app: Flask) -> None:"
+      },
+      {
+        "file": "app/api/flask/utils.py",
+        "line": 8,
+        "token": "settings",
+        "text": "sql_resource = SQLResource.from_settings(settings)"
+      },
+      {
+        "file": "app/core/fastapi.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.core.settings import Settings"
+      },
+      {
+        "file": "app/core/fastapi.py",
+        "line": 4,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/core/fastapi.py",
+        "line": 5,
+        "token": "settings",
+        "text": "app = create_fastapi_app(settings=settings)"
+      },
+      {
+        "file": "app/core/flask.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.core.settings import Settings"
+      },
+      {
+        "file": "app/core/flask.py",
+        "line": 4,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/core/flask.py",
+        "line": 5,
+        "token": "settings",
+        "text": "app = create_flask_app(settings=settings)"
+      },
+      {
+        "file": "app/core/settings.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/django/app.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from django.conf import settings"
+      },
+      {
+        "file": "app/core/django/app.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.settings import Settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

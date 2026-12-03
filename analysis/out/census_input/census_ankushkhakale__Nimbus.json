@@ -1,0 +1,310 @@
+{
+  "full_name": "ankushkhakale/Nimbus",
+  "commit_sha": "d42c3d9068d825de30bfc3cb26ec6ee7c694a25d",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 138,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 138,
+  "coverage": {
+    "files_total": 69,
+    "files_production": 53,
+    "files_test": 16,
+    "pct_production": 0.7681
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 69,
+    "py_loc": 9577,
+    "import_table": {
+      "app": 119,
+      "datetime": 27,
+      "fastapi": 19,
+      "logging": 12,
+      "pydantic": 10,
+      "motor": 9,
+      "pytest": 6,
+      "asyncio": 4,
+      "bson": 4,
+      "boto3": 4,
+      "botocore": 4,
+      "pathlib": 3,
+      "re": 3,
+      "uuid": 3,
+      "pymongo": 3,
+      "typing": 2,
+      "httpx": 2,
+      "jose": 2,
+      "__future__": 2,
+      "argparse": 2,
+      "json": 2,
+      "sys": 2,
+      "os": 2,
+      "mangum": 1,
+      "contextlib": 1,
+      "pydantic_settings": 1,
+      "functools": 1,
+      "enum": 1,
+      "dataclasses": 1,
+      "abc": 1,
+      "hashlib": 1,
+      "secrets": 1,
+      "bcrypt": 1,
+      "mimetypes": 1,
+      "concurrent": 1,
+      "subprocess": 1,
+      "tempfile": 1,
+      "urllib": 1,
+      "io": 1,
+      "PIL": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 30,
+        "token": "settings",
+        "text": "logger.info(f\"Starting up {settings.PROJECT_NAME} backend...\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "logger.info(f\"Shutting down {settings.PROJECT_NAME} backend...\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "title=settings.PROJECT_NAME,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "version=settings.VERSION,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "openapi_url=f\"{settings.API_V1_STR}/openapi.json\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 60,
+        "token": "add_middleware",
+        "text": "application.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 62,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 69,
+        "token": "include_router",
+        "text": "application.include_router(api_router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "backend/app/api/api_router.py",
+        "line": 5,
+        "token": "include_router",
+        "text": "api_router.include_router(health.router, tags=[\"health\"])"
+      },
+      {
+        "file": "backend/app/api/api_router.py",
+        "line": 6,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router, prefix=\"/auth\", tags=[\"auth\"])"
+      },
+      {
+        "file": "backend/app/api/api_router.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "api_router.include_router(files.router, prefix=\"/files\", tags=[\"files\"])"
+      },
+      {
+        "file": "backend/app/api/api_router.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "api_router.include_router(shares.router, prefix=\"/shares\", tags=[\"shares\"])"
+      },
+      {
+        "file": "backend/app/api/csrf.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/csrf.py",
+        "line": 29,
+        "token": "settings",
+        "text": "return settings.cors_origins_list"
+      },
+      {
+        "file": "backend/app/api/endpoints/auth.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/endpoints/auth.py",
+        "line": 83,
+        "token": "settings",
+        "text": "key=settings.REFRESH_COOKIE_NAME,"
+      },
+      {
+        "file": "backend/app/api/endpoints/auth.py",
+        "line": 85,
+        "token": "settings",
+        "text": "max_age=settings.REFRESH_TOKEN_EXPIRE_DAYS * 24 * 60 * 60,"
+      },
+      {
+        "file": "backend/app/api/endpoints/auth.py",
+        "line": 87,
+        "token": "settings",
+        "text": "secure=settings.REFRESH_COOKIE_SECURE,"
+      },
+      {
+        "file": "backend/app/api/endpoints/auth.py",
+        "line": 88,
+        "token": "settings",
+        "text": "samesite=settings.REFRESH_COOKIE_SAMESITE,  # type: ignore[arg-type]"
+      },
+      {
+        "file": "backend/app/api/endpoints/auth.py",
+        "line": 107,
+        "token": "settings",
+        "text": "key=settings.REFRESH_COOKIE_NAME,"
+      },
+      {
+        "file": "backend/app/api/endpoints/auth.py",
+        "line": 109,
+        "token": "settings",
+        "text": "secure=settings.REFRESH_COOKIE_SECURE,"
+      },
+      {
+        "file": "backend/app/api/endpoints/auth.py",
+        "line": 110,
+        "token": "settings",
+        "text": "samesite=settings.REFRESH_COOKIE_SAMESITE,  # type: ignore[arg-type]"
+      },
+      {
+        "file": "backend/app/api/endpoints/auth.py",
+        "line": 218,
+        "token": "settings",
+        "text": "allowed = {f\"{origin}/auth/callback\" for origin in settings.cors_origins_list}"
+      },
+      {
+        "file": "backend/app/api/endpoints/files.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/endpoints/files.py",
+        "line": 317,
+        "token": "settings",
+        "text": "expires_in=settings.PRESIGNED_URL_EXPIRE_SECONDS,"
+      },
+      {
+        "file": "backend/app/api/endpoints/files.py",
+        "line": 342,
+        "token": "settings",
+        "text": "expires_in=settings.PRESIGNED_URL_EXPIRE_SECONDS,"
+      },
+      {
+        "file": "backend/app/api/endpoints/files.py",
+        "line": 363,
+        "token": "settings",
+        "text": "expires_in=settings.PRESIGNED_URL_EXPIRE_SECONDS,"
+      },
+      {
+        "file": "backend/app/api/endpoints/files.py",
+        "line": 502,
+        "token": "settings",
+        "text": "upload_url=url, expires_in=settings.PRESIGNED_URL_EXPIRE_SECONDS"
+      },
+      {
+        "file": "backend/app/api/endpoints/files.py",
+        "line": 551,
+        "token": "settings",
+        "text": "upload_url=url, expires_in=settings.PRESIGNED_URL_EXPIRE_SECONDS"
+      },
+      {
+        "file": "backend/app/api/endpoints/files.py",
+        "line": 596,
+        "token": "settings",
+        "text": "url=url, is_thumbnail=is_thumbnail, expires_in=settings.PRESIGNED_URL_EXPIRE_SECONDS"
+      },
+      {
+        "file": "backend/app/api/endpoints/shares.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/endpoints/shares.py",
+        "line": 164,
+        "token": "settings",
+        "text": "url=url, is_thumbnail=is_thumb, expires_in=settings.PRESIGNED_URL_EXPIRE_SECONDS"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 54,
+        "token": "settings",
+        "text": "# execution role on Lambda) — deliberately not settings, so keys never"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 71,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 74,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/database/mongodb.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/database/mongodb.py",
+        "line": 14,
+        "token": "settings",
+        "text": "db.client = AsyncIOMotorClient(settings.MONGODB_URL)"
+      },
+      {
+        "file": "backend/app/database/mongodb.py",
+        "line": 32,
+        "token": "settings",
+        "text": "return db.client[settings.MONGODB_DB_NAME]"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

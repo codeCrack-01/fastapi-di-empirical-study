@@ -1,0 +1,328 @@
+{
+  "full_name": "nhoxkid/Finalysis",
+  "commit_sha": "636c96a04f7ddfc1f7a2ed356b39b2a9f1734e88",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 0,
+    "annotated_depends_total": 1,
+    "yield_dep_total": 1
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 94,
+    "files_production": 77,
+    "files_test": 17,
+    "pct_production": 0.8191
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 95,
+    "py_loc": 17958,
+    "import_table": {
+      "finalysis_core": 189,
+      "sqlalchemy": 49,
+      "finalysis_server": 40,
+      "dataclasses": 29,
+      "datetime": 27,
+      "logging": 22,
+      "decimal": 21,
+      "typing": 21,
+      "asyncio": 17,
+      "pytest": 16,
+      "pathlib": 16,
+      "fastapi": 15,
+      "math": 14,
+      "alembic": 13,
+      "pandas": 11,
+      "collections": 10,
+      "numpy": 10,
+      "yfinance": 9,
+      "json": 9,
+      "pptx": 8,
+      "httpx": 8,
+      "re": 6,
+      "threading": 5,
+      "time": 5,
+      "pydantic": 5,
+      "functools": 4,
+      "matplotlib": 4,
+      "contextlib": 3,
+      "finalysis_kernels": 3,
+      "os": 2,
+      "testcontainers": 2,
+      "types": 2,
+      "io": 2,
+      "zipfile": 2,
+      "xml": 2,
+      "litellm": 2,
+      "statistics": 2,
+      "sys": 2,
+      "concurrent": 2,
+      "typer": 1,
+      "pydantic_settings": 1,
+      "traceback": 1,
+      "base64": 1,
+      "xlsxwriter": 1,
+      "bisect": 1,
+      "heapq": 1,
+      "copy": 1,
+      "pypdf": 1,
+      "hashlib": 1,
+      "how": 1,
+      "__future__": 1,
+      "random": 1,
+      "string": 1,
+      "pybind11": 1,
+      "setuptools": 1,
+      "hmac": 1,
+      "starlette": 1,
+      "uuid": 1
+    },
+    "hits": [
+      {
+        "file": "conftest.py",
+        "line": 49,
+        "token": "Container(",
+        "text": "container = PostgresContainer(\"postgres:16-alpine\", driver=\"psycopg\")"
+      },
+      {
+        "file": "conftest.py",
+        "line": 82,
+        "token": "get_settings",
+        "text": "from finalysis_core.config import get_settings"
+      },
+      {
+        "file": "conftest.py",
+        "line": 88,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      },
+      {
+        "file": "packages/core/migrations/env.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "from finalysis_core.config import get_settings"
+      },
+      {
+        "file": "packages/core/migrations/env.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/config.py",
+        "line": 62,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/jobs.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "from finalysis_core.config import get_settings"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/jobs.py",
+        "line": 166,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/jobs.py",
+        "line": 182,
+        "token": "settings",
+        "text": "path = settings.decks_dir / f\"{company.ticker}_{label}{suffix}.pptx\""
+      },
+      {
+        "file": "packages/core/src/finalysis_core/jobs.py",
+        "line": 187,
+        "token": "settings",
+        "text": "charts_dir=settings.runs_dir / company.ticker / \"charts\","
+      },
+      {
+        "file": "packages/core/src/finalysis_core/jobs.py",
+        "line": 197,
+        "token": "settings",
+        "text": "model_used=\"stub\" if narrative.stub else settings.llm_model,"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/db/session.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from finalysis_core.config import get_settings"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/db/session.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "return create_engine(get_settings().database_url, pool_pre_ping=True)"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/edgar/client.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from finalysis_core.config import get_settings"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/edgar/client.py",
+        "line": 60,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/edgar/client.py",
+        "line": 62,
+        "token": "settings",
+        "text": "headers={\"User-Agent\": settings.user_agent, \"Accept-Encoding\": \"gzip, deflate\"},"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/edgar/lenders.py",
+        "line": 37,
+        "token": "get_settings",
+        "text": "from finalysis_core.config import get_settings"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/edgar/lenders.py",
+        "line": 351,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/edgar/lenders.py",
+        "line": 354,
+        "token": "settings",
+        "text": "headers={\"User-Agent\": settings.user_agent}, follow_redirects=True"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/market/congress.py",
+        "line": 37,
+        "token": "get_settings",
+        "text": "from finalysis_core.config import get_settings"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/market/congress.py",
+        "line": 129,
+        "token": "get_settings",
+        "text": "headers={\"User-Agent\": get_settings().user_agent}, timeout=timeout, follow_redirects=True"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/market/ipos.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "from finalysis_core.config import get_settings"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/market/ipos.py",
+        "line": 106,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/market/ipos.py",
+        "line": 120,
+        "token": "settings",
+        "text": "headers={\"User-Agent\": settings.user_agent},"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/market/news.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "from finalysis_core.config import get_settings"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/market/news.py",
+        "line": 93,
+        "token": "get_settings",
+        "text": "headers={\"User-Agent\": get_settings().user_agent},"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/market/screen.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "from finalysis_core.config import get_settings"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/market/screen.py",
+        "line": 128,
+        "token": "get_settings",
+        "text": "headers={\"User-Agent\": get_settings().user_agent},"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/narrative/llm.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "from finalysis_core.config import get_settings"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/narrative/llm.py",
+        "line": 34,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/narrative/llm.py",
+        "line": 36,
+        "token": "settings",
+        "text": "model=settings.llm_model,"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/narrative/llm.py",
+        "line": 37,
+        "token": "settings",
+        "text": "api_key=settings.llm_api_key,"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/narrative/llm.py",
+        "line": 54,
+        "token": "get_settings",
+        "text": "if not get_settings().llm_api_key:"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/narrative/llm.py",
+        "line": 118,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/narrative/llm.py",
+        "line": 122,
+        "token": "settings",
+        "text": "model_used=\"stub\" if content.stub else settings.llm_model,"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/narrative/summarize.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from finalysis_core.config import get_settings"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/narrative/summarize.py",
+        "line": 48,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/narrative/summarize.py",
+        "line": 50,
+        "token": "settings",
+        "text": "model=settings.llm_model,"
+      },
+      {
+        "file": "packages/core/src/finalysis_core/narrative/summarize.py",
+        "line": 51,
+        "token": "settings",
+        "text": "api_key=settings.llm_api_key,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,297 @@
+{
+  "full_name": "manuelbomi/Google-ADK",
+  "commit_sha": "c8da6b063f2b31cc43bd042df3e14a2cd7546ae3",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 30,
+    "files_production": 24,
+    "files_test": 6,
+    "pct_production": 0.8
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 30,
+    "py_loc": 3082,
+    "import_table": {
+      "app": 57,
+      "__future__": 24,
+      "typing": 13,
+      "google.adk": 8,
+      "uuid": 6,
+      "fastapi": 6,
+      "datetime": 6,
+      "re": 4,
+      "collections": 4,
+      "pytest": 4,
+      "pydantic": 3,
+      "dataclasses": 3,
+      "functools": 3,
+      "json": 2,
+      "threading": 2,
+      "sys": 2,
+      "time": 2,
+      "concurrent": 2,
+      "google.genai": 1,
+      "enum": 1,
+      "pydantic_settings": 1,
+      "logging": 1,
+      "contextvars": 1,
+      "pythonjsonlogger": 1,
+      "tenacity": 1,
+      "contextlib": 1,
+      "pathlib": 1
+    },
+    "hits": [
+      {
+        "file": "src/app/agents/adk_adapter.py",
+        "line": 391,
+        "token": "settings",
+        "text": "def get_model_backend(settings: Settings) -> str | BaseLlm:"
+      },
+      {
+        "file": "src/app/agents/adk_adapter.py",
+        "line": 399,
+        "token": "settings",
+        "text": "if settings.has_live_model_credentials:"
+      },
+      {
+        "file": "src/app/agents/adk_adapter.py",
+        "line": 400,
+        "token": "settings",
+        "text": "logger.info(\"model_backend_selected\", extra={\"backend\": \"gemini\", \"model\": settings.gemini_model_name})"
+      },
+      {
+        "file": "src/app/agents/adk_adapter.py",
+        "line": 401,
+        "token": "settings",
+        "text": "return settings.gemini_model_name"
+      },
+      {
+        "file": "src/app/agents/customer_servicing_agent.py",
+        "line": 38,
+        "token": "settings",
+        "text": "def build_customer_servicing_agent(settings: Settings) -> Agent:"
+      },
+      {
+        "file": "src/app/agents/customer_servicing_agent.py",
+        "line": 44,
+        "token": "settings",
+        "text": "different settings (e.g. toggling GOOGLE_API_KEY) without cross-test"
+      },
+      {
+        "file": "src/app/agents/customer_servicing_agent.py",
+        "line": 47,
+        "token": "settings",
+        "text": "model = get_model_backend(settings)"
+      },
+      {
+        "file": "src/app/agents/customer_servicing_agent.py",
+        "line": 111,
+        "token": "settings",
+        "text": "settings: Settings, *, account_id: str, message: str, session_id: str"
+      },
+      {
+        "file": "src/app/agents/customer_servicing_agent.py",
+        "line": 116,
+        "token": "settings",
+        "text": "settings: application settings (selects the model backend)."
+      },
+      {
+        "file": "src/app/agents/customer_servicing_agent.py",
+        "line": 128,
+        "token": "settings",
+        "text": "agent = build_customer_servicing_agent(settings)"
+      },
+      {
+        "file": "src/app/agents/fraud_triage_agent.py",
+        "line": 65,
+        "token": "settings",
+        "text": "def build_fraud_triage_agent(settings: Settings) -> SequentialAgent:"
+      },
+      {
+        "file": "src/app/agents/fraud_triage_agent.py",
+        "line": 67,
+        "token": "settings",
+        "text": "model = get_model_backend(settings)"
+      },
+      {
+        "file": "src/app/agents/fraud_triage_agent.py",
+        "line": 177,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "src/app/agents/fraud_triage_agent.py",
+        "line": 191,
+        "token": "settings",
+        "text": "agent = build_fraud_triage_agent(settings)"
+      },
+      {
+        "file": "src/app/api/__init__.py",
+        "line": 8,
+        "token": "settings",
+        "text": "`app.infrastructure` directly except for cross-cutting concerns (settings,"
+      },
+      {
+        "file": "src/app/api/customer_agent_routes.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from app.infrastructure.config import Settings, get_settings"
+      },
+      {
+        "file": "src/app/api/customer_agent_routes.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "async def chat(request: ChatRequest, settings: Settings = Depends(get_settings)) -> ChatResponse:"
+      },
+      {
+        "file": "src/app/api/customer_agent_routes.py",
+        "line": 37,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "src/app/api/fraud_agent_routes.py",
+        "line": 36,
+        "token": "get_settings",
+        "text": "from app.infrastructure.config import Settings, get_settings"
+      },
+      {
+        "file": "src/app/api/fraud_agent_routes.py",
+        "line": 46,
+        "token": "get_settings",
+        "text": "async def triage(request: TriageRequest, settings: Settings = Depends(get_settings)) -> TriageResponse:"
+      },
+      {
+        "file": "src/app/api/fraud_agent_routes.py",
+        "line": 59,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "src/app/api/health_routes.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.infrastructure.config import Settings, get_settings"
+      },
+      {
+        "file": "src/app/api/health_routes.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "async def readyz(settings: Settings = Depends(get_settings)) -> ReadyResponse:"
+      },
+      {
+        "file": "src/app/api/health_routes.py",
+        "line": 27,
+        "token": "settings",
+        "text": "backend = \"gemini\" if settings.has_live_model_credentials else \"mock_llm\""
+      },
+      {
+        "file": "src/app/api/main.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "from app.infrastructure.config import get_settings"
+      },
+      {
+        "file": "src/app/api/main.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/app/api/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "configure_logging(level=settings.log_level, json_output=settings.log_json)"
+      },
+      {
+        "file": "src/app/api/main.py",
+        "line": 77,
+        "token": "include_router",
+        "text": "app.include_router(health_routes.router)"
+      },
+      {
+        "file": "src/app/api/main.py",
+        "line": 78,
+        "token": "include_router",
+        "text": "app.include_router(customer_agent_routes.router)"
+      },
+      {
+        "file": "src/app/api/main.py",
+        "line": 79,
+        "token": "include_router",
+        "text": "app.include_router(fraud_agent_routes.router)"
+      },
+      {
+        "file": "src/app/infrastructure/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Centralized application configuration via pydantic-settings."
+      },
+      {
+        "file": "src/app/infrastructure/config.py",
+        "line": 21,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/app/infrastructure/config.py",
+        "line": 74,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/app/infrastructure/config.py",
+        "line": 75,
+        "token": "settings",
+        "text": "\"\"\"Process-wide cached settings singleton."
+      },
+      {
+        "file": "src/app/infrastructure/config.py",
+        "line": 78,
+        "token": "get_settings",
+        "text": "call `get_settings.cache_clear()` to re-read the environment between"
+      },
+      {
+        "file": "src/app/infrastructure/resilience.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "from app.infrastructure.config import get_settings"
+      },
+      {
+        "file": "src/app/infrastructure/resilience.py",
+        "line": 117,
+        "token": "settings",
+        "text": "# Process-wide breaker instance (mirrors settings; safe for the demo's"
+      },
+      {
+        "file": "src/app/infrastructure/resilience.py",
+        "line": 120,
+        "token": "get_settings",
+        "text": "_settings = get_settings()"
+      },
+      {
+        "file": "src/app/infrastructure/resilience.py",
+        "line": 122,
+        "token": "settings",
+        "text": "failure_threshold=_settings.circuit_breaker_failure_threshold,"
+      },
+      {
+        "file": "src/app/infrastructure/resilience.py",
+        "line": 123,
+        "token": "settings",
+        "text": "reset_seconds=_settings.circuit_breaker_reset_seconds,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

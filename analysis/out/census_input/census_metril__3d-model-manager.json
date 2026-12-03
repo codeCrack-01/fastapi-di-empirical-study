@@ -1,0 +1,355 @@
+{
+  "full_name": "metril/3d-model-manager",
+  "commit_sha": "8914882275ae871983cc9812c5c37a34be479c86",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 198,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 198,
+  "coverage": {
+    "files_total": 289,
+    "files_production": 172,
+    "files_test": 117,
+    "pct_production": 0.5952
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 289,
+    "py_loc": 59060,
+    "import_table": {
+      "app": 1084,
+      "sqlalchemy": 231,
+      "__future__": 194,
+      "pytest": 96,
+      "datetime": 56,
+      "httpx": 56,
+      "pathlib": 55,
+      "fastapi": 55,
+      "collections": 49,
+      "uuid": 40,
+      "tests": 30,
+      "typing": 29,
+      "blake3": 29,
+      "alembic": 28,
+      "pydantic": 26,
+      "logging": 25,
+      "json": 23,
+      "os": 23,
+      "time": 23,
+      "redis": 19,
+      "zipfile": 19,
+      "dataclasses": 18,
+      "contextlib": 17,
+      "cryptography": 14,
+      "anyio": 14,
+      "urllib": 13,
+      "trimesh": 11,
+      "OCP": 11,
+      "io": 11,
+      "re": 10,
+      "subprocess": 6,
+      "PIL": 6,
+      "tempfile": 5,
+      "sys": 5,
+      "base64": 5,
+      "testcontainers": 5,
+      "functools": 4,
+      "threading": 4,
+      "paho": 4,
+      "the": 4,
+      "hashlib": 4,
+      "enum": 3,
+      "numpy": 3,
+      "lib3mf": 3,
+      "f3d": 3,
+      "socket": 3,
+      "ssl": 3,
+      "celery": 3,
+      "botocore": 3,
+      "smbclient": 3,
+      "struct": 3,
+      "asyncio": 2,
+      "signal": 2,
+      "argon2": 2,
+      "secrets": 2,
+      "a": 2,
+      "fcntl": 2,
+      "shutil": 2,
+      "boto3": 2,
+      "that": 2,
+      "pydantic_settings": 1,
+      "starlette": 1,
+      "cascadio": 1,
+      "byte": 1,
+      "xml": 1,
+      "bambulabs_api": 1,
+      "abc": 1,
+      "binascii": 1,
+      "unicodedata": 1,
+      "slugify": 1,
+      "hmac": 1,
+      "zipstream": 1,
+      "DB": 1,
+      "smbprotocol": 1,
+      "kombu": 1,
+      "whichever": 1,
+      "importlib": 1,
+      "http": 1,
+      "stat": 1,
+      "under": 1,
+      "uvicorn": 1,
+      "warnings": 1,
+      "can": 1,
+      "asyncpg": 1,
+      "an": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 30,
+        "token": "settings",
+        "text": "# Always take the URL from app settings (env var DATABASE_URL) rather"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "# testcontainer by setting the env var + clearing get_settings' cache before"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 34,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "backend/alembic/versions/2a2ad98de9a4_baseline_schema.py",
+        "line": 136,
+        "token": "settings",
+        "text": "\"settings\","
+      },
+      {
+        "file": "backend/alembic/versions/2a2ad98de9a4_baseline_schema.py",
+        "line": 139,
+        "token": "settings",
+        "text": "sa.PrimaryKeyConstraint(\"key\", name=op.f(\"pk_settings\")),"
+      },
+      {
+        "file": "backend/alembic/versions/2a2ad98de9a4_baseline_schema.py",
+        "line": 582,
+        "token": "settings",
+        "text": "op.drop_table(\"settings\")"
+      },
+      {
+        "file": "backend/alembic/versions/c955c2b61b3e_add_multi_backend_storage_tables.py",
+        "line": 85,
+        "token": "settings",
+        "text": "# legacy single-backend `settings.storage` row verbatim (it's already"
+      },
+      {
+        "file": "backend/alembic/versions/c955c2b61b3e_add_multi_backend_storage_tables.py",
+        "line": 90,
+        "token": "settings",
+        "text": "# `settings` SELECT below just returns nothing, and an UPDATE/INSERT-"
+      },
+      {
+        "file": "backend/alembic/versions/c955c2b61b3e_add_multi_backend_storage_tables.py",
+        "line": 92,
+        "token": "settings",
+        "text": "settings_t = table(\"settings\", column(\"key\", sa.Text()), column(\"value\", postgresql.JSONB()))"
+      },
+      {
+        "file": "backend/alembic/versions/c955c2b61b3e_add_multi_backend_storage_tables.py",
+        "line": 116,
+        "token": "settings",
+        "text": "sa.select(settings_t.c.value).where(settings_t.c.key == \"storage\")"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 107,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 22,
+        "token": "settings",
+        "text": "def printer_key_path(settings: Settings) -> Path:"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 23,
+        "token": "settings",
+        "text": "return settings.data_dir / \"secrets\" / \"printer.key\""
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 33,
+        "token": "settings",
+        "text": "def load_or_create_printer_key(settings: Settings) -> bytes:"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 34,
+        "token": "settings",
+        "text": "if settings.printer_key:"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 35,
+        "token": "settings",
+        "text": "return settings.printer_key.get_secret_value().encode()"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 36,
+        "token": "settings",
+        "text": "path = printer_key_path(settings)"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 59,
+        "token": "settings",
+        "text": "def get_fernet(settings: Settings) -> Fernet:"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 60,
+        "token": "settings",
+        "text": "return Fernet(load_or_create_printer_key(settings))"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 63,
+        "token": "settings",
+        "text": "def encrypt_secret(settings: Settings, plaintext: str) -> str:"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 64,
+        "token": "settings",
+        "text": "return get_fernet(settings).encrypt(plaintext.encode()).decode()"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 67,
+        "token": "settings",
+        "text": "def decrypt_secret(settings: Settings, token: str) -> str:"
+      },
+      {
+        "file": "backend/app/crypto.py",
+        "line": 68,
+        "token": "settings",
+        "text": "return get_fernet(settings).decrypt(token.encode()).decode()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "``app.config.get_settings``) rather than at import time, so tests that point"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "changing the env and clearing ``get_settings``'s cache."
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 27,
+        "token": "settings",
+        "text": "return create_async_engine(settings.database_url, pool_pre_ping=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "directory (Task 6), seed the DB-backed runtime feature settings from env"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "get_settings",
+        "text": "spool.ensure_spool_dir(get_settings())"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "if await seed_app_config(session, settings):"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "config = await get_app_config(session, settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "\"Seeded app settings from env: printer_enabled=%s scan_interval_s=%s \""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "await reencrypt_secrets_at_rest(session, settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 58,
+        "token": "settings",
+        "text": "app = FastAPI(title=\"3D Model Manager\", version=settings.app_version, lifespan=lifespan)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

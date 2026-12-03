@@ -1,0 +1,322 @@
+{
+  "full_name": "agustinpic72/alphawave-taskd",
+  "commit_sha": "fefd82e65ae4a235eecce0068389b41a97399dfc",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 204,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 204,
+  "coverage": {
+    "files_total": 153,
+    "files_production": 89,
+    "files_test": 64,
+    "pct_production": 0.5817
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 153,
+    "py_loc": 29520,
+    "import_table": {
+      "app": 650,
+      "sqlalchemy": 87,
+      "datetime": 51,
+      "fastapi": 36,
+      "json": 36,
+      "asyncio": 33,
+      "pathlib": 29,
+      "typing": 29,
+      "__future__": 22,
+      "pytest": 22,
+      "dataclasses": 21,
+      "re": 18,
+      "zoneinfo": 18,
+      "pydantic": 17,
+      "urllib": 17,
+      "os": 16,
+      "uuid": 16,
+      "sys": 16,
+      "sqlite3": 12,
+      "logging": 10,
+      "argparse": 9,
+      "httpx": 7,
+      "gzip": 7,
+      "cryptography": 7,
+      "importlib": 7,
+      "hashlib": 6,
+      "subprocess": 6,
+      "types": 4,
+      "tempfile": 4,
+      "time": 4,
+      "shutil": 4,
+      "collections": 3,
+      "copy": 3,
+      "openai": 3,
+      "stat": 3,
+      "contextlib": 2,
+      "fcntl": 2,
+      "secrets": 2,
+      "threading": 2,
+      "zipfile": 2,
+      "uvicorn": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "hmac": 1,
+      "string": 1,
+      "math": 1,
+      "difflib": 1,
+      "unicodedata": 1,
+      "concurrent": 1,
+      "pwd": 1,
+      "getpass": 1,
+      "systemd_ownership": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.core.config import Settings, settings, validate_deployment_security"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "app.state",
+        "text": "config: Settings = app.state.settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "(settings.telegram_enabled, telegram_polling_loop),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "(settings.telegram_enabled, reminder_polling_loop),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "(settings.trello_enabled, trello_sync_loop),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "(settings.telegram_enabled, briefing_scheduler_loop),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 89,
+        "token": "settings",
+        "text": "def create_app(config: Settings = settings) -> FastAPI:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 98,
+        "token": "settings",
+        "text": "application.state.settings = config"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 100,
+        "token": "add_middleware",
+        "text": "application.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 108,
+        "token": "include_router",
+        "text": "application.include_router(router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 123,
+        "token": "settings",
+        "text": "validate_deployment_security(settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 126,
+        "token": "settings",
+        "text": "host=settings.app_host,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 127,
+        "token": "settings",
+        "text": "port=settings.app_port,"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 30,
+        "token": "RequestContext",
+        "text": "class RequestContext:"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 39,
+        "token": "settings",
+        "text": "if not settings.auth_enabled:"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 60,
+        "token": "settings",
+        "text": "if not settings.auth_enabled:"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 70,
+        "token": "settings",
+        "text": "if not settings.auth_enabled:"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 85,
+        "token": "RequestContext",
+        "text": "def get_request_context(current_user: CurrentUser = Depends(get_current_user_required)) -> RequestContext:"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 86,
+        "token": "RequestContext",
+        "text": "return RequestContext("
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 94,
+        "token": "RequestContext",
+        "text": "def require_admin(ctx: RequestContext = Depends(get_request_context)) -> RequestContext:"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 101,
+        "token": "settings",
+        "text": "session_token = request.cookies.get(settings.auth_cookie_name)"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 106,
+        "token": "request.state",
+        "text": "request.state.current_user = _current_user(user)"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 107,
+        "token": "RequestContext",
+        "text": "request.state.request_context = RequestContext("
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from app.schemas.settings import ("
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 63,
+        "token": "RequestContext",
+        "text": "from app.api.deps import RequestContext, auth_gate, get_request_context, require_admin"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 75,
+        "token": "settings",
+        "text": "from app.services import settings_service"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 92,
+        "token": "settings",
+        "text": "max_age = max(settings.auth_session_ttl_hours, 1) * 60 * 60"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 94,
+        "token": "settings",
+        "text": "settings.auth_cookie_name,"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 98,
+        "token": "settings",
+        "text": "secure=settings.auth_cookie_secure,"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 105,
+        "token": "settings",
+        "text": "response.delete_cookie(settings.auth_cookie_name, path=\"/\", samesite=\"lax\")"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 115,
+        "token": "settings",
+        "text": "if not settings.auth_enabled:"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 132,
+        "token": "settings",
+        "text": "resolved = auth_service.resolve_session(db, request.cookies.get(settings.auth_cookie_name))"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 142,
+        "token": "settings",
+        "text": "if not settings.auth_enabled:"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 144,
+        "token": "settings",
+        "text": "resolved = auth_service.resolve_session(db, request.cookies.get(settings.auth_cookie_name))"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 160,
+        "token": "settings",
+        "text": "if not settings.auth_enabled:"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 162,
+        "token": "settings",
+        "text": "resolved = auth_service.resolve_session(db, request.cookies.get(settings.auth_cookie_name))"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 185,
+        "token": "RequestContext",
+        "text": "def system_status(db: Session = Depends(get_db), ctx: RequestContext = Depends(get_request_context)) -> SystemStatus:"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 190,
+        "token": "RequestContext",
+        "text": "def system_installation_readiness(db: Session = Depends(get_db), ctx: RequestContext = Depends(get_request_context)) -> InstallationReadiness:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

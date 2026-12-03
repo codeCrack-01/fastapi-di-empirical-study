@@ -1,0 +1,289 @@
+{
+  "full_name": "Fukuchan77/vaz-ai-next",
+  "commit_sha": "effef5cc98bae0954d6083e60583b88e2aa4616e",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 19,
+    "files_production": 12,
+    "files_test": 7,
+    "pct_production": 0.6316
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 19,
+    "py_loc": 1657,
+    "import_table": {
+      "app": 26,
+      "__future__": 15,
+      "pydantic_ai": 15,
+      "docling_core": 12,
+      "llama_index": 11,
+      "pytest": 7,
+      "collections": 6,
+      "typing": 4,
+      "fastapi": 4,
+      "pydantic": 3,
+      "contextlib": 3,
+      "httpx": 3,
+      "logging": 2,
+      "opentelemetry": 2,
+      "pydantic_settings": 1,
+      "Docling": 1,
+      "io": 1,
+      "docling": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "services/agent/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Environment-validated settings for the agent service (Req 2.6 / NFR-2 / NFR-4)."
+      },
+      {
+        "file": "services/agent/app/config.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "services/agent/app/config.py",
+        "line": 35,
+        "token": "settings",
+        "text": "\"\"\"Process-wide settings, validated once from the environment at startup.\"\"\""
+      },
+      {
+        "file": "services/agent/app/config.py",
+        "line": 62,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "services/agent/app/main.py",
+        "line": 6,
+        "token": "include_router",
+        "text": "are registered here via `include_router` as they land; this module owns app"
+      },
+      {
+        "file": "services/agent/app/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(eval_router)"
+      },
+      {
+        "file": "services/agent/app/main.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "app.include_router(parse_router)"
+      },
+      {
+        "file": "services/agent/app/telemetry.py",
+        "line": 78,
+        "token": "settings",
+        "text": "(Req 2.7, e.g. `model=settings.judge_model` -> `gen_ai.model`). Callers"
+      },
+      {
+        "file": "services/agent/app/eval/llama.py",
+        "line": 101,
+        "token": "settings",
+        "text": "def resolve_judge_llm(settings: Settings) -> PydanticAIJudgeLLM:"
+      },
+      {
+        "file": "services/agent/app/eval/llama.py",
+        "line": 102,
+        "token": "settings",
+        "text": "\"\"\"Build the judge adapter for `settings.judge_provider` (Req 2.6)."
+      },
+      {
+        "file": "services/agent/app/eval/llama.py",
+        "line": 112,
+        "token": "settings",
+        "text": "judge_model = settings.judge_model"
+      },
+      {
+        "file": "services/agent/app/eval/llama.py",
+        "line": 116,
+        "token": "settings",
+        "text": "if settings.judge_provider == \"anthropic\":"
+      },
+      {
+        "file": "services/agent/app/eval/llama.py",
+        "line": 117,
+        "token": "settings",
+        "text": "if not settings.anthropic_api_key:"
+      },
+      {
+        "file": "services/agent/app/eval/llama.py",
+        "line": 122,
+        "token": "settings",
+        "text": "provider = AnthropicProvider(api_key=settings.anthropic_api_key)"
+      },
+      {
+        "file": "services/agent/app/eval/llama.py",
+        "line": 124,
+        "token": "settings",
+        "text": "elif settings.judge_provider == \"ollama\":"
+      },
+      {
+        "file": "services/agent/app/eval/llama.py",
+        "line": 127,
+        "token": "settings",
+        "text": "provider=OpenAIProvider(base_url=str(settings.ollama_base_url), api_key=\"ollama\"),"
+      },
+      {
+        "file": "services/agent/app/eval/llama.py",
+        "line": 130,
+        "token": "settings",
+        "text": "assert_never(settings.judge_provider)"
+      },
+      {
+        "file": "services/agent/app/parse/docling.py",
+        "line": 93,
+        "token": "settings",
+        "text": "def should_use_llamaparse(options: ParseOptions, settings: Settings) -> bool:"
+      },
+      {
+        "file": "services/agent/app/parse/docling.py",
+        "line": 104,
+        "token": "settings",
+        "text": "return options.use_llamaparse and settings.llamaparse_api_key is not None"
+      },
+      {
+        "file": "services/agent/app/routes/eval.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "services/agent/app/routes/eval.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "return resolve_judge_llm(get_settings())"
+      },
+      {
+        "file": "services/agent/app/routes/parse.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "services/agent/app/routes/parse.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "services/agent/app/routes/parse.py",
+        "line": 46,
+        "token": "settings",
+        "text": "if should_use_llamaparse(options, settings):"
+      },
+      {
+        "file": "services/agent/tests/test_config.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import DEFAULT_JUDGE_MODEL, JUDGE_MODEL_ALLOWLIST, get_settings"
+      },
+      {
+        "file": "services/agent/tests/test_config.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/agent/tests/test_config.py",
+        "line": 22,
+        "token": "settings",
+        "text": "assert settings.judge_provider == \"anthropic\""
+      },
+      {
+        "file": "services/agent/tests/test_config.py",
+        "line": 23,
+        "token": "settings",
+        "text": "assert settings.judge_model == DEFAULT_JUDGE_MODEL[\"anthropic\"]"
+      },
+      {
+        "file": "services/agent/tests/test_config.py",
+        "line": 24,
+        "token": "settings",
+        "text": "assert settings.anthropic_api_key is None"
+      },
+      {
+        "file": "services/agent/tests/test_config.py",
+        "line": 25,
+        "token": "settings",
+        "text": "assert str(settings.ollama_base_url) == \"http://localhost:11434/v1\""
+      },
+      {
+        "file": "services/agent/tests/test_config.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/agent/tests/test_config.py",
+        "line": 35,
+        "token": "settings",
+        "text": "assert settings.judge_provider == \"ollama\""
+      },
+      {
+        "file": "services/agent/tests/test_config.py",
+        "line": 36,
+        "token": "settings",
+        "text": "assert settings.judge_model == DEFAULT_JUDGE_MODEL[\"ollama\"]"
+      },
+      {
+        "file": "services/agent/tests/test_config.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/agent/tests/test_config.py",
+        "line": 45,
+        "token": "settings",
+        "text": "assert settings.judge_model == \"llama3.2\""
+      },
+      {
+        "file": "services/agent/tests/test_config.py",
+        "line": 55,
+        "token": "get_settings",
+        "text": "get_settings()"
+      },
+      {
+        "file": "services/agent/tests/test_config.py",
+        "line": 65,
+        "token": "get_settings",
+        "text": "get_settings()"
+      },
+      {
+        "file": "services/agent/tests/test_config.py",
+        "line": 74,
+        "token": "get_settings",
+        "text": "get_settings()"
+      },
+      {
+        "file": "services/agent/tests/test_config.py",
+        "line": 80,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "services/agent/tests/test_config.py",
+        "line": 82,
+        "token": "settings",
+        "text": "assert settings.anthropic_api_key == \"sk-test-key\""
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

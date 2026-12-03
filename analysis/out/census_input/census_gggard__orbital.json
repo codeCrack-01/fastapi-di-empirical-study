@@ -1,0 +1,307 @@
+{
+  "full_name": "gggard/orbital",
+  "commit_sha": "f98773d1e95020468c8c9d59d9805ca61677a9df",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 82,
+    "security_total": 0,
+    "annotated_depends_total": 160,
+    "yield_dep_total": 1
+  },
+  "depends_total": 82,
+  "coverage": {
+    "files_total": 63,
+    "files_production": 32,
+    "files_test": 31,
+    "pct_production": 0.5079
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 63,
+    "py_loc": 10702,
+    "import_table": {
+      "orbital": 246,
+      "fastapi": 32,
+      "pytest": 28,
+      "sqlalchemy": 27,
+      "datetime": 20,
+      "unittest": 17,
+      "logging": 16,
+      "kubernetes": 10,
+      "typing": 9,
+      "httpx": 6,
+      "cryptography": 5,
+      "collections": 5,
+      "threading": 5,
+      "time": 5,
+      "types": 5,
+      "pydantic": 3,
+      "subprocess": 3,
+      "secrets": 3,
+      "urllib": 3,
+      "contextlib": 2,
+      "pathlib": 2,
+      "re": 2,
+      "jwt": 2,
+      "hashlib": 2,
+      "dataclasses": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "an": 1,
+      "starlette": 1,
+      "enum": 1,
+      "uuid": 1,
+      "tomllib": 1,
+      "hmac": 1,
+      "ipaddress": 1,
+      "json": 1,
+      "sqlite3": 1,
+      "sys": 1
+    },
+    "hits": [
+      {
+        "file": "src/orbital/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/orbital/config.py",
+        "line": 271,
+        "token": "settings",
+        "text": "def warn_if_privileged_builds(settings: Settings) -> None:"
+      },
+      {
+        "file": "src/orbital/config.py",
+        "line": 281,
+        "token": "settings",
+        "text": "if settings.buildkit_rootless:"
+      },
+      {
+        "file": "src/orbital/config.py",
+        "line": 296,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/orbital/crypto.py",
+        "line": 36,
+        "token": "settings",
+        "text": "def _cipher(settings: Settings) -> SecretsCipher:"
+      },
+      {
+        "file": "src/orbital/crypto.py",
+        "line": 37,
+        "token": "settings",
+        "text": "return FernetSecretsCipher(settings.secrets_encryption_key)"
+      },
+      {
+        "file": "src/orbital/crypto.py",
+        "line": 40,
+        "token": "settings",
+        "text": "def encrypt(plaintext: str, settings: Settings) -> str:"
+      },
+      {
+        "file": "src/orbital/crypto.py",
+        "line": 41,
+        "token": "settings",
+        "text": "return _cipher(settings).encrypt(plaintext)"
+      },
+      {
+        "file": "src/orbital/crypto.py",
+        "line": 44,
+        "token": "settings",
+        "text": "def decrypt(ciphertext: str, settings: Settings) -> str:"
+      },
+      {
+        "file": "src/orbital/crypto.py",
+        "line": 45,
+        "token": "settings",
+        "text": "return _cipher(settings).decrypt(ciphertext)"
+      },
+      {
+        "file": "src/orbital/db.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "src/orbital/db.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "url = database_url or get_settings().database_url"
+      },
+      {
+        "file": "src/orbital/groups.py",
+        "line": 41,
+        "token": "settings",
+        "text": "def _fetch_keycloak_groups(settings: Settings) -> list[str]:"
+      },
+      {
+        "file": "src/orbital/groups.py",
+        "line": 42,
+        "token": "settings",
+        "text": "issuer = settings.oidc_issuer_url.rstrip(\"/\")"
+      },
+      {
+        "file": "src/orbital/groups.py",
+        "line": 50,
+        "token": "settings",
+        "text": "\"client_id\": settings.oidc_client_id,"
+      },
+      {
+        "file": "src/orbital/groups.py",
+        "line": 51,
+        "token": "settings",
+        "text": "\"client_secret\": settings.oidc_client_secret,"
+      },
+      {
+        "file": "src/orbital/groups.py",
+        "line": 66,
+        "token": "settings",
+        "text": "def _keycloak_groups_cached(settings: Settings) -> list[str]:"
+      },
+      {
+        "file": "src/orbital/groups.py",
+        "line": 72,
+        "token": "settings",
+        "text": "names = _fetch_keycloak_groups(settings)"
+      },
+      {
+        "file": "src/orbital/groups.py",
+        "line": 87,
+        "token": "settings",
+        "text": "def known_groups(settings: Settings) -> list[str]:"
+      },
+      {
+        "file": "src/orbital/groups.py",
+        "line": 89,
+        "token": "settings",
+        "text": "*settings.known_groups,"
+      },
+      {
+        "file": "src/orbital/groups.py",
+        "line": 90,
+        "token": "settings",
+        "text": "*settings.admin_groups,"
+      },
+      {
+        "file": "src/orbital/groups.py",
+        "line": 91,
+        "token": "settings",
+        "text": "*settings.creator_groups,"
+      },
+      {
+        "file": "src/orbital/groups.py",
+        "line": 92,
+        "token": "settings",
+        "text": "*settings.viewer_groups,"
+      },
+      {
+        "file": "src/orbital/groups.py",
+        "line": 93,
+        "token": "settings",
+        "text": "*settings.public_sharing_groups,"
+      },
+      {
+        "file": "src/orbital/groups.py",
+        "line": 95,
+        "token": "settings",
+        "text": "if settings.groups_from_keycloak:"
+      },
+      {
+        "file": "src/orbital/groups.py",
+        "line": 96,
+        "token": "settings",
+        "text": "names |= set(_keycloak_groups_cached(settings))"
+      },
+      {
+        "file": "src/orbital/main.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from .config import get_settings, warn_if_privileged_builds"
+      },
+      {
+        "file": "src/orbital/main.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/orbital/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "warn_if_privileged_builds(settings)"
+      },
+      {
+        "file": "src/orbital/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "if settings.reconciler_enabled:"
+      },
+      {
+        "file": "src/orbital/main.py",
+        "line": 39,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/orbital/main.py",
+        "line": 41,
+        "token": "get_settings",
+        "text": "secret_key=get_settings().session_secret,"
+      },
+      {
+        "file": "src/orbital/main.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "https_only=get_settings().session_cookie_secure,"
+      },
+      {
+        "file": "src/orbital/main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "src/orbital/main.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "app.include_router(apps.router)"
+      },
+      {
+        "file": "src/orbital/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "src/orbital/main.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(authz.router)"
+      },
+      {
+        "file": "src/orbital/main.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "app.include_router(tokens.router)"
+      },
+      {
+        "file": "src/orbital/main.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "app.include_router(wake.router)"
+      },
+      {
+        "file": "src/orbital/main.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "app.include_router(webhooks.router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

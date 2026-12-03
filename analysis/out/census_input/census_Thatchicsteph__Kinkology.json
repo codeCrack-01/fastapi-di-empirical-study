@@ -1,0 +1,320 @@
+{
+  "full_name": "Thatchicsteph/Kinkology",
+  "commit_sha": "92286758d9109f5ccf8a897b2afd89f7a661db69",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 30,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 30,
+  "coverage": {
+    "files_total": 42,
+    "files_production": 4,
+    "files_test": 38,
+    "pct_production": 0.0952
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 42,
+    "py_loc": 8923,
+    "import_table": {
+      "os": 35,
+      "aiortc": 33,
+      "asyncio": 30,
+      "pytest": 22,
+      "httpx": 19,
+      "dotenv": 16,
+      "time": 16,
+      "json": 16,
+      "requests": 15,
+      "pathlib": 13,
+      "websockets": 13,
+      "re": 10,
+      "socket": 7,
+      "sys": 7,
+      "subprocess": 6,
+      "pymongo": 5,
+      "logging": 5,
+      "pytest_asyncio": 5,
+      "stream": 4,
+      "stream_patch": 4,
+      "aioice": 4,
+      "motor": 3,
+      "__future__": 3,
+      "typing": 3,
+      "pyotp": 3,
+      "shutil": 3,
+      "aiohttp": 3,
+      "datetime": 2,
+      "fastapi": 2,
+      "secrets": 2,
+      "bson": 2,
+      "yaml": 2,
+      "importlib": 2,
+      "server": 1,
+      "cryptography": 1,
+      "starlette": 1,
+      "pydantic": 1,
+      "bcrypt": 1,
+      "jwt": 1,
+      "qrcode": 1,
+      "base64": 1,
+      "hashlib": 1,
+      "hmac": 1,
+      "csv": 1,
+      "io": 1,
+      "cloudflare_turn": 1,
+      "urllib": 1,
+      "random": 1,
+      "ipaddress": 1,
+      "textwrap": 1
+    },
+    "hits": [
+      {
+        "file": "test_setup_flow.py",
+        "line": 39,
+        "token": "settings",
+        "text": "r = await c.get(\"/api/settings\", headers=h)"
+      },
+      {
+        "file": "test_setup_flow.py",
+        "line": 40,
+        "token": "settings",
+        "text": "print(\"settings:\", r.json())"
+      },
+      {
+        "file": "test_setup_flow.py",
+        "line": 43,
+        "token": "settings",
+        "text": "r = await c.put(\"/api/settings/urls\", headers=h, json={\"local_url\": \"http://localhost:8080\", \"public_url\": \"https://new.example.com\"})"
+      },
+      {
+        "file": "backend/cloudflare_turn.py",
+        "line": 10,
+        "token": "settings",
+        "text": "* Fernet-encrypt the token at rest in `settings.cloudflare_turn` (Mongo)."
+      },
+      {
+        "file": "backend/cloudflare_turn.py",
+        "line": 133,
+        "token": "settings",
+        "text": "\"\"\"Return `{key_id, token}` from Mongo settings, or None if unset.\"\"\""
+      },
+      {
+        "file": "backend/cloudflare_turn.py",
+        "line": 134,
+        "token": "settings",
+        "text": "doc = await db.settings.find_one({\"_id\": SETTINGS_ID})"
+      },
+      {
+        "file": "backend/cloudflare_turn.py",
+        "line": 146,
+        "token": "settings",
+        "text": "await db.settings.update_one("
+      },
+      {
+        "file": "backend/cloudflare_turn.py",
+        "line": 158,
+        "token": "settings",
+        "text": "await db.settings.delete_one({\"_id\": SETTINGS_ID})"
+      },
+      {
+        "file": "backend/cloudflare_turn.py",
+        "line": 168,
+        "token": "settings",
+        "text": "doc = await db.settings.find_one({\"_id\": SETTINGS_ID}, {\"key_id\": 1, \"updated_at\": 1})"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 953,
+        "token": "settings",
+        "text": "await db.settings.update_one({\"_id\": \"global\"}, {\"$set\": url_update}, upsert=True)"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1217,
+        "token": "settings",
+        "text": "# Safety settings (owner-set limits enforced server-side)"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1219,
+        "token": "settings",
+        "text": "async def load_settings() -> dict:"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1220,
+        "token": "settings",
+        "text": "doc = await db.settings.find_one({\"_id\": \"global\"})"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1223,
+        "token": "settings",
+        "text": "await db.settings.insert_one(doc)"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1240,
+        "token": "settings",
+        "text": "@api_router.get(\"/settings/theme\")"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1243,
+        "token": "settings",
+        "text": "s = await load_settings()"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1246,
+        "token": "settings",
+        "text": "@api_router.put(\"/settings/theme\")"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1251,
+        "token": "settings",
+        "text": "await db.settings.update_one({\"_id\": \"global\"}, {\"$set\": {\"theme\": theme}}, upsert=True)"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1258,
+        "token": "settings",
+        "text": "@api_router.get(\"/settings\")"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1259,
+        "token": "get_settings",
+        "text": "async def get_settings(user: dict = Depends(get_current_user)):"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1260,
+        "token": "settings",
+        "text": "return await load_settings()"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1262,
+        "token": "settings",
+        "text": "@api_router.put(\"/settings\")"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1263,
+        "token": "settings",
+        "text": "async def put_settings(body: SettingsInput, user: dict = Depends(get_current_user)):"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1268,
+        "token": "settings",
+        "text": "await db.settings.update_one({\"_id\": \"global\"}, {\"$set\": data}, upsert=True)"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1275,
+        "token": "settings",
+        "text": "return await load_settings()"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1277,
+        "token": "settings",
+        "text": "@api_router.put(\"/settings/urls\")"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1278,
+        "token": "settings",
+        "text": "async def put_url_settings(body: UrlSettingsInput, user: dict = Depends(get_current_user)):"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1280,
+        "token": "settings",
+        "text": "await db.settings.update_one({\"_id\": \"global\"}, {\"$set\": data}, upsert=True)"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1282,
+        "token": "settings",
+        "text": "return await load_settings()"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1644,
+        "token": "settings",
+        "text": "doc = await db.settings.find_one({\"_id\": \"global\"}) or {}"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1678,
+        "token": "settings",
+        "text": "await db.settings.update_one({\"_id\": \"global\"}, {\"$set\": {\"stream_token\": token}}, upsert=True)"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1685,
+        "token": "settings",
+        "text": "await db.settings.update_one({\"_id\": \"global\"}, {\"$unset\": {\"stream_token\": \"\"}}, upsert=True)"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1690,
+        "token": "include_router",
+        "text": "api_router.include_router(stream_router)"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1742,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1755,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/server.py",
+        "line": 1770,
+        "token": "settings",
+        "text": "s = await load_settings()"
+      },
+      {
+        "file": "backend/stream.py",
+        "line": 416,
+        "token": "settings",
+        "text": "If an owner-set publish token is configured (`settings.stream_token`), the"
+      },
+      {
+        "file": "backend/tests/backend_test.py",
+        "line": 342,
+        "token": "settings",
+        "text": "# ---------- Safety limits (settings) ----------"
+      },
+      {
+        "file": "backend/tests/backend_test.py",
+        "line": 344,
+        "token": "get_settings",
+        "text": "def test_get_settings_requires_auth(self):"
+      },
+      {
+        "file": "backend/tests/backend_test.py",
+        "line": 345,
+        "token": "settings",
+        "text": "r = requests.get(f\"{BASE_URL}/api/settings\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,327 @@
+{
+  "full_name": "infinite2004/LastknownGood",
+  "commit_sha": "70cdef1f80145ee8cfa973a9bfec30d8a660c802",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 57,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 57,
+  "coverage": {
+    "files_total": 102,
+    "files_production": 74,
+    "files_test": 28,
+    "pct_production": 0.7255
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 102,
+    "py_loc": 11979,
+    "import_table": {
+      "app": 260,
+      "__future__": 68,
+      "json": 38,
+      "pathlib": 38,
+      "typing": 38,
+      "sqlalchemy": 29,
+      "datetime": 17,
+      "os": 16,
+      "collections": 14,
+      "logging": 13,
+      "fastapi": 13,
+      "asyncio": 12,
+      "pytest": 11,
+      "alembic": 8,
+      "threading": 7,
+      "dataclasses": 6,
+      "sqlite3": 6,
+      "hashlib": 6,
+      "zipfile": 6,
+      "time": 6,
+      "sys": 5,
+      "shutil": 5,
+      "tempfile": 5,
+      "httpx": 5,
+      "argparse": 4,
+      "pydantic": 4,
+      "re": 4,
+      "watchdog": 4,
+      "enum": 3,
+      "pypdf": 3,
+      "base64": 3,
+      "serial": 3,
+      "contextlib": 2,
+      "starlette": 2,
+      "platform": 2,
+      "csv": 2,
+      "uuid": 2,
+      "subprocess": 2,
+      "errno": 2,
+      "stat": 2,
+      "signal": 1,
+      "uvicorn": 1,
+      "anyio": 1,
+      "hmac": 1,
+      "secrets": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "fcntl": 1,
+      "types": 1,
+      "keyring": 1,
+      "unicodedata": 1,
+      "struct": 1,
+      "urllib": 1,
+      "tomllib": 1,
+      "importlib": 1,
+      "inspect": 1,
+      "traceback": 1
+    },
+    "hits": [
+      {
+        "file": "apps/backend/app/cli.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "apps/backend/app/cli.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "project = reset_demo_scenario(get_settings())"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "settings_router,"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 34,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 80,
+        "token": "app.state",
+        "text": "app.state.application_context = context"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 81,
+        "token": "settings",
+        "text": "await start_job_manager(context.session_factory, context.settings)"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 83,
+        "token": "settings",
+        "text": "if context.settings.parent_pid is not None:"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 84,
+        "token": "settings",
+        "text": "owner_pids = {context.settings.parent_pid, os.getppid()}"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 98,
+        "token": "app.state",
+        "text": "app.state.launch_authenticator.clear()"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 102,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 103,
+        "token": "settings",
+        "text": "if settings.launch_token is None:"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 105,
+        "token": "settings",
+        "text": "authenticator = LaunchAuthenticator(settings.launch_token.get_secret_value())"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 106,
+        "token": "settings",
+        "text": "app = FastAPI(title=\"LastKnownGood\", version=settings.app_version, lifespan=lifespan)"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 107,
+        "token": "app.state",
+        "text": "app.state.launch_authenticator = authenticator"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 108,
+        "token": "add_middleware",
+        "text": "app.add_middleware(LaunchAuthMiddleware, authenticator=authenticator, allowed_origins=ALLOWED_ORIGINS)"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 109,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 124,
+        "token": "settings",
+        "text": "settings_router,"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 127,
+        "token": "include_router",
+        "text": "app.include_router(router, prefix=api)"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 153,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 154,
+        "token": "settings",
+        "text": "uvicorn.run(app, host=settings.host, port=settings.port)"
+      },
+      {
+        "file": "apps/backend/app/recovery_cli.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "apps/backend/app/recovery_cli.py",
+        "line": 22,
+        "token": "settings",
+        "text": "def _latest_backup(settings: Settings) -> Path:"
+      },
+      {
+        "file": "apps/backend/app/recovery_cli.py",
+        "line": 25,
+        "token": "settings",
+        "text": "root = settings.data_dir / \"backups\" / kind"
+      },
+      {
+        "file": "apps/backend/app/recovery_cli.py",
+        "line": 33,
+        "token": "settings",
+        "text": "def restore_latest(settings: Settings) -> dict[str, str]:"
+      },
+      {
+        "file": "apps/backend/app/recovery_cli.py",
+        "line": 34,
+        "token": "settings",
+        "text": "ensure_data_dirs(settings)"
+      },
+      {
+        "file": "apps/backend/app/recovery_cli.py",
+        "line": 35,
+        "token": "settings",
+        "text": "with InstanceLock(settings.data_dir / \"settings\" / \"application.lock\"):"
+      },
+      {
+        "file": "apps/backend/app/recovery_cli.py",
+        "line": 36,
+        "token": "settings",
+        "text": "backup = _latest_backup(settings)"
+      },
+      {
+        "file": "apps/backend/app/recovery_cli.py",
+        "line": 37,
+        "token": "settings",
+        "text": "safety = restore_database_backup(settings, backup)"
+      },
+      {
+        "file": "apps/backend/app/recovery_cli.py",
+        "line": 41,
+        "token": "settings",
+        "text": "def export_existing_data(settings: Settings) -> dict[str, str]:"
+      },
+      {
+        "file": "apps/backend/app/recovery_cli.py",
+        "line": 42,
+        "token": "settings",
+        "text": "root = ensure_data_dirs(settings)"
+      },
+      {
+        "file": "apps/backend/app/recovery_cli.py",
+        "line": 43,
+        "token": "settings",
+        "text": "with InstanceLock(root / \"settings\" / \"application.lock\"):"
+      },
+      {
+        "file": "apps/backend/app/recovery_cli.py",
+        "line": 44,
+        "token": "settings",
+        "text": "result = export_full_data(settings)"
+      },
+      {
+        "file": "apps/backend/app/recovery_cli.py",
+        "line": 48,
+        "token": "settings",
+        "text": "def import_existing_data(settings: Settings, archive: Path, confirmation: str) -> dict[str, str]:"
+      },
+      {
+        "file": "apps/backend/app/recovery_cli.py",
+        "line": 51,
+        "token": "settings",
+        "text": "root = ensure_data_dirs(settings)"
+      },
+      {
+        "file": "apps/backend/app/recovery_cli.py",
+        "line": 52,
+        "token": "settings",
+        "text": "with InstanceLock(root / \"settings\" / \"application.lock\"):"
+      },
+      {
+        "file": "apps/backend/app/recovery_cli.py",
+        "line": 53,
+        "token": "settings",
+        "text": "result = import_full_data(settings, archive)"
+      },
+      {
+        "file": "apps/backend/app/recovery_cli.py",
+        "line": 57,
+        "token": "settings",
+        "text": "def safe_reset(settings: Settings, confirmation: str) -> dict[str, str]:"
+      },
+      {
+        "file": "apps/backend/app/recovery_cli.py",
+        "line": 60,
+        "token": "settings",
+        "text": "root = ensure_data_dirs(settings)"
+      },
+      {
+        "file": "apps/backend/app/recovery_cli.py",
+        "line": 61,
+        "token": "settings",
+        "text": "lock = InstanceLock(root / \"settings\" / \"application.lock\")"
+      },
+      {
+        "file": "apps/backend/app/recovery_cli.py",
+        "line": 68,
+        "token": "settings",
+        "text": "ensure_data_dirs(settings)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

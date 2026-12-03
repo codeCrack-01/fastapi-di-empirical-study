@@ -1,0 +1,301 @@
+{
+  "full_name": "Liberation-Labs-THCoalition/Project-Pharos",
+  "commit_sha": "04cfa77645098f596a8d3e0e5d3571f15d4b0413",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 17,
+    "files_production": 17,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 17,
+    "py_loc": 2327,
+    "import_table": {
+      "logging": 11,
+      "os": 9,
+      "json": 7,
+      "pathlib": 7,
+      "mlx_lm": 7,
+      "app": 6,
+      "sqlalchemy": 6,
+      "time": 4,
+      "typing": 4,
+      "httpx": 4,
+      "fastapi": 4,
+      "argparse": 3,
+      "re": 3,
+      "pharos": 2,
+      "mlx": 2,
+      "sys": 2,
+      "http": 2,
+      "torch": 2,
+      "sqlite3": 2,
+      "flask": 2,
+      "sentence_transformers": 2,
+      "networkx": 2,
+      "numpy": 2,
+      "pydantic_settings": 2,
+      "contextlib": 2,
+      "pydantic": 2,
+      "datetime": 2,
+      "collections": 1,
+      "transformers": 1,
+      "subprocess": 1,
+      "tempfile": 1
+    },
+    "hits": [
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/config.py",
+        "line": 47,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 30,
+        "token": "app.state",
+        "text": "app.state.mnemosyne = MnemosyneManager(settings)"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 31,
+        "token": "app.state",
+        "text": "await app.state.mnemosyne.initialize()"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "persona_path = Path(settings.persona_file)"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 36,
+        "token": "app.state",
+        "text": "app.state.persona = persona_path.read_text()"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 38,
+        "token": "app.state",
+        "text": "app.state.persona = \"\""
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 41,
+        "token": "app.state",
+        "text": "app.state.ogpsa = OGPSAGate(enabled=settings.ogpsa_enabled)"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "packs_dir = Path(settings.pharos_packs_dir)"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 45,
+        "token": "app.state",
+        "text": "app.state.packs = []"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 50,
+        "token": "app.state",
+        "text": "app.state.packs.append(pack_data)"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 56,
+        "token": "app.state",
+        "text": "await app.state.mnemosyne.close()"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 61,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 63,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins.split(\",\"),"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 86,
+        "token": "settings",
+        "text": "\"agent\": settings.agent_name,"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 87,
+        "token": "settings",
+        "text": "\"model\": settings.llm_model,"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 88,
+        "token": "settings",
+        "text": "\"ogpsa\": settings.ogpsa_enabled,"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 89,
+        "token": "app.state",
+        "text": "\"packs_loaded\": len(app.state.packs),"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 97,
+        "token": "app.state",
+        "text": "if app.state.ogpsa.enabled:"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 98,
+        "token": "app.state",
+        "text": "req.message = app.state.ogpsa.filter(req.message)"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 101,
+        "token": "app.state",
+        "text": "context = await app.state.mnemosyne.retrieve(req.message, session_id=req.session_id)"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 108,
+        "token": "settings",
+        "text": "f\"{settings.hipporag_url}/search\","
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 119,
+        "token": "app.state",
+        "text": "persona=app.state.persona,"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 122,
+        "token": "app.state",
+        "text": "packs=app.state.packs,"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 134,
+        "token": "settings",
+        "text": "f\"{settings.llm_url}/v1/chat/completions\","
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 136,
+        "token": "settings",
+        "text": "\"model\": settings.llm_model,"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 150,
+        "token": "app.state",
+        "text": "await app.state.mnemosyne.store("
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 167,
+        "token": "app.state",
+        "text": "result = await app.state.mnemosyne.consolidate()"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/main.py",
+        "line": 174,
+        "token": "app.state",
+        "text": "results = await app.state.mnemosyne.retrieve("
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/mnemosyne.py",
+        "line": 25,
+        "token": "settings",
+        "text": "def __init__(self, settings):"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/mnemosyne.py",
+        "line": 26,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "deploy/multiverse/kintsugi-agent/app/mnemosyne.py",
+        "line": 33,
+        "token": "settings",
+        "text": "self.settings.database_url,"
+      },
+      {
+        "file": "deploy/multiverse/rivet-agent/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "deploy/multiverse/rivet-agent/app/config.py",
+        "line": 50,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "deploy/multiverse/rivet-agent/app/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "deploy/multiverse/rivet-agent/app/main.py",
+        "line": 34,
+        "token": "app.state",
+        "text": "app.state.mnemosyne = MnemosyneManager(settings)"
+      },
+      {
+        "file": "deploy/multiverse/rivet-agent/app/main.py",
+        "line": 35,
+        "token": "app.state",
+        "text": "await app.state.mnemosyne.initialize()"
+      },
+      {
+        "file": "deploy/multiverse/rivet-agent/app/main.py",
+        "line": 38,
+        "token": "app.state",
+        "text": "app.state.ogpsa = OGPSAGate(enabled=settings.ogpsa_enabled)"
+      },
+      {
+        "file": "deploy/multiverse/rivet-agent/app/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "packs_dir = Path(settings.pharos_packs_dir)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

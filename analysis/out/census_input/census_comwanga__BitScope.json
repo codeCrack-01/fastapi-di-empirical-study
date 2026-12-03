@@ -1,0 +1,308 @@
+{
+  "full_name": "comwanga/BitScope",
+  "commit_sha": "43047023d1d26e613089ad6b175a43edaf951975",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 50,
+    "security_total": 0,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 2
+  },
+  "depends_total": 50,
+  "coverage": {
+    "files_total": 176,
+    "files_production": 122,
+    "files_test": 54,
+    "pct_production": 0.6932
+  },
+  "stars_gh": 5,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 176,
+    "py_loc": 31532,
+    "import_table": {
+      "app": 630,
+      "typing": 44,
+      "pydantic": 44,
+      "fastapi": 44,
+      "pytest": 33,
+      "__future__": 29,
+      "datetime": 28,
+      "json": 23,
+      "uuid": 19,
+      "pathlib": 18,
+      "decimal": 10,
+      "dataclasses": 9,
+      "collections": 7,
+      "enum": 6,
+      "hashlib": 6,
+      "re": 3,
+      "sqlite3": 3,
+      "secrets": 2,
+      "httpx": 2,
+      "threading": 2,
+      "io": 2,
+      "zipfile": 2,
+      "os": 2,
+      "ecdsa": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "starlette": 1,
+      "hmac": 1,
+      "asyncio": 1,
+      "anyio": 1,
+      "itertools": 1,
+      "urllib": 1,
+      "shlex": 1,
+      "shutil": 1,
+      "tempfile": 1,
+      "struct": 1,
+      "types": 1,
+      "copy": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 72,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "docs_enabled = settings.app_environment == \"development\""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestBodyLimitMiddleware, max_body_bytes=settings.max_request_body_bytes)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 24,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.backend_trusted_hosts)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 26,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "allow_origins=settings.backend_cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(health.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(node.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "app.include_router(peers.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(blocks.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(transactions.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(mempool.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "app.include_router(fees.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(addresses.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(descriptors.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "include_router",
+        "text": "app.include_router(indexer.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "app.include_router(wallets.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "app.include_router(regtest.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "app.include_router(demo.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(scripts.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(taproot.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "app.include_router(multisig.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(timelocks.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(psbt.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "app.include_router(rpc_explorer.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "app.include_router(learning.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "app.include_router(integrations.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(keys.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(live.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(labs.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(reviewer.router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(scenarios.catalog_router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(scenarios.run_router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

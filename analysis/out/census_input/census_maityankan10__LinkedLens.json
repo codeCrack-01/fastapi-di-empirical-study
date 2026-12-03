@@ -1,0 +1,222 @@
+{
+  "full_name": "maityankan10/LinkedLens",
+  "commit_sha": "2a9daec320ea35291d694f33fffc818c46eff1e3",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 4,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 4,
+  "coverage": {
+    "files_total": 34,
+    "files_production": 34,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 34,
+    "py_loc": 1553,
+    "import_table": {
+      "app": 41,
+      "sqlalchemy": 27,
+      "alembic": 9,
+      "typing": 9,
+      "uuid": 7,
+      "slowapi": 5,
+      "datetime": 5,
+      "fastapi": 4,
+      "__future__": 4,
+      "pydantic": 2,
+      "json": 2,
+      "asyncio": 2,
+      "logging": 1,
+      "pydantic_settings": 1,
+      "functools": 1,
+      "re": 1,
+      "anthropic": 1,
+      "apify_client": 1
+    },
+    "hits": [
+      {
+        "file": "main.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name)"
+      },
+      {
+        "file": "main.py",
+        "line": 15,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "main.py",
+        "line": 17,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SlowAPIMiddleware)"
+      },
+      {
+        "file": "main.py",
+        "line": 19,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "main.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "app.include_router(users.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "main.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "app.include_router(linkedin.router, prefix=\"/api/v1/linkedin\")"
+      },
+      {
+        "file": "main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "\"app\": settings.app_name,"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 19,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url.replace(\"aiomysql\", \"pymysql\"))"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 49,
+        "token": "settings",
+        "text": "url = config.get_main_option(\"sqlalchemy.url\", settings.database_url.replace(\"aiomysql\", \"pymysql\"))"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "def get_settings():"
+      },
+      {
+        "file": "app/core/database.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/core/database.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/core/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "app/core/database.py",
+        "line": 9,
+        "token": "settings",
+        "text": "echo=settings.debug,"
+      },
+      {
+        "file": "app/services/ai.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/services/ai.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/services/ai.py",
+        "line": 11,
+        "token": "settings",
+        "text": "client = anthropic.AsyncAnthropic(api_key=settings.anthropic_api_key)"
+      },
+      {
+        "file": "app/services/apify.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/services/apify.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/services/apify.py",
+        "line": 8,
+        "token": "settings",
+        "text": "client = ApifyClient(settings.apify_api_token)"
+      },
+      {
+        "file": "app/services/apify.py",
+        "line": 10,
+        "token": "settings",
+        "text": "run = client.actor(settings.apify_profile_actor).call(run_input={"
+      },
+      {
+        "file": "app/services/apify.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/services/apify.py",
+        "line": 27,
+        "token": "settings",
+        "text": "client = ApifyClient(settings.apify_api_token)"
+      },
+      {
+        "file": "app/services/apify.py",
+        "line": 29,
+        "token": "settings",
+        "text": "run = client.actor(settings.apify_posts_actor).call(run_input={"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 29
+}

@@ -1,0 +1,322 @@
+{
+  "full_name": "wenjiayi123/xiaoyi-maritime-ai",
+  "commit_sha": "3c28a040ba41309ddb65a40df2a821131d5ec5b2",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 126,
+    "files_production": 89,
+    "files_test": 37,
+    "pct_production": 0.7063
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 126,
+    "py_loc": 33784,
+    "import_table": {
+      "app": 274,
+      "__future__": 89,
+      "pathlib": 69,
+      "typing": 68,
+      "json": 60,
+      "fastapi": 53,
+      "datetime": 50,
+      "hashlib": 48,
+      "urllib": 29,
+      "re": 26,
+      "uuid": 24,
+      "argparse": 24,
+      "dataclasses": 22,
+      "pydantic": 20,
+      "time": 18,
+      "sys": 18,
+      "os": 16,
+      "collections": 13,
+      "threading": 13,
+      "pytest": 9,
+      "math": 8,
+      "subprocess": 7,
+      "shutil": 5,
+      "csv": 5,
+      "logging": 4,
+      "starlette": 4,
+      "random": 4,
+      "scripts": 4,
+      "statistics": 3,
+      "io": 3,
+      "zipfile": 3,
+      "unicodedata": 2,
+      "base64": 2,
+      "http": 2,
+      "sqlite3": 2,
+      "copy": 2,
+      "tempfile": 2,
+      "transformers": 2,
+      "platform": 2,
+      "itertools": 1,
+      "contextlib": 1,
+      "ipaddress": 1,
+      "asyncio": 1,
+      "functools": 1,
+      "hmac": 1,
+      "traceback": 1,
+      "tarfile": 1,
+      "torch": 1,
+      "peft": 1,
+      "unittest": 1,
+      "html": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "app/automation.py",
+        "line": 44,
+        "token": "settings",
+        "text": "\"show_settings\","
+      },
+      {
+        "file": "app/automation.py",
+        "line": 509,
+        "token": "settings",
+        "text": "return \"show_settings\", \"打开系统设置并核验服务状态。\", 0.97, ["
+      },
+      {
+        "file": "app/automation.py",
+        "line": 510,
+        "token": "settings",
+        "text": "_action(\"show_settings\", \"打开系统设置\", \"settings\", phase=\"执行\"),"
+      },
+      {
+        "file": "app/automation.py",
+        "line": 511,
+        "token": "settings",
+        "text": "_action(\"verify_view\", \"核验知识索引与接口状态\", \"settings-ready\", {\"view\": \"settings\"}, phase=\"核验\"),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "from app.settings import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "settings.validate_startup()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.docs_enabled else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "redoc_url=\"/redoc\" if settings.docs_enabled else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 62,
+        "token": "settings",
+        "text": "openapi_url=\"/openapi.json\" if settings.docs_enabled else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 66,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 68,
+        "token": "settings",
+        "text": "allow_origins=list(settings.cors_origins),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 76,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(settings.allowed_hosts))"
+      },
+      {
+        "file": "app/main.py",
+        "line": 77,
+        "token": "add_middleware",
+        "text": "app.add_middleware(GZipMiddleware, minimum_size=1000)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 78,
+        "token": "add_middleware",
+        "text": "app.add_middleware(IdempotencyMiddleware, settings=settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 79,
+        "token": "add_middleware",
+        "text": "app.add_middleware(PlatformMiddleware, settings=settings, telemetry=telemetry)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 81,
+        "token": "include_router",
+        "text": "app.include_router(automation_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 82,
+        "token": "include_router",
+        "text": "app.include_router(advanced_rl_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 83,
+        "token": "include_router",
+        "text": "app.include_router(connectors_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 84,
+        "token": "include_router",
+        "text": "app.include_router(knowledge_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 85,
+        "token": "include_router",
+        "text": "app.include_router(knowledge_intake_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 86,
+        "token": "include_router",
+        "text": "app.include_router(operations_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 87,
+        "token": "include_router",
+        "text": "app.include_router(realtime_port_simulator_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 88,
+        "token": "include_router",
+        "text": "app.include_router(capability_hub_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 89,
+        "token": "include_router",
+        "text": "app.include_router(domain_context_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 90,
+        "token": "include_router",
+        "text": "app.include_router(evidence_fusion_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 91,
+        "token": "include_router",
+        "text": "app.include_router(orchestrator_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 92,
+        "token": "include_router",
+        "text": "app.include_router(governance_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 93,
+        "token": "include_router",
+        "text": "app.include_router(evaluation_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 94,
+        "token": "include_router",
+        "text": "app.include_router(rl_mission_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 95,
+        "token": "include_router",
+        "text": "app.include_router(rl_lab_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 96,
+        "token": "include_router",
+        "text": "app.include_router(sailing_simulator_launcher_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 97,
+        "token": "include_router",
+        "text": "app.include_router(simulator_launcher_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 98,
+        "token": "include_router",
+        "text": "app.include_router(linked_system_launcher_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 99,
+        "token": "include_router",
+        "text": "app.include_router(conversations_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 100,
+        "token": "include_router",
+        "text": "app.include_router(model_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 101,
+        "token": "include_router",
+        "text": "app.include_router(system_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 102,
+        "token": "include_router",
+        "text": "app.include_router(system_linkage_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 153,
+        "token": "settings",
+        "text": "if settings.chat_retention_enabled"
+      },
+      {
+        "file": "app/main.py",
+        "line": 217,
+        "token": "settings",
+        "text": "if settings.chat_retention_enabled:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 223,
+        "token": "settings",
+        "text": "retention_days=settings.chat_retention_days,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

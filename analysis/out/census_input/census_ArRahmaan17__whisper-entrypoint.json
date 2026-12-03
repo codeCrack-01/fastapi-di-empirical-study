@@ -1,0 +1,307 @@
+{
+  "full_name": "ArRahmaan17/whisper-entrypoint",
+  "commit_sha": "e269e8058462cf8557ffeef50cc21f41d92e2bc3",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 23,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 23,
+  "coverage": {
+    "files_total": 39,
+    "files_production": 32,
+    "files_test": 7,
+    "pct_production": 0.8205
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 39,
+    "py_loc": 3105,
+    "import_table": {
+      "app": 22,
+      "typing": 13,
+      "sqlalchemy": 9,
+      "pathlib": 7,
+      "pydantic": 7,
+      "torch": 7,
+      "datetime": 6,
+      "types": 6,
+      "collections": 5,
+      "fastapi": 5,
+      "enum": 3,
+      "redis": 3,
+      "rq": 3,
+      "os": 3,
+      "platform": 3,
+      "psutil": 3,
+      "dataclasses": 2,
+      "uuid": 2,
+      "openvino": 2,
+      "json": 2,
+      "shutil": 2,
+      "whisper": 2,
+      "tempfile": 2,
+      "pytest": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "csv": 1,
+      "io": 1,
+      "subprocess": 1,
+      "contextlib": 1,
+      "time": 1,
+      "socket": 1,
+      "multiprocessing": 1,
+      "asyncio": 1,
+      "hashlib": 1,
+      "zipfile": 1,
+      "wave": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 81,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 14,
+        "token": "settings",
+        "text": "connect_args = {\"check_same_thread\": False} if settings.database_url.startswith(\"sqlite\") else {}"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 15,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, pool_pre_ping=True, connect_args=connect_args)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "settings.ensure_directories()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 27,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "allow_origins=settings.origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "backend/app/queue.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/app/queue.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/queue.py",
+        "line": 9,
+        "token": "settings",
+        "text": "redis_connection = Redis.from_url(settings.redis_url)"
+      },
+      {
+        "file": "backend/app/tasks.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/app/tasks.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/tasks.py",
+        "line": 43,
+        "token": "settings",
+        "text": "legacy = str(parameters.get(\"device\", settings.default_device))"
+      },
+      {
+        "file": "backend/app/tasks.py",
+        "line": 49,
+        "token": "settings",
+        "text": "allow_fallback=bool(parameters.get(\"allow_fallback\", settings.allow_device_fallback)),"
+      },
+      {
+        "file": "backend/app/tasks.py",
+        "line": 55,
+        "token": "settings",
+        "text": "worker_backend = settings.worker_backend"
+      },
+      {
+        "file": "backend/app/tasks.py",
+        "line": 73,
+        "token": "settings",
+        "text": "engine_name = str(parameters.get(\"engine\", settings.default_engine))"
+      },
+      {
+        "file": "backend/app/tasks.py",
+        "line": 81,
+        "token": "settings",
+        "text": "model=str(parameters.get(\"model\", settings.default_model)),"
+      },
+      {
+        "file": "backend/app/tasks.py",
+        "line": 128,
+        "token": "settings",
+        "text": "output_dir = settings.output_dir / job.id"
+      },
+      {
+        "file": "backend/app/tasks.py",
+        "line": 144,
+        "token": "settings",
+        "text": "worker = db.get(WorkerHeartbeat, settings.worker_name)"
+      },
+      {
+        "file": "backend/app/tasks.py",
+        "line": 197,
+        "token": "settings",
+        "text": "worker_id=settings.worker_name,"
+      },
+      {
+        "file": "backend/app/tasks.py",
+        "line": 205,
+        "token": "settings",
+        "text": "model=str(parameters.get(\"model\", settings.default_model)),"
+      },
+      {
+        "file": "backend/app/tasks.py",
+        "line": 207,
+        "token": "settings",
+        "text": "cache_dir=settings.model_cache_dir,"
+      },
+      {
+        "file": "backend/app/tasks.py",
+        "line": 233,
+        "token": "settings",
+        "text": "formats = parameters.get(\"output_formats\") or settings.output_formats"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 21,
+        "token": "settings",
+        "text": "provider = create_provider_registry().get(settings.worker_backend)"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 40,
+        "token": "settings",
+        "text": "\"backend\": settings.worker_backend.value,"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 46,
+        "token": "settings",
+        "text": "heartbeat = db.get(WorkerHeartbeat, settings.worker_name)"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 48,
+        "token": "settings",
+        "text": "heartbeat = WorkerHeartbeat(worker_name=settings.worker_name)"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 51,
+        "token": "settings",
+        "text": "heartbeat.backend = settings.worker_backend.value"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 53,
+        "token": "settings",
+        "text": "heartbeat.max_concurrency = settings.max_concurrent_jobs"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 63,
+        "token": "settings",
+        "text": "stop.wait(settings.worker_heartbeat_seconds)"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 73,
+        "token": "settings",
+        "text": "connection = Redis.from_url(settings.redis_url)"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 75,
+        "token": "settings",
+        "text": "Queue(queue_name(settings.worker_backend), connection=connection, default_timeout=-1),"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 79,
+        "token": "settings",
+        "text": "worker_name = os.getenv(\"WORKER_NAME\", f\"{socket.gethostname()}-{settings.worker_backend.value}\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

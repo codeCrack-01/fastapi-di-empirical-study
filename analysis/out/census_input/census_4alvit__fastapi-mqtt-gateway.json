@@ -1,0 +1,318 @@
+{
+  "full_name": "4alvit/fastapi-mqtt-gateway",
+  "commit_sha": "9256e10ca0380922ccc1f3a3ffee7a62bb718061",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 5,
+    "yield_dep_total": 0
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 21,
+    "files_production": 14,
+    "files_test": 7,
+    "pct_production": 0.6667
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 21,
+    "py_loc": 4071,
+    "import_table": {
+      "fastapi_mqtt_gateway": 38,
+      "fastapi": 12,
+      "__future__": 9,
+      "paho": 7,
+      "slowapi": 6,
+      "asyncio": 6,
+      "pydantic": 6,
+      "pytest": 6,
+      "argparse": 5,
+      "json": 5,
+      "subprocess": 5,
+      "sys": 5,
+      "pathlib": 5,
+      "re": 4,
+      "tempfile": 4,
+      "typing": 4,
+      "collections": 4,
+      "unittest": 4,
+      "datetime": 3,
+      "contextlib": 3,
+      "structlog": 3,
+      "jwt": 3,
+      "hashlib": 2,
+      "io": 2,
+      "os": 2,
+      "shutil": 2,
+      "tomllib": 2,
+      "urllib": 2,
+      "release_control": 2,
+      "time": 2,
+      "uuid": 2,
+      "threading": 2,
+      "gzip": 1,
+      "tarfile": 1,
+      "fnmatch": 1,
+      "base64": 1,
+      "stat": 1,
+      "zipfile": 1,
+      "publish_verified": 1,
+      "hmac": 1,
+      "anyio": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "ssl": 1,
+      "dataclasses": 1,
+      "httpx": 1,
+      "inspect": 1,
+      "starlette": 1
+    },
+    "hits": [
+      {
+        "file": "scripts/package_release.py",
+        "line": 38,
+        "token": "settings",
+        "text": "# These local agent settings and generated reports are not distribution inputs."
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/__init__.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from fastapi_mqtt_gateway.core.config import Settings, get_settings"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/__init__.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "__all__ = [\"Settings\", \"get_settings\"]"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from fastapi_mqtt_gateway.core.config import get_settings"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/main.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "logger.info(\"Starting application\", version=settings.app_version)"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "mqtt_client = MQTTClient(settings)"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "mqtt_service = MQTTService(mqtt_client, settings)"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/main.py",
+        "line": 42,
+        "token": "app.state",
+        "text": "app.state.mqtt_client = mqtt_client"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/main.py",
+        "line": 43,
+        "token": "app.state",
+        "text": "app.state.mqtt_service = mqtt_service"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/main.py",
+        "line": 53,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/main.py",
+        "line": 59,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.debug else None,"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "redoc_url=\"/redoc\" if settings.debug else None,"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/main.py",
+        "line": 63,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_allowed_origins,"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/main.py",
+        "line": 71,
+        "token": "settings",
+        "text": "limiter.enabled = settings.rate_limit_enabled"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/main.py",
+        "line": 72,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/main.py",
+        "line": 78,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/main.py",
+        "line": 82,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"version\": settings.app_version}"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/api/__init__.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "from fastapi_mqtt_gateway.core.config import get_settings"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/api/__init__.py",
+        "line": 54,
+        "token": "app.state",
+        "text": "client: MQTTClient = request.app.state.mqtt_client"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/api/__init__.py",
+        "line": 59,
+        "token": "app.state",
+        "text": "service: MQTTService = request.app.state.mqtt_service"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/api/__init__.py",
+        "line": 70,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/api/__init__.py",
+        "line": 71,
+        "token": "settings",
+        "text": "username_ok = hmac.compare_digest(username.encode(), settings.api_username.encode())"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/api/__init__.py",
+        "line": 72,
+        "token": "settings",
+        "text": "password_ok = hmac.compare_digest(password.encode(), settings.api_password.encode())"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/api/__init__.py",
+        "line": 79,
+        "token": "settings",
+        "text": "expires_in = settings.jwt_access_token_expire_minutes * 60"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/api/__init__.py",
+        "line": 149,
+        "token": "get_settings",
+        "text": "version=get_settings().app_version,"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/api/__init__.py",
+        "line": 159,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/api/__init__.py",
+        "line": 174,
+        "token": "settings",
+        "text": "websocket.receive_json(), timeout=settings.websocket_auth_timeout"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/api/__init__.py",
+        "line": 189,
+        "token": "settings",
+        "text": "if not requested or len(requested) > settings.websocket_max_topics:"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/api/__init__.py",
+        "line": 192,
+        "token": "settings",
+        "text": "authorize_topic(topic, settings, subscription=True)"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/api/__init__.py",
+        "line": 199,
+        "token": "app.state",
+        "text": "mqtt_client: MQTTClient = websocket.app.state.mqtt_client"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/api/__init__.py",
+        "line": 200,
+        "token": "app.state",
+        "text": "mqtt_service: MQTTService = websocket.app.state.mqtt_service"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/api/__init__.py",
+        "line": 201,
+        "token": "settings",
+        "text": "message_queue: asyncio.Queue[MQTTMessage] = asyncio.Queue(maxsize=settings.websocket_queue_size)"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/api/__init__.py",
+        "line": 210,
+        "token": "settings",
+        "text": "if len(payload) > settings.max_message_bytes:"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/api/__init__.py",
+        "line": 241,
+        "token": "settings",
+        "text": "settings.websocket_send_timeout,"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/api/__init__.py",
+        "line": 263,
+        "token": "settings",
+        "text": "timeout=settings.websocket_send_timeout,"
+      },
+      {
+        "file": "src/fastapi_mqtt_gateway/core/auth.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from fastapi_mqtt_gateway.core.config import get_settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

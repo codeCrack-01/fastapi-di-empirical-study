@@ -1,0 +1,315 @@
+{
+  "full_name": "59psi/headroom",
+  "commit_sha": "b753faa2a7eceb206ddb448dd28d276cdd8941fb",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 86,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 86,
+  "coverage": {
+    "files_total": 94,
+    "files_production": 67,
+    "files_test": 27,
+    "pct_production": 0.7128
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 94,
+    "py_loc": 10683,
+    "import_table": {
+      "headroom": 238,
+      "sqlalchemy": 82,
+      "fastapi": 39,
+      "__future__": 37,
+      "datetime": 28,
+      "pytest": 26,
+      "logging": 15,
+      "pathlib": 15,
+      "PIL": 9,
+      "asyncio": 8,
+      "os": 8,
+      "pydantic": 8,
+      "io": 8,
+      "time": 7,
+      "httpx": 6,
+      "shutil": 5,
+      "zeroconf": 5,
+      "json": 4,
+      "collections": 3,
+      "tempfile": 3,
+      "typing": 3,
+      "secrets": 3,
+      "dataclasses": 3,
+      "urllib": 3,
+      "enum": 2,
+      "argon2": 2,
+      "rembg": 2,
+      "tarfile": 2,
+      "base64": 2,
+      "anthropic": 2,
+      "a": 2,
+      "statistics": 2,
+      "html": 2,
+      "qrcode": 2,
+      "socket": 2,
+      "webauthn": 2,
+      "tests": 2,
+      "contextlib": 1,
+      "starlette": 1,
+      "pydantic_settings": 1,
+      "order": 1,
+      "shlex": 1,
+      "importlib": 1,
+      "uuid": 1,
+      "pillow_heif": 1
+    },
+    "hits": [
+      {
+        "file": "src/headroom/app.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from headroom.config import env_flag, settings"
+      },
+      {
+        "file": "src/headroom/app.py",
+        "line": 91,
+        "token": "settings",
+        "text": "settings.upload_dir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "src/headroom/app.py",
+        "line": 92,
+        "token": "settings",
+        "text": "(settings.upload_dir / \"cases\").mkdir(exist_ok=True)"
+      },
+      {
+        "file": "src/headroom/app.py",
+        "line": 93,
+        "token": "settings",
+        "text": "(settings.upload_dir / \"hats\").mkdir(exist_ok=True)"
+      },
+      {
+        "file": "src/headroom/app.py",
+        "line": 94,
+        "token": "settings",
+        "text": "branding_dir = settings.upload_dir / \"branding\""
+      },
+      {
+        "file": "src/headroom/app.py",
+        "line": 100,
+        "token": "settings",
+        "text": "# color filter chips behave consistently (guarded by a settings flag)."
+      },
+      {
+        "file": "src/headroom/app.py",
+        "line": 101,
+        "token": "settings",
+        "text": "from headroom.services import auth_service, hat_service, settings_service"
+      },
+      {
+        "file": "src/headroom/app.py",
+        "line": 104,
+        "token": "settings",
+        "text": "if await settings_service.get_setting(db, \"color_names_normalized_v1\") is None:"
+      },
+      {
+        "file": "src/headroom/app.py",
+        "line": 106,
+        "token": "settings",
+        "text": "await settings_service.set_setting(db, \"color_names_normalized_v1\", \"done\")"
+      },
+      {
+        "file": "src/headroom/app.py",
+        "line": 116,
+        "token": "settings",
+        "text": "settings.anthropic_model, settings.upload_dir)"
+      },
+      {
+        "file": "src/headroom/app.py",
+        "line": 187,
+        "token": "app.state",
+        "text": "app.state.session_factory = async_session"
+      },
+      {
+        "file": "src/headroom/app.py",
+        "line": 189,
+        "token": "add_middleware",
+        "text": "app.add_middleware(AuthGateMiddleware)"
+      },
+      {
+        "file": "src/headroom/app.py",
+        "line": 190,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/headroom/app.py",
+        "line": 192,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "src/headroom/app.py",
+        "line": 198,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "src/headroom/app.py",
+        "line": 206,
+        "token": "settings",
+        "text": "StaticFiles(directory=str(settings.upload_dir), check_dir=False),"
+      },
+      {
+        "file": "src/headroom/auth.py",
+        "line": 9,
+        "token": "app.state",
+        "text": "The middleware resolves users through `request.app.state.session_factory`"
+      },
+      {
+        "file": "src/headroom/auth.py",
+        "line": 38,
+        "token": "app.state",
+        "text": "session_factory = request.app.state.session_factory"
+      },
+      {
+        "file": "src/headroom/auth.py",
+        "line": 56,
+        "token": "request.state",
+        "text": "user = getattr(request.state, \"user\", None) or await resolve_user(request)"
+      },
+      {
+        "file": "src/headroom/auth.py",
+        "line": 87,
+        "token": "request.state",
+        "text": "request.state.user = user"
+      },
+      {
+        "file": "src/headroom/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "src/headroom/config.py",
+        "line": 57,
+        "token": "settings",
+        "text": "# you want a different model, or use POST /api/settings/api-key/test in"
+      },
+      {
+        "file": "src/headroom/config.py",
+        "line": 76,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "src/headroom/database.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from headroom.config import settings"
+      },
+      {
+        "file": "src/headroom/database.py",
+        "line": 9,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, echo=False)"
+      },
+      {
+        "file": "src/headroom/database.py",
+        "line": 91,
+        "token": "settings",
+        "text": "if \"app_settings\" not in existing_tables:"
+      },
+      {
+        "file": "src/headroom/database.py",
+        "line": 94,
+        "token": "settings",
+        "text": "\"CREATE TABLE app_settings (\""
+      },
+      {
+        "file": "src/headroom/models/app_setting.py",
+        "line": 10,
+        "token": "settings",
+        "text": "\"\"\"Key-value store for app-level settings (API keys, prefs, etc.).\"\"\""
+      },
+      {
+        "file": "src/headroom/models/app_setting.py",
+        "line": 12,
+        "token": "settings",
+        "text": "__tablename__ = \"app_settings\""
+      },
+      {
+        "file": "src/headroom/routes/__init__.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from headroom.routes.settings import router as settings_router"
+      },
+      {
+        "file": "src/headroom/routes/__init__.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "api_router.include_router(health_router)"
+      },
+      {
+        "file": "src/headroom/routes/__init__.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "api_router.include_router(public_router)"
+      },
+      {
+        "file": "src/headroom/routes/__init__.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "api_router.include_router(auth_router)"
+      },
+      {
+        "file": "src/headroom/routes/__init__.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "api_router.include_router(cases_router)"
+      },
+      {
+        "file": "src/headroom/routes/__init__.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "api_router.include_router(import_jobs_router)"
+      },
+      {
+        "file": "src/headroom/routes/__init__.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "api_router.include_router(hats_router)"
+      },
+      {
+        "file": "src/headroom/routes/__init__.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "api_router.include_router(rooms_router)"
+      },
+      {
+        "file": "src/headroom/routes/__init__.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "api_router.include_router(meta_router)"
+      },
+      {
+        "file": "src/headroom/routes/__init__.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "api_router.include_router(search_router)"
+      },
+      {
+        "file": "src/headroom/routes/__init__.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "api_router.include_router(settings_router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

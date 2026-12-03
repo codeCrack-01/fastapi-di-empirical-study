@@ -1,0 +1,201 @@
+{
+  "full_name": "klebgenomics/Kaptive-Web",
+  "commit_sha": "9ac5686cd9d94109cd5bdd3caa53ea434fd2360d",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 29,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 29,
+  "coverage": {
+    "files_total": 18,
+    "files_production": 15,
+    "files_test": 3,
+    "pct_production": 0.8333
+  },
+  "stars_gh": 11,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 18,
+    "py_loc": 1483,
+    "import_table": {
+      "kaptive_web": 18,
+      "fastapi": 12,
+      "kaptive": 8,
+      "structlog": 6,
+      "typing": 4,
+      "secrets": 3,
+      "sys": 3,
+      "starlette": 3,
+      "orjson": 3,
+      "asyncio": 3,
+      "gzip": 3,
+      "collections": 2,
+      "authlib": 2,
+      "uuid": 2,
+      "bz2": 2,
+      "lzma": 2,
+      "dataclasses": 2,
+      "datetime": 2,
+      "__future__": 1,
+      "argparse": 1,
+      "contextlib": 1,
+      "importlib": 1,
+      "pathlib": 1,
+      "uvicorn": 1,
+      "prometheus_fastapi_instrumentator": 1,
+      "re": 1,
+      "pydantic": 1,
+      "httpx2": 1,
+      "pydantic_settings": 1,
+      "logging": 1,
+      "aiosqlite": 1,
+      "rammappy": 1,
+      "io": 1
+    },
+    "hits": [
+      {
+        "file": "src/kaptive_web/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from kaptive_web.core.config import settings"
+      },
+      {
+        "file": "src/kaptive_web/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "_DIST = settings.app_name.lower()"
+      },
+      {
+        "file": "src/kaptive_web/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "db_path = settings.database_url.replace(\"sqlite+aiosqlite:///\", \"\")"
+      },
+      {
+        "file": "src/kaptive_web/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "logger.info(f\"Shutting down {settings.app_name}...\")"
+      },
+      {
+        "file": "src/kaptive_web/main.py",
+        "line": 67,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "src/kaptive_web/main.py",
+        "line": 78,
+        "token": "settings",
+        "text": "allow_origins=getattr(settings, \"cors_origins\", [\"http://localhost:8000\", \"http://127.0.0.1:8000\"]),"
+      },
+      {
+        "file": "src/kaptive_web/main.py",
+        "line": 83,
+        "token": "settings",
+        "text": "Middleware(SessionMiddleware, secret_key=getattr(settings, \"secret_key\", secrets.token_hex(32))),"
+      },
+      {
+        "file": "src/kaptive_web/main.py",
+        "line": 99,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "src/kaptive_web/main.py",
+        "line": 100,
+        "token": "include_router",
+        "text": "app.include_router(serotype.router)"
+      },
+      {
+        "file": "src/kaptive_web/api/routes/auth.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from kaptive_web.core.config import settings"
+      },
+      {
+        "file": "src/kaptive_web/api/routes/auth.py",
+        "line": 19,
+        "token": "settings",
+        "text": "return Repository(settings.database_url.replace(\"sqlite+aiosqlite:///\", \"\"))"
+      },
+      {
+        "file": "src/kaptive_web/core/auth.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from kaptive_web.core.config import settings"
+      },
+      {
+        "file": "src/kaptive_web/core/auth.py",
+        "line": 23,
+        "token": "settings",
+        "text": "client_id=settings.github_client_id,"
+      },
+      {
+        "file": "src/kaptive_web/core/auth.py",
+        "line": 24,
+        "token": "settings",
+        "text": "client_secret=settings.github_client_secret,"
+      },
+      {
+        "file": "src/kaptive_web/core/auth.py",
+        "line": 36,
+        "token": "settings",
+        "text": "client_id=settings.orcid_client_id,"
+      },
+      {
+        "file": "src/kaptive_web/core/auth.py",
+        "line": 37,
+        "token": "settings",
+        "text": "client_secret=settings.orcid_client_secret,"
+      },
+      {
+        "file": "src/kaptive_web/core/auth.py",
+        "line": 47,
+        "token": "settings",
+        "text": "random_part = secrets.token_urlsafe(settings.api_key_length)"
+      },
+      {
+        "file": "src/kaptive_web/core/auth.py",
+        "line": 48,
+        "token": "settings",
+        "text": "return f\"{settings.api_key_prefix}{random_part}\""
+      },
+      {
+        "file": "src/kaptive_web/core/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/kaptive_web/core/config.py",
+        "line": 10,
+        "token": "settings",
+        "text": "\"\"\"Application settings.\"\"\""
+      },
+      {
+        "file": "src/kaptive_web/core/config.py",
+        "line": 38,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "src/kaptive_web/services/pipeline.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from kaptive_web.core.config import settings"
+      },
+      {
+        "file": "src/kaptive_web/services/pipeline.py",
+        "line": 31,
+        "token": "settings",
+        "text": "repo = Repository(settings.database_url.replace(\"sqlite+aiosqlite:///\", \"\"))"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 23
+}

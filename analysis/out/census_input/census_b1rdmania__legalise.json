@@ -1,0 +1,364 @@
+{
+  "full_name": "b1rdmania/legalise",
+  "commit_sha": "0a5126920882510dc122f1952ab7221652673650",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 176,
+    "security_total": 0,
+    "annotated_depends_total": 6,
+    "yield_dep_total": 4
+  },
+  "depends_total": 176,
+  "coverage": {
+    "files_total": 383,
+    "files_production": 265,
+    "files_test": 118,
+    "pct_production": 0.6919
+  },
+  "stars_gh": 21,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 383,
+    "py_loc": 81357,
+    "import_table": {
+      "app": 1229,
+      "sqlalchemy": 395,
+      "__future__": 335,
+      "uuid": 186,
+      "pytest": 111,
+      "typing": 84,
+      "fastapi": 83,
+      "datetime": 82,
+      "alembic": 51,
+      "json": 48,
+      "dataclasses": 39,
+      "pydantic": 36,
+      "pathlib": 28,
+      "os": 24,
+      "unittest": 24,
+      "collections": 23,
+      "hashlib": 20,
+      "io": 19,
+      "re": 19,
+      "structlog": 17,
+      "asyncio": 16,
+      "sys": 16,
+      "docx": 14,
+      "urllib": 13,
+      "examples": 13,
+      "httpx": 12,
+      "types": 11,
+      "zipfile": 11,
+      "cryptography": 11,
+      "logging": 9,
+      "time": 9,
+      "fastapi_users": 9,
+      "botocore": 9,
+      "contrib": 9,
+      "base64": 8,
+      "httpx_oauth": 7,
+      "argparse": 7,
+      "tests": 7,
+      "pytest_asyncio": 6,
+      "arq": 5,
+      "enum": 5,
+      "contextlib": 4,
+      "starlette": 4,
+      "jsonschema": 4,
+      "fastapi_users_db_sqlalchemy": 4,
+      "the": 4,
+      "importlib": 4,
+      "subprocess": 4,
+      "socket": 4,
+      "functools": 3,
+      "a": 3,
+      "jwt": 3,
+      "scripts": 3,
+      "an": 2,
+      "statistics": 2,
+      "html": 2,
+      "packaging": 2,
+      "fastembed": 2,
+      "yaml": 2,
+      "boto3": 2,
+      "pypdf": 2,
+      "platform": 2,
+      "pyseccomp": 2,
+      "presidio_analyzer": 2,
+      "openai": 2,
+      "redis": 2,
+      "copy": 2,
+      "http": 2,
+      "0012": 1,
+      "this": 1,
+      "email_validator": 1,
+      "that": 1,
+      "pydantic_settings": 1,
+      "resend": 1,
+      "math": 1,
+      "anyio": 1,
+      "secrets": 1,
+      "traceback": 1,
+      "sentry_sdk": 1,
+      "membership": 1,
+      "ipaddress": 1,
+      "binascii": 1,
+      "raw": 1,
+      "pdfplumber": 1,
+      "abc": 1,
+      "its": 1,
+      "resource": 1,
+      "shlex": 1,
+      "pgvector": 1,
+      "cycle": 1,
+      "anthropic": 1,
+      "current": 1,
+      "ast": 1,
+      "module": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 25,
+        "token": "settings",
+        "text": "\"sqlalchemy.url\", settings.migration_dsn or settings.postgres_dsn"
+      },
+      {
+        "file": "backend/alembic/versions/0041_matter_default_model_sonnet.py",
+        "line": 9,
+        "token": "settings",
+        "text": "(settings, seed, ORM default, .env), so align the DB column default too —"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "from app.api.settings import router as settings_router"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 81,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.postgres_dsn, echo=False)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 82,
+        "token": "app.state",
+        "text": "app.state.engine = engine"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 83,
+        "token": "app.state",
+        "text": "app.state.session_factory = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 88,
+        "token": "settings",
+        "text": "logger.info(\"legalise.startup.db_ok\", dsn_host=settings.postgres_dsn.split(\"@\")[-1].split(\"/\")[0])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 100,
+        "token": "settings",
+        "text": "_is_dev_env = settings.environment in _DEV_ENVIRONMENTS"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 112,
+        "token": "settings",
+        "text": "_sync_dsn = settings.postgres_dsn.replace(\"+asyncpg\", \"+psycopg\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 159,
+        "token": "settings",
+        "text": "if settings.environment in {\"development\", \"dev\", \"local\", \"demo\"}:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 161,
+        "token": "app.state",
+        "text": "async with app.state.session_factory() as session:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 180,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 182,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 188,
+        "token": "add_middleware",
+        "text": "app.add_middleware(AuditMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 240,
+        "token": "request.state",
+        "text": "actor_id = getattr(request.state, \"user_id\", None)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 242,
+        "token": "app.state",
+        "text": "session_factory = request.app.state.session_factory"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 285,
+        "token": "app.state",
+        "text": "engine = app.state.engine"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 296,
+        "token": "settings",
+        "text": "\"environment\": settings.environment,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 306,
+        "token": "include_router",
+        "text": "app.include_router(account_router, prefix=\"/auth/users\", tags=[\"account\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 307,
+        "token": "include_router",
+        "text": "app.include_router(auth_router, prefix=\"/auth\", tags=[\"auth\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 311,
+        "token": "settings",
+        "text": "if settings.magic_link_enabled:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 312,
+        "token": "include_router",
+        "text": "app.include_router(magic_link_router, prefix=\"/auth/magic-link\", tags=[\"auth\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 313,
+        "token": "include_router",
+        "text": "app.include_router(oauth_router, prefix=\"/auth/oauth\", tags=[\"auth\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 314,
+        "token": "include_router",
+        "text": "app.include_router(settings_router, prefix=\"/api/settings\", tags=[\"settings\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 315,
+        "token": "include_router",
+        "text": "app.include_router(usage_router, prefix=\"/api\", tags=[\"usage\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 316,
+        "token": "include_router",
+        "text": "app.include_router(matters_router, prefix=\"/api/matters\", tags=[\"matters\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 319,
+        "token": "include_router",
+        "text": "app.include_router(models_router, prefix=\"/api/models\", tags=[\"models\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 324,
+        "token": "include_router",
+        "text": "app.include_router(audit_router, prefix=\"/api/matters\", tags=[\"audit\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 325,
+        "token": "include_router",
+        "text": "app.include_router("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 331,
+        "token": "include_router",
+        "text": "app.include_router(grants_router, prefix=\"/api/matters\", tags=[\"grants\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 335,
+        "token": "include_router",
+        "text": "app.include_router("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 340,
+        "token": "include_router",
+        "text": "app.include_router("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 346,
+        "token": "include_router",
+        "text": "app.include_router(reviews_router, prefix=\"/api/matters\", tags=[\"reviews\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 347,
+        "token": "include_router",
+        "text": "app.include_router(signoffs_router, prefix=\"/api/matters\", tags=[\"signoffs\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 350,
+        "token": "include_router",
+        "text": "app.include_router(admin_users_router, prefix=\"/api/admin\", tags=[\"admin\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 352,
+        "token": "include_router",
+        "text": "app.include_router("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 356,
+        "token": "include_router",
+        "text": "app.include_router(system_router, prefix=\"/api/system\", tags=[\"system\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 357,
+        "token": "include_router",
+        "text": "app.include_router(jobs_router, prefix=\"/api/matters\", tags=[\"jobs\"])"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

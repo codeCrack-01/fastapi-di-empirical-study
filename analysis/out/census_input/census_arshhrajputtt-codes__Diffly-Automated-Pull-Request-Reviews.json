@@ -1,0 +1,225 @@
+{
+  "full_name": "arshhrajputtt-codes/Diffly-Automated-Pull-Request-Reviews",
+  "commit_sha": "df6413bcdd8bd2057ec25d9529485ffb75ff3ed3",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 4,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 4,
+  "coverage": {
+    "files_total": 28,
+    "files_production": 28,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 28,
+    "py_loc": 782,
+    "import_table": {
+      "app": 41,
+      "sqlalchemy": 13,
+      "fastapi": 4,
+      "pydantic": 3,
+      "httpx": 2,
+      "datetime": 2,
+      "logging": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "base64": 1,
+      "hashlib": 1,
+      "hmac": 1,
+      "collections": 1,
+      "enum": 1,
+      "json": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "title=settings.APP_NAME,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "version=settings.APP_VERSION,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 17,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "allow_origins=settings.ALLOWED_ORIGINS,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "return {\"message\": \"Diffly is running\", \"version\": settings.APP_VERSION}"
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(webhooks_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(review_requests_router)"
+      },
+      {
+        "file": "app/api/webhooks.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/api/webhooks.py",
+        "line": 47,
+        "token": "settings",
+        "text": "verify_github_signature(raw_body, x_hub_signature_256, settings.GITHUB_WEBHOOK_SECRET)"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 47,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 51,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/core/github_client.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/github_client.py",
+        "line": 16,
+        "token": "settings",
+        "text": "self.token = token or settings.GITHUB_TOKEN"
+      },
+      {
+        "file": "app/core/github_client.py",
+        "line": 17,
+        "token": "settings",
+        "text": "self.base_url = settings.GITHUB_API_URL"
+      },
+      {
+        "file": "app/db/database.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/db/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "connect_args = {\"check_same_thread\": False} if settings.DATABASE_URL.startswith(\"sqlite\") else {}"
+      },
+      {
+        "file": "app/db/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "engine = create_engine(settings.DATABASE_URL, connect_args=connect_args)"
+      },
+      {
+        "file": "app/services/llm_service.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/services/llm_service.py",
+        "line": 14,
+        "token": "settings",
+        "text": "self.provider = provider or settings.LLM_PROVIDER"
+      },
+      {
+        "file": "app/services/llm_service.py",
+        "line": 24,
+        "token": "settings",
+        "text": "\"model\": settings.OLLAMA_MODEL,"
+      },
+      {
+        "file": "app/services/llm_service.py",
+        "line": 33,
+        "token": "settings",
+        "text": "f\"{settings.OLLAMA_BASE_URL}/api/chat\", json=payload, timeout=180.0"
+      },
+      {
+        "file": "app/services/llm_service.py",
+        "line": 46,
+        "token": "settings",
+        "text": "\"model\": settings.OLLAMA_MODEL,"
+      },
+      {
+        "file": "app/services/llm_service.py",
+        "line": 50,
+        "token": "settings",
+        "text": "if not settings.ANTHROPIC_API_KEY:"
+      },
+      {
+        "file": "app/services/llm_service.py",
+        "line": 54,
+        "token": "settings",
+        "text": "\"model\": settings.ANTHROPIC_MODEL,"
+      },
+      {
+        "file": "app/services/llm_service.py",
+        "line": 60,
+        "token": "settings",
+        "text": "\"x-api-key\": settings.ANTHROPIC_API_KEY,"
+      },
+      {
+        "file": "app/services/llm_service.py",
+        "line": 79,
+        "token": "settings",
+        "text": "\"model\": settings.ANTHROPIC_MODEL,"
+      },
+      {
+        "file": "app/services/review_service.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/services/review_service.py",
+        "line": 121,
+        "token": "settings",
+        "text": "candidates = [f for f in files if f[\"status\"] != \"removed\"][: settings.MAX_CONTEXT_FILES]"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 30
+}

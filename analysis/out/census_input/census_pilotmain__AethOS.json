@@ -1,0 +1,352 @@
+{
+  "full_name": "pilotmain/AethOS",
+  "commit_sha": "74d21440898d9892e8ef1ab064e8d98568fa512c",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 4749,
+    "files_production": 3615,
+    "files_test": 1134,
+    "pct_production": 0.7612
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 4760,
+    "py_loc": 543132,
+    "import_table": {
+      "aethos_core": 19193,
+      "__future__": 4001,
+      "typing": 2656,
+      "pytest": 709,
+      "json": 490,
+      "re": 484,
+      "pathlib": 456,
+      "dataclasses": 443,
+      "datetime": 429,
+      "unittest": 368,
+      "fastapi": 346,
+      "time": 297,
+      "tests": 248,
+      "uuid": 205,
+      "os": 80,
+      "sys": 74,
+      "logging": 65,
+      "threading": 52,
+      "argparse": 46,
+      "subprocess": 43,
+      "httpx": 42,
+      "pydantic": 40,
+      "shutil": 29,
+      "hashlib": 26,
+      "collections": 26,
+      "urllib": 25,
+      "contextlib": 20,
+      "enum": 20,
+      "base64": 19,
+      "asyncio": 17,
+      "secrets": 13,
+      "cryptography": 12,
+      "contextvars": 11,
+      "aethos_sdk": 11,
+      "importlib": 11,
+      "starlette": 10,
+      "abc": 10,
+      "inspect": 10,
+      "hmac": 8,
+      "random": 6,
+      "concurrent": 6,
+      "stat": 5,
+      "queue": 5,
+      "opentelemetry": 5,
+      "keyring": 5,
+      "types": 5,
+      "email": 4,
+      "playwright": 4,
+      "io": 4,
+      "platform": 4,
+      "copy": 4,
+      "sqlite3": 3,
+      "traceback": 3,
+      "boto3": 3,
+      "shlex": 3,
+      "functools": 2,
+      "the": 2,
+      "smtplib": 2,
+      "psycopg": 2,
+      "zoneinfo": 2,
+      "difflib": 2,
+      "ast": 2,
+      "sentry_sdk": 2,
+      "html": 2,
+      "signal": 2,
+      "tempfile": 2,
+      "imaplib": 2,
+      "pydantic_settings": 1,
+      "struct": 1,
+      "by": 1,
+      "here": 1,
+      "math": 1,
+      "chromadb": 1,
+      "csv": 1,
+      "pywebpush": 1,
+      "google.cloud": 1,
+      "hvac": 1,
+      "caldav": 1,
+      "psutil": 1,
+      "tarfile": 1,
+      "py_vapid": 1,
+      "recurring": 1
+    },
+    "hits": [
+      {
+        "file": "aethos_core/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "\"\"\"Minimal settings — one config authority.\"\"\""
+      },
+      {
+        "file": "aethos_core/config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "aethos_core/config.py",
+        "line": 813,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "aethos_core/config.py",
+        "line": 816,
+        "token": "get_settings",
+        "text": "# existing get_settings() reads honor user changes without per-call-site edits."
+      },
+      {
+        "file": "aethos_core/config.py",
+        "line": 819,
+        "token": "settings",
+        "text": "from aethos_core.runtime_config.effective_settings import apply_runtime_overrides"
+      },
+      {
+        "file": "aethos_core/config.py",
+        "line": 828,
+        "token": "get_settings",
+        "text": "# get_settings() (anthropic_configured() would recurse during singleton init)."
+      },
+      {
+        "file": "aethos_core/aethos_identity/context_reconstructor.py",
+        "line": 236,
+        "token": "get_provider",
+        "text": "from aethos_core.provider_discovery.discovery_runtime import get_provider_inventory"
+      },
+      {
+        "file": "aethos_core/aethos_identity/context_reconstructor.py",
+        "line": 239,
+        "token": "get_provider",
+        "text": "inventory = get_provider_inventory(provider=\"railway\")"
+      },
+      {
+        "file": "aethos_core/agents/providers/railway_reasoning.py",
+        "line": 86,
+        "token": "settings",
+        "text": "\"Connect Railway in **Mission Control → Advanced settings → Credentials** to fetch real deployment timelines and logs.\\n\""
+      },
+      {
+        "file": "aethos_core/agents/providers/runtime_failure_analysis.py",
+        "line": 38,
+        "token": "settings",
+        "text": "gaps.append(\"Connect provider credentials in Mission Control → Advanced settings → Credentials.\")"
+      },
+      {
+        "file": "aethos_core/agents/runtime/context_budget.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "from aethos_core.config import get_settings"
+      },
+      {
+        "file": "aethos_core/agents/runtime/context_budget.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "if getattr(get_settings(), \"vector_memory_enabled\", False):"
+      },
+      {
+        "file": "aethos_core/agents/runtime/delegation.py",
+        "line": 169,
+        "token": "settings",
+        "text": "\"can't be generated. Connect a provider key in Mission Control → Advanced settings → Credentials.\""
+      },
+      {
+        "file": "aethos_core/agents/runtime/paths.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from aethos_core.config import get_settings"
+      },
+      {
+        "file": "aethos_core/agents/runtime/paths.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "raw = Path(get_settings().agent_artifacts_dir)"
+      },
+      {
+        "file": "aethos_core/agents/runtime/planner.py",
+        "line": 106,
+        "token": "get_settings",
+        "text": "from aethos_core.config import get_settings"
+      },
+      {
+        "file": "aethos_core/agents/runtime/planner.py",
+        "line": 108,
+        "token": "get_settings",
+        "text": "if not getattr(get_settings(), \"arbiter_enabled\", False):"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from aethos_core.config import get_settings"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 34,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "if settings.app_env in {\"development\", \"local\", \"dev\"} or settings.deployment_mode == \"local\":"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(health.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(aethos_identity.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "app.include_router(chat.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "app.include_router(tenant_onboarding.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "app.include_router(providers.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(pwa.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 107,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 116,
+        "token": "include_router",
+        "text": "app.include_router(delivery.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 117,
+        "token": "include_router",
+        "text": "app.include_router(runtime.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 118,
+        "token": "include_router",
+        "text": "app.include_router(actions.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 119,
+        "token": "include_router",
+        "text": "app.include_router(arbiter.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 120,
+        "token": "include_router",
+        "text": "app.include_router(monitors_routes.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 121,
+        "token": "include_router",
+        "text": "app.include_router(digest_routes.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 122,
+        "token": "include_router",
+        "text": "app.include_router(memory_routes.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 123,
+        "token": "include_router",
+        "text": "app.include_router(skills_optimization_routes.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 124,
+        "token": "include_router",
+        "text": "app.include_router(proactive_routes.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 125,
+        "token": "include_router",
+        "text": "app.include_router(jobs.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 126,
+        "token": "include_router",
+        "text": "app.include_router(mutations.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 127,
+        "token": "include_router",
+        "text": "app.include_router(job_truth.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "aethos_core/api/main.py",
+        "line": 128,
+        "token": "include_router",
+        "text": "app.include_router(validation_harness.router, prefix=\"/api/v1\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

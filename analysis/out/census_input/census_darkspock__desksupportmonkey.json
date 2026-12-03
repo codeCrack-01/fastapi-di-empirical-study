@@ -1,0 +1,330 @@
+{
+  "full_name": "darkspock/desksupportmonkey",
+  "commit_sha": "40552d70a4c2b76fa736fbcd3dc6014edfb59a74",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 1154,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 1154,
+  "coverage": {
+    "files_total": 1703,
+    "files_production": 1145,
+    "files_test": 558,
+    "pct_production": 0.6723
+  },
+  "stars_gh": 21,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 1708,
+    "py_loc": 150340,
+    "import_table": {
+      "src": 3851,
+      "typing": 500,
+      "dataclasses": 403,
+      "core": 360,
+      "sqlalchemy": 358,
+      "datetime": 345,
+      "adapters": 317,
+      "unittest": 269,
+      "pytest": 266,
+      "logging": 142,
+      "fastapi": 113,
+      "ulid": 99,
+      "alembic": 78,
+      "abc": 51,
+      "pydantic": 47,
+      "json": 27,
+      "enum": 23,
+      "starlette": 16,
+      "os": 14,
+      "app": 14,
+      "mcp": 13,
+      "re": 11,
+      "io": 11,
+      "decimal": 10,
+      "__future__": 6,
+      "csv": 6,
+      "sys": 6,
+      "jinja2": 6,
+      "jwt": 4,
+      "openai": 4,
+      "celery": 3,
+      "asyncio": 3,
+      "contextvars": 3,
+      "stripe": 3,
+      "dateutil": 3,
+      "weasyprint": 3,
+      "pathlib": 2,
+      "bcrypt": 2,
+      "botocore": 2,
+      "hashlib": 2,
+      "collections": 2,
+      "secrets": 2,
+      "time": 2,
+      "psycopg2": 2,
+      "types": 2,
+      "sentry_sdk": 1,
+      "traceback": 1,
+      "argparse": 1,
+      "dotenv": 1,
+      "pydantic_settings": 1,
+      "httpx": 1,
+      "boto3": 1,
+      "zipfile": 1,
+      "ast": 1,
+      "random": 1,
+      "copy": 1,
+      "requests": 1,
+      "unicodedata": 1,
+      "urllib": 1,
+      "uuid": 1
+    },
+    "hits": [
+      {
+        "file": "app.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from adapters.http.api.settings.routers import router as settings_router"
+      },
+      {
+        "file": "app.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from adapters.http.api.settings.classification_router import router as classification_settings_router"
+      },
+      {
+        "file": "app.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from adapters.http.api.settings.procurement_routers import router as procurement_settings_router"
+      },
+      {
+        "file": "app.py",
+        "line": 26,
+        "token": "settings",
+        "text": "from adapters.http.api.settings.nav_config_router import router as nav_config_router"
+      },
+      {
+        "file": "app.py",
+        "line": 27,
+        "token": "settings",
+        "text": "from adapters.http.api.settings.sla_escalation_router import router as sla_escalation_router"
+      },
+      {
+        "file": "app.py",
+        "line": 62,
+        "token": "settings",
+        "text": "from core.config import settings"
+      },
+      {
+        "file": "app.py",
+        "line": 67,
+        "token": "settings",
+        "text": "if settings.SENTRY_DSN:"
+      },
+      {
+        "file": "app.py",
+        "line": 69,
+        "token": "settings",
+        "text": "dsn=settings.SENTRY_DSN,"
+      },
+      {
+        "file": "app.py",
+        "line": 70,
+        "token": "settings",
+        "text": "environment=settings.ENVIRONMENT,"
+      },
+      {
+        "file": "app.py",
+        "line": 74,
+        "token": "settings",
+        "text": "logger.info(\"Sentry initialized for %s\", settings.ENVIRONMENT)"
+      },
+      {
+        "file": "app.py",
+        "line": 79,
+        "token": "settings",
+        "text": "title=settings.BRAND_NAME,"
+      },
+      {
+        "file": "app.py",
+        "line": 92,
+        "token": "add_middleware",
+        "text": "application.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "app.py",
+        "line": 95,
+        "token": "add_middleware",
+        "text": "application.add_middleware(AuditMiddleware)"
+      },
+      {
+        "file": "app.py",
+        "line": 98,
+        "token": "add_middleware",
+        "text": "application.add_middleware("
+      },
+      {
+        "file": "app.py",
+        "line": 100,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins_list,"
+      },
+      {
+        "file": "app.py",
+        "line": 110,
+        "token": "include_router",
+        "text": "application.include_router(health_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 111,
+        "token": "include_router",
+        "text": "application.include_router(brand_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 112,
+        "token": "include_router",
+        "text": "application.include_router(auth_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 113,
+        "token": "include_router",
+        "text": "application.include_router(registration_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 114,
+        "token": "include_router",
+        "text": "application.include_router(companies_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 115,
+        "token": "include_router",
+        "text": "application.include_router(departments_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 116,
+        "token": "include_router",
+        "text": "application.include_router(users_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 117,
+        "token": "include_router",
+        "text": "application.include_router(assets_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 118,
+        "token": "include_router",
+        "text": "application.include_router(requests_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 119,
+        "token": "include_router",
+        "text": "application.include_router(my_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 120,
+        "token": "include_router",
+        "text": "application.include_router(dashboard_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 121,
+        "token": "include_router",
+        "text": "application.include_router(reports_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 122,
+        "token": "include_router",
+        "text": "application.include_router(api_keys_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 123,
+        "token": "include_router",
+        "text": "application.include_router(employee_roles_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 124,
+        "token": "include_router",
+        "text": "application.include_router(equipment_profiles_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 125,
+        "token": "include_router",
+        "text": "application.include_router(settings_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 126,
+        "token": "include_router",
+        "text": "application.include_router(classification_settings_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 127,
+        "token": "include_router",
+        "text": "application.include_router(procurement_settings_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 128,
+        "token": "include_router",
+        "text": "application.include_router(nav_config_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 129,
+        "token": "include_router",
+        "text": "application.include_router(sla_escalation_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 130,
+        "token": "include_router",
+        "text": "application.include_router(vendor_dashboard_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 131,
+        "token": "include_router",
+        "text": "application.include_router(vendor_dependencies_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 132,
+        "token": "include_router",
+        "text": "application.include_router(vendor_risk_profile_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 133,
+        "token": "include_router",
+        "text": "application.include_router(vendors_router)"
+      },
+      {
+        "file": "app.py",
+        "line": 134,
+        "token": "include_router",
+        "text": "application.include_router(vendor_contracts_router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

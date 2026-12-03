@@ -1,0 +1,319 @@
+{
+  "full_name": "SquidSec/SquidC5",
+  "commit_sha": "2b8959512ecf99914e9ae8bc43b0f68de6c5040d",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 133,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 133,
+  "coverage": {
+    "files_total": 165,
+    "files_production": 96,
+    "files_test": 69,
+    "pct_production": 0.5818
+  },
+  "stars_gh": 31,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 165,
+    "py_loc": 27674,
+    "import_table": {
+      "squidc5": 337,
+      "__future__": 127,
+      "pytest": 64,
+      "typing": 52,
+      "json": 40,
+      "time": 30,
+      "httpx": 28,
+      "pathlib": 24,
+      "asyncio": 17,
+      "re": 16,
+      "logging": 15,
+      "secrets": 13,
+      "base64": 12,
+      "conftest": 12,
+      "collections": 11,
+      "fastapi": 11,
+      "cryptography": 10,
+      "urllib": 9,
+      "dataclasses": 8,
+      "struct": 8,
+      "os": 6,
+      "subprocess": 6,
+      "hashlib": 6,
+      "socket": 6,
+      "starlette": 5,
+      "shutil": 4,
+      "sys": 4,
+      "pydantic": 4,
+      "ipaddress": 3,
+      "argparse": 2,
+      "datetime": 2,
+      "hmac": 2,
+      "sqlite3": 2,
+      "aiosqlite": 2,
+      "random": 2,
+      "platform": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "textwrap": 1,
+      "websocket": 1,
+      "ctypes": 1,
+      "ssl": 1,
+      "uuid": 1,
+      "binascii": 1,
+      "stat": 1,
+      "tests": 1,
+      "html": 1
+    },
+    "hits": [
+      {
+        "file": "packaging/build_binaries.py",
+        "line": 89,
+        "token": "settings",
+        "text": "\"--hidden-import=pydantic_settings\","
+      },
+      {
+        "file": "src/squidc5/cli.py",
+        "line": 139,
+        "token": "settings",
+        "text": "settings = Settings("
+      },
+      {
+        "file": "src/squidc5/cli.py",
+        "line": 143,
+        "token": "settings",
+        "text": "src = settings.resolve_db_path()"
+      },
+      {
+        "file": "src/squidc5/cli.py",
+        "line": 216,
+        "token": "settings",
+        "text": "settings = Settings("
+      },
+      {
+        "file": "src/squidc5/cli.py",
+        "line": 220,
+        "token": "settings",
+        "text": "target = settings.resolve_db_path()"
+      },
+      {
+        "file": "src/squidc5/config.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/squidc5/config.py",
+        "line": 135,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "from squidc5.config import Settings, get_settings"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "async def build_state(settings: Settings) -> AppState:"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "settings.data_dir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "db = Database(settings.resolve_db_path())"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "metrics = MetricsCollector(db, buffer_size=settings.event_buffer_size)"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "resolve_secrets_key(explicit=settings.secrets_key, data_dir=settings.data_dir)"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 67,
+        "token": "settings",
+        "text": "local_llm_enabled=settings.local_llm_enabled,"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 68,
+        "token": "settings",
+        "text": "local_llm_base_url=settings.local_llm_base_url,"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 69,
+        "token": "settings",
+        "text": "local_llm_model=settings.local_llm_model,"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 78,
+        "token": "settings",
+        "text": "claim_ttl_sec=int(getattr(settings, \"session_claim_ttl_sec\", 3600) or 0),"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 79,
+        "token": "settings",
+        "text": "renew_on_activity=bool(getattr(settings, \"session_claim_renew_on_activity\", True)),"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 87,
+        "token": "settings",
+        "text": "explicit=settings.plugin_signing_secret,"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 88,
+        "token": "settings",
+        "text": "data_dir=settings.data_dir,"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 89,
+        "token": "settings",
+        "text": "debug=settings.debug,"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 97,
+        "token": "settings",
+        "text": "zone=settings.oast_zone,"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 98,
+        "token": "settings",
+        "text": "public_host=settings.public_host or settings.oast_zone,"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 99,
+        "token": "settings",
+        "text": "public_ip=settings.public_ip or settings.public_host or \"127.0.0.1\","
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 100,
+        "token": "settings",
+        "text": "http_port=settings.oast_http_port,"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 101,
+        "token": "settings",
+        "text": "rate_limit=settings.oast_rate_limit_per_minute,"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 112,
+        "token": "settings",
+        "text": "auto_stabilize=settings.shell_auto_stabilize,"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 113,
+        "token": "settings",
+        "text": "public_host=settings.public_host,"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 114,
+        "token": "settings",
+        "text": "stabilize_delay_sec=settings.shell_stabilize_delay_sec,"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 115,
+        "token": "settings",
+        "text": "probe_wait_sec=settings.shell_probe_wait_sec,"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 119,
+        "token": "settings",
+        "text": "listeners.oast = oast if settings.oast_enabled else None"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 120,
+        "token": "settings",
+        "text": "listeners.oast_zone = settings.oast_zone"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 121,
+        "token": "settings",
+        "text": "listeners.public_ip = settings.public_ip or settings.public_host"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 122,
+        "token": "settings",
+        "text": "listeners.data_dir = settings.data_dir"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 135,
+        "token": "settings",
+        "text": "admin_once = await tokens.bootstrap_admin(settings.admin_token_bootstrap)"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 137,
+        "token": "settings",
+        "text": "token_file = settings.data_dir / \"admin_token.txt\""
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 150,
+        "token": "settings",
+        "text": "explicit=settings.implant_psk,"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 151,
+        "token": "settings",
+        "text": "data_dir=settings.data_dir,"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 155,
+        "token": "settings",
+        "text": "listeners.implant_require_auth = bool(settings.implant_require_auth)"
+      },
+      {
+        "file": "src/squidc5/main.py",
+        "line": 157,
+        "token": "settings",
+        "text": "socks.public_host = settings.public_host or settings.public_ip or \"127.0.0.1\""
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

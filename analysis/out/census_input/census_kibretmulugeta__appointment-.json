@@ -1,0 +1,292 @@
+{
+  "full_name": "kibretmulugeta/appointment-",
+  "commit_sha": "c253e5e1fe974d1580014baaf0f30bd280dcfb89",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 37,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 37,
+  "coverage": {
+    "files_total": 27,
+    "files_production": 27,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 27,
+    "py_loc": 2782,
+    "import_table": {
+      "app": 52,
+      "typing": 16,
+      "fastapi": 16,
+      "datetime": 15,
+      "bson": 10,
+      "pydantic": 7,
+      "logging": 6,
+      "httpx": 5,
+      "asyncio": 4,
+      "os": 3,
+      "email": 2,
+      "sys": 1,
+      "pydantic_settings": 1,
+      "urllib": 1,
+      "dns": 1,
+      "motor": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "jwt": 1,
+      "passlib": 1,
+      "smtplib": 1,
+      "re": 1
+    },
+    "hits": [
+      {
+        "file": "scheduler/backend/app/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "scheduler/backend/app/config.py",
+        "line": 49,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "scheduler/backend/app/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "scheduler/backend/app/database.py",
+        "line": 29,
+        "token": "settings",
+        "text": "mongo_uri = settings.MONGO_URI.strip()"
+      },
+      {
+        "file": "scheduler/backend/app/database.py",
+        "line": 31,
+        "token": "settings",
+        "text": "raise ValueError(\"MONGO_URI is missing in configuration settings\")"
+      },
+      {
+        "file": "scheduler/backend/app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "scheduler/backend/app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "title=settings.PROJECT_NAME,"
+      },
+      {
+        "file": "scheduler/backend/app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "settings.FRONTEND_URL,"
+      },
+      {
+        "file": "scheduler/backend/app/main.py",
+        "line": 53,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "scheduler/backend/app/main.py",
+        "line": 72,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "scheduler/backend/app/main.py",
+        "line": 73,
+        "token": "include_router",
+        "text": "app.include_router(users.router)"
+      },
+      {
+        "file": "scheduler/backend/app/main.py",
+        "line": 74,
+        "token": "include_router",
+        "text": "app.include_router(contacts.router)"
+      },
+      {
+        "file": "scheduler/backend/app/main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(appointments.router)"
+      },
+      {
+        "file": "scheduler/backend/app/main.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "app.include_router(notifications.router)"
+      },
+      {
+        "file": "scheduler/backend/app/main.py",
+        "line": 77,
+        "token": "include_router",
+        "text": "app.include_router(maps.router)"
+      },
+      {
+        "file": "scheduler/backend/app/main.py",
+        "line": 78,
+        "token": "include_router",
+        "text": "app.include_router(books.router)"
+      },
+      {
+        "file": "scheduler/backend/app/main.py",
+        "line": 79,
+        "token": "include_router",
+        "text": "app.include_router(rentals.router)"
+      },
+      {
+        "file": "scheduler/backend/app/main.py",
+        "line": 80,
+        "token": "include_router",
+        "text": "app.include_router(reading_tasks.router)"
+      },
+      {
+        "file": "scheduler/backend/app/main.py",
+        "line": 84,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"project\": settings.PROJECT_NAME}"
+      },
+      {
+        "file": "scheduler/backend/app/main.py",
+        "line": 102,
+        "token": "settings",
+        "text": "uvicorn.run(\"app.main:app\", host=\"0.0.0.0\", port=settings.PORT, reload=True)"
+      },
+      {
+        "file": "scheduler/backend/app/core/security.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "scheduler/backend/app/core/security.py",
+        "line": 20,
+        "token": "settings",
+        "text": "expire = datetime.now(timezone.utc) + timedelta(days=settings.ACCESS_TOKEN_EXPIRE_DAYS)"
+      },
+      {
+        "file": "scheduler/backend/app/core/security.py",
+        "line": 23,
+        "token": "settings",
+        "text": "encoded_jwt = jwt.encode(to_encode, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)"
+      },
+      {
+        "file": "scheduler/backend/app/core/security.py",
+        "line": 28,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM])"
+      },
+      {
+        "file": "scheduler/backend/app/routers/appointments.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "scheduler/backend/app/routers/appointments.py",
+        "line": 122,
+        "token": "settings",
+        "text": "frontend_url = settings.FRONTEND_URL.rstrip('/')"
+      },
+      {
+        "file": "scheduler/backend/app/routers/auth.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "scheduler/backend/app/routers/auth.py",
+        "line": 46,
+        "token": "settings",
+        "text": "secure=settings.ENV == \"production\""
+      },
+      {
+        "file": "scheduler/backend/app/routers/auth.py",
+        "line": 70,
+        "token": "settings",
+        "text": "secure=settings.ENV == \"production\""
+      },
+      {
+        "file": "scheduler/backend/app/routers/auth.py",
+        "line": 81,
+        "token": "settings",
+        "text": "if settings.GOOGLE_CALLBACK_URL and \"localhost\" not in settings.GOOGLE_CALLBACK_URL and \"127.0.0.1\" not in settings.GOOGLE_CALLBACK_URL:"
+      },
+      {
+        "file": "scheduler/backend/app/routers/auth.py",
+        "line": 82,
+        "token": "settings",
+        "text": "return settings.GOOGLE_CALLBACK_URL"
+      },
+      {
+        "file": "scheduler/backend/app/routers/auth.py",
+        "line": 95,
+        "token": "settings",
+        "text": "f\"client_id={settings.GOOGLE_CLIENT_ID}&\""
+      },
+      {
+        "file": "scheduler/backend/app/routers/auth.py",
+        "line": 105,
+        "token": "settings",
+        "text": "if settings.FRONTEND_URL and \"localhost\" not in settings.FRONTEND_URL and \"127.0.0.1\" not in settings.FRONTEND_URL:"
+      },
+      {
+        "file": "scheduler/backend/app/routers/auth.py",
+        "line": 106,
+        "token": "settings",
+        "text": "return settings.FRONTEND_URL.rstrip('/')"
+      },
+      {
+        "file": "scheduler/backend/app/routers/auth.py",
+        "line": 171,
+        "token": "settings",
+        "text": "secure=settings.ENV == \"production\""
+      },
+      {
+        "file": "scheduler/backend/app/routers/auth.py",
+        "line": 182,
+        "token": "settings",
+        "text": "f\"client_id={settings.GITHUB_CLIENT_ID}&\""
+      },
+      {
+        "file": "scheduler/backend/app/routers/auth.py",
+        "line": 183,
+        "token": "settings",
+        "text": "f\"redirect_uri={settings.GITHUB_CALLBACK_URL}&\""
+      },
+      {
+        "file": "scheduler/backend/app/routers/auth.py",
+        "line": 190,
+        "token": "settings",
+        "text": "frontend_url = settings.FRONTEND_URL.rstrip('/')"
+      },
+      {
+        "file": "scheduler/backend/app/routers/auth.py",
+        "line": 199,
+        "token": "settings",
+        "text": "\"client_id\": settings.GITHUB_CLIENT_ID,"
+      },
+      {
+        "file": "scheduler/backend/app/routers/auth.py",
+        "line": 200,
+        "token": "settings",
+        "text": "\"client_secret\": settings.GITHUB_CLIENT_SECRET,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

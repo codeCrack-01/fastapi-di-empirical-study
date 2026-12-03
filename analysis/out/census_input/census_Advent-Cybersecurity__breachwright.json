@@ -1,0 +1,331 @@
+{
+  "full_name": "Advent-Cybersecurity/breachwright",
+  "commit_sha": "71a97e9392a943e0f73cccecc4cc3d61fe339002",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 250,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 250,
+  "coverage": {
+    "files_total": 137,
+    "files_production": 117,
+    "files_test": 20,
+    "pct_production": 0.854
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 137,
+    "py_loc": 24499,
+    "import_table": {
+      "app": 344,
+      "sqlalchemy": 100,
+      "typing": 46,
+      "fastapi": 38,
+      "os": 34,
+      "logging": 34,
+      "pathlib": 28,
+      "sys": 28,
+      "unittest": 28,
+      "datetime": 23,
+      "json": 22,
+      "uuid": 22,
+      "alembic": 20,
+      "re": 18,
+      "shutil": 18,
+      "pydantic": 16,
+      "asyncio": 10,
+      "__future__": 8,
+      "subprocess": 7,
+      "time": 7,
+      "socket": 6,
+      "httpx": 6,
+      "zipfile": 6,
+      "io": 6,
+      "docx": 6,
+      "argparse": 5,
+      "contextlib": 5,
+      "hashlib": 5,
+      "urllib": 4,
+      "tempfile": 4,
+      "enum": 4,
+      "collections": 4,
+      "sqlite3": 4,
+      "types": 4,
+      "platform": 3,
+      "dataclasses": 3,
+      "difflib": 3,
+      "threading": 2,
+      "xml": 2,
+      "math": 2,
+      "csv": 2,
+      "importlib": 1,
+      "PyInstaller": 1,
+      "uvicorn": 1,
+      "webview": 1,
+      "webbrowser": 1,
+      "pydantic_settings": 1,
+      "starlette": 1,
+      "backend": 1,
+      "anthropic": 1,
+      "boto3": 1,
+      "openai": 1,
+      "abc": 1,
+      "decimal": 1,
+      "signal": 1,
+      "shlex": 1,
+      "ipaddress": 1,
+      "tarfile": 1,
+      "build": 1,
+      "atexit": 1,
+      "run": 1
+    },
+    "hits": [
+      {
+        "file": "run.py",
+        "line": 199,
+        "token": "get_provider",
+        "text": "from app.ai.provider import get_provider"
+      },
+      {
+        "file": "run.py",
+        "line": 202,
+        "token": "get_provider",
+        "text": "provider = get_provider()"
+      },
+      {
+        "file": "run.py",
+        "line": 210,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "run.py",
+        "line": 214,
+        "token": "settings",
+        "text": "settings.data_dir,"
+      },
+      {
+        "file": "run.py",
+        "line": 215,
+        "token": "settings",
+        "text": "settings.resolved_database_url,"
+      },
+      {
+        "file": "run.py",
+        "line": 243,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "run.py",
+        "line": 248,
+        "token": "settings",
+        "text": "settings.data_dir,"
+      },
+      {
+        "file": "run.py",
+        "line": 249,
+        "token": "settings",
+        "text": "settings.resolved_database_url,"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 13,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.resolved_database_url)"
+      },
+      {
+        "file": "backend/alembic/versions/003_add_evidence_attachments.py",
+        "line": 30,
+        "token": "settings",
+        "text": "# AI prompts settings table"
+      },
+      {
+        "file": "backend/alembic/versions/003_add_evidence_attachments.py",
+        "line": 32,
+        "token": "settings",
+        "text": "\"app_settings\","
+      },
+      {
+        "file": "backend/alembic/versions/003_add_evidence_attachments.py",
+        "line": 39,
+        "token": "settings",
+        "text": "op.drop_table(\"app_settings\")"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 182,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 183,
+        "token": "settings",
+        "text": "settings.ensure_data_dirs()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 187,
+        "token": "settings",
+        "text": "_log_dir = os.path.join(settings.data_dir, \"logs\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "logger.info(\"Data directory: %s\", settings.data_dir)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "logger.info(\"Database: %s\", \"SQLite\" if \"sqlite\" in settings.resolved_database_url else \"PostgreSQL\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "await run_migrations(BASE_DIR, settings.resolved_database_url)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 75,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 81,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 83,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 127,
+        "token": "settings",
+        "text": "from app.settings_router import router as settings_router"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 144,
+        "token": "include_router",
+        "text": "app.include_router(engagements_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 145,
+        "token": "include_router",
+        "text": "app.include_router(findings_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 146,
+        "token": "include_router",
+        "text": "app.include_router(evidence_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 147,
+        "token": "include_router",
+        "text": "app.include_router(analysis_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 148,
+        "token": "include_router",
+        "text": "app.include_router(attack_paths_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 149,
+        "token": "include_router",
+        "text": "app.include_router(reports_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 150,
+        "token": "include_router",
+        "text": "app.include_router(settings_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 151,
+        "token": "include_router",
+        "text": "app.include_router(export_import_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 152,
+        "token": "include_router",
+        "text": "app.include_router(ad_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 153,
+        "token": "include_router",
+        "text": "app.include_router(jobs_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 154,
+        "token": "include_router",
+        "text": "app.include_router(assistant_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 155,
+        "token": "include_router",
+        "text": "app.include_router(checklists_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 156,
+        "token": "include_router",
+        "text": "app.include_router(template_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 157,
+        "token": "include_router",
+        "text": "app.include_router(knowledge_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 158,
+        "token": "include_router",
+        "text": "app.include_router(gap_analysis_router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,310 @@
+{
+  "full_name": "Kevin-O-Hsu/Sealium",
+  "commit_sha": "0f42a8111aac0c5fbb10463eedeb2b221fcb6d63",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 58,
+    "files_production": 34,
+    "files_test": 24,
+    "pct_production": 0.5862
+  },
+  "stars_gh": 3,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 58,
+    "py_loc": 6857,
+    "import_table": {
+      "sealium": 151,
+      "__future__": 55,
+      "pytest": 18,
+      "datetime": 14,
+      "typing": 13,
+      "json": 12,
+      "os": 12,
+      "pathlib": 11,
+      "fastapi": 11,
+      "cryptography": 4,
+      "argparse": 4,
+      "sys": 4,
+      "secrets": 3,
+      "requests": 3,
+      "hashlib": 3,
+      "dataclasses": 3,
+      "collections": 3,
+      "time": 3,
+      "logging": 3,
+      "threading": 3,
+      "ctypes": 2,
+      "uuid": 2,
+      "re": 2,
+      "contextlib": 2,
+      "starlette": 2,
+      "pydantic": 2,
+      "importlib": 1,
+      "hmac": 1,
+      "enum": 1,
+      "struct": 1,
+      "wmi": 1,
+      "functools": 1,
+      "tomllib": 1,
+      "tomli": 1,
+      "pydantic_settings": 1,
+      "sqlite3": 1,
+      "uvicorn": 1,
+      "urllib": 1,
+      "tempfile": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "src/sealium/scripts/generate_activation_codes.py",
+        "line": 19,
+        "token": "get_config",
+        "text": "from sealium.server.config import get_config"
+      },
+      {
+        "file": "src/sealium/scripts/generate_activation_codes.py",
+        "line": 65,
+        "token": "get_config",
+        "text": "cfg = get_config()"
+      },
+      {
+        "file": "src/sealium/scripts/generate_keys.py",
+        "line": 20,
+        "token": "get_config",
+        "text": "from sealium.server.config import get_config"
+      },
+      {
+        "file": "src/sealium/scripts/generate_keys.py",
+        "line": 27,
+        "token": "get_config",
+        "text": "cfg = get_config()"
+      },
+      {
+        "file": "src/sealium/server/__init__.py",
+        "line": 6,
+        "token": "get_config",
+        "text": "仅在显式访问时才加载对应模块。``ServerConfig`` / ``get_config`` 直接导出，"
+      },
+      {
+        "file": "src/sealium/server/__init__.py",
+        "line": 12,
+        "token": "get_config",
+        "text": "from sealium.server.config import ServerConfig, get_config"
+      },
+      {
+        "file": "src/sealium/server/__init__.py",
+        "line": 14,
+        "token": "get_config",
+        "text": "__all__ = [\"create_app\", \"ServerConfig\", \"get_config\", \"ActivationService\"]"
+      },
+      {
+        "file": "src/sealium/server/app.py",
+        "line": 6,
+        "token": "app.state",
+        "text": "（不读私钥、不连数据库）——资源在 lifespan 启动时才初始化并挂到 ``app.state``。"
+      },
+      {
+        "file": "src/sealium/server/app.py",
+        "line": 7,
+        "token": "get_config",
+        "text": "配置经 :func:`sealium.server.config.get_config` 惰性加载，因此"
+      },
+      {
+        "file": "src/sealium/server/app.py",
+        "line": 29,
+        "token": "get_config",
+        "text": "from sealium.server.config import ServerConfig, get_config"
+      },
+      {
+        "file": "src/sealium/server/app.py",
+        "line": 82,
+        "token": "get_config",
+        "text": "cfg = config or get_config()"
+      },
+      {
+        "file": "src/sealium/server/app.py",
+        "line": 104,
+        "token": "app.state",
+        "text": "app.state.config = cfg"
+      },
+      {
+        "file": "src/sealium/server/app.py",
+        "line": 105,
+        "token": "app.state",
+        "text": "app.state.server_encryptor = server_encryptor"
+      },
+      {
+        "file": "src/sealium/server/app.py",
+        "line": 106,
+        "token": "app.state",
+        "text": "app.state.activation_service = ActivationService("
+      },
+      {
+        "file": "src/sealium/server/app.py",
+        "line": 122,
+        "token": "app.state",
+        "text": "app.state.rate_limiter = limiter"
+      },
+      {
+        "file": "src/sealium/server/app.py",
+        "line": 149,
+        "token": "app.state",
+        "text": "app.state.config = cfg"
+      },
+      {
+        "file": "src/sealium/server/app.py",
+        "line": 153,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/sealium/server/app.py",
+        "line": 164,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware, allowed_hosts=cfg.server.allowed_hosts)"
+      },
+      {
+        "file": "src/sealium/server/app.py",
+        "line": 165,
+        "token": "include_router",
+        "text": "app.include_router(create_router(cfg.server.activation_path), prefix=cfg.server.api_prefix)"
+      },
+      {
+        "file": "src/sealium/server/app.py",
+        "line": 190,
+        "token": "get_config",
+        "text": "# 模块级 app 会在导入时触发一次配置加载（get_config）；重 I/O（私钥、DB）仍推迟到 lifespan。"
+      },
+      {
+        "file": "src/sealium/server/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "服务端配置管理（工业级：pydantic-settings + TOML）。"
+      },
+      {
+        "file": "src/sealium/server/config.py",
+        "line": 25,
+        "token": "get_config",
+        "text": ":func:`get_config`（或 ``create_app`` 默认路径）才首次构造。私钥等重 I/O 仍"
+      },
+      {
+        "file": "src/sealium/server/config.py",
+        "line": 43,
+        "token": "settings",
+        "text": "from pydantic_settings import ("
+      },
+      {
+        "file": "src/sealium/server/config.py",
+        "line": 142,
+        "token": "settings",
+        "text": "# TOML 配置源（pydantic-settings 自定义源）"
+      },
+      {
+        "file": "src/sealium/server/config.py",
+        "line": 150,
+        "token": "settings",
+        "text": "def __init__(self, settings_cls: type[BaseSettings]) -> None:"
+      },
+      {
+        "file": "src/sealium/server/config.py",
+        "line": 151,
+        "token": "settings",
+        "text": "super().__init__(settings_cls)"
+      },
+      {
+        "file": "src/sealium/server/config.py",
+        "line": 175,
+        "token": "settings",
+        "text": "\"\"\"服务端配置（pydantic-settings 驱动）。\"\"\""
+      },
+      {
+        "file": "src/sealium/server/config.py",
+        "line": 194,
+        "token": "settings",
+        "text": "def settings_customise_sources("
+      },
+      {
+        "file": "src/sealium/server/config.py",
+        "line": 196,
+        "token": "settings",
+        "text": "settings_cls: type[BaseSettings],"
+      },
+      {
+        "file": "src/sealium/server/config.py",
+        "line": 197,
+        "token": "settings",
+        "text": "init_settings: PydanticBaseSettingsSource,"
+      },
+      {
+        "file": "src/sealium/server/config.py",
+        "line": 198,
+        "token": "settings",
+        "text": "env_settings: PydanticBaseSettingsSource,"
+      },
+      {
+        "file": "src/sealium/server/config.py",
+        "line": 199,
+        "token": "settings",
+        "text": "dotenv_settings: PydanticBaseSettingsSource,"
+      },
+      {
+        "file": "src/sealium/server/config.py",
+        "line": 200,
+        "token": "settings",
+        "text": "file_secret_settings: PydanticBaseSettingsSource,"
+      },
+      {
+        "file": "src/sealium/server/config.py",
+        "line": 204,
+        "token": "settings",
+        "text": "init_settings,"
+      },
+      {
+        "file": "src/sealium/server/config.py",
+        "line": 205,
+        "token": "settings",
+        "text": "env_settings,"
+      },
+      {
+        "file": "src/sealium/server/config.py",
+        "line": 206,
+        "token": "settings",
+        "text": "dotenv_settings,"
+      },
+      {
+        "file": "src/sealium/server/config.py",
+        "line": 207,
+        "token": "settings",
+        "text": "TomlConfigSettingsSource(settings_cls),"
+      },
+      {
+        "file": "src/sealium/server/config.py",
+        "line": 208,
+        "token": "settings",
+        "text": "file_secret_settings,"
+      },
+      {
+        "file": "src/sealium/server/config.py",
+        "line": 309,
+        "token": "get_config",
+        "text": "def get_config() -> ServerConfig:"
+      },
+      {
+        "file": "src/sealium/server/config.py",
+        "line": 312,
+        "token": "get_config",
+        "text": "用 ``lru_cache`` 保证进程内单例；测试可用 ``get_config.cache_clear()`` 重置。"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

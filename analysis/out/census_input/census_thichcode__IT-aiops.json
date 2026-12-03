@@ -1,0 +1,292 @@
+{
+  "full_name": "thichcode/IT-aiops",
+  "commit_sha": "df4edca99b4b5f723b27c2f913cc4de91b853ac7",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 68,
+    "files_production": 52,
+    "files_test": 16,
+    "pct_production": 0.7647
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 68,
+    "py_loc": 1915,
+    "import_table": {
+      "src": 79,
+      "httpx": 9,
+      "fastapi": 7,
+      "sqlalchemy": 7,
+      "datetime": 6,
+      "pytest": 5,
+      "logging": 3,
+      "re": 3,
+      "asyncio": 3,
+      "unittest": 3,
+      "abc": 2,
+      "typing": 2,
+      "enum": 2,
+      "time": 2,
+      "openai": 2,
+      "json": 1,
+      "pydantic_settings": 1,
+      "pydantic": 1,
+      "dataclasses": 1,
+      "hashlib": 1,
+      "pgvector": 1,
+      "uuid": 1
+    },
+    "hits": [
+      {
+        "file": "aiops/src/connectors/elk.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "aiops/src/connectors/elk.py",
+        "line": 12,
+        "token": "settings",
+        "text": "resp = httpx.get(f\"{settings.elk_url}/_cluster/health\","
+      },
+      {
+        "file": "aiops/src/connectors/elk.py",
+        "line": 13,
+        "token": "settings",
+        "text": "headers={\"Authorization\": f\"ApiKey {settings.elk_api_key}\"},"
+      },
+      {
+        "file": "aiops/src/connectors/elk.py",
+        "line": 23,
+        "token": "settings",
+        "text": "f\"{settings.elk_url}/{index}/_search\","
+      },
+      {
+        "file": "aiops/src/connectors/elk.py",
+        "line": 25,
+        "token": "settings",
+        "text": "headers={\"Authorization\": f\"ApiKey {settings.elk_api_key}\"},"
+      },
+      {
+        "file": "aiops/src/connectors/gitlab.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "aiops/src/connectors/gitlab.py",
+        "line": 12,
+        "token": "settings",
+        "text": "resp = httpx.get(f\"{settings.gitlab_url}/api/v4/version\","
+      },
+      {
+        "file": "aiops/src/connectors/gitlab.py",
+        "line": 13,
+        "token": "settings",
+        "text": "headers={\"PRIVATE-TOKEN\": settings.gitlab_token}, timeout=10)"
+      },
+      {
+        "file": "aiops/src/connectors/gitlab.py",
+        "line": 22,
+        "token": "settings",
+        "text": "f\"{settings.gitlab_url}/api/v4/projects/{project_id}/repository/commits\","
+      },
+      {
+        "file": "aiops/src/connectors/gitlab.py",
+        "line": 23,
+        "token": "settings",
+        "text": "headers={\"PRIVATE-TOKEN\": settings.gitlab_token},"
+      },
+      {
+        "file": "aiops/src/connectors/grafana.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "aiops/src/connectors/grafana.py",
+        "line": 12,
+        "token": "settings",
+        "text": "resp = httpx.get(f\"{settings.grafana_url}/api/health\", timeout=10)"
+      },
+      {
+        "file": "aiops/src/connectors/grafana.py",
+        "line": 21,
+        "token": "settings",
+        "text": "f\"{settings.grafana_url}/api/ds/query\","
+      },
+      {
+        "file": "aiops/src/connectors/grafana.py",
+        "line": 23,
+        "token": "settings",
+        "text": "headers={\"Authorization\": f\"Bearer {settings.grafana_api_key}\"},"
+      },
+      {
+        "file": "aiops/src/connectors/slack.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "aiops/src/connectors/slack.py",
+        "line": 22,
+        "token": "settings",
+        "text": "headers={\"Authorization\": f\"Bearer {settings.slack_bot_token}\"},"
+      },
+      {
+        "file": "aiops/src/connectors/zabbix.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "aiops/src/connectors/zabbix.py",
+        "line": 15,
+        "token": "settings",
+        "text": "f\"{settings.zabbix_url}/api_jsonrpc.php\","
+      },
+      {
+        "file": "aiops/src/connectors/zabbix.py",
+        "line": 19,
+        "token": "settings",
+        "text": "\"params\": {\"user\": settings.zabbix_user, \"password\": settings.zabbix_password},"
+      },
+      {
+        "file": "aiops/src/connectors/zabbix.py",
+        "line": 40,
+        "token": "settings",
+        "text": "f\"{settings.zabbix_url}/api_jsonrpc.php\","
+      },
+      {
+        "file": "aiops/src/connectors/zabbix.py",
+        "line": 60,
+        "token": "settings",
+        "text": "f\"{settings.zabbix_url}/api_jsonrpc.php\","
+      },
+      {
+        "file": "aiops/src/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "aiops/src/core/config.py",
+        "line": 55,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "aiops/src/core/db.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "aiops/src/core/db.py",
+        "line": 10,
+        "token": "settings",
+        "text": "engine = create_engine(settings.postgres_dsn)"
+      },
+      {
+        "file": "aiops/src/core/llm.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "aiops/src/core/llm.py",
+        "line": 16,
+        "token": "settings",
+        "text": "self._agent_map = dict(settings.agent_model_map)"
+      },
+      {
+        "file": "aiops/src/core/llm.py",
+        "line": 39,
+        "token": "settings",
+        "text": "fallback_model = \"gpt-4.1\" if fallback.name() == \"openai\" else settings.llm_local_model"
+      },
+      {
+        "file": "aiops/src/core/providers/ollama_provider.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "aiops/src/core/providers/ollama_provider.py",
+        "line": 12,
+        "token": "settings",
+        "text": "self.base_url = settings.llm_local_base_url.rstrip(\"/\")"
+      },
+      {
+        "file": "aiops/src/core/providers/ollama_provider.py",
+        "line": 13,
+        "token": "settings",
+        "text": "self._model = settings.llm_local_model"
+      },
+      {
+        "file": "aiops/src/core/providers/openai_provider.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "aiops/src/core/providers/openai_provider.py",
+        "line": 13,
+        "token": "settings",
+        "text": "api_key=settings.llm_remote_api_key,"
+      },
+      {
+        "file": "aiops/src/core/providers/openai_provider.py",
+        "line": 14,
+        "token": "settings",
+        "text": "base_url=settings.llm_remote_base_url,"
+      },
+      {
+        "file": "aiops/src/core/providers/openai_provider.py",
+        "line": 16,
+        "token": "settings",
+        "text": "self._model = settings.llm_remote_model"
+      },
+      {
+        "file": "aiops/src/core/providers/openai_provider.py",
+        "line": 23,
+        "token": "settings",
+        "text": "max_retries = kwargs.pop(\"max_retries\", settings.llm_max_retries)"
+      },
+      {
+        "file": "aiops/src/knowledge_agent/db.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "aiops/src/knowledge_agent/db.py",
+        "line": 21,
+        "token": "settings",
+        "text": "engine = create_engine(settings.postgres_dsn)"
+      },
+      {
+        "file": "aiops/src/knowledge_agent/embedder.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from src.core.config import settings"
+      },
+      {
+        "file": "aiops/src/knowledge_agent/embedder.py",
+        "line": 7,
+        "token": "settings",
+        "text": "self.client = OpenAI(api_key=settings.llm_remote_api_key, base_url=settings.llm_remote_base_url)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

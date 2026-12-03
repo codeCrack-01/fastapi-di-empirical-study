@@ -1,0 +1,296 @@
+{
+  "full_name": "mymy3399/Somdul_mobile",
+  "commit_sha": "594534e4e8d510d3555198daba057da496637441",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 99,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 99,
+  "coverage": {
+    "files_total": 24,
+    "files_production": 21,
+    "files_test": 3,
+    "pct_production": 0.875
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 24,
+    "py_loc": 2888,
+    "import_table": {
+      "app": 50,
+      "sqlmodel": 28,
+      "fastapi": 22,
+      "datetime": 12,
+      "typing": 12,
+      "uuid": 10,
+      "pydantic": 10,
+      "decimal": 7,
+      "os": 3,
+      "sqlalchemy": 3,
+      "logging": 3,
+      "email": 2,
+      "pydantic_settings": 1,
+      "apscheduler": 1,
+      "smtplib": 1,
+      "time": 1,
+      "collections": 1,
+      "calendar": 1,
+      "jose": 1,
+      "bcrypt": 1,
+      "math": 1,
+      "json": 1,
+      "csv": 1,
+      "io": 1,
+      "pathlib": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 50,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 23,
+        "token": "settings",
+        "text": "_engine_kwargs = {\"echo\": settings.SQL_ECHO, \"pool_pre_ping\": True}"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 24,
+        "token": "settings",
+        "text": "if _to_async_url(settings.DATABASE_URL).startswith(\"postgresql\"):"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 25,
+        "token": "settings",
+        "text": "_engine_kwargs[\"pool_size\"] = settings.DB_POOL_SIZE"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 26,
+        "token": "settings",
+        "text": "_engine_kwargs[\"max_overflow\"] = settings.DB_MAX_OVERFLOW"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 28,
+        "token": "settings",
+        "text": "engine = create_async_engine(_to_async_url(settings.DATABASE_URL), **_engine_kwargs)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings, INSECURE_DEFAULT_SECRET_KEY"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.PROJECT_NAME)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "if settings.SECRET_KEY == INSECURE_DEFAULT_SECRET_KEY:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "if settings.ENVIRONMENT != \"development\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "hour=settings.REMINDER_HOUR_UTC,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(wallets.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 68,
+        "token": "include_router",
+        "text": "app.include_router(credit_cards.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 69,
+        "token": "include_router",
+        "text": "app.include_router(debtors.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 70,
+        "token": "include_router",
+        "text": "app.include_router(transactions.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 71,
+        "token": "include_router",
+        "text": "app.include_router(recurring_payments.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 72,
+        "token": "include_router",
+        "text": "app.include_router(notifications.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 73,
+        "token": "include_router",
+        "text": "app.include_router(budgets.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 74,
+        "token": "include_router",
+        "text": "app.include_router(categories.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(quick_templates.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "app.include_router(export.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/notifier.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/notifier.py",
+        "line": 12,
+        "token": "settings",
+        "text": "return bool(settings.SMTP_HOST and settings.SMTP_USER and settings.SMTP_PASSWORD and settings.SMTP_FROM)"
+      },
+      {
+        "file": "backend/app/notifier.py",
+        "line": 22,
+        "token": "settings",
+        "text": "msg[\"From\"] = settings.SMTP_FROM"
+      },
+      {
+        "file": "backend/app/notifier.py",
+        "line": 27,
+        "token": "settings",
+        "text": "with smtplib.SMTP(settings.SMTP_HOST, settings.SMTP_PORT, timeout=10) as server:"
+      },
+      {
+        "file": "backend/app/notifier.py",
+        "line": 29,
+        "token": "settings",
+        "text": "server.login(settings.SMTP_USER, settings.SMTP_PASSWORD)"
+      },
+      {
+        "file": "backend/app/notifier.py",
+        "line": 30,
+        "token": "settings",
+        "text": "server.sendmail(settings.SMTP_FROM, [to_email], msg.as_string())"
+      },
+      {
+        "file": "backend/app/scheduler.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/scheduler.py",
+        "line": 17,
+        "token": "settings",
+        "text": "_sync_engine = create_engine(settings.DATABASE_URL, pool_pre_ping=True)"
+      },
+      {
+        "file": "backend/app/scheduler.py",
+        "line": 42,
+        "token": "settings",
+        "text": "within = settings.NOTIFY_DAYS_BEFORE"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 35,
+        "token": "settings",
+        "text": "expire = datetime.utcnow() + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 38,
+        "token": "settings",
+        "text": "encoded_jwt = jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 59,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 77,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])"
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 6,
+        "token": "settings",
+        "text": "# app/database.py builds its engine at import time from app.config.settings."
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,326 @@
+{
+  "full_name": "dsk-dev-ai/GenomeAI",
+  "commit_sha": "f650e484a1472c5bc67c90bce096bc096e887964",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 109,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 109,
+  "coverage": {
+    "files_total": 405,
+    "files_production": 275,
+    "files_test": 130,
+    "pct_production": 0.679
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 405,
+    "py_loc": 53067,
+    "import_table": {
+      "genomeai_api": 1060,
+      "__future__": 356,
+      "sqlalchemy": 211,
+      "uuid": 156,
+      "pytest": 103,
+      "datetime": 92,
+      "fastapi": 74,
+      "typing": 72,
+      "dataclasses": 54,
+      "unittest": 50,
+      "logging": 44,
+      "pydantic": 41,
+      "collections": 34,
+      "asyncio": 31,
+      "httpx": 25,
+      "alembic": 16,
+      "genomeai_config": 15,
+      "json": 14,
+      "pathlib": 13,
+      "importlib": 13,
+      "enum": 9,
+      "genomeai_shared": 8,
+      "time": 7,
+      "genomeai_sdk": 7,
+      "genomeai_logging": 6,
+      "os": 5,
+      "abc": 5,
+      "re": 5,
+      "functools": 5,
+      "contextlib": 4,
+      "genomeai_cli": 4,
+      "sys": 3,
+      "redis": 3,
+      "urllib": 3,
+      "starlette": 3,
+      "typer": 3,
+      "signal": 2,
+      "xml": 2,
+      "zoneinfo": 2,
+      "rich": 2,
+      "secrets": 1,
+      "uvicorn": 1,
+      "google.": 1,
+      "hashlib": 1,
+      "a": 1,
+      "elasticsearch": 1,
+      "opensearchpy": 1,
+      "an": 1,
+      "heapq": 1,
+      "croniter": 1,
+      "ast": 1,
+      "inspect": 1,
+      "platform": 1,
+      "genomeai_mcp": 1,
+      "mcp": 1,
+      "pydantic_settings": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/src/genomeai_api/dependencies.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "def get_settings(request: Request) -> Settings:"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/dependencies.py",
+        "line": 14,
+        "token": "app.state",
+        "text": "state = cast(AppState, request.app.state.app_state)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/dependencies.py",
+        "line": 15,
+        "token": "settings",
+        "text": "return state.settings"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/dependencies.py",
+        "line": 19,
+        "token": "app.state",
+        "text": "return cast(AppState, request.app.state.app_state)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/dependencies.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "expected = get_settings(request).app.admin_token"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/dependencies.py",
+        "line": 48,
+        "token": "get_settings",
+        "text": "\"get_settings\","
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from genomeai_config import load_settings"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 77,
+        "token": "settings",
+        "text": "engine = create_engine(state.settings.database)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 83,
+        "token": "settings",
+        "text": "client = create_redis(state.settings.redis)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 105,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 107,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 108,
+        "token": "settings",
+        "text": "logger=get_logger(settings.service_name),"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 111,
+        "token": "settings",
+        "text": "level=state.settings.log_level.value,"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 112,
+        "token": "settings",
+        "text": "json_format=state.settings.logging.json_format,"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 114,
+        "token": "app.state",
+        "text": "app.state.app_state = state"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 158,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 169,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RateLimitMiddleware, limiter=_rate_limiter, config=_rate_config)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 171,
+        "token": "include_router",
+        "text": "app.include_router(datasets_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 172,
+        "token": "include_router",
+        "text": "app.include_router(experiments_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 173,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 174,
+        "token": "include_router",
+        "text": "app.include_router(projects_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 175,
+        "token": "include_router",
+        "text": "app.include_router(search_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 176,
+        "token": "include_router",
+        "text": "app.include_router(studies_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 177,
+        "token": "include_router",
+        "text": "app.include_router(genomes_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 178,
+        "token": "include_router",
+        "text": "app.include_router(samples_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 179,
+        "token": "include_router",
+        "text": "app.include_router(genes_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 180,
+        "token": "include_router",
+        "text": "app.include_router(genes_enhanced_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 181,
+        "token": "include_router",
+        "text": "app.include_router(variants_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 182,
+        "token": "include_router",
+        "text": "app.include_router(variants_enhanced_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 183,
+        "token": "include_router",
+        "text": "app.include_router(proteins_enhanced_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 184,
+        "token": "include_router",
+        "text": "app.include_router(literature_enhanced_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 185,
+        "token": "include_router",
+        "text": "app.include_router(drugs_enhanced_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 186,
+        "token": "include_router",
+        "text": "app.include_router(pathways_enhanced_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 187,
+        "token": "include_router",
+        "text": "app.include_router(diseases_enhanced_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 188,
+        "token": "include_router",
+        "text": "app.include_router(reports_enhanced_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 189,
+        "token": "include_router",
+        "text": "app.include_router(transcripts_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 190,
+        "token": "include_router",
+        "text": "app.include_router(proteins_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 193,
+        "token": "include_router",
+        "text": "app.include_router(schedules_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 194,
+        "token": "include_router",
+        "text": "app.include_router(workflows_router)"
+      },
+      {
+        "file": "apps/api/src/genomeai_api/main.py",
+        "line": 195,
+        "token": "settings",
+        "text": "if load_settings().integration.enable_integration_routes:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

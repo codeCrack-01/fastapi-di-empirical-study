@@ -1,0 +1,275 @@
+{
+  "full_name": "gip-inclusion/autometa-jobs",
+  "commit_sha": "d3c2fcb2275ad25e2f6337026a4525ea59d344d4",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 15,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 15,
+  "coverage": {
+    "files_total": 38,
+    "files_production": 38,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 39,
+    "py_loc": 5472,
+    "import_table": {
+      "orchestrator": 31,
+      "sys": 19,
+      "os": 16,
+      "__future__": 16,
+      "pathlib": 15,
+      "json": 14,
+      "sqlalchemy": 14,
+      "datetime": 12,
+      "boto3": 9,
+      "duckdb": 9,
+      "logging": 8,
+      "tabulate": 7,
+      "fastapi": 6,
+      "httpx": 5,
+      "asyncio": 5,
+      "urllib": 5,
+      "collections": 4,
+      "uuid": 4,
+      "argparse": 4,
+      "typing": 3,
+      "hmac": 3,
+      "time": 3,
+      "scaleway": 3,
+      "rich": 2,
+      "alembic": 2,
+      "hashlib": 2,
+      "base64": 2,
+      "worker": 2,
+      "click": 1,
+      "secrets": 1,
+      "pydantic_settings": 1,
+      "enum": 1,
+      "functools": 1,
+      "pydantic": 1,
+      "subprocess": 1,
+      "asyncpg": 1,
+      "numpy": 1,
+      "pyarrow": 1,
+      "re": 1,
+      "signal": 1,
+      "io": 1
+    },
+    "hits": [
+      {
+        "file": "orchestrator/src/orchestrator/auth.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from orchestrator.config import settings"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/auth.py",
+        "line": 17,
+        "token": "settings",
+        "text": "extras = [k.strip() for k in settings.extra_api_keys.split(\",\") if k.strip()]"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/auth.py",
+        "line": 18,
+        "token": "settings",
+        "text": "return [settings.api_key, *extras]"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/config.py",
+        "line": 36,
+        "token": "settings",
+        "text": "settings = Settings()  # type: ignore[call-arg]"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/db.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from orchestrator.config import settings"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/db.py",
+        "line": 7,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, pool_pre_ping=True, pool_size=5)"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/dispatch.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from orchestrator.config import settings"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/dispatch.py",
+        "line": 50,
+        "token": "settings",
+        "text": "oauth_token = await scaleway.access_secret_value(settings.secret_oauth_token_id)"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/dispatch.py",
+        "line": 71,
+        "token": "settings",
+        "text": "\"PIPOMETA_ORCHESTRATOR_URL\": settings.public_url,"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/dispatch.py",
+        "line": 80,
+        "token": "settings",
+        "text": "\"PIPOMETA_OUTPUT_BUCKET\": settings.s3_bucket,"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/dispatch.py",
+        "line": 82,
+        "token": "settings",
+        "text": "\"PIPOMETA_S3_ENDPOINT\": settings.s3_endpoint,"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/dispatch.py",
+        "line": 88,
+        "token": "settings",
+        "text": "\"AWS_ACCESS_KEY_ID\": settings.scaleway_access_key,"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/dispatch.py",
+        "line": 89,
+        "token": "settings",
+        "text": "\"AWS_SECRET_ACCESS_KEY\": settings.scaleway_secret_key,"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/dispatch.py",
+        "line": 90,
+        "token": "settings",
+        "text": "\"AWS_DEFAULT_REGION\": settings.scaleway_region,"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/main.py",
+        "line": 16,
+        "token": "include_router",
+        "text": "app.include_router(admin_router)"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/main.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "app.include_router(pipelines_router)"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/main.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/main.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "app.include_router(worker_router)"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/reconcile.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from orchestrator.config import settings"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/reconcile.py",
+        "line": 40,
+        "token": "settings",
+        "text": "cutoff = datetime.now(timezone.utc) - timedelta(seconds=settings.heartbeat_stale_seconds)"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/s3.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from orchestrator.config import settings"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/s3.py",
+        "line": 27,
+        "token": "settings",
+        "text": "endpoint_url=settings.s3_endpoint,"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/s3.py",
+        "line": 28,
+        "token": "settings",
+        "text": "region_name=settings.scaleway_region,"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/s3.py",
+        "line": 29,
+        "token": "settings",
+        "text": "aws_access_key_id=settings.scaleway_access_key,"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/s3.py",
+        "line": 30,
+        "token": "settings",
+        "text": "aws_secret_access_key=settings.scaleway_secret_key,"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/scaleway.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from orchestrator.config import settings"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/scaleway.py",
+        "line": 31,
+        "token": "settings",
+        "text": "access_key=settings.scaleway_access_key,"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/scaleway.py",
+        "line": 32,
+        "token": "settings",
+        "text": "secret_key=settings.scaleway_secret_key,"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/scaleway.py",
+        "line": 33,
+        "token": "settings",
+        "text": "default_project_id=settings.scaleway_project_id,"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/scaleway.py",
+        "line": 34,
+        "token": "settings",
+        "text": "default_region=settings.scaleway_region,"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/routes/admin.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from orchestrator.config import settings"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/routes/admin.py",
+        "line": 24,
+        "token": "settings",
+        "text": "if not settings.cron_secret:"
+      },
+      {
+        "file": "orchestrator/src/orchestrator/routes/admin.py",
+        "line": 26,
+        "token": "settings",
+        "text": "if not token or not hmac.compare_digest(token, settings.cron_secret):"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 34
+}

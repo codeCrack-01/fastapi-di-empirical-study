@@ -1,0 +1,301 @@
+{
+  "full_name": "Feberdin/xplora-gps-recorder",
+  "commit_sha": "4ba1b51cfca8fd81cbeebfa59a8b6ee9cab85150",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 10,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 2
+  },
+  "depends_total": 10,
+  "coverage": {
+    "files_total": 49,
+    "files_production": 44,
+    "files_test": 5,
+    "pct_production": 0.898
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 49,
+    "py_loc": 5516,
+    "import_table": {
+      "app": 86,
+      "__future__": 41,
+      "sqlalchemy": 40,
+      "logging": 20,
+      "datetime": 12,
+      "requests": 10,
+      "dataclasses": 8,
+      "typing": 8,
+      "alembic": 8,
+      "time": 6,
+      "decimal": 5,
+      "json": 5,
+      "pathlib": 4,
+      "pydantic": 4,
+      "contextlib": 4,
+      "fastapi": 4,
+      "math": 4,
+      "threading": 4,
+      "urllib3": 4,
+      "apscheduler": 4,
+      "os": 3,
+      "functools": 2,
+      "pydantic_settings": 2,
+      "pythonjsonlogger": 2,
+      "paho": 2,
+      "redis": 2,
+      "hashlib": 2,
+      "collections": 2,
+      "sys": 2,
+      "pytest": 2,
+      "tests": 2
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "Debugging: Call `get_settings().model_dump(exclude={\"xplora_password\", \"mqtt_password\"})`"
+      },
+      {
+        "file": "app/config.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 21,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from environment variables.\"\"\""
+      },
+      {
+        "file": "app/config.py",
+        "line": 141,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/config.py",
+        "line": 142,
+        "token": "settings",
+        "text": "\"\"\"Return a cached settings object so every module shares the same configuration.\"\"\""
+      },
+      {
+        "file": "app/main.py",
+        "line": 3,
+        "token": "settings",
+        "text": "Inputs: Global settings plus the service classes defined in the rest of the application."
+      },
+      {
+        "file": "app/main.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 28,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level, settings.log_json, settings.log_include_sql)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "xplora_client = XploraClient(settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "reverse_geocoder = ReverseGeocoder(settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "movement_detector = MovementDetector(settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "heatmap_service = HeatmapService(settings.heatmap_tile_precision)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "mqtt_publisher = MqttPublisher(settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "scheduler = PollingScheduler(ingestion_service, settings.poll_interval_seconds)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 51,
+        "token": "app.state",
+        "text": "app.state.scheduler = scheduler"
+      },
+      {
+        "file": "app/main.py",
+        "line": 52,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 53,
+        "token": "app.state",
+        "text": "app.state.ingestion_service = ingestion_service"
+      },
+      {
+        "file": "app/main.py",
+        "line": 69,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 83,
+        "token": "app.state",
+        "text": "scheduler = request.app.state.scheduler"
+      },
+      {
+        "file": "app/main.py",
+        "line": 84,
+        "token": "app.state",
+        "text": "settings = request.app.state.settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 87,
+        "token": "settings",
+        "text": "app_name=settings.app_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 88,
+        "token": "settings",
+        "text": "app_env=settings.app_env,"
+      },
+      {
+        "file": "app/movement_detection.py",
+        "line": 59,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "app/movement_detection.py",
+        "line": 60,
+        "token": "settings",
+        "text": "self.stationary_distance_meters = settings.stationary_distance_meters"
+      },
+      {
+        "file": "app/movement_detection.py",
+        "line": 61,
+        "token": "settings",
+        "text": "self.stationary_window_seconds = settings.stationary_window_seconds"
+      },
+      {
+        "file": "app/mqtt_publisher.py",
+        "line": 28,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "app/mqtt_publisher.py",
+        "line": 29,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "app/mqtt_publisher.py",
+        "line": 30,
+        "token": "settings",
+        "text": "self.enabled = bool(settings.mqtt_enabled and settings.mqtt_host)"
+      },
+      {
+        "file": "app/mqtt_publisher.py",
+        "line": 41,
+        "token": "settings",
+        "text": "client_id=settings.app_name,"
+      },
+      {
+        "file": "app/mqtt_publisher.py",
+        "line": 44,
+        "token": "settings",
+        "text": "if settings.mqtt_user:"
+      },
+      {
+        "file": "app/mqtt_publisher.py",
+        "line": 46,
+        "token": "settings",
+        "text": "username=settings.mqtt_user,"
+      },
+      {
+        "file": "app/mqtt_publisher.py",
+        "line": 47,
+        "token": "settings",
+        "text": "password=settings.mqtt_password.get_secret_value()"
+      },
+      {
+        "file": "app/mqtt_publisher.py",
+        "line": 48,
+        "token": "settings",
+        "text": "if settings.mqtt_password"
+      },
+      {
+        "file": "app/mqtt_publisher.py",
+        "line": 51,
+        "token": "settings",
+        "text": "if settings.mqtt_tls_enabled:"
+      },
+      {
+        "file": "app/mqtt_publisher.py",
+        "line": 65,
+        "token": "settings",
+        "text": "self._client.connect(self.settings.mqtt_host, self.settings.mqtt_port, keepalive=60)"
+      },
+      {
+        "file": "app/mqtt_publisher.py",
+        "line": 67,
+        "token": "settings",
+        "text": "logger.info(\"Connected to MQTT broker\", extra={\"host\": self.settings.mqtt_host})"
+      },
+      {
+        "file": "app/mqtt_publisher.py",
+        "line": 86,
+        "token": "settings",
+        "text": "self._publish(f\"{self.settings.mqtt_topic_prefix}/{snapshot.device_id}/location\", payload)"
+      },
+      {
+        "file": "app/mqtt_publisher.py",
+        "line": 100,
+        "token": "settings",
+        "text": "self._publish(f\"{self.settings.mqtt_topic_prefix}/{device_id}/movement\", payload)"
+      },
+      {
+        "file": "app/mqtt_publisher.py",
+        "line": 111,
+        "token": "settings",
+        "text": "self._publish(f\"{self.settings.mqtt_topic_prefix}/{snapshot.device_id}/battery\", payload)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

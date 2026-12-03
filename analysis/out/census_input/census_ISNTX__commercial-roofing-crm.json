@@ -1,0 +1,121 @@
+{
+  "full_name": "ISNTX/commercial-roofing-crm",
+  "commit_sha": "b8143eda848cfec3f971277ebc454735611f751b",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 7,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 7,
+  "coverage": {
+    "files_total": 10,
+    "files_production": 10,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 10,
+    "py_loc": 189,
+    "import_table": {
+      "app": 10,
+      "fastapi": 6,
+      "supabase": 5,
+      "functools": 2,
+      "gotrue": 1,
+      "pydantic_settings": 1,
+      "postgrest": 1
+    },
+    "hits": [
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 7,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name)"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 9,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 16,
+        "token": "include_router",
+        "text": "app.include_router(leads.router)"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "app.include_router(counties.router)"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "app.include_router(cities.router)"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"app\": settings.app_name}"
+      },
+      {
+        "file": "apps/backend/app/core/auth.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "apps/backend/app/core/auth.py",
+        "line": 14,
+        "token": "settings",
+        "text": "return create_client(settings.supabase_url, settings.supabase_anon_key)"
+      },
+      {
+        "file": "apps/backend/app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "apps/backend/app/core/config.py",
+        "line": 23,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "apps/backend/app/core/supabase.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "apps/backend/app/core/supabase.py",
+        "line": 12,
+        "token": "settings",
+        "text": "return create_client(settings.supabase_url, settings.supabase_service_role_key)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 14
+}

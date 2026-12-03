@@ -1,0 +1,333 @@
+{
+  "full_name": "Avadis7860/forgemaster",
+  "commit_sha": "69118b7cb7c4f411d7633e9d787d01a5e0985f8d",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 77,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 77,
+  "coverage": {
+    "files_total": 196,
+    "files_production": 131,
+    "files_test": 65,
+    "pct_production": 0.6684
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 198,
+    "py_loc": 43852,
+    "import_table": {
+      "forgemaster": 864,
+      "__future__": 193,
+      "pathlib": 128,
+      "json": 64,
+      "sqlite3": 62,
+      "pytest": 55,
+      "argparse": 51,
+      "os": 49,
+      "fastapi": 44,
+      "collections": 33,
+      "sys": 28,
+      "subprocess": 22,
+      "datetime": 21,
+      "shutil": 19,
+      "urllib": 19,
+      "typing": 17,
+      "time": 16,
+      "contextlib": 14,
+      "dataclasses": 12,
+      "tomllib": 9,
+      "re": 9,
+      "logging": 9,
+      "yaml": 8,
+      "hashlib": 7,
+      "asyncio": 7,
+      "starlette": 7,
+      "pydantic": 7,
+      "tempfile": 5,
+      "taskmap": 5,
+      "signal": 5,
+      "importlib": 4,
+      "stat": 4,
+      "fastmcp": 4,
+      "uuid": 3,
+      "threading": 3,
+      "secrets": 3,
+      "cryptography": 3,
+      "ast": 3,
+      "socket": 2,
+      "getpass": 2,
+      "shlex": 2,
+      "fcntl": 2,
+      "textwrap": 2,
+      "hatchling": 1,
+      "py_compile": 1,
+      "exc": 1,
+      "posixpath": 1,
+      "uvicorn": 1,
+      "mimetypes": 1,
+      "concurrent": 1,
+      "tarfile": 1,
+      "ipaddress": 1,
+      "http": 1,
+      "bitwarden_sdk": 1,
+      "base64": 1,
+      "hmac": 1,
+      "struct": 1,
+      "termios": 1,
+      "pty": 1,
+      "inspect": 1,
+      "io": 1,
+      "types": 1,
+      "hatch_build": 1
+    },
+    "hits": [
+      {
+        "file": "scripts/e2e_runtime.py",
+        "line": 315,
+        "token": "settings",
+        "text": "settings = Settings.resolve(home=home / \"home\", projects_root=projects_root)"
+      },
+      {
+        "file": "scripts/e2e_runtime.py",
+        "line": 316,
+        "token": "settings",
+        "text": "conn = store.open_db(settings)"
+      },
+      {
+        "file": "scripts/e2e_runtime.py",
+        "line": 320,
+        "token": "settings",
+        "text": "resolve_a = scoped_cred_resolver(settings, conn, slug=PROJ_A)"
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 46,
+        "token": "settings",
+        "text": "def manifest_path(settings: Settings) -> Path:"
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 48,
+        "token": "settings",
+        "text": "return settings.home / MANIFEST_NAME"
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 51,
+        "token": "settings",
+        "text": "def load_manifest(settings: Settings) -> list[dict[str, Any]] | None:"
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 55,
+        "token": "settings",
+        "text": "path = manifest_path(settings)"
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 81,
+        "token": "settings",
+        "text": "def run_bootstrap(conn: sqlite3.Connection, settings: Settings, *,"
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 98,
+        "token": "settings",
+        "text": "resolve = cred_resolver(settings)"
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 107,
+        "token": "settings",
+        "text": "conn, settings, slug=slug, kind=entry.get(\"kind\", \"tool\"),"
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 117,
+        "token": "settings",
+        "text": "def preview(conn: sqlite3.Connection, settings: Settings) -> dict:"
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 121,
+        "token": "settings",
+        "text": "manifest = load_manifest(settings)"
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 131,
+        "token": "settings",
+        "text": "def write_template(settings: Settings) -> Path:"
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 134,
+        "token": "settings",
+        "text": "settings.home.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 135,
+        "token": "settings",
+        "text": "path = manifest_path(settings)"
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 142,
+        "token": "settings",
+        "text": "def _resolve_shared_ref(settings: Settings, token_file: str | None) -> str | None:"
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 148,
+        "token": "settings",
+        "text": "return build_store(settings).put(token, label=\"bootstrap-read\")"
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 151,
+        "token": "settings",
+        "text": "def cli_dispatch(settings: Settings, args: argparse.Namespace) -> int:"
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 157,
+        "token": "settings",
+        "text": "path = write_template(settings)"
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 164,
+        "token": "settings",
+        "text": "manifest = load_manifest(settings)"
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 165,
+        "token": "settings",
+        "text": "shared_ref = _resolve_shared_ref(settings, getattr(args, \"token_file\", None))"
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 170,
+        "token": "settings",
+        "text": "print(f\"aucun manifeste ({manifest_path(settings)}) — rien à amorcer \""
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 173,
+        "token": "settings",
+        "text": "conn = db_store.open_db(settings)"
+      },
+      {
+        "file": "src/forgemaster/bootstrap.py",
+        "line": 175,
+        "token": "settings",
+        "text": "report = run_bootstrap(conn, settings, manifest=manifest, shared_ref=shared_ref)"
+      },
+      {
+        "file": "src/forgemaster/build_provenance.py",
+        "line": 78,
+        "token": "settings",
+        "text": "def _mirror_git_dir(settings: Settings) -> Path:"
+      },
+      {
+        "file": "src/forgemaster/build_provenance.py",
+        "line": 82,
+        "token": "settings",
+        "text": "return settings.projects_root / \"forgemaster\" / \"sot.git\""
+      },
+      {
+        "file": "src/forgemaster/build_provenance.py",
+        "line": 91,
+        "token": "settings",
+        "text": "def _served_maps(settings: Settings) -> list[dict]:"
+      },
+      {
+        "file": "src/forgemaster/build_provenance.py",
+        "line": 97,
+        "token": "settings",
+        "text": "return maps_provenance(settings)"
+      },
+      {
+        "file": "src/forgemaster/build_provenance.py",
+        "line": 102,
+        "token": "settings",
+        "text": "def _mcp_topology(settings: Settings) -> dict:"
+      },
+      {
+        "file": "src/forgemaster/build_provenance.py",
+        "line": 109,
+        "token": "settings",
+        "text": "return topology(settings)"
+      },
+      {
+        "file": "src/forgemaster/build_provenance.py",
+        "line": 115,
+        "token": "settings",
+        "text": "def provenance(settings: Settings, *, installed_types: tuple[str, ...] | None = None,"
+      },
+      {
+        "file": "src/forgemaster/build_provenance.py",
+        "line": 137,
+        "token": "settings",
+        "text": "\"maps\": maps if maps is not None else _served_maps(settings),"
+      },
+      {
+        "file": "src/forgemaster/build_provenance.py",
+        "line": 138,
+        "token": "settings",
+        "text": "\"mcp\": mcp if mcp is not None else _mcp_topology(settings)}"
+      },
+      {
+        "file": "src/forgemaster/build_provenance.py",
+        "line": 140,
+        "token": "settings",
+        "text": "mgd = Path(mirror_git_dir) if mirror_git_dir is not None else _mirror_git_dir(settings)"
+      },
+      {
+        "file": "src/forgemaster/build_provenance.py",
+        "line": 164,
+        "token": "settings",
+        "text": "def stale_type_hint(settings: Settings, project_type: str, *, prov: dict | None = None) -> str | None:"
+      },
+      {
+        "file": "src/forgemaster/build_provenance.py",
+        "line": 168,
+        "token": "settings",
+        "text": "p = prov if prov is not None else provenance(settings)"
+      },
+      {
+        "file": "src/forgemaster/cli.py",
+        "line": 10,
+        "token": "settings",
+        "text": "Chaque handler reçoit `(settings, args)` et retourne un code de sortie. Les couches sont portées : aucun"
+      },
+      {
+        "file": "src/forgemaster/cli.py",
+        "line": 398,
+        "token": "settings",
+        "text": "def _settings(args: argparse.Namespace) -> Settings:"
+      },
+      {
+        "file": "src/forgemaster/cli.py",
+        "line": 399,
+        "token": "settings",
+        "text": "settings = Settings.resolve(home=getattr(args, \"home\", None),"
+      },
+      {
+        "file": "src/forgemaster/cli.py",
+        "line": 404,
+        "token": "settings",
+        "text": "settings = replace(settings, allow_unknown_schema=True)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

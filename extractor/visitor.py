@@ -6,6 +6,7 @@ from typing import Optional
 
 from models import (
     AnnotatedDepends,
+    RouteHandler,
     CallableClassDep,
     DependsCall,
     FileReport,
@@ -32,6 +33,8 @@ class FastAPIVisitor(ast.NodeVisitor):
         self._di_name_map: dict[str, str] = {}
         self._processed_call_locations: set[tuple[int, int]] = set()
         self._non_fastapi_depends_sources: dict[str, str] = {}
+        self._cached_functions: set[str] = set()
+        self._function_async: dict[str, bool] = {}
 
     def _resolve_import_name(self, name: str) -> Optional[str]:
         return self._di_name_map.get(name)
@@ -67,6 +70,21 @@ class FastAPIVisitor(ast.NodeVisitor):
             return False
         resolved = self._resolve_import_name(name)
         return resolved is not None and name in {"APIRouter"}
+
+    _ROUTE_METHODS = {"get", "post", "put", "delete", "patch", "options", "head", "api_route", "route", "websocket"}
+
+    def _route_methods_from_decorators(self, node: ast.FunctionDef | ast.AsyncFunctionDef) -> list[str]:
+        methods: list[str] = []
+        for dec in node.decorator_list:
+            if not isinstance(dec, ast.Call):
+                continue
+            func = dec.func
+            attr = None
+            if isinstance(func, ast.Attribute):
+                attr = func.attr
+            if attr in self._ROUTE_METHODS:
+                methods.append(attr)
+        return methods
 
     def _get_di_call_name(self, node: ast.Call) -> Optional[str]:
         name = self._resolve_callable(node.func)
@@ -112,11 +130,29 @@ class FastAPIVisitor(ast.NodeVisitor):
         old_fn = self._current_function
         self._current_function = node.name
         self._local_defs[node.name] = node
+        self._current_decorators = [self._decorator_name(d) for d in node.decorator_list]
+        if self._is_cached_decorator(self._current_decorators):
+            self._cached_functions.add(node.name)
+        self._function_async[node.name] = False
         dep_params = self._extract_signature_depends(node)
         for dep in dep_params:
             self.report.depends_calls.append(dep)
         if dep_params:
             self.report.function_defs_with_depends.append(node.name)
+        route_methods = self._route_methods_from_decorators(node)
+        if route_methods:
+            self.report.route_handlers.append(
+                RouteHandler(
+                    line=node.lineno,
+                    col=node.col_offset,
+                    name=node.name,
+                    is_async=False,
+                    collaborator_count=len(dep_params),
+                    dependency_names=[d.argument for d in dep_params],
+                    collaborator_is_async=[d.is_async_target for d in dep_params],
+                    http_methods=route_methods,
+                )
+            )
         self.generic_visit(node)
         has_yield_val = self._has_yield(node)
         if has_yield_val:
@@ -133,11 +169,29 @@ class FastAPIVisitor(ast.NodeVisitor):
         old_fn = self._current_function
         self._current_function = node.name
         self._local_defs[node.name] = node
+        self._current_decorators = [self._decorator_name(d) for d in node.decorator_list]
+        if self._is_cached_decorator(self._current_decorators):
+            self._cached_functions.add(node.name)
+        self._function_async[node.name] = True
         dep_params = self._extract_signature_depends(node)
         for dep in dep_params:
             self.report.depends_calls.append(dep)
         if dep_params:
             self.report.function_defs_with_depends.append(node.name)
+        route_methods = self._route_methods_from_decorators(node)
+        if route_methods:
+            self.report.route_handlers.append(
+                RouteHandler(
+                    line=node.lineno,
+                    col=node.col_offset,
+                    name=node.name,
+                    is_async=True,
+                    collaborator_count=len(dep_params),
+                    dependency_names=[d.argument for d in dep_params],
+                    collaborator_is_async=[d.is_async_target for d in dep_params],
+                    http_methods=route_methods,
+                )
+            )
         self.generic_visit(node)
         has_yield_val = self._has_yield(node)
         if has_yield_val:
@@ -149,6 +203,19 @@ class FastAPIVisitor(ast.NodeVisitor):
                 )
             )
         self._current_function = old_fn
+
+    def _decorator_name(self, node: ast.expr) -> Optional[str]:
+        if isinstance(node, ast.Name):
+            return node.id
+        if isinstance(node, ast.Attribute):
+            return node.attr
+        if isinstance(node, ast.Call):
+            return self._decorator_name(node.func)
+        return None
+
+    def _is_cached_decorator(self, names: list) -> bool:
+        cached = {"lru_cache", "cache", "cached_property"}
+        return any(n in cached for n in names if n)
 
     def _has_yield(self, node: ast.AST) -> bool:
         for child in ast.walk(node):
@@ -233,6 +300,8 @@ class FastAPIVisitor(ast.NodeVisitor):
                 argument=arg_name,
                 context_function=self._current_function,
                 context_class=self._current_class,
+                is_cached=arg_name in self._cached_functions,
+                is_async_target=self._function_async.get(arg_name),
             )
             return dep_call
         return None

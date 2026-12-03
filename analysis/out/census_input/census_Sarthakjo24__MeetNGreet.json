@@ -1,0 +1,309 @@
+{
+  "full_name": "Sarthakjo24/MeetNGreet",
+  "commit_sha": "727c50c166fafe6725c893f933d04bcaf3b7842f",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 17,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 17,
+  "coverage": {
+    "files_total": 33,
+    "files_production": 33,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 35,
+    "py_loc": 5007,
+    "import_table": {
+      "sqlalchemy": 24,
+      "opentelemetry": 11,
+      "pathlib": 10,
+      "datetime": 10,
+      "fastapi": 10,
+      "logging": 9,
+      "rq": 8,
+      "os": 5,
+      "json": 5,
+      "redis": 5,
+      "__future__": 4,
+      "openai": 4,
+      "alembic": 4,
+      "pydantic": 3,
+      "urllib": 3,
+      "uuid": 3,
+      "typing": 3,
+      "collections": 2,
+      "jose": 2,
+      "re": 2,
+      "cv2": 2,
+      "backend": 2,
+      "uvicorn": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "contextvars": 1,
+      "dataclasses": 1,
+      "hashlib": 1,
+      "secrets": 1,
+      "requests": 1,
+      "time": 1,
+      "threading": 1,
+      "tenacity": 1,
+      "random": 1,
+      "tempfile": 1,
+      "faster_whisper": 1,
+      "multiprocessing": 1,
+      "sys": 1,
+      "locust": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/__init__.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/__init__.py",
+        "line": 5,
+        "token": "settings",
+        "text": "__all__ = [\"settings\"]"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 113,
+        "token": "settings",
+        "text": "def _validate_security_settings(self):"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 135,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 12,
+        "token": "settings",
+        "text": "if settings.use_local_db:"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 13,
+        "token": "settings",
+        "text": "db_path = Path(settings.local_db_path).expanduser().resolve()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 17,
+        "token": "settings",
+        "text": "if settings.database_url:"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 18,
+        "token": "settings",
+        "text": "return settings.database_url"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 20,
+        "token": "settings",
+        "text": "password = quote_plus(settings.mysql_password)"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 23,
+        "token": "settings",
+        "text": "f\"{settings.mysql_user}:{password}\""
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 24,
+        "token": "settings",
+        "text": "f\"@{settings.mysql_host}:{settings.mysql_port}/{settings.mysql_database}\""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name, version=settings.app_version)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(interview_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 806,
+        "token": "settings",
+        "text": "Path(settings.media_dir).mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 871,
+        "token": "settings",
+        "text": "redis_conn = Redis.from_url(settings.redis_url)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 879,
+        "token": "settings",
+        "text": "if not settings.use_openai_eval or not settings.openai_api_key:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 881,
+        "token": "settings",
+        "text": "if not settings.healthcheck_openai:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 886,
+        "token": "settings",
+        "text": "client = OpenAI(api_key=settings.openai_api_key)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 887,
+        "token": "settings",
+        "text": "client.models.list(timeout=settings.healthcheck_openai_timeout_seconds)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 906,
+        "token": "settings",
+        "text": "and failed_jobs >= settings.rq_failed_job_alert_threshold"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 913,
+        "token": "settings",
+        "text": "\"threshold\": settings.rq_failed_job_alert_threshold,"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 18,
+        "token": "settings",
+        "text": "expires_at = datetime.now(timezone.utc) + timedelta(minutes=settings.session_ttl_minutes)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 25,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.session_secret, algorithm=settings.session_algorithm)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 32,
+        "token": "settings",
+        "text": "settings.session_secret,"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 33,
+        "token": "settings",
+        "text": "algorithms=[settings.session_algorithm],"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 52,
+        "token": "settings",
+        "text": "session_token: str | None = Cookie(default=None, alias=settings.session_cookie_name),"
+      },
+      {
+        "file": "backend/app/telemetry.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/telemetry.py",
+        "line": 49,
+        "token": "settings",
+        "text": "\"service.name\": settings.app_name,"
+      },
+      {
+        "file": "backend/app/telemetry.py",
+        "line": 50,
+        "token": "settings",
+        "text": "\"service.version\": settings.app_version,"
+      },
+      {
+        "file": "backend/app/telemetry.py",
+        "line": 51,
+        "token": "settings",
+        "text": "\"deployment.environment\": settings.app_env,"
+      },
+      {
+        "file": "backend/app/routers/auth.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/routers/auth.py",
+        "line": 30,
+        "token": "settings",
+        "text": "\"secure\": settings.session_cookie_secure,"
+      },
+      {
+        "file": "backend/app/routers/auth.py",
+        "line": 31,
+        "token": "settings",
+        "text": "\"samesite\": settings.session_cookie_samesite,"
+      },
+      {
+        "file": "backend/app/routers/auth.py",
+        "line": 34,
+        "token": "settings",
+        "text": "if settings.session_cookie_domain:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

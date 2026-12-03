@@ -1,0 +1,157 @@
+GLR Protocol: Practitioner-Reported Problems with Dependency Injection in FastAPI
+Draft v0.1, 21 November 2026. Pilot protocol for the DI-in-FastAPI paper. Fill in the bracketed fields as you go and keep the final version as an appendix.
+1. Purpose and how this fits the paper
+A grey literature review (GLR) collects what practitioners say in blog posts, forum threads, and issue trackers, which academic databases do not index. Practitioners are the ones who started the debate about FastAPI dependency injection (DI), so their claims are the right source for the problem statement. This protocol follows the general method of Garousi, Felderer and Mäntylä (2019) for grey literature and multivocal reviews in software engineering, and borrows screening and extraction ideas from Kitchenham and Charters (2007). Check both papers before submission and cite them.
+The GLR questions are not separate from the paper's research questions. They are the working steps inside paper RQ2.
+Paper RQ
+Question
+Method
+Output
+RQ1
+What do FastAPI developers actually do with DI?
+Corpus study (2,179 repos)
+Typical setup
+RQ2
+What problems do practitioners report with DI in FastAPI?
+This GLR
+Claim register
+RQ3
+Which of those claims hold up when tested?
+Benchmarks and corpus analysis
+Supported, not supported, or mixed per claim
+Guideline
+What should developers do?
+Built only from tested claims
+Short guideline
+The GLR has its own sub-questions, listed next, and all of them serve RQ2 and feed RQ3.
+2. GLR questions
+• G1. What problems, risks, or anti-patterns do practitioners report when using DI in FastAPI (built-in Depends, container libraries, or manual wiring)?
+• G2. What causes do they give, and what fixes do they recommend?
+• G3. What evidence does each source give for its claim (measurement, reproducible code, experience, or bare opinion)?
+• G4. Which claims can we test with our own assets (benchmark harness, corpus AST analysis), and which would need a developer study?
+3. Sources
+Source
+Why
+Notes
+Web search (Google)
+Blogs, tutorials, articles
+Use a private window, record region, record the first 50 results per search string
+Stack Overflow
+Concrete problem reports
+Tags: fastapi plus dependency-injection, depends
+Reddit
+Opinions and debates
+r/FastAPI, r/Python
+GitHub issues and Discussions
+Maintainer and user statements
+fastapi/fastapi, plus the repos of container libraries (dependency-injector, dishka)
+Developer blogging sites
+Long-form posts
+dev.to, Medium, personal blogs found via search
+Excluded for the pilot: video, podcasts, social media posts shorter than a paragraph. Say so in the paper.
+Time window: from FastAPI's first release (2018) to the collection date [fill in: 22 Nov 2026]. Record the FastAPI version a source discusses when it states one, because claims from old versions may no longer hold.
+4. Search strings
+Run each string on web search and adapt it for the other sources. Log the exact string, engine, date, and number of results looked at. Add strings during snowballing and log them as well.
+1.  "FastAPI" "dependency injection" problems
+2.  "FastAPI" "Depends" slow OR performance
+3.  "FastAPI" "Depends" anti-pattern OR pitfalls OR mistakes
+4.  "FastAPI" "Depends" "sync" OR "threadpool" OR "async def"
+5.  "FastAPI" "dependency injection" "best practices"
+6.  "FastAPI" "dependency-injector" OR dishka OR "python-inject"
+7.  "FastAPI" "Depends" testing OR override OR mocking
+8.  "FastAPI" "Depends" "global" OR "singleton" OR "lifespan"
+9.  "why I stopped using" OR "don't use" FastAPI Depends
+Snowballing: for every included source, follow the links it cites and the links in its comments, and screen them with the same criteria.
+Stopping rule: stop when the last 10 included sources produced no new code (saturation), or when every search string has been exhausted to 50 results, whichever comes first. Record which rule ended the search.
+5. Inclusion and exclusion criteria
+Include a source if all of these hold:
+• It discusses DI in FastAPI (Depends, Security, Annotated, yield dependencies, container libraries, or manual wiring).
+• It makes at least one claim: a problem, a cause, a benefit, or a recommendation about how dependencies should be provided.
+• It is written in English and publicly readable without payment.
+• It is dated and attributable to an author or account (even a pseudonym).
+Exclude a source if any of these hold:
+• It is an introductory tutorial with no claim or recommendation. Count these separately as "tutorial-only" for the flow diagram.
+• It is a duplicate or repost of an included source. Keep the original.
+• It is about another framework and does not mention FastAPI.
+• It is generated filler: no identifiable author AND no code AND no experience, only generic text. (All three must hold; a pseudonymous post with real code and measurements is valuable.)
+6. Quality assessment
+Grey sources vary widely, so score them for weight, not for exclusion. Answer yes (1) or no (0) for each source.
+1.  Is the author identifiable, and do they have visible relevant experience (maintainer, engineer at a named company, answers many FastAPI questions)?
+2.  Does the source show code or configuration?
+3.  Does the source show measurements or a reproducible experiment?
+4.  Is it free of an obvious commercial interest in the pattern (for example, a library author promoting that library)? If not free, note it, and do not exclude.
+5.  Is it dated within the last three years, or does it state the FastAPI version?
+6.  Does it cite or link evidence for its claim?
+Also tag each claim with its evidence level:
+• E1 measurement or benchmark
+• E2 reproducible code example
+• E3 experience report
+• E4 opinion or assertion only
+7. Data extraction
+Record one row per source in a spreadsheet, and one row per claim in a second sheet linked by source ID.
+Source sheet: source ID, URL, archive link, access date, title, author, author type (maintainer, practitioner, library author, anonymous), publication date, FastAPI version mentioned, source type, quality score (0 to 6), screening decision, reason if excluded.
+Claim sheet: claim ID, source ID, exact quote (short, with page position), paraphrase, DI pattern concerned, reported problem or benefit, reported cause, recommended fix, evidence level, rater A code, rater B code.
+8. Coding procedure (human in the loop)
+1.  Codebook round. Rater A reads the first 10 included sources and drafts codes inductively (themes such as performance, testing, hidden coupling, lifecycle). Rater B reads the same 10 and proposes changes. Agree on a codebook with definitions and one example per code.
+2.  Agreement round. Both raters code the next batch independently against the fixed codebook. Compute Cohen's kappa on the theme assignment. Do not compute kappa on the open round, because the codes are still changing. If kappa is below 0.6, revise the codebook and repeat on a new batch. If the codebook is revised after the agreement round, the agreement round must be re-run on a new batch.
+3.  Main coding. Rater A codes the remaining sources. Rater B independently codes a random 30% sample for a final agreement check.
+4.  Disagreements are resolved by discussion, with a third person breaking ties.
+5.  Role of an LLM. An LLM may help find candidate sources, summarize long threads, or suggest candidate codes. It never assigns a final code. A human reads the source passage behind every claim, and prompts and outputs are logged. LLM-suggested codes are treated as proposals, not labels: every code in the final codebook must be approved by both raters. If you use an LLM for anything beyond finding and summarizing, compare it against the human codes on a sample and report the agreement.
+9. Synthesis: the claim register
+Merge similar claims into one register. Each row has:
+Field
+Meaning
+Claim ID and statement
+One sentence, neutral wording
+Sources
+Count and IDs, and how many are independent (not copies of each other)
+Best evidence level
+Highest level among its sources
+Category
+Performance, structure, design quality, or operations
+Testable by us?
+Benchmark, corpus analysis, developer study, or not testable
+Existing evidence in our study
+What we already have, if anything, with its limits
+Linking rule (decided before screening). A practitioner concern links to a corpus or benchmark finding if and only if (a) the concern describes a pattern the AST extractor or benchmark can detect (e.g., sync provider, deep chain, middleware, construct choice), and (b) the corpus or benchmark has a corresponding measurement. Report both matches and mismatches. A concern with no matching measurement is reported as "not checkable from our data," not as a finding. This rule prevents cherry-picking.
+
+Choosing hypotheses for RQ3. Take claims that meet all of these:
+1.  At least 3 independent sources make the claim. "Independent" means different authors on different platforms; a claim repeated across 3 Stack Overflow answers by the same user counts as 1.
+2.  We can test it with our assets (benchmark harness or corpus AST analysis) on one machine.
+3.  The corpus shows the pattern is common enough that the answer matters.
+4.  The answer is not already settled by the FastAPI documentation.
+Keep at most 3 or 4. List the rest as reported but untested.
+10. Hand-off to RQ3: hypothesis template
+Write each hypothesis in this form:
+• Claim: what practitioners say.
+• Prediction: what we should measure if the claim is true.
+• Measurement: the test, the metric, the load, and the number of repetitions.
+• Refutation condition: the result that would count against the claim, stated before running the test.
+• Verdict: supported, not supported, or mixed, with the limits of the evidence.
+Example shape, shown only to illustrate the template and not as a result: Claim: sync dependency functions cost more than async ones. Prediction: at the same offered rate, the version with sync providers shows higher p99 latency or lower sustained throughput. Refutation: no difference beyond run-to-run variation across repetitions on the same machine.
+11. Threats to validity of the GLR
+• Search engine bias. Results are personalized and driven by SEO. Mitigation: private window, logged strings, multiple sources beyond web search.
+• Selection bias. People who write posts are not typical developers. State this, and use RQ1 to show how common each pattern is.
+• Popularity is not truth. A claim repeated by many sources may be copied. Count independent sources only.
+• Version drift. FastAPI changes. Record versions and note claims that may be outdated.
+• Single-coder risk. Mitigated by the second rater and kappa.
+• LLM risk. Restricted role, logged use, human verification.
+• Link rot. Archive every included page (Wayback Machine or a saved PDF) and record the access date.
+12. Pilot plan (weekend scope)
+Target 20 to 30 included sources. Budget roughly four hours.
+1.  Run strings 1 to 5 on web search and strings 1 and 7 on Stack Overflow, Reddit, and GitHub (about 45 minutes). Log everything.
+2.  Screen titles and snippets, then read the remaining sources and apply the criteria (about 60 minutes).
+3.  Code the first 10 included sources to build the codebook, then code the rest (about 90 minutes).
+4.  Build the first version of the claim register and pick candidate hypotheses (about 45 minutes).
+In the paper, label this clearly as a pilot: report the counts, the preliminary themes, the hypothesis table, and which stopping rule ended the search. State that the full GLR (all search strings, both raters on the full sample, saturation stopping rule) is future work.
+13. What to report in the paper
+• A flow of counts: identified, duplicates removed, screened, excluded (with reasons, including tutorial-only), included.
+• A table of themes with the number of independent sources and the best evidence level.
+• The claim register and the hypothesis selection in an appendix.
+• Kappa on the agreement round and the sample size it covers.
+• The threats above, in one short paragraph.
+• A link to the released list of source URLs and codes.
+References to cite and verify
+• Garousi, V., Felderer, M., Mäntylä, M. V. (2019). Guidelines for including grey literature and conducting multivocal literature reviews in software engineering. Information and Software Technology.
+• Kitchenham, B., Charters, S. (2007). Guidelines for performing systematic literature reviews in software engineering. EBSE Technical Report.
+• Laigner, R., Kalinowski, M., Carvalho, L., Mendonça, D. S., Garcia, A. (2019). Towards a catalog of Java dependency injection anti-patterns. SBES 2019.a

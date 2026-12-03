@@ -1,0 +1,297 @@
+{
+  "full_name": "stanleysvk87/sindri",
+  "commit_sha": "21038fa16792ff58c4bd50f33ee03c999f46484a",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 7,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 7,
+  "coverage": {
+    "files_total": 38,
+    "files_production": 26,
+    "files_test": 12,
+    "pct_production": 0.6842
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 38,
+    "py_loc": 5301,
+    "import_table": {
+      "app": 70,
+      "fastapi": 12,
+      "os": 10,
+      "datetime": 7,
+      "pathlib": 6,
+      "subprocess": 6,
+      "midgard_ai_engine": 4,
+      "sys": 4,
+      "pytest": 4,
+      "conftest": 4,
+      "time": 3,
+      "docker": 3,
+      "logging": 2,
+      "base64": 2,
+      "re": 2,
+      "hashlib": 1,
+      "hmac": 1,
+      "ipaddress": 1,
+      "secrets": 1,
+      "sqlite3": 1,
+      "contextlib": 1,
+      "pydantic": 1,
+      "shlex": 1,
+      "this": 1,
+      "json": 1,
+      "the": 1,
+      "shutil": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/auth.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.settings_store import get_setting, set_setting"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 127,
+        "token": "settings",
+        "text": "default credential, same relationship as the AI settings override.\"\"\""
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 139,
+        "token": "settings",
+        "text": "whoever performed the change (see routes_settings.update_account_password).\"\"\""
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 76,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS app_settings ("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from app.routes_settings import router as settings_router"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(scripts_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(ai_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "app.include_router(sandbox_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(machines_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(settings_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "@app.get(\"/api/settings\", dependencies=[Depends(require_auth)])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 65,
+        "token": "get_settings",
+        "text": "def get_settings():"
+      },
+      {
+        "file": "backend/app/routes_settings.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from app.settings_store import get_setting, set_setting"
+      },
+      {
+        "file": "backend/app/routes_settings.py",
+        "line": 21,
+        "token": "settings",
+        "text": "router = APIRouter(prefix=\"/api/settings\", tags=[\"settings\"], dependencies=[Depends(require_auth)])"
+      },
+      {
+        "file": "backend/app/routes_settings.py",
+        "line": 23,
+        "token": "get_provider",
+        "text": "# Mirrors ai_engine.get_provider_chain()'s branches -- anything else"
+      },
+      {
+        "file": "backend/app/routes_settings.py",
+        "line": 75,
+        "token": "settings",
+        "text": "\"api_key_source\": \"settings\" if has_db_key else (\"env\" if has_env_key else None),"
+      },
+      {
+        "file": "backend/app/settings_store.py",
+        "line": 4,
+        "token": "settings",
+        "text": "Muninn's settings_store.\"\"\""
+      },
+      {
+        "file": "backend/app/settings_store.py",
+        "line": 11,
+        "token": "settings",
+        "text": "row = conn.execute(\"SELECT value FROM app_settings WHERE key = ?\", (key,)).fetchone()"
+      },
+      {
+        "file": "backend/app/settings_store.py",
+        "line": 18,
+        "token": "settings",
+        "text": "\"INSERT INTO app_settings (key, value) VALUES (?, ?)\""
+      },
+      {
+        "file": "backend/app/settings_store.py",
+        "line": 26,
+        "token": "settings",
+        "text": "conn.execute(\"DELETE FROM app_settings WHERE key = ?\", (key,))"
+      },
+      {
+        "file": "backend/app/templates_seed.py",
+        "line": 570,
+        "token": "settings",
+        "text": "\"content\": \"# Install (if missing):\\n# curl -fsSL https://get.docker.com | sh && sudo usermod -aG docker $USER   # macOS/Windows: Docker Desktop\\n\\ndocker inspe"
+      },
+      {
+        "file": "backend/app/templates_seed.py",
+        "line": 928,
+        "token": "settings",
+        "text": "\"short_description\": 'Manage power and sleep settings',"
+      },
+      {
+        "file": "backend/app/templates_seed.py",
+        "line": 929,
+        "token": "settings",
+        "text": "\"long_description\": '-g shows current power settings (sleep timers, displaysleep etc), also commonly used to prevent sleep during a long-running process.',"
+      },
+      {
+        "file": "backend/app/templates_seed.py",
+        "line": 930,
+        "token": "settings",
+        "text": "\"content\": '# Install (if missing):\\n# Built into macOS, nothing to install\\n\\npmset -g                # current power settings\\nsudo pmset sleepnow      # slee"
+      },
+      {
+        "file": "backend/app/templates_seed.py",
+        "line": 1009,
+        "token": "settings",
+        "text": "\"long_description\": 'A modular script (not a single command) that disables telemetry, removes preinstalled apps, and tweaks UI/performance settings - popular am"
+      },
+      {
+        "file": "backend/app/ai_engine/__init__.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.settings_store import get_setting"
+      },
+      {
+        "file": "backend/app/ai_engine/__init__.py",
+        "line": 20,
+        "token": "get_provider",
+        "text": "\"get_provider\","
+      },
+      {
+        "file": "backend/app/ai_engine/__init__.py",
+        "line": 21,
+        "token": "get_provider",
+        "text": "\"get_provider_chain\","
+      },
+      {
+        "file": "backend/app/ai_engine/__init__.py",
+        "line": 41,
+        "token": "get_provider",
+        "text": "def get_provider_chain() -> list[AIProvider]:"
+      },
+      {
+        "file": "backend/app/ai_engine/__init__.py",
+        "line": 70,
+        "token": "get_provider",
+        "text": "return complete_via_chain(get_provider_chain(), prompt)"
+      },
+      {
+        "file": "backend/app/ai_engine/__init__.py",
+        "line": 73,
+        "token": "get_provider",
+        "text": "def get_provider() -> AIProvider:"
+      },
+      {
+        "file": "backend/app/ai_engine/__init__.py",
+        "line": 77,
+        "token": "get_provider",
+        "text": "chain = get_provider_chain()"
+      },
+      {
+        "file": "backend/app/ai_engine/__init__.py",
+        "line": 84,
+        "token": "get_provider",
+        "text": "chain = get_provider_chain()"
+      },
+      {
+        "file": "backend/tests/test_audit_findings_regressions.py",
+        "line": 135,
+        "token": "settings",
+        "text": "entries = auth_client.get(\"/api/settings/audit-log\").json()[\"entries\"]"
+      },
+      {
+        "file": "backend/tests/test_audit_findings_regressions.py",
+        "line": 143,
+        "token": "settings",
+        "text": "assert auth_client.put(\"/api/settings/ai\", json={\"provider_mode\": \"claude-cli\"}).status_code == 400"
+      },
+      {
+        "file": "backend/tests/test_audit_findings_regressions.py",
+        "line": 144,
+        "token": "settings",
+        "text": "assert auth_client.put(\"/api/settings/ai\", json={\"provider_mode\": \"auto\"}).status_code == 200"
+      },
+      {
+        "file": "backend/tests/test_audit_findings_regressions.py",
+        "line": 145,
+        "token": "settings",
+        "text": "assert auth_client.get(\"/api/settings/ai\").json()[\"provider_mode\"] == \"auto\""
+      },
+      {
+        "file": "backend/tests/test_audit_findings_regressions.py",
+        "line": 181,
+        "token": "get_provider",
+        "text": "monkeypatch.setattr(ai_engine, \"get_provider_chain\", lambda: [RateLimited(), Working()])"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,316 @@
+{
+  "full_name": "TitoFM16/energy_drip",
+  "commit_sha": "396b0fd5994458996d84542e5d157c98eb055e4a",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 57,
+    "security_total": 0,
+    "annotated_depends_total": 6,
+    "yield_dep_total": 1
+  },
+  "depends_total": 57,
+  "coverage": {
+    "files_total": 169,
+    "files_production": 142,
+    "files_test": 27,
+    "pct_production": 0.8402
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 169,
+    "py_loc": 15445,
+    "import_table": {
+      "medical_api": 350,
+      "sqlalchemy": 130,
+      "uuid": 71,
+      "datetime": 43,
+      "medical_worker": 36,
+      "fastapi": 23,
+      "typing": 21,
+      "pytest": 21,
+      "httpx": 20,
+      "pytest_asyncio": 17,
+      "asyncio": 15,
+      "structlog": 14,
+      "alembic": 13,
+      "dramatiq": 11,
+      "pydantic": 9,
+      "hashlib": 8,
+      "starlette": 6,
+      "enum": 6,
+      "collections": 5,
+      "hmac": 4,
+      "json": 3,
+      "unittest": 3,
+      "logging": 2,
+      "sys": 2,
+      "pathlib": 2,
+      "contextlib": 2,
+      "botocore": 2,
+      "re": 2,
+      "getpass": 1,
+      "os": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "redis": 1,
+      "contextvars": 1,
+      "dataclasses": 1,
+      "bcrypt": 1,
+      "jose": 1,
+      "boto3": 1,
+      "weasyprint": 1,
+      "an": 1,
+      "xml": 1,
+      "defusedxml": 1,
+      "secrets": 1,
+      "itertools": 1,
+      "asyncpg": 1,
+      "base64": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/migrations/env.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from medical_api.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/migrations/env.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "return get_settings().database_url"
+      },
+      {
+        "file": "apps/api/scripts/seed_reference_data.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "from medical_api.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/scripts/seed_reference_data.py",
+        "line": 51,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/scripts/seed_reference_data.py",
+        "line": 235,
+        "token": "settings",
+        "text": "if settings.is_production:"
+      },
+      {
+        "file": "apps/api/src/medical_api/main.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from medical_api.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/src/medical_api/main.py",
+        "line": 14,
+        "token": "RequestContext",
+        "text": "RequestContextMiddleware,"
+      },
+      {
+        "file": "apps/api/src/medical_api/main.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/src/medical_api/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "if not settings.is_production:"
+      },
+      {
+        "file": "apps/api/src/medical_api/main.py",
+        "line": 49,
+        "token": "add_middleware",
+        "text": "app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_request_body_bytes)"
+      },
+      {
+        "file": "apps/api/src/medical_api/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "if settings.is_production:"
+      },
+      {
+        "file": "apps/api/src/medical_api/main.py",
+        "line": 54,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_hosts)"
+      },
+      {
+        "file": "apps/api/src/medical_api/main.py",
+        "line": 55,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/src/medical_api/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "apps/api/src/medical_api/main.py",
+        "line": 65,
+        "token": "RequestContext",
+        "text": "app.add_middleware(RequestContextMiddleware)"
+      },
+      {
+        "file": "apps/api/src/medical_api/main.py",
+        "line": 66,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware, is_production=settings.is_production)"
+      },
+      {
+        "file": "apps/api/src/medical_api/main.py",
+        "line": 69,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "apps/api/src/medical_api/api/router.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router, prefix=\"/auth\", tags=[\"auth\"])"
+      },
+      {
+        "file": "apps/api/src/medical_api/api/router.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "api_router.include_router(patients.patients_router, prefix=\"/patients\", tags=[\"patients\"])"
+      },
+      {
+        "file": "apps/api/src/medical_api/api/router.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "api_router.include_router(patients.clinical_router, prefix=\"/patients\", tags=[\"clinical-records\"])"
+      },
+      {
+        "file": "apps/api/src/medical_api/api/router.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "api_router.include_router(appointments.router, prefix=\"/appointments\", tags=[\"appointments\"])"
+      },
+      {
+        "file": "apps/api/src/medical_api/api/router.py",
+        "line": 23,
+        "token": "include_router",
+        "text": "api_router.include_router(practitioners.router, prefix=\"/practitioners\", tags=[\"practitioners\"])"
+      },
+      {
+        "file": "apps/api/src/medical_api/api/router.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "api_router.include_router(treatments.router, prefix=\"/treatments\", tags=[\"treatments\"])"
+      },
+      {
+        "file": "apps/api/src/medical_api/api/router.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "api_router.include_router(consents.router, prefix=\"/consents\", tags=[\"consents\"])"
+      },
+      {
+        "file": "apps/api/src/medical_api/api/router.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "api_router.include_router(consents.documents_router, prefix=\"/documents\", tags=[\"documents\"])"
+      },
+      {
+        "file": "apps/api/src/medical_api/api/router.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "api_router.include_router(notifications.router, prefix=\"/notifications\", tags=[\"notifications\"])"
+      },
+      {
+        "file": "apps/api/src/medical_api/api/router.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "api_router.include_router(booking.router, prefix=\"/booking-requests\", tags=[\"booking-requests\"])"
+      },
+      {
+        "file": "apps/api/src/medical_api/api/router.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "api_router.include_router(audit_router, prefix=\"/audit\", tags=[\"audit\"])"
+      },
+      {
+        "file": "apps/api/src/medical_api/api/router.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "api_router.include_router(public.router, prefix=\"/public\", tags=[\"public\"])"
+      },
+      {
+        "file": "apps/api/src/medical_api/api/router.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "api_router.include_router(webhooks.router, prefix=\"/webhooks/whatsapp\", tags=[\"webhooks\"])"
+      },
+      {
+        "file": "apps/api/src/medical_api/api/v1/public.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "router.include_router(consent_public_router, prefix=\"/consents\", tags=[\"public-consents\"])"
+      },
+      {
+        "file": "apps/api/src/medical_api/api/v1/public.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "router.include_router(booking_public_router, prefix=\"\", tags=[\"public-booking\"])"
+      },
+      {
+        "file": "apps/api/src/medical_api/core/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "apps/api/src/medical_api/core/config.py",
+        "line": 72,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "apps/api/src/medical_api/core/database.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from medical_api.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/src/medical_api/core/database.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/src/medical_api/core/database.py",
+        "line": 13,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, pool_pre_ping=True)"
+      },
+      {
+        "file": "apps/api/src/medical_api/core/logging.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from medical_api.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/src/medical_api/core/logging.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/src/medical_api/core/logging.py",
+        "line": 10,
+        "token": "settings",
+        "text": "logging.basicConfig(format=\"%(message)s\", level=settings.log_level)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,199 @@
+{
+  "full_name": "Yta-ux/safe-guard",
+  "commit_sha": "1ce972f2eb530a1c03d2c2cb4b7d5881283f9169",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 8,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 8,
+  "coverage": {
+    "files_total": 18,
+    "files_production": 18,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 18,
+    "py_loc": 1689,
+    "import_table": {
+      "app": 28,
+      "sqlalchemy": 10,
+      "typing": 6,
+      "os": 4,
+      "fastapi": 4,
+      "json": 4,
+      "datetime": 3,
+      "pydantic": 3,
+      "numpy": 2,
+      "google.": 2,
+      "google.genai": 2,
+      "sklearn": 2,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "random": 1,
+      "uuid": 1,
+      "enum": 1,
+      "io": 1,
+      "re": 1,
+      "collections": 1,
+      "pypdf": 1,
+      "PyPDF2": 1,
+      "joblib": 1,
+      "glob": 1,
+      "sentence_transformers": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 31,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "title=settings.PROJECT_NAME,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "version=settings.VERSION,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "openapi_url=f\"{settings.API_V1_PREFIX}/openapi.json\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "docs_url=f\"{settings.API_V1_PREFIX}/docs\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "redoc_url=f\"{settings.API_V1_PREFIX}/redoc\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 27,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "allow_origins=settings.CORS_ORIGINS,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(reports.router, prefix=f\"{settings.API_V1_PREFIX}/reports\", tags=[\"Reports\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(dashboard.router, prefix=f\"{settings.API_V1_PREFIX}/dashboard\", tags=[\"Dashboard\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "@app.get(f\"{settings.API_V1_PREFIX}/health\", tags=[\"Health\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"project\": settings.PROJECT_NAME, \"version\": settings.VERSION}"
+      },
+      {
+        "file": "backend/app/db/seed.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/db/seed.py",
+        "line": 145,
+        "token": "settings",
+        "text": "engine = create_engine(settings.DATABASE_URL)"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 7,
+        "token": "settings",
+        "text": "settings.DATABASE_URL,"
+      },
+      {
+        "file": "backend/app/services/ml_service.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/services/ml_service.py",
+        "line": 59,
+        "token": "settings",
+        "text": "if settings.GEMINI_API_KEY and settings.GEMINI_API_KEY != \"your-gemini-api-key-here\":"
+      },
+      {
+        "file": "backend/app/services/ml_service.py",
+        "line": 64,
+        "token": "settings",
+        "text": "client = genai.Client(api_key=settings.GEMINI_API_KEY)"
+      },
+      {
+        "file": "backend/app/services/rag_service.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/services/rag_service.py",
+        "line": 199,
+        "token": "settings",
+        "text": "if settings.GEMINI_API_KEY and settings.GEMINI_API_KEY != \"your-gemini-api-key-here\":"
+      },
+      {
+        "file": "backend/app/services/rag_service.py",
+        "line": 204,
+        "token": "settings",
+        "text": "client = genai.Client(api_key=settings.GEMINI_API_KEY)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 24
+}

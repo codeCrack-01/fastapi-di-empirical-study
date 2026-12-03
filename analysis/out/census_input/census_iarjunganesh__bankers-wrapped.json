@@ -1,0 +1,316 @@
+{
+  "full_name": "iarjunganesh/bankers-wrapped",
+  "commit_sha": "2bbcf3a985d7b426256fbbc88d4bc8f8c8a6d202",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 17,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 17,
+  "coverage": {
+    "files_total": 53,
+    "files_production": 37,
+    "files_test": 16,
+    "pct_production": 0.6981
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 53,
+    "py_loc": 6746,
+    "import_table": {
+      "backend": 107,
+      "__future__": 15,
+      "pathlib": 14,
+      "fastapi": 13,
+      "unittest": 13,
+      "structlog": 12,
+      "datetime": 11,
+      "json": 10,
+      "pytest": 9,
+      "sys": 7,
+      "asyncio": 7,
+      "pydantic": 7,
+      "time": 6,
+      "dataclasses": 5,
+      "uuid": 5,
+      "botocore": 5,
+      "argparse": 5,
+      "slowapi": 4,
+      "collections": 4,
+      "os": 4,
+      "typing": 3,
+      "hashlib": 3,
+      "tempfile": 3,
+      "httpx": 3,
+      "subprocess": 3,
+      "enum": 3,
+      "boto3": 3,
+      "tests": 3,
+      "io": 2,
+      "starlette": 2,
+      "shutil": 2,
+      "genblaze_core": 2,
+      "genblaze_gmicloud": 2,
+      "contextlib": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "logging": 1,
+      "abc": 1,
+      "pandas": 1,
+      "zipfile": 1,
+      "openai": 1,
+      "tenacity": 1,
+      "genblaze_s3": 1,
+      "sqlite3": 1,
+      "math": 1,
+      "scripts": 1
+    },
+    "hits": [
+      {
+        "file": "backend/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 68,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "from backend.config import get_settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 57,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 70,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 74,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 76,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_allow_origins,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 81,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestLoggingMiddleware)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 155,
+        "token": "include_router",
+        "text": "app.include_router(health.router, prefix=\"/api/v1\", tags=[\"health\"])"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 156,
+        "token": "include_router",
+        "text": "app.include_router(recap.router, prefix=\"/api/v1/recap\", tags=[\"recap\"])"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 157,
+        "token": "include_router",
+        "text": "app.include_router(progress.router, prefix=\"/api/v1/recap\", tags=[\"progress\"])"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 160,
+        "token": "include_router",
+        "text": "app.include_router(plaid.router, prefix=\"/api/v1/plaid\", tags=[\"plaid\"])"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 166,
+        "token": "settings",
+        "text": "\"name\": settings.app_name,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 167,
+        "token": "settings",
+        "text": "\"version\": settings.app_version,"
+      },
+      {
+        "file": "backend/agents/media_agent.py",
+        "line": 71,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "backend/agents/media_agent.py",
+        "line": 77,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "backend/agents/media_agent.py",
+        "line": 82,
+        "token": "settings",
+        "text": "scene_duration_seconds=settings.ffmpeg_scene_duration,"
+      },
+      {
+        "file": "backend/agents/media_agent.py",
+        "line": 83,
+        "token": "settings",
+        "text": "ffmpeg_bin=settings.ffmpeg_bin,"
+      },
+      {
+        "file": "backend/agents/media_agent.py",
+        "line": 152,
+        "token": "settings",
+        "text": "model=self.settings.gmi_image_model,"
+      },
+      {
+        "file": "backend/agents/media_agent.py",
+        "line": 153,
+        "token": "settings",
+        "text": "timeout=self.settings.pipeline_timeout_image,"
+      },
+      {
+        "file": "backend/agents/media_agent.py",
+        "line": 193,
+        "token": "settings",
+        "text": "\"model\": self.settings.gmi_image_model,"
+      },
+      {
+        "file": "backend/agents/media_agent.py",
+        "line": 212,
+        "token": "settings",
+        "text": "model=self.settings.openai_tts_model,"
+      },
+      {
+        "file": "backend/agents/media_agent.py",
+        "line": 213,
+        "token": "settings",
+        "text": "voice=self.settings.openai_tts_voice,"
+      },
+      {
+        "file": "backend/agents/media_agent.py",
+        "line": 251,
+        "token": "settings",
+        "text": "\"pipeline_version\": self.settings.pipeline_version,"
+      },
+      {
+        "file": "backend/agents/media_agent.py",
+        "line": 255,
+        "token": "settings",
+        "text": "\"model\": self.settings.gmi_image_model,"
+      },
+      {
+        "file": "backend/agents/media_agent.py",
+        "line": 303,
+        "token": "settings",
+        "text": "f\"nvidia-nim/{self.settings.nvidia_nim_model}\""
+      },
+      {
+        "file": "backend/agents/media_agent.py",
+        "line": 304,
+        "token": "settings",
+        "text": "if self.settings.nvidia_nim_api_key"
+      },
+      {
+        "file": "backend/agents/media_agent.py",
+        "line": 305,
+        "token": "settings",
+        "text": "else self.settings.openai_model"
+      },
+      {
+        "file": "backend/agents/media_agent.py",
+        "line": 319,
+        "token": "settings",
+        "text": "pipeline_version=self.settings.pipeline_version,"
+      },
+      {
+        "file": "backend/agents/media_agent.py",
+        "line": 322,
+        "token": "settings",
+        "text": "\"image\": f\"gmi-cloud/{self.settings.gmi_image_model}\","
+      },
+      {
+        "file": "backend/agents/narrative_agent.py",
+        "line": 42,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, genblaze: GenblazeClient | None = None) -> None:"
+      },
+      {
+        "file": "backend/agents/narrative_agent.py",
+        "line": 44,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "backend/agents/narrative_agent.py",
+        "line": 48,
+        "token": "settings",
+        "text": "self._sdk_model = self._select_sdk_model(settings)"
+      },
+      {
+        "file": "backend/agents/narrative_agent.py",
+        "line": 58,
+        "token": "settings",
+        "text": "def _nim_model(settings: Settings) -> str:"
+      },
+      {
+        "file": "backend/agents/narrative_agent.py",
+        "line": 60,
+        "token": "settings",
+        "text": "if settings.nvidia_nim_model.startswith(\"nvidia-nim/\"):"
+      },
+      {
+        "file": "backend/agents/narrative_agent.py",
+        "line": 61,
+        "token": "settings",
+        "text": "return settings.nvidia_nim_model"
+      },
+      {
+        "file": "backend/agents/narrative_agent.py",
+        "line": 62,
+        "token": "settings",
+        "text": "return f\"nvidia-nim/{settings.nvidia_nim_model}\""
+      },
+      {
+        "file": "backend/agents/narrative_agent.py",
+        "line": 65,
+        "token": "settings",
+        "text": "def _select_sdk_model(settings: Settings) -> str:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

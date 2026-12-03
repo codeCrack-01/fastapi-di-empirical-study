@@ -1,0 +1,320 @@
+{
+  "full_name": "snayan06/artha",
+  "commit_sha": "034b64df1516ab62c8ce4d5187633b77a5066a79",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 7,
+    "security_total": 0,
+    "annotated_depends_total": 8,
+    "yield_dep_total": 1
+  },
+  "depends_total": 7,
+  "coverage": {
+    "files_total": 48,
+    "files_production": 31,
+    "files_test": 17,
+    "pct_production": 0.6458
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 48,
+    "py_loc": 18170,
+    "import_table": {
+      "__future__": 45,
+      "artha_api": 39,
+      "typing": 22,
+      "fastapi": 21,
+      "httpx": 20,
+      "datetime": 14,
+      "collections": 13,
+      "json": 13,
+      "pydantic": 13,
+      "pytest": 13,
+      "pathlib": 12,
+      "sqlalchemy": 11,
+      "dataclasses": 9,
+      "os": 9,
+      "google.genai": 7,
+      "uuid": 7,
+      "urllib": 7,
+      "asyncio": 6,
+      "enum": 4,
+      "re": 4,
+      "time": 3,
+      "argparse": 3,
+      "zoneinfo": 3,
+      "starlette": 3,
+      "types": 3,
+      "contextlib": 2,
+      "jwt": 2,
+      "hashlib": 2,
+      "subprocess": 2,
+      "sys": 2,
+      "uvicorn": 1,
+      "hmac": 1,
+      "email": 1,
+      "google.": 1,
+      "math": 1,
+      "functools": 1,
+      "decimal": 1,
+      "cryptography": 1,
+      "copy": 1,
+      "threading": 1,
+      "psycopg": 1,
+      "string": 1,
+      "bisect": 1,
+      "secrets": 1,
+      "asyncpg": 1,
+      "pglast": 1,
+      "base64": 1,
+      "binascii": 1,
+      "tempfile": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/src/artha_api/app.py",
+        "line": 46,
+        "token": "app.state",
+        "text": "app.state.supabase_rest_settings = SupabaseRestSettings.from_env()"
+      },
+      {
+        "file": "apps/api/src/artha_api/app.py",
+        "line": 47,
+        "token": "app.state",
+        "text": "app.state.supabase_http_client = httpx.AsyncClient(timeout=httpx.Timeout(10.0))"
+      },
+      {
+        "file": "apps/api/src/artha_api/app.py",
+        "line": 49,
+        "token": "app.state",
+        "text": "verifier = getattr(app.state, \"supabase_jwt_verifier\", None)"
+      },
+      {
+        "file": "apps/api/src/artha_api/app.py",
+        "line": 52,
+        "token": "app.state",
+        "text": "await app.state.supabase_http_client.aclose()"
+      },
+      {
+        "file": "apps/api/src/artha_api/app.py",
+        "line": 56,
+        "token": "app.state",
+        "text": "app.state.session_factory = async_sessionmaker(engine, expire_on_commit=False)"
+      },
+      {
+        "file": "apps/api/src/artha_api/app.py",
+        "line": 66,
+        "token": "app.state",
+        "text": "app.state.is_production = is_production"
+      },
+      {
+        "file": "apps/api/src/artha_api/app.py",
+        "line": 67,
+        "token": "app.state",
+        "text": "app.state.demo_user_id = getenv(\"ARTHA_DEMO_USER_ID\", \"demo-user\")"
+      },
+      {
+        "file": "apps/api/src/artha_api/app.py",
+        "line": 68,
+        "token": "app.state",
+        "text": "app.state.demo_bootstrap_lock = Lock()"
+      },
+      {
+        "file": "apps/api/src/artha_api/app.py",
+        "line": 69,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/src/artha_api/app.py",
+        "line": 76,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware, production=is_production)"
+      },
+      {
+        "file": "apps/api/src/artha_api/app.py",
+        "line": 77,
+        "token": "include_router",
+        "text": "app.include_router(intent_router)"
+      },
+      {
+        "file": "apps/api/src/artha_api/app.py",
+        "line": 79,
+        "token": "include_router",
+        "text": "app.include_router(production_router)"
+      },
+      {
+        "file": "apps/api/src/artha_api/app.py",
+        "line": 81,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "apps/api/src/artha_api/app.py",
+        "line": 82,
+        "token": "include_router",
+        "text": "app.include_router(assistant_router)"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 919,
+        "token": "settings",
+        "text": "settings: AssistantSettings | None = None,"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 924,
+        "token": "settings",
+        "text": "self.settings = settings or AssistantSettings.from_env()"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 929,
+        "token": "settings",
+        "text": "elif self.settings.gemini_api_key:"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 932,
+        "token": "settings",
+        "text": "genai.Client(api_key=self.settings.gemini_api_key),"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 939,
+        "token": "settings",
+        "text": "if self.settings.provider is LlmProvider.GEMINI:"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 940,
+        "token": "settings",
+        "text": "return self.settings.gemini_model"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 941,
+        "token": "settings",
+        "text": "if self.settings.provider is LlmProvider.OLLAMA:"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 942,
+        "token": "settings",
+        "text": "return self.settings.ollama_model"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 948,
+        "token": "settings",
+        "text": "if self.settings.provider is LlmProvider.GEMINI:"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 950,
+        "token": "settings",
+        "text": "if self.settings.provider is LlmProvider.OLLAMA:"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 955,
+        "token": "settings",
+        "text": "settings = self.settings"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 956,
+        "token": "settings",
+        "text": "if settings.provider is not LlmProvider.GEMINI or not settings.gemini_api_key:"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 971,
+        "token": "settings",
+        "text": "model=settings.gemini_model,"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 978,
+        "token": "settings",
+        "text": "if self.settings.provider is LlmProvider.GEMINI:"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 980,
+        "token": "settings",
+        "text": "elif self.settings.provider is LlmProvider.OLLAMA:"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 987,
+        "token": "settings",
+        "text": "settings = self.settings"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 988,
+        "token": "settings",
+        "text": "if settings.provider is LlmProvider.DISABLED:"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 991,
+        "token": "settings",
+        "text": "provider=settings.provider,"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 994,
+        "token": "settings",
+        "text": "ollama_fallback_enabled=settings.ollama_fallback_enabled,"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 997,
+        "token": "settings",
+        "text": "if settings.provider is LlmProvider.GEMINI and not settings.gemini_api_key:"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 1000,
+        "token": "settings",
+        "text": "provider=settings.provider,"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 1001,
+        "token": "settings",
+        "text": "model=settings.gemini_model,"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 1003,
+        "token": "settings",
+        "text": "ollama_fallback_enabled=settings.ollama_fallback_enabled,"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 1007,
+        "token": "settings",
+        "text": "if settings.provider is LlmProvider.GEMINI:"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 1009,
+        "token": "settings",
+        "text": "model = settings.gemini_model"
+      },
+      {
+        "file": "apps/api/src/artha_api/assistant.py",
+        "line": 1012,
+        "token": "settings",
+        "text": "model = settings.ollama_model"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

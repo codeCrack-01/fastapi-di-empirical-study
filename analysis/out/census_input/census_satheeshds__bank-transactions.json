@@ -1,0 +1,213 @@
+{
+  "full_name": "satheeshds/bank-transactions",
+  "commit_sha": "1ccec637435fa10d080bbdf2493d110a6bce28be",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 35,
+    "files_production": 32,
+    "files_test": 3,
+    "pct_production": 0.9143
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 35,
+    "py_loc": 3546,
+    "import_table": {
+      "app": 43,
+      "__future__": 24,
+      "fastapi": 18,
+      "logging": 11,
+      "typing": 11,
+      "pathlib": 6,
+      "pydantic": 6,
+      "datetime": 5,
+      "re": 4,
+      "json": 3,
+      "os": 2,
+      "google.genai": 2,
+      "urllib": 2,
+      "socket": 2,
+      "cli": 2,
+      "pymysql": 2,
+      "imap_tools": 2,
+      "email": 2,
+      "tomllib": 1,
+      "google.": 1,
+      "concurrent": 1,
+      "time": 1,
+      "dataclasses": 1,
+      "ast": 1,
+      "html": 1,
+      "zoneinfo": 1,
+      "traceback": 1,
+      "threading": 1,
+      "sys": 1,
+      "unittest": 1,
+      "config": 1,
+      "imap_client": 1,
+      "main": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 147,
+        "token": "settings",
+        "text": "# Prefer runtime overrides stored in the database (settings table) when available."
+      },
+      {
+        "file": "app/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.api.v1.endpoints import regex_preview, ai, settings, autocomplete"
+      },
+      {
+        "file": "app/main.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(status.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(sync.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(logs.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 64,
+        "token": "include_router",
+        "text": "app.include_router(transactions.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 65,
+        "token": "include_router",
+        "text": "app.include_router(rules.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(mailboxes.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(firefly.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 68,
+        "token": "include_router",
+        "text": "app.include_router(regex_preview.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 69,
+        "token": "include_router",
+        "text": "app.include_router(ai.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 70,
+        "token": "include_router",
+        "text": "app.include_router(settings.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 71,
+        "token": "include_router",
+        "text": "app.include_router(autocomplete.router)"
+      },
+      {
+        "file": "app/api/v1/endpoints/ai.py",
+        "line": 19,
+        "token": "settings",
+        "text": "Requires a stored API key in settings under 'gemini_api_key'."
+      },
+      {
+        "file": "app/api/v1/endpoints/autocomplete.py",
+        "line": 17,
+        "token": "settings",
+        "text": "\"\"\"Autocomplete that proxies to Firefly endpoints using stored settings."
+      },
+      {
+        "file": "app/api/v1/endpoints/settings.py",
+        "line": 7,
+        "token": "settings",
+        "text": "router = APIRouter(prefix=\"/api/v1\", tags=[\"settings\"])"
+      },
+      {
+        "file": "app/api/v1/endpoints/settings.py",
+        "line": 15,
+        "token": "settings",
+        "text": "@router.get('/settings/{key}')"
+      },
+      {
+        "file": "app/api/v1/endpoints/settings.py",
+        "line": 19,
+        "token": "settings",
+        "text": "c.execute('SELECT value FROM settings WHERE `key` = ?', (key,))"
+      },
+      {
+        "file": "app/api/v1/endpoints/settings.py",
+        "line": 31,
+        "token": "settings",
+        "text": "@router.post('/settings')"
+      },
+      {
+        "file": "app/api/v1/endpoints/status.py",
+        "line": 19,
+        "token": "settings",
+        "text": "# Do not load config.toml here; prefer runtime DB settings for overrides"
+      },
+      {
+        "file": "app/api/v1/endpoints/status.py",
+        "line": 58,
+        "token": "settings",
+        "text": "# Use settings stored in DB (saved via UI). Do not fall back to config.toml."
+      },
+      {
+        "file": "app/db/session.py",
+        "line": 149,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS settings ("
+      },
+      {
+        "file": "app/db/session.py",
+        "line": 295,
+        "token": "settings",
+        "text": "cursor.execute(\"SELECT value FROM settings WHERE `key` = %s\", (key,))"
+      },
+      {
+        "file": "app/db/session.py",
+        "line": 304,
+        "token": "settings",
+        "text": "cursor.execute(\"DELETE FROM settings WHERE `key` = %s\", (key,))"
+      },
+      {
+        "file": "app/db/session.py",
+        "line": 306,
+        "token": "settings",
+        "text": "cursor.execute(\"REPLACE INTO settings (`key`, value) VALUES (%s, %s)\", (key, value))"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 25
+}

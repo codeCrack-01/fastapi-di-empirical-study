@@ -1,0 +1,302 @@
+{
+  "full_name": "saisagarr1995/clinic-whatsapp-appointment-booking",
+  "commit_sha": "dc87fdb07e0687f1f87fa37c0028c8679c513a44",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 46,
+    "files_production": 31,
+    "files_test": 15,
+    "pct_production": 0.6739
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 46,
+    "py_loc": 7716,
+    "import_table": {
+      "clinic_bot": 144,
+      "__future__": 37,
+      "sqlalchemy": 23,
+      "datetime": 15,
+      "fastapi": 13,
+      "pytest": 10,
+      "pathlib": 8,
+      "logging": 8,
+      "collections": 5,
+      "dataclasses": 4,
+      "typing": 4,
+      "zoneinfo": 3,
+      "yaml": 3,
+      "pydantic": 3,
+      "contextlib": 3,
+      "json": 3,
+      "hashlib": 3,
+      "hmac": 3,
+      "functools": 2,
+      "enum": 2,
+      "urllib": 2,
+      "itertools": 2,
+      "textwrap": 2,
+      "argparse": 1,
+      "shutil": 1,
+      "sys": 1,
+      "secrets": 1,
+      "pydantic_settings": 1,
+      "a": 1,
+      "re": 1,
+      "httpx": 1,
+      "copy": 1
+    },
+    "hits": [
+      {
+        "file": "scripts/clinic_admin.py",
+        "line": 40,
+        "token": "get_settings",
+        "text": "from clinic_bot.settings import get_settings  # noqa: E402"
+      },
+      {
+        "file": "scripts/clinic_admin.py",
+        "line": 47,
+        "token": "get_settings",
+        "text": "return ROOT / get_settings().clinics_registry_path"
+      },
+      {
+        "file": "scripts/clinic_admin.py",
+        "line": 108,
+        "token": "get_settings",
+        "text": "secrets_path = ROOT / get_settings().secrets_dir / f\"{slug}.env\""
+      },
+      {
+        "file": "scripts/clinic_admin.py",
+        "line": 281,
+        "token": "get_settings",
+        "text": "if not get_settings().public_base_url.startswith(\"https://\"):"
+      },
+      {
+        "file": "scripts/clinic_admin.py",
+        "line": 324,
+        "token": "settings",
+        "text": "p_hook = sub.add_parser(\"webhook\", help=\"print the Meta webhook settings\")"
+      },
+      {
+        "file": "src/clinic_bot/clinic_config.py",
+        "line": 312,
+        "token": "get_settings",
+        "text": "from clinic_bot.settings import get_settings"
+      },
+      {
+        "file": "src/clinic_bot/clinic_config.py",
+        "line": 314,
+        "token": "get_settings",
+        "text": "return load_clinic_config(get_settings().clinic_config_path)"
+      },
+      {
+        "file": "src/clinic_bot/main.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "from clinic_bot.settings import get_settings"
+      },
+      {
+        "file": "src/clinic_bot/main.py",
+        "line": 42,
+        "token": "get_settings",
+        "text": "level=getattr(logging, get_settings().log_level.upper(), logging.INFO),"
+      },
+      {
+        "file": "src/clinic_bot/main.py",
+        "line": 50,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/clinic_bot/main.py",
+        "line": 65,
+        "token": "app.state",
+        "text": "override = app.state.adapter  # a test may inject one fake for the whole fleet"
+      },
+      {
+        "file": "src/clinic_bot/main.py",
+        "line": 75,
+        "token": "app.state",
+        "text": "app.state.adapters[slug] = override or CloudApiAdapter(clinic.credentials)"
+      },
+      {
+        "file": "src/clinic_bot/main.py",
+        "line": 78,
+        "token": "settings",
+        "text": "if missing and not settings.testing:"
+      },
+      {
+        "file": "src/clinic_bot/main.py",
+        "line": 86,
+        "token": "settings",
+        "text": "if settings.simulator:"
+      },
+      {
+        "file": "src/clinic_bot/main.py",
+        "line": 94,
+        "token": "app.state",
+        "text": "for adapter in app.state.adapters.values():"
+      },
+      {
+        "file": "src/clinic_bot/main.py",
+        "line": 108,
+        "token": "app.state",
+        "text": "app.state.adapter = adapter"
+      },
+      {
+        "file": "src/clinic_bot/main.py",
+        "line": 109,
+        "token": "app.state",
+        "text": "app.state.adapters = {}"
+      },
+      {
+        "file": "src/clinic_bot/main.py",
+        "line": 110,
+        "token": "include_router",
+        "text": "app.include_router(web_router)"
+      },
+      {
+        "file": "src/clinic_bot/main.py",
+        "line": 112,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/clinic_bot/main.py",
+        "line": 114,
+        "token": "settings",
+        "text": "if settings.simulator:"
+      },
+      {
+        "file": "src/clinic_bot/main.py",
+        "line": 117,
+        "token": "include_router",
+        "text": "app.include_router(sim_router)"
+      },
+      {
+        "file": "src/clinic_bot/main.py",
+        "line": 153,
+        "token": "get_settings",
+        "text": "live_ok = config_ok and (not missing or get_settings().simulator)"
+      },
+      {
+        "file": "src/clinic_bot/main.py",
+        "line": 171,
+        "token": "get_settings",
+        "text": "\"simulator\": get_settings().simulator,"
+      },
+      {
+        "file": "src/clinic_bot/main.py",
+        "line": 276,
+        "token": "app.state",
+        "text": "adapter = app.state.adapters.get(clinic.slug)"
+      },
+      {
+        "file": "src/clinic_bot/registry.py",
+        "line": 35,
+        "token": "get_settings",
+        "text": "from clinic_bot.settings import Settings, get_settings"
+      },
+      {
+        "file": "src/clinic_bot/registry.py",
+        "line": 148,
+        "token": "get_settings",
+        "text": "return Router(self.config, get_settings(), base_url=self.public_base_url)"
+      },
+      {
+        "file": "src/clinic_bot/registry.py",
+        "line": 151,
+        "token": "settings",
+        "text": "def _clinic_from_entry(entry: dict, settings: Settings, index: int) -> Clinic:"
+      },
+      {
+        "file": "src/clinic_bot/registry.py",
+        "line": 165,
+        "token": "settings",
+        "text": "secrets = _read_env_file(Path(settings.secrets_dir) / f\"{slug}.env\")"
+      },
+      {
+        "file": "src/clinic_bot/registry.py",
+        "line": 167,
+        "token": "settings",
+        "text": "phone_number_id=secrets.get(\"WHATSAPP_PHONE_NUMBER_ID\", settings.whatsapp_phone_number_id),"
+      },
+      {
+        "file": "src/clinic_bot/registry.py",
+        "line": 168,
+        "token": "settings",
+        "text": "access_token=secrets.get(\"WHATSAPP_ACCESS_TOKEN\", settings.whatsapp_access_token),"
+      },
+      {
+        "file": "src/clinic_bot/registry.py",
+        "line": 169,
+        "token": "settings",
+        "text": "app_secret=secrets.get(\"WHATSAPP_APP_SECRET\", settings.whatsapp_app_secret),"
+      },
+      {
+        "file": "src/clinic_bot/registry.py",
+        "line": 170,
+        "token": "settings",
+        "text": "verify_token=secrets.get(\"WHATSAPP_VERIFY_TOKEN\", settings.whatsapp_verify_token),"
+      },
+      {
+        "file": "src/clinic_bot/registry.py",
+        "line": 171,
+        "token": "settings",
+        "text": "api_version=secrets.get(\"WHATSAPP_API_VERSION\", settings.whatsapp_api_version),"
+      },
+      {
+        "file": "src/clinic_bot/registry.py",
+        "line": 180,
+        "token": "settings",
+        "text": "public_base_url=f\"{settings.public_base_url.rstrip('/')}/c/{slug}\","
+      },
+      {
+        "file": "src/clinic_bot/registry.py",
+        "line": 187,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/clinic_bot/registry.py",
+        "line": 188,
+        "token": "settings",
+        "text": "p = Path(path or settings.clinics_registry_path)"
+      },
+      {
+        "file": "src/clinic_bot/registry.py",
+        "line": 210,
+        "token": "settings",
+        "text": "clinic = _clinic_from_entry(entry, settings, index)"
+      },
+      {
+        "file": "src/clinic_bot/settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Runtime settings loaded from the environment / .env file."
+      },
+      {
+        "file": "src/clinic_bot/settings.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/clinic_bot/settings.py",
+        "line": 68,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

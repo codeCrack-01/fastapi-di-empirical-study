@@ -1,0 +1,330 @@
+{
+  "full_name": "simonescrofana/credit-default-pipeline",
+  "commit_sha": "2f12850cf7518d327ace96ccaa29bbe10c2700c6",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 169,
+    "files_production": 98,
+    "files_test": 71,
+    "pct_production": 0.5799
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 169,
+    "py_loc": 19075,
+    "import_table": {
+      "agent": 50,
+      "sqlalchemy": 46,
+      "ml": 44,
+      "logging": 31,
+      "unittest": 31,
+      "schemas": 29,
+      "pandas": 27,
+      "pytest": 26,
+      "database": 25,
+      "typing": 24,
+      "datetime": 19,
+      "pydantic": 17,
+      "utils": 16,
+      "os": 14,
+      "api": 14,
+      "sklearn": 13,
+      "numpy": 11,
+      "fastapi": 10,
+      "mlflow": 9,
+      "config": 7,
+      "langchain_core": 7,
+      "collections": 7,
+      "decimal": 7,
+      "pathlib": 6,
+      "xgboost": 6,
+      "streamlit": 5,
+      "langgraph": 4,
+      "groq": 4,
+      "json": 4,
+      "chromadb": 4,
+      "requests": 4,
+      "ui": 4,
+      "pyarrow": 3,
+      "alembic": 3,
+      "time": 3,
+      "torch": 3,
+      "logfire": 3,
+      "simulation": 3,
+      "langchain_groq": 2,
+      "functools": 2,
+      "boto3": 2,
+      "shap": 2,
+      "faker": 2,
+      "httpx": 2,
+      "analytics": 2,
+      "importlib": 2,
+      "infra": 2,
+      "sys": 2,
+      "pydantic_settings": 1,
+      "the": 1,
+      "ast": 1,
+      "yaml": 1,
+      "re": 1,
+      "operational": 1,
+      "contextlib": 1,
+      "uuid": 1,
+      "gc": 1,
+      "inspect": 1,
+      "centralized": 1,
+      "Companies": 1
+    },
+    "hits": [
+      {
+        "file": "config.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "config.py",
+        "line": 71,
+        "token": "settings",
+        "text": "It uses the PostgreSQL settings found in the environment to dynamically"
+      },
+      {
+        "file": "config.py",
+        "line": 88,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "agent/models/llm_judge.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "agent/models/llm_judge.py",
+        "line": 39,
+        "token": "settings",
+        "text": "api_key=settings.GROQ_API_KEY.get_secret_value(),"
+      },
+      {
+        "file": "agent/models/llm_responder.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "agent/models/llm_responder.py",
+        "line": 39,
+        "token": "settings",
+        "text": "api_key=settings.GROQ_API_KEY.get_secret_value(),"
+      },
+      {
+        "file": "api/dependencies.py",
+        "line": 23,
+        "token": "app.state",
+        "text": "in the app's lifespan and stored on `app.state.agent`; there is no"
+      },
+      {
+        "file": "api/dependencies.py",
+        "line": 35,
+        "token": "app.state",
+        "text": "return request.app.state.agent"
+      },
+      {
+        "file": "api/main.py",
+        "line": 23,
+        "token": "app.state",
+        "text": "\"\"\"Build the agent once at startup and attach it to app.state."
+      },
+      {
+        "file": "api/main.py",
+        "line": 28,
+        "token": "app.state",
+        "text": "every request; storing it on `app.state.agent` makes it reachable from"
+      },
+      {
+        "file": "api/main.py",
+        "line": 41,
+        "token": "app.state",
+        "text": "app.state.agent = build_agent()"
+      },
+      {
+        "file": "api/main.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(chat_router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(predict_router)"
+      },
+      {
+        "file": "database/connection.py",
+        "line": 4,
+        "token": "settings",
+        "text": "injected from the application settings. It provides a session factory for"
+      },
+      {
+        "file": "database/connection.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "database/connection.py",
+        "line": 29,
+        "token": "settings",
+        "text": "DATABASE_URL = settings.database_url"
+      },
+      {
+        "file": "database/migrations/env.py",
+        "line": 5,
+        "token": "settings",
+        "text": "It dynamically injects database credentials from the application settings"
+      },
+      {
+        "file": "database/migrations/env.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "database/migrations/env.py",
+        "line": 60,
+        "token": "settings",
+        "text": "url = settings.database_url"
+      },
+      {
+        "file": "database/migrations/env.py",
+        "line": 80,
+        "token": "settings",
+        "text": "configuration[\"sqlalchemy.url\"] = settings.database_url"
+      },
+      {
+        "file": "ml/run_training.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "ml/run_training.py",
+        "line": 243,
+        "token": "settings",
+        "text": "mlflow.set_tracking_uri(settings.MLFLOW_TRACKING_URI)"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 21,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 46,
+        "token": "settings",
+        "text": "db_url = settings.database_url"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 86,
+        "token": "settings",
+        "text": "db_url = settings.database_url"
+      },
+      {
+        "file": "tests/agent/models/test_llm_judge.py",
+        "line": 14,
+        "token": "settings",
+        "text": "@patch(\"agent.models.llm_judge.settings\")"
+      },
+      {
+        "file": "tests/agent/models/test_llm_judge.py",
+        "line": 16,
+        "token": "settings",
+        "text": "def test_get_judge_llm_default_temperature(mock_chat_groq_class, mock_settings) -> None:"
+      },
+      {
+        "file": "tests/agent/models/test_llm_judge.py",
+        "line": 18,
+        "token": "settings",
+        "text": "mock_settings.GROQ_API_KEY.get_secret_value.return_value = \"fake-api-key\""
+      },
+      {
+        "file": "tests/agent/models/test_llm_judge.py",
+        "line": 32,
+        "token": "settings",
+        "text": "@patch(\"agent.models.llm_judge.settings\")"
+      },
+      {
+        "file": "tests/agent/models/test_llm_judge.py",
+        "line": 35,
+        "token": "settings",
+        "text": "mock_chat_groq_class, mock_settings"
+      },
+      {
+        "file": "tests/agent/models/test_llm_judge.py",
+        "line": 38,
+        "token": "settings",
+        "text": "mock_settings.GROQ_API_KEY.get_secret_value.return_value = \"fake-api-key\""
+      },
+      {
+        "file": "tests/agent/models/test_llm_responder.py",
+        "line": 14,
+        "token": "settings",
+        "text": "@patch(\"agent.models.llm_responder.settings\")"
+      },
+      {
+        "file": "tests/agent/models/test_llm_responder.py",
+        "line": 17,
+        "token": "settings",
+        "text": "mock_chat_groq_class, mock_settings"
+      },
+      {
+        "file": "tests/agent/models/test_llm_responder.py",
+        "line": 20,
+        "token": "settings",
+        "text": "mock_settings.GROQ_API_KEY.get_secret_value.return_value = \"fake-api-key\""
+      },
+      {
+        "file": "tests/agent/models/test_llm_responder.py",
+        "line": 34,
+        "token": "settings",
+        "text": "@patch(\"agent.models.llm_responder.settings\")"
+      },
+      {
+        "file": "tests/agent/models/test_llm_responder.py",
+        "line": 37,
+        "token": "settings",
+        "text": "mock_chat_groq_class, mock_settings"
+      },
+      {
+        "file": "tests/agent/models/test_llm_responder.py",
+        "line": 40,
+        "token": "settings",
+        "text": "mock_settings.GROQ_API_KEY.get_secret_value.return_value = \"fake-api-key\""
+      },
+      {
+        "file": "tests/api/test_dependencies.py",
+        "line": 18,
+        "token": "app.state",
+        "text": "\"\"\"Test get_agent returns the compiled graph stored on app.state.agent.\"\"\""
+      },
+      {
+        "file": "tests/api/test_dependencies.py",
+        "line": 21,
+        "token": "app.state",
+        "text": "request.app.state.agent = fake_agent"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

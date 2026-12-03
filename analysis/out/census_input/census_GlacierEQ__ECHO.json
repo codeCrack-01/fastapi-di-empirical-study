@@ -1,0 +1,300 @@
+{
+  "full_name": "GlacierEQ/ECHO",
+  "commit_sha": "b90f72e71d823dfc107658b3ff2eec5a22f01417",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 4,
+    "security_total": 0,
+    "annotated_depends_total": 4,
+    "yield_dep_total": 0
+  },
+  "depends_total": 4,
+  "coverage": {
+    "files_total": 25,
+    "files_production": 15,
+    "files_test": 10,
+    "pct_production": 0.6
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 25,
+    "py_loc": 3491,
+    "import_table": {
+      "echo": 32,
+      "__future__": 18,
+      "fastapi": 13,
+      "sqlalchemy": 11,
+      "json": 9,
+      "typing": 9,
+      "os": 7,
+      "pathlib": 6,
+      "time": 5,
+      "sys": 5,
+      "pytest": 5,
+      "dataclasses": 4,
+      "argparse": 4,
+      "uuid": 4,
+      "jwt": 4,
+      "hashlib": 3,
+      "re": 3,
+      "contextlib": 2,
+      "datetime": 2,
+      "subprocess": 2,
+      "urllib": 2,
+      "hmac": 1,
+      "tempfile": 1,
+      "starlette": 1,
+      "pydantic": 1,
+      "logging": 1,
+      "functools": 1,
+      "httpx": 1,
+      "types": 1,
+      "cryptography": 1
+    },
+    "hits": [
+      {
+        "file": "echo/hardening.py",
+        "line": 73,
+        "token": "settings",
+        "text": "def get_hardening_settings() -> HardeningSettings:"
+      },
+      {
+        "file": "echo/hardening.py",
+        "line": 236,
+        "token": "settings",
+        "text": "settings: HardeningSettings | None = None,"
+      },
+      {
+        "file": "echo/hardening.py",
+        "line": 238,
+        "token": "settings",
+        "text": "settings = settings or get_hardening_settings()"
+      },
+      {
+        "file": "echo/hardening.py",
+        "line": 240,
+        "token": "settings",
+        "text": "if settings.allowed_hosts:"
+      },
+      {
+        "file": "echo/hardening.py",
+        "line": 241,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "echo/hardening.py",
+        "line": 243,
+        "token": "settings",
+        "text": "allowed_hosts=list(settings.allowed_hosts),"
+      },
+      {
+        "file": "echo/hardening.py",
+        "line": 246,
+        "token": "settings",
+        "text": "if settings.cors_origins:"
+      },
+      {
+        "file": "echo/hardening.py",
+        "line": 247,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "echo/hardening.py",
+        "line": 249,
+        "token": "settings",
+        "text": "allow_origins=list(settings.cors_origins),"
+      },
+      {
+        "file": "echo/hardening.py",
+        "line": 257,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "echo/hardening.py",
+        "line": 259,
+        "token": "settings",
+        "text": "max_request_bytes=settings.max_request_bytes,"
+      },
+      {
+        "file": "echo/hardening.py",
+        "line": 261,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "echo/hardening.py",
+        "line": 262,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "echo/hardening.py",
+        "line": 265,
+        "token": "settings",
+        "text": "def hardening_runtime_status(settings: HardeningSettings) -> dict[str, Any]:"
+      },
+      {
+        "file": "echo/hardening.py",
+        "line": 268,
+        "token": "settings",
+        "text": "\"environment\": settings.environment,"
+      },
+      {
+        "file": "echo/hardening.py",
+        "line": 269,
+        "token": "settings",
+        "text": "\"docs_enabled\": settings.docs_enabled,"
+      },
+      {
+        "file": "echo/hardening.py",
+        "line": 270,
+        "token": "settings",
+        "text": "\"max_request_bytes\": settings.max_request_bytes,"
+      },
+      {
+        "file": "echo/hardening.py",
+        "line": 271,
+        "token": "settings",
+        "text": "\"cors_enabled\": bool(settings.cors_origins),"
+      },
+      {
+        "file": "echo/hardening.py",
+        "line": 272,
+        "token": "settings",
+        "text": "\"cors_origin_count\": len(settings.cors_origins),"
+      },
+      {
+        "file": "echo/hardening.py",
+        "line": 273,
+        "token": "settings",
+        "text": "\"trusted_hosts_enabled\": bool(settings.allowed_hosts),"
+      },
+      {
+        "file": "echo/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "get_hardening_settings,"
+      },
+      {
+        "file": "echo/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "get_auth_settings,"
+      },
+      {
+        "file": "echo/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "_IMPORT_AUTH_SETTINGS = get_auth_settings()"
+      },
+      {
+        "file": "echo/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "_HARDENING_SETTINGS = get_hardening_settings()"
+      },
+      {
+        "file": "echo/security.py",
+        "line": 54,
+        "token": "settings",
+        "text": "def get_auth_settings() -> AuthSettings:"
+      },
+      {
+        "file": "echo/security.py",
+        "line": 100,
+        "token": "settings",
+        "text": "settings = get_auth_settings()"
+      },
+      {
+        "file": "echo/security.py",
+        "line": 101,
+        "token": "settings",
+        "text": "if settings.mode == \"off\":"
+      },
+      {
+        "file": "echo/security.py",
+        "line": 103,
+        "token": "settings",
+        "text": "if not settings.configured:"
+      },
+      {
+        "file": "echo/security.py",
+        "line": 113,
+        "token": "settings",
+        "text": "signing_key = _get_jwks_client(settings.jwks_uri).get_signing_key_from_jwt("
+      },
+      {
+        "file": "echo/security.py",
+        "line": 120,
+        "token": "settings",
+        "text": "audience=settings.audience,"
+      },
+      {
+        "file": "echo/security.py",
+        "line": 121,
+        "token": "settings",
+        "text": "issuer=settings.issuer,"
+      },
+      {
+        "file": "echo/security.py",
+        "line": 145,
+        "token": "settings",
+        "text": "\"mode\": get_auth_settings().mode,"
+      },
+      {
+        "file": "echo/security.py",
+        "line": 173,
+        "token": "settings",
+        "text": "settings = get_auth_settings()"
+      },
+      {
+        "file": "echo/security.py",
+        "line": 175,
+        "token": "settings",
+        "text": "enforce = _should_enforce(settings.mode, write_operation)"
+      },
+      {
+        "file": "echo/security.py",
+        "line": 180,
+        "token": "settings",
+        "text": "if not settings.configured:"
+      },
+      {
+        "file": "echo/security.py",
+        "line": 202,
+        "token": "settings",
+        "text": "settings = get_auth_settings()"
+      },
+      {
+        "file": "echo/security.py",
+        "line": 204,
+        "token": "settings",
+        "text": "\"mode\": settings.mode,"
+      },
+      {
+        "file": "echo/security.py",
+        "line": 205,
+        "token": "settings",
+        "text": "\"configured\": settings.configured,"
+      },
+      {
+        "file": "tests/test_hardening.py",
+        "line": 9,
+        "token": "settings",
+        "text": "get_hardening_settings,"
+      },
+      {
+        "file": "tests/test_hardening.py",
+        "line": 14,
+        "token": "settings",
+        "text": "def _settings(**overrides):"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

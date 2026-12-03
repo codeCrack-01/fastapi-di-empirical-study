@@ -1,0 +1,163 @@
+{
+  "full_name": "Wool-xing/qa-tools-hub",
+  "commit_sha": "3dad39f14a898c87d7dd197535256eb5b096e7f4",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 94,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 94,
+  "coverage": {
+    "files_total": 46,
+    "files_production": 29,
+    "files_test": 17,
+    "pct_production": 0.6304
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 46,
+    "py_loc": 7340,
+    "import_table": {
+      "app": 159,
+      "sqlalchemy": 54,
+      "fastapi": 16,
+      "datetime": 13,
+      "pytest": 12,
+      "os": 11,
+      "logging": 9,
+      "httpx": 9,
+      "re": 7,
+      "alembic": 7,
+      "pydantic": 6,
+      "asyncio": 5,
+      "secrets": 4,
+      "hashlib": 3,
+      "uuid": 3,
+      "starlette": 3,
+      "sys": 3,
+      "bcrypt": 3,
+      "io": 3,
+      "typing": 3,
+      "email": 2,
+      "time": 2,
+      "tempfile": 2,
+      "jwt": 2,
+      "importlib": 2,
+      "dotenv": 1,
+      "random": 1,
+      "math": 1,
+      "collections": 1,
+      "smtplib": 1,
+      "ssl": 1,
+      "contextlib": 1,
+      "prometheus_client": 1,
+      "ast": 1,
+      "subprocess": 1,
+      "platform": 1,
+      "html": 1,
+      "sqlite3": 1,
+      "openpyxl": 1,
+      "shutil": 1,
+      "glob": 1,
+      "urllib": 1,
+      "atexit": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", \"unknown\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 61,
+        "token": "request.state",
+        "text": "response.headers[\"X-Request-Id\"] = getattr(request.state, \"request_id\", \"\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 84,
+        "token": "request.state",
+        "text": "request.state.request_id = request.headers.get(\"X-Request-ID\", str(uuid.uuid4())[:8])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 85,
+        "token": "request.state",
+        "text": "request.state.start_time = time.time()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 89,
+        "token": "request.state",
+        "text": "elapsed_ms = int((time.time() - request.state.start_time) * 1000)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 90,
+        "token": "request.state",
+        "text": "response.headers[\"X-Request-Id\"] = request.state.request_id"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 97,
+        "token": "request.state",
+        "text": "logger.info(\"%s %s %s %sms %s\", request.state.request_id, request.method, request.url.path, response.status_code, elapsed_ms)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 150,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS, allow_credentials=True, allow_methods=[\"GET\",\"POST\",\"PUT\",\"DELETE\",\"PATCH\"], allow_headers=[\"Auth"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 156,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 157,
+        "token": "include_router",
+        "text": "app.include_router(levels.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 158,
+        "token": "include_router",
+        "text": "app.include_router(labs.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 159,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 160,
+        "token": "include_router",
+        "text": "app.include_router(testcases.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 161,
+        "token": "include_router",
+        "text": "app.include_router(analytics.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 162,
+        "token": "include_router",
+        "text": "app.include_router(teams.router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 15
+}

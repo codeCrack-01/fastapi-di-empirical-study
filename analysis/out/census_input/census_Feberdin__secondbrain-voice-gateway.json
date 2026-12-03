@@ -1,0 +1,298 @@
+{
+  "full_name": "Feberdin/secondbrain-voice-gateway",
+  "commit_sha": "bf3ddf8724ebca9dc0bf411a5210fb94eb3fc608",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 40,
+    "files_production": 28,
+    "files_test": 12,
+    "pct_production": 0.7
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 40,
+    "py_loc": 6184,
+    "import_table": {
+      "gateway": 77,
+      "__future__": 31,
+      "typing": 11,
+      "logging": 10,
+      "httpx": 8,
+      "pytest": 8,
+      "datetime": 7,
+      "json": 7,
+      "fastapi": 6,
+      "cryptography": 5,
+      "pathlib": 4,
+      "pydantic": 4,
+      "re": 3,
+      "base64": 2,
+      "dataclasses": 2,
+      "asyncio": 2,
+      "sys": 2,
+      "yaml": 1,
+      "pydantic_settings": 1,
+      "posixpath": 1,
+      "time": 1,
+      "urllib": 1,
+      "hashlib": 1,
+      "starlette": 1,
+      "enum": 1,
+      "ipaddress": 1,
+      "contextvars": 1,
+      "uuid": 1
+    },
+    "hits": [
+      {
+        "file": "src/gateway/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "Purpose: Central application configuration loader for runtime settings and file-backed secrets."
+      },
+      {
+        "file": "src/gateway/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "Input/Output: Reads environment variables, optional secret files, and YAML config paths; returns typed settings."
+      },
+      {
+        "file": "src/gateway/config.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/gateway/config.py",
+        "line": 239,
+        "token": "settings",
+        "text": "def load_home_assistant_alias_config(settings: Settings) -> HomeAssistantAliasConfig:"
+      },
+      {
+        "file": "src/gateway/config.py",
+        "line": 241,
+        "token": "settings",
+        "text": "data = load_yaml_file(settings.home_assistant_alias_config_path, default={})"
+      },
+      {
+        "file": "src/gateway/config.py",
+        "line": 245,
+        "token": "settings",
+        "text": "def load_docker_monitor_config(settings: Settings) -> DockerMonitorFile:"
+      },
+      {
+        "file": "src/gateway/config.py",
+        "line": 247,
+        "token": "settings",
+        "text": "data = load_yaml_file(settings.docker_monitors_config_path, default={})"
+      },
+      {
+        "file": "src/gateway/config.py",
+        "line": 251,
+        "token": "settings",
+        "text": "def load_troubleshooting_config(settings: Settings) -> TroubleshootingConfig:"
+      },
+      {
+        "file": "src/gateway/config.py",
+        "line": 253,
+        "token": "settings",
+        "text": "data = load_yaml_file(settings.troubleshooting_config_path, default={})"
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 3,
+        "token": "settings",
+        "text": "Input/Output: Loads settings, builds adapters and services, and returns the FastAPI app instance."
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 43,
+        "token": "settings",
+        "text": "Input/Output: Optionally accepts prebuilt settings for tests; otherwise reads from the environment."
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "Invariants: One settings object drives the entire app lifecycle."
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "Debugging: Create the app with explicit test settings to isolate environment-related surprises."
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "resolved_settings = settings or Settings()"
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "configure_logging(resolved_settings.log_level)"
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "home_assistant_aliases = load_home_assistant_alias_config(resolved_settings)"
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "docker_monitors = load_docker_monitor_config(resolved_settings)"
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "troubleshooting_config = load_troubleshooting_config(resolved_settings)"
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "ai_helper = OptionalAiHelper(resolved_settings)"
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "secondbrain_adapter = SecondBrainAdapter(resolved_settings)"
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "home_assistant_adapter = HomeAssistantAdapter(resolved_settings, home_assistant_aliases)"
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 58,
+        "token": "settings",
+        "text": "docker_adapter = DockerAdapter(resolved_settings, docker_monitors)"
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 72,
+        "token": "settings",
+        "text": "response_composer = ResponseComposer(resolved_settings, ai_helper)"
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 73,
+        "token": "settings",
+        "text": "request_history_recorder = RequestHistoryRecorder(resolved_settings)"
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 75,
+        "token": "settings",
+        "text": "settings=resolved_settings,"
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 89,
+        "token": "app.state",
+        "text": "app.state.settings = resolved_settings"
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 90,
+        "token": "app.state",
+        "text": "app.state.alexa_verifier = AlexaRequestVerifier(resolved_settings)"
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 91,
+        "token": "app.state",
+        "text": "app.state.orchestrator = orchestrator"
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 92,
+        "token": "app.state",
+        "text": "app.state.request_history = request_history_recorder"
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 93,
+        "token": "app.state",
+        "text": "app.state.alexa_session_state = AlexaSessionStateStore()"
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 99,
+        "token": "settings",
+        "text": "enforce_client_allowlist(request, resolved_settings)"
+      },
+      {
+        "file": "src/gateway/main.py",
+        "line": 116,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "src/gateway/adapters/docker.py",
+        "line": 36,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, monitor_config: DockerMonitorFile) -> None:"
+      },
+      {
+        "file": "src/gateway/adapters/docker.py",
+        "line": 37,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "src/gateway/adapters/docker.py",
+        "line": 42,
+        "token": "settings",
+        "text": "if not self.settings.docker_enabled:"
+      },
+      {
+        "file": "src/gateway/adapters/docker.py",
+        "line": 51,
+        "token": "settings",
+        "text": "async with httpx.AsyncClient(timeout=self.settings.request_timeout_seconds) as client:"
+      },
+      {
+        "file": "src/gateway/adapters/docker.py",
+        "line": 52,
+        "token": "settings",
+        "text": "response = await client.get(f\"{self.settings.docker_base_url.rstrip('/')}/_ping\")"
+      },
+      {
+        "file": "src/gateway/adapters/docker.py",
+        "line": 71,
+        "token": "settings",
+        "text": "if not self.settings.docker_enabled:"
+      },
+      {
+        "file": "src/gateway/adapters/docker.py",
+        "line": 226,
+        "token": "settings",
+        "text": "if self.settings.docker_include_log_hints and ("
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

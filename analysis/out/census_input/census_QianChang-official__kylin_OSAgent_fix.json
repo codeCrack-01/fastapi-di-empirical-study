@@ -1,0 +1,331 @@
+{
+  "full_name": "QianChang-official/kylin_OSAgent_fix",
+  "commit_sha": "2da5efe823f32ef99c0584a20f798a9972e2c66e",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 119,
+    "files_production": 72,
+    "files_test": 47,
+    "pct_production": 0.605
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 120,
+    "py_loc": 26068,
+    "import_table": {
+      "backend": 224,
+      "__future__": 44,
+      "pathlib": 39,
+      "typing": 36,
+      "json": 30,
+      "fastapi": 28,
+      "os": 27,
+      "pytest": 24,
+      "time": 22,
+      "sys": 18,
+      "re": 17,
+      "dataclasses": 16,
+      "subprocess": 12,
+      "collections": 10,
+      "urllib": 10,
+      "threading": 9,
+      "mcp": 9,
+      "hashlib": 9,
+      "argparse": 8,
+      "sqlite3": 7,
+      "hmac": 6,
+      "httpx": 6,
+      "ctypes": 6,
+      "uuid": 5,
+      "contextlib": 5,
+      "starlette": 5,
+      "datetime": 5,
+      "shutil": 5,
+      "ipaddress": 4,
+      "platform": 4,
+      "html": 4,
+      "concurrent": 4,
+      "asyncio": 3,
+      "getpass": 3,
+      "statistics": 3,
+      "unicodedata": 3,
+      "stat": 2,
+      "tempfile": 2,
+      "base64": 2,
+      "secrets": 2,
+      "hypothesis": 2,
+      "importlib": 2,
+      "tarfile": 2,
+      "pydantic": 1,
+      "uvicorn": 1,
+      "itertools": 1,
+      "socket": 1,
+      "ast": 1,
+      "random": 1,
+      "copy": 1,
+      "xml": 1,
+      "scripts": 1,
+      "functools": 1,
+      "tomllib": 1,
+      "textwrap": 1,
+      "types": 1,
+      "http": 1,
+      "streamlit": 1,
+      "traceback": 1,
+      "PIL": 1,
+      "resource": 1
+    },
+    "hits": [
+      {
+        "file": "safeopsagent/backend/app.py",
+        "line": 174,
+        "token": "request.state",
+        "text": "request.state.console_identity = identity"
+      },
+      {
+        "file": "safeopsagent/backend/app.py",
+        "line": 181,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "safeopsagent/backend/app.py",
+        "line": 593,
+        "token": "request.state",
+        "text": "identity = getattr(request.state, \"console_identity\", None)"
+      },
+      {
+        "file": "safeopsagent/backend/llm/deepseek_client.py",
+        "line": 26,
+        "token": "settings",
+        "text": "gateway = DomesticModelGateway(settings=resolve_model_config(env))"
+      },
+      {
+        "file": "safeopsagent/backend/llm/deepseek_client.py",
+        "line": 32,
+        "token": "settings",
+        "text": "self.provider = gateway.settings.model_provider"
+      },
+      {
+        "file": "safeopsagent/backend/llm/deepseek_client.py",
+        "line": 33,
+        "token": "settings",
+        "text": "self.api_key = api_key if api_key is not None else gateway.settings.api_key"
+      },
+      {
+        "file": "safeopsagent/backend/llm/domestic_model_gateway.py",
+        "line": 84,
+        "token": "settings",
+        "text": "\"\"\"Resolved model settings with a redacted representation.\"\"\""
+      },
+      {
+        "file": "safeopsagent/backend/llm/domestic_model_gateway.py",
+        "line": 172,
+        "token": "settings",
+        "text": "settings: ModelRuntimeConfig | None = None,"
+      },
+      {
+        "file": "safeopsagent/backend/llm/domestic_model_gateway.py",
+        "line": 176,
+        "token": "settings",
+        "text": "self.settings = settings or resolve_model_config()"
+      },
+      {
+        "file": "safeopsagent/backend/llm/domestic_model_gateway.py",
+        "line": 179,
+        "token": "settings",
+        "text": "if self.settings.model_api_enabled:"
+      },
+      {
+        "file": "safeopsagent/backend/llm/domestic_model_gateway.py",
+        "line": 181,
+        "token": "settings",
+        "text": "api_base=self.settings.api_base,"
+      },
+      {
+        "file": "safeopsagent/backend/llm/domestic_model_gateway.py",
+        "line": 182,
+        "token": "settings",
+        "text": "api_key=self.settings.api_key,"
+      },
+      {
+        "file": "safeopsagent/backend/llm/domestic_model_gateway.py",
+        "line": 183,
+        "token": "settings",
+        "text": "model=self.settings.model_name,"
+      },
+      {
+        "file": "safeopsagent/backend/llm/domestic_model_gateway.py",
+        "line": 191,
+        "token": "settings",
+        "text": "return self.settings.public_metadata()"
+      },
+      {
+        "file": "safeopsagent/backend/llm/domestic_model_gateway.py",
+        "line": 198,
+        "token": "settings",
+        "text": "self.settings.fallback_reason or \"offline_safe_configured\","
+      },
+      {
+        "file": "safeopsagent/backend/llm/domestic_model_gateway.py",
+        "line": 227,
+        "token": "settings",
+        "text": "normalized.update(self.settings.public_metadata())"
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_audit_chain_properties.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from hypothesis import HealthCheck, given, settings"
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_audit_chain_properties.py",
+        "line": 33,
+        "token": "settings",
+        "text": "SLOW = settings("
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_audit_chain_properties.py",
+        "line": 111,
+        "token": "settings",
+        "text": "@settings(max_examples=100, deadline=None)"
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_audit_chain_properties.py",
+        "line": 124,
+        "token": "settings",
+        "text": "@settings(max_examples=100, deadline=None)"
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_audit_chain_properties.py",
+        "line": 137,
+        "token": "settings",
+        "text": "@settings(max_examples=100, deadline=None)"
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_domestic_model_gateway.py",
+        "line": 72,
+        "token": "settings",
+        "text": "settings = resolve_model_config(env)"
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_domestic_model_gateway.py",
+        "line": 74,
+        "token": "settings",
+        "text": "result = DomesticModelGateway(settings=settings, client=client).chat("
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_domestic_model_gateway.py",
+        "line": 89,
+        "token": "settings",
+        "text": "settings = resolve_model_config("
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_domestic_model_gateway.py",
+        "line": 103,
+        "token": "settings",
+        "text": "assert settings.model_provider == \"qwen\""
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_domestic_model_gateway.py",
+        "line": 104,
+        "token": "settings",
+        "text": "assert settings.api_key == \"new-key\""
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_domestic_model_gateway.py",
+        "line": 105,
+        "token": "settings",
+        "text": "assert settings.api_base == \"https://new.example/v1\""
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_domestic_model_gateway.py",
+        "line": 106,
+        "token": "settings",
+        "text": "assert settings.model_name == \"new-model\""
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_domestic_model_gateway.py",
+        "line": 110,
+        "token": "settings",
+        "text": "settings = resolve_model_config("
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_domestic_model_gateway.py",
+        "line": 119,
+        "token": "settings",
+        "text": "assert settings.model_provider == \"deepseek\""
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_domestic_model_gateway.py",
+        "line": 120,
+        "token": "settings",
+        "text": "assert settings.model_vendor == \"DeepSeek\""
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_domestic_model_gateway.py",
+        "line": 121,
+        "token": "settings",
+        "text": "assert \"openai\" not in json.dumps(settings.public_metadata()).lower()"
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_domestic_model_gateway.py",
+        "line": 125,
+        "token": "settings",
+        "text": "settings = resolve_model_config("
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_domestic_model_gateway.py",
+        "line": 134,
+        "token": "settings",
+        "text": "assert settings.agent_mode == \"model_api\""
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_domestic_model_gateway.py",
+        "line": 135,
+        "token": "settings",
+        "text": "assert settings.model_provider == \"deepseek\""
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_domestic_model_gateway.py",
+        "line": 136,
+        "token": "settings",
+        "text": "assert settings.model_vendor == \"DeepSeek\""
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_domestic_model_gateway.py",
+        "line": 137,
+        "token": "settings",
+        "text": "assert settings.api_key == \"legacy-vendor-key\""
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_domestic_model_gateway.py",
+        "line": 138,
+        "token": "settings",
+        "text": "assert settings.api_base == \"https://legacy.deepseek.example\""
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_domestic_model_gateway.py",
+        "line": 139,
+        "token": "settings",
+        "text": "assert settings.model_name == \"legacy-vendor-model\""
+      },
+      {
+        "file": "safeopsagent/backend/tests/test_domestic_model_gateway.py",
+        "line": 143,
+        "token": "settings",
+        "text": "settings = resolve_model_config("
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

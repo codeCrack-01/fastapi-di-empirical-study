@@ -1,0 +1,305 @@
+{
+  "full_name": "Chamdarang/doraemon",
+  "commit_sha": "eb9dd5f68fa9db9c6b37132994a43f2ed868898a",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 75,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 75,
+  "coverage": {
+    "files_total": 102,
+    "files_production": 80,
+    "files_test": 22,
+    "pct_production": 0.7843
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 102,
+    "py_loc": 11434,
+    "import_table": {
+      "app": 275,
+      "pathlib": 26,
+      "typing": 24,
+      "json": 19,
+      "__future__": 18,
+      "fastapi": 14,
+      "pydantic": 13,
+      "asyncio": 13,
+      "uuid": 12,
+      "shutil": 12,
+      "pytest": 12,
+      "re": 11,
+      "os": 8,
+      "types": 8,
+      "zipfile": 7,
+      "urllib": 7,
+      "hashlib": 5,
+      "dataclasses": 4,
+      "collections": 4,
+      "datetime": 4,
+      "sys": 4,
+      "socket": 4,
+      "contextlib": 3,
+      "sqlite3": 3,
+      "openai": 2,
+      "httpx": 2,
+      "io": 2,
+      "starlette": 1,
+      "pydantic_settings": 1,
+      "copy": 1,
+      "subprocess": 1,
+      "enum": 1,
+      "stat": 1,
+      "difflib": 1,
+      "back": 1
+    },
+    "hits": [
+      {
+        "file": "back/app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "back/app/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "container = ApplicationContainer.build(settings)"
+      },
+      {
+        "file": "back/app/main.py",
+        "line": 17,
+        "token": "app.state",
+        "text": "app.state.container = container"
+      },
+      {
+        "file": "back/app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name, version=\"0.1.0\", lifespan=lifespan)"
+      },
+      {
+        "file": "back/app/main.py",
+        "line": 38,
+        "token": "app.state",
+        "text": "async with request.app.state.container.project_locks.hold("
+      },
+      {
+        "file": "back/app/main.py",
+        "line": 50,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "back/app/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "back/app/main.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "back/app/api/__init__.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.api.routes.settings import router as settings_router"
+      },
+      {
+        "file": "back/app/api/__init__.py",
+        "line": 12,
+        "token": "include_router",
+        "text": "router.include_router(projects_router)"
+      },
+      {
+        "file": "back/app/api/__init__.py",
+        "line": 13,
+        "token": "include_router",
+        "text": "router.include_router(settings_router)"
+      },
+      {
+        "file": "back/app/api/__init__.py",
+        "line": 14,
+        "token": "include_router",
+        "text": "router.include_router(system_router)"
+      },
+      {
+        "file": "back/app/api/__init__.py",
+        "line": 15,
+        "token": "include_router",
+        "text": "router.include_router(environment_router)"
+      },
+      {
+        "file": "back/app/api/__init__.py",
+        "line": 16,
+        "token": "include_router",
+        "text": "router.include_router(runtime_router)"
+      },
+      {
+        "file": "back/app/api/__init__.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "router.include_router(workflow_router)"
+      },
+      {
+        "file": "back/app/api/__init__.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "router.include_router(operations_router)"
+      },
+      {
+        "file": "back/app/api/dependencies.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.services.settings import SettingsService"
+      },
+      {
+        "file": "back/app/api/dependencies.py",
+        "line": 13,
+        "token": "app.state",
+        "text": "return request.app.state.container"
+      },
+      {
+        "file": "back/app/api/dependencies.py",
+        "line": 28,
+        "token": "settings",
+        "text": "def settings_service(request: Request) -> SettingsService:"
+      },
+      {
+        "file": "back/app/api/dependencies.py",
+        "line": 29,
+        "token": "settings",
+        "text": "return container(request).settings_service"
+      },
+      {
+        "file": "back/app/api/routes/settings.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.api.dependencies import settings_service"
+      },
+      {
+        "file": "back/app/api/routes/settings.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.services.settings import SettingsService"
+      },
+      {
+        "file": "back/app/api/routes/settings.py",
+        "line": 18,
+        "token": "settings",
+        "text": "@router.get(\"/settings/recovery-status\", response_model=RecoveryStatus)"
+      },
+      {
+        "file": "back/app/api/routes/settings.py",
+        "line": 19,
+        "token": "settings",
+        "text": "def recovery_status(service: SettingsService = Depends(settings_service)):"
+      },
+      {
+        "file": "back/app/api/routes/settings.py",
+        "line": 23,
+        "token": "settings",
+        "text": "@router.get(\"/settings/port-conflicts\", response_model=PortConflictReport)"
+      },
+      {
+        "file": "back/app/api/routes/settings.py",
+        "line": 24,
+        "token": "settings",
+        "text": "def port_conflicts(service: SettingsService = Depends(settings_service)):"
+      },
+      {
+        "file": "back/app/api/routes/settings.py",
+        "line": 28,
+        "token": "settings",
+        "text": "@router.post(\"/settings/port-conflicts/resolve\", response_model=PortConflictReport)"
+      },
+      {
+        "file": "back/app/api/routes/settings.py",
+        "line": 29,
+        "token": "settings",
+        "text": "def resolve_port_conflicts(service: SettingsService = Depends(settings_service)):"
+      },
+      {
+        "file": "back/app/api/routes/settings.py",
+        "line": 33,
+        "token": "settings",
+        "text": "@router.get(\"/settings/llm/activity\", response_model=LlmActivity)"
+      },
+      {
+        "file": "back/app/api/routes/settings.py",
+        "line": 34,
+        "token": "settings",
+        "text": "def llm_activity(service: SettingsService = Depends(settings_service)):"
+      },
+      {
+        "file": "back/app/api/routes/settings.py",
+        "line": 38,
+        "token": "settings",
+        "text": "@router.get(\"/settings\", response_model=GlobalSettings)"
+      },
+      {
+        "file": "back/app/api/routes/settings.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "def get_settings(service: SettingsService = Depends(settings_service)):"
+      },
+      {
+        "file": "back/app/api/routes/settings.py",
+        "line": 43,
+        "token": "settings",
+        "text": "@router.put(\"/settings\", response_model=GlobalSettings)"
+      },
+      {
+        "file": "back/app/api/routes/settings.py",
+        "line": 44,
+        "token": "settings",
+        "text": "def update_settings("
+      },
+      {
+        "file": "back/app/api/routes/settings.py",
+        "line": 45,
+        "token": "settings",
+        "text": "payload: GlobalSettingsUpdate, service: SettingsService = Depends(settings_service)"
+      },
+      {
+        "file": "back/app/api/routes/settings.py",
+        "line": 53,
+        "token": "settings",
+        "text": "@router.post(\"/settings/llm/test\", response_model=LlmConnectionResult)"
+      },
+      {
+        "file": "back/app/api/routes/settings.py",
+        "line": 54,
+        "token": "settings",
+        "text": "async def test_llm_settings(service: SettingsService = Depends(settings_service)):"
+      },
+      {
+        "file": "back/app/api/routes/system.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.api.dependencies import settings_service"
+      },
+      {
+        "file": "back/app/api/routes/system.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.services.settings import SettingsService"
+      },
+      {
+        "file": "back/app/api/routes/system.py",
+        "line": 10,
+        "token": "settings",
+        "text": "def health(service: SettingsService = Depends(settings_service)) -> dict[str, str | bool]:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

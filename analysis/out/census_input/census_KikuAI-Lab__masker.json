@@ -1,0 +1,298 @@
+{
+  "full_name": "KikuAI-Lab/masker",
+  "commit_sha": "158ed9520f1e5a9695dc58a6ae02df6afed88510",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 48,
+    "files_production": 33,
+    "files_test": 15,
+    "pct_production": 0.6875
+  },
+  "stars_gh": 6,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 48,
+    "py_loc": 5076,
+    "import_table": {
+      "app": 79,
+      "fastapi": 24,
+      "typing": 8,
+      "starlette": 6,
+      "dataclasses": 6,
+      "time": 5,
+      "collections": 4,
+      "pathlib": 4,
+      "pytest": 4,
+      "pydantic": 3,
+      "json": 3,
+      "uuid": 2,
+      "contextlib": 2,
+      "prometheus_client": 2,
+      "spacy": 2,
+      "tempfile": 2,
+      "hashlib": 1,
+      "httpx": 1,
+      "openai": 1,
+      "pydantic_settings": 1,
+      "logging": 1,
+      "sys": 1,
+      "datetime": 1,
+      "copy": 1,
+      "re": 1,
+      "enum": 1,
+      "yaml": 1,
+      "requests": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "title=settings.api_title,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 91,
+        "token": "settings",
+        "text": "version=settings.api_version,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 136,
+        "token": "request.state",
+        "text": "request.state.request_id = request_id"
+      },
+      {
+        "file": "app/main.py",
+        "line": 147,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestIDMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 150,
+        "token": "add_middleware",
+        "text": "app.add_middleware(MetricsMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 154,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RateLimitMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 158,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 183,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", \"unknown\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 210,
+        "token": "settings",
+        "text": "if content_length > settings.max_payload_size:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 214,
+        "token": "settings",
+        "text": "\"detail\": f\"Request body too large. Maximum allowed payload size is {settings.max_payload_size} bytes ({settings.max_payload_size // 1024}KB).\""
+      },
+      {
+        "file": "app/main.py",
+        "line": 291,
+        "token": "settings",
+        "text": "version=settings.api_version,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 310,
+        "token": "include_router",
+        "text": "app.include_router(v1_router, prefix=\"/v1\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 315,
+        "token": "include_router",
+        "text": "app.include_router(rapidapi_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 318,
+        "token": "include_router",
+        "text": "app.include_router(proxy_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 322,
+        "token": "include_router",
+        "text": "app.include_router(v1_router, prefix=\"/api/v1\", deprecated=True, tags=[\"Legacy\"])"
+      },
+      {
+        "file": "app/api/proxy/chat.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/api/proxy/chat.py",
+        "line": 185,
+        "token": "settings",
+        "text": "policy_id = body.policy_id or settings.default_policy_id"
+      },
+      {
+        "file": "app/api/proxy/chat.py",
+        "line": 242,
+        "token": "settings",
+        "text": "upstream_url = settings.upstream_url"
+      },
+      {
+        "file": "app/api/proxy/chat.py",
+        "line": 249,
+        "token": "settings",
+        "text": "async with httpx.AsyncClient(timeout=settings.upstream_timeout) as client:"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 12,
+        "token": "include_router",
+        "text": "router.include_router(mask_router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 13,
+        "token": "include_router",
+        "text": "router.include_router(redact_router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 14,
+        "token": "include_router",
+        "text": "router.include_router(detect_router)"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application configuration using pydantic-settings.\"\"\""
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "\"\"\"Application settings."
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 9,
+        "token": "settings",
+        "text": "All settings can be overridden via environment variables."
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 14,
+        "token": "settings",
+        "text": "# API settings"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 19,
+        "token": "settings",
+        "text": "# Server settings"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 55,
+        "token": "settings",
+        "text": "# Upstream LLM settings"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 62,
+        "token": "settings",
+        "text": "# Policy settings"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 67,
+        "token": "settings",
+        "text": "# Audit settings"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 72,
+        "token": "settings",
+        "text": "# Global settings instance"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 73,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/middleware/auth.py",
+        "line": 17,
+        "token": "request.state",
+        "text": "Extracts tenant_id and stores it in request.state."
+      },
+      {
+        "file": "app/middleware/auth.py",
+        "line": 33,
+        "token": "request.state",
+        "text": "request.state.tenant_id = \"anonymous\""
+      },
+      {
+        "file": "app/middleware/auth.py",
+        "line": 50,
+        "token": "request.state",
+        "text": "request.state.tenant_id = tenant_id"
+      },
+      {
+        "file": "app/middleware/auth.py",
+        "line": 72,
+        "token": "request.state",
+        "text": "request.state.tenant_id = None"
+      },
+      {
+        "file": "app/middleware/auth.py",
+        "line": 76,
+        "token": "request.state",
+        "text": "request.state.tenant_id = tenant_id"
+      },
+      {
+        "file": "app/middleware/rate_limit.py",
+        "line": 65,
+        "token": "settings",
+        "text": "# Rate limit settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

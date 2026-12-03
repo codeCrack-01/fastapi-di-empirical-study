@@ -1,0 +1,295 @@
+{
+  "full_name": "manuelbomi/Wealth-Advisory-Copilot-An-OpenAI-Assistants-API-System-for-Portfolio-Guidance-with-Compliance-Guar",
+  "commit_sha": "219cecffba655b4b84da247009c4ca7e5ccc9bf5",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 38,
+    "files_production": 31,
+    "files_test": 7,
+    "pct_production": 0.8158
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 38,
+    "py_loc": 2529,
+    "import_table": {
+      "app": 65,
+      "__future__": 29,
+      "logging": 11,
+      "fastapi": 9,
+      "collections": 7,
+      "typing": 6,
+      "pathlib": 5,
+      "json": 4,
+      "time": 4,
+      "pytest": 4,
+      "contextlib": 3,
+      "pydantic": 3,
+      "re": 3,
+      "datetime": 2,
+      "enum": 2,
+      "threading": 2,
+      "uuid": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "contextvars": 1,
+      "sys": 1,
+      "dataclasses": 1,
+      "prometheus_client": 1,
+      "tenacity": 1,
+      "openai": 1
+    },
+    "hits": [
+      {
+        "file": "app/__init__.py",
+        "line": 13,
+        "token": "settings",
+        "text": "app/core             -> cross-cutting concerns (settings, logging, tracing)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 5,
+        "token": "app.state",
+        "text": "log -> AdvisoryService), then stashes the composed objects on `app.state` so route"
+      },
+      {
+        "file": "app/main.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "configure_logging(level=settings.log_level, json_output=settings.log_json)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "factsheet_store = FundFactsheetStore(directory=settings.fund_factsheets_dir)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "assistants_client = get_assistants_client(settings, factsheet_store)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "audit_log_writer = AuditLogWriter(path=settings.audit_log_path)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 56,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 57,
+        "token": "app.state",
+        "text": "app.state.factsheet_store = factsheet_store"
+      },
+      {
+        "file": "app/main.py",
+        "line": 58,
+        "token": "app.state",
+        "text": "app.state.assistants_client = assistants_client"
+      },
+      {
+        "file": "app/main.py",
+        "line": 59,
+        "token": "app.state",
+        "text": "app.state.guardrail = guardrail"
+      },
+      {
+        "file": "app/main.py",
+        "line": 60,
+        "token": "app.state",
+        "text": "app.state.audit_log_writer = audit_log_writer"
+      },
+      {
+        "file": "app/main.py",
+        "line": 61,
+        "token": "app.state",
+        "text": "app.state.advisory_service = advisory_service"
+      },
+      {
+        "file": "app/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "extra={\"mock_mode\": settings.is_mock_mode, \"environment\": settings.environment},"
+      },
+      {
+        "file": "app/main.py",
+        "line": 83,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 84,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 86,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_allow_origins,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 92,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 93,
+        "token": "include_router",
+        "text": "app.include_router(chat_router)"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 3,
+        "token": "settings",
+        "text": "All long-lived singletons (settings, the fund fact-sheet store, the Assistants"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 5,
+        "token": "app.state",
+        "text": "built once in `app.main`'s startup hook and stashed on `app.state`. These `Depends`"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 6,
+        "token": "app.state",
+        "text": "functions just fetch them back out of `request.app.state` -- this keeps route"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 20,
+        "token": "app.state",
+        "text": "return request.app.state.advisory_service"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 24,
+        "token": "app.state",
+        "text": "return request.app.state.audit_log_writer"
+      },
+      {
+        "file": "app/api/routes_health.py",
+        "line": 26,
+        "token": "app.state",
+        "text": "settings = request.app.state.settings"
+      },
+      {
+        "file": "app/api/routes_health.py",
+        "line": 27,
+        "token": "app.state",
+        "text": "factsheet_store = request.app.state.factsheet_store"
+      },
+      {
+        "file": "app/api/routes_health.py",
+        "line": 30,
+        "token": "settings",
+        "text": "mock_mode=settings.is_mock_mode,"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "Design decision: all runtime configuration is loaded via `pydantic-settings` from"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 22,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 30,
+        "token": "settings",
+        "text": "\"\"\"Centralized, validated application settings."
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 79,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 84,
+        "token": "get_settings",
+        "text": "a single seam (`get_settings.cache_clear()`) to reset configuration between cases."
+      },
+      {
+        "file": "app/infrastructure/audit_log.py",
+        "line": 4,
+        "token": "settings",
+        "text": "is appended as one JSON line to `settings.audit_log_path` (append-only, JSONL)."
+      },
+      {
+        "file": "app/infrastructure/client_factory.py",
+        "line": 4,
+        "token": "settings",
+        "text": "absence of `OPENAI_API_KEY` (checked via `settings.is_mock_mode`) transparently"
+      },
+      {
+        "file": "app/infrastructure/client_factory.py",
+        "line": 22,
+        "token": "settings",
+        "text": "def get_assistants_client(settings: Settings, factsheet_store: FundFactsheetStore) -> AssistantsClient:"
+      },
+      {
+        "file": "app/infrastructure/client_factory.py",
+        "line": 23,
+        "token": "settings",
+        "text": "if settings.is_mock_mode:"
+      },
+      {
+        "file": "app/infrastructure/client_factory.py",
+        "line": 30,
+        "token": "settings",
+        "text": "return OpenAIAssistantsClient(settings=settings, factsheet_store=factsheet_store)"
+      },
+      {
+        "file": "app/infrastructure/openai_assistants_client.py",
+        "line": 42,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, factsheet_store: FundFactsheetStore) -> None:"
+      },
+      {
+        "file": "app/infrastructure/openai_assistants_client.py",
+        "line": 46,
+        "token": "settings",
+        "text": "self._settings = settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

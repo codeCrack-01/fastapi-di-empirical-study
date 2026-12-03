@@ -1,0 +1,294 @@
+{
+  "full_name": "kibretmulugeta/full_mobil_web",
+  "commit_sha": "f18c6413d63c6f499ecba9c2f9347ac650e8ff09",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 19,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 19,
+  "coverage": {
+    "files_total": 45,
+    "files_production": 42,
+    "files_test": 3,
+    "pct_production": 0.9333
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 45,
+    "py_loc": 2303,
+    "import_table": {
+      "app": 105,
+      "typing": 23,
+      "fastapi": 14,
+      "bson": 11,
+      "pydantic": 7,
+      "httpx": 6,
+      "datetime": 5,
+      "asyncio": 4,
+      "slowapi": 4,
+      "sys": 2,
+      "os": 2,
+      "email": 2,
+      "pydantic_settings": 1,
+      "motor": 1,
+      "contextlib": 1,
+      "uuid": 1,
+      "secrets": 1,
+      "jwt": 1,
+      "logging": 1,
+      "passlib": 1,
+      "smtplib": 1,
+      "urllib": 1,
+      "pytest": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 70,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 12,
+        "token": "settings",
+        "text": "logger.info(f\"Connecting to MongoDB database '{settings.MONGODB_DATABASE}'...\")"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 13,
+        "token": "settings",
+        "text": "client = AsyncIOMotorClient(settings.MONGODB_URI)"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 14,
+        "token": "settings",
+        "text": "db = client[settings.MONGODB_DATABASE]"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 22,
+        "token": "settings",
+        "text": "if settings.APP_ENV == \"production\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "logger.info(f\"Starting {settings.APP_NAME} Backend API...\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "title=settings.APP_NAME,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 58,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins_list or [\"*\"],"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 68,
+        "token": "include_router",
+        "text": "app.include_router(auth_router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 69,
+        "token": "include_router",
+        "text": "app.include_router(users_router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 70,
+        "token": "include_router",
+        "text": "app.include_router(appointments_router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 71,
+        "token": "include_router",
+        "text": "app.include_router(invitations_router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 72,
+        "token": "include_router",
+        "text": "app.include_router(contacts_router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 73,
+        "token": "include_router",
+        "text": "app.include_router(notifications_router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 74,
+        "token": "include_router",
+        "text": "app.include_router(devices_router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(maps_router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 81,
+        "token": "settings",
+        "text": "\"app\": settings.APP_NAME,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 82,
+        "token": "settings",
+        "text": "\"environment\": settings.APP_ENV"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 88,
+        "token": "settings",
+        "text": "\"message\": f\"Welcome to {settings.APP_NAME} API v1.0.0\","
+      },
+      {
+        "file": "backend/app/appointments/service.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/appointments/service.py",
+        "line": 131,
+        "token": "settings",
+        "text": "secure_link = f\"{settings.WEB_URL}/invitations/{p['invitation_token']}\""
+      },
+      {
+        "file": "backend/app/auth/router.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/auth/router.py",
+        "line": 45,
+        "token": "settings",
+        "text": "web_url = f\"{settings.WEB_URL}/oauth/callback?token={auth_result['access_token']}&refresh_token={auth_result['refresh_token']}\""
+      },
+      {
+        "file": "backend/app/core/jwt.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/core/jwt.py",
+        "line": 13,
+        "token": "settings",
+        "text": "expire = now + timedelta(minutes=settings.JWT_ACCESS_TOKEN_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "backend/app/core/jwt.py",
+        "line": 16,
+        "token": "settings",
+        "text": "encoded_jwt = jwt.encode(to_encode, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)"
+      },
+      {
+        "file": "backend/app/core/jwt.py",
+        "line": 25,
+        "token": "settings",
+        "text": "expire = now + timedelta(days=settings.JWT_REFRESH_TOKEN_EXPIRE_DAYS)"
+      },
+      {
+        "file": "backend/app/core/jwt.py",
+        "line": 28,
+        "token": "settings",
+        "text": "encoded_jwt = jwt.encode(to_encode, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)"
+      },
+      {
+        "file": "backend/app/core/jwt.py",
+        "line": 33,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM])"
+      },
+      {
+        "file": "backend/app/core/logging.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/core/logging.py",
+        "line": 6,
+        "token": "settings",
+        "text": "log_level = logging.DEBUG if settings.DEBUG else logging.INFO"
+      },
+      {
+        "file": "backend/app/integrations/email/service.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/integrations/email/service.py",
+        "line": 21,
+        "token": "settings",
+        "text": "if settings.EMAIL_PROVIDER.lower() == \"resend\" and settings.EMAIL_API_KEY:"
+      },
+      {
+        "file": "backend/app/integrations/email/service.py",
+        "line": 26,
+        "token": "settings",
+        "text": "headers={\"Authorization\": f\"Bearer {settings.EMAIL_API_KEY}\"},"
+      },
+      {
+        "file": "backend/app/integrations/email/service.py",
+        "line": 28,
+        "token": "settings",
+        "text": "\"from\": settings.EMAIL_FROM,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

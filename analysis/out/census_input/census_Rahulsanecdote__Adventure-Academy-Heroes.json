@@ -1,0 +1,146 @@
+{
+  "full_name": "Rahulsanecdote/Adventure-Academy-Heroes",
+  "commit_sha": "112eaa4c002627798a2593feb22cfd3e095347fc",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 25,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 25,
+  "coverage": {
+    "files_total": 17,
+    "files_production": 17,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 17,
+    "py_loc": 1623,
+    "import_table": {
+      "app": 30,
+      "fastapi": 11,
+      "datetime": 11,
+      "uuid": 10,
+      "typing": 10,
+      "pydantic": 6,
+      "pydantic_settings": 1,
+      "pymongo": 1,
+      "os": 1,
+      "pathlib": 1,
+      "uvicorn": 1,
+      "math": 1,
+      "jose": 1,
+      "passlib": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 13,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "MONGO_URL = os.environ.get('MONGO_URL', settings.mongo_url)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 18,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "app.include_router(children.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(quests.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "app.include_router(progress.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "return {\"status\": \"healthy\", \"app\": settings.app_name}"
+      },
+      {
+        "file": "backend/app/utils/auth.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/utils/auth.py",
+        "line": 24,
+        "token": "settings",
+        "text": "expire = datetime.utcnow() + timedelta(minutes=settings.access_token_expire_minutes)"
+      },
+      {
+        "file": "backend/app/utils/auth.py",
+        "line": 26,
+        "token": "settings",
+        "text": "encoded_jwt = jwt.encode(to_encode, settings.secret_key, algorithm=settings.algorithm)"
+      },
+      {
+        "file": "backend/app/utils/auth.py",
+        "line": 31,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 17
+}

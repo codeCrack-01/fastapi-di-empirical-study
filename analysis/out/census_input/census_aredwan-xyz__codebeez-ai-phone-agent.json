@@ -1,0 +1,306 @@
+{
+  "full_name": "aredwan-xyz/codebeez-ai-phone-agent",
+  "commit_sha": "737ee8c465c85730af5669c66224bb9bb58e59bb",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 38,
+    "files_production": 33,
+    "files_test": 5,
+    "pct_production": 0.8684
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 38,
+    "py_loc": 2376,
+    "import_table": {
+      "app": 75,
+      "typing": 17,
+      "structlog": 14,
+      "asyncio": 9,
+      "sqlalchemy": 8,
+      "fastapi": 7,
+      "json": 5,
+      "datetime": 5,
+      "numpy": 4,
+      "pytest": 4,
+      "twilio": 2,
+      "time": 2,
+      "enum": 2,
+      "pydantic": 2,
+      "pathlib": 2,
+      "faiss": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "uvicorn": 1,
+      "contextlib": 1,
+      "prometheus_client": 1,
+      "audioop": 1,
+      "base64": 1,
+      "collections": 1,
+      "redis": 1,
+      "anthropic": 1,
+      "deepgram": 1,
+      "elevenlabs": 1,
+      "google.oauth2": 1,
+      "googleapiclient": 1,
+      "httpx": 1,
+      "openai": 1,
+      "__future__": 1,
+      "importlib": 1,
+      "sys": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "app/config.py",
+        "line": 64,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "log.info(\"startup\", model=settings.claude_model, agent=settings.agent_name)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.debug else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 35,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "app.include_router(calls_router, prefix=\"/calls\", tags=[\"calls\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "app.include_router(ws_router, prefix=\"/ws\", tags=[\"websocket\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "app.include_router(admin_router, prefix=\"/admin\", tags=[\"admin\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"agent\": settings.agent_name}"
+      },
+      {
+        "file": "app/main.py",
+        "line": 59,
+        "token": "settings",
+        "text": "host=settings.host,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "port=settings.port,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "reload=settings.debug,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 62,
+        "token": "settings",
+        "text": "log_level=settings.log_level.lower(),"
+      },
+      {
+        "file": "app/api/calls.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/api/calls.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/api/calls.py",
+        "line": 26,
+        "token": "settings",
+        "text": "url=f\"wss://{settings.base_url.removeprefix('https://').removeprefix('http://')}/ws/call/{call_sid}\","
+      },
+      {
+        "file": "app/api/calls.py",
+        "line": 57,
+        "token": "settings",
+        "text": "twiml_url = f\"{settings.base_url}/calls/outbound\""
+      },
+      {
+        "file": "app/core/orchestrator.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/core/orchestrator.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/core/orchestrator.py",
+        "line": 210,
+        "token": "settings",
+        "text": "f\"This is {settings.agent_name} from {settings.agent_company}. \""
+      },
+      {
+        "file": "app/core/orchestrator.py",
+        "line": 230,
+        "token": "settings",
+        "text": "agent_name=settings.agent_name,"
+      },
+      {
+        "file": "app/core/orchestrator.py",
+        "line": 231,
+        "token": "settings",
+        "text": "company=settings.agent_company,"
+      },
+      {
+        "file": "app/core/vad.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/core/vad.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/core/vad.py",
+        "line": 30,
+        "token": "settings",
+        "text": "self._silence_ms = silence_ms or settings.vad_silence_threshold_ms"
+      },
+      {
+        "file": "app/core/vad.py",
+        "line": 91,
+        "token": "settings",
+        "text": "await asyncio.sleep(settings.vad_silence_threshold_ms / 1000)"
+      },
+      {
+        "file": "app/db/base.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/db/base.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/db/base.py",
+        "line": 9,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "app/db/base.py",
+        "line": 10,
+        "token": "settings",
+        "text": "echo=settings.debug,"
+      },
+      {
+        "file": "app/memory/session.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/memory/session.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/memory/session.py",
+        "line": 25,
+        "token": "settings",
+        "text": "_redis = redis.from_url(settings.redis_url, decode_responses=True)"
+      },
+      {
+        "file": "app/services/llm.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/services/llm.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/services/llm.py",
+        "line": 40,
+        "token": "settings",
+        "text": "self._client = anthropic.AsyncAnthropic(api_key=settings.anthropic_api_key)"
+      },
+      {
+        "file": "app/services/llm.py",
+        "line": 66,
+        "token": "settings",
+        "text": "model=settings.claude_model,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

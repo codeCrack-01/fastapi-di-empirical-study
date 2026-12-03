@@ -1,0 +1,312 @@
+{
+  "full_name": "Muatasim-Aswad/job-tracker",
+  "commit_sha": "0bb5e6df94eba615345039d717fc39bebc5a084e",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 36,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 36,
+  "coverage": {
+    "files_total": 108,
+    "files_production": 75,
+    "files_test": 33,
+    "pct_production": 0.6944
+  },
+  "stars_gh": 6,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 111,
+    "py_loc": 10750,
+    "import_table": {
+      "app": 253,
+      "__future__": 33,
+      "typing": 31,
+      "fastapi": 30,
+      "pathlib": 22,
+      "pytest": 17,
+      "pydantic": 16,
+      "collections": 13,
+      "json": 12,
+      "sqlite3": 10,
+      "os": 9,
+      "unittest": 8,
+      "datetime": 6,
+      "argparse": 5,
+      "logging": 5,
+      "contextlib": 5,
+      "dataclasses": 5,
+      "sys": 4,
+      "turso": 3,
+      "time": 3,
+      "fcntl": 3,
+      "httpx": 3,
+      "threading": 2,
+      "libsql": 2,
+      "uuid": 2,
+      "errno": 2,
+      "types": 2,
+      "urllib": 2,
+      "re": 2,
+      "concurrent": 2,
+      "stat": 1,
+      "uvicorn": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "enum": 1,
+      "hashlib": 1,
+      "tempfile": 1,
+      "dotenv": 1,
+      "itertools": 1,
+      "multiprocessing": 1,
+      "subprocess": 1,
+      "zipfile": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 17,
+        "token": "settings",
+        "text": "settings_paths,"
+      },
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 74,
+        "token": "get_settings",
+        "text": "# Import only after profile overrides are established. get_settings chooses the"
+      },
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 76,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 78,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 79,
+        "token": "settings",
+        "text": "paths = settings_paths(settings)"
+      },
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 80,
+        "token": "settings",
+        "text": "settings.db_path = str(paths.database)"
+      },
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 81,
+        "token": "settings",
+        "text": "settings.scripts_output_dir = paths.scripts_output_dir"
+      },
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 82,
+        "token": "settings",
+        "text": "settings.web_dist_path = paths.web_dist"
+      },
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 83,
+        "token": "settings",
+        "text": "return settings, paths"
+      },
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 90,
+        "token": "settings",
+        "text": "def _configured_mode(settings: Settings) -> str:"
+      },
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 91,
+        "token": "settings",
+        "text": "if not settings.turso_database_url:"
+      },
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 93,
+        "token": "settings",
+        "text": "return \"local-first\" if settings.turso_local_first else \"embedded-replica\""
+      },
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 116,
+        "token": "settings",
+        "text": "def _doctor(settings: Settings, paths: ResolvedPaths) -> int:"
+      },
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 127,
+        "token": "settings",
+        "text": "print(f\"mode: {_configured_mode(settings)}\")"
+      },
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 140,
+        "token": "settings",
+        "text": "database = effective_store(settings, paths)"
+      },
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 163,
+        "token": "settings",
+        "text": "settings, paths = _load_runtime()"
+      },
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 183,
+        "token": "settings",
+        "text": "return _doctor(settings, paths)"
+      },
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 199,
+        "token": "settings",
+        "text": "output = backup_profile(settings, paths, args.output.resolve())"
+      },
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 208,
+        "token": "settings",
+        "text": "settings, paths, args.backup.resolve(), target=target, replace=args.replace"
+      },
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 216,
+        "token": "settings",
+        "text": "adopted = migrate_checkout(settings, paths, args.checkout.resolve())"
+      },
+      {
+        "file": "apps/api/app/cli.py",
+        "line": 227,
+        "token": "settings",
+        "text": "uvicorn.run(\"app.main:app\", host=\"127.0.0.1\", port=settings.port)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from app.core.paths import settings_paths"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 60,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "paths = settings_paths(settings)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 62,
+        "token": "settings",
+        "text": "lock = ServerLock(paths, port=settings.port, version=PRODUCT_VERSION)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 69,
+        "token": "settings",
+        "text": "if settings.turso_local_first and settings.turso_database_url"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 74,
+        "token": "settings",
+        "text": "conn = connect(settings)  # pyturso mode already pulled the latest remote state"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 78,
+        "token": "app.state",
+        "text": "app.state.db = db"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 85,
+        "token": "settings",
+        "text": "db, settings.turso_push_debounce_seconds, settings.turso_pull_interval_seconds"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 90,
+        "token": "app.state",
+        "text": "app.state.push_scheduler = scheduler"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 109,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 110,
+        "token": "settings",
+        "text": "paths = settings_paths(settings)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 115,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 117,
+        "token": "settings",
+        "text": "allow_origins=[settings.web_dev_origin, f\"chrome-extension://{settings.extension_id}\"],"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 126,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.trusted_hosts)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 173,
+        "token": "include_router",
+        "text": "api_router.include_router(_router)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 174,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api\")"
+      },
+      {
+        "file": "apps/api/app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings, loaded from environment / a local .env file."
+      },
+      {
+        "file": "apps/api/app/core/config.py",
+        "line": 22,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

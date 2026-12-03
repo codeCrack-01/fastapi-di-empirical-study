@@ -1,0 +1,299 @@
+{
+  "full_name": "labhacker007/devshield",
+  "commit_sha": "30f189c8aeac0f9669aaeb3be72b4a1abfdc2320",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 19,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 19,
+  "coverage": {
+    "files_total": 32,
+    "files_production": 31,
+    "files_test": 1,
+    "pct_production": 0.9688
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 33,
+    "py_loc": 3600,
+    "import_table": {
+      "app": 44,
+      "typing": 21,
+      "json": 19,
+      "os": 17,
+      "subprocess": 17,
+      "sqlalchemy": 12,
+      "tempfile": 12,
+      "urllib": 11,
+      "fastapi": 10,
+      "datetime": 7,
+      "asyncio": 5,
+      "playwright": 4,
+      "pydantic": 4,
+      "time": 3,
+      "anthropic": 2,
+      "openai": 2,
+      "pydantic_settings": 1,
+      "functools": 1,
+      "contextlib": 1,
+      "sys": 1,
+      "html": 1,
+      "http": 1,
+      "statistics": 1,
+      "shutil": 1,
+      "threading": 1,
+      "uuid": 1,
+      "re": 1,
+      "ssl": 1,
+      "socket": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 48,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 51,
+        "token": "settings",
+        "text": "os.makedirs(settings.workspace_dir, exist_ok=True)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 52,
+        "token": "settings",
+        "text": "os.makedirs(settings.reports_dir, exist_ok=True)"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 7,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "os.makedirs(settings.workspace_dir, exist_ok=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "os.makedirs(settings.reports_dir, exist_ok=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 27,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(projects.router, prefix=\"/api/projects\", tags=[\"Projects\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(scans.router, prefix=\"/api/scans\", tags=[\"Scans\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(findings.router, prefix=\"/api/findings\", tags=[\"Findings\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "app.include_router(reports.router, prefix=\"/api/reports\", tags=[\"Reports\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(dashboard.router, prefix=\"/api/dashboard\", tags=[\"Dashboard\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"service\": \"DevShield\", \"version\": settings.app_version}"
+      },
+      {
+        "file": "backend/app/ai/fix_suggester.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/ai/fix_suggester.py",
+        "line": 48,
+        "token": "settings",
+        "text": "client = anthropic.Anthropic(api_key=settings.anthropic_api_key)"
+      },
+      {
+        "file": "backend/app/ai/fix_suggester.py",
+        "line": 50,
+        "token": "settings",
+        "text": "model=settings.ai_model,"
+      },
+      {
+        "file": "backend/app/ai/fix_suggester.py",
+        "line": 60,
+        "token": "settings",
+        "text": "client = openai.OpenAI(api_key=settings.openai_api_key)"
+      },
+      {
+        "file": "backend/app/ai/fix_suggester.py",
+        "line": 106,
+        "token": "settings",
+        "text": "provider = settings.ai_provider.lower()"
+      },
+      {
+        "file": "backend/app/ai/fix_suggester.py",
+        "line": 109,
+        "token": "settings",
+        "text": "if provider == \"anthropic\" and settings.anthropic_api_key:"
+      },
+      {
+        "file": "backend/app/ai/fix_suggester.py",
+        "line": 111,
+        "token": "settings",
+        "text": "elif provider == \"openai\" and settings.openai_api_key:"
+      },
+      {
+        "file": "backend/app/ai/test_generator.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/ai/test_generator.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/ai/test_generator.py",
+        "line": 55,
+        "token": "settings",
+        "text": "api_key = settings.anthropic_api_key"
+      },
+      {
+        "file": "backend/app/ai/test_generator.py",
+        "line": 68,
+        "token": "settings",
+        "text": "model=settings.ai_model,"
+      },
+      {
+        "file": "backend/app/ai/test_generator.py",
+        "line": 87,
+        "token": "settings",
+        "text": "api_key = settings.openai_api_key"
+      },
+      {
+        "file": "backend/app/ai/test_generator.py",
+        "line": 268,
+        "token": "settings",
+        "text": "if settings.anthropic_api_key:"
+      },
+      {
+        "file": "backend/app/ai/test_generator.py",
+        "line": 270,
+        "token": "settings",
+        "text": "if not code and settings.openai_api_key:"
+      },
+      {
+        "file": "backend/app/routers/reports.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/routers/reports.py",
+        "line": 42,
+        "token": "settings",
+        "text": "file_path = os.path.join(settings.reports_dir, filename)"
+      },
+      {
+        "file": "backend/app/scanners/dast_scanner.py",
+        "line": 123,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/scanners/dast_scanner.py",
+        "line": 126,
+        "token": "settings",
+        "text": "results.extend(run_zap(target_url, settings.zap_url, settings.zap_api_key))"
+      },
+      {
+        "file": "backend/app/scanners/runner.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/scanners/runner.py",
+        "line": 117,
+        "token": "settings",
+        "text": "workspace = os.path.join(settings.workspace_dir, f\"scan_{scan_id}_{uuid.uuid4().hex[:8]}\")"
+      },
+      {
+        "file": "backend/app/scanners/runner.py",
+        "line": 126,
+        "token": "settings",
+        "text": "_clone_repo(project_repo_url, scan.branch, workspace, settings.github_token)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

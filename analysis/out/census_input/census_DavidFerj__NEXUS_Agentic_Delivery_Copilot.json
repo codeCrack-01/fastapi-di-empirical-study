@@ -1,0 +1,305 @@
+{
+  "full_name": "DavidFerj/NEXUS_Agentic_Delivery_Copilot",
+  "commit_sha": "5d616a39e213c6c0ee9d123b92ee73172cdcf3df",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 2,
+    "security_total": 0,
+    "annotated_depends_total": 4,
+    "yield_dep_total": 0
+  },
+  "depends_total": 2,
+  "coverage": {
+    "files_total": 45,
+    "files_production": 32,
+    "files_test": 13,
+    "pct_production": 0.7111
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 45,
+    "py_loc": 2451,
+    "import_table": {
+      "nexus_api": 40,
+      "fastapi": 12,
+      "sqlalchemy": 11,
+      "pathlib": 8,
+      "pytest": 6,
+      "collections": 5,
+      "typing": 5,
+      "uuid": 5,
+      "logging": 4,
+      "alembic": 4,
+      "pydantic": 4,
+      "conftest": 4,
+      "json": 4,
+      "__future__": 4,
+      "dataclasses": 3,
+      "enum": 3,
+      "re": 3,
+      "starlette": 3,
+      "jsonschema": 3,
+      "yaml": 3,
+      "datetime": 2,
+      "openapi_spec_validator": 2,
+      "psycopg": 2,
+      "subprocess": 2,
+      "scripts": 2,
+      "uvicorn": 1,
+      "contextlib": 1,
+      "traceback": 1,
+      "pydantic_settings": 1,
+      "pythonjsonlogger": 1,
+      "contextvars": 1,
+      "unittest": 1,
+      "os": 1,
+      "tomllib": 1,
+      "argparse": 1
+    },
+    "hits": [
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/app.py",
+        "line": 16,
+        "token": "RequestContext",
+        "text": "from nexus_api.middleware.request_context import RequestContextMiddleware"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/app.py",
+        "line": 20,
+        "token": "settings",
+        "text": "settings: Settings | None = None,"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/app.py",
+        "line": 24,
+        "token": "settings",
+        "text": "resolved_settings = settings or Settings()"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/app.py",
+        "line": 25,
+        "token": "settings",
+        "text": "configure_logging(resolved_settings.log_level)"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/app.py",
+        "line": 29,
+        "token": "settings",
+        "text": "resolved_settings.database_url,"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/app.py",
+        "line": 30,
+        "token": "settings",
+        "text": "pool_size=resolved_settings.database_pool_size,"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/app.py",
+        "line": 31,
+        "token": "settings",
+        "text": "max_overflow=resolved_settings.database_max_overflow,"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/app.py",
+        "line": 32,
+        "token": "settings",
+        "text": "pool_timeout_seconds=resolved_settings.database_pool_timeout_seconds,"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/app.py",
+        "line": 33,
+        "token": "settings",
+        "text": "statement_timeout_ms=resolved_settings.database_statement_timeout_ms,"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/app.py",
+        "line": 43,
+        "token": "settings",
+        "text": "title=resolved_settings.product_name,"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/app.py",
+        "line": 46,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if resolved_settings.api_docs_enabled else None,"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/app.py",
+        "line": 47,
+        "token": "settings",
+        "text": "redoc_url=\"/redoc\" if resolved_settings.api_docs_enabled else None,"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/app.py",
+        "line": 48,
+        "token": "settings",
+        "text": "openapi_url=\"/openapi.json\" if resolved_settings.api_docs_enabled else None,"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/app.py",
+        "line": 51,
+        "token": "app.state",
+        "text": "app.state.settings = resolved_settings"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/app.py",
+        "line": 52,
+        "token": "app.state",
+        "text": "app.state.database = resolved_database"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/app.py",
+        "line": 54,
+        "token": "RequestContext",
+        "text": "app.add_middleware(RequestContextMiddleware)"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/app.py",
+        "line": 55,
+        "token": "settings",
+        "text": "origins = resolved_settings.cors_origin_list"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/app.py",
+        "line": 57,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/app.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/app.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(platform_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/dependencies.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "def get_settings(request: Request) -> Settings:"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/dependencies.py",
+        "line": 10,
+        "token": "settings",
+        "text": "\"\"\"Return immutable application settings.\"\"\""
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/dependencies.py",
+        "line": 11,
+        "token": "app.state",
+        "text": "settings: Settings = request.app.state.settings"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/dependencies.py",
+        "line": 12,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/dependencies.py",
+        "line": 17,
+        "token": "app.state",
+        "text": "database: DatabaseGateway = request.app.state.database"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/errors.py",
+        "line": 40,
+        "token": "request.state",
+        "text": "return getattr(request.state, \"request_id\", get_request_id())"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/routes/platform.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from nexus_api.api.dependencies import get_settings"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/routes/platform.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/routes/platform.py",
+        "line": 20,
+        "token": "settings",
+        "text": "product=settings.product_name,"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/routes/platform.py",
+        "line": 21,
+        "token": "settings",
+        "text": "short_name=settings.product_short_name,"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/api/routes/platform.py",
+        "line": 22,
+        "token": "settings",
+        "text": "version=settings.build_version,"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/core/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/core/config.py",
+        "line": 26,
+        "token": "settings",
+        "text": "\"\"\"Validated settings loaded from the process environment.\"\"\""
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/infrastructure/database.py",
+        "line": 42,
+        "token": "settings",
+        "text": "\"server_settings\": {"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/middleware/request_context.py",
+        "line": 27,
+        "token": "RequestContext",
+        "text": "class RequestContextMiddleware(BaseHTTPMiddleware):"
+      },
+      {
+        "file": "gcp/services/control-plane/src/nexus_api/middleware/request_context.py",
+        "line": 32,
+        "token": "request.state",
+        "text": "request.state.request_id = request_id"
+      },
+      {
+        "file": "gcp/services/control-plane/tests/conftest.py",
+        "line": 25,
+        "token": "settings",
+        "text": "def make_settings(**overrides: object) -> Settings:"
+      },
+      {
+        "file": "gcp/services/control-plane/tests/conftest.py",
+        "line": 44,
+        "token": "settings",
+        "text": "app = create_app(settings=make_settings(), database=fake_database)"
+      },
+      {
+        "file": "gcp/services/control-plane/tests/test_app.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from conftest import FakeDatabase, make_settings"
+      },
+      {
+        "file": "gcp/services/control-plane/tests/test_app.py",
+        "line": 27,
+        "token": "settings",
+        "text": "settings=make_settings("
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

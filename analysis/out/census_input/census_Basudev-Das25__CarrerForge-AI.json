@@ -1,0 +1,322 @@
+{
+  "full_name": "Basudev-Das25/CarrerForge-AI",
+  "commit_sha": "54a67f85f63cedec404307cccd2c96ee55272640",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 101,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 101,
+  "coverage": {
+    "files_total": 117,
+    "files_production": 95,
+    "files_test": 22,
+    "pct_production": 0.812
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 117,
+    "py_loc": 16938,
+    "import_table": {
+      "app": 199,
+      "__future__": 64,
+      "typing": 44,
+      "sqlalchemy": 29,
+      "structlog": 27,
+      "pytest": 19,
+      "pathlib": 18,
+      "fastapi": 18,
+      "json": 17,
+      "pydantic": 15,
+      "dataclasses": 14,
+      "time": 11,
+      "datetime": 9,
+      "os": 6,
+      "uuid": 6,
+      "sys": 5,
+      "shutil": 5,
+      "collections": 4,
+      "openai": 4,
+      "re": 4,
+      "subprocess": 4,
+      "logging": 3,
+      "asyncio": 3,
+      "httpx": 3,
+      "unittest": 3,
+      "uvicorn": 2,
+      "tempfile": 2,
+      "hashlib": 2,
+      "io": 2,
+      "abc": 2,
+      "yaml": 2,
+      "zipfile": 2,
+      "platform": 2,
+      "typst": 2,
+      "alembic": 2,
+      "argparse": 1,
+      "contextlib": 1,
+      "starlette": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "numpy": 1,
+      "lancedb": 1,
+      "fitz": 1,
+      "pytesseract": 1,
+      "PIL": 1,
+      "sentence_transformers": 1,
+      "anthropic": 1,
+      "enum": 1,
+      "psutil": 1,
+      "the": 1,
+      "keybert": 1,
+      "PyInstaller": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config.settings import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.config.persistence import apply_config_to_settings, register_providers_from_config"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "data_dir = Path(settings.data_dir)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "(Path(settings.lancedb_path)).mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "apply_config_to_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "logger.info(\"careerforge.startup\", data_dir=str(data_dir), provider=settings.ai_provider)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 83,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 91,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 94,
+        "token": "include_router",
+        "text": "app.include_router(admin.router, prefix=\"/api/v1\", tags=[\"admin\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 95,
+        "token": "include_router",
+        "text": "app.include_router(ai.router, prefix=\"/api/v1/ai\", tags=[\"ai\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 96,
+        "token": "include_router",
+        "text": "app.include_router(documents.router, prefix=\"/api/v1/documents\", tags=[\"documents\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 97,
+        "token": "include_router",
+        "text": "app.include_router(resumes.router, prefix=\"/api/v1/resumes\", tags=[\"resumes\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 98,
+        "token": "include_router",
+        "text": "app.include_router(ats.router, prefix=\"/api/v1/ats\", tags=[\"ats\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 99,
+        "token": "include_router",
+        "text": "app.include_router(profile.router, prefix=\"/api/v1\", tags=[\"profile\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 100,
+        "token": "include_router",
+        "text": "app.include_router(knowledge.router, prefix=\"/api/v1/knowledge\", tags=[\"knowledge\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 101,
+        "token": "include_router",
+        "text": "app.include_router(ai_orchestrator.router, prefix=\"/api/v1/ai-orchestrator\", tags=[\"ai-orchestrator\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 102,
+        "token": "include_router",
+        "text": "app.include_router(jobs.router, prefix=\"/api/v1/jobs\", tags=[\"jobs\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 103,
+        "token": "include_router",
+        "text": "app.include_router(agents_api.router, prefix=\"/api/v1/agents\", tags=[\"agents\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 104,
+        "token": "include_router",
+        "text": "app.include_router(resume_generator.router, prefix=\"/api/v1/resume\", tags=[\"resume\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 105,
+        "token": "include_router",
+        "text": "app.include_router(ats_intelligence.router, prefix=\"/api/v1/ats-intelligence\", tags=[\"ats-intelligence\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 106,
+        "token": "include_router",
+        "text": "app.include_router(updates.router, prefix=\"/api/v1/updates\", tags=[\"updates\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 107,
+        "token": "include_router",
+        "text": "app.include_router(backup.router, prefix=\"/api/v1/backup\", tags=[\"backup\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 108,
+        "token": "include_router",
+        "text": "app.include_router(diagnostics.router, prefix=\"/api/v1/diagnostics\", tags=[\"diagnostics\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 109,
+        "token": "include_router",
+        "text": "app.include_router(keywords.router, prefix=\"/api/v1/keywords\", tags=[\"keywords\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 122,
+        "token": "settings",
+        "text": "host=settings.api_host,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 123,
+        "token": "settings",
+        "text": "port=settings.api_port,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 124,
+        "token": "settings",
+        "text": "reload=settings.debug,"
+      },
+      {
+        "file": "backend/app/config/__init__.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from app.config.settings import settings"
+      },
+      {
+        "file": "backend/app/config/__init__.py",
+        "line": 3,
+        "token": "settings",
+        "text": "__all__ = [\"settings\"]"
+      },
+      {
+        "file": "backend/app/config/persistence.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Config persistence — reads/writes AI provider settings to disk."
+      },
+      {
+        "file": "backend/app/config/persistence.py",
+        "line": 4,
+        "token": "settings",
+        "text": "Stored as JSON in the project config/ directory, loaded into settings"
+      },
+      {
+        "file": "backend/app/config/persistence.py",
+        "line": 54,
+        "token": "settings",
+        "text": "def apply_config_to_settings() -> None:"
+      },
+      {
+        "file": "backend/app/config/persistence.py",
+        "line": 55,
+        "token": "settings",
+        "text": "\"\"\"Apply persisted config to the global settings singleton."
+      },
+      {
+        "file": "backend/app/config/persistence.py",
+        "line": 57,
+        "token": "settings",
+        "text": "Called at startup so settings.ai_provider, settings.openrouter_api_key, etc."
+      },
+      {
+        "file": "backend/app/config/persistence.py",
+        "line": 60,
+        "token": "settings",
+        "text": "from app.config.settings import settings"
+      },
+      {
+        "file": "backend/app/config/persistence.py",
+        "line": 67,
+        "token": "settings",
+        "text": "current = settings.model_dump()"
+      },
+      {
+        "file": "backend/app/config/persistence.py",
+        "line": 80,
+        "token": "settings",
+        "text": "new_settings = settings.model_construct(**current)"
+      },
+      {
+        "file": "backend/app/config/persistence.py",
+        "line": 82,
+        "token": "settings",
+        "text": "for field_name in new_settings.model_fields:"
+      },
+      {
+        "file": "backend/app/config/persistence.py",
+        "line": 83,
+        "token": "settings",
+        "text": "val = getattr(new_settings, field_name)"
+      },
+      {
+        "file": "backend/app/config/persistence.py",
+        "line": 84,
+        "token": "settings",
+        "text": "object.__setattr__(settings, field_name, val)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

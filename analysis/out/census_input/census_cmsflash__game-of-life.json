@@ -1,0 +1,320 @@
+{
+  "full_name": "cmsflash/game-of-life",
+  "commit_sha": "eb911e1ac689ef47b1f5c2a072a9f93bc4561e0c",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 2,
+    "security_total": 0,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 0
+  },
+  "depends_total": 2,
+  "coverage": {
+    "files_total": 50,
+    "files_production": 24,
+    "files_test": 26,
+    "pct_production": 0.48
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 50,
+    "py_loc": 20516,
+    "import_table": {
+      "life_api": 74,
+      "__future__": 46,
+      "typing": 32,
+      "boto3": 21,
+      "dataclasses": 16,
+      "datetime": 16,
+      "botocore": 15,
+      "fastapi": 15,
+      "pytest": 15,
+      "json": 13,
+      "hashlib": 12,
+      "collections": 8,
+      "cryptography": 8,
+      "urllib": 7,
+      "base64": 6,
+      "uuid": 6,
+      "conftest": 6,
+      "argparse": 5,
+      "secrets": 5,
+      "logging": 5,
+      "PIL": 4,
+      "os": 4,
+      "re": 4,
+      "copy": 4,
+      "io": 3,
+      "pathlib": 3,
+      "threading": 3,
+      "time": 3,
+      "jwt": 3,
+      "shutil": 3,
+      "pydantic": 3,
+      "httpx": 3,
+      "starlette": 2,
+      "binascii": 2,
+      "unicodedata": 2,
+      "ipaddress": 2,
+      "py_vapid": 2,
+      "string": 1,
+      "xml": 1,
+      "uvicorn": 1,
+      "contextlib": 1,
+      "hmac": 1,
+      "warnings": 1,
+      "subprocess": 1,
+      "mangum": 1,
+      "enum": 1,
+      "pywebpush": 1,
+      "math": 1,
+      "functools": 1,
+      "importlib": 1
+    },
+    "hits": [
+      {
+        "file": "backend/src/life_api/auth.py",
+        "line": 22,
+        "token": "settings",
+        "text": "from .settings import Settings"
+      },
+      {
+        "file": "backend/src/life_api/auth.py",
+        "line": 250,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/src/life_api/auth.py",
+        "line": 251,
+        "token": "settings",
+        "text": "assert settings.cognito_client_id"
+      },
+      {
+        "file": "backend/src/life_api/auth.py",
+        "line": 252,
+        "token": "settings",
+        "text": "self._client_id = settings.cognito_client_id"
+      },
+      {
+        "file": "backend/src/life_api/auth.py",
+        "line": 253,
+        "token": "settings",
+        "text": "self._client_secret = settings.cognito_client_secret"
+      },
+      {
+        "file": "backend/src/life_api/auth.py",
+        "line": 254,
+        "token": "settings",
+        "text": "self._client = boto3.client(\"cognito-idp\", region_name=settings.aws_region)"
+      },
+      {
+        "file": "backend/src/life_api/auth.py",
+        "line": 465,
+        "token": "settings",
+        "text": "def build_identity_provider(settings: Settings) -> IdentityProvider:"
+      },
+      {
+        "file": "backend/src/life_api/auth.py",
+        "line": 466,
+        "token": "settings",
+        "text": "if settings.is_production:"
+      },
+      {
+        "file": "backend/src/life_api/auth.py",
+        "line": 467,
+        "token": "settings",
+        "text": "return CognitoIdentityProvider(settings)"
+      },
+      {
+        "file": "backend/src/life_api/auth.py",
+        "line": 468,
+        "token": "settings",
+        "text": "return LocalIdentityProvider(settings.local_token_secret)"
+      },
+      {
+        "file": "backend/src/life_api/avatars.py",
+        "line": 21,
+        "token": "settings",
+        "text": "from .settings import Settings"
+      },
+      {
+        "file": "backend/src/life_api/avatars.py",
+        "line": 84,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/src/life_api/avatars.py",
+        "line": 85,
+        "token": "settings",
+        "text": "if not settings.avatar_bucket_name:"
+      },
+      {
+        "file": "backend/src/life_api/avatars.py",
+        "line": 87,
+        "token": "settings",
+        "text": "if not settings.avatar_cleanup_queue_url:"
+      },
+      {
+        "file": "backend/src/life_api/avatars.py",
+        "line": 89,
+        "token": "settings",
+        "text": "self._bucket = settings.avatar_bucket_name"
+      },
+      {
+        "file": "backend/src/life_api/avatars.py",
+        "line": 90,
+        "token": "settings",
+        "text": "self._cleanup_queue_url = settings.avatar_cleanup_queue_url"
+      },
+      {
+        "file": "backend/src/life_api/avatars.py",
+        "line": 91,
+        "token": "settings",
+        "text": "self._client = boto3.client(\"s3\", region_name=settings.aws_region)"
+      },
+      {
+        "file": "backend/src/life_api/avatars.py",
+        "line": 92,
+        "token": "settings",
+        "text": "self._sqs = boto3.client(\"sqs\", region_name=settings.aws_region)"
+      },
+      {
+        "file": "backend/src/life_api/avatars.py",
+        "line": 369,
+        "token": "settings",
+        "text": "def build_avatar_service(settings: Settings, repository: Repository) -> AvatarService:"
+      },
+      {
+        "file": "backend/src/life_api/avatars.py",
+        "line": 371,
+        "token": "settings",
+        "text": "if settings.avatar_bucket_name:"
+      },
+      {
+        "file": "backend/src/life_api/avatars.py",
+        "line": 372,
+        "token": "settings",
+        "text": "store = S3AvatarObjectStore(settings)"
+      },
+      {
+        "file": "backend/src/life_api/avatars.py",
+        "line": 378,
+        "token": "settings",
+        "text": "public_api_base_url=settings.public_api_base_url or \"http://testserver\","
+      },
+      {
+        "file": "backend/src/life_api/engine.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from .settings import Settings"
+      },
+      {
+        "file": "backend/src/life_api/engine.py",
+        "line": 31,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, *, repository_root: Path | None = None) -> None:"
+      },
+      {
+        "file": "backend/src/life_api/engine.py",
+        "line": 33,
+        "token": "settings",
+        "text": "if settings.engine_executable:"
+      },
+      {
+        "file": "backend/src/life_api/engine.py",
+        "line": 34,
+        "token": "settings",
+        "text": "self._command = [settings.engine_executable, \"--once\"]"
+      },
+      {
+        "file": "backend/src/life_api/engine.py",
+        "line": 131,
+        "token": "settings",
+        "text": "def build_engine(settings: Settings) -> Engine:"
+      },
+      {
+        "file": "backend/src/life_api/engine.py",
+        "line": 132,
+        "token": "settings",
+        "text": "return DartEngine(settings)"
+      },
+      {
+        "file": "backend/src/life_api/errors.py",
+        "line": 55,
+        "token": "request.state",
+        "text": "request_id=getattr(request.state, \"request_id\", None),"
+      },
+      {
+        "file": "backend/src/life_api/errors.py",
+        "line": 68,
+        "token": "request.state",
+        "text": "request_id=getattr(request.state, \"request_id\", None),"
+      },
+      {
+        "file": "backend/src/life_api/errors.py",
+        "line": 88,
+        "token": "request.state",
+        "text": "request_id=getattr(request.state, \"request_id\", None),"
+      },
+      {
+        "file": "backend/src/life_api/main.py",
+        "line": 77,
+        "token": "get_settings",
+        "text": "from .settings import Settings, get_settings"
+      },
+      {
+        "file": "backend/src/life_api/main.py",
+        "line": 87,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "backend/src/life_api/main.py",
+        "line": 92,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "backend/src/life_api/main.py",
+        "line": 96,
+        "token": "settings",
+        "text": "self.avatars = build_avatar_service(settings, repository)"
+      },
+      {
+        "file": "backend/src/life_api/main.py",
+        "line": 97,
+        "token": "settings",
+        "text": "self.oauth = GoogleOAuthService(settings, identity, repository)"
+      },
+      {
+        "file": "backend/src/life_api/main.py",
+        "line": 100,
+        "token": "settings",
+        "text": "self.notifications = PushSubscriptionService(repository, settings)"
+      },
+      {
+        "file": "backend/src/life_api/main.py",
+        "line": 104,
+        "token": "app.state",
+        "text": "return cast(AppServices, request.app.state.services)"
+      },
+      {
+        "file": "backend/src/life_api/main.py",
+        "line": 165,
+        "token": "settings",
+        "text": "settings: Settings | None = None,"
+      },
+      {
+        "file": "backend/src/life_api/main.py",
+        "line": 170,
+        "token": "get_settings",
+        "text": "resolved_settings = settings or get_settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

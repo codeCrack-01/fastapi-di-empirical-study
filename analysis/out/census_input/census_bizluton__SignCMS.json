@@ -1,0 +1,146 @@
+{
+  "full_name": "bizluton/SignCMS",
+  "commit_sha": "35deab94484fa0efb7590bfd5ba1d2e90bf579cc",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 10,
+    "files_production": 10,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 10,
+    "py_loc": 643,
+    "import_table": {
+      "app": 14,
+      "sqlalchemy": 8,
+      "fastapi": 6,
+      "typing": 3,
+      "datetime": 3,
+      "pathlib": 2,
+      "pydantic": 2,
+      "aiofiles": 2,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "contextlib": 1,
+      "uuid": 1,
+      "hashlib": 1,
+      "re": 1
+    },
+    "hits": [
+      {
+        "file": "signcms-media-api/app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "signcms-media-api/app/config.py",
+        "line": 9,
+        "token": "settings",
+        "text": "Application settings loaded from environment variables / .env file."
+      },
+      {
+        "file": "signcms-media-api/app/config.py",
+        "line": 39,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "signcms-media-api/app/database.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "signcms-media-api/app/database.py",
+        "line": 18,
+        "token": "settings",
+        "text": "if settings.database_url.startswith(\"sqlite\")"
+      },
+      {
+        "file": "signcms-media-api/app/database.py",
+        "line": 23,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "signcms-media-api/app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "signcms-media-api/app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "settings.storage_path.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "signcms-media-api/app/main.py",
+        "line": 64,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "signcms-media-api/app/main.py",
+        "line": 72,
+        "token": "include_router",
+        "text": "app.include_router(assets.router)"
+      },
+      {
+        "file": "signcms-media-api/app/main.py",
+        "line": 73,
+        "token": "include_router",
+        "text": "app.include_router(manifest.router)"
+      },
+      {
+        "file": "signcms-media-api/app/storage.py",
+        "line": 22,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "signcms-media-api/app/storage.py",
+        "line": 27,
+        "token": "settings",
+        "text": "return settings.storage_path / sha256[:2] / sha256"
+      },
+      {
+        "file": "signcms-media-api/app/storage.py",
+        "line": 43,
+        "token": "settings",
+        "text": "return f\"{settings.base_url}/assets/file/{sha256}\""
+      },
+      {
+        "file": "signcms-media-api/app/routers/assets.py",
+        "line": 27,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "signcms-media-api/app/routers/assets.py",
+        "line": 79,
+        "token": "settings",
+        "text": "if len(content) > settings.max_upload_bytes:"
+      },
+      {
+        "file": "signcms-media-api/app/routers/assets.py",
+        "line": 84,
+        "token": "settings",
+        "text": "f\"{settings.max_upload_bytes:,}-byte limit\""
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 17
+}

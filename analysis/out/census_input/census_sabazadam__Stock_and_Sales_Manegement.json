@@ -1,0 +1,300 @@
+{
+  "full_name": "sabazadam/Stock_and_Sales_Manegement",
+  "commit_sha": "a064d42f83c6a03b228cd27bfd2986961c52c3c1",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 88,
+    "security_total": 0,
+    "annotated_depends_total": 168,
+    "yield_dep_total": 1
+  },
+  "depends_total": 88,
+  "coverage": {
+    "files_total": 70,
+    "files_production": 43,
+    "files_test": 27,
+    "pct_production": 0.6143
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 70,
+    "py_loc": 11952,
+    "import_table": {
+      "app": 153,
+      "sqlite3": 24,
+      "decimal": 24,
+      "fastapi": 22,
+      "pytest": 18,
+      "typing": 15,
+      "pathlib": 10,
+      "pydantic": 10,
+      "datetime": 9,
+      "httpx": 8,
+      "json": 6,
+      "dataclasses": 6,
+      "tests": 5,
+      "argon2": 3,
+      "re": 3,
+      "collections": 3,
+      "os": 2,
+      "uvicorn": 2,
+      "threading": 2,
+      "csv": 2,
+      "io": 2,
+      "__future__": 2,
+      "tempfile": 1,
+      "dotenv": 1,
+      "secrets": 1,
+      "contextlib": 1,
+      "time": 1,
+      "unicodedata": 1,
+      "urllib": 1,
+      "concurrent": 1
+    },
+    "hits": [
+      {
+        "file": "run.py",
+        "line": 11,
+        "token": "settings",
+        "text": "def build_settings() -> Settings:"
+      },
+      {
+        "file": "run.py",
+        "line": 25,
+        "token": "settings",
+        "text": "app = create_app(build_settings())"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 16,
+        "token": "settings",
+        "text": "\"SELECT 1 FROM settings WHERE key = 'pin_hash'\""
+      },
+      {
+        "file": "app/auth.py",
+        "line": 28,
+        "token": "settings",
+        "text": "\"INSERT INTO settings(key, value) VALUES ('pin_hash', ?) \""
+      },
+      {
+        "file": "app/auth.py",
+        "line": 36,
+        "token": "settings",
+        "text": "\"SELECT value FROM settings WHERE key = 'pin_hash'\""
+      },
+      {
+        "file": "app/auth.py",
+        "line": 55,
+        "token": "settings",
+        "text": "\"UPDATE settings SET value=? WHERE key='pin_hash'\","
+      },
+      {
+        "file": "app/deps.py",
+        "line": 14,
+        "token": "app.state",
+        "text": "conn = connect(request.app.state.db_path)"
+      },
+      {
+        "file": "app/deps.py",
+        "line": 22,
+        "token": "app.state",
+        "text": "return request.app.state.session_store"
+      },
+      {
+        "file": "app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from app.routes.settings import router as settings_router"
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "configured_settings = settings or Settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "conn = connect(configured_settings.db_path)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "api_key=configured_settings.brave_api_key,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "timeout=httpx.Timeout(configured_settings.brave_timeout_seconds),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "if configured_settings.proteinavm_enabled:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "base_url=configured_settings.proteinavm_base_url,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "timeout=httpx.Timeout(configured_settings.brave_timeout_seconds),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 63,
+        "token": "app.state",
+        "text": "app.state.brave_lookup = brave"
+      },
+      {
+        "file": "app/main.py",
+        "line": 64,
+        "token": "app.state",
+        "text": "app.state.product_lookup = CatalogLookup("
+      },
+      {
+        "file": "app/main.py",
+        "line": 71,
+        "token": "app.state",
+        "text": "app.state.settings = configured_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 72,
+        "token": "app.state",
+        "text": "app.state.db_path = configured_settings.db_path"
+      },
+      {
+        "file": "app/main.py",
+        "line": 73,
+        "token": "app.state",
+        "text": "app.state.session_store = SessionStore()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 84,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 85,
+        "token": "include_router",
+        "text": "app.include_router(products_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 86,
+        "token": "include_router",
+        "text": "app.include_router(sales_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 87,
+        "token": "include_router",
+        "text": "app.include_router(customers_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 88,
+        "token": "include_router",
+        "text": "app.include_router(dashboard_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 89,
+        "token": "include_router",
+        "text": "app.include_router(stock_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 90,
+        "token": "include_router",
+        "text": "app.include_router(reports_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 91,
+        "token": "include_router",
+        "text": "app.include_router(settings_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 97,
+        "token": "settings",
+        "text": "_mount_frontend(app, configured_settings.frontend_dist)"
+      },
+      {
+        "file": "app/repos/sales.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.repos import settings as settings_repo"
+      },
+      {
+        "file": "app/repos/sales.py",
+        "line": 132,
+        "token": "settings",
+        "text": "channel = settings_repo.get_channel(conn, channel_id)"
+      },
+      {
+        "file": "app/repos/sales.py",
+        "line": 145,
+        "token": "settings",
+        "text": "desi_text = settings_repo.decimal_text(extras.desi)"
+      },
+      {
+        "file": "app/repos/sales.py",
+        "line": 146,
+        "token": "settings",
+        "text": "cargo = settings_repo.cargo_price(conn, channel_id, extras.desi)"
+      },
+      {
+        "file": "app/repos/sales.py",
+        "line": 151,
+        "token": "settings",
+        "text": "box = settings_repo.get_box_type(conn, extras.box_type_id)"
+      },
+      {
+        "file": "app/routes/products.py",
+        "line": 63,
+        "token": "app.state",
+        "text": "lookup = getattr(request.app.state, \"product_lookup\", None)"
+      },
+      {
+        "file": "app/routes/products.py",
+        "line": 65,
+        "token": "app.state",
+        "text": "lookup = getattr(request.app.state, \"brave_lookup\", None)"
+      },
+      {
+        "file": "app/routes/sales.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.repos import settings as settings_repo"
+      },
+      {
+        "file": "app/routes/sales.py",
+        "line": 97,
+        "token": "settings",
+        "text": "for channel in settings_repo.list_channels(conn)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

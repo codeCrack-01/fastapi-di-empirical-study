@@ -1,0 +1,289 @@
+{
+  "full_name": "omnigam115/NOVA_AI_SSISTANT",
+  "commit_sha": "7e12861f43346848c5d336fa1195e09fbd0666d7",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 31,
+    "files_production": 29,
+    "files_test": 2,
+    "pct_production": 0.9355
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 31,
+    "py_loc": 999,
+    "import_table": {
+      "app": 29,
+      "sqlalchemy": 13,
+      "fastapi": 8,
+      "typing": 5,
+      "datetime": 4,
+      "uuid": 3,
+      "logging": 2,
+      "alembic": 2,
+      "contextlib": 1,
+      "functools": 1,
+      "pathlib": 1,
+      "pydantic_settings": 1,
+      "pydantic": 1,
+      "bcrypt": 1,
+      "jose": 1,
+      "sys": 1,
+      "time": 1,
+      "unittest": 1,
+      "main": 1
+    },
+    "hits": [
+      {
+        "file": "backend/main.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "from app.config.settings import get_settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 30,
+        "token": "settings",
+        "text": "logger.info(\"Starting %s in '%s' environment\", settings.APP_NAME, settings.APP_ENV)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "logger.info(\"Shutting down %s\", settings.APP_NAME)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "title=settings.APP_NAME,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "debug=settings.DEBUG,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 41,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 43,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins_list,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.API_V1_PREFIX)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "if settings.API_V1_PREFIX != \"/api\":"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "from app.config.settings import get_settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 28,
+        "token": "settings",
+        "text": "# Inject the real (sync) database URL from application settings instead"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 30,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.DATABASE_URL_SYNC)"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.config.settings import get_settings"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 25,
+        "token": "settings",
+        "text": "tokenUrl=f\"{settings.API_V1_PREFIX}/auth/login\""
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 16,
+        "token": "include_router",
+        "text": "api_router.include_router(health.router)"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router, prefix=\"/auth\", tags=[\"Authentication\"])"
+      },
+      {
+        "file": "backend/app/api/routes/health.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "from app.config.settings import get_settings"
+      },
+      {
+        "file": "backend/app/api/routes/health.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/routes/health.py",
+        "line": 39,
+        "token": "settings",
+        "text": "if settings.DATABASE_URL.startswith(\"sqlite\"):"
+      },
+      {
+        "file": "backend/app/api/routes/health.py",
+        "line": 48,
+        "token": "settings",
+        "text": "\"service\": settings.APP_NAME,"
+      },
+      {
+        "file": "backend/app/api/routes/health.py",
+        "line": 49,
+        "token": "settings",
+        "text": "\"environment\": settings.APP_ENV,"
+      },
+      {
+        "file": "backend/app/config/settings.py",
+        "line": 5,
+        "token": "settings",
+        "text": "local `.env` file during development) via `pydantic-settings`. No secret"
+      },
+      {
+        "file": "backend/app/config/settings.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.config.settings import get_settings"
+      },
+      {
+        "file": "backend/app/config/settings.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/config/settings.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config/settings.py",
+        "line": 81,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/config/settings.py",
+        "line": 86,
+        "token": "settings",
+        "text": "process, and the same immutable settings object is shared across"
+      },
+      {
+        "file": "backend/app/database/session.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.config.settings import get_settings"
+      },
+      {
+        "file": "backend/app/database/session.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/database/session.py",
+        "line": 20,
+        "token": "settings",
+        "text": "settings.DATABASE_URL,"
+      },
+      {
+        "file": "backend/app/database/session.py",
+        "line": 21,
+        "token": "settings",
+        "text": "echo=settings.DEBUG,"
+      },
+      {
+        "file": "backend/app/services/security.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "from app.config.settings import get_settings"
+      },
+      {
+        "file": "backend/app/services/security.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/services/security.py",
+        "line": 67,
+        "token": "settings",
+        "text": "expires_delta or timedelta(minutes=settings.JWT_ACCESS_TOKEN_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "backend/app/services/security.py",
+        "line": 70,
+        "token": "settings",
+        "text": "return jwt.encode(to_encode, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM)"
+      },
+      {
+        "file": "backend/app/services/security.py",
+        "line": 84,
+        "token": "settings",
+        "text": "return jwt.decode(token, settings.JWT_SECRET_KEY, algorithms=[settings.JWT_ALGORITHM])"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

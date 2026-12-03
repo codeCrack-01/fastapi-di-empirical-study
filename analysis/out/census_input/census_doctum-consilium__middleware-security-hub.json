@@ -1,0 +1,172 @@
+{
+  "full_name": "doctum-consilium/middleware-security-hub",
+  "commit_sha": "8c38862bfaa2fb8f859e8f34003da957791d21ec",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 8,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 8,
+  "coverage": {
+    "files_total": 19,
+    "files_production": 19,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 19,
+    "py_loc": 233,
+    "import_table": {
+      "fastapi": 13,
+      "sqlalchemy": 10,
+      "httpx": 3,
+      "prometheus_client": 2,
+      "datetime": 2,
+      "jose": 2,
+      "pydantic_settings": 1,
+      "time": 1,
+      "uuid": 1,
+      "starlette": 1
+    },
+    "hits": [
+      {
+        "file": "gateway/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "gateway/app/config.py",
+        "line": 16,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "gateway/app/db.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "gateway/app/db.py",
+        "line": 5,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, future=True)"
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 8,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CorrelationAndMetricsMiddleware)"
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "app.include_router(proxy_orders.router)"
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "app.include_router(proxy_assets.router)"
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 12,
+        "token": "include_router",
+        "text": "app.include_router(proxy_policy.router)"
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 13,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "gateway/app/middleware.py",
+        "line": 13,
+        "token": "request.state",
+        "text": "request.state.correlation_id = correlation_id"
+      },
+      {
+        "file": "gateway/app/security.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "gateway/app/security.py",
+        "line": 7,
+        "token": "settings",
+        "text": "return jwt.decode(token, settings.jwt_secret, algorithms=[settings.jwt_algorithm])"
+      },
+      {
+        "file": "gateway/app/routers/proxy_assets.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "gateway/app/routers/proxy_assets.py",
+        "line": 15,
+        "token": "settings",
+        "text": "response = await client.get(f\"{settings.assets_service_url}/assets\")"
+      },
+      {
+        "file": "gateway/app/routers/proxy_assets.py",
+        "line": 16,
+        "token": "request.state",
+        "text": "write_audit_event(db, request.state.correlation_id, user.get(\"sub\", \"unknown\"), user.get(\"role\", \"unknown\"), \"READ\", \"/api/v1/assets\", \"SUCCESS\", \"Assets fetche"
+      },
+      {
+        "file": "gateway/app/routers/proxy_orders.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "gateway/app/routers/proxy_orders.py",
+        "line": 15,
+        "token": "settings",
+        "text": "response = await client.get(f\"{settings.orders_service_url}/orders\")"
+      },
+      {
+        "file": "gateway/app/routers/proxy_orders.py",
+        "line": 16,
+        "token": "request.state",
+        "text": "write_audit_event(db, request.state.correlation_id, user.get(\"sub\", \"unknown\"), user.get(\"role\", \"unknown\"), \"READ\", \"/api/v1/orders\", \"SUCCESS\", \"Orders fetche"
+      },
+      {
+        "file": "gateway/app/routers/proxy_policy.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "gateway/app/routers/proxy_policy.py",
+        "line": 15,
+        "token": "settings",
+        "text": "response = await client.get(f\"{settings.policy_service_url}/policies\")"
+      },
+      {
+        "file": "gateway/app/routers/proxy_policy.py",
+        "line": 16,
+        "token": "request.state",
+        "text": "write_audit_event(db, request.state.correlation_id, user.get(\"sub\", \"unknown\"), user.get(\"role\", \"unknown\"), \"READ\", \"/api/v1/policies\", \"SUCCESS\", \"Policies fe"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 22
+}

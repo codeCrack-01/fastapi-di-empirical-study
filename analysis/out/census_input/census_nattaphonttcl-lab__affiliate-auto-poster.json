@@ -1,0 +1,316 @@
+{
+  "full_name": "nattaphonttcl-lab/affiliate-auto-poster",
+  "commit_sha": "3f8a31b2270ea37fe701fd6118d3d0fe9c9d79c1",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 182,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 182,
+  "coverage": {
+    "files_total": 162,
+    "files_production": 128,
+    "files_test": 34,
+    "pct_production": 0.7901
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 162,
+    "py_loc": 21697,
+    "import_table": {
+      "app": 518,
+      "sqlalchemy": 98,
+      "datetime": 56,
+      "__future__": 41,
+      "fastapi": 41,
+      "decimal": 31,
+      "typing": 19,
+      "alembic": 15,
+      "pydantic": 15,
+      "dataclasses": 14,
+      "collections": 12,
+      "hashlib": 11,
+      "pathlib": 11,
+      "opentelemetry": 8,
+      "json": 7,
+      "enum": 7,
+      "time": 6,
+      "httpx": 6,
+      "pytest": 6,
+      "re": 5,
+      "io": 5,
+      "PIL": 5,
+      "logging": 4,
+      "prometheus_client": 4,
+      "scripts": 4,
+      "sqlite3": 3,
+      "asyncio": 3,
+      "uuid": 2,
+      "secrets": 2,
+      "redis": 2,
+      "urllib": 2,
+      "argparse": 2,
+      "shutil": 2,
+      "contextlib": 1,
+      "threading": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "base64": 1,
+      "hmac": 1,
+      "starlette": 1,
+      "contextvars": 1,
+      "jose": 1,
+      "passlib": 1,
+      "zoneinfo": 1,
+      "ipaddress": 1,
+      "signal": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 26,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "alembic/versions/20260719_0014_enterprise_saas_platform.py",
+        "line": 52,
+        "token": "settings",
+        "text": "sa.Column(\"settings\", sa.JSON(), nullable=False),"
+      },
+      {
+        "file": "alembic/versions/20260719_0014_enterprise_saas_platform.py",
+        "line": 71,
+        "token": "settings",
+        "text": "sa.Column(\"settings\", sa.JSON(), nullable=False),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level, json_logs=settings.log_json)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "BootstrapService(session_factory=SessionLocal, settings=settings).run()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "debug=settings.debug,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 44,
+        "token": "add_middleware",
+        "text": "app.add_middleware(GZipMiddleware, minimum_size=1024)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 45,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_allowed_origins_list or [\"*\"],"
+      },
+      {
+        "file": "app/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "allow_credentials=settings.cors_allow_credentials,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 52,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "csp=settings.security_csp,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "hsts_enabled=settings.security_hsts_enabled,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "hsts_max_age=settings.security_hsts_max_age,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 58,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "requests_per_minute=settings.rate_limit_requests_per_minute,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 64,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.api_v1_prefix)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "configure_tracing(app=app, engine=get_engine(), settings=settings)"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 66,
+        "token": "get_settings",
+        "text": "def get_settings_dependency() -> Settings:"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 67,
+        "token": "get_settings",
+        "text": "return get_settings()"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 82,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings_dependency),"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 84,
+        "token": "settings",
+        "text": "return AuthService(UserRepository(db), settings)"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 88,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings_dependency),"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 91,
+        "token": "settings",
+        "text": "timeout_seconds=settings.shopee_request_timeout_seconds"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 106,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings_dependency),"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 119,
+        "token": "settings",
+        "text": "cache_ttl_minutes=settings.shopee_cache_ttl_minutes,"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 144,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings_dependency),"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 153,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 161,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings_dependency),"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 167,
+        "token": "settings",
+        "text": "output_dir=settings.image_output_dir,"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 168,
+        "token": "settings",
+        "text": "timeout_seconds=settings.image_request_timeout_seconds,"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 177,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings_dependency),"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 185,
+        "token": "settings",
+        "text": "backend=settings.image_storage_backend,"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 186,
+        "token": "settings",
+        "text": "local_dir=settings.image_storage_local_dir,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,248 @@
+{
+  "full_name": "Verdaxis/verdaxis-backend",
+  "commit_sha": "a8b98dda548a3977503cd1a33511b534540aba51",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 55,
+    "security_total": 0,
+    "annotated_depends_total": 50,
+    "yield_dep_total": 1
+  },
+  "depends_total": 55,
+  "coverage": {
+    "files_total": 40,
+    "files_production": 33,
+    "files_test": 7,
+    "pct_production": 0.825
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 40,
+    "py_loc": 3058,
+    "import_table": {
+      "app": 80,
+      "sqlalchemy": 47,
+      "typing": 21,
+      "uuid": 16,
+      "datetime": 15,
+      "fastapi": 13,
+      "enum": 10,
+      "pydantic": 6,
+      "asyncio": 4,
+      "alembic": 4,
+      "geoalchemy2": 4,
+      "httpx": 4,
+      "decimal": 3,
+      "pytest": 3,
+      "logging": 2,
+      "jose": 2,
+      "pydantic_settings": 1,
+      "passlib": 1,
+      "google.generativeai": 1,
+      "os": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 21,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 26,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.DATABASE_URL)"
+      },
+      {
+        "file": "app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "app/config.py",
+        "line": 38,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/database.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 7,
+        "token": "settings",
+        "text": "settings.DATABASE_URL,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 21,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "allow_origins=[settings.CORS_ORIGIN],"
+      },
+      {
+        "file": "app/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(auth_router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "app.include_router(ports_router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(vessels_router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(quotes_router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(inventory_router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(compliance_router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(ai_router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(listings_router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(rfq_router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "app/core/auth.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/core/auth.py",
+        "line": 14,
+        "token": "settings",
+        "text": "oauth2_scheme = OAuth2PasswordBearer(tokenUrl=f\"{settings.AUTHENTIK_DOMAIN}/application/o/authorize/\")"
+      },
+      {
+        "file": "app/core/auth.py",
+        "line": 27,
+        "token": "settings",
+        "text": "encoded_jwt = jwt.encode(to_encode, settings.JWT_SECRET, algorithm=\"HS256\")"
+      },
+      {
+        "file": "app/core/auth.py",
+        "line": 36,
+        "token": "settings",
+        "text": "resp = await client.get(f\"{settings.AUTHENTIK_DOMAIN}/application/o/verdaxis/.well-known/openid-configuration\")"
+      },
+      {
+        "file": "app/core/auth.py",
+        "line": 53,
+        "token": "settings",
+        "text": "jwks_uri = f\"{settings.AUTHENTIK_DOMAIN}/application/o/verdaxis/jwks/\""
+      },
+      {
+        "file": "app/core/auth.py",
+        "line": 81,
+        "token": "settings",
+        "text": "from app.config import settings # re-import to be safe"
+      },
+      {
+        "file": "app/core/auth.py",
+        "line": 84,
+        "token": "settings",
+        "text": "if hasattr(settings, \"JWT_SECRET\"):"
+      },
+      {
+        "file": "app/core/auth.py",
+        "line": 85,
+        "token": "settings",
+        "text": "local_secret = settings.JWT_SECRET"
+      },
+      {
+        "file": "app/core/auth.py",
+        "line": 97,
+        "token": "settings",
+        "text": "audience=settings.AUTHENTIK_CLIENT_ID,"
+      },
+      {
+        "file": "app/services/ai_service.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/ai_service.py",
+        "line": 5,
+        "token": "settings",
+        "text": "if settings.GEMINI_API_KEY:"
+      },
+      {
+        "file": "app/services/ai_service.py",
+        "line": 6,
+        "token": "settings",
+        "text": "genai.configure(api_key=settings.GEMINI_API_KEY)"
+      },
+      {
+        "file": "app/services/ai_service.py",
+        "line": 9,
+        "token": "settings",
+        "text": "if not settings.GEMINI_API_KEY:"
+      },
+      {
+        "file": "tests/unit/test_auth.py",
+        "line": 88,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "tests/unit/test_auth.py",
+        "line": 96,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.JWT_SECRET, algorithms=[\"HS256\"])"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 33
+}

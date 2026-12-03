@@ -1,0 +1,304 @@
+{
+  "full_name": "Nebur692/ha-login-approval",
+  "commit_sha": "76f1702ad149f87dec63b5629a3e50dbc5f4af28",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 11,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 11,
+  "coverage": {
+    "files_total": 39,
+    "files_production": 26,
+    "files_test": 13,
+    "pct_production": 0.6667
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 39,
+    "py_loc": 4490,
+    "import_table": {
+      "app": 85,
+      "fastapi": 18,
+      "pytest": 11,
+      "logging": 8,
+      "pathlib": 8,
+      "datetime": 7,
+      "asyncio": 6,
+      "io": 5,
+      "httpx": 4,
+      "jwt": 4,
+      "unittest": 4,
+      "dataclasses": 3,
+      "uuid": 3,
+      "base64": 3,
+      "time": 3,
+      "PIL": 3,
+      "json": 2,
+      "geoip2": 2,
+      "tarfile": 2,
+      "urllib": 2,
+      "websockets": 2,
+      "cryptography": 2,
+      "secrets": 2,
+      "argon2": 2,
+      "contextlib": 1,
+      "enum": 1,
+      "a": 1,
+      "ipaddress": 1,
+      "pydantic_settings": 1,
+      "aiosqlite": 1,
+      "os": 1,
+      "main": 1,
+      "shutil": 1,
+      "respx": 1
+    },
+    "hits": [
+      {
+        "file": "main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(idp.router)"
+      },
+      {
+        "file": "app/approval_flow.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/approval_flow.py",
+        "line": 66,
+        "token": "settings",
+        "text": "approved = await ha_client.wait_for_action(request_id, timeout=settings.approval_timeout_seconds)"
+      },
+      {
+        "file": "app/client_ip.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/client_ip.py",
+        "line": 32,
+        "token": "settings",
+        "text": "for entry in settings.trusted_proxies:"
+      },
+      {
+        "file": "app/client_ip.py",
+        "line": 57,
+        "token": "settings",
+        "text": "if not settings.trusted_proxies or not is_trusted(peer):"
+      },
+      {
+        "file": "app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings, loaded from environment variables.\"\"\""
+      },
+      {
+        "file": "app/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 78,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/db.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/db.py",
+        "line": 30,
+        "token": "settings",
+        "text": "db = await aiosqlite.connect(settings.sqlite_db_path)"
+      },
+      {
+        "file": "app/geoip.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/geoip.py",
+        "line": 37,
+        "token": "settings",
+        "text": "return Path(settings.geoip_db_dir) / \"GeoLite2-City.mmdb\""
+      },
+      {
+        "file": "app/geoip.py",
+        "line": 41,
+        "token": "settings",
+        "text": "return Path(settings.geoip_db_dir) / \"GeoLite2-ASN.mmdb\""
+      },
+      {
+        "file": "app/geoip_updater.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/geoip_updater.py",
+        "line": 38,
+        "token": "settings",
+        "text": "auth=(settings.geoip_account_id, settings.geoip_license_key),"
+      },
+      {
+        "file": "app/geoip_updater.py",
+        "line": 57,
+        "token": "settings",
+        "text": "dest = Path(settings.geoip_db_dir) / dest_filename"
+      },
+      {
+        "file": "app/geoip_updater.py",
+        "line": 72,
+        "token": "settings",
+        "text": "if not settings.geoip_account_id or not settings.geoip_license_key:"
+      },
+      {
+        "file": "app/ha_client.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/ha_client.py",
+        "line": 36,
+        "token": "settings",
+        "text": "base_url=settings.ha_base_url.rstrip(\"/\"),"
+      },
+      {
+        "file": "app/ha_client.py",
+        "line": 38,
+        "token": "settings",
+        "text": "\"Authorization\": f\"Bearer {settings.ha_token}\","
+      },
+      {
+        "file": "app/ha_client.py",
+        "line": 145,
+        "token": "settings",
+        "text": "parsed = urlparse(settings.ha_base_url.rstrip(\"/\"))"
+      },
+      {
+        "file": "app/ha_client.py",
+        "line": 203,
+        "token": "settings",
+        "text": "await ws.send(json.dumps({\"type\": \"auth\", \"access_token\": settings.ha_token}))"
+      },
+      {
+        "file": "app/ip_blocking.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/ip_blocking.py",
+        "line": 48,
+        "token": "settings",
+        "text": "just_blocked = failures >= settings.ip_block_threshold and (row is None or row[\"blocked_at\"] is None)"
+      },
+      {
+        "file": "app/recovery_codes.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/recovery_codes.py",
+        "line": 40,
+        "token": "settings",
+        "text": "count = count or settings.recovery_code_batch_size"
+      },
+      {
+        "file": "app/routers/idp.py",
+        "line": 41,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/routers/idp.py",
+        "line": 131,
+        "token": "settings",
+        "text": "return settings.idp_issuer_url.rstrip(\"/\")"
+      },
+      {
+        "file": "app/routers/idp.py",
+        "line": 175,
+        "token": "settings",
+        "text": "if client_id != settings.idp_client_id or redirect_uri != settings.idp_client_redirect_uri:"
+      },
+      {
+        "file": "app/routers/idp.py",
+        "line": 207,
+        "token": "settings",
+        "text": "\"recovery_delay_seconds\": settings.bridge_recovery_unlock_delay_seconds,"
+      },
+      {
+        "file": "app/routers/idp.py",
+        "line": 247,
+        "token": "settings",
+        "text": "if remaining > settings.recovery_code_low_warning:"
+      },
+      {
+        "file": "app/routers/idp.py",
+        "line": 364,
+        "token": "settings",
+        "text": "return (time.time() - waiting_since) >= settings.bridge_recovery_unlock_delay_seconds"
+      },
+      {
+        "file": "app/routers/idp.py",
+        "line": 514,
+        "token": "settings",
+        "text": "if client_id != settings.idp_client_id or client_secret != settings.idp_client_secret:"
+      },
+      {
+        "file": "app/routers/idp.py",
+        "line": 574,
+        "token": "settings",
+        "text": "if now - pending[\"created_at\"] > settings.idp_login_timeout_seconds:"
+      },
+      {
+        "file": "app/routers/admin/__init__.py",
+        "line": 2,
+        "token": "include_router",
+        "text": "does `app.include_router(admin.router)`."
+      },
+      {
+        "file": "app/routers/admin/__init__.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "router.include_router(home.router)"
+      },
+      {
+        "file": "app/routers/admin/__init__.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "router.include_router(accounts.router)"
+      },
+      {
+        "file": "app/routers/admin/__init__.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "router.include_router(audit.router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

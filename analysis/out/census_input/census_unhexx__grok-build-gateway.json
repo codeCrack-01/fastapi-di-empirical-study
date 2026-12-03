@@ -1,0 +1,171 @@
+{
+  "full_name": "unhexx/grok-build-gateway",
+  "commit_sha": "d46f8e295388e14a7dfd74836791387627dd03ad",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 9,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 9,
+  "coverage": {
+    "files_total": 21,
+    "files_production": 19,
+    "files_test": 2,
+    "pct_production": 0.9048
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 21,
+    "py_loc": 1404,
+    "import_table": {
+      "gb_gateway": 29,
+      "__future__": 12,
+      "typing": 7,
+      "fastapi": 7,
+      "asyncio": 6,
+      "logging": 6,
+      "pydantic": 3,
+      "time": 3,
+      "json": 2,
+      "collections": 2,
+      "datetime": 2,
+      "gb_gateway_client": 1,
+      "httpx": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "prometheus_client": 1,
+      "uuid": 1,
+      "dataclasses": 1,
+      "unittest": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "src/gb_gateway/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/gb_gateway/config.py",
+        "line": 20,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "src/gb_gateway/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from gb_gateway.config import settings"
+      },
+      {
+        "file": "src/gb_gateway/main.py",
+        "line": 30,
+        "token": "settings",
+        "text": "settings.max_concurrent_sessions,"
+      },
+      {
+        "file": "src/gb_gateway/main.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "app.include_router(tasks_router)"
+      },
+      {
+        "file": "src/gb_gateway/main.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "app.include_router(sessions_router)"
+      },
+      {
+        "file": "src/gb_gateway/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(metrics_router)"
+      },
+      {
+        "file": "src/gb_gateway/main.py",
+        "line": 81,
+        "token": "settings",
+        "text": "host=settings.host,"
+      },
+      {
+        "file": "src/gb_gateway/main.py",
+        "line": 82,
+        "token": "settings",
+        "text": "port=settings.port,"
+      },
+      {
+        "file": "src/gb_gateway/api/deps.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"FastAPI dependencies (auth, rate limit, settings).\"\"\""
+      },
+      {
+        "file": "src/gb_gateway/api/deps.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from gb_gateway.config import settings"
+      },
+      {
+        "file": "src/gb_gateway/api/deps.py",
+        "line": 14,
+        "token": "settings",
+        "text": "If no keys are configured in settings, auth is disabled (dev mode)."
+      },
+      {
+        "file": "src/gb_gateway/api/deps.py",
+        "line": 17,
+        "token": "settings",
+        "text": "if not settings.api_key_set:"
+      },
+      {
+        "file": "src/gb_gateway/api/deps.py",
+        "line": 19,
+        "token": "settings",
+        "text": "if not x_api_key or x_api_key not in settings.api_key_set:"
+      },
+      {
+        "file": "src/gb_gateway/api/tasks.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from gb_gateway.config import settings"
+      },
+      {
+        "file": "src/gb_gateway/api/tasks.py",
+        "line": 52,
+        "token": "settings",
+        "text": "command=settings.grok_bin,"
+      },
+      {
+        "file": "src/gb_gateway/session/cleanup.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from gb_gateway.config import settings"
+      },
+      {
+        "file": "src/gb_gateway/session/manager.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from gb_gateway.config import settings"
+      },
+      {
+        "file": "src/gb_gateway/session/manager.py",
+        "line": 36,
+        "token": "settings",
+        "text": "self.max_sessions = max_sessions or settings.max_concurrent_sessions"
+      },
+      {
+        "file": "src/gb_gateway/session/manager.py",
+        "line": 62,
+        "token": "settings",
+        "text": "command=settings.grok_bin,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 20
+}

@@ -1,0 +1,297 @@
+{
+  "full_name": "1wgrumph/citypulse-austin",
+  "commit_sha": "189c299d1843eb9d9e73f8c4a208dbe2c5a3db2f",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 12,
+    "security_total": 0,
+    "annotated_depends_total": 24,
+    "yield_dep_total": 0
+  },
+  "depends_total": 12,
+  "coverage": {
+    "files_total": 32,
+    "files_production": 15,
+    "files_test": 17,
+    "pct_production": 0.4688
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 32,
+    "py_loc": 4891,
+    "import_table": {
+      "app": 57,
+      "fastapi": 18,
+      "typing": 15,
+      "datetime": 14,
+      "pydantic": 10,
+      "__future__": 9,
+      "collections": 7,
+      "tests": 7,
+      "pytest": 7,
+      "dataclasses": 5,
+      "json": 5,
+      "decimal": 3,
+      "pathlib": 3,
+      "asyncio": 2,
+      "httpx": 2,
+      "re": 2,
+      "shutil": 1,
+      "pydantic_settings": 1,
+      "math": 1,
+      "time": 1,
+      "elasticsearch": 1,
+      "contextlib": 1,
+      "hashlib": 1,
+      "os": 1,
+      "tempfile": 1,
+      "hmac": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "app/bran.py",
+        "line": 112,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, *, invoke: AgyInvoke | None = None) -> None:"
+      },
+      {
+        "file": "app/bran.py",
+        "line": 113,
+        "token": "settings",
+        "text": "self._executable = settings.agy_executable"
+      },
+      {
+        "file": "app/bran.py",
+        "line": 114,
+        "token": "settings",
+        "text": "self._agent = settings.agy_agent"
+      },
+      {
+        "file": "app/bran.py",
+        "line": 115,
+        "token": "settings",
+        "text": "self._effort = settings.agy_effort"
+      },
+      {
+        "file": "app/bran.py",
+        "line": 116,
+        "token": "settings",
+        "text": "self._timeout = settings.bran_timeout_seconds"
+      },
+      {
+        "file": "app/bran.py",
+        "line": 243,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "app/bran.py",
+        "line": 247,
+        "token": "settings",
+        "text": "self._profile = settings.bran_profile"
+      },
+      {
+        "file": "app/bran.py",
+        "line": 248,
+        "token": "settings",
+        "text": "self._timeout_seconds = settings.bran_timeout_seconds"
+      },
+      {
+        "file": "app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/elastic.py",
+        "line": 279,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "app/elastic.py",
+        "line": 283,
+        "token": "settings",
+        "text": "self._index = _validate_index_name(settings.elasticsearch_index)"
+      },
+      {
+        "file": "app/elastic.py",
+        "line": 286,
+        "token": "settings",
+        "text": "str(settings.elasticsearch_url),"
+      },
+      {
+        "file": "app/elastic.py",
+        "line": 287,
+        "token": "settings",
+        "text": "api_key=settings.elasticsearch_api_key.get_secret_value(),"
+      },
+      {
+        "file": "app/elastic.py",
+        "line": 288,
+        "token": "settings",
+        "text": "request_timeout=settings.request_timeout_seconds,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "*, settings: Settings | None = None, initialize_dependencies: bool = True"
+      },
+      {
+        "file": "app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "resolved_settings = settings or Settings()  # type: ignore[call-arg]"
+      },
+      {
+        "file": "app/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "application.state.settings = resolved_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "AgyBranRunner(resolved_settings) if resolved_settings.bran_profile else None"
+      },
+      {
+        "file": "app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "elastic = ElasticGateway(resolved_settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "resolved_settings.apify_token,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "timeout_seconds=resolved_settings.request_timeout_seconds,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "operational_cap_usd=resolved_settings.apify_operational_cap_usd,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "application.include_router(api_router)"
+      },
+      {
+        "file": "app/api/__init__.py",
+        "line": 12,
+        "token": "app.state",
+        "text": "value = getattr(request.app.state, name, None)"
+      },
+      {
+        "file": "app/api/__init__.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "def get_settings(request: Request) -> Settings:"
+      },
+      {
+        "file": "app/api/__init__.py",
+        "line": 19,
+        "token": "settings",
+        "text": "return _state_value(request, \"settings\")"
+      },
+      {
+        "file": "app/api/__init__.py",
+        "line": 35,
+        "token": "app.state",
+        "text": "return getattr(request.app.state, \"bran_runner\", None)"
+      },
+      {
+        "file": "app/api/__init__.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "app/api/__init__.py",
+        "line": 43,
+        "token": "settings",
+        "text": "return BranGateway(settings=settings, elastic=elastic, runner=runner)"
+      },
+      {
+        "file": "app/api/__init__.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "router.include_router(explore_router)"
+      },
+      {
+        "file": "app/api/__init__.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "router.include_router(ask_router)"
+      },
+      {
+        "file": "app/api/__init__.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "router.include_router(availability_router)"
+      },
+      {
+        "file": "app/api/__init__.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "router.include_router(webhook_router)"
+      },
+      {
+        "file": "app/api/__init__.py",
+        "line": 63,
+        "token": "get_settings",
+        "text": "\"get_settings\","
+      },
+      {
+        "file": "app/api/webhooks.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.api import get_elastic_gateway, get_ingestion_service, get_settings"
+      },
+      {
+        "file": "app/api/webhooks.py",
+        "line": 50,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "app/api/webhooks.py",
+        "line": 53,
+        "token": "settings",
+        "text": "expected = settings.apify_webhook_secret.get_secret_value().encode()"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 4,
+        "token": "settings",
+        "text": "def make_settings(**overrides: object) -> Settings:"
+      },
+      {
+        "file": "tests/api/test_ask.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "get_settings,"
+      },
+      {
+        "file": "tests/api/test_ask.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from tests.conftest import make_settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

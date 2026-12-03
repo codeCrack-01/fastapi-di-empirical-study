@@ -1,0 +1,296 @@
+{
+  "full_name": "yag-im/accountsvc",
+  "commit_sha": "e8262aa8b5fd2fff9e9854dad89d845e033c454c",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 8,
+    "yield_dep_total": 1
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 38,
+    "files_production": 28,
+    "files_test": 10,
+    "pct_production": 0.7368
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 38,
+    "py_loc": 1446,
+    "import_table": {
+      "accountsvc": 45,
+      "__future__": 28,
+      "sqlalchemy": 11,
+      "fastapi": 8,
+      "typing": 8,
+      "logging": 7,
+      "collections": 4,
+      "datetime": 4,
+      "starlette": 3,
+      "pydantic": 3,
+      "pytest": 3,
+      "httpx": 3,
+      "json": 2,
+      "importlib": 1,
+      "uvicorn": 1,
+      "http": 1,
+      "time": 1,
+      "uuid": 1,
+      "functools": 1,
+      "urllib": 1,
+      "pydantic_settings": 1,
+      "contextvars": 1,
+      "contextlib": 1,
+      "opentelemetry": 1,
+      "pytest_asyncio": 1,
+      "dotenv": 1
+    },
+    "hits": [
+      {
+        "file": "src/accountsvc/__main__.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from accountsvc.core.config import get_settings"
+      },
+      {
+        "file": "src/accountsvc/__main__.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/accountsvc/__main__.py",
+        "line": 21,
+        "token": "settings",
+        "text": "host=settings.host,"
+      },
+      {
+        "file": "src/accountsvc/__main__.py",
+        "line": 22,
+        "token": "settings",
+        "text": "port=settings.port,"
+      },
+      {
+        "file": "src/accountsvc/__main__.py",
+        "line": 23,
+        "token": "settings",
+        "text": "log_config=build_logging_config(settings),"
+      },
+      {
+        "file": "src/accountsvc/__main__.py",
+        "line": 26,
+        "token": "settings",
+        "text": "timeout_graceful_shutdown=settings.graceful_shutdown_timeout_seconds,"
+      },
+      {
+        "file": "src/accountsvc/main.py",
+        "line": 10,
+        "token": "RequestContext",
+        "text": "from accountsvc.api.middleware import RequestContextMiddleware"
+      },
+      {
+        "file": "src/accountsvc/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from accountsvc.core.config import Settings, get_settings"
+      },
+      {
+        "file": "src/accountsvc/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "src/accountsvc/main.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "src/accountsvc/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "configure_logging(settings)"
+      },
+      {
+        "file": "src/accountsvc/main.py",
+        "line": 31,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "src/accountsvc/main.py",
+        "line": 33,
+        "token": "RequestContext",
+        "text": "app.add_middleware(RequestContextMiddleware)"
+      },
+      {
+        "file": "src/accountsvc/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "src/accountsvc/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "src/accountsvc/api/dependencies.py",
+        "line": 4,
+        "token": "settings",
+        "text": "sessions and settings to the API through ``Depends`` without any global state."
+      },
+      {
+        "file": "src/accountsvc/api/dependencies.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from accountsvc.core.config import Settings, get_settings"
+      },
+      {
+        "file": "src/accountsvc/api/dependencies.py",
+        "line": 28,
+        "token": "app.state",
+        "text": "session_factory: async_sessionmaker[AsyncSession] = request.app.state.db_sessionmaker"
+      },
+      {
+        "file": "src/accountsvc/api/dependencies.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "SettingsDep = Annotated[Settings, Depends(get_settings)]"
+      },
+      {
+        "file": "src/accountsvc/api/middleware.py",
+        "line": 25,
+        "token": "RequestContext",
+        "text": "class RequestContextMiddleware:"
+      },
+      {
+        "file": "src/accountsvc/api/router.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "api_router.include_router(users.router)"
+      },
+      {
+        "file": "src/accountsvc/core/config.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/accountsvc/core/config.py",
+        "line": 18,
+        "token": "settings",
+        "text": "\"\"\"Strongly-typed application settings."
+      },
+      {
+        "file": "src/accountsvc/core/config.py",
+        "line": 22,
+        "token": "settings",
+        "text": "Required settings without a default cause a validation error at startup."
+      },
+      {
+        "file": "src/accountsvc/core/config.py",
+        "line": 71,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/accountsvc/core/config.py",
+        "line": 77,
+        "token": "settings",
+        "text": "# pydantic-settings populates required fields (e.g. database_url) from the"
+      },
+      {
+        "file": "src/accountsvc/core/database.py",
+        "line": 15,
+        "token": "settings",
+        "text": "def create_engine(settings: Settings) -> AsyncEngine:"
+      },
+      {
+        "file": "src/accountsvc/core/database.py",
+        "line": 17,
+        "token": "settings",
+        "text": "statement_timeout_ms = str(int(settings.db_command_timeout_seconds * 1000))"
+      },
+      {
+        "file": "src/accountsvc/core/database.py",
+        "line": 19,
+        "token": "settings",
+        "text": "settings.sqlalchemy_dsn,"
+      },
+      {
+        "file": "src/accountsvc/core/database.py",
+        "line": 20,
+        "token": "settings",
+        "text": "pool_size=settings.db_pool_size,"
+      },
+      {
+        "file": "src/accountsvc/core/database.py",
+        "line": 21,
+        "token": "settings",
+        "text": "max_overflow=settings.db_max_overflow,"
+      },
+      {
+        "file": "src/accountsvc/core/database.py",
+        "line": 22,
+        "token": "settings",
+        "text": "pool_timeout=settings.db_pool_timeout_seconds,"
+      },
+      {
+        "file": "src/accountsvc/core/database.py",
+        "line": 23,
+        "token": "settings",
+        "text": "pool_recycle=settings.db_pool_recycle_seconds,"
+      },
+      {
+        "file": "src/accountsvc/core/database.py",
+        "line": 27,
+        "token": "settings",
+        "text": "\"command_timeout\": settings.db_command_timeout_seconds,"
+      },
+      {
+        "file": "src/accountsvc/core/database.py",
+        "line": 28,
+        "token": "settings",
+        "text": "\"server_settings\": {"
+      },
+      {
+        "file": "src/accountsvc/core/database.py",
+        "line": 29,
+        "token": "settings",
+        "text": "\"application_name\": settings.service_name,"
+      },
+      {
+        "file": "src/accountsvc/core/lifespan.py",
+        "line": 20,
+        "token": "app.state",
+        "text": "settings: Settings = app.state.settings"
+      },
+      {
+        "file": "src/accountsvc/core/lifespan.py",
+        "line": 21,
+        "token": "settings",
+        "text": "engine = create_engine(settings)"
+      },
+      {
+        "file": "src/accountsvc/core/lifespan.py",
+        "line": 22,
+        "token": "app.state",
+        "text": "app.state.db_engine = engine"
+      },
+      {
+        "file": "src/accountsvc/core/lifespan.py",
+        "line": 23,
+        "token": "app.state",
+        "text": "app.state.db_sessionmaker = create_session_factory(engine)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

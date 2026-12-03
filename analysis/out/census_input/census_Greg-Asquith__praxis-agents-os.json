@@ -1,0 +1,388 @@
+{
+  "full_name": "Greg-Asquith/praxis-agents-os",
+  "commit_sha": "4fe9c932181586af1a5457f53d449ed6146df150",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 66,
+    "security_total": 0,
+    "annotated_depends_total": 9,
+    "yield_dep_total": 2
+  },
+  "depends_total": 66,
+  "coverage": {
+    "files_total": 1922,
+    "files_production": 1462,
+    "files_test": 460,
+    "pct_production": 0.7607
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 1935,
+    "py_loc": 287768,
+    "import_table": {
+      "services": 5268,
+      "models": 1641,
+      "core": 1455,
+      "sqlalchemy": 1257,
+      "uuid": 799,
+      "typing": 615,
+      "integrations": 588,
+      "pydantic_ai": 515,
+      "tests": 504,
+      "fastapi": 440,
+      "pytest": 366,
+      "collections": 353,
+      "datetime": 315,
+      "pydantic": 292,
+      "routes": 265,
+      "utils": 209,
+      "dataclasses": 171,
+      "asyncio": 146,
+      "httpx2": 125,
+      "json": 113,
+      "logging": 100,
+      "types": 91,
+      "unittest": 91,
+      "importlib": 73,
+      "urllib": 72,
+      "re": 68,
+      "alembic": 67,
+      "pathlib": 62,
+      "hashlib": 46,
+      "contextlib": 43,
+      "__future__": 37,
+      "base64": 28,
+      "middleware": 20,
+      "cryptography": 16,
+      "workers": 15,
+      "os": 14,
+      "starlette": 14,
+      "enum": 14,
+      "pytest_asyncio": 14,
+      "pydantic_core": 13,
+      "math": 12,
+      "pydantic_settings": 12,
+      "decimal": 12,
+      "threading": 12,
+      "secrets": 11,
+      "jwt": 11,
+      "functools": 11,
+      "time": 11,
+      "copy": 10,
+      "ipaddress": 9,
+      "google.auth": 9,
+      "sqlglot": 8,
+      "google.genai": 8,
+      "sys": 7,
+      "openai": 7,
+      "pgvector": 6,
+      "argparse": 6,
+      "hmac": 6,
+      "html": 6,
+      "email": 6,
+      "anthropic": 6,
+      "pydantic_monty": 6,
+      "runpy": 6,
+      "pydantic_evals": 5,
+      "evals": 5,
+      "inspect": 5,
+      "binascii": 4,
+      "pyotp": 4,
+      "subprocess": 4,
+      "io": 4,
+      "signal": 4,
+      "contextvars": 3,
+      "zoneinfo": 3,
+      "tempfile": 3,
+      "multiprocessing": 3,
+      "prometheus_client": 2,
+      "abc": 2,
+      "http": 2,
+      "itertools": 2,
+      "socket": 2,
+      "random": 2,
+      "boto3": 2,
+      "azure.identity": 2,
+      "google.cloud": 2,
+      "fcntl": 2,
+      "azure.core": 2,
+      "botocore": 2,
+      "ast": 2,
+      "traceback": 2,
+      "yaml": 2,
+      "uvicorn": 1,
+      "shutil": 1,
+      "logfire": 1,
+      "croniter": 1,
+      "tenacity": 1,
+      "weakref": 1,
+      "keyword": 1,
+      "mimetypes": 1,
+      "the": 1,
+      "markdown_it": 1,
+      "struct": 1,
+      "nh3": 1,
+      "bisect": 1,
+      "bs4": 1,
+      "azure.keyvault": 1,
+      "azure.storage": 1,
+      "google.api_core": 1,
+      "main": 1,
+      "a": 1,
+      "zipfile": 1,
+      "google.oauth2": 1,
+      "bin": 1,
+      "stat": 1,
+      "anydoc": 1,
+      "markdownify": 1,
+      "unicodedata": 1,
+      "pwdlib": 1,
+      "shlex": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "from core.settings import settings"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 86,
+        "token": "settings",
+        "text": "await run_task_registry.drain(max_wait_seconds=settings.AGENT_RUN_SHUTDOWN_DRAIN_SECONDS)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 98,
+        "token": "settings",
+        "text": "title=settings.APP_NAME,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 99,
+        "token": "settings",
+        "text": "version=settings.APP_VERSION,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 107,
+        "token": "add_middleware",
+        "text": "# add_middleware produces the OUTERMOST layer (first to run on the request"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 115,
+        "token": "add_middleware",
+        "text": "app.add_middleware(AuditContextMiddleware)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 116,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RateLimitMiddleware)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 117,
+        "token": "add_middleware",
+        "text": "app.add_middleware(DBSessionMiddleware)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 118,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestLoggingMiddleware)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 119,
+        "token": "add_middleware",
+        "text": "app.add_middleware(BodySizeLimitMiddleware)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 120,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CSRFMiddleware)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 121,
+        "token": "add_middleware",
+        "text": "app.add_middleware(ArtifactHostMiddleware)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 122,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 123,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestIDMiddleware)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 126,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 128,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins_list,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 149,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 151,
+        "token": "include_router",
+        "text": "app.include_router(artifact_serving_router)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 153,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 158,
+        "token": "settings",
+        "text": "if not settings.METRICS_ENABLED:"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 161,
+        "token": "settings",
+        "text": "if settings.METRICS_TOKEN:"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 163,
+        "token": "settings",
+        "text": "if not secrets.compare_digest(auth, f\"Bearer {settings.METRICS_TOKEN}\"):"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 174,
+        "token": "settings",
+        "text": "reload=settings.DEBUG,"
+      },
+      {
+        "file": "apps/api/alembic/versions/core/0001_create_core_schema.py",
+        "line": 297,
+        "token": "settings",
+        "text": "sa.Column('model_settings', postgresql.JSONB(astext_type=sa.Text()), nullable=True),"
+      },
+      {
+        "file": "apps/api/alembic/versions/core/0017_add_workspace_tool_settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"add workspace tool settings"
+      },
+      {
+        "file": "apps/api/alembic/versions/core/0017_add_workspace_tool_settings.py",
+        "line": 23,
+        "token": "settings",
+        "text": "\"workspace_tool_settings\","
+      },
+      {
+        "file": "apps/api/alembic/versions/core/0017_add_workspace_tool_settings.py",
+        "line": 47,
+        "token": "settings",
+        "text": "name=\"uq_workspace_tool_settings_workspace_tool\","
+      },
+      {
+        "file": "apps/api/alembic/versions/core/0017_add_workspace_tool_settings.py",
+        "line": 51,
+        "token": "settings",
+        "text": "\"ix_workspace_tool_settings_workspace_id\","
+      },
+      {
+        "file": "apps/api/alembic/versions/core/0017_add_workspace_tool_settings.py",
+        "line": 52,
+        "token": "settings",
+        "text": "\"workspace_tool_settings\","
+      },
+      {
+        "file": "apps/api/alembic/versions/core/0017_add_workspace_tool_settings.py",
+        "line": 57,
+        "token": "settings",
+        "text": "\"ix_workspace_tool_settings_workspace_enabled\","
+      },
+      {
+        "file": "apps/api/alembic/versions/core/0017_add_workspace_tool_settings.py",
+        "line": 58,
+        "token": "settings",
+        "text": "\"workspace_tool_settings\","
+      },
+      {
+        "file": "apps/api/alembic/versions/core/0017_add_workspace_tool_settings.py",
+        "line": 67,
+        "token": "settings",
+        "text": "\"ix_workspace_tool_settings_workspace_enabled\","
+      },
+      {
+        "file": "apps/api/alembic/versions/core/0017_add_workspace_tool_settings.py",
+        "line": 68,
+        "token": "settings",
+        "text": "table_name=\"workspace_tool_settings\","
+      },
+      {
+        "file": "apps/api/alembic/versions/core/0017_add_workspace_tool_settings.py",
+        "line": 71,
+        "token": "settings",
+        "text": "\"ix_workspace_tool_settings_workspace_id\","
+      },
+      {
+        "file": "apps/api/alembic/versions/core/0017_add_workspace_tool_settings.py",
+        "line": 72,
+        "token": "settings",
+        "text": "table_name=\"workspace_tool_settings\","
+      },
+      {
+        "file": "apps/api/alembic/versions/core/0017_add_workspace_tool_settings.py",
+        "line": 74,
+        "token": "settings",
+        "text": "op.drop_table(\"workspace_tool_settings\")"
+      },
+      {
+        "file": "apps/api/alembic/versions/core/0032_add_workspace_row_level_security.py",
+        "line": 46,
+        "token": "settings",
+        "text": "\"workspace_tool_settings\","
+      },
+      {
+        "file": "apps/api/core/database.py",
+        "line": 22,
+        "token": "settings",
+        "text": "from core.settings import settings"
+      },
+      {
+        "file": "apps/api/core/database.py",
+        "line": 46,
+        "token": "settings",
+        "text": "\"echo\": settings.SQL_DEBUG,"
+      },
+      {
+        "file": "apps/api/core/database.py",
+        "line": 47,
+        "token": "settings",
+        "text": "\"echo_pool\": \"debug\" if settings.SQL_DEBUG else False,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,308 @@
+{
+  "full_name": "orbingol/soju-platform",
+  "commit_sha": "0a2c8d45d59fd05e5748da198111dc6714421a7e",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 14,
+    "security_total": 0,
+    "annotated_depends_total": 16,
+    "yield_dep_total": 0
+  },
+  "depends_total": 14,
+  "coverage": {
+    "files_total": 171,
+    "files_production": 114,
+    "files_test": 57,
+    "pct_production": 0.6667
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 172,
+    "py_loc": 14104,
+    "import_table": {
+      "soju": 411,
+      "__future__": 133,
+      "pathlib": 50,
+      "typing": 50,
+      "pytest": 22,
+      "typer": 15,
+      "json": 14,
+      "sys": 13,
+      "fastapi": 13,
+      "tests": 12,
+      "os": 11,
+      "collections": 11,
+      "re": 10,
+      "dataclasses": 8,
+      "yaml": 6,
+      "pydantic": 5,
+      "urllib": 5,
+      "asyncio": 4,
+      "datetime": 3,
+      "importlib": 3,
+      "functools": 3,
+      "httpx": 2,
+      "tempfile": 2,
+      "logging": 2,
+      "unicodedata": 2,
+      "subprocess": 2,
+      "unittest": 2,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "edge_tts": 1,
+      "shutil": 1,
+      "dotenv": 1,
+      "uuid": 1,
+      "a": 1,
+      "time": 1,
+      "math": 1,
+      "ast": 1,
+      "io": 1
+    },
+    "hits": [
+      {
+        "file": "src/soju/backend/app.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from soju.backend.config.settings import BackendSettings"
+      },
+      {
+        "file": "src/soju/backend/app.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from soju.backend.config.loader import load_settings"
+      },
+      {
+        "file": "src/soju/backend/app.py",
+        "line": 23,
+        "token": "settings",
+        "text": "def create_app(settings: BackendSettings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "src/soju/backend/app.py",
+        "line": 27,
+        "token": "settings",
+        "text": "settings: Optional preloaded settings; when omitted, loads via :func:`~soju.backend.config.load_settings`"
+      },
+      {
+        "file": "src/soju/backend/app.py",
+        "line": 30,
+        "token": "settings",
+        "text": "resolved = settings if settings is not None else load_settings()"
+      },
+      {
+        "file": "src/soju/backend/app.py",
+        "line": 38,
+        "token": "app.state",
+        "text": "app.state.services = AppServices(settings=resolved, llm=llm_service, tts=tts_service)"
+      },
+      {
+        "file": "src/soju/backend/app.py",
+        "line": 52,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/soju/backend/app.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "src/soju/backend/app.py",
+        "line": 68,
+        "token": "include_router",
+        "text": "app.include_router(tts.router)"
+      },
+      {
+        "file": "src/soju/backend/app.py",
+        "line": 69,
+        "token": "include_router",
+        "text": "app.include_router(llm.router)"
+      },
+      {
+        "file": "src/soju/backend/app.py",
+        "line": 70,
+        "token": "include_router",
+        "text": "app.include_router(client_config.router)"
+      },
+      {
+        "file": "src/soju/backend/app.py",
+        "line": 71,
+        "token": "include_router",
+        "text": "app.include_router(practice.router)"
+      },
+      {
+        "file": "src/soju/backend/cli.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from soju.backend.config.settings import BackendSettings"
+      },
+      {
+        "file": "src/soju/backend/cli.py",
+        "line": 24,
+        "token": "settings",
+        "text": "settings: BackendSettings,"
+      },
+      {
+        "file": "src/soju/backend/cli.py",
+        "line": 29,
+        "token": "settings",
+        "text": "server = settings.server"
+      },
+      {
+        "file": "src/soju/backend/cli.py",
+        "line": 36,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "src/soju/backend/cli.py",
+        "line": 37,
+        "token": "settings",
+        "text": "return settings.model_copy(update={\"server\": server.model_copy(update=updates)})"
+      },
+      {
+        "file": "src/soju/backend/cli.py",
+        "line": 73,
+        "token": "settings",
+        "text": "from soju.backend.config.loader import load_settings"
+      },
+      {
+        "file": "src/soju/backend/cli.py",
+        "line": 82,
+        "token": "settings",
+        "text": "settings = load_settings(config)"
+      },
+      {
+        "file": "src/soju/backend/cli.py",
+        "line": 90,
+        "token": "settings",
+        "text": "settings = _apply_server_overrides(settings, host=host, port=port)"
+      },
+      {
+        "file": "src/soju/backend/cli.py",
+        "line": 91,
+        "token": "settings",
+        "text": "fastapi_app = create_app(settings)"
+      },
+      {
+        "file": "src/soju/backend/cli.py",
+        "line": 92,
+        "token": "settings",
+        "text": "uvicorn.run(fastapi_app, host=settings.server.host, port=settings.server.port)"
+      },
+      {
+        "file": "src/soju/backend/adapters/llm/__init__.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from soju.backend.config.settings import LlmSettings"
+      },
+      {
+        "file": "src/soju/backend/adapters/llm/__init__.py",
+        "line": 11,
+        "token": "settings",
+        "text": "def build_llm_provider(settings: LlmSettings) -> LlmProvider:"
+      },
+      {
+        "file": "src/soju/backend/adapters/llm/__init__.py",
+        "line": 15,
+        "token": "settings",
+        "text": "LlmProviderError: If ``settings.provider`` is unsupported."
+      },
+      {
+        "file": "src/soju/backend/adapters/llm/__init__.py",
+        "line": 17,
+        "token": "settings",
+        "text": "if settings.provider == \"ollama\":"
+      },
+      {
+        "file": "src/soju/backend/adapters/llm/__init__.py",
+        "line": 18,
+        "token": "settings",
+        "text": "return OllamaLlmProvider.from_settings(settings)"
+      },
+      {
+        "file": "src/soju/backend/adapters/llm/__init__.py",
+        "line": 19,
+        "token": "settings",
+        "text": "raise LlmProviderError(f\"Unknown LLM provider {settings.provider!r}; expected 'ollama'\")"
+      },
+      {
+        "file": "src/soju/backend/adapters/llm/ollama.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from soju.backend.config.settings import LlmSettings"
+      },
+      {
+        "file": "src/soju/backend/adapters/llm/ollama.py",
+        "line": 37,
+        "token": "settings",
+        "text": "def from_settings(cls, settings: LlmSettings, *, client: httpx.AsyncClient | None = None) -> OllamaLlmProvider:"
+      },
+      {
+        "file": "src/soju/backend/adapters/llm/ollama.py",
+        "line": 38,
+        "token": "settings",
+        "text": "\"\"\"Build a provider from :class:`~soju.backend.config.settings.LlmSettings`.\"\"\""
+      },
+      {
+        "file": "src/soju/backend/adapters/llm/ollama.py",
+        "line": 40,
+        "token": "settings",
+        "text": "base_url=settings.base_url,"
+      },
+      {
+        "file": "src/soju/backend/adapters/llm/ollama.py",
+        "line": 41,
+        "token": "settings",
+        "text": "chat_model=settings.chat_model,"
+      },
+      {
+        "file": "src/soju/backend/adapters/llm/ollama.py",
+        "line": 42,
+        "token": "settings",
+        "text": "embed_model=settings.embed_model,"
+      },
+      {
+        "file": "src/soju/backend/adapters/llm/ollama.py",
+        "line": 43,
+        "token": "settings",
+        "text": "timeout_s=float(settings.timeout_s),"
+      },
+      {
+        "file": "src/soju/backend/adapters/tts/__init__.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from soju.backend.config.settings import TtsSettings"
+      },
+      {
+        "file": "src/soju/backend/adapters/tts/__init__.py",
+        "line": 12,
+        "token": "settings",
+        "text": "def build_tts_engine(settings: TtsSettings) -> TtsEngine:"
+      },
+      {
+        "file": "src/soju/backend/adapters/tts/__init__.py",
+        "line": 16,
+        "token": "settings",
+        "text": "TtsError: If ``settings.engine`` is unknown or piper is misconfigured at build time."
+      },
+      {
+        "file": "src/soju/backend/adapters/tts/__init__.py",
+        "line": 18,
+        "token": "settings",
+        "text": "if settings.engine == \"edge\":"
+      },
+      {
+        "file": "src/soju/backend/adapters/tts/__init__.py",
+        "line": 19,
+        "token": "settings",
+        "text": "return EdgeTtsEngine(default_voice=settings.voice)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

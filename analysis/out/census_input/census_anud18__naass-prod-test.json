@@ -1,0 +1,346 @@
+{
+  "full_name": "anud18/naass-prod-test",
+  "commit_sha": "adaa4588363d02e31cbf10222a5aac4c2954dd51",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 763,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 4
+  },
+  "depends_total": 763,
+  "coverage": {
+    "files_total": 370,
+    "files_production": 370,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 370,
+    "py_loc": 99675,
+    "import_table": {
+      "app": 1092,
+      "sqlalchemy": 526,
+      "typing": 278,
+      "logging": 128,
+      "alembic": 117,
+      "datetime": 117,
+      "fastapi": 100,
+      "pydantic": 45,
+      "io": 28,
+      "json": 26,
+      "reportlab": 24,
+      "os": 23,
+      "re": 23,
+      "asyncio": 21,
+      "openpyxl": 21,
+      "__future__": 19,
+      "enum": 19,
+      "urllib": 14,
+      "sys": 13,
+      "decimal": 11,
+      "uuid": 9,
+      "hashlib": 7,
+      "time": 7,
+      "pathlib": 7,
+      "minio": 7,
+      "functools": 6,
+      "dataclasses": 6,
+      "base64": 5,
+      "croniter": 5,
+      "httpx": 5,
+      "cryptography": 4,
+      "contextlib": 4,
+      "starlette": 4,
+      "traceback": 4,
+      "magic": 4,
+      "pandas": 4,
+      "collections": 4,
+      "argparse": 4,
+      "xml": 4,
+      "apscheduler": 4,
+      "zipfile": 3,
+      "redis": 3,
+      "zoneinfo": 3,
+      "PIL": 3,
+      "requests": 3,
+      "uvicorn": 2,
+      "random": 2,
+      "jwt": 2,
+      "math": 2,
+      "email": 2,
+      "pypdf": 2,
+      "calendar": 2,
+      "the": 1,
+      "csv": 1,
+      "being": 1,
+      "inspect": 1,
+      "pydantic_settings": 1,
+      "prometheus_client": 1,
+      "signal": 1,
+      "asyncpg": 1,
+      "abc": 1,
+      "hmac": 1,
+      "tenacity": 1,
+      "bad": 1,
+      "copy": 1,
+      "difflib": 1,
+      "html": 1,
+      "aiosmtplib": 1,
+      "tempfile": 1,
+      "unittest": 1,
+      "fastapi_mail": 1,
+      "google.generativeai": 1,
+      "aiohttp": 1,
+      "dateutil": 1,
+      "ast": 1,
+      "psycopg2": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 30,
+        "token": "settings",
+        "text": "# Set database URL from settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 32,
+        "token": "settings",
+        "text": "database_url = settings.database_url_sync if hasattr(settings, \"database_url_sync\") else settings.database_url"
+      },
+      {
+        "file": "backend/alembic/versions/0f8f3a9bbaaf_add_configuration_management_fields_and_.py",
+        "line": 25,
+        "token": "settings",
+        "text": "existing_columns = [col['name'] for col in inspector.get_columns('system_settings')]"
+      },
+      {
+        "file": "backend/alembic/versions/0f8f3a9bbaaf_add_configuration_management_fields_and_.py",
+        "line": 41,
+        "token": "settings",
+        "text": "# Add new columns to system_settings table only if they don't exist"
+      },
+      {
+        "file": "backend/alembic/versions/0f8f3a9bbaaf_add_configuration_management_fields_and_.py",
+        "line": 57,
+        "token": "settings",
+        "text": "op.add_column('system_settings', sa.Column(col_name, col_type, nullable=nullable, server_default=default))"
+      },
+      {
+        "file": "backend/alembic/versions/0f8f3a9bbaaf_add_configuration_management_fields_and_.py",
+        "line": 59,
+        "token": "settings",
+        "text": "op.add_column('system_settings', sa.Column(col_name, col_type, nullable=nullable))"
+      },
+      {
+        "file": "backend/alembic/versions/0f8f3a9bbaaf_add_configuration_management_fields_and_.py",
+        "line": 63,
+        "token": "settings",
+        "text": "op.create_foreign_key('system_settings_last_modified_by_fkey', 'system_settings', 'users', ['last_modified_by'], ['id'])"
+      },
+      {
+        "file": "backend/alembic/versions/0f8f3a9bbaaf_add_configuration_management_fields_and_.py",
+        "line": 66,
+        "token": "settings",
+        "text": "existing_constraints = [constraint['name'] for constraint in inspector.get_unique_constraints('system_settings')]"
+      },
+      {
+        "file": "backend/alembic/versions/0f8f3a9bbaaf_add_configuration_management_fields_and_.py",
+        "line": 67,
+        "token": "settings",
+        "text": "if 'system_settings_key_unique' not in existing_constraints:"
+      },
+      {
+        "file": "backend/alembic/versions/0f8f3a9bbaaf_add_configuration_management_fields_and_.py",
+        "line": 69,
+        "token": "settings",
+        "text": "op.create_unique_constraint('system_settings_key_unique', 'system_settings', ['key'])"
+      },
+      {
+        "file": "backend/alembic/versions/0f8f3a9bbaaf_add_configuration_management_fields_and_.py",
+        "line": 102,
+        "token": "settings",
+        "text": "op.drop_constraint('system_settings_last_modified_by_fkey', 'system_settings', type_='foreignkey')"
+      },
+      {
+        "file": "backend/alembic/versions/0f8f3a9bbaaf_add_configuration_management_fields_and_.py",
+        "line": 105,
+        "token": "settings",
+        "text": "op.drop_constraint('system_settings_key_unique', 'system_settings', type_='unique')"
+      },
+      {
+        "file": "backend/alembic/versions/0f8f3a9bbaaf_add_configuration_management_fields_and_.py",
+        "line": 107,
+        "token": "settings",
+        "text": "# Remove columns from system_settings"
+      },
+      {
+        "file": "backend/alembic/versions/0f8f3a9bbaaf_add_configuration_management_fields_and_.py",
+        "line": 108,
+        "token": "settings",
+        "text": "op.drop_column('system_settings', 'created_at')"
+      },
+      {
+        "file": "backend/alembic/versions/0f8f3a9bbaaf_add_configuration_management_fields_and_.py",
+        "line": 109,
+        "token": "settings",
+        "text": "op.drop_column('system_settings', 'last_modified_by')"
+      },
+      {
+        "file": "backend/alembic/versions/0f8f3a9bbaaf_add_configuration_management_fields_and_.py",
+        "line": 110,
+        "token": "settings",
+        "text": "op.drop_column('system_settings', 'default_value')"
+      },
+      {
+        "file": "backend/alembic/versions/0f8f3a9bbaaf_add_configuration_management_fields_and_.py",
+        "line": 111,
+        "token": "settings",
+        "text": "op.drop_column('system_settings', 'validation_regex')"
+      },
+      {
+        "file": "backend/alembic/versions/0f8f3a9bbaaf_add_configuration_management_fields_and_.py",
+        "line": 112,
+        "token": "settings",
+        "text": "op.drop_column('system_settings', 'description')"
+      },
+      {
+        "file": "backend/alembic/versions/0f8f3a9bbaaf_add_configuration_management_fields_and_.py",
+        "line": 113,
+        "token": "settings",
+        "text": "op.drop_column('system_settings', 'is_readonly')"
+      },
+      {
+        "file": "backend/alembic/versions/0f8f3a9bbaaf_add_configuration_management_fields_and_.py",
+        "line": 114,
+        "token": "settings",
+        "text": "op.drop_column('system_settings', 'is_sensitive')"
+      },
+      {
+        "file": "backend/alembic/versions/0f8f3a9bbaaf_add_configuration_management_fields_and_.py",
+        "line": 115,
+        "token": "settings",
+        "text": "op.drop_column('system_settings', 'data_type')"
+      },
+      {
+        "file": "backend/alembic/versions/0f8f3a9bbaaf_add_configuration_management_fields_and_.py",
+        "line": 116,
+        "token": "settings",
+        "text": "op.drop_column('system_settings', 'category')"
+      },
+      {
+        "file": "backend/alembic/versions/24becd31ed61_decrypt_empty_sensitive_values.py",
+        "line": 31,
+        "token": "settings",
+        "text": "\"\"\"Decrypt encrypted empty values in system_settings\"\"\""
+      },
+      {
+        "file": "backend/alembic/versions/24becd31ed61_decrypt_empty_sensitive_values.py",
+        "line": 50,
+        "token": "settings",
+        "text": "# Query all sensitive settings that allow empty values"
+      },
+      {
+        "file": "backend/alembic/versions/24becd31ed61_decrypt_empty_sensitive_values.py",
+        "line": 55,
+        "token": "settings",
+        "text": "FROM system_settings"
+      },
+      {
+        "file": "backend/alembic/versions/24becd31ed61_decrypt_empty_sensitive_values.py",
+        "line": 61,
+        "token": "settings",
+        "text": "settings_to_update = []"
+      },
+      {
+        "file": "backend/alembic/versions/24becd31ed61_decrypt_empty_sensitive_values.py",
+        "line": 72,
+        "token": "settings",
+        "text": "settings_to_update.append((setting_id, setting_key))"
+      },
+      {
+        "file": "backend/alembic/versions/24becd31ed61_decrypt_empty_sensitive_values.py",
+        "line": 78,
+        "token": "settings",
+        "text": "# Update settings with empty strings (unencrypted)"
+      },
+      {
+        "file": "backend/alembic/versions/24becd31ed61_decrypt_empty_sensitive_values.py",
+        "line": 79,
+        "token": "settings",
+        "text": "for setting_id, setting_key in settings_to_update:"
+      },
+      {
+        "file": "backend/alembic/versions/24becd31ed61_decrypt_empty_sensitive_values.py",
+        "line": 80,
+        "token": "settings",
+        "text": "bind.execute(sa.text(\"UPDATE system_settings SET value = '' WHERE id = :id\"), {\"id\": setting_id})"
+      },
+      {
+        "file": "backend/alembic/versions/24becd31ed61_decrypt_empty_sensitive_values.py",
+        "line": 83,
+        "token": "settings",
+        "text": "if settings_to_update:"
+      },
+      {
+        "file": "backend/alembic/versions/24becd31ed61_decrypt_empty_sensitive_values.py",
+        "line": 84,
+        "token": "settings",
+        "text": "print(f\"✅ Fixed {len(settings_to_update)} encrypted empty values\")"
+      },
+      {
+        "file": "backend/alembic/versions/59b65a4de996_001_complete_initial_schema.py",
+        "line": 89,
+        "token": "settings",
+        "text": "\"system_settings\","
+      },
+      {
+        "file": "backend/alembic/versions/5c2b79ec3cff_update_gemini_api_key_category.py",
+        "line": 24,
+        "token": "settings",
+        "text": "UPDATE system_settings"
+      },
+      {
+        "file": "backend/alembic/versions/5c2b79ec3cff_update_gemini_api_key_category.py",
+        "line": 36,
+        "token": "settings",
+        "text": "UPDATE system_settings"
+      },
+      {
+        "file": "backend/alembic/versions/691c27876bc0_add_email_test_mode_audit_table.py",
+        "line": 34,
+        "token": "settings",
+        "text": "{col[\"name\"] for col in inspector.get_columns(\"system_settings\")}"
+      },
+      {
+        "file": "backend/alembic/versions/691c27876bc0_add_email_test_mode_audit_table.py",
+        "line": 35,
+        "token": "settings",
+        "text": "if \"system_settings\" in existing_tables"
+      },
+      {
+        "file": "backend/alembic/versions/691c27876bc0_add_email_test_mode_audit_table.py",
+        "line": 67,
+        "token": "settings",
+        "text": "if \"system_settings\" in existing_tables:"
+      },
+      {
+        "file": "backend/alembic/versions/691c27876bc0_add_email_test_mode_audit_table.py",
+        "line": 68,
+        "token": "settings",
+        "text": "system_settings_columns = ["
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,254 @@
+{
+  "full_name": "parth022002/Resume-Analyser",
+  "commit_sha": "6d946281acb509174ece91b2eda4eb821388f5f2",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 19,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 2
+  },
+  "depends_total": 19,
+  "coverage": {
+    "files_total": 44,
+    "files_production": 42,
+    "files_test": 2,
+    "pct_production": 0.9545
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 44,
+    "py_loc": 3732,
+    "import_table": {
+      "app": 70,
+      "typing": 28,
+      "sqlalchemy": 19,
+      "fastapi": 16,
+      "logging": 11,
+      "re": 4,
+      "os": 4,
+      "urllib": 3,
+      "pydantic": 3,
+      "datetime": 3,
+      "json": 2,
+      "httpx": 2,
+      "sys": 2,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "uuid": 1,
+      "langgraph": 1,
+      "io": 1,
+      "pdfplumber": 1,
+      "pypdf": 1,
+      "dotenv": 1,
+      "pydantic_settings": 1,
+      "litellm": 1,
+      "asyncio": 1,
+      "math": 1,
+      "main": 1
+    },
+    "hits": [
+      {
+        "file": "backend/main.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "title=settings.PROJECT_NAME,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "openapi_url=f\"{settings.API_V1_STR}/openapi.json\","
+      },
+      {
+        "file": "backend/main.py",
+        "line": 21,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "\"system\": settings.PROJECT_NAME,"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 6,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router, prefix=\"/auth\", tags=[\"auth\"])"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "api_router.include_router(jobs.router, prefix=\"/jobs\", tags=[\"jobs\"])"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "api_router.include_router(applications.router, prefix=\"/applications\", tags=[\"applications\"])"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "api_router.include_router(target_companies.router, prefix=\"/target-companies\", tags=[\"target_companies\"])"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "api_router.include_router(templates.router, prefix=\"/templates\", tags=[\"templates\"])"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "api_router.include_router(chat.router, prefix=\"/chat\", tags=[\"chat\"])"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 12,
+        "token": "include_router",
+        "text": "api_router.include_router(analytics.router, prefix=\"/analytics\", tags=[\"analytics\"])"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 13,
+        "token": "include_router",
+        "text": "api_router.include_router(research.router, prefix=\"/research\", tags=[\"research\"])"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 37,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/core/email_service.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/core/email_service.py",
+        "line": 18,
+        "token": "settings",
+        "text": "api_key = settings.RESEND_API_KEY or os.getenv(\"RESEND_API_KEY\", \"\")"
+      },
+      {
+        "file": "backend/app/core/llm_router.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/core/model_router.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/core/model_router.py",
+        "line": 21,
+        "token": "settings",
+        "text": "0: settings.TIER_0_MODEL,"
+      },
+      {
+        "file": "backend/app/core/model_router.py",
+        "line": 22,
+        "token": "settings",
+        "text": "1: settings.TIER_1_MODEL,"
+      },
+      {
+        "file": "backend/app/core/model_router.py",
+        "line": 23,
+        "token": "settings",
+        "text": "2: settings.TIER_2_MODEL,"
+      },
+      {
+        "file": "backend/app/core/model_router.py",
+        "line": 33,
+        "token": "settings",
+        "text": "return cls.MODEL_MAP.get(tier, settings.TIER_0_MODEL)"
+      },
+      {
+        "file": "backend/app/core/model_router.py",
+        "line": 34,
+        "token": "settings",
+        "text": "return cls.MODEL_MAP.get(tier, settings.TIER_1_MODEL)"
+      },
+      {
+        "file": "backend/app/core/model_router.py",
+        "line": 50,
+        "token": "settings",
+        "text": "settings.OPENROUTER_API_KEY or"
+      },
+      {
+        "file": "backend/app/core/model_router.py",
+        "line": 51,
+        "token": "settings",
+        "text": "settings.GEMINI_API_KEY or"
+      },
+      {
+        "file": "backend/app/core/model_router.py",
+        "line": 52,
+        "token": "settings",
+        "text": "settings.GROQ_API_KEY or"
+      },
+      {
+        "file": "backend/app/core/model_router.py",
+        "line": 53,
+        "token": "settings",
+        "text": "settings.OPENAI_API_KEY"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 9,
+        "token": "settings",
+        "text": "db_url = settings.DATABASE_URL"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 9,
+        "token": "settings",
+        "text": "db_url = settings.DATABASE_URL"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 33
+}

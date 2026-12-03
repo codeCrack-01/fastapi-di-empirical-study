@@ -1,0 +1,300 @@
+{
+  "full_name": "xDynamo01/Image-Relevance-Auto-Tagging",
+  "commit_sha": "88138bae65e3c2eada8fabac18e1bdb8c9cd162e",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 15,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 15,
+  "coverage": {
+    "files_total": 58,
+    "files_production": 52,
+    "files_test": 6,
+    "pct_production": 0.8966
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 58,
+    "py_loc": 3436,
+    "import_table": {
+      "app": 152,
+      "sqlalchemy": 53,
+      "__future__": 18,
+      "uuid": 16,
+      "fastapi": 12,
+      "typing": 11,
+      "decimal": 11,
+      "datetime": 11,
+      "pydantic": 7,
+      "alembic": 5,
+      "pathlib": 5,
+      "dataclasses": 4,
+      "json": 3,
+      "pytest": 3,
+      "math": 2,
+      "re": 2,
+      "google.": 2,
+      "google.genai": 2,
+      "sys": 2,
+      "argparse": 2,
+      "logging": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "contextlib": 1,
+      "enum": 1,
+      "hashlib": 1,
+      "mimetypes": 1,
+      "shutil": 1,
+      "subprocess": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 16,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 23,
+        "token": "settings",
+        "text": "url=settings.database_url,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name, version=\"0.1.0\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 13,
+        "token": "include_router",
+        "text": "app.include_router(images_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 14,
+        "token": "include_router",
+        "text": "app.include_router(posts_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 15,
+        "token": "include_router",
+        "text": "app.include_router(reviews_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "\"name\": settings.app_name,"
+      },
+      {
+        "file": "app/api/images.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/api/images.py",
+        "line": 49,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/api/images.py",
+        "line": 50,
+        "token": "settings",
+        "text": "provider = get_embedding_provider(settings)"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 51,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/database/session.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/database/session.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/database/session.py",
+        "line": 11,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, pool_pre_ping=True)"
+      },
+      {
+        "file": "app/embeddings/providers.py",
+        "line": 91,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "app/embeddings/providers.py",
+        "line": 92,
+        "token": "settings",
+        "text": "self._api_key = settings.gemini_api_key"
+      },
+      {
+        "file": "app/embeddings/providers.py",
+        "line": 93,
+        "token": "settings",
+        "text": "self.model_name = settings.gemini_embedding_model"
+      },
+      {
+        "file": "app/embeddings/providers.py",
+        "line": 94,
+        "token": "settings",
+        "text": "self.timeout_seconds = settings.vision_timeout_seconds"
+      },
+      {
+        "file": "app/embeddings/providers.py",
+        "line": 129,
+        "token": "settings",
+        "text": "def get_embedding_provider(settings: Settings) -> EmbeddingProvider:"
+      },
+      {
+        "file": "app/embeddings/providers.py",
+        "line": 130,
+        "token": "settings",
+        "text": "if settings.embedding_provider.lower() == \"gemini\":"
+      },
+      {
+        "file": "app/embeddings/providers.py",
+        "line": 131,
+        "token": "settings",
+        "text": "return GeminiEmbeddingProvider(settings)"
+      },
+      {
+        "file": "app/evals/run_image_matching.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/evals/run_image_matching.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/evals/run_image_matching.py",
+        "line": 84,
+        "token": "settings",
+        "text": "if result.top_1_precision < settings.eval_min_top1_precision:"
+      },
+      {
+        "file": "app/evals/run_image_matching.py",
+        "line": 90,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/evals/run_image_matching.py",
+        "line": 100,
+        "token": "settings",
+        "text": "if result.top_1_precision < settings.eval_min_top1_precision:"
+      },
+      {
+        "file": "app/guard/mismatch_guard.py",
+        "line": 55,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "app/guard/mismatch_guard.py",
+        "line": 62,
+        "token": "settings",
+        "text": "if similarity_score < Decimal(str(settings.match_similarity_threshold)):"
+      },
+      {
+        "file": "app/guard/mismatch_guard.py",
+        "line": 67,
+        "token": "settings",
+        "text": "f\"Similarity {similarity_score:.2f} is below threshold {settings.match_similarity_threshold:.2f}.\","
+      },
+      {
+        "file": "app/guard/mismatch_guard.py",
+        "line": 73,
+        "token": "settings",
+        "text": "if image.low_confidence or confidence < Decimal(str(settings.vision_confidence_threshold)):"
+      },
+      {
+        "file": "app/guard/mismatch_guard.py",
+        "line": 78,
+        "token": "settings",
+        "text": "f\"Image confidence {confidence:.2f} is below threshold {settings.vision_confidence_threshold:.2f}.\","
+      },
+      {
+        "file": "app/services/image_processing.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/services/image_processing.py",
+        "line": 37,
+        "token": "settings",
+        "text": "def ingest_uploaded_image(session: Session, upload: UploadFile, settings: Settings | None = None) -> tuple[Image, ImageProcessingJob]:"
+      },
+      {
+        "file": "app/services/image_processing.py",
+        "line": 38,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "app/services/image_processing.py",
+        "line": 41,
+        "token": "settings",
+        "text": "_validate_mime_and_extension(filename, detected_mime_type, settings)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

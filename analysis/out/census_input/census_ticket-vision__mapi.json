@@ -1,0 +1,296 @@
+{
+  "full_name": "ticket-vision/mapi",
+  "commit_sha": "b161d0654ec1f82fef72496690c553079291bb4e",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 12,
+    "yield_dep_total": 0
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 60,
+    "files_production": 43,
+    "files_test": 17,
+    "pct_production": 0.7167
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 60,
+    "py_loc": 3856,
+    "import_table": {
+      "mapi": 53,
+      "__future__": 21,
+      "typing": 21,
+      "pydantic": 19,
+      "fastapi": 13,
+      "collections": 10,
+      "pytest": 7,
+      "json": 6,
+      "pathlib": 5,
+      "starlette": 4,
+      "httpx": 4,
+      "pydantic_ai": 3,
+      "sys": 2,
+      "re": 2,
+      "csv": 2,
+      "hypothesis": 2,
+      "argparse": 1,
+      "enum": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "time": 1,
+      "contextlib": 1,
+      "io": 1,
+      "math": 1,
+      "dataclasses": 1,
+      "subprocess": 1
+    },
+    "hits": [
+      {
+        "file": "src/mapi/main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from .core.config import settings"
+      },
+      {
+        "file": "src/mapi/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "app = FastAPI(**settings.build_fastapi_kwargs, lifespan=lifespan)"
+      },
+      {
+        "file": "src/mapi/main.py",
+        "line": 17,
+        "token": "add_middleware",
+        "text": "app.add_middleware(ResponseTimeMiddleware)"
+      },
+      {
+        "file": "src/mapi/main.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "app.include_router(api_v1_router)"
+      },
+      {
+        "file": "src/mapi/main.py",
+        "line": 43,
+        "token": "app.state",
+        "text": "schema_cached = getattr(request.app.state, \"openapi_schema\", None) is not None"
+      },
+      {
+        "file": "src/mapi/api/v1/router.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from ...core.config import settings"
+      },
+      {
+        "file": "src/mapi/api/v1/router.py",
+        "line": 16,
+        "token": "settings",
+        "text": "row_progression_tags: list[str | Enum] = [settings.row_progression_tag]"
+      },
+      {
+        "file": "src/mapi/api/v1/router.py",
+        "line": 17,
+        "token": "settings",
+        "text": "ticketmaster_discovery_tags: list[str | Enum] = [settings.ticketmaster_discovery_tag]"
+      },
+      {
+        "file": "src/mapi/api/v1/router.py",
+        "line": 18,
+        "token": "settings",
+        "text": "ticketmaster_maps_tags: list[str | Enum] = [settings.ticketmaster_maps_tag]"
+      },
+      {
+        "file": "src/mapi/api/v1/router.py",
+        "line": 19,
+        "token": "settings",
+        "text": "ticketmaster_enrichment_tags: list[str | Enum] = [settings.ticketmaster_enrichment_tag]"
+      },
+      {
+        "file": "src/mapi/api/v1/router.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "api_v1_router.include_router("
+      },
+      {
+        "file": "src/mapi/api/v1/router.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "api_v1_router.include_router("
+      },
+      {
+        "file": "src/mapi/api/v1/router.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "api_v1_router.include_router("
+      },
+      {
+        "file": "src/mapi/api/v1/router.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "api_v1_router.include_router("
+      },
+      {
+        "file": "src/mapi/core/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/mapi/core/config.py",
+        "line": 23,
+        "token": "settings",
+        "text": "\"\"\"Application settings configuration.\"\"\""
+      },
+      {
+        "file": "src/mapi/core/config.py",
+        "line": 95,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/mapi/core/config.py",
+        "line": 101,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/mapi/core/middleware.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "src/mapi/core/middleware.py",
+        "line": 29,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/mapi/core/middleware.py",
+        "line": 31,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "src/mapi/core/middleware.py",
+        "line": 32,
+        "token": "settings",
+        "text": "allow_credentials=settings.cors_allow_credentials,"
+      },
+      {
+        "file": "src/mapi/core/middleware.py",
+        "line": 33,
+        "token": "settings",
+        "text": "allow_methods=settings.cors_allow_methods,"
+      },
+      {
+        "file": "src/mapi/core/openapi_custom.py",
+        "line": 33,
+        "token": "app.state",
+        "text": "hasattr(fastapi_app.state, \"openapi_schema\")"
+      },
+      {
+        "file": "src/mapi/core/openapi_custom.py",
+        "line": 34,
+        "token": "app.state",
+        "text": "and fastapi_app.state.openapi_schema is not None"
+      },
+      {
+        "file": "src/mapi/core/openapi_custom.py",
+        "line": 36,
+        "token": "app.state",
+        "text": "return cast(\"dict[str, Any]\", fastapi_app.state.openapi_schema)"
+      },
+      {
+        "file": "src/mapi/core/openapi_custom.py",
+        "line": 39,
+        "token": "app.state",
+        "text": "fastapi_app.state.openapi_schema = custom_schema"
+      },
+      {
+        "file": "src/mapi/core/state.py",
+        "line": 11,
+        "token": "app.state",
+        "text": "app.state.openapi_schema = None"
+      },
+      {
+        "file": "src/mapi/providers/ticketmaster_discovery/client.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from mapi.core.config import Settings, get_settings"
+      },
+      {
+        "file": "src/mapi/providers/ticketmaster_discovery/client.py",
+        "line": 17,
+        "token": "settings",
+        "text": "settings: Settings | None = None,"
+      },
+      {
+        "file": "src/mapi/providers/ticketmaster_discovery/client.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "self.settings = settings or get_settings()"
+      },
+      {
+        "file": "src/mapi/providers/ticketmaster_discovery/client.py",
+        "line": 50,
+        "token": "settings",
+        "text": "return f\"{self.settings.ticketmaster_discovery_base_url.rstrip('/')}{path}\""
+      },
+      {
+        "file": "src/mapi/providers/ticketmaster_discovery/client.py",
+        "line": 53,
+        "token": "settings",
+        "text": "if not self.settings.ticketmaster_discovery_enabled:"
+      },
+      {
+        "file": "src/mapi/providers/ticketmaster_discovery/client.py",
+        "line": 57,
+        "token": "settings",
+        "text": "if not self.settings.ticketmaster_api_key:"
+      },
+      {
+        "file": "src/mapi/providers/ticketmaster_discovery/client.py",
+        "line": 61,
+        "token": "settings",
+        "text": "return {\"apikey\": self.settings.ticketmaster_api_key, **params}"
+      },
+      {
+        "file": "src/mapi/providers/ticketmaster_discovery/client.py",
+        "line": 96,
+        "token": "settings",
+        "text": "timeout=self.settings.ticketmaster_discovery_timeout_seconds,"
+      },
+      {
+        "file": "src/mapi/providers/ticketmaster_discovery/client.py",
+        "line": 103,
+        "token": "settings",
+        "text": "timeout=self.settings.ticketmaster_discovery_timeout_seconds,"
+      },
+      {
+        "file": "src/mapi/providers/ticketmaster_maps/client.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from mapi.core.config import Settings, get_settings"
+      },
+      {
+        "file": "src/mapi/providers/ticketmaster_maps/client.py",
+        "line": 24,
+        "token": "settings",
+        "text": "settings: Settings | None = None,"
+      },
+      {
+        "file": "src/mapi/providers/ticketmaster_maps/client.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "self.settings = settings or get_settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

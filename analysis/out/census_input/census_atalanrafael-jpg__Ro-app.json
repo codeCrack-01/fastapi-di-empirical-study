@@ -1,0 +1,326 @@
+{
+  "full_name": "atalanrafael-jpg/Ro-app",
+  "commit_sha": "ec13ac27375847d8caa8bb5b944f7fbd000a0904",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 2,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 2,
+  "coverage": {
+    "files_total": 90,
+    "files_production": 69,
+    "files_test": 21,
+    "pct_production": 0.7667
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 90,
+    "py_loc": 8104,
+    "import_table": {
+      "__future__": 50,
+      "pathlib": 35,
+      "json": 30,
+      "os": 29,
+      "re": 22,
+      "typing": 21,
+      "hashlib": 19,
+      "sys": 17,
+      "datetime": 16,
+      "urllib": 16,
+      "app": 13,
+      "httpx": 13,
+      "time": 11,
+      "dataclasses": 10,
+      "pytest": 9,
+      "collections": 9,
+      "agent_runtime": 8,
+      "mcp": 7,
+      "asyncio": 5,
+      "enum": 4,
+      "pydantic": 4,
+      "openai": 4,
+      "fastapi": 3,
+      "dotenv": 3,
+      "subprocess": 3,
+      "importlib": 3,
+      "scripts": 3,
+      "logging": 2,
+      "secrets": 2,
+      "jwt": 2,
+      "agents": 2,
+      "html": 2,
+      "yaml": 2,
+      "concurrent": 1,
+      "unittest": 1,
+      "control_plane": 1,
+      "anthropic": 1,
+      "pydantic_settings": 1,
+      "google.auth": 1,
+      "google.oauth2": 1,
+      "google_auth_oauthlib": 1,
+      "googleapiclient": 1,
+      "contextlib": 1,
+      "random": 1,
+      "requests": 1,
+      "marsel_api_inventory_v20_29": 1,
+      "marsel_api_inventory_v20_31": 1,
+      "platform": 1,
+      "torch": 1,
+      "coreai": 1,
+      "coreai_torch": 1,
+      "argparse": 1,
+      "spellchecker": 1,
+      "cryptography": 1,
+      "inspect": 1,
+      "threading": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 51,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/gmail_oauth.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "app/gmail_oauth.py",
+        "line": 59,
+        "token": "settings",
+        "text": "account = settings.gmail_account_email.strip().lower()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "if settings.mcp_http_enabled:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "(\"MCP_RESOURCE_SERVER_URL\", settings.mcp_resource_server_url),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "(\"MCP_AUTH_ISSUER\", settings.mcp_auth_issuer),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "(\"MCP_AUTH_JWKS_URL\", settings.mcp_auth_jwks_url),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "jwks_url=settings.mcp_auth_jwks_url,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "issuer=settings.mcp_auth_issuer,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "audience=settings.mcp_resource_server_url,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "mcp_http.settings.streamable_http_path = \"/\""
+      },
+      {
+        "file": "app/main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "configured = settings.marsel_internal_api_key"
+      },
+      {
+        "file": "app/main.py",
+        "line": 80,
+        "token": "settings",
+        "text": "\"status\": \"ready\" if settings.roapp_base_url else \"not_configured\","
+      },
+      {
+        "file": "app/main.py",
+        "line": 83,
+        "token": "settings",
+        "text": "\"mcp_http_enabled\": settings.mcp_http_enabled,"
+      },
+      {
+        "file": "app/mcp_server.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from mcp.server.auth.settings import AuthSettings"
+      },
+      {
+        "file": "app/mcp_server.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "app/mcp_server.py",
+        "line": 31,
+        "token": "settings",
+        "text": "if not settings.mcp_resource_server_url or not settings.mcp_auth_issuer:"
+      },
+      {
+        "file": "app/mcp_server.py",
+        "line": 37,
+        "token": "settings",
+        "text": "issuer_url=AnyHttpUrl(settings.mcp_auth_issuer),"
+      },
+      {
+        "file": "app/mcp_server.py",
+        "line": 38,
+        "token": "settings",
+        "text": "resource_server_url=AnyHttpUrl(settings.mcp_resource_server_url),"
+      },
+      {
+        "file": "app/mcp_server.py",
+        "line": 39,
+        "token": "settings",
+        "text": "required_scopes=settings.mcp_required_scopes,"
+      },
+      {
+        "file": "app/mcp_server.py",
+        "line": 81,
+        "token": "settings",
+        "text": "\"status\": \"ready\" if settings.roapp_api_key else \"not_configured\","
+      },
+      {
+        "file": "app/mcp_server.py",
+        "line": 82,
+        "token": "settings",
+        "text": "\"roapp_api_base_configured\": bool(settings.roapp_base_url),"
+      },
+      {
+        "file": "app/mcp_server.py",
+        "line": 83,
+        "token": "settings",
+        "text": "\"roapp_api_key_configured\": bool(settings.roapp_api_key),"
+      },
+      {
+        "file": "app/mcp_server.py",
+        "line": 84,
+        "token": "settings",
+        "text": "\"mcp_http_enabled\": settings.mcp_http_enabled,"
+      },
+      {
+        "file": "app/mcp_server.py",
+        "line": 86,
+        "token": "settings",
+        "text": "settings.mcp_auth_issuer and settings.mcp_resource_server_url"
+      },
+      {
+        "file": "app/mcp_server.py",
+        "line": 88,
+        "token": "settings",
+        "text": "\"required_scopes\": settings.mcp_required_scopes,"
+      },
+      {
+        "file": "app/openai_ads.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "app/openai_ads.py",
+        "line": 46,
+        "token": "settings",
+        "text": "self.base_url = settings.openai_ads_base_url.rstrip(\"/\")"
+      },
+      {
+        "file": "app/openai_ads.py",
+        "line": 47,
+        "token": "settings",
+        "text": "self.pixel_id = settings.openai_ads_pixel_id"
+      },
+      {
+        "file": "app/openai_ads.py",
+        "line": 48,
+        "token": "settings",
+        "text": "self.api_key = settings.openai_ads_conversions_api_key"
+      },
+      {
+        "file": "app/openai_ads.py",
+        "line": 49,
+        "token": "settings",
+        "text": "self.timeout = settings.openai_ads_timeout_seconds"
+      },
+      {
+        "file": "app/openai_ads.py",
+        "line": 50,
+        "token": "settings",
+        "text": "self.integration_source = settings.openai_ads_integration_source"
+      },
+      {
+        "file": "app/openai_ads.py",
+        "line": 105,
+        "token": "settings",
+        "text": "validate_only=settings.openai_ads_validate_only if validate_only is None else validate_only,"
+      },
+      {
+        "file": "app/openai_ads.py",
+        "line": 142,
+        "token": "settings",
+        "text": "event_source_url = self._sanitize_source_url(source_url or settings.openai_ads_source_url)"
+      },
+      {
+        "file": "app/openai_ads.py",
+        "line": 148,
+        "token": "settings",
+        "text": "\"currency\": (currency or settings.openai_ads_default_currency).upper(),"
+      },
+      {
+        "file": "app/roapp_client.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "app/roapp_client.py",
+        "line": 21,
+        "token": "settings",
+        "text": "self.base_url = settings.roapp_base_url.rstrip(\"/\")"
+      },
+      {
+        "file": "app/roapp_client.py",
+        "line": 22,
+        "token": "settings",
+        "text": "self.timeout = settings.roapp_timeout_seconds"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

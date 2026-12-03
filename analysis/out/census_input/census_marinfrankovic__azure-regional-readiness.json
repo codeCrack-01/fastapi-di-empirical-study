@@ -1,0 +1,195 @@
+{
+  "full_name": "marinfrankovic/azure-regional-readiness",
+  "commit_sha": "5e276c299460873aee6c6dd7f3c3860994b17b93",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 15,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 15,
+  "coverage": {
+    "files_total": 22,
+    "files_production": 18,
+    "files_test": 4,
+    "pct_production": 0.8182
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 22,
+    "py_loc": 1826,
+    "import_table": {
+      "sqlalchemy": 15,
+      "azure.mgmt": 10,
+      "app": 10,
+      "fastapi": 6,
+      "uuid": 5,
+      "typing": 4,
+      "pathlib": 3,
+      "pydantic": 3,
+      "collections": 2,
+      "json": 2,
+      "azure.core": 2,
+      "__future__": 2,
+      "datetime": 2,
+      "alembic": 2,
+      "pytest": 2,
+      "base64": 1,
+      "hashlib": 1,
+      "hmac": 1,
+      "time": 1,
+      "azure.identity": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "csv": 1,
+      "io": 1,
+      "logging": 1,
+      "asyncio": 1,
+      "pytest_asyncio": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/auth.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 22,
+        "token": "settings",
+        "text": "path = settings.user_file_path"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 26,
+        "token": "settings",
+        "text": "if settings.app_password:"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 27,
+        "token": "settings",
+        "text": "return AppUser(username=settings.app_username, password=settings.app_password)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "secret = get_settings().app_session_secret.encode(\"utf-8\")"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 31,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, pool_pre_ping=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name, version=\"1.0.0\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 19,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list or [\"*\"],"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 129,
+        "token": "settings",
+        "text": "frontend_dist = Path(settings.frontend_dist).resolve()"
+      },
+      {
+        "file": "backend/migrations/env.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/migrations/env.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "backend/migrations/env.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "context.configure(url=get_settings().database_url, target_metadata=target_metadata, literal_binds=True, dialect_opts={\"paramstyle\": \"named\"})"
+      },
+      {
+        "file": "backend/tests/test_auth.py",
+        "line": 2,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/tests/test_auth.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      },
+      {
+        "file": "backend/tests/test_auth.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 23
+}

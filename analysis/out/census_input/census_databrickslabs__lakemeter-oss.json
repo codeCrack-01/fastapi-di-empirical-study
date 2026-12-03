@@ -1,0 +1,335 @@
+{
+  "full_name": "databrickslabs/lakemeter-oss",
+  "commit_sha": "ab0dfcbfdc1627ea77d052d44b97be7860e34a48",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 96,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 2
+  },
+  "depends_total": 96,
+  "coverage": {
+    "files_total": 466,
+    "files_production": 172,
+    "files_test": 294,
+    "pct_production": 0.3691
+  },
+  "stars_gh": 58,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 501,
+    "py_loc": 89149,
+    "import_table": {
+      "app": 454,
+      "tests": 212,
+      "pytest": 201,
+      "sqlalchemy": 101,
+      "psycopg2": 93,
+      "os": 85,
+      "datetime": 68,
+      "sys": 58,
+      "fastapi": 55,
+      "uuid": 48,
+      "json": 45,
+      "databricks": 44,
+      "types": 41,
+      "typing": 39,
+      "pathlib": 36,
+      "pandas": 32,
+      "logging": 24,
+      "math": 21,
+      "re": 18,
+      "upgrader": 18,
+      "openpyxl": 17,
+      "tabulate": 16,
+      "io": 15,
+      "__future__": 15,
+      "time": 14,
+      "requests": 13,
+      "pydantic": 11,
+      "base64": 10,
+      "xlsxwriter": 10,
+      "subprocess": 9,
+      "tempfile": 9,
+      "dataclasses": 7,
+      "argparse": 7,
+      "unittest": 7,
+      "decimal": 6,
+      "asyncio": 4,
+      "gif_ui_helpers": 4,
+      "PIL": 4,
+      "lakebase_autoscaling": 4,
+      "socket": 4,
+      "threading": 3,
+      "hashlib": 3,
+      "playwright": 3,
+      "csv": 3,
+      "shutil": 3,
+      "ast": 3,
+      "importlib": 3,
+      "yaml": 3,
+      "urllib": 2,
+      "httpx": 2,
+      "dotenv": 2,
+      "collections": 2,
+      "cursor": 2,
+      "secrets": 2,
+      "pydantic_settings": 1,
+      "traceback": 1,
+      "cachetools": 1,
+      "edge_tts": 1,
+      "Unity": 1,
+      "gif_workflow_frames": 1,
+      "gif_workflow_frames_2": 1,
+      "gif_workflow_frames_3": 1,
+      "configparser": 1,
+      "google.protobuf": 1,
+      "validate_release": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application configuration settings.\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from environment variables.\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 71,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 82,
+        "token": "settings",
+        "text": "if settings.is_production:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 90,
+        "token": "settings",
+        "text": "log_level = getattr(logging, settings.log_level.upper(), logging.INFO)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 97,
+        "token": "settings",
+        "text": "if settings.is_production:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 103,
+        "token": "settings",
+        "text": "\"\"\"Get a logger instance with environment-aware settings.\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 110,
+        "token": "settings",
+        "text": "if not settings.is_production:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 116,
+        "token": "settings",
+        "text": "if not settings.is_production:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings, setup_logging, log_info"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "log_info(f\"Starting Lakemeter API (environment: {settings.environment})\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(estimates_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(line_items_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "app.include_router(workload_types_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "app.include_router(users_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "app.include_router(export_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(vm_pricing_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(calculate_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(reference_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(chat_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/auth/token_manager.py",
+        "line": 54,
+        "token": "settings",
+        "text": "# Load settings from environment variables"
+      },
+      {
+        "file": "backend/app/routes/calculate/__init__.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "router.include_router(jobs_router)"
+      },
+      {
+        "file": "backend/app/routes/calculate/__init__.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "router.include_router(all_purpose_router)"
+      },
+      {
+        "file": "backend/app/routes/calculate/__init__.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "router.include_router(dbsql_router)"
+      },
+      {
+        "file": "backend/app/routes/calculate/__init__.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "router.include_router(dlt_router)"
+      },
+      {
+        "file": "backend/app/routes/calculate/__init__.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "router.include_router(model_serving_router)"
+      },
+      {
+        "file": "backend/app/routes/calculate/__init__.py",
+        "line": 23,
+        "token": "include_router",
+        "text": "router.include_router(fmapi_router)"
+      },
+      {
+        "file": "backend/app/routes/calculate/__init__.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "router.include_router(vector_search_router)"
+      },
+      {
+        "file": "backend/app/routes/calculate/__init__.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "router.include_router(lakebase_router)"
+      },
+      {
+        "file": "backend/app/routes/calculate/__init__.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "router.include_router(databricks_apps_router)"
+      },
+      {
+        "file": "backend/app/routes/calculate/__init__.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "router.include_router(ai_parse_router)"
+      },
+      {
+        "file": "backend/app/routes/calculate/__init__.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "router.include_router(shutterstock_router)"
+      },
+      {
+        "file": "backend/app/routes/calculate/__init__.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "router.include_router(lakeflow_connect_router)"
+      },
+      {
+        "file": "backend/app/routes/reference/__init__.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "router.include_router(clouds_regions_router)"
+      },
+      {
+        "file": "backend/app/routes/reference/__init__.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "router.include_router(instances_router)"
+      },
+      {
+        "file": "backend/app/routes/reference/__init__.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "router.include_router(dbsql_router)"
+      },
+      {
+        "file": "backend/app/routes/reference/__init__.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "router.include_router(dlt_router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

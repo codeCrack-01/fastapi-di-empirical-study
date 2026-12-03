@@ -1,0 +1,337 @@
+{
+  "full_name": "BlessedRebuS/Krawl",
+  "commit_sha": "fe9ec07df19a075d877b2e36bc63cd48004d32b7",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 56,
+    "files_production": 55,
+    "files_test": 1,
+    "pct_production": 0.9821
+  },
+  "stars_gh": 556,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 56,
+    "py_loc": 15590,
+    "import_table": {
+      "config": 41,
+      "database": 30,
+      "logger": 30,
+      "sqlalchemy": 21,
+      "datetime": 20,
+      "models": 19,
+      "fastapi": 15,
+      "os": 14,
+      "dashboard_cache": 13,
+      "typing": 11,
+      "sys": 10,
+      "dependencies": 9,
+      "pathlib": 9,
+      "logging": 9,
+      "asyncio": 9,
+      "routes": 8,
+      "metrics_counters": 7,
+      "wordlists": 7,
+      "sanitizer": 7,
+      "firewall": 7,
+      "re": 6,
+      "starlette": 6,
+      "base64": 5,
+      "requests": 4,
+      "json": 4,
+      "threading": 4,
+      "time": 4,
+      "apscheduler": 4,
+      "urllib": 4,
+      "sqlite3": 4,
+      "generators": 3,
+      "generative_ai": 3,
+      "random": 3,
+      "prometheus_client": 3,
+      "collections": 3,
+      "ip_utils": 3,
+      "argparse": 2,
+      "tracker": 2,
+      "middleware": 2,
+      "yaml": 2,
+      "secrets": 2,
+      "templates": 2,
+      "ipaddress": 2,
+      "importlib": 2,
+      "deception_responses": 2,
+      "metrics": 2,
+      "geo_utils": 2,
+      "gc": 1,
+      "contextlib": 1,
+      "tasks_master": 1,
+      "dataclasses": 1,
+      "redis": 1,
+      "jinja2": 1,
+      "aiohttp": 1,
+      "string": 1,
+      "html": 1,
+      "functools": 1,
+      "stat": 1,
+      "migrations": 1,
+      "abc": 1,
+      "hmac": 1,
+      "io": 1,
+      "zipfile": 1,
+      "pydantic": 1,
+      "shutil": 1,
+      "subprocess": 1,
+      "zoneinfo": 1
+    },
+    "hits": [
+      {
+        "file": "src/app.py",
+        "line": 16,
+        "token": "get_config",
+        "text": "from config import get_config"
+      },
+      {
+        "file": "src/app.py",
+        "line": 32,
+        "token": "get_config",
+        "text": "config = get_config()"
+      },
+      {
+        "file": "src/app.py",
+        "line": 128,
+        "token": "get_provider",
+        "text": "get_provider,"
+      },
+      {
+        "file": "src/app.py",
+        "line": 134,
+        "token": "get_provider",
+        "text": "provider = get_provider()"
+      },
+      {
+        "file": "src/app.py",
+        "line": 153,
+        "token": "app.state",
+        "text": "# Store in app.state for dependency injection"
+      },
+      {
+        "file": "src/app.py",
+        "line": 154,
+        "token": "app.state",
+        "text": "app.state.config = config"
+      },
+      {
+        "file": "src/app.py",
+        "line": 155,
+        "token": "app.state",
+        "text": "app.state.tracker = tracker"
+      },
+      {
+        "file": "src/app.py",
+        "line": 173,
+        "token": "app.state",
+        "text": "app.state.webpages = webpages"
+      },
+      {
+        "file": "src/app.py",
+        "line": 176,
+        "token": "app.state",
+        "text": "app.state.counter = config.canary_token_tries"
+      },
+      {
+        "file": "src/app.py",
+        "line": 233,
+        "token": "add_middleware",
+        "text": "application.add_middleware(DeceptionMiddleware)"
+      },
+      {
+        "file": "src/app.py",
+        "line": 238,
+        "token": "add_middleware",
+        "text": "application.add_middleware(BanCheckMiddleware)"
+      },
+      {
+        "file": "src/app.py",
+        "line": 248,
+        "token": "request.state",
+        "text": "if getattr(request.state, \"banned\", False):"
+      },
+      {
+        "file": "src/app.py",
+        "line": 255,
+        "token": "app.state",
+        "text": "config = request.app.state.config"
+      },
+      {
+        "file": "src/app.py",
+        "line": 266,
+        "token": "app.state",
+        "text": "tracker = request.app.state.tracker"
+      },
+      {
+        "file": "src/app.py",
+        "line": 278,
+        "token": "get_config",
+        "text": "config = get_config()"
+      },
+      {
+        "file": "src/app.py",
+        "line": 305,
+        "token": "include_router",
+        "text": "application.include_router(dashboard_router, prefix=dashboard_prefix)"
+      },
+      {
+        "file": "src/app.py",
+        "line": 306,
+        "token": "include_router",
+        "text": "application.include_router(api_router, prefix=dashboard_prefix)"
+      },
+      {
+        "file": "src/app.py",
+        "line": 307,
+        "token": "include_router",
+        "text": "application.include_router(htmx_router, prefix=dashboard_prefix)"
+      },
+      {
+        "file": "src/app.py",
+        "line": 313,
+        "token": "include_router",
+        "text": "application.include_router(honeypot_router)"
+      },
+      {
+        "file": "src/config.py",
+        "line": 21,
+        "token": "settings",
+        "text": "# PostgreSQL settings (scalable mode)"
+      },
+      {
+        "file": "src/config.py",
+        "line": 28,
+        "token": "settings",
+        "text": "# Redis settings (scalable mode)"
+      },
+      {
+        "file": "src/config.py",
+        "line": 58,
+        "token": "settings",
+        "text": "# Crawl limiting settings - for legitimate vs malicious crawlers"
+      },
+      {
+        "file": "src/config.py",
+        "line": 65,
+        "token": "settings",
+        "text": "# backup job settings"
+      },
+      {
+        "file": "src/config.py",
+        "line": 69,
+        "token": "settings",
+        "text": "# Database settings"
+      },
+      {
+        "file": "src/config.py",
+        "line": 74,
+        "token": "settings",
+        "text": "# Analyzer settings"
+      },
+      {
+        "file": "src/config.py",
+        "line": 82,
+        "token": "settings",
+        "text": "# Tarpit settings - opt-in feature to slow down and confuse AI crawlers"
+      },
+      {
+        "file": "src/config.py",
+        "line": 88,
+        "token": "settings",
+        "text": "# AI generation settings"
+      },
+      {
+        "file": "src/config.py",
+        "line": 100,
+        "token": "settings",
+        "text": "# Custom page template settings"
+      },
+      {
+        "file": "src/config.py",
+        "line": 104,
+        "token": "settings",
+        "text": "# Deception pages import settings"
+      },
+      {
+        "file": "src/config.py",
+        "line": 381,
+        "token": "get_config",
+        "text": "def get_config() -> Config:"
+      },
+      {
+        "file": "src/dashboard_cache.py",
+        "line": 49,
+        "token": "settings",
+        "text": "redis_config: Redis connection settings (host, port, db, password)"
+      },
+      {
+        "file": "src/dependencies.py",
+        "line": 56,
+        "token": "app.state",
+        "text": "return request.app.state.tracker"
+      },
+      {
+        "file": "src/dependencies.py",
+        "line": 60,
+        "token": "app.state",
+        "text": "return request.app.state.config"
+      },
+      {
+        "file": "src/generative_ai.py",
+        "line": 70,
+        "token": "get_config",
+        "text": "from config import get_config"
+      },
+      {
+        "file": "src/generative_ai.py",
+        "line": 72,
+        "token": "get_config",
+        "text": "config = get_config()"
+      },
+      {
+        "file": "src/generative_ai.py",
+        "line": 152,
+        "token": "get_config",
+        "text": "from config import get_config"
+      },
+      {
+        "file": "src/generative_ai.py",
+        "line": 154,
+        "token": "get_config",
+        "text": "config = get_config()"
+      },
+      {
+        "file": "src/generative_ai.py",
+        "line": 160,
+        "token": "get_config",
+        "text": "from config import get_config"
+      },
+      {
+        "file": "src/generative_ai.py",
+        "line": 162,
+        "token": "get_config",
+        "text": "config = get_config()"
+      },
+      {
+        "file": "src/generative_ai.py",
+        "line": 169,
+        "token": "get_config",
+        "text": "from config import get_config"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

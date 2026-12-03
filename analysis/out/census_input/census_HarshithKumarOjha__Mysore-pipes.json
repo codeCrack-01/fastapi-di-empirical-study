@@ -1,0 +1,290 @@
+{
+  "full_name": "HarshithKumarOjha/Mysore-pipes",
+  "commit_sha": "9da09362e5fee542cdb0a0029239f4b795a52572",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 20,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 20,
+  "coverage": {
+    "files_total": 15,
+    "files_production": 15,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 15,
+    "py_loc": 1223,
+    "import_table": {
+      "fastapi": 11,
+      "datetime": 8,
+      "bson": 8,
+      "reportlab": 5,
+      "typing": 3,
+      "openpyxl": 3,
+      "app": 2,
+      "jose": 2,
+      "asyncio": 1,
+      "getpass": 1,
+      "passlib": 1,
+      "os": 1,
+      "dotenv": 1,
+      "copy": 1,
+      "dataclasses": 1,
+      "motor": 1,
+      "contextlib": 1,
+      "pathlib": 1,
+      "pydantic": 1,
+      "io": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/auth.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 28,
+        "token": "settings",
+        "text": "minutes=expires_minutes or settings.ACCESS_TOKEN_EXPIRE_MINUTES"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 31,
+        "token": "settings",
+        "text": "return jwt.encode(to_encode, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 41,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM])"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 26,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 119,
+        "token": "settings",
+        "text": "self.site_settings = _InMemoryCollection()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 123,
+        "token": "settings",
+        "text": "if not settings.MONGODB_URI:"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 126,
+        "token": "settings",
+        "text": "state.client = AsyncIOMotorClient(settings.MONGODB_URI)"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 127,
+        "token": "settings",
+        "text": "state.db = state.client[settings.MONGODB_DB_NAME]"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from .routers import auth, parties, orders, chat, site_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "app = FastAPI(title=f\"{settings.COMPANY_NAME} Sales Platform API\", lifespan=lifespan)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "allow_origins=settings.CORS_ORIGINS,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(parties.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(orders.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(chat.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(site_settings.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"company\": settings.COMPANY_NAME}"
+      },
+      {
+        "file": "backend/app/routers/chat.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/routers/chat.py",
+        "line": 64,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM])"
+      },
+      {
+        "file": "backend/app/routers/orders.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/routers/orders.py",
+        "line": 311,
+        "token": "settings",
+        "text": "pdf_bytes = _build_bill_pdf(order, party, settings.COMPANY_NAME)"
+      },
+      {
+        "file": "backend/app/routers/orders.py",
+        "line": 328,
+        "token": "settings",
+        "text": "xlsx_bytes = _build_bill_xlsx(order, party, settings.COMPANY_NAME)"
+      },
+      {
+        "file": "backend/app/routers/site_settings.py",
+        "line": 9,
+        "token": "settings",
+        "text": "router = APIRouter(prefix=\"/api/site-settings\", tags=[\"site-settings\"])"
+      },
+      {
+        "file": "backend/app/routers/site_settings.py",
+        "line": 11,
+        "token": "settings",
+        "text": "SETTINGS_ID = \"site_settings\""
+      },
+      {
+        "file": "backend/app/routers/site_settings.py",
+        "line": 41,
+        "token": "settings",
+        "text": "async def _get_or_create_settings(db):"
+      },
+      {
+        "file": "backend/app/routers/site_settings.py",
+        "line": 42,
+        "token": "settings",
+        "text": "doc = await db.site_settings.find_one({\"_id\": SETTINGS_ID})"
+      },
+      {
+        "file": "backend/app/routers/site_settings.py",
+        "line": 44,
+        "token": "settings",
+        "text": "await db.site_settings.insert_one(DEFAULT_SETTINGS.copy())"
+      },
+      {
+        "file": "backend/app/routers/site_settings.py",
+        "line": 45,
+        "token": "settings",
+        "text": "doc = await db.site_settings.find_one({\"_id\": SETTINGS_ID})"
+      },
+      {
+        "file": "backend/app/routers/site_settings.py",
+        "line": 50,
+        "token": "settings",
+        "text": "async def get_site_settings(_current_user: dict = Depends(get_current_user)):"
+      },
+      {
+        "file": "backend/app/routers/site_settings.py",
+        "line": 52,
+        "token": "settings",
+        "text": "doc = await _get_or_create_settings(db)"
+      },
+      {
+        "file": "backend/app/routers/site_settings.py",
+        "line": 57,
+        "token": "settings",
+        "text": "async def update_site_settings(payload: SiteSettingsUpdate, current_user: dict = Depends(get_current_user)):"
+      },
+      {
+        "file": "backend/app/routers/site_settings.py",
+        "line": 59,
+        "token": "settings",
+        "text": "doc = await _get_or_create_settings(db)"
+      },
+      {
+        "file": "backend/app/routers/site_settings.py",
+        "line": 67,
+        "token": "settings",
+        "text": "raise HTTPException(status_code=403, detail=\"You do not have permission to edit those site settings\")"
+      },
+      {
+        "file": "backend/app/routers/site_settings.py",
+        "line": 70,
+        "token": "settings",
+        "text": "await db.site_settings.update_one({\"_id\": SETTINGS_ID}, {\"$set\": updates})"
+      },
+      {
+        "file": "backend/app/routers/site_settings.py",
+        "line": 71,
+        "token": "settings",
+        "text": "doc = await db.site_settings.find_one({\"_id\": SETTINGS_ID})"
+      },
+      {
+        "file": "backend/app/utils/calculations.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from ..config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,313 @@
+{
+  "full_name": "performance-ai-poc/poc",
+  "commit_sha": "95e5f31cf832c8b4a3716db0f0f9741ef760cd3e",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 84,
+    "files_production": 56,
+    "files_test": 28,
+    "pct_production": 0.6667
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 84,
+    "py_loc": 14000,
+    "import_table": {
+      "app": 161,
+      "__future__": 69,
+      "opentelemetry": 37,
+      "json": 21,
+      "typing": 20,
+      "pytest": 19,
+      "logging": 18,
+      "fastapi": 18,
+      "asyncio": 18,
+      "time": 15,
+      "mcp": 11,
+      "httpx": 10,
+      "io": 8,
+      "re": 8,
+      "pydantic": 6,
+      "pathlib": 6,
+      "os": 5,
+      "psycopg": 5,
+      "datetime": 4,
+      "starlette": 4,
+      "pydantic_settings": 3,
+      "hashlib": 3,
+      "sys": 3,
+      "uvicorn": 2,
+      "dataclasses": 2,
+      "math": 2,
+      "argparse": 2,
+      "playwright": 2,
+      "functools": 2,
+      "inspect": 2,
+      "uuid": 2,
+      "langgraph": 2,
+      "collections": 2,
+      "yaml": 2,
+      "contextlib": 1,
+      "psycopg_pool": 1,
+      "decimal": 1,
+      "traceback": 1,
+      "enum": 1,
+      "being": 1,
+      "subprocess": 1,
+      "importlib": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "analytics-svc/app/config.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "analytics-svc/app/config.py",
+        "line": 63,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "analytics-svc/app/dashboard.py",
+        "line": 22,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "analytics-svc/app/dashboard.py",
+        "line": 112,
+        "token": "settings",
+        "text": "limit_bytes = settings.collector_memory_limit_mib * 1024 * 1024"
+      },
+      {
+        "file": "analytics-svc/app/dashboard.py",
+        "line": 193,
+        "token": "settings",
+        "text": "now, settings.live_window_minutes, settings.baseline_window_minutes"
+      },
+      {
+        "file": "analytics-svc/app/dashboard.py",
+        "line": 196,
+        "token": "settings",
+        "text": "c = client or httpx.Client(timeout=settings.openobserve_timeout_s)"
+      },
+      {
+        "file": "analytics-svc/app/live.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "analytics-svc/app/live.py",
+        "line": 52,
+        "token": "settings",
+        "text": "\"dashboard refresher starting (every %.1fs)\", settings.dashboard_refresh_seconds"
+      },
+      {
+        "file": "analytics-svc/app/live.py",
+        "line": 63,
+        "token": "settings",
+        "text": "await asyncio.sleep(settings.dashboard_refresh_seconds)"
+      },
+      {
+        "file": "analytics-svc/app/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "analytics-svc/app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "logging.basicConfig(level=getattr(logging, settings.log_level.upper(), logging.INFO))"
+      },
+      {
+        "file": "analytics-svc/app/main.py",
+        "line": 48,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "analytics-svc/app/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "analytics-svc/app/main.py",
+        "line": 78,
+        "token": "settings",
+        "text": "await asyncio.sleep(settings.ws_push_seconds)"
+      },
+      {
+        "file": "analytics-svc/app/main.py",
+        "line": 89,
+        "token": "include_router",
+        "text": "app.include_router(dashboard_router)"
+      },
+      {
+        "file": "analytics-svc/app/main.py",
+        "line": 95,
+        "token": "settings",
+        "text": "uvicorn.run(\"app.main:app\", host=settings.host, port=settings.port, log_level=settings.log_level.lower())"
+      },
+      {
+        "file": "analytics-svc/app/source.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "analytics-svc/app/source.py",
+        "line": 69,
+        "token": "settings",
+        "text": "url = f\"{settings.openobserve_url}/api/{settings.openobserve_org}/_search\""
+      },
+      {
+        "file": "analytics-svc/app/source.py",
+        "line": 81,
+        "token": "settings",
+        "text": "\"Authorization\": settings.openobserve_auth,"
+      },
+      {
+        "file": "analytics-svc/app/source.py",
+        "line": 85,
+        "token": "settings",
+        "text": "c = client or httpx.Client(timeout=settings.openobserve_timeout_s)"
+      },
+      {
+        "file": "analytics-svc/app/source.py",
+        "line": 114,
+        "token": "settings",
+        "text": "f'SELECT \"{_metric_stream_name(field)}\" AS value FROM \"{settings.openobserve_stream}\" '"
+      },
+      {
+        "file": "analytics-svc/app/source.py",
+        "line": 144,
+        "token": "settings",
+        "text": "f'SELECT \"{_metric_stream_name(field)}\" AS label FROM \"{settings.openobserve_stream}\" '"
+      },
+      {
+        "file": "analytics-svc/tests/test_ws.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "analytics-svc/tests/test_ws.py",
+        "line": 93,
+        "token": "settings",
+        "text": "monkeypatch.setattr(settings, \"ws_push_seconds\", 0.02)  # fast for the test"
+      },
+      {
+        "file": "analytics-svc/tests/test_ws.py",
+        "line": 105,
+        "token": "settings",
+        "text": "monkeypatch.setattr(settings, \"ws_push_seconds\", 0.02)"
+      },
+      {
+        "file": "mcp-server/app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "pydantic-settings. Nothing operational is hardcoded — the two DSNs and the"
+      },
+      {
+        "file": "mcp-server/app/config.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "mcp-server/app/config.py",
+        "line": 48,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "mcp-server/app/logging_utils.py",
+        "line": 35,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "mcp-server/app/logging_utils.py",
+        "line": 56,
+        "token": "settings",
+        "text": "logger.setLevel((level or settings.log_level).upper())"
+      },
+      {
+        "file": "mcp-server/app/logging_utils.py",
+        "line": 126,
+        "token": "settings",
+        "text": "\"service.name\": settings.service_name,"
+      },
+      {
+        "file": "mcp-server/app/logging_utils.py",
+        "line": 136,
+        "token": "settings",
+        "text": "\"service.name\": settings.service_name,"
+      },
+      {
+        "file": "mcp-server/app/seed/build_seed.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "mcp-server/app/seed/build_seed.py",
+        "line": 35,
+        "token": "settings",
+        "text": "info = conninfo_to_dict(settings.readonly_database_url)"
+      },
+      {
+        "file": "mcp-server/app/seed/build_seed.py",
+        "line": 90,
+        "token": "settings",
+        "text": "db_name = conninfo_to_dict(settings.database_url).get(\"dbname\", \"\")"
+      },
+      {
+        "file": "mcp-server/app/tools/__init__.py",
+        "line": 38,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "mcp-server/app/tools/__init__.py",
+        "line": 107,
+        "token": "settings",
+        "text": "if settings.mock_tool_latency_ms > 0:"
+      },
+      {
+        "file": "mcp-server/app/tools/__init__.py",
+        "line": 108,
+        "token": "settings",
+        "text": "await asyncio.sleep(settings.mock_tool_latency_ms / 1000)"
+      },
+      {
+        "file": "mcp-server/app/tools/data_access.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "mcp-server/app/tools/data_access.py",
+        "line": 35,
+        "token": "settings",
+        "text": "conninfo=settings.readonly_database_url,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

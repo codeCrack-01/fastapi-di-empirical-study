@@ -1,0 +1,332 @@
+{
+  "full_name": "drdgreed/commonplace-public",
+  "commit_sha": "4796c1cdadfe1c0c7ee65b7c17937e24d4c5c05f",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 244,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 2
+  },
+  "depends_total": 244,
+  "coverage": {
+    "files_total": 408,
+    "files_production": 228,
+    "files_test": 180,
+    "pct_production": 0.5588
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 408,
+    "py_loc": 74492,
+    "import_table": {
+      "app": 1683,
+      "sqlalchemy": 492,
+      "__future__": 276,
+      "uuid": 210,
+      "pytest": 141,
+      "tests": 120,
+      "typing": 119,
+      "datetime": 63,
+      "fastapi": 60,
+      "contextlib": 51,
+      "httpx": 51,
+      "pydantic": 35,
+      "logging": 30,
+      "json": 27,
+      "alembic": 26,
+      "pathlib": 21,
+      "dataclasses": 21,
+      "sys": 19,
+      "seed": 18,
+      "os": 15,
+      "asyncio": 15,
+      "collections": 12,
+      "types": 12,
+      "re": 10,
+      "unittest": 9,
+      "deepeval": 8,
+      "subprocess": 5,
+      "hashlib": 4,
+      "enum": 4,
+      "smtplib": 4,
+      "anthropic": 3,
+      "the": 3,
+      "botocore": 3,
+      "scripts": 3,
+      "pgvector": 2,
+      "time": 2,
+      "math": 2,
+      "base64": 2,
+      "argparse": 2,
+      "pydantic_settings": 1,
+      "contextvars": 1,
+      "here": 1,
+      "threading": 1,
+      "itertools": 1,
+      "jwt": 1,
+      "passlib": 1,
+      "difflib": 1,
+      "functools": 1,
+      "feedparser": 1,
+      "email": 1,
+      "boto3": 1,
+      "io": 1,
+      "urllib": 1,
+      "statistics": 1,
+      "tempfile": 1,
+      "shutil": 1,
+      "inspect": 1,
+      "random": 1,
+      "textwrap": 1,
+      "copy": 1,
+      "ast": 1,
+      "psycopg2": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/versions/b7d9f1a3c5e2_content_chunks.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/alembic/versions/b7d9f1a3c5e2_content_chunks.py",
+        "line": 60,
+        "token": "settings",
+        "text": "sa.Column(\"embedding\", Vector(settings.EMBEDDING_DIM), nullable=False),"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 42,
+        "token": "settings",
+        "text": "# Notification settings (B6)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 47,
+        "token": "settings",
+        "text": "# SMTP settings for email notifications. Leave SMTP_HOST or NOTIFY_EMAIL_TO"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 143,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 145,
+        "token": "settings",
+        "text": "if settings.APP_ENV == \"production\" and len(settings.SECRET_KEY) < 32:"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 12,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.DATABASE_URL, echo=False)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 20,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "allow_origins=[o.strip() for o in settings.CORS_ORIGINS.split(\",\")],"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(curricula.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(versions.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(assets.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "app.include_router(ccr.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(qa.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(approvals.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(dashboard.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "app.include_router(graph.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(diff.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "app.include_router(course.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(releases.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(router_course.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "app.include_router(router_publish.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "app.include_router(router_advisor.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(authoring_ai.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(alignment.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(version_diff.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(research.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 69,
+        "token": "include_router",
+        "text": "app.include_router(enrich.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 72,
+        "token": "include_router",
+        "text": "app.include_router(ai_inbox.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(impact.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 78,
+        "token": "include_router",
+        "text": "app.include_router(analytics.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 81,
+        "token": "include_router",
+        "text": "app.include_router(pins.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 82,
+        "token": "include_router",
+        "text": "app.include_router(pins.curriculum_router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 85,
+        "token": "include_router",
+        "text": "app.include_router(sync.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 90,
+        "token": "include_router",
+        "text": "app.include_router(ai_usage.router, dependencies=_TENANT)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 93,
+        "token": "include_router",
+        "text": "app.include_router(freshness_watchlist.router, dependencies=_TENANT)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,303 @@
+{
+  "full_name": "khiemtt31/halando-ocr",
+  "commit_sha": "663deb95bd561ca5dd3b8d99286aa5cb65242fc5",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 57,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 57,
+  "coverage": {
+    "files_total": 63,
+    "files_production": 63,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 63,
+    "py_loc": 2905,
+    "import_table": {
+      "app": 147,
+      "__future__": 50,
+      "sqlalchemy": 40,
+      "fastapi": 21,
+      "pydantic": 8,
+      "uuid": 7,
+      "pathlib": 6,
+      "typing": 6,
+      "datetime": 5,
+      "logging": 4,
+      "dataclasses": 4,
+      "io": 3,
+      "asyncio": 3,
+      "collections": 2,
+      "hashlib": 2,
+      "jwt": 2,
+      "socket": 1,
+      "contextlib": 1,
+      "ipaddress": 1,
+      "uvicorn": 1,
+      "starlette": 1,
+      "mimetypes": 1,
+      "urllib": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "time": 1,
+      "httpx": 1,
+      "argparse": 1,
+      "sys": 1,
+      "tempfile": 1,
+      "pdfplumber": 1,
+      "pytesseract": 1,
+      "PIL": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "def _access_url(settings: Settings, host: str, path: str) -> str:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "return f\"http://{_format_url_host(host)}:{settings.server_port}{path}\""
+      },
+      {
+        "file": "app/main.py",
+        "line": 70,
+        "token": "settings",
+        "text": "def _log_urls_for_host(label: str, host: str, settings: Settings) -> None:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 71,
+        "token": "settings",
+        "text": "urls = \" | \".join(f\"{name}: {_access_url(settings, host, path)}\" for name, path in ACCESS_LOG_PATHS)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 75,
+        "token": "settings",
+        "text": "def _log_startup_access_urls(settings: Settings) -> None:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 86,
+        "token": "settings",
+        "text": "_log_urls_for_host(\"Localhost:\", \"localhost\", settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 88,
+        "token": "settings",
+        "text": "_log_urls_for_host(f\"Private IP {address}:\", address, settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 92,
+        "token": "settings",
+        "text": "_log_urls_for_host(f\"Public IP {address}:\", address, settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 105,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 106,
+        "token": "get_settings",
+        "text": "runtime_settings = settings or get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 111,
+        "token": "settings",
+        "text": "runtime = build_runtime(runtime_settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 112,
+        "token": "app.state",
+        "text": "app.state.runtime = runtime"
+      },
+      {
+        "file": "app/main.py",
+        "line": 113,
+        "token": "settings",
+        "text": "if runtime_settings.auto_create_schema:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 116,
+        "token": "settings",
+        "text": "_log_startup_access_urls(runtime_settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 129,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 131,
+        "token": "settings",
+        "text": "allow_origins=runtime_settings.cors_allow_origins_list,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 139,
+        "token": "include_router",
+        "text": "app.include_router(public_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 140,
+        "token": "include_router",
+        "text": "app.include_router(api_v1_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 183,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 184,
+        "token": "settings",
+        "text": "uvicorn.run(\"app.main:app\", host=settings.server_host, port=settings.server_port, reload=True)"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "async def get_settings(request: Request) -> Settings:"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 18,
+        "token": "app.state",
+        "text": "return request.app.state.runtime.settings"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 22,
+        "token": "app.state",
+        "text": "sessionmaker = request.app.state.runtime.sessionmaker"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 28,
+        "token": "app.state",
+        "text": "return request.app.state.runtime.storage"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 35,
+        "token": "app.state",
+        "text": "return await request.app.state.runtime.auth.resolve_principal(request)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 15,
+        "token": "include_router",
+        "text": "router.include_router(auth_router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 16,
+        "token": "include_router",
+        "text": "router.include_router(me_router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "router.include_router(documents_router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "router.include_router(jobs_router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "router.include_router(search_router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "router.include_router(admin_router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "app_router.include_router(health_router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "app_router.include_router(ui_router)"
+      },
+      {
+        "file": "app/api/v1/endpoints/auth.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.api.deps import get_settings"
+      },
+      {
+        "file": "app/api/v1/endpoints/auth.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "async def auth_config(settings: Settings = Depends(get_settings)) -> AuthConfigResponse:"
+      },
+      {
+        "file": "app/api/v1/endpoints/auth.py",
+        "line": 15,
+        "token": "settings",
+        "text": "if settings.seeded_account_enabled and settings.app_env == \"local\":"
+      },
+      {
+        "file": "app/api/v1/endpoints/auth.py",
+        "line": 17,
+        "token": "settings",
+        "text": "username=settings.seeded_account_username,"
+      },
+      {
+        "file": "app/api/v1/endpoints/auth.py",
+        "line": 18,
+        "token": "settings",
+        "text": "password=settings.seeded_account_password,"
+      },
+      {
+        "file": "app/api/v1/endpoints/auth.py",
+        "line": 19,
+        "token": "settings",
+        "text": "email=settings.seeded_account_email,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

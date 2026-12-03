@@ -1,0 +1,337 @@
+{
+  "full_name": "sessojunior/silo",
+  "commit_sha": "97c5d85b250314e8eec492ef6ad36528b31993c7",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 272,
+    "security_total": 0,
+    "annotated_depends_total": 51,
+    "yield_dep_total": 2
+  },
+  "depends_total": 272,
+  "coverage": {
+    "files_total": 198,
+    "files_production": 107,
+    "files_test": 91,
+    "pct_production": 0.5404
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 198,
+    "py_loc": 69217,
+    "import_table": {
+      "silo": 541,
+      "__future__": 191,
+      "sqlalchemy": 136,
+      "datetime": 85,
+      "fastapi": 80,
+      "pytest": 66,
+      "dataclasses": 60,
+      "typing": 60,
+      "collections": 49,
+      "json": 49,
+      "pathlib": 45,
+      "types": 32,
+      "uuid": 26,
+      "asyncio": 24,
+      "logging": 21,
+      "re": 15,
+      "reportlab": 14,
+      "os": 13,
+      "starlette": 12,
+      "argparse": 11,
+      "pydantic": 11,
+      "hashlib": 11,
+      "sys": 10,
+      "httpx": 8,
+      "urllib": 7,
+      "zoneinfo": 7,
+      "time": 7,
+      "enum": 6,
+      "alembic": 5,
+      "langchain_core": 5,
+      "math": 5,
+      "contextlib": 5,
+      "secrets": 5,
+      "io": 5,
+      "langgraph": 4,
+      "unicodedata": 4,
+      "authlib": 4,
+      "functools": 3,
+      "tempfile": 3,
+      "email": 3,
+      "PIL": 3,
+      "ipaddress": 2,
+      "contextvars": 2,
+      "smtplib": 2,
+      "bcrypt": 2,
+      "decimal": 2,
+      "importlib": 2,
+      "base64": 2,
+      "signal": 2,
+      "langchain_openai": 1,
+      "copy": 1,
+      "difflib": 1,
+      "platform": 1,
+      "shutil": 1,
+      "statistics": 1,
+      "subprocess": 1,
+      "psutil": 1,
+      "inspect": 1,
+      "threading": 1,
+      "html": 1,
+      "warnings": 1,
+      "hmac": 1,
+      "tomllib": 1,
+      "unittest": 1,
+      "scripts": 1,
+      "ast": 1,
+      "itertools": 1
+    },
+    "hits": [
+      {
+        "file": "apps/backend/src/silo/config.py",
+        "line": 157,
+        "token": "settings",
+        "text": "def load_settings(environ: Mapping[str, str] | None = None) -> Settings:"
+      },
+      {
+        "file": "apps/backend/src/silo/config.py",
+        "line": 159,
+        "token": "settings",
+        "text": "data = _settings_data_from_environment(source)"
+      },
+      {
+        "file": "apps/backend/src/silo/config.py",
+        "line": 167,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "apps/backend/src/silo/config.py",
+        "line": 168,
+        "token": "settings",
+        "text": "return load_settings()"
+      },
+      {
+        "file": "apps/backend/src/silo/config.py",
+        "line": 171,
+        "token": "settings",
+        "text": "def _settings_data_from_environment(environ: Mapping[str, str]) -> dict[str, object]:"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_registry.py",
+        "line": 237,
+        "token": "settings",
+        "text": "settings: Settings"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 26,
+        "token": "settings",
+        "text": "def _embedding_base_url(settings: VLLMSettings) -> str:"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 28,
+        "token": "settings",
+        "text": "# getattr mantem compatibilidade com objetos settings-like (SimpleNamespace)"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 30,
+        "token": "settings",
+        "text": "embedding_url = str(getattr(settings, \"embedding_url\", \"\") or \"\").strip()"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 31,
+        "token": "settings",
+        "text": "return embedding_url if embedding_url else settings.url"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 114,
+        "token": "settings",
+        "text": "settings: VLLMSettings"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 119,
+        "token": "settings",
+        "text": "self.semaphore = asyncio.Semaphore(max(1, int(self.settings.max_concurrent_requests)))"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 121,
+        "token": "settings",
+        "text": "model=self.settings.model,"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 122,
+        "token": "settings",
+        "text": "base_url=self.settings.url,"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 123,
+        "token": "settings",
+        "text": "api_key=self.settings.api_key,"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 163,
+        "token": "settings",
+        "text": "timeout_ms = max(1, int(self.settings.timeout_ms))"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 169,
+        "token": "settings",
+        "text": "settings: VLLMSettings"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 175,
+        "token": "settings",
+        "text": "self.semaphore = asyncio.Semaphore(max(1, int(self.settings.max_concurrent_requests)))"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 178,
+        "token": "settings",
+        "text": "model=self.settings.embedding_model,"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 179,
+        "token": "settings",
+        "text": "base_url=_embedding_base_url(self.settings),"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 180,
+        "token": "settings",
+        "text": "api_key=self.settings.api_key,"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 212,
+        "token": "settings",
+        "text": "timeout_ms = max(1, int(self.settings.timeout_ms))"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 232,
+        "token": "settings",
+        "text": "def create_model_runtime(settings: Settings) -> ChatModelRuntime:"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 233,
+        "token": "settings",
+        "text": "return VLLMModelRuntime(settings=settings.vllm)"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 236,
+        "token": "settings",
+        "text": "def create_embedding_runtime(settings: Settings) -> EmbeddingPort:"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 237,
+        "token": "settings",
+        "text": "return VLLMEmbeddingRuntime(settings=settings.vllm)"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 241,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 245,
+        "token": "settings",
+        "text": "return await probe_vllm_runtime(settings, clock=clock)"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 249,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 259,
+        "token": "settings",
+        "text": "chat_runtime_value = chat_runtime or VLLMModelRuntime(settings.vllm)"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 260,
+        "token": "settings",
+        "text": "embedding_runtime_value = embedding_runtime or VLLMEmbeddingRuntime(settings.vllm)"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 263,
+        "token": "settings",
+        "text": "available_models = await _fetch_vllm_models(settings.vllm.url)"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 264,
+        "token": "settings",
+        "text": "if settings.vllm.model not in available_models:"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 265,
+        "token": "settings",
+        "text": "fallback_reason = f\"Modelo de chat ausente: {settings.vllm.model}.\""
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 267,
+        "token": "settings",
+        "text": "embedding_base_url = _embedding_base_url(settings.vllm)"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 268,
+        "token": "settings",
+        "text": "if embedding_base_url.rstrip(\"/\") != settings.vllm.url.rstrip(\"/\"):"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 270,
+        "token": "settings",
+        "text": "if settings.vllm.embedding_model not in available_models:"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 271,
+        "token": "settings",
+        "text": "fallback_reason = f\"Modelo de embedding ausente: {settings.vllm.embedding_model}.\""
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 288,
+        "token": "settings",
+        "text": "model=settings.vllm.model,"
+      },
+      {
+        "file": "apps/backend/src/silo/ai/assistant_runtime.py",
+        "line": 293,
+        "token": "settings",
+        "text": "embedding_model=settings.vllm.embedding_model,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

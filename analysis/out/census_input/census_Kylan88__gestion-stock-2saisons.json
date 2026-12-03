@@ -1,0 +1,184 @@
+{
+  "full_name": "Kylan88/gestion-stock-2saisons",
+  "commit_sha": "3ccd7cebd957720b5f922ee95456fbea470824b4",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 73,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 73,
+  "coverage": {
+    "files_total": 26,
+    "files_production": 23,
+    "files_test": 3,
+    "pct_production": 0.8846
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 26,
+    "py_loc": 3837,
+    "import_table": {
+      "models": 27,
+      "sqlalchemy": 22,
+      "database": 18,
+      "fastapi": 14,
+      "typing": 12,
+      "crud": 12,
+      "schemas": 11,
+      "datetime": 9,
+      "statuses": 6,
+      "sys": 4,
+      "os": 3,
+      "routers": 3,
+      "json": 2,
+      "unicodedata": 2,
+      "dotenv": 1,
+      "math": 1,
+      "config": 1,
+      "uvicorn": 1,
+      "pydantic": 1,
+      "collections": 1,
+      "pytest": 1,
+      "main": 1
+    },
+    "hits": [
+      {
+        "file": "backend/crud.py",
+        "line": 1435,
+        "token": "settings",
+        "text": "def get_company_settings(db: Session) -> dict:"
+      },
+      {
+        "file": "backend/crud.py",
+        "line": 1438,
+        "token": "settings",
+        "text": "settings = db.query(CompanySettings).all()"
+      },
+      {
+        "file": "backend/crud.py",
+        "line": 1440,
+        "token": "settings",
+        "text": "for s in settings:"
+      },
+      {
+        "file": "backend/crud.py",
+        "line": 1459,
+        "token": "settings",
+        "text": "def update_company_settings(db: Session, data: dict) -> dict:"
+      },
+      {
+        "file": "backend/crud.py",
+        "line": 1471,
+        "token": "settings",
+        "text": "return get_company_settings(db)"
+      },
+      {
+        "file": "backend/crud.py",
+        "line": 1514,
+        "token": "settings",
+        "text": "settings = get_company_settings(db)"
+      },
+      {
+        "file": "backend/crud.py",
+        "line": 1515,
+        "token": "settings",
+        "text": "caps = settings.get(\"dryer_capacities\", DRYER_CAPACITY)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 51,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(produits.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(mouvements.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(lots.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(commandes.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 64,
+        "token": "include_router",
+        "text": "app.include_router(dashboard.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 65,
+        "token": "include_router",
+        "text": "app.include_router(production.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(stock_zones.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(rendements.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 68,
+        "token": "include_router",
+        "text": "app.include_router(conditionnement.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 69,
+        "token": "include_router",
+        "text": "app.include_router(transfert.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 70,
+        "token": "include_router",
+        "text": "app.include_router(search.router)"
+      },
+      {
+        "file": "backend/models.py",
+        "line": 262,
+        "token": "settings",
+        "text": "__tablename__ = \"company_settings\""
+      },
+      {
+        "file": "backend/routers/production.py",
+        "line": 146,
+        "token": "settings",
+        "text": "return crud.get_company_settings(db)"
+      },
+      {
+        "file": "backend/routers/production.py",
+        "line": 152,
+        "token": "settings",
+        "text": "return crud.update_company_settings(db, data.model_dump(exclude_unset=True))"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 22
+}

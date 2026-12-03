@@ -1,0 +1,110 @@
+{
+  "full_name": "jinho3501/Routour",
+  "commit_sha": "bd64d23dcd7313015b090cb7d2b35d782901896e",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 8,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 8,
+  "coverage": {
+    "files_total": 20,
+    "files_production": 20,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 20,
+    "py_loc": 465,
+    "import_table": {
+      "sqlalchemy": 12,
+      "app": 12,
+      "alembic": 4,
+      "typing": 4,
+      "fastapi": 3,
+      "datetime": 3,
+      "firebase_admin": 3,
+      "sys": 1,
+      "logging": 1,
+      "pathlib": 1,
+      "json": 1,
+      "redis": 1,
+      "pydantic_settings": 1,
+      "pydantic": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.core.config import settings  # noqa: E402"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 19,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "app.include_router(users.router)"
+      },
+      {
+        "file": "backend/app/cache/redis_client.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/cache/redis_client.py",
+        "line": 8,
+        "token": "settings",
+        "text": "redis_client = redis.Redis.from_url(settings.redis_url, decode_responses=True)"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 12,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 8,
+        "token": "settings",
+        "text": "_cred = credentials.Certificate(settings.firebase_service_account_path)"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 6,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, pool_pre_ping=True)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 11
+}

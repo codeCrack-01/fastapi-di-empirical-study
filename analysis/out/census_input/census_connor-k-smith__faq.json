@@ -1,0 +1,311 @@
+{
+  "full_name": "connor-k-smith/faq",
+  "commit_sha": "35b7e57e80d086e7f6913cfd6506aaa1d0d2f118",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 73,
+    "security_total": 0,
+    "annotated_depends_total": 60,
+    "yield_dep_total": 1
+  },
+  "depends_total": 73,
+  "coverage": {
+    "files_total": 104,
+    "files_production": 70,
+    "files_test": 34,
+    "pct_production": 0.6731
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 104,
+    "py_loc": 16050,
+    "import_table": {
+      "app": 414,
+      "sqlalchemy": 103,
+      "uuid": 47,
+      "typing": 37,
+      "fastapi": 37,
+      "datetime": 37,
+      "pytest": 25,
+      "pydantic": 24,
+      "collections": 22,
+      "tests": 17,
+      "dataclasses": 11,
+      "alembic": 9,
+      "json": 7,
+      "hashlib": 5,
+      "pathlib": 4,
+      "hmac": 4,
+      "base64": 4,
+      "structlog": 3,
+      "pydantic_ai": 3,
+      "firebase_admin": 3,
+      "enum": 3,
+      "ipaddress": 3,
+      "re": 3,
+      "contextlib": 3,
+      "unittest": 3,
+      "functools": 2,
+      "logging": 2,
+      "zoneinfo": 2,
+      "secrets": 2,
+      "os": 2,
+      "pydantic_settings": 1,
+      "google.auth": 1,
+      "google.oauth2": 1,
+      "binascii": 1,
+      "anyio": 1,
+      "math": 1,
+      "html": 1,
+      "threading": 1,
+      "psycopg": 1,
+      "urllib": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 115,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/jobs_main.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "app/jobs_main.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "app/jobs_main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "settings.jobs_audience is None"
+      },
+      {
+        "file": "app/jobs_main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "or settings.jobs_caller_email is None"
+      },
+      {
+        "file": "app/jobs_main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "principal = verifier.verify(token, settings.jobs_audience)"
+      },
+      {
+        "file": "app/jobs_main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "if principal.email != settings.jobs_caller_email:"
+      },
+      {
+        "file": "app/jobs_main.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/jobs_main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "settings.validate_jobs_startup()"
+      },
+      {
+        "file": "app/jobs_main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level)"
+      },
+      {
+        "file": "app/jobs_main.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "application.include_router(health_router)"
+      },
+      {
+        "file": "app/jobs_main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "batch_size=settings.jobs_batch_size,"
+      },
+      {
+        "file": "app/jobs_main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "max_batches=settings.jobs_max_batches,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "settings.validate_public_startup()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "application.include_router(health_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "application.include_router(auth_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "application.include_router(admin_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "application.include_router(projects_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "application.include_router(feed_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "application.include_router(inbox_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "application.include_router(asks_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "application.include_router(assistant_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "application.include_router(respondent_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "application.include_router(decisions_router)"
+      },
+      {
+        "file": "app/migrate.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/migrate.py",
+        "line": 38,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/migrate.py",
+        "line": 39,
+        "token": "settings",
+        "text": "settings.validate_migration_startup()"
+      },
+      {
+        "file": "app/migrate.py",
+        "line": 41,
+        "token": "settings",
+        "text": "alembic_config.set_main_option(\"sqlalchemy.url\", alembic_url(settings.database_url))"
+      },
+      {
+        "file": "app/migrate.py",
+        "line": 43,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url)"
+      },
+      {
+        "file": "app/operator_identity.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "app/operator_identity.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "app/operator_identity.py",
+        "line": 19,
+        "token": "settings",
+        "text": "if settings.operator_audience is None or authorization is None:"
+      },
+      {
+        "file": "app/operator_identity.py",
+        "line": 25,
+        "token": "settings",
+        "text": "principal = verifier.verify(token.strip(), settings.operator_audience)"
+      },
+      {
+        "file": "app/operator_identity.py",
+        "line": 28,
+        "token": "settings",
+        "text": "if principal.email not in settings.operator_allowed_emails:"
+      },
+      {
+        "file": "app/operator_main.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/operator_main.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

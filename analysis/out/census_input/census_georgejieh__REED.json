@@ -1,0 +1,306 @@
+{
+  "full_name": "georgejieh/REED",
+  "commit_sha": "1991e94aad749635dbc7f36ce0a35bc6c5712667",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 33,
+    "security_total": 0,
+    "annotated_depends_total": 3,
+    "yield_dep_total": 0
+  },
+  "depends_total": 33,
+  "coverage": {
+    "files_total": 64,
+    "files_production": 49,
+    "files_test": 15,
+    "pct_production": 0.7656
+  },
+  "stars_gh": 6,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 64,
+    "py_loc": 9117,
+    "import_table": {
+      "app": 203,
+      "__future__": 56,
+      "datetime": 23,
+      "fastapi": 22,
+      "pydantic": 11,
+      "pathlib": 11,
+      "pytest": 11,
+      "collections": 10,
+      "typing": 10,
+      "json": 9,
+      "dataclasses": 8,
+      "urllib": 7,
+      "enum": 5,
+      "re": 4,
+      "zoneinfo": 3,
+      "ipaddress": 3,
+      "sqlite3": 3,
+      "uuid": 3,
+      "contextlib": 2,
+      "hashlib": 2,
+      "html": 2,
+      "ssl": 2,
+      "time": 2,
+      "threading": 2,
+      "apscheduler": 2,
+      "keyring": 2,
+      "types": 2,
+      "uvicorn": 1,
+      "hmac": 1,
+      "secrets": 1,
+      "pydantic_settings": 1,
+      "http": 1,
+      "socket": 1,
+      "email": 1,
+      "xml": 1,
+      "os": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/__main__.py",
+        "line": 9,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/__main__.py",
+        "line": 12,
+        "token": "settings",
+        "text": "host=settings.bind_host,"
+      },
+      {
+        "file": "backend/app/__main__.py",
+        "line": 13,
+        "token": "settings",
+        "text": "port=settings.bind_port,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "settings: Settings | None = None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "active_settings = settings or Settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 30,
+        "token": "settings",
+        "text": "runtime = RuntimeService(active_settings, secret_store=secret_store)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "security = SecurityManager(active_settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "app.state",
+        "text": "app.state.runtime = runtime"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "app.state",
+        "text": "app.state.settings = active_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "app.state",
+        "text": "app.state.security = security"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "if active_settings.runtime_mode is RuntimeMode.HOSTED:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 61,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "configured_values(active_settings.hosted_allowed_origins)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 73,
+        "token": "settings",
+        "text": "dashboard_path = active_settings.dashboard_path.resolve()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 88,
+        "token": "settings",
+        "text": "if active_settings.runtime_mode is RuntimeMode.LOCAL:"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 42,
+        "token": "app.state",
+        "text": "allowed = configured_values(request.app.state.settings.allowed_hosts)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 70,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings):"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 71,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 75,
+        "token": "settings",
+        "text": "seconds=settings.bootstrap_ttl_seconds"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 80,
+        "token": "settings",
+        "text": "hosted_secret = settings.hosted_operator_secret.get_secret_value()"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 91,
+        "token": "settings",
+        "text": "if self.settings.runtime_mode is RuntimeMode.HOSTED:"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 92,
+        "token": "settings",
+        "text": "backend = self.settings.hosted_backend_origin"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 94,
+        "token": "settings",
+        "text": "return configured_values(self.settings.local_allowed_origins)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 97,
+        "token": "settings",
+        "text": "if self.settings.runtime_mode is not RuntimeMode.LOCAL:"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 107,
+        "token": "settings",
+        "text": "max_age=self.settings.bootstrap_ttl_seconds,"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 156,
+        "token": "settings",
+        "text": "if self.settings.runtime_mode is not RuntimeMode.HOSTED:"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 160,
+        "token": "settings",
+        "text": "configured = self.settings.hosted_operator_secret.get_secret_value()"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 180,
+        "token": "settings",
+        "text": "+ timedelta(seconds=self.settings.session_ttl_seconds),"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 186,
+        "token": "settings",
+        "text": "max_age=self.settings.session_ttl_seconds,"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 226,
+        "token": "settings",
+        "text": "secure=self.settings.runtime_mode is RuntimeMode.HOSTED,"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 252,
+        "token": "settings",
+        "text": "seconds=self.settings.auth_rate_limit_window_seconds"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 257,
+        "token": "settings",
+        "text": "if len(attempts) >= self.settings.auth_rate_limit_attempts:"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 281,
+        "token": "app.state",
+        "text": "if request.app.state.settings.runtime_mode is RuntimeMode.HOSTED:"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 15,
+        "token": "include_router",
+        "text": "app.include_router(admin_router)"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 16,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "app.include_router(digests_router)"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "app.include_router(runtime_status_router)"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "app.include_router(security_router)"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "app.include_router(sessions_router)"
+      },
+      {
+        "file": "backend/app/api/__init__.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "app.include_router(wizard_router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

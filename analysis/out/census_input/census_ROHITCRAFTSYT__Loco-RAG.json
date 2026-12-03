@@ -1,0 +1,312 @@
+{
+  "full_name": "ROHITCRAFTSYT/Loco-RAG",
+  "commit_sha": "03e18104cd99709ee0d31cb63271cce22782b255",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 17,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 17,
+  "coverage": {
+    "files_total": 47,
+    "files_production": 33,
+    "files_test": 14,
+    "pct_production": 0.7021
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 47,
+    "py_loc": 3211,
+    "import_table": {
+      "app": 83,
+      "__future__": 41,
+      "fastapi": 10,
+      "json": 9,
+      "sqlmodel": 7,
+      "typing": 6,
+      "functools": 5,
+      "dataclasses": 5,
+      "collections": 4,
+      "math": 4,
+      "pathlib": 3,
+      "httpx": 3,
+      "pytest": 3,
+      "time": 2,
+      "contextlib": 2,
+      "uuid": 2,
+      "datetime": 2,
+      "io": 2,
+      "fastembed": 2,
+      "hashlib": 2,
+      "tiktoken": 2,
+      "asyncio": 2,
+      "chromadb": 2,
+      "pydantic_settings": 1,
+      "os": 1,
+      "logging": 1,
+      "pydantic": 1,
+      "sse_starlette": 1,
+      "faster_whisper": 1,
+      "pypdf": 1,
+      "docx": 1,
+      "re": 1,
+      "rank_bm25": 1,
+      "ipaddress": 1,
+      "socket": 1,
+      "urllib": 1,
+      "duckduckgo_search": 1,
+      "trafilatura": 1,
+      "lancedb": 1,
+      "pyarrow": 1,
+      "argparse": 1,
+      "sys": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application configuration via pydantic-settings."
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 71,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 75,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 11,
+        "token": "settings",
+        "text": "os.makedirs(settings.data_dir, exist_ok=True)"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 15,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "settings.vector_backend,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 30,
+        "token": "settings",
+        "text": "settings.embed_provider,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "settings.default_provider,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name, version=\"0.1.0\", lifespan=lifespan)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 70,
+        "token": "include_router",
+        "text": "app.include_router(conversations.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 71,
+        "token": "include_router",
+        "text": "app.include_router(chat.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 72,
+        "token": "include_router",
+        "text": "app.include_router(documents.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 73,
+        "token": "include_router",
+        "text": "app.include_router(models.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 74,
+        "token": "include_router",
+        "text": "app.include_router(search.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(prompts.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "app.include_router(voice.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 84,
+        "token": "settings",
+        "text": "\"vector_backend\": settings.vector_backend,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 85,
+        "token": "settings",
+        "text": "\"embed_provider\": settings.embed_provider,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 86,
+        "token": "settings",
+        "text": "\"default_provider\": settings.default_provider,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 87,
+        "token": "settings",
+        "text": "\"default_model\": settings.default_model,"
+      },
+      {
+        "file": "backend/app/schemas.py",
+        "line": 38,
+        "token": "settings",
+        "text": "# Per-request overrides (fall back to conversation settings)"
+      },
+      {
+        "file": "backend/app/models/__init__.py",
+        "line": 28,
+        "token": "settings",
+        "text": "# RAG settings persisted per conversation"
+      },
+      {
+        "file": "backend/app/routers/chat.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/routers/chat.py",
+        "line": 19,
+        "token": "get_provider",
+        "text": "from app.services.llm import get_provider"
+      },
+      {
+        "file": "backend/app/routers/chat.py",
+        "line": 40,
+        "token": "settings",
+        "text": "collections.append(req.collection or conv.collection or settings.default_collection)"
+      },
+      {
+        "file": "backend/app/routers/chat.py",
+        "line": 64,
+        "token": "settings",
+        "text": "model = req.model or conv.model or settings.default_model"
+      },
+      {
+        "file": "backend/app/routers/chat.py",
+        "line": 65,
+        "token": "settings",
+        "text": "provider = req.provider or conv.provider or settings.default_provider"
+      },
+      {
+        "file": "backend/app/routers/chat.py",
+        "line": 82,
+        "token": "settings",
+        "text": "default_collection = req.collection or conv.collection or settings.default_collection"
+      },
+      {
+        "file": "backend/app/routers/chat.py",
+        "line": 97,
+        "token": "get_provider",
+        "text": "llm = get_provider(provider)"
+      },
+      {
+        "file": "backend/app/routers/documents.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/routers/documents.py",
+        "line": 22,
+        "token": "settings",
+        "text": "max_bytes = settings.max_upload_mb * 1024 * 1024"
+      },
+      {
+        "file": "backend/app/routers/documents.py",
+        "line": 31,
+        "token": "settings",
+        "text": "raise HTTPException(413, f\"File too large (limit {settings.max_upload_mb} MB)\")"
+      },
+      {
+        "file": "backend/app/routers/documents.py",
+        "line": 66,
+        "token": "settings",
+        "text": "collection: str = Form(settings.default_collection),"
+      },
+      {
+        "file": "backend/app/routers/documents.py",
+        "line": 153,
+        "token": "settings",
+        "text": "cols = sorted({*visible, settings.default_collection})"
+      },
+      {
+        "file": "backend/app/routers/voice.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from app.config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

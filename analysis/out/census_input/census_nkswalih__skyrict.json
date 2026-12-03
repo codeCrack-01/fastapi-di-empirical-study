@@ -1,0 +1,381 @@
+{
+  "full_name": "nkswalih/skyrict",
+  "commit_sha": "0fae7284f79b2487ebc57eb40ce2a163a674d11c",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 1001,
+    "security_total": 0,
+    "annotated_depends_total": 334,
+    "yield_dep_total": 4
+  },
+  "depends_total": 1001,
+  "coverage": {
+    "files_total": 1206,
+    "files_production": 876,
+    "files_test": 330,
+    "pct_production": 0.7264
+  },
+  "stars_gh": 4,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 1227,
+    "py_loc": 210948,
+    "import_table": {
+      "core": 1605,
+      "ai_agent": 1185,
+      "__future__": 1073,
+      "sqlalchemy": 794,
+      "uuid": 628,
+      "identity": 528,
+      "typing": 494,
+      "datetime": 424,
+      "pytest": 201,
+      "decimal": 185,
+      "skyrict_common": 166,
+      "collections": 143,
+      "fastapi": 142,
+      "dataclasses": 135,
+      "structlog": 111,
+      "alembic": 103,
+      "pydantic": 81,
+      "httpx": 79,
+      "asyncio": 76,
+      "json": 52,
+      "cryptography": 33,
+      "pathlib": 33,
+      "types": 27,
+      "starlette": 25,
+      "time": 24,
+      "enum": 22,
+      "skyrict_events": 20,
+      "logging": 16,
+      "re": 16,
+      "sys": 14,
+      "os": 14,
+      "langgraph": 14,
+      "jose": 13,
+      "reportlab": 13,
+      "tests": 13,
+      "contextlib": 12,
+      "unittest": 11,
+      "subprocess": 10,
+      "pgvector": 10,
+      "redis": 10,
+      "typer": 9,
+      "io": 9,
+      "secrets": 8,
+      "the": 8,
+      "base64": 8,
+      "hashlib": 8,
+      "pyotp": 7,
+      "hmac": 7,
+      "skyrict_testing": 5,
+      "tempfile": 5,
+      "opentelemetry": 5,
+      "contextvars": 5,
+      "smtplib": 5,
+      "abc": 4,
+      "uvicorn": 4,
+      "pydantic_settings": 4,
+      "argon2": 4,
+      "yaml": 4,
+      "csv": 4,
+      "apscheduler": 4,
+      "asyncpg": 4,
+      "ipaddress": 4,
+      "PIL": 4,
+      "statistics": 3,
+      "urllib": 3,
+      "inspect": 3,
+      "email": 3,
+      "tiktoken": 3,
+      "sklearn": 3,
+      "shutil": 3,
+      "socket": 3,
+      "kafka": 2,
+      "factory": 2,
+      "argparse": 2,
+      "random": 2,
+      "ragas": 2,
+      "rotation": 2,
+      "html": 2,
+      "string": 2,
+      "pypdf": 2,
+      "docx": 2,
+      "openpyxl": 2,
+      "chardet": 2,
+      "pickle": 2,
+      "math": 2,
+      "functools": 2,
+      "langchain_core": 2,
+      "anyio": 2,
+      "boto3": 2,
+      "geoip2": 2,
+      "tarfile": 1,
+      "aioredis": 1,
+      "signal": 1,
+      "pytest_asyncio": 1,
+      "a": 1,
+      "importing": 1,
+      "shap": 1,
+      "text": 1,
+      "difflib": 1,
+      "importlib": 1,
+      "zoneinfo": 1,
+      "typing_extensions": 1,
+      "JWT": 1,
+      "issued": 1,
+      "existing": 1,
+      "this": 1,
+      "above": 1,
+      "when": 1,
+      "itertools": 1,
+      "threading": 1,
+      "user_agents": 1
+    },
+    "hits": [
+      {
+        "file": "services/_template/alembic/env.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from {name}.core.config import settings"
+      },
+      {
+        "file": "services/_template/alembic/env.py",
+        "line": 17,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.DATABASE_URL)"
+      },
+      {
+        "file": "services/_template/src/{name}/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from {name}.core.config import Environment, settings"
+      },
+      {
+        "file": "services/_template/src/{name}/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "docs_enabled = settings.ENVIRONMENT != Environment.PRODUCTION"
+      },
+      {
+        "file": "services/_template/src/{name}/main.py",
+        "line": 42,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "services/_template/src/{name}/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "allow_origins=settings.CORS_ORIGINS,"
+      },
+      {
+        "file": "services/_template/src/{name}/main.py",
+        "line": 49,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TenantContextMiddleware)"
+      },
+      {
+        "file": "services/_template/src/{name}/main.py",
+        "line": 50,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestIdMiddleware)"
+      },
+      {
+        "file": "services/_template/src/{name}/main.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "services/_template/src/{name}/api/v1/router.py",
+        "line": 13,
+        "token": "include_router",
+        "text": "api_router.include_router(auth_router)"
+      },
+      {
+        "file": "services/_template/src/{name}/api/v1/router.py",
+        "line": 14,
+        "token": "include_router",
+        "text": "api_router.include_router(user_router)"
+      },
+      {
+        "file": "services/_template/src/{name}/api/v1/router.py",
+        "line": 15,
+        "token": "include_router",
+        "text": "api_router.include_router(health_router)"
+      },
+      {
+        "file": "services/_template/src/{name}/api/v1/router.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "# api_router.include_router({domain}_router)"
+      },
+      {
+        "file": "services/_template/src/{name}/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application configuration - pydantic-settings, env-driven, fail-fast on missing secrets."
+      },
+      {
+        "file": "services/_template/src/{name}/core/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "call os.getenv() directly - everything routes through the ``settings`` object."
+      },
+      {
+        "file": "services/_template/src/{name}/core/config.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "services/_template/src/{name}/core/config.py",
+        "line": 185,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "services/_template/src/{name}/core/exceptions.py",
+        "line": 61,
+        "token": "request.state",
+        "text": "\"instance\": getattr(request.state, \"request_id\", None),"
+      },
+      {
+        "file": "services/_template/src/{name}/core/exceptions.py",
+        "line": 69,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", \"unknown\")"
+      },
+      {
+        "file": "services/_template/src/{name}/core/lifespan.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from {name}.core.config import Environment, settings"
+      },
+      {
+        "file": "services/_template/src/{name}/core/lifespan.py",
+        "line": 22,
+        "token": "settings",
+        "text": "configure_{name}_logging(log_level=settings.LOG_LEVEL, json_output=settings.LOG_JSON)"
+      },
+      {
+        "file": "services/_template/src/{name}/core/lifespan.py",
+        "line": 27,
+        "token": "settings",
+        "text": "environment=settings.ENVIRONMENT.value,"
+      },
+      {
+        "file": "services/_template/src/{name}/core/lifespan.py",
+        "line": 28,
+        "token": "settings",
+        "text": "debug=settings.DEBUG,"
+      },
+      {
+        "file": "services/_template/src/{name}/core/lifespan.py",
+        "line": 29,
+        "token": "settings",
+        "text": "log_level=settings.LOG_LEVEL,"
+      },
+      {
+        "file": "services/_template/src/{name}/core/logging.py",
+        "line": 25,
+        "token": "get_config",
+        "text": "*structlog.get_config()[\"processors\"],  # type: ignore[arg-type]"
+      },
+      {
+        "file": "services/_template/src/{name}/core/middleware.py",
+        "line": 26,
+        "token": "request.state",
+        "text": "request.state.request_id = request_id"
+      },
+      {
+        "file": "services/_template/src/{name}/core/permissions.py",
+        "line": 22,
+        "token": "settings",
+        "text": "SETTINGS_READ = \"settings:read\""
+      },
+      {
+        "file": "services/_template/src/{name}/core/permissions.py",
+        "line": 23,
+        "token": "settings",
+        "text": "SETTINGS_WRITE = \"settings:write\""
+      },
+      {
+        "file": "services/_template/src/{name}/core/security.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from {name}.core.config import settings"
+      },
+      {
+        "file": "services/_template/src/{name}/core/security.py",
+        "line": 74,
+        "token": "settings",
+        "text": "expire = now + (expires_delta or timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES))"
+      },
+      {
+        "file": "services/_template/src/{name}/core/security.py",
+        "line": 78,
+        "token": "settings",
+        "text": "\"iss\": settings.JWKS_ISSUER,"
+      },
+      {
+        "file": "services/_template/src/{name}/core/security.py",
+        "line": 79,
+        "token": "settings",
+        "text": "\"aud\": settings.JWKS_AUDIENCE,"
+      },
+      {
+        "file": "services/_template/src/{name}/core/security.py",
+        "line": 87,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.jwt_private_key, algorithm=\"RS256\")"
+      },
+      {
+        "file": "services/_template/src/{name}/core/security.py",
+        "line": 97,
+        "token": "settings",
+        "text": "expire = now + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)"
+      },
+      {
+        "file": "services/_template/src/{name}/core/security.py",
+        "line": 101,
+        "token": "settings",
+        "text": "\"iss\": settings.JWKS_ISSUER,"
+      },
+      {
+        "file": "services/_template/src/{name}/core/security.py",
+        "line": 102,
+        "token": "settings",
+        "text": "\"aud\": settings.JWKS_AUDIENCE,"
+      },
+      {
+        "file": "services/_template/src/{name}/core/security.py",
+        "line": 108,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.jwt_private_key, algorithm=\"RS256\")"
+      },
+      {
+        "file": "services/_template/src/{name}/core/security.py",
+        "line": 138,
+        "token": "settings",
+        "text": "settings.jwt_public_key,"
+      },
+      {
+        "file": "services/_template/src/{name}/core/security.py",
+        "line": 140,
+        "token": "settings",
+        "text": "issuer=settings.JWKS_ISSUER,"
+      },
+      {
+        "file": "services/_template/src/{name}/core/security.py",
+        "line": 141,
+        "token": "settings",
+        "text": "audience=settings.JWKS_AUDIENCE,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

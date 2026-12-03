@@ -1,0 +1,345 @@
+{
+  "full_name": "sonvt8/AImpact",
+  "commit_sha": "02bef54404459a0b024ad42440aabe98fdfefd90",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 25,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 25,
+  "coverage": {
+    "files_total": 41,
+    "files_production": 24,
+    "files_test": 17,
+    "pct_production": 0.5854
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 41,
+    "py_loc": 8034,
+    "import_table": {
+      "api": 22,
+      "pathlib": 17,
+      "reportlab": 16,
+      "openpyxl": 13,
+      "__future__": 11,
+      "fastapi": 10,
+      "rag": 10,
+      "os": 10,
+      "hashlib": 9,
+      "json": 9,
+      "re": 9,
+      "pytest": 9,
+      "index": 8,
+      "embedding": 7,
+      "textnorm": 7,
+      "ingest": 7,
+      "config": 6,
+      "docx": 6,
+      "gc": 6,
+      "sys": 5,
+      "unicodedata": 5,
+      "service": 4,
+      "dataclasses": 4,
+      "chromadb": 4,
+      "shutil": 4,
+      "collections": 3,
+      "datetime": 3,
+      "uuid": 3,
+      "httpx": 3,
+      "numpy": 3,
+      "langchain_community": 3,
+      "structured": 3,
+      "threading": 2,
+      "argon2": 2,
+      "sqlite3": 2,
+      "functools": 2,
+      "stats": 2,
+      "typing": 2,
+      "asyncio": 2,
+      "time": 2,
+      "dotenv": 2,
+      "fasttext": 2,
+      "pdfplumber": 2,
+      "langchain": 2,
+      "cryptography": 2,
+      "langchain_openai": 2,
+      "pipeline": 2,
+      "zipfile": 2,
+      "tempfile": 2,
+      "jose": 1,
+      "contextlib": 1,
+      "pydantic": 1,
+      "tokenizers": 1,
+      "onnxruntime": 1,
+      "streamlit": 1,
+      "io": 1,
+      "logging": 1,
+      "pytesseract": 1,
+      "aiohttp": 1,
+      "pandas": 1,
+      "sqlalchemy": 1,
+      "langchain_core": 1,
+      "underthesea": 1,
+      "langchain_ollama": 1,
+      "retry": 1,
+      "overrides": 1,
+      "csv": 1,
+      "requests": 1,
+      "gzip": 1,
+      "argparse": 1,
+      "math": 1,
+      "importlib": 1,
+      "scripts": 1,
+      "unittest": 1,
+      "tests_api": 1
+    },
+    "hits": [
+      {
+        "file": "api/auth.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from api.settings import Settings"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 38,
+        "token": "settings",
+        "text": "def _encode(user: dict, token_type: str, expires_at: datetime, settings: Settings) -> str:"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 50,
+        "token": "settings",
+        "text": "settings.jwt_secret,"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 55,
+        "token": "settings",
+        "text": "def issue_tokens(user: dict, db: Database, settings: Settings) -> dict:"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 57,
+        "token": "settings",
+        "text": "access_expiry = now + timedelta(minutes=settings.jwt_access_expire_min)"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 58,
+        "token": "settings",
+        "text": "refresh_expiry = now + timedelta(days=settings.jwt_refresh_expire_days)"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 59,
+        "token": "settings",
+        "text": "access_token = _encode(user, \"access\", access_expiry, settings)"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 60,
+        "token": "settings",
+        "text": "refresh_token = _encode(user, \"refresh\", refresh_expiry, settings)"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 65,
+        "token": "settings",
+        "text": "def decode_token(token: str, settings: Settings, expected_type: str) -> dict:"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 67,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.jwt_secret, algorithms=[\"HS256\"])"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 75,
+        "token": "settings",
+        "text": "def rotate_refresh(refresh_token: str, db: Database, settings: Settings) -> tuple[dict, dict]:"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 76,
+        "token": "settings",
+        "text": "payload = decode_token(refresh_token, settings, \"refresh\")"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 84,
+        "token": "settings",
+        "text": "return issue_tokens(user, db, settings), user"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 93,
+        "token": "app.state",
+        "text": "payload = decode_token(credentials.credentials, request.app.state.settings, \"access\")"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 94,
+        "token": "app.state",
+        "text": "user = request.app.state.db.get_user(int(payload[\"sub\"]))"
+      },
+      {
+        "file": "api/deps.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from api.settings import Settings"
+      },
+      {
+        "file": "api/deps.py",
+        "line": 30,
+        "token": "settings",
+        "text": "def get_service(settings: Settings):"
+      },
+      {
+        "file": "api/deps.py",
+        "line": 31,
+        "token": "settings",
+        "text": "core_config.DATA_DIR = str(settings.data_dir)"
+      },
+      {
+        "file": "api/deps.py",
+        "line": 32,
+        "token": "settings",
+        "text": "core_config.MODEL_PATH = str(settings.model_path)"
+      },
+      {
+        "file": "api/deps.py",
+        "line": 33,
+        "token": "settings",
+        "text": "core_config.SIMILARITY_THRESHOLD = settings.similarity_threshold"
+      },
+      {
+        "file": "api/deps.py",
+        "line": 34,
+        "token": "settings",
+        "text": "if settings.model_path.is_dir():"
+      },
+      {
+        "file": "api/deps.py",
+        "line": 36,
+        "token": "settings",
+        "text": "settings.model_path,"
+      },
+      {
+        "file": "api/deps.py",
+        "line": 42,
+        "token": "settings",
+        "text": "model_path=str(settings.model_path),"
+      },
+      {
+        "file": "api/deps.py",
+        "line": 46,
+        "token": "settings",
+        "text": "persist_directory=settings.data_dir / \"chroma_db\","
+      },
+      {
+        "file": "api/deps.py",
+        "line": 47,
+        "token": "settings",
+        "text": "key_path=settings.data_dir / \"encryption_key.key\","
+      },
+      {
+        "file": "api/deps.py",
+        "line": 55,
+        "token": "settings",
+        "text": "structured_workbook=settings.stats_workbook,"
+      },
+      {
+        "file": "api/main.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "from api.settings import Settings, get_settings"
+      },
+      {
+        "file": "api/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "api/main.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "api/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "settings.ensure_directories()"
+      },
+      {
+        "file": "api/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "database = Database(settings.database_path)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "settings.providers_state_path,"
+      },
+      {
+        "file": "api/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "settings.similarity_threshold,"
+      },
+      {
+        "file": "api/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "settings.llm_timeout,"
+      },
+      {
+        "file": "api/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "settings.validate()"
+      },
+      {
+        "file": "api/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "if not settings.admin_username or len(settings.admin_password) < 10:"
+      },
+      {
+        "file": "api/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "settings.admin_username,"
+      },
+      {
+        "file": "api/main.py",
+        "line": 43,
+        "token": "settings",
+        "text": "hash_password(settings.admin_password),"
+      },
+      {
+        "file": "api/main.py",
+        "line": 47,
+        "token": "app.state",
+        "text": "service = app.state.service_getter()"
+      },
+      {
+        "file": "api/main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "for path in settings.documents_dir.iterdir()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

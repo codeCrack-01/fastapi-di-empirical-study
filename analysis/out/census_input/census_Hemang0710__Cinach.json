@@ -1,0 +1,318 @@
+{
+  "full_name": "Hemang0710/Cinach",
+  "commit_sha": "5fabadc4bdb01b53ad93422a3b6d91f198986c26",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 108,
+    "files_production": 69,
+    "files_test": 39,
+    "pct_production": 0.6389
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 108,
+    "py_loc": 10897,
+    "import_table": {
+      "cinch": 333,
+      "__future__": 103,
+      "uuid": 33,
+      "sqlalchemy": 32,
+      "typing": 25,
+      "pytest": 23,
+      "collections": 15,
+      "datetime": 15,
+      "pydantic": 14,
+      "httpx": 12,
+      "telegram": 11,
+      "alembic": 10,
+      "dataclasses": 8,
+      "unittest": 8,
+      "fastapi": 7,
+      "json": 7,
+      "re": 6,
+      "enum": 5,
+      "pathlib": 4,
+      "sentry_sdk": 4,
+      "anthropic": 4,
+      "openai": 4,
+      "playwright": 4,
+      "types": 4,
+      "contextlib": 3,
+      "structlog": 3,
+      "apscheduler": 3,
+      "html": 3,
+      "cryptography": 3,
+      "pypdf": 3,
+      "asyncio": 2,
+      "logging": 2,
+      "hmac": 2,
+      "time": 2,
+      "importlib": 2,
+      "io": 2,
+      "uvicorn": 1,
+      "base64": 1,
+      "hashlib": 1,
+      "urllib": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "os": 1,
+      "secrets": 1,
+      "shutil": 1,
+      "tempfile": 1,
+      "difflib": 1,
+      "fpdf": 1
+    },
+    "hits": [
+      {
+        "file": "migrations/env.py",
+        "line": 3,
+        "token": "settings",
+        "text": "The database URL comes from application settings (``cinch.core.config``), so"
+      },
+      {
+        "file": "migrations/env.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "from cinch.core.config import get_settings"
+      },
+      {
+        "file": "migrations/env.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "src/cinch/api/__main__.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from cinch.core.config import get_settings"
+      },
+      {
+        "file": "src/cinch/api/__main__.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/cinch/api/__main__.py",
+        "line": 17,
+        "token": "settings",
+        "text": "port=settings.port,"
+      },
+      {
+        "file": "src/cinch/api/__main__.py",
+        "line": 18,
+        "token": "settings",
+        "text": "log_level=settings.log_level.lower(),"
+      },
+      {
+        "file": "src/cinch/api/__main__.py",
+        "line": 19,
+        "token": "settings",
+        "text": "reload=settings.environment == \"local\","
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 7,
+        "token": "app.state",
+        "text": "``app.state`` immediately so no live bot or lifespan run is required."
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "from cinch.core.config import Settings, get_settings"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 48,
+        "token": "settings",
+        "text": "settings: Settings | None = None,"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 56,
+        "token": "settings",
+        "text": "settings: Optional settings override (defaults to the cached env settings)."
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 62,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 63,
+        "token": "settings",
+        "text": "configure_logging(log_level=settings.log_level, json_logs=settings.log_json)"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 64,
+        "token": "settings",
+        "text": "init_sentry(settings)"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 67,
+        "token": "settings",
+        "text": "validate_encryption_key(settings.encryption_key)"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 71,
+        "token": "app.state",
+        "text": "owns_db = app.state.db is None"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 73,
+        "token": "app.state",
+        "text": "app.state.db = Database(settings.database_url)"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 75,
+        "token": "app.state",
+        "text": "owns_bot = app.state.bot_app is None and bool(settings.telegram_bot_token)"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 77,
+        "token": "app.state",
+        "text": "app.state.bot_app = build_bot_application(settings, app.state.db)"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 78,
+        "token": "app.state",
+        "text": "await app.state.bot_app.initialize()"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 79,
+        "token": "app.state",
+        "text": "await app.state.bot_app.start()"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 80,
+        "token": "settings",
+        "text": "if settings.telegram_webhook_url:"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 81,
+        "token": "app.state",
+        "text": "await app.state.bot_app.bot.set_webhook("
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 82,
+        "token": "settings",
+        "text": "url=settings.telegram_webhook_url.rstrip(\"/\") + settings.telegram_webhook_path,"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 83,
+        "token": "settings",
+        "text": "secret_token=settings.telegram_webhook_secret,"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 88,
+        "token": "app.state",
+        "text": "if app.state.bot_app is not None:"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 95,
+        "token": "app.state",
+        "text": "bot = app.state.bot_app.bot"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 96,
+        "token": "settings",
+        "text": "if settings.discovery_enabled:"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 97,
+        "token": "app.state",
+        "text": "schedulers.append(start_discovery_scheduler(app.state.db, settings, bot))"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 98,
+        "token": "settings",
+        "text": "if settings.submission_enabled:"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 99,
+        "token": "app.state",
+        "text": "schedulers.append(start_submission_scheduler(app.state.db, settings, bot))"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 100,
+        "token": "settings",
+        "text": "if settings.ghosted_sweep_enabled:"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 101,
+        "token": "app.state",
+        "text": "schedulers.append(start_ghosted_scheduler(app.state.db, settings, bot))"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 107,
+        "token": "app.state",
+        "text": "if owns_bot and app.state.bot_app is not None:"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 108,
+        "token": "app.state",
+        "text": "await app.state.bot_app.stop()"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 109,
+        "token": "app.state",
+        "text": "await app.state.bot_app.shutdown()"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 110,
+        "token": "app.state",
+        "text": "if owns_db and app.state.db is not None:"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 111,
+        "token": "app.state",
+        "text": "await app.state.db.dispose()"
+      },
+      {
+        "file": "src/cinch/api/app.py",
+        "line": 120,
+        "token": "app.state",
+        "text": "app.state.db = db"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

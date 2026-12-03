@@ -1,0 +1,297 @@
+{
+  "full_name": "Bmowville/dataops-observability-api",
+  "commit_sha": "dba131e4dbe5752d0693566bc94269f610a67230",
+  "catalog_baseline": "C1; C2; C3; C4",
+  "aggregate": {
+    "depends_total": 30,
+    "security_total": 1,
+    "annotated_depends_total": 50,
+    "yield_dep_total": 1
+  },
+  "depends_total": 30,
+  "coverage": {
+    "files_total": 47,
+    "files_production": 34,
+    "files_test": 13,
+    "pct_production": 0.7234
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 47,
+    "py_loc": 3960,
+    "import_table": {
+      "app": 81,
+      "sqlalchemy": 33,
+      "fastapi": 17,
+      "typing": 12,
+      "alembic": 8,
+      "urllib": 8,
+      "collections": 7,
+      "pathlib": 7,
+      "datetime": 7,
+      "__future__": 6,
+      "os": 6,
+      "sys": 5,
+      "logging": 3,
+      "pydantic": 3,
+      "json": 3,
+      "pytest": 3,
+      "scripts": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "secrets": 1,
+      "enum": 1,
+      "requests": 1,
+      "airflow": 1,
+      "dataclasses": 1,
+      "uvicorn": 1,
+      "tomllib": 1,
+      "py_compile": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 16,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "app.include_router(alerts_router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "app.include_router(pipelines_router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "app.include_router(pipeline_runs_router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "app/api/health.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/api/health.py",
+        "line": 18,
+        "token": "settings",
+        "text": "app_name=settings.app_name,"
+      },
+      {
+        "file": "app/api/health.py",
+        "line": 19,
+        "token": "settings",
+        "text": "environment=settings.environment,"
+      },
+      {
+        "file": "app/api/health.py",
+        "line": 28,
+        "token": "settings",
+        "text": "app_name=settings.app_name,"
+      },
+      {
+        "file": "app/api/health.py",
+        "line": 29,
+        "token": "settings",
+        "text": "environment=settings.environment,"
+      },
+      {
+        "file": "app/api/pipeline_runs.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/api/pipeline_runs.py",
+        "line": 62,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "app/api/pipeline_runs.py",
+        "line": 65,
+        "token": "settings",
+        "text": "queue_pipeline_run_alert(background_tasks, settings, run)"
+      },
+      {
+        "file": "app/api/pipeline_runs.py",
+        "line": 113,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "app/api/pipeline_runs.py",
+        "line": 118,
+        "token": "settings",
+        "text": "queue_pipeline_run_alert(background_tasks, settings, updated_run)"
+      },
+      {
+        "file": "app/api/pipeline_runs.py",
+        "line": 133,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "app/api/pipeline_runs.py",
+        "line": 137,
+        "token": "settings",
+        "text": "queue_quality_check_alert(background_tasks, settings, run, check)"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 79,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 83,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 17,
+        "token": "get_config",
+        "text": "def get_configured_ingestion_api_keys(settings: Settings) -> tuple[str, ...]:"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 20,
+        "token": "settings",
+        "text": "for api_key in settings.ingestion_api_keys.split(\",\")"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 29,
+        "token": "get_config",
+        "text": "configured_keys = get_configured_ingestion_api_keys(settings)"
+      },
+      {
+        "file": "app/db/session.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/db/session.py",
+        "line": 16,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "app/db/session.py",
+        "line": 17,
+        "token": "settings",
+        "text": "connect_args=sqlite_connect_args(settings.database_url),"
+      },
+      {
+        "file": "app/services/webhook_alerts.py",
+        "line": 40,
+        "token": "get_config",
+        "text": "def get_configured_alert_webhook_urls(settings: Settings) -> tuple[str, ...]:"
+      },
+      {
+        "file": "app/services/webhook_alerts.py",
+        "line": 43,
+        "token": "settings",
+        "text": "for webhook_url in settings.alert_webhook_urls.split(\",\")"
+      },
+      {
+        "file": "app/services/webhook_alerts.py",
+        "line": 50,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "app/services/webhook_alerts.py",
+        "line": 58,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "app/services/webhook_alerts.py",
+        "line": 59,
+        "token": "settings",
+        "text": "build_pipeline_run_alert_payload(run, settings),"
+      },
+      {
+        "file": "app/services/webhook_alerts.py",
+        "line": 67,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "app/services/webhook_alerts.py",
+        "line": 76,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "app/services/webhook_alerts.py",
+        "line": 77,
+        "token": "settings",
+        "text": "build_quality_check_alert_payload(run, check, settings),"
+      },
+      {
+        "file": "app/services/webhook_alerts.py",
+        "line": 85,
+        "token": "settings",
+        "text": "settings: Settings,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

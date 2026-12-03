@@ -1,0 +1,112 @@
+{
+  "full_name": "Kirov-Dynamics-Technology/kirov-security-api-suite",
+  "commit_sha": "454c16177382c2d54e05363e8d0c425a0a87bd31",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 20,
+    "files_production": 15,
+    "files_test": 5,
+    "pct_production": 0.75
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 20,
+    "py_loc": 403,
+    "import_table": {
+      "app": 13,
+      "fastapi": 5,
+      "pydantic": 4,
+      "re": 3,
+      "urllib": 2,
+      "math": 2,
+      "pydantic_settings": 1,
+      "hashlib": 1,
+      "bcrypt": 1,
+      "argon2": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "app/config.py",
+        "line": 13,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 6,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 7,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "app.include_router(password.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 12,
+        "token": "include_router",
+        "text": "app.include_router(url.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 13,
+        "token": "include_router",
+        "text": "app.include_router(hash.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 14,
+        "token": "include_router",
+        "text": "app.include_router(email.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "return {\"service\": settings.app_name, \"version\": settings.app_version, \"status\": \"operational\"}"
+      },
+      {
+        "file": "app/services/hash_service.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/hash_service.py",
+        "line": 11,
+        "token": "settings",
+        "text": "hashed = _bcrypt.hashpw(password.encode(), _bcrypt.gensalt(rounds=settings.hash_rounds)).decode()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 12
+}

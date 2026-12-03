@@ -1,0 +1,312 @@
+{
+  "full_name": "WisdomAyo/Prepin",
+  "commit_sha": "b073f23ef08621decc4c02507cf5e87df4cf5d8e",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 9,
+    "security_total": 0,
+    "annotated_depends_total": 4,
+    "yield_dep_total": 0
+  },
+  "depends_total": 9,
+  "coverage": {
+    "files_total": 53,
+    "files_production": 47,
+    "files_test": 6,
+    "pct_production": 0.8868
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 53,
+    "py_loc": 6053,
+    "import_table": {
+      "app": 138,
+      "__future__": 39,
+      "logging": 30,
+      "typing": 22,
+      "sqlalchemy": 17,
+      "json": 17,
+      "fastapi": 14,
+      "uuid": 12,
+      "re": 11,
+      "pydantic": 10,
+      "dataclasses": 9,
+      "asyncio": 7,
+      "opentelemetry": 7,
+      "numpy": 7,
+      "datetime": 6,
+      "abc": 5,
+      "pytest": 5,
+      "httpx": 4,
+      "sentry_sdk": 3,
+      "concurrent": 3,
+      "time": 3,
+      "os": 2,
+      "arq": 2,
+      "io": 2,
+      "base64": 2,
+      "jose": 2,
+      "alembic": 1,
+      "enum": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "traceback": 1,
+      "redis": 1,
+      "PyPDF2": 1,
+      "docx": 1,
+      "passlib": 1,
+      "pgvector": 1,
+      "anthropic": 1,
+      "websockets": 1,
+      "openai": 1,
+      "functools": 1,
+      "sentence_transformers": 1,
+      "faster_whisper": 1
+    },
+    "hits": [
+      {
+        "file": "packages/backend/app/config.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "packages/backend/app/config.py",
+        "line": 65,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "packages/backend/app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "packages/backend/app/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "logging.basicConfig(level=settings.log_level)"
+      },
+      {
+        "file": "packages/backend/app/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "logger.info(\"Starting Interview Copilot — profile=%s\", settings.provider_profile.value)"
+      },
+      {
+        "file": "packages/backend/app/main.py",
+        "line": 77,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "packages/backend/app/main.py",
+        "line": 79,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "packages/backend/app/main.py",
+        "line": 86,
+        "token": "include_router",
+        "text": "app.include_router(auth_router, prefix=\"/api/v1/auth\", tags=[\"auth\"])"
+      },
+      {
+        "file": "packages/backend/app/main.py",
+        "line": 87,
+        "token": "include_router",
+        "text": "app.include_router(documents_router, prefix=\"/api/v1/documents\", tags=[\"documents\"])"
+      },
+      {
+        "file": "packages/backend/app/main.py",
+        "line": 88,
+        "token": "include_router",
+        "text": "app.include_router(sessions_router, prefix=\"/api/v1/sessions\", tags=[\"sessions\"])"
+      },
+      {
+        "file": "packages/backend/app/main.py",
+        "line": 89,
+        "token": "include_router",
+        "text": "app.include_router(scoring_router, prefix=\"/api/v1/scoring\", tags=[\"scoring\"])"
+      },
+      {
+        "file": "packages/backend/app/main.py",
+        "line": 90,
+        "token": "include_router",
+        "text": "app.include_router(prep_router, prefix=\"/api/v1/prep\", tags=[\"prep\"])"
+      },
+      {
+        "file": "packages/backend/app/main.py",
+        "line": 91,
+        "token": "include_router",
+        "text": "app.include_router(drill_router, prefix=\"/api/v1/drill\", tags=[\"drill\"])"
+      },
+      {
+        "file": "packages/backend/app/main.py",
+        "line": 92,
+        "token": "include_router",
+        "text": "app.include_router(privacy_router, prefix=\"/api/v1/privacy\", tags=[\"privacy\"])"
+      },
+      {
+        "file": "packages/backend/app/main.py",
+        "line": 93,
+        "token": "include_router",
+        "text": "app.include_router(screenshot_router, prefix=\"/api/v1/screenshot\", tags=[\"screenshot\"])"
+      },
+      {
+        "file": "packages/backend/app/main.py",
+        "line": 96,
+        "token": "include_router",
+        "text": "app.include_router(ws_router, prefix=\"/ws\", tags=[\"realtime\"])"
+      },
+      {
+        "file": "packages/backend/app/main.py",
+        "line": 109,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"profile\": settings.provider_profile.value}"
+      },
+      {
+        "file": "packages/backend/app/observability.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "packages/backend/app/observability.py",
+        "line": 46,
+        "token": "settings",
+        "text": "\"deployment.environment\": \"local\" if settings.is_local else \"cloud\","
+      },
+      {
+        "file": "packages/backend/app/observability.py",
+        "line": 64,
+        "token": "settings",
+        "text": "if settings.log_level == \"DEBUG\":"
+      },
+      {
+        "file": "packages/backend/app/observability.py",
+        "line": 66,
+        "token": "settings",
+        "text": "elif settings.log_level == \"DEBUG\":"
+      },
+      {
+        "file": "packages/backend/app/observability.py",
+        "line": 95,
+        "token": "settings",
+        "text": "traces_sample_rate=0.1 if settings.is_local else 0.3,"
+      },
+      {
+        "file": "packages/backend/app/observability.py",
+        "line": 97,
+        "token": "settings",
+        "text": "environment=\"local\" if settings.is_local else \"production\","
+      },
+      {
+        "file": "packages/backend/app/redis_store.py",
+        "line": 29,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "packages/backend/app/redis_store.py",
+        "line": 45,
+        "token": "settings",
+        "text": "settings.redis_url,"
+      },
+      {
+        "file": "packages/backend/app/redis_store.py",
+        "line": 51,
+        "token": "settings",
+        "text": "logger.info(\"Redis connected: %s\", settings.redis_url)"
+      },
+      {
+        "file": "packages/backend/app/worker.py",
+        "line": 28,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "packages/backend/app/worker.py",
+        "line": 60,
+        "token": "settings",
+        "text": "embedder = LocalEmbedder(model_name=settings.local_embed_model)"
+      },
+      {
+        "file": "packages/backend/app/worker.py",
+        "line": 133,
+        "token": "settings",
+        "text": "llm = OllamaLLM(model=settings.ollama_model)"
+      },
+      {
+        "file": "packages/backend/app/worker.py",
+        "line": 218,
+        "token": "settings",
+        "text": "llm = OllamaLLM(model=settings.ollama_model)"
+      },
+      {
+        "file": "packages/backend/app/worker.py",
+        "line": 277,
+        "token": "settings",
+        "text": "redis_settings = RedisSettings.from_dsn(settings.redis_url)"
+      },
+      {
+        "file": "packages/backend/app/api/screenshot.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "packages/backend/app/api/screenshot.py",
+        "line": 142,
+        "token": "settings",
+        "text": "api_key = settings.gemini_api_key"
+      },
+      {
+        "file": "packages/backend/app/api/screenshot.py",
+        "line": 146,
+        "token": "settings",
+        "text": "model = settings.gemini_model"
+      },
+      {
+        "file": "packages/backend/app/auth/middleware.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "packages/backend/app/auth/middleware.py",
+        "line": 47,
+        "token": "settings",
+        "text": "settings.app_secret_key,"
+      },
+      {
+        "file": "packages/backend/app/auth/tokens.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "packages/backend/app/auth/tokens.py",
+        "line": 49,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.app_secret_key, algorithm=ALGORITHM)"
+      },
+      {
+        "file": "packages/backend/app/db/engine.py",
+        "line": 22,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "packages/backend/app/db/engine.py",
+        "line": 34,
+        "token": "settings",
+        "text": "db_url = settings.database_url"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

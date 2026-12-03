@@ -1,0 +1,321 @@
+{
+  "full_name": "isama92/isachore",
+  "commit_sha": "f1db79563eed857fdcf39b1a3cacc32fd0ee1c9b",
+  "catalog_baseline": "C1; C2; C3; C4",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 3,
+    "annotated_depends_total": 7,
+    "yield_dep_total": 1
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 139,
+    "files_production": 97,
+    "files_test": 42,
+    "pct_production": 0.6978
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 139,
+    "py_loc": 37361,
+    "import_table": {
+      "app": 412,
+      "sqlalchemy": 146,
+      "datetime": 65,
+      "collections": 48,
+      "fastapi": 39,
+      "typing": 33,
+      "httpx": 31,
+      "pytest": 17,
+      "logging": 15,
+      "redis": 14,
+      "pydantic": 13,
+      "alembic": 12,
+      "starlette": 9,
+      "zoneinfo": 8,
+      "enum": 8,
+      "joserfc": 7,
+      "pathlib": 6,
+      "cryptography": 6,
+      "dataclasses": 4,
+      "secrets": 3,
+      "random": 3,
+      "io": 3,
+      "pwdlib": 3,
+      "re": 3,
+      "asyncio": 2,
+      "PIL": 2,
+      "base64": 2,
+      "time": 2,
+      "apscheduler": 2,
+      "the": 2,
+      "pyotp": 2,
+      "ast": 2,
+      "argparse": 1,
+      "getpass": 1,
+      "sys": 1,
+      "contextlib": 1,
+      "CsrfProtectMiddleware": 1,
+      "calendar": 1,
+      "this": 1,
+      "pydantic_settings": 1,
+      "email": 1,
+      "aiosmtplib": 1,
+      "json": 1,
+      "authlib": 1,
+      "html": 1,
+      "nh3": 1,
+      "hashlib": 1,
+      "qrcode": 1,
+      "fakeredis": 1,
+      "pytest_asyncio": 1,
+      "yaml": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 16,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "backend/alembic/versions/b4f826fa821a_initial_schema.py",
+        "line": 26,
+        "token": "settings",
+        "text": "\"app_settings\","
+      },
+      {
+        "file": "backend/alembic/versions/b4f826fa821a_initial_schema.py",
+        "line": 35,
+        "token": "settings",
+        "text": "sa.PrimaryKeyConstraint(\"id\", name=op.f(\"pk_app_settings\")),"
+      },
+      {
+        "file": "backend/alembic/versions/b4f826fa821a_initial_schema.py",
+        "line": 458,
+        "token": "settings",
+        "text": "# Seed the single settings row (get_app_settings also creates it on demand)."
+      },
+      {
+        "file": "backend/alembic/versions/b4f826fa821a_initial_schema.py",
+        "line": 459,
+        "token": "settings",
+        "text": "# Safe to seed here, unlike a household: app_settings has no foreign keys, so"
+      },
+      {
+        "file": "backend/alembic/versions/b4f826fa821a_initial_schema.py",
+        "line": 463,
+        "token": "settings",
+        "text": "op.execute(\"INSERT INTO app_settings (id, require_confirmation) VALUES (1, false)\")"
+      },
+      {
+        "file": "backend/alembic/versions/b4f826fa821a_initial_schema.py",
+        "line": 502,
+        "token": "settings",
+        "text": "op.drop_table(\"app_settings\")"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.core.config import is_dev_environment, settings"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 197,
+        "token": "settings",
+        "text": "sys.exit(f\"refusing to seed: environment {settings.environment!r} is not a dev environment\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 153,
+        "token": "add_middleware",
+        "text": "app.add_middleware(BodySizeLimitMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 156,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CsrfProtectMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 157,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 161,
+        "token": "include_router",
+        "text": "app.include_router(docs_page_router)"
+      },
+      {
+        "file": "backend/app/api/responses.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "They are applied at the `include_router` calls in `api/v1/router.py`, which merge them into"
+      },
+      {
+        "file": "backend/app/api/v1/admin_settings.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.core.app_settings import get_app_settings"
+      },
+      {
+        "file": "backend/app/api/v1/admin_settings.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/v1/admin_settings.py",
+        "line": 21,
+        "token": "settings",
+        "text": "def _read(app_settings: AppSettings) -> ServerSettingsRead:"
+      },
+      {
+        "file": "backend/app/api/v1/admin_settings.py",
+        "line": 23,
+        "token": "settings",
+        "text": "require_confirmation=app_settings.require_confirmation,"
+      },
+      {
+        "file": "backend/app/api/v1/admin_settings.py",
+        "line": 25,
+        "token": "settings",
+        "text": "smtp_host=settings.smtp_host,"
+      },
+      {
+        "file": "backend/app/api/v1/admin_settings.py",
+        "line": 26,
+        "token": "settings",
+        "text": "smtp_port=settings.smtp_port,"
+      },
+      {
+        "file": "backend/app/api/v1/admin_settings.py",
+        "line": 27,
+        "token": "settings",
+        "text": "smtp_from=settings.smtp_from,"
+      },
+      {
+        "file": "backend/app/api/v1/admin_settings.py",
+        "line": 32,
+        "token": "settings",
+        "text": "oidc_provider_name=settings.oidc_provider_name.strip() or DEFAULT_PROVIDER_NAME,"
+      },
+      {
+        "file": "backend/app/api/v1/admin_settings.py",
+        "line": 33,
+        "token": "settings",
+        "text": "oidc_issuer=settings.oidc_issuer,"
+      },
+      {
+        "file": "backend/app/api/v1/admin_settings.py",
+        "line": 34,
+        "token": "settings",
+        "text": "oidc_client_id=settings.oidc_client_id,"
+      },
+      {
+        "file": "backend/app/api/v1/admin_settings.py",
+        "line": 39,
+        "token": "settings",
+        "text": "oidc_only=settings.oidc_only,"
+      },
+      {
+        "file": "backend/app/api/v1/admin_settings.py",
+        "line": 44,
+        "token": "settings",
+        "text": "async def read_settings(_: AdminUser, session: SessionDep) -> ServerSettingsRead:"
+      },
+      {
+        "file": "backend/app/api/v1/admin_settings.py",
+        "line": 45,
+        "token": "settings",
+        "text": "return _read(await get_app_settings(session))"
+      },
+      {
+        "file": "backend/app/api/v1/admin_settings.py",
+        "line": 59,
+        "token": "settings",
+        "text": "async def update_settings("
+      },
+      {
+        "file": "backend/app/api/v1/admin_settings.py",
+        "line": 66,
+        "token": "settings",
+        "text": "app_settings = await get_app_settings(session)"
+      },
+      {
+        "file": "backend/app/api/v1/admin_settings.py",
+        "line": 67,
+        "token": "settings",
+        "text": "app_settings.require_confirmation = payload.require_confirmation"
+      },
+      {
+        "file": "backend/app/api/v1/admin_settings.py",
+        "line": 69,
+        "token": "settings",
+        "text": "return _read(app_settings)"
+      },
+      {
+        "file": "backend/app/api/v1/admin_settings.py",
+        "line": 72,
+        "token": "include_router",
+        "text": "# Its own cooldown, so its own 429 - the /admin block on the include_router call carries"
+      },
+      {
+        "file": "backend/app/api/v1/admin_settings.py",
+        "line": 98,
+        "token": "settings",
+        "text": "\"settings are working.\\n\","
+      },
+      {
+        "file": "backend/app/api/v1/admin_users.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.core.app_settings import get_app_settings"
+      },
+      {
+        "file": "backend/app/api/v1/admin_users.py",
+        "line": 203,
+        "token": "settings",
+        "text": "app_settings = await get_app_settings(session)"
+      },
+      {
+        "file": "backend/app/api/v1/admin_users.py",
+        "line": 206,
+        "token": "settings",
+        "text": "if app_settings.require_confirmation:"
+      },
+      {
+        "file": "backend/app/api/v1/admin_users.py",
+        "line": 243,
+        "token": "settings",
+        "text": "if app_settings.require_confirmation:"
+      },
+      {
+        "file": "backend/app/api/v1/auth.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from app.core.app_settings import get_app_settings"
+      },
+      {
+        "file": "backend/app/api/v1/auth.py",
+        "line": 21,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

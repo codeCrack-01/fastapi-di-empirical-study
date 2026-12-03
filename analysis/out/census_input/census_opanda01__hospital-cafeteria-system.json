@@ -1,0 +1,204 @@
+{
+  "full_name": "opanda01/hospital-cafeteria-system",
+  "commit_sha": "765061dc95b49515c9b34d1e49d4b7598a077d96",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 13,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 13,
+  "coverage": {
+    "files_total": 22,
+    "files_production": 20,
+    "files_test": 2,
+    "pct_production": 0.9091
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 22,
+    "py_loc": 1456,
+    "import_table": {
+      "app": 42,
+      "sqlalchemy": 24,
+      "datetime": 10,
+      "fastapi": 8,
+      "passlib": 5,
+      "uuid": 4,
+      "asyncio": 3,
+      "alembic": 3,
+      "logging": 2,
+      "typing": 2,
+      "pydantic": 2,
+      "zoneinfo": 2,
+      "jose": 1,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "redis": 1,
+      "contextlib": 1,
+      "prometheus_client": 1,
+      "starlette": 1,
+      "enum": 1,
+      "decimal": 1,
+      "json": 1,
+      "aiomqtt": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 16,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "backend/app/auth_utils.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/auth_utils.py",
+        "line": 20,
+        "token": "settings",
+        "text": "expire = datetime.now(UTC) + timedelta(minutes=settings.jwt_access_expire_minutes)"
+      },
+      {
+        "file": "backend/app/auth_utils.py",
+        "line": 27,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)"
+      },
+      {
+        "file": "backend/app/auth_utils.py",
+        "line": 31,
+        "token": "settings",
+        "text": "return jwt.decode(token, settings.jwt_secret, algorithms=[settings.jwt_algorithm])"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 26,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, echo=False)"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 17,
+        "token": "settings",
+        "text": "_redis = Redis.from_url(settings.redis_url, decode_responses=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(access.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "app.include_router(devices.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(edge.router)"
+      },
+      {
+        "file": "backend/app/routers/access.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/routers/access.py",
+        "line": 34,
+        "token": "settings",
+        "text": "if x_internal_key != settings.api_internal_key:"
+      },
+      {
+        "file": "backend/app/routers/edge.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/routers/edge.py",
+        "line": 25,
+        "token": "settings",
+        "text": "if x_internal_key != settings.api_internal_key:"
+      },
+      {
+        "file": "backend/app/services/mqtt_worker.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/services/mqtt_worker.py",
+        "line": 20,
+        "token": "settings",
+        "text": "broker = settings.mqtt_broker"
+      },
+      {
+        "file": "backend/app/services/mqtt_worker.py",
+        "line": 21,
+        "token": "settings",
+        "text": "port = settings.mqtt_port"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 25
+}

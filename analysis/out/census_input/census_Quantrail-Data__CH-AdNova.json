@@ -1,0 +1,300 @@
+{
+  "full_name": "Quantrail-Data/CH-AdNova",
+  "commit_sha": "cb4a12a186c0ec20ac2ba7b874ea311ed303d3ae",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 24,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 24,
+  "coverage": {
+    "files_total": 63,
+    "files_production": 52,
+    "files_test": 11,
+    "pct_production": 0.8254
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 63,
+    "py_loc": 4221,
+    "import_table": {
+      "app": 109,
+      "datetime": 18,
+      "fastapi": 10,
+      "typing": 10,
+      "opentelemetry": 8,
+      "dataclasses": 5,
+      "contextlib": 4,
+      "pytest": 4,
+      "clickhouse_connect": 3,
+      "pydantic": 3,
+      "conftest": 3,
+      "functools": 2,
+      "uuid": 2,
+      "statistics": 2,
+      "pymongo": 2,
+      "pydantic_settings": 1,
+      "time": 1,
+      "langgraph": 1,
+      "langfuse": 1,
+      "anthropic": 1,
+      "threading": 1,
+      "json": 1,
+      "httpx": 1,
+      "logging": 1,
+      "apscheduler": 1,
+      "sys": 1,
+      "pathlib": 1,
+      "os": 1,
+      "re": 1,
+      "mcp": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 81,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 2,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "return get_repository(get_settings())"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "return get_llm_client(get_settings())"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "return get_tracer(get_settings())"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "return get_store(get_settings())"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "return get_anomaly_store_singleton(get_settings())"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 28,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 30,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "settings=get_settings(),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "allow_origins=get_settings().allowed_origins_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(investigate.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(metrics.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(analytics.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "app.include_router(monitor.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(system.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(chat.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 46,
+        "token": "get_settings",
+        "text": "setup_otel(app, get_settings())"
+      },
+      {
+        "file": "backend/app/agents/baseline_analysis.py",
+        "line": 9,
+        "token": "settings",
+        "text": "threshold = deps.settings.significance_threshold_pct"
+      },
+      {
+        "file": "backend/app/agents/common.py",
+        "line": 15,
+        "token": "settings",
+        "text": "settings: Settings"
+      },
+      {
+        "file": "backend/app/agents/dimension_explorer.py",
+        "line": 63,
+        "token": "settings",
+        "text": "threshold = deps.settings.significance_threshold_pct if ratio else deps.settings.concentration_threshold_pct"
+      },
+      {
+        "file": "backend/app/agents/evidence_validation.py",
+        "line": 15,
+        "token": "settings",
+        "text": "is_supported = abs(residual_pct) < deps.settings.significance_threshold_pct"
+      },
+      {
+        "file": "backend/app/agents/executive_summary.py",
+        "line": 38,
+        "token": "settings",
+        "text": "deps.langfuse_trace, \"ExecutiveSummaryAgent.llm\", deps.settings.anthropic_model,"
+      },
+      {
+        "file": "backend/app/agents/executive_summary.py",
+        "line": 44,
+        "token": "settings",
+        "text": "deps.langfuse_trace, \"ExecutiveSummaryAgent.llm\", deps.settings.anthropic_model,"
+      },
+      {
+        "file": "backend/app/agents/hypothesis_generator.py",
+        "line": 31,
+        "token": "settings",
+        "text": "deps.langfuse_trace, f\"HypothesisGeneratorAgent.llm[{i}]\", deps.settings.anthropic_model,"
+      },
+      {
+        "file": "backend/app/agents/hypothesis_generator.py",
+        "line": 36,
+        "token": "settings",
+        "text": "deps.langfuse_trace, f\"HypothesisGeneratorAgent.llm[{i}]\", deps.settings.anthropic_model,"
+      },
+      {
+        "file": "backend/app/agents/investigation_planner.py",
+        "line": 52,
+        "token": "settings",
+        "text": "f[\"top_contributor\"][\"share_of_total_delta_pct\"] >= deps.settings.concentration_threshold_pct * 1.5"
+      },
+      {
+        "file": "backend/app/agents/metric_monitoring.py",
+        "line": 16,
+        "token": "settings",
+        "text": "is_anomalous = abs(pct_change) >= deps.settings.significance_threshold_pct"
+      },
+      {
+        "file": "backend/app/agents/metric_monitoring.py",
+        "line": 21,
+        "token": "settings",
+        "text": "f\"{deps.settings.significance_threshold_pct}% significance threshold.\""
+      },
+      {
+        "file": "backend/app/agents/recursive_drilldown.py",
+        "line": 57,
+        "token": "settings",
+        "text": "threshold = deps.settings.significance_threshold_pct if ratio else deps.settings.concentration_threshold_pct"
+      },
+      {
+        "file": "backend/app/observability/langfuse_tracer.py",
+        "line": 23,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings):"
+      },
+      {
+        "file": "backend/app/observability/langfuse_tracer.py",
+        "line": 24,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "backend/app/observability/langfuse_tracer.py",
+        "line": 26,
+        "token": "settings",
+        "text": "if settings.langfuse_public_key and settings.langfuse_secret_key:"
+      },
+      {
+        "file": "backend/app/observability/langfuse_tracer.py",
+        "line": 29,
+        "token": "settings",
+        "text": "public_key=settings.langfuse_public_key,"
+      },
+      {
+        "file": "backend/app/observability/langfuse_tracer.py",
+        "line": 30,
+        "token": "settings",
+        "text": "secret_key=settings.langfuse_secret_key,"
+      },
+      {
+        "file": "backend/app/observability/langfuse_tracer.py",
+        "line": 31,
+        "token": "settings",
+        "text": "host=settings.langfuse_host,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

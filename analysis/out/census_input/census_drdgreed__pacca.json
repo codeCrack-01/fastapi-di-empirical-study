@@ -1,0 +1,336 @@
+{
+  "full_name": "drdgreed/pacca",
+  "commit_sha": "db47a5dda878f421dad32c0dac476552f9ed7b7f",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 27,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 27,
+  "coverage": {
+    "files_total": 206,
+    "files_production": 88,
+    "files_test": 118,
+    "pct_production": 0.4272
+  },
+  "stars_gh": 3,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 207,
+    "py_loc": 50755,
+    "import_table": {
+      "pacca": 519,
+      "tests": 145,
+      "__future__": 116,
+      "typing": 64,
+      "sqlalchemy": 62,
+      "pytest": 57,
+      "pathlib": 49,
+      "unittest": 37,
+      "datetime": 32,
+      "collections": 29,
+      "fastapi": 26,
+      "re": 20,
+      "json": 19,
+      "dataclasses": 19,
+      "pydantic": 19,
+      "os": 17,
+      "asyncio": 15,
+      "inspect": 10,
+      "sys": 9,
+      "subprocess": 8,
+      "jose": 8,
+      "opentelemetry": 8,
+      "alembic": 8,
+      "click": 7,
+      "chromadb": 7,
+      "the": 6,
+      "argparse": 5,
+      "time": 5,
+      "tenacity": 5,
+      "contextlib": 5,
+      "starlette": 5,
+      "ast": 4,
+      "enum": 4,
+      "shutil": 4,
+      "uuid": 4,
+      "logging": 4,
+      "importlib": 4,
+      "anthropic": 3,
+      "uuid_extensions": 3,
+      "numpy": 3,
+      "structlog": 2,
+      "types": 2,
+      "src": 1,
+      "getpass": 1,
+      "jinja2": 1,
+      "abc": 1,
+      "textwrap": 1,
+      "fcntl": 1,
+      "bcrypt": 1,
+      "sites": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "uuid7": 1,
+      "jsonschema": 1,
+      "hashlib": 1,
+      "statistics": 1,
+      "GC": 1,
+      "reading": 1,
+      "k": 1,
+      "copy": 1,
+      "yaml": 1,
+      "pytest_asyncio": 1,
+      "before": 1,
+      "itertools": 1,
+      "a": 1,
+      "threading": 1
+    },
+    "hits": [
+      {
+        "file": "src/pacca/agents/base.py",
+        "line": 98,
+        "token": "get_settings",
+        "text": "from ..config.settings import effective_settings, get_settings"
+      },
+      {
+        "file": "src/pacca/agents/base.py",
+        "line": 185,
+        "token": "settings",
+        "text": "Clamp: a header value is capped to `max_seconds` (settings."
+      },
+      {
+        "file": "src/pacca/agents/base.py",
+        "line": 233,
+        "token": "settings",
+        "text": "settings, which can be overridden via environment variable."
+      },
+      {
+        "file": "src/pacca/agents/base.py",
+        "line": 240,
+        "token": "settings",
+        "text": "# Single source of truth: settings.default_model (override via env DEFAULT_MODEL)."
+      },
+      {
+        "file": "src/pacca/agents/base.py",
+        "line": 241,
+        "token": "get_settings",
+        "text": "model: str = Field(default_factory=lambda: get_settings().default_model)"
+      },
+      {
+        "file": "src/pacca/agents/base.py",
+        "line": 284,
+        "token": "settings",
+        "text": "# it — invisible to effective_settings()/PATCH-driven retry tuning,"
+      },
+      {
+        "file": "src/pacca/agents/base.py",
+        "line": 298,
+        "token": "get_settings",
+        "text": "self._settings = get_settings()"
+      },
+      {
+        "file": "src/pacca/agents/base.py",
+        "line": 435,
+        "token": "settings",
+        "text": "# Read retry knobs from the CURRENT effective settings (env + runtime"
+      },
+      {
+        "file": "src/pacca/agents/base.py",
+        "line": 437,
+        "token": "settings",
+        "text": "# snapshot in self._settings. This decorator is re-applied on every"
+      },
+      {
+        "file": "src/pacca/agents/base.py",
+        "line": 438,
+        "token": "settings",
+        "text": "# call, so evaluating effective_settings() here makes the three"
+      },
+      {
+        "file": "src/pacca/agents/base.py",
+        "line": 440,
+        "token": "settings",
+        "text": "# etc.) still come from self.config/self._settings — only the retry"
+      },
+      {
+        "file": "src/pacca/agents/base.py",
+        "line": 442,
+        "token": "settings",
+        "text": "settings = effective_settings()"
+      },
+      {
+        "file": "src/pacca/agents/base.py",
+        "line": 445,
+        "token": "settings",
+        "text": "stop=stop_after_attempt(settings.llm_retry_max_attempts),"
+      },
+      {
+        "file": "src/pacca/agents/base.py",
+        "line": 452,
+        "token": "settings",
+        "text": "settings.llm_retry_wait_min_seconds,"
+      },
+      {
+        "file": "src/pacca/agents/base.py",
+        "line": 453,
+        "token": "settings",
+        "text": "settings.llm_retry_wait_max_seconds,"
+      },
+      {
+        "file": "src/pacca/agents/clinical_risk_detector.py",
+        "line": 662,
+        "token": "settings",
+        "text": "settings.high_cost_threshold."
+      },
+      {
+        "file": "src/pacca/agents/clinical_risk_detector.py",
+        "line": 675,
+        "token": "settings",
+        "text": "from ..config.settings import effective_settings"
+      },
+      {
+        "file": "src/pacca/agents/clinical_risk_detector.py",
+        "line": 677,
+        "token": "settings",
+        "text": "threshold = float(effective_settings().high_cost_threshold)"
+      },
+      {
+        "file": "src/pacca/agents/clinical_risk_detector.py",
+        "line": 756,
+        "token": "settings",
+        "text": "AND the complexity score reaches settings.complexity_specialist_review_min."
+      },
+      {
+        "file": "src/pacca/agents/clinical_risk_detector.py",
+        "line": 768,
+        "token": "settings",
+        "text": "from ..config.settings import effective_settings"
+      },
+      {
+        "file": "src/pacca/agents/clinical_risk_detector.py",
+        "line": 783,
+        "token": "settings",
+        "text": "threshold = int(effective_settings().complexity_specialist_review_min)"
+      },
+      {
+        "file": "src/pacca/agents/orchestrator.py",
+        "line": 34,
+        "token": "settings",
+        "text": "settings-driven via effective_settings(); the values below are the current"
+      },
+      {
+        "file": "src/pacca/agents/orchestrator.py",
+        "line": 71,
+        "token": "settings",
+        "text": "from ..config.settings import effective_settings"
+      },
+      {
+        "file": "src/pacca/agents/orchestrator.py",
+        "line": 261,
+        "token": "settings",
+        "text": "s = effective_settings()"
+      },
+      {
+        "file": "src/pacca/agents/orchestrator.py",
+        "line": 500,
+        "token": "settings",
+        "text": "if md_decision.confidence_score >= effective_settings().auto_approve_confidence_threshold:"
+      },
+      {
+        "file": "src/pacca/api/auth.py",
+        "line": 123,
+        "token": "get_settings",
+        "text": "from pacca.config import get_settings"
+      },
+      {
+        "file": "src/pacca/api/auth.py",
+        "line": 125,
+        "token": "get_settings",
+        "text": "app_env = get_settings().app_env"
+      },
+      {
+        "file": "src/pacca/api/main.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "from ..config.settings import get_settings"
+      },
+      {
+        "file": "src/pacca/api/main.py",
+        "line": 82,
+        "token": "settings",
+        "text": "# the previous `if settings.app_env != \"test\"` guard meant a production"
+      },
+      {
+        "file": "src/pacca/api/main.py",
+        "line": 86,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/pacca/api/main.py",
+        "line": 87,
+        "token": "settings",
+        "text": "validate_secret_key(app_env=settings.app_env)"
+      },
+      {
+        "file": "src/pacca/api/main.py",
+        "line": 91,
+        "token": "settings",
+        "text": "service_name=settings.otel_service_name,"
+      },
+      {
+        "file": "src/pacca/api/main.py",
+        "line": 92,
+        "token": "settings",
+        "text": "endpoint=settings.otel_endpoint,"
+      },
+      {
+        "file": "src/pacca/api/main.py",
+        "line": 93,
+        "token": "settings",
+        "text": "enabled=settings.otel_enabled,"
+      },
+      {
+        "file": "src/pacca/api/main.py",
+        "line": 128,
+        "token": "settings",
+        "text": "# Origins come from settings (env var CORS_ORIGINS, comma-separated)."
+      },
+      {
+        "file": "src/pacca/api/main.py",
+        "line": 129,
+        "token": "settings",
+        "text": "# Development default (settings.py) is localhost:3000 + localhost:5173."
+      },
+      {
+        "file": "src/pacca/api/main.py",
+        "line": 135,
+        "token": "settings",
+        "text": "# list takes the safe default from settings.py."
+      },
+      {
+        "file": "src/pacca/api/main.py",
+        "line": 136,
+        "token": "get_settings",
+        "text": "_cors_settings = get_settings()"
+      },
+      {
+        "file": "src/pacca/api/main.py",
+        "line": 137,
+        "token": "settings",
+        "text": "_cors_origins = _cors_settings.cors_origins"
+      },
+      {
+        "file": "src/pacca/api/main.py",
+        "line": 138,
+        "token": "settings",
+        "text": "if _cors_origins == [\"*\"] and _cors_settings.app_env != \"development\":"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

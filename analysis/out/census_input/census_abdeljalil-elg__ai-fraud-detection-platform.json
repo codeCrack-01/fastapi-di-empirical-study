@@ -1,0 +1,311 @@
+{
+  "full_name": "abdeljalil-elg/ai-fraud-detection-platform",
+  "commit_sha": "11bbed22902ae1cc8beb729c17c5700a475f7eda",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 13,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 13,
+  "coverage": {
+    "files_total": 73,
+    "files_production": 55,
+    "files_test": 18,
+    "pct_production": 0.7534
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 73,
+    "py_loc": 3811,
+    "import_table": {
+      "fraud_detection": 147,
+      "__future__": 73,
+      "typing": 24,
+      "pandas": 22,
+      "pathlib": 21,
+      "sklearn": 19,
+      "fastapi": 10,
+      "numpy": 8,
+      "dataclasses": 8,
+      "sqlalchemy": 7,
+      "datetime": 7,
+      "argparse": 5,
+      "pytest": 5,
+      "logging": 3,
+      "collections": 3,
+      "os": 2,
+      "pydantic": 2,
+      "starlette": 2,
+      "yaml": 2,
+      "json": 2,
+      "plotly": 2,
+      "contextlib": 2,
+      "tests": 2,
+      "functools": 1,
+      "uvicorn": 1,
+      "time": 1,
+      "dotenv": 1,
+      "pydantic_settings": 1,
+      "streamlit": 1,
+      "uuid": 1,
+      "mlflow": 1,
+      "joblib": 1,
+      "hashlib": 1,
+      "hmac": 1,
+      "jwt": 1,
+      "shap": 1,
+      "xgboost": 1,
+      "lightgbm": 1,
+      "catboost": 1,
+      "optuna": 1,
+      "prometheus_client": 1
+    },
+    "hits": [
+      {
+        "file": "scripts/seed_database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from fraud_detection.config.loader import load_settings"
+      },
+      {
+        "file": "scripts/seed_database.py",
+        "line": 24,
+        "token": "settings",
+        "text": "settings = load_settings(args.config)"
+      },
+      {
+        "file": "scripts/seed_database.py",
+        "line": 25,
+        "token": "settings",
+        "text": "engine = create_database_engine(settings.database)"
+      },
+      {
+        "file": "scripts/seed_database.py",
+        "line": 32,
+        "token": "settings",
+        "text": "context={\"environment\": settings.environment},"
+      },
+      {
+        "file": "scripts/smoke_check.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from fraud_detection.config.loader import load_settings"
+      },
+      {
+        "file": "scripts/smoke_check.py",
+        "line": 26,
+        "token": "settings",
+        "text": "settings = load_settings(args.config)"
+      },
+      {
+        "file": "scripts/smoke_check.py",
+        "line": 27,
+        "token": "settings",
+        "text": "engine = create_database_engine(settings.database)"
+      },
+      {
+        "file": "scripts/smoke_check.py",
+        "line": 32,
+        "token": "settings",
+        "text": "print(f\"settings: ok ({settings.environment})\")"
+      },
+      {
+        "file": "scripts/smoke_check.py",
+        "line": 37,
+        "token": "settings",
+        "text": "metadata = JoblibModelRegistry(Path(settings.ml.model_dir)).latest_metadata()"
+      },
+      {
+        "file": "scripts/train.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from fraud_detection.config.loader import load_settings"
+      },
+      {
+        "file": "scripts/train.py",
+        "line": 21,
+        "token": "settings",
+        "text": "settings = load_settings(args.config)"
+      },
+      {
+        "file": "scripts/train.py",
+        "line": 22,
+        "token": "settings",
+        "text": "setup_logging(Path(\"config/logging.yaml\"), log_level=settings.log_level)"
+      },
+      {
+        "file": "scripts/train.py",
+        "line": 23,
+        "token": "settings",
+        "text": "result = build_default_trainer(settings).train(args.data)"
+      },
+      {
+        "file": "src/fraud_detection/api/dependencies.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from fraud_detection.config.loader import load_settings"
+      },
+      {
+        "file": "src/fraud_detection/api/dependencies.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from fraud_detection.config.settings import AppSettings"
+      },
+      {
+        "file": "src/fraud_detection/api/dependencies.py",
+        "line": 36,
+        "token": "get_settings",
+        "text": "def get_settings() -> AppSettings:"
+      },
+      {
+        "file": "src/fraud_detection/api/dependencies.py",
+        "line": 37,
+        "token": "settings",
+        "text": "\"\"\"Return cached application settings.\"\"\""
+      },
+      {
+        "file": "src/fraud_detection/api/dependencies.py",
+        "line": 40,
+        "token": "settings",
+        "text": "return load_settings(config_path)"
+      },
+      {
+        "file": "src/fraud_detection/api/dependencies.py",
+        "line": 47,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/fraud_detection/api/dependencies.py",
+        "line": 48,
+        "token": "settings",
+        "text": "engine = create_database_engine(settings.database)"
+      },
+      {
+        "file": "src/fraud_detection/api/dependencies.py",
+        "line": 57,
+        "token": "get_settings",
+        "text": "return JoblibModelRegistry(Path(get_settings().ml.model_dir))"
+      },
+      {
+        "file": "src/fraud_detection/api/dependencies.py",
+        "line": 95,
+        "token": "get_settings",
+        "text": "return JWTTokenService(get_settings().api)"
+      },
+      {
+        "file": "src/fraud_detection/api/dependencies.py",
+        "line": 102,
+        "token": "get_settings",
+        "text": "api_settings = get_settings().api"
+      },
+      {
+        "file": "src/fraud_detection/api/dependencies.py",
+        "line": 103,
+        "token": "settings",
+        "text": "return PasswordVerifier(username=api_settings.username, password=api_settings.password)"
+      },
+      {
+        "file": "src/fraud_detection/api/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from fraud_detection.api.dependencies import get_session_factory, get_settings"
+      },
+      {
+        "file": "src/fraud_detection/api/main.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/fraud_detection/api/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "setup_logging(Path(\"config/logging.yaml\"), log_level=settings.log_level)"
+      },
+      {
+        "file": "src/fraud_detection/api/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "src/fraud_detection/api/main.py",
+        "line": 31,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/fraud_detection/api/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "src/fraud_detection/api/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "src/fraud_detection/api/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(predictions.router)"
+      },
+      {
+        "file": "src/fraud_detection/api/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(model.router)"
+      },
+      {
+        "file": "src/fraud_detection/api/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "app.include_router(metrics.router)"
+      },
+      {
+        "file": "src/fraud_detection/api/main.py",
+        "line": 49,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/fraud_detection/api/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "host=settings.api.host,"
+      },
+      {
+        "file": "src/fraud_detection/api/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "port=settings.api.port,"
+      },
+      {
+        "file": "src/fraud_detection/api/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "reload=settings.environment == \"local\","
+      },
+      {
+        "file": "src/fraud_detection/api/routes/health.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from fraud_detection.api.dependencies import check_database, get_settings"
+      },
+      {
+        "file": "src/fraud_detection/api/routes/health.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from fraud_detection.config.settings import AppSettings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

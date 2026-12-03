@@ -1,0 +1,335 @@
+{
+  "full_name": "BoriskaGlebov/vpn_bot",
+  "commit_sha": "14b9441a478ccbf61cf1aa6eb5cb1b4d8b38493d",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 90,
+    "security_total": 0,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 1
+  },
+  "depends_total": 90,
+  "coverage": {
+    "files_total": 341,
+    "files_production": 269,
+    "files_test": 72,
+    "pct_production": 0.7889
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 341,
+    "py_loc": 42499,
+    "import_table": {
+      "bot": 440,
+      "api": 350,
+      "aiogram": 131,
+      "sqlalchemy": 99,
+      "typing": 78,
+      "loguru": 69,
+      "pytest": 68,
+      "unittest": 52,
+      "shared": 51,
+      "fastapi": 37,
+      "datetime": 31,
+      "starlette": 28,
+      "pydantic": 28,
+      "collections": 25,
+      "uuid": 18,
+      "asyncio": 17,
+      "enum": 16,
+      "pathlib": 15,
+      "alembic": 15,
+      "httpx": 15,
+      "json": 14,
+      "langchain_core": 14,
+      "sqladmin": 13,
+      "types": 11,
+      "dataclasses": 10,
+      "__future__": 6,
+      "core": 6,
+      "time": 5,
+      "box": 4,
+      "markupsafe": 4,
+      "secrets": 4,
+      "pgvector": 4,
+      "asyncssh": 4,
+      "yaml": 3,
+      "contextlib": 3,
+      "functools": 3,
+      "apscheduler": 3,
+      "abc": 3,
+      "numpy": 3,
+      "pydantic_settings": 3,
+      "redis": 3,
+      "decimal": 3,
+      "docker": 3,
+      "shlex": 3,
+      "uvicorn": 2,
+      "os": 2,
+      "dotenv": 2,
+      "logging": 2,
+      "yandex_ai_studio_sdk": 2,
+      "base64": 2,
+      "aiofiles": 2,
+      "dateutil": 1,
+      "hashlib": 1,
+      "sentence_transformers": 1,
+      "tenacity": 1,
+      "aioboto3": 1,
+      "orjson": 1,
+      "subscription": 1,
+      "builtins": 1,
+      "io": 1,
+      "inspect": 1,
+      "ipaddress": 1,
+      "tomllib": 1,
+      "contextvars": 1,
+      "sys": 1
+    },
+    "hits": [
+      {
+        "file": "ai_service/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "# from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "api/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "from api.core.config import settings_api"
+      },
+      {
+        "file": "api/main.py",
+        "line": 132,
+        "token": "settings",
+        "text": "debug=settings_api.core.debug_fast_api,"
+      },
+      {
+        "file": "api/main.py",
+        "line": 245,
+        "token": "include_router",
+        "text": "app.include_router(user_router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 246,
+        "token": "include_router",
+        "text": "app.include_router(admin_router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 247,
+        "token": "include_router",
+        "text": "app.include_router(subscription_router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 248,
+        "token": "include_router",
+        "text": "app.include_router(referrals_router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 249,
+        "token": "include_router",
+        "text": "app.include_router(vpn_router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 250,
+        "token": "include_router",
+        "text": "app.include_router(news_router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 251,
+        "token": "include_router",
+        "text": "app.include_router(scheduler_router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 252,
+        "token": "include_router",
+        "text": "app.include_router(payment_router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 262,
+        "token": "add_middleware",
+        "text": "# Starlette выполняет middleware в порядке, ОБРАТНОМ вызовам add_middleware —"
+      },
+      {
+        "file": "api/main.py",
+        "line": 268,
+        "token": "request.state",
+        "text": "# LogContextMiddleware (тот читает request.state.user, который выставляет"
+      },
+      {
+        "file": "api/main.py",
+        "line": 271,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestLoggingMiddleware)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 272,
+        "token": "add_middleware",
+        "text": "app.add_middleware(LogContextMiddleware)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 273,
+        "token": "add_middleware",
+        "text": "app.add_middleware(AuthMiddleware)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 274,
+        "token": "add_middleware",
+        "text": "app.add_middleware(DBSessionMiddleware)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 275,
+        "token": "add_middleware",
+        "text": "app.add_middleware(ExceptionLoggingMiddleware)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 279,
+        "token": "settings",
+        "text": "secret_key=settings_api.session_secret.get_secret_value()"
+      },
+      {
+        "file": "api/main.py",
+        "line": 340,
+        "token": "settings",
+        "text": "reload=settings_api.core.reload_fast_api,"
+      },
+      {
+        "file": "api/app_error/api_error.py",
+        "line": 172,
+        "token": "settings",
+        "text": "совпадает с ``settings_api.internal_api_secret``. В обычной работе это"
+      },
+      {
+        "file": "api/core/config.py",
+        "line": 61,
+        "token": "settings",
+        "text": "settings_api = SettingsAPI(**toml_loader)  # type: ignore"
+      },
+      {
+        "file": "api/core/config.py",
+        "line": 65,
+        "token": "settings",
+        "text": "logger_level_stdout=settings_api.core.logger_level_stdout,"
+      },
+      {
+        "file": "api/core/config.py",
+        "line": 66,
+        "token": "settings",
+        "text": "logger_level_file=settings_api.core.logger_level_file,"
+      },
+      {
+        "file": "api/core/config.py",
+        "line": 67,
+        "token": "settings",
+        "text": "logger_error_file=settings_api.core.logger_error_file,"
+      },
+      {
+        "file": "api/core/database.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from api.core.config import settings_api"
+      },
+      {
+        "file": "api/core/database.py",
+        "line": 18,
+        "token": "settings",
+        "text": "engine = create_async_engine(cast(str, settings_api.db.url))"
+      },
+      {
+        "file": "api/core/dependencies.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from api.core.config import settings_api"
+      },
+      {
+        "file": "api/core/dependencies.py",
+        "line": 73,
+        "token": "settings",
+        "text": "expected_secret = settings_api.internal_api_secret.get_secret_value()"
+      },
+      {
+        "file": "api/core/dependencies.py",
+        "line": 81,
+        "token": "request.state",
+        "text": "user: User | None = getattr(request.state, \"user\", None)"
+      },
+      {
+        "file": "api/core/dependencies.py",
+        "line": 98,
+        "token": "request.state",
+        "text": "`request.state.user = None`), поэтому без явной dependency эти роуты"
+      },
+      {
+        "file": "api/core/dependencies.py",
+        "line": 108,
+        "token": "settings",
+        "text": "expected_secret = settings_api.internal_api_secret.get_secret_value()"
+      },
+      {
+        "file": "api/middleware/auth_middleware.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from api.core.config import settings_api"
+      },
+      {
+        "file": "api/middleware/auth_middleware.py",
+        "line": 18,
+        "token": "request.state",
+        "text": "в ``request.state.user``."
+      },
+      {
+        "file": "api/middleware/auth_middleware.py",
+        "line": 22,
+        "token": "settings",
+        "text": "заголовок ``X-Internal-Secret``, совпадающий с ``settings_api.internal_api_secret``"
+      },
+      {
+        "file": "api/middleware/auth_middleware.py",
+        "line": 32,
+        "token": "request.state",
+        "text": "- Middleware работы с БД (устанавливающий ``request.state.db``)"
+      },
+      {
+        "file": "api/middleware/auth_middleware.py",
+        "line": 37,
+        "token": "request.state",
+        "text": "``request.state.user`` останется ``None``."
+      },
+      {
+        "file": "api/middleware/auth_middleware.py",
+        "line": 57,
+        "token": "settings",
+        "text": "expected_secret = settings_api.internal_api_secret.get_secret_value()"
+      },
+      {
+        "file": "api/middleware/auth_middleware.py",
+        "line": 75,
+        "token": "request.state",
+        "text": "request.state.user = None"
+      },
+      {
+        "file": "api/middleware/auth_middleware.py",
+        "line": 104,
+        "token": "request.state",
+        "text": "session=request.state.db,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

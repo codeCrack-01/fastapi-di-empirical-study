@@ -1,0 +1,322 @@
+{
+  "full_name": "I-ivan-x/agent-reliability-lab",
+  "commit_sha": "13c5bac5e7b8e606b0a4fcdb848c79a2731eaef7",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 5,
+    "security_total": 0,
+    "annotated_depends_total": 5,
+    "yield_dep_total": 1
+  },
+  "depends_total": 5,
+  "coverage": {
+    "files_total": 391,
+    "files_production": 252,
+    "files_test": 139,
+    "pct_production": 0.6445
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 391,
+    "py_loc": 78401,
+    "import_table": {
+      "app": 1285,
+      "__future__": 324,
+      "pathlib": 179,
+      "json": 177,
+      "typing": 144,
+      "collections": 75,
+      "pydantic": 74,
+      "pytest": 64,
+      "hashlib": 61,
+      "sys": 61,
+      "argparse": 51,
+      "re": 45,
+      "tests": 36,
+      "scripts": 35,
+      "dataclasses": 24,
+      "inspect": 22,
+      "subprocess": 18,
+      "datetime": 17,
+      "types": 16,
+      "enum": 15,
+      "shutil": 15,
+      "fastapi": 10,
+      "copy": 10,
+      "math": 7,
+      "time": 7,
+      "opentelemetry": 7,
+      "random": 6,
+      "yaml": 5,
+      "whoosh": 5,
+      "functools": 4,
+      "ast": 4,
+      "statistics": 4,
+      "qdrant_client": 4,
+      "httpx": 4,
+      "os": 4,
+      "tempfile": 3,
+      "warnings": 3,
+      "sentence_transformers": 2,
+      "ssl": 2,
+      "importlib": 2,
+      "pydantic_settings": 1,
+      "logging": 1,
+      "tomllib": 1,
+      "mcp": 1,
+      "uuid": 1,
+      "fnmatch": 1,
+      "urllib": 1,
+      "the": 1,
+      "contextlib": 1,
+      "difflib": 1,
+      "socket": 1,
+      "platform": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name, version=settings.app_version)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "app.include_router(chat_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "app.include_router(govern_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "\"name\": settings.app_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "\"version\": settings.app_version,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 30,
+        "token": "settings",
+        "text": "\"task_plan_version\": settings.task_plan_version,"
+      },
+      {
+        "file": "app/agent/actions.py",
+        "line": 108,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "app/agent/actions.py",
+        "line": 116,
+        "token": "settings",
+        "text": "del settings"
+      },
+      {
+        "file": "app/agent/loop.py",
+        "line": 183,
+        "token": "settings",
+        "text": "settings=None,"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 6,
+        "token": "settings",
+        "text": "def get_app_settings() -> Generator[Settings, None, None]:"
+      },
+      {
+        "file": "app/api/deps.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "yield get_settings()"
+      },
+      {
+        "file": "app/api/govern_routes.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.api.deps import get_app_settings"
+      },
+      {
+        "file": "app/api/govern_routes.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from app.guards.evidence_gate import evidence_gate_config_from_settings"
+      },
+      {
+        "file": "app/api/govern_routes.py",
+        "line": 53,
+        "token": "settings",
+        "text": "SettingsDep = Annotated[Settings, Depends(get_app_settings)]"
+      },
+      {
+        "file": "app/api/govern_routes.py",
+        "line": 62,
+        "token": "settings",
+        "text": "settings: SettingsDep,"
+      },
+      {
+        "file": "app/api/govern_routes.py",
+        "line": 72,
+        "token": "settings",
+        "text": "_controller(selected_controller, settings),"
+      },
+      {
+        "file": "app/api/govern_routes.py",
+        "line": 75,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "app/api/govern_routes.py",
+        "line": 78,
+        "token": "settings",
+        "text": "evidence_gate_config=evidence_gate_config_from_settings(settings),"
+      },
+      {
+        "file": "app/api/govern_routes.py",
+        "line": 140,
+        "token": "settings",
+        "text": "def _controller(name: ControllerName, settings: Settings):"
+      },
+      {
+        "file": "app/api/govern_routes.py",
+        "line": 145,
+        "token": "settings",
+        "text": "settings.llm_provider,"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.api.deps import get_app_settings"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 9,
+        "token": "settings",
+        "text": "SettingsDep = Annotated[Settings, Depends(get_app_settings)]"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 13,
+        "token": "settings",
+        "text": "def health(settings: SettingsDep) -> dict[str, str | bool]:"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 17,
+        "token": "settings",
+        "text": "\"version\": settings.app_version,"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 18,
+        "token": "settings",
+        "text": "\"environment\": settings.environment,"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 19,
+        "token": "settings",
+        "text": "\"mock_mode\": settings.mock_mode,"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 20,
+        "token": "settings",
+        "text": "\"task_plan_version\": settings.task_plan_version,"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 94,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/eval/dataset.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/eval/dataset.py",
+        "line": 74,
+        "token": "get_settings",
+        "text": "base = base_dir or get_settings().gold_eval_dir"
+      },
+      {
+        "file": "app/eval/dataset.py",
+        "line": 80,
+        "token": "get_settings",
+        "text": "base = base_dir or get_settings().gold_eval_dir"
+      },
+      {
+        "file": "app/eval/govern_runner.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/eval/govern_runner.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from app.guards.evidence_gate import EvidenceGateConfig, evidence_gate_config_from_settings"
+      },
+      {
+        "file": "app/eval/govern_runner.py",
+        "line": 34,
+        "token": "settings",
+        "text": "settings=None,"
+      },
+      {
+        "file": "app/eval/govern_runner.py",
+        "line": 51,
+        "token": "settings",
+        "text": "settings,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

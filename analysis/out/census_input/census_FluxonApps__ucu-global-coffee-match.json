@@ -1,0 +1,167 @@
+{
+  "full_name": "FluxonApps/ucu-global-coffee-match",
+  "commit_sha": "efb0421959f9fb6758b50e716ba5bda7f1ee6e5d",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 14,
+    "security_total": 0,
+    "annotated_depends_total": 1,
+    "yield_dep_total": 1
+  },
+  "depends_total": 14,
+  "coverage": {
+    "files_total": 19,
+    "files_production": 19,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 19,
+    "py_loc": 2183,
+    "import_table": {
+      "app": 22,
+      "psycopg": 9,
+      "fastapi": 8,
+      "logging": 4,
+      "os": 4,
+      "pydantic": 4,
+      "pathlib": 3,
+      "json": 3,
+      "datetime": 3,
+      "random": 2,
+      "contextlib": 2,
+      "psycopg2": 2,
+      "dotenv": 2,
+      "slack_bolt": 2,
+      "secrets": 2,
+      "typing": 2,
+      "zoneinfo": 2,
+      "slack_sdk": 2,
+      "sys": 1,
+      "threading": 1,
+      "db": 1,
+      "uvicorn": 1,
+      "bcrypt": 1,
+      "collections": 1,
+      "pydantic_settings": 1,
+      "string": 1,
+      "traceback": 1,
+      "google.": 1,
+      "google.oauth2": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/db.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.settings import settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 10,
+        "token": "settings",
+        "text": "return psycopg.connect(settings.database_url, row_factory=dict_row)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.settings import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "f\"Could not connect to the database at {settings.database_url!r}. Is Postgres running? Try `make db`.\""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "if isinstance(settings.cors_origins, str):"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "cors_origins = [origin.strip() for origin in settings.cors_origins.split(\",\") if origin.strip()]"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "cors_origins = settings.cors_origins"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "app.include_router(users.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(matches.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(availability.router)"
+      },
+      {
+        "file": "backend/app/settings.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/settings.py",
+        "line": 50,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/services/topics.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.settings import settings"
+      },
+      {
+        "file": "backend/app/services/topics.py",
+        "line": 29,
+        "token": "settings",
+        "text": "creds_path = os.getenv(\"GOOGLE_APPLICATION_CREDENTIALS\") or getattr(settings, \"google_application_credentials\", None)"
+      },
+      {
+        "file": "backend/app/services/topics.py",
+        "line": 42,
+        "token": "settings",
+        "text": "project_id = getattr(settings, \"gemini_project_id\", None) or os.getenv(\"GEMINI_PROJECT_ID\")"
+      },
+      {
+        "file": "backend/app/services/topics.py",
+        "line": 43,
+        "token": "settings",
+        "text": "location = getattr(settings, \"gemini_location\", \"us-central1\") or os.getenv(\"GEMINI_LOCATION\", \"us-central1\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 18
+}

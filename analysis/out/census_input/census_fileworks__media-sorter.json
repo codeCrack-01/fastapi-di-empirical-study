@@ -1,0 +1,368 @@
+{
+  "full_name": "fileworks/media-sorter",
+  "commit_sha": "d33abeb8e2e94246e6074f461856f66035c751e6",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 2,
+    "security_total": 0,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 0
+  },
+  "depends_total": 2,
+  "coverage": {
+    "files_total": 313,
+    "files_production": 149,
+    "files_test": 164,
+    "pct_production": 0.476
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 313,
+    "py_loc": 86665,
+    "import_table": {
+      "app": 1248,
+      "__future__": 244,
+      "pathlib": 225,
+      "typing": 164,
+      "pytest": 131,
+      "datetime": 72,
+      "collections": 72,
+      "os": 66,
+      "PIL": 64,
+      "dataclasses": 64,
+      "json": 63,
+      "fastapi": 53,
+      "hashlib": 44,
+      "asyncio": 38,
+      "pydantic": 33,
+      "sys": 32,
+      "unittest": 32,
+      "contextlib": 30,
+      "numpy": 29,
+      "time": 26,
+      "shutil": 26,
+      "subprocess": 25,
+      "tempfile": 22,
+      "uuid": 21,
+      "re": 18,
+      "stat": 15,
+      "ctypes": 15,
+      "piexif": 15,
+      "sqlite3": 14,
+      "threading": 13,
+      "types": 12,
+      "argparse": 12,
+      "io": 9,
+      "importlib": 9,
+      "random": 9,
+      "msvcrt": 8,
+      "errno": 7,
+      "zipfile": 7,
+      "urllib": 6,
+      "starlette": 5,
+      "structlog": 5,
+      "platform": 5,
+      "unicodedata": 5,
+      "concurrent": 5,
+      "ast": 5,
+      "logging": 4,
+      "secrets": 4,
+      "fnmatch": 4,
+      "imagehash": 4,
+      "pillow_heif": 4,
+      "cli": 4,
+      "support": 4,
+      "socket": 3,
+      "csv": 3,
+      "httpx": 3,
+      "tests": 3,
+      "string": 2,
+      "mimetypes": 2,
+      "itertools": 2,
+      "a": 2,
+      "fcntl": 2,
+      "rawpy": 2,
+      "statistics": 2,
+      "psutil": 2,
+      "onnxruntime": 2,
+      "click": 2,
+      "hypothesis": 2,
+      "tracemalloc": 2,
+      "tarfile": 2,
+      "uvicorn": 1,
+      "platformdirs": 1,
+      "ntpath": 1,
+      "non": 1,
+      "duplicate": 1,
+      "base64": 1,
+      "math": 1,
+      "xml": 1,
+      "is": 1,
+      "queue": 1,
+      "today": 1,
+      "polluting": 1,
+      "reverse_geocoder": 1,
+      "abc": 1,
+      "fastembed": 1,
+      "tokenizers": 1,
+      "each": 1,
+      "scripts": 1,
+      "pkgutil": 1,
+      "the": 1,
+      "shlex": 1,
+      "yaml": 1,
+      "asking": 1,
+      "httpx2": 1,
+      "builtins": 1,
+      "gc": 1,
+      "plistlib": 1,
+      "struct": 1,
+      "native_provenance": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 3,
+        "token": "app.state",
+        "text": "Starlette exposes ``request.app.state`` attributes as ``Any``, which erases the"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 25,
+        "token": "get_container",
+        "text": "def get_container(request: Request) -> ServiceContainer:"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 26,
+        "token": "app.state",
+        "text": "container: ServiceContainer = request.app.state.container"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 30,
+        "token": "get_config",
+        "text": "def get_config(request: Request) -> Config:"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 32,
+        "token": "app.state",
+        "text": "# it here (rather than app.state) keeps every consumer in sync after a save."
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 33,
+        "token": "get_container",
+        "text": "return get_container(request).config"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 36,
+        "token": "Depends(get_container",
+        "text": "ContainerDep = Annotated[ServiceContainer, Depends(get_container)]"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 37,
+        "token": "get_config",
+        "text": "ConfigDep = Annotated[Config, Depends(get_config)]"
+      },
+      {
+        "file": "backend/app/api/routes/config.py",
+        "line": 68,
+        "token": "get_config",
+        "text": "async def get_config_sections() -> dict[str, Any]:"
+      },
+      {
+        "file": "backend/app/api/routes/config.py",
+        "line": 79,
+        "token": "get_config",
+        "text": "async def get_config_route(config: ConfigDep) -> dict[str, Any]:"
+      },
+      {
+        "file": "backend/app/api/routes/config.py",
+        "line": 88,
+        "token": "get_config",
+        "text": "async def get_config_defaults() -> dict[str, Any]:"
+      },
+      {
+        "file": "backend/app/api/routes/config.py",
+        "line": 91,
+        "token": "settings",
+        "text": "The single source of truth for \"which settings deviate from the defaults\":"
+      },
+      {
+        "file": "backend/app/api/routes/config.py",
+        "line": 183,
+        "token": "settings",
+        "text": "settings: RecipeSettings"
+      },
+      {
+        "file": "backend/app/api/routes/config.py",
+        "line": 211,
+        "token": "settings",
+        "text": "recipe = SavedRecipe(recipe_id=new_recipe_id(), name=body.name, settings=body.settings)"
+      },
+      {
+        "file": "backend/app/api/routes/health.py",
+        "line": 95,
+        "token": "app.state",
+        "text": "getattr(request.app.state, \"operations_needing_review\", []) or []"
+      },
+      {
+        "file": "backend/app/api/routes/health.py",
+        "line": 97,
+        "token": "app.state",
+        "text": "recovery_operations=list(getattr(request.app.state, \"recovery_operations\", []) or []),"
+      },
+      {
+        "file": "backend/app/api/routes/review.py",
+        "line": 465,
+        "token": "settings",
+        "text": "settings = PolicySettings("
+      },
+      {
+        "file": "backend/app/api/routes/review.py",
+        "line": 471,
+        "token": "settings",
+        "text": "result = apply_policy(group, settings)"
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 551,
+        "token": "app.state",
+        "text": "app.state.operations_needing_review,"
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 552,
+        "token": "app.state",
+        "text": "app.state.recovery_operations,"
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 558,
+        "token": "app.state",
+        "text": "container = app.state.container"
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 589,
+        "token": "Container(",
+        "text": "container = ServiceContainer(config)"
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 600,
+        "token": "app.state",
+        "text": "app.state.container = container"
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 601,
+        "token": "app.state",
+        "text": "app.state.config = config"
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 609,
+        "token": "app.state",
+        "text": "app.state.api_capability = capability"
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 610,
+        "token": "app.state",
+        "text": "app.state.allowed_origins = origins"
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 628,
+        "token": "add_middleware",
+        "text": "app.add_middleware(ExceptionEnvelopeMiddleware, logger=logger)"
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 629,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 642,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 689,
+        "token": "include_router",
+        "text": "app.include_router(health.router, prefix=\"/api\", tags=[\"health\"])"
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 690,
+        "token": "include_router",
+        "text": "app.include_router(update.router, prefix=\"/api\", tags=[\"update\"])"
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 691,
+        "token": "include_router",
+        "text": "app.include_router(config.router, prefix=\"/api\", tags=[\"config\"])"
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 692,
+        "token": "include_router",
+        "text": "app.include_router(fs.router, prefix=\"/api\", tags=[\"fs\"])"
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 693,
+        "token": "include_router",
+        "text": "app.include_router(ai.router, prefix=\"/api\", tags=[\"ai\"])"
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 694,
+        "token": "include_router",
+        "text": "app.include_router(audit.router, prefix=\"/api\", tags=[\"audit\"])"
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 695,
+        "token": "include_router",
+        "text": "app.include_router(bursts.router, prefix=\"/api\", tags=[\"bursts\"])"
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 696,
+        "token": "include_router",
+        "text": "app.include_router("
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 701,
+        "token": "include_router",
+        "text": "app.include_router(scan.router, prefix=\"/api\", tags=[\"scan\"])"
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 702,
+        "token": "include_router",
+        "text": "app.include_router(sorting.router, prefix=\"/api\", tags=[\"sorting\"])"
+      },
+      {
+        "file": "backend/app/core/bootstrap.py",
+        "line": 703,
+        "token": "include_router",
+        "text": "app.include_router(media.router, prefix=\"/api\", tags=[\"media\"])"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,270 @@
+{
+  "full_name": "superversivesf/open-grimoire",
+  "commit_sha": "f82772232e996ed9dfc8b63b2fcc1c0e573083cd",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 94,
+    "files_production": 46,
+    "files_test": 48,
+    "pct_production": 0.4894
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 94,
+    "py_loc": 9273,
+    "import_table": {
+      "app": 273,
+      "pathlib": 42,
+      "pytest": 28,
+      "typing": 23,
+      "re": 22,
+      "httpx": 19,
+      "json": 19,
+      "unittest": 16,
+      "fastapi": 15,
+      "asyncio": 11,
+      "sqlite3": 11,
+      "time": 11,
+      "sys": 9,
+      "fpdf": 8,
+      "os": 6,
+      "dataclasses": 5,
+      "starlette": 5,
+      "uuid": 5,
+      "slowapi": 5,
+      "io": 5,
+      "shutil": 4,
+      "hashlib": 3,
+      "urllib": 3,
+      "yaml": 2,
+      "base64": 2,
+      "click": 2,
+      "pdf2image": 2,
+      "signal": 2,
+      "markdown": 2,
+      "tempfile": 2,
+      "argparse": 2,
+      "tests": 2,
+      "subprocess": 2,
+      "uvicorn": 1,
+      "logging": 1,
+      "contextvars": 1,
+      "structlog": 1,
+      "enum": 1,
+      "random": 1,
+      "traceback": 1,
+      "simpleeval": 1,
+      "argon2": 1,
+      "hmac": 1,
+      "string": 1,
+      "pdfplumber": 1,
+      "pypdf": 1,
+      "pytesseract": 1,
+      "markupsafe": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 33,
+        "token": "app.state",
+        "text": "app.state.config = cfg"
+      },
+      {
+        "file": "app/main.py",
+        "line": 34,
+        "token": "app.state",
+        "text": "app.state.session_secret = session_secret"
+      },
+      {
+        "file": "app/main.py",
+        "line": 55,
+        "token": "app.state",
+        "text": "app.state.limiter = _get_limiter()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 58,
+        "token": "app.state",
+        "text": "app.state.limiter.enabled = _is_rate_limited()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 108,
+        "token": "app.state",
+        "text": "app.state.gateway = gateway"
+      },
+      {
+        "file": "app/main.py",
+        "line": 110,
+        "token": "add_middleware",
+        "text": "app.add_middleware(AuthMiddleware, session_secret=session_secret, db_dir=cfg.db_dir)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 111,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 112,
+        "token": "include_router",
+        "text": "app.include_router(web_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 113,
+        "token": "include_router",
+        "text": "app.include_router(admin_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 114,
+        "token": "include_router",
+        "text": "app.include_router(agent_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 118,
+        "token": "app.state",
+        "text": "app.state.worker = worker"
+      },
+      {
+        "file": "app/agent/routes.py",
+        "line": 36,
+        "token": "app.state",
+        "text": "factory = getattr(request.app.state, \"agent_loop_factory\", None) or getattr(_gateway, \"agent_loop_factory\", None)"
+      },
+      {
+        "file": "app/auth/middleware.py",
+        "line": 14,
+        "token": "request.state",
+        "text": "return getattr(request.state, \"user_id\", None)"
+      },
+      {
+        "file": "app/auth/middleware.py",
+        "line": 18,
+        "token": "request.state",
+        "text": "return getattr(request.state, \"is_admin\", False)"
+      },
+      {
+        "file": "app/auth/middleware.py",
+        "line": 43,
+        "token": "request.state",
+        "text": "request.state.user_id = uid"
+      },
+      {
+        "file": "app/auth/middleware.py",
+        "line": 44,
+        "token": "request.state",
+        "text": "request.state.is_admin = is_admin"
+      },
+      {
+        "file": "app/auth/middleware.py",
+        "line": 55,
+        "token": "request.state",
+        "text": "request.state.is_admin = True"
+      },
+      {
+        "file": "app/auth/routes.py",
+        "line": 61,
+        "token": "app.state",
+        "text": "token = sign_session(user[\"user_id\"], request.app.state.session_secret, is_admin=user.get(\"is_admin\", False))"
+      },
+      {
+        "file": "app/auth/routes.py",
+        "line": 63,
+        "token": "app.state",
+        "text": "secure = getattr(request.app.state.config, \"cookie_secure\", False)"
+      },
+      {
+        "file": "tests/test_app_startup.py",
+        "line": 9,
+        "token": "app.state",
+        "text": "assert hasattr(app.state, \"worker\")"
+      },
+      {
+        "file": "tests/test_app_startup.py",
+        "line": 10,
+        "token": "app.state",
+        "text": "assert app.state.worker is not None"
+      },
+      {
+        "file": "tests/test_citation_and_sessions.py",
+        "line": 127,
+        "token": "app.state",
+        "text": "app.state.agent_loop_factory = lambda toolbox: mock_loop"
+      },
+      {
+        "file": "tests/test_citation_and_sessions.py",
+        "line": 158,
+        "token": "app.state",
+        "text": "app.state.agent_loop_factory = lambda toolbox: mock_loop"
+      },
+      {
+        "file": "tests/test_e2e_journey.py",
+        "line": 184,
+        "token": "app.state",
+        "text": "app.state.gateway = gateway"
+      },
+      {
+        "file": "tests/test_e2e_journey.py",
+        "line": 185,
+        "token": "app.state",
+        "text": "app.state.agent_loop_factory = lambda toolbox: AgentLoop(gateway, toolbox, max_iterations=10)"
+      },
+      {
+        "file": "tests/test_e2e_journey.py",
+        "line": 711,
+        "token": "app.state",
+        "text": "gateway = app.state.gateway"
+      },
+      {
+        "file": "tests/test_e2e_journey.py",
+        "line": 787,
+        "token": "app.state",
+        "text": "app.state.gateway = mock_gateway"
+      },
+      {
+        "file": "tests/test_integration.py",
+        "line": 28,
+        "token": "app.state",
+        "text": "app.state.agent_loop_factory = lambda toolbox: mock_loop"
+      },
+      {
+        "file": "tests/test_journey_conversation.py",
+        "line": 42,
+        "token": "app.state",
+        "text": "app.state.agent_loop_factory = make_factory()"
+      },
+      {
+        "file": "tests/test_session_routes.py",
+        "line": 22,
+        "token": "app.state",
+        "text": "app.state.agent_loop_factory = lambda toolbox: mock_loop"
+      },
+      {
+        "file": "tests/test_upload_routes.py",
+        "line": 44,
+        "token": "app.state",
+        "text": "uconn = init_user_db(app.state.config.db_dir, uid)"
+      },
+      {
+        "file": "tests/test_upload_routes.py",
+        "line": 74,
+        "token": "app.state",
+        "text": "uconn = init_user_db(app.state.config.db_dir, uid)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 32
+}

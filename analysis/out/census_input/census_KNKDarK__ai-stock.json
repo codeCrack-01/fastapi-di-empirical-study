@@ -1,0 +1,304 @@
+{
+  "full_name": "KNKDarK/ai-stock",
+  "commit_sha": "bb95d3fa52cfcd06e8c4e4ec907938d90074032f",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 59,
+    "files_production": 49,
+    "files_test": 10,
+    "pct_production": 0.8305
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 59,
+    "py_loc": 3710,
+    "import_table": {
+      "backend": 166,
+      "fastapi": 16,
+      "datetime": 12,
+      "pathlib": 11,
+      "asyncio": 9,
+      "pytest": 7,
+      "pydantic": 6,
+      "typing": 6,
+      "alpaca": 6,
+      "pandas": 5,
+      "json": 4,
+      "httpx": 3,
+      "uuid": 3,
+      "sys": 3,
+      "secrets": 2,
+      "time": 2,
+      "lightgbm": 2,
+      "numpy": 2,
+      "yfinance": 2,
+      "abc": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "math": 1,
+      "shutil": 1,
+      "base64": 1,
+      "hashlib": 1,
+      "hmac": 1,
+      "zoneinfo": 1,
+      "apscheduler": 1,
+      "__future__": 1,
+      "types": 1,
+      "kiteconnect": 1,
+      "logging": 1
+    },
+    "hits": [
+      {
+        "file": "backend/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from environment variables.\"\"\""
+      },
+      {
+        "file": "backend/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "\"\"\"Runtime settings with safe trading and local-model defaults.\"\"\""
+      },
+      {
+        "file": "backend/config.py",
+        "line": 56,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 57,
+        "token": "settings",
+        "text": "\"\"\"Return cached application settings.\"\"\""
+      },
+      {
+        "file": "backend/main.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "from backend.config import get_settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "Database(settings.database_path).initialize(settings)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "await migrate_postgres(settings)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "scheduler = ProposalScheduler(settings)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name, version=\"0.1.0\", lifespan=lifespan)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 42,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "allow_origins=[origin.strip() for origin in settings.cors_origins.split(\",\") if origin.strip()],"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "if not settings.auth_enabled or request.url.path in {\"/health\", \"/api/v1/auth/token\", \"/docs\", \"/openapi.json\"}:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "JwtService(settings).validate(authorization.removeprefix(\"Bearer \").strip())"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 85,
+        "token": "include_router",
+        "text": "app.include_router(agent_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 86,
+        "token": "include_router",
+        "text": "app.include_router(analysis_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 87,
+        "token": "include_router",
+        "text": "app.include_router(risk_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 88,
+        "token": "include_router",
+        "text": "app.include_router(market_data_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 89,
+        "token": "include_router",
+        "text": "app.include_router(broker_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 90,
+        "token": "include_router",
+        "text": "app.include_router(proposal_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 91,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 92,
+        "token": "include_router",
+        "text": "app.include_router(audit_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 93,
+        "token": "include_router",
+        "text": "app.include_router(ws_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 94,
+        "token": "include_router",
+        "text": "app.include_router(goals_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 101,
+        "token": "settings",
+        "text": "return {\"ok\": True, \"paper_trading\": settings.paper_trading}"
+      },
+      {
+        "file": "backend/api/routes/audit.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from backend.config import get_settings"
+      },
+      {
+        "file": "backend/api/routes/audit.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/api/routes/audit.py",
+        "line": 16,
+        "token": "settings",
+        "text": "database = Database(settings.database_path)"
+      },
+      {
+        "file": "backend/api/routes/audit.py",
+        "line": 17,
+        "token": "settings",
+        "text": "return AuditLogger(database, settings)"
+      },
+      {
+        "file": "backend/api/routes/auth.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from backend.config import get_settings"
+      },
+      {
+        "file": "backend/api/routes/auth.py",
+        "line": 28,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/api/routes/auth.py",
+        "line": 29,
+        "token": "settings",
+        "text": "if not settings.auth_enabled:"
+      },
+      {
+        "file": "backend/api/routes/auth.py",
+        "line": 31,
+        "token": "settings",
+        "text": "if not settings.admin_username or not settings.admin_password:"
+      },
+      {
+        "file": "backend/api/routes/auth.py",
+        "line": 34,
+        "token": "settings",
+        "text": "secrets.compare_digest(request.username, settings.admin_username)"
+      },
+      {
+        "file": "backend/api/routes/auth.py",
+        "line": 35,
+        "token": "settings",
+        "text": "and secrets.compare_digest(request.password, settings.admin_password)"
+      },
+      {
+        "file": "backend/api/routes/auth.py",
+        "line": 38,
+        "token": "settings",
+        "text": "return TokenResponse(access_token=JwtService(settings).issue(request.username))"
+      },
+      {
+        "file": "backend/api/routes/brokers.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from backend.config import get_settings"
+      },
+      {
+        "file": "backend/api/routes/brokers.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/api/routes/brokers.py",
+        "line": 17,
+        "token": "settings",
+        "text": "return get_broker(settings, Database(settings.database_path))"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

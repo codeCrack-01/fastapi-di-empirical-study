@@ -1,0 +1,308 @@
+{
+  "full_name": "glorden/home-library-catalog",
+  "commit_sha": "7e972ae717676e335e50d4bb008d4f67a10ce510",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 11,
+    "security_total": 0,
+    "annotated_depends_total": 6,
+    "yield_dep_total": 1
+  },
+  "depends_total": 11,
+  "coverage": {
+    "files_total": 62,
+    "files_production": 43,
+    "files_test": 19,
+    "pct_production": 0.6935
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 62,
+    "py_loc": 4159,
+    "import_table": {
+      "app": 122,
+      "sqlmodel": 35,
+      "fastapi": 26,
+      "sqlalchemy": 18,
+      "pathlib": 10,
+      "datetime": 9,
+      "typing": 7,
+      "alembic": 6,
+      "collections": 6,
+      "dataclasses": 5,
+      "PIL": 5,
+      "logging": 4,
+      "httpx": 4,
+      "enum": 3,
+      "re": 3,
+      "pytest": 3,
+      "typer": 2,
+      "argon2": 2,
+      "decimal": 2,
+      "secrets": 2,
+      "cryptography": 2,
+      "time": 2,
+      "base64": 2,
+      "io": 2,
+      "pydantic_settings": 1,
+      "asyncio": 1,
+      "contextlib": 1,
+      "itsdangerous": 1,
+      "pydantic": 1,
+      "unicodedata": 1,
+      "shutil": 1,
+      "pillow_heif": 1,
+      "anthropic": 1,
+      "json": 1,
+      "openai": 1,
+      "tests": 1,
+      "os": 1,
+      "math": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 11,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "settings_encryption_key: str | None = None"
+      },
+      {
+        "file": "app/config.py",
+        "line": 19,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, echo=settings.debug)"
+      },
+      {
+        "file": "app/dependencies.py",
+        "line": 28,
+        "token": "request.state",
+        "text": "return request.state.user"
+      },
+      {
+        "file": "app/main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "admin_settings,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "if settings.enable_draft_cleanup_loop:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 65,
+        "token": "include_router",
+        "text": "fastapi_app.include_router(pages.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "fastapi_app.include_router(auth.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "fastapi_app.include_router(admin_editions.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 68,
+        "token": "include_router",
+        "text": "fastapi_app.include_router(admin_copies.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 69,
+        "token": "include_router",
+        "text": "fastapi_app.include_router(media.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 70,
+        "token": "include_router",
+        "text": "fastapi_app.include_router(extraction.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 71,
+        "token": "include_router",
+        "text": "fastapi_app.include_router(admin_settings.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 75,
+        "token": "request.state",
+        "text": "request.state.user = None"
+      },
+      {
+        "file": "app/main.py",
+        "line": 78,
+        "token": "request.state",
+        "text": "request.state.user = load_current_user_for_request(request, session)"
+      },
+      {
+        "file": "app/security.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/security.py",
+        "line": 20,
+        "token": "settings",
+        "text": "key = settings.session_secret_key"
+      },
+      {
+        "file": "app/routers/admin_settings.py",
+        "line": 19,
+        "token": "settings",
+        "text": "prefix=\"/admin/settings\", tags=[\"settings\"], dependencies=[Depends(require_owner)]"
+      },
+      {
+        "file": "app/routers/admin_settings.py",
+        "line": 34,
+        "token": "settings",
+        "text": "def provider_settings_form("
+      },
+      {
+        "file": "app/routers/admin_settings.py",
+        "line": 50,
+        "token": "settings",
+        "text": "ProviderSettingsFormDep = Annotated[ProviderSettingsFormData, Depends(provider_settings_form)]"
+      },
+      {
+        "file": "app/routers/admin_settings.py",
+        "line": 68,
+        "token": "settings",
+        "text": "def settings_form(request: Request, session: SessionDep, saved: bool = False):"
+      },
+      {
+        "file": "app/routers/admin_settings.py",
+        "line": 71,
+        "token": "settings",
+        "text": "request, \"admin/settings_form.html\", {\"credentials\": credentials, \"saved\": saved}"
+      },
+      {
+        "file": "app/routers/admin_settings.py",
+        "line": 76,
+        "token": "settings",
+        "text": "def save_settings(data: ProviderSettingsFormDep, session: SessionDep):"
+      },
+      {
+        "file": "app/routers/admin_settings.py",
+        "line": 111,
+        "token": "settings",
+        "text": "return RedirectResponse(\"/admin/settings?saved=true\", status_code=303)"
+      },
+      {
+        "file": "app/routers/auth.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/routers/auth.py",
+        "line": 37,
+        "token": "settings",
+        "text": "secure=not settings.debug,"
+      },
+      {
+        "file": "app/routers/auth.py",
+        "line": 44,
+        "token": "request.state",
+        "text": "if request.state.user is not None:"
+      },
+      {
+        "file": "app/routers/extraction.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/routers/extraction.py",
+        "line": 52,
+        "token": "settings",
+        "text": "if extraction_log.count_calls_today(session) >= settings.ai_extraction_daily_limit:"
+      },
+      {
+        "file": "app/routers/extraction.py",
+        "line": 57,
+        "token": "settings",
+        "text": "f\"({settings.ai_extraction_daily_limit}/день). Попробуйте завтра.\""
+      },
+      {
+        "file": "app/routers/pages.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/routers/pages.py",
+        "line": 27,
+        "token": "settings",
+        "text": "if not settings.showcase_public:"
+      },
+      {
+        "file": "app/routers/pages.py",
+        "line": 44,
+        "token": "settings",
+        "text": "if not settings.showcase_public:"
+      },
+      {
+        "file": "app/services/crypto.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/crypto.py",
+        "line": 11,
+        "token": "settings",
+        "text": "key = settings.settings_encryption_key"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

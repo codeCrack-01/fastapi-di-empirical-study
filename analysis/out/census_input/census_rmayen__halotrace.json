@@ -1,0 +1,287 @@
+{
+  "full_name": "rmayen/halotrace",
+  "commit_sha": "8a321522a12baa238a1af19d79f3608f93a3fb67",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 13,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 13,
+  "coverage": {
+    "files_total": 27,
+    "files_production": 22,
+    "files_test": 5,
+    "pct_production": 0.8148
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 27,
+    "py_loc": 1490,
+    "import_table": {
+      "app": 57,
+      "sqlalchemy": 19,
+      "datetime": 12,
+      "fastapi": 9,
+      "collections": 6,
+      "pydantic": 2,
+      "dataclasses": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "time": 1,
+      "pathlib": 1,
+      "contextlib": 1,
+      "starlette": 1,
+      "enum": 1,
+      "re": 1,
+      "ipaddress": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 28,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/database.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/database.py",
+        "line": 21,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "app/database.py",
+        "line": 22,
+        "token": "settings",
+        "text": "connect_args=_connect_args(settings.database_url),"
+      },
+      {
+        "file": "app/dependencies.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "app/dependencies.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "def rate_limit_ingestion(request: Request, settings: Settings = Depends(get_settings)) -> None:"
+      },
+      {
+        "file": "app/dependencies.py",
+        "line": 20,
+        "token": "settings",
+        "text": "if len(bucket) >= settings.ingest_rate_limit:"
+      },
+      {
+        "file": "app/dependencies.py",
+        "line": 25,
+        "token": "settings",
+        "text": "def validate_upload_file(file: UploadFile, settings: Settings) -> None:"
+      },
+      {
+        "file": "app/dependencies.py",
+        "line": 27,
+        "token": "settings",
+        "text": "if suffix not in settings.allowed_upload_extensions:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 37,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(ingestion.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 45,
+        "token": "include_router",
+        "text": "app.include_router(alerts.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "app.include_router(incidents.router)"
+      },
+      {
+        "file": "app/api/ingestion.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "app/api/ingestion.py",
+        "line": 15,
+        "token": "settings",
+        "text": "def _process_log_text(log_text: str, db: Session, settings: Settings) -> IngestResponse:"
+      },
+      {
+        "file": "app/api/ingestion.py",
+        "line": 18,
+        "token": "settings",
+        "text": "candidates = detect_alerts(events, settings)"
+      },
+      {
+        "file": "app/api/ingestion.py",
+        "line": 34,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "app/api/ingestion.py",
+        "line": 36,
+        "token": "settings",
+        "text": "if len(payload.log_text.encode(\"utf-8\")) > settings.max_text_bytes:"
+      },
+      {
+        "file": "app/api/ingestion.py",
+        "line": 38,
+        "token": "settings",
+        "text": "return _process_log_text(payload.log_text, db, settings)"
+      },
+      {
+        "file": "app/api/ingestion.py",
+        "line": 45,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "app/api/ingestion.py",
+        "line": 47,
+        "token": "settings",
+        "text": "validate_upload_file(file, settings)"
+      },
+      {
+        "file": "app/api/ingestion.py",
+        "line": 48,
+        "token": "settings",
+        "text": "content = await file.read(settings.max_upload_bytes + 1)"
+      },
+      {
+        "file": "app/api/ingestion.py",
+        "line": 49,
+        "token": "settings",
+        "text": "if len(content) > settings.max_upload_bytes:"
+      },
+      {
+        "file": "app/api/ingestion.py",
+        "line": 55,
+        "token": "settings",
+        "text": "return _process_log_text(log_text, db, settings)"
+      },
+      {
+        "file": "app/detection/engine.py",
+        "line": 36,
+        "token": "settings",
+        "text": "def detect_alerts(events: list[ParsedAuthEvent], settings: Settings) -> list[CandidateAlert]:"
+      },
+      {
+        "file": "app/detection/engine.py",
+        "line": 39,
+        "token": "settings",
+        "text": "*detect_password_spray(ordered, settings.detection_window_seconds, settings.spray_user_threshold),"
+      },
+      {
+        "file": "app/detection/engine.py",
+        "line": 40,
+        "token": "settings",
+        "text": "*detect_brute_force(ordered, settings.detection_window_seconds, settings.failure_threshold),"
+      },
+      {
+        "file": "app/detection/engine.py",
+        "line": 42,
+        "token": "settings",
+        "text": "return suppress_duplicate_candidates(candidates, settings.alert_cooldown_seconds)"
+      },
+      {
+        "file": "tests/test_api.py",
+        "line": 48,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "tests/test_api.py",
+        "line": 50,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "tests/test_api.py",
+        "line": 51,
+        "token": "settings",
+        "text": "monkeypatch.setattr(settings, \"max_upload_bytes\", 4)"
+      },
+      {
+        "file": "tests/test_api.py",
+        "line": 62,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "tests/test_api.py",
+        "line": 66,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "tests/test_api.py",
+        "line": 67,
+        "token": "settings",
+        "text": "monkeypatch.setattr(settings, \"ingest_rate_limit\", 1)"
+      },
+      {
+        "file": "tests/test_detection.py",
+        "line": 23,
+        "token": "settings",
+        "text": "settings = Settings(failure_threshold=5, spray_user_threshold=5, detection_window_seconds=300)"
+      },
+      {
+        "file": "tests/test_detection.py",
+        "line": 26,
+        "token": "settings",
+        "text": "alerts = detect_alerts(events, settings)"
+      },
+      {
+        "file": "tests/test_detection.py",
+        "line": 35,
+        "token": "settings",
+        "text": "settings = Settings(failure_threshold=5, spray_user_threshold=5, detection_window_seconds=300)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

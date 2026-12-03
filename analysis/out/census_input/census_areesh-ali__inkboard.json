@@ -1,0 +1,301 @@
+{
+  "full_name": "areesh-ali/inkboard",
+  "commit_sha": "c312989b84635389f7585edbe6f7391211c06e62",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 64,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 64,
+  "coverage": {
+    "files_total": 68,
+    "files_production": 57,
+    "files_test": 11,
+    "pct_production": 0.8382
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 68,
+    "py_loc": 6039,
+    "import_table": {
+      "app": 122,
+      "sqlalchemy": 77,
+      "typing": 26,
+      "fastapi": 25,
+      "uuid": 19,
+      "datetime": 11,
+      "pytest": 10,
+      "pydantic": 9,
+      "alembic": 8,
+      "logging": 5,
+      "minio": 3,
+      "io": 3,
+      "starlette": 3,
+      "os": 2,
+      "jwt": 2,
+      "asyncio": 2,
+      "random": 2,
+      "re": 2,
+      "__future__": 1,
+      "sys": 1,
+      "dotenv": 1,
+      "pydantic_settings": 1,
+      "passlib": 1,
+      "bcrypt": 1,
+      "secrets": 1,
+      "fastapi_mail": 1,
+      "jinja2": 1,
+      "PIL": 1,
+      "email_validator": 1,
+      "string": 1,
+      "httpx": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 43,
+        "token": "settings",
+        "text": "# Prefer app settings if available; fall back to raw env"
+      },
+      {
+        "file": "app/main.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 6,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.APP_NAME,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 7,
+        "token": "settings",
+        "text": "version=settings.APP_VERSION,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 12,
+        "token": "add_middleware",
+        "text": "app.add_middleware(JWTAuthMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 14,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "app/api/router.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "api_router.include_router(test_router)"
+      },
+      {
+        "file": "app/api/router.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "api_router.include_router(health_router)"
+      },
+      {
+        "file": "app/api/router.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "api_router.include_router(auth_router)"
+      },
+      {
+        "file": "app/api/router.py",
+        "line": 23,
+        "token": "include_router",
+        "text": "api_router.include_router(user_router)"
+      },
+      {
+        "file": "app/api/router.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "api_router.include_router(media_router)"
+      },
+      {
+        "file": "app/api/router.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "api_router.include_router(search_router)"
+      },
+      {
+        "file": "app/api/router.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "api_router.include_router(article_router)"
+      },
+      {
+        "file": "app/api/router.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "api_router.include_router(follow_router)"
+      },
+      {
+        "file": "app/api/router.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "api_router.include_router(home_router)"
+      },
+      {
+        "file": "app/api/router.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "api_router.include_router(comment_router)"
+      },
+      {
+        "file": "app/api/router.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "api_router.include_router(report_router)"
+      },
+      {
+        "file": "app/api/deps/auth.py",
+        "line": 5,
+        "token": "request.state",
+        "text": "payload = getattr(request.state, \"user\", None)"
+      },
+      {
+        "file": "app/api/deps/auth.py",
+        "line": 14,
+        "token": "request.state",
+        "text": "payload = getattr(request.state, \"user\", None)"
+      },
+      {
+        "file": "app/api/deps/auth.py",
+        "line": 22,
+        "token": "request.state",
+        "text": "Expects payload from JWT middleware at request.state.user."
+      },
+      {
+        "file": "app/api/deps/auth.py",
+        "line": 24,
+        "token": "request.state",
+        "text": "payload = getattr(request.state, \"user\", None)"
+      },
+      {
+        "file": "app/api/routes/health_router.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/api/routes/health_router.py",
+        "line": 12,
+        "token": "settings",
+        "text": "\"message\": f\"Application ({settings.APP_NAME}) version {settings.APP_VERSION} is running smoothly!\""
+      },
+      {
+        "file": "app/api/routes/media_router.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/api/routes/media_router.py",
+        "line": 20,
+        "token": "settings",
+        "text": "bucket_name=settings.MINIO_BUCKET_NAME,"
+      },
+      {
+        "file": "app/api/routes/report_router.py",
+        "line": 36,
+        "token": "request.state",
+        "text": "# payload is attached by middleware to request.state.user; this route uses dependency only for ID"
+      },
+      {
+        "file": "app/api/routes/report_router.py",
+        "line": 37,
+        "token": "request.state",
+        "text": "# For strict role checking, add a separate dependency that validates role from request.state.user"
+      },
+      {
+        "file": "app/api/routes/report_router.py",
+        "line": 49,
+        "token": "request.state",
+        "text": "# role check could be enforced here using user role from request.state.user"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 48,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/core/minio_client.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/minio_client.py",
+        "line": 5,
+        "token": "settings",
+        "text": "endpoint=settings.MINIO_ENDPOINT.replace(\"http://\", \"\").replace(\"https://\", \"\"),"
+      },
+      {
+        "file": "app/core/minio_client.py",
+        "line": 6,
+        "token": "settings",
+        "text": "access_key=settings.MINIO_ACCESS_KEY,"
+      },
+      {
+        "file": "app/core/minio_client.py",
+        "line": 7,
+        "token": "settings",
+        "text": "secret_key=settings.MINIO_SECRET_KEY,"
+      },
+      {
+        "file": "app/core/minio_client.py",
+        "line": 8,
+        "token": "settings",
+        "text": "secure=settings.MINIO_SECURE,"
+      },
+      {
+        "file": "app/core/minio_client.py",
+        "line": 12,
+        "token": "settings",
+        "text": "if not minio_client.bucket_exists(settings.MINIO_BUCKET_NAME):"
+      },
+      {
+        "file": "app/core/minio_client.py",
+        "line": 13,
+        "token": "settings",
+        "text": "minio_client.make_bucket(settings.MINIO_BUCKET_NAME)"
+      },
+      {
+        "file": "app/core/minio_client.py",
+        "line": 14,
+        "token": "settings",
+        "text": "print(f\"✅ Created bucket '{settings.MINIO_BUCKET_NAME}'\")"
+      },
+      {
+        "file": "app/core/minio_client.py",
+        "line": 16,
+        "token": "settings",
+        "text": "print(f\"✅ Bucket '{settings.MINIO_BUCKET}' already exists\")"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

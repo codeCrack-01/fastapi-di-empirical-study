@@ -1,0 +1,318 @@
+{
+  "full_name": "kristovatlas/somnus",
+  "commit_sha": "3845fd9da551c7d7a9c9e3a99ecf9b129b44f2a9",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 35,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 35,
+  "coverage": {
+    "files_total": 62,
+    "files_production": 36,
+    "files_test": 26,
+    "pct_production": 0.5806
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 62,
+    "py_loc": 15231,
+    "import_table": {
+      "backend": 145,
+      "sqlalchemy": 44,
+      "datetime": 27,
+      "__future__": 26,
+      "fastapi": 26,
+      "typing": 16,
+      "pytest": 15,
+      "alembic": 14,
+      "pathlib": 10,
+      "pandas": 8,
+      "os": 6,
+      "collections": 6,
+      "logging": 5,
+      "pydantic": 5,
+      "numpy": 5,
+      "json": 3,
+      "contextlib": 3,
+      "sqlite3": 3,
+      "statsmodels": 3,
+      "functools": 2,
+      "argparse": 2,
+      "sys": 2,
+      "csv": 2,
+      "io": 2,
+      "zipfile": 2,
+      "statistics": 2,
+      "httpx": 2,
+      "subprocess": 2,
+      "unittest": 2,
+      "scratch": 1,
+      "pydantic_settings": 1,
+      "with": 1,
+      "tempfile": 1,
+      "readline": 1,
+      "enum": 1,
+      "math": 1,
+      "zoneinfo": 1,
+      "threading": 1,
+      "dataclasses": 1,
+      "calendar": 1,
+      "html": 1,
+      "scipy": 1,
+      "stat": 1,
+      "configparser": 1,
+      "itertools": 1,
+      "re": 1,
+      "importlib": 1,
+      "hashlib": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from backend.config import settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 27,
+        "token": "settings",
+        "text": "\"\"\"A programmatically-set URL (tests, tooling) wins; else app settings."
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 31,
+        "token": "settings",
+        "text": "through to settings, which honors SOMNUS_DB_PATH."
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 34,
+        "token": "settings",
+        "text": "return configured or f\"sqlite:///{settings.db_path}\""
+      },
+      {
+        "file": "alembic/versions/000_baseline.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from scratch — ``001`` assumed ``user_settings`` was already there (issue"
+      },
+      {
+        "file": "alembic/versions/000_baseline.py",
+        "line": 7,
+        "token": "settings",
+        "text": "``experiments`` (created by 002), with ``user_settings`` NOT yet carrying"
+      },
+      {
+        "file": "alembic/versions/000_baseline.py",
+        "line": 66,
+        "token": "settings",
+        "text": "\"user_settings\","
+      },
+      {
+        "file": "alembic/versions/000_baseline.py",
+        "line": 325,
+        "token": "settings",
+        "text": "op.drop_table(\"user_settings\")"
+      },
+      {
+        "file": "alembic/versions/001_add_last_oura_sync.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Add last_oura_sync column to user_settings."
+      },
+      {
+        "file": "alembic/versions/001_add_last_oura_sync.py",
+        "line": 19,
+        "token": "settings",
+        "text": "op.add_column(\"user_settings\", sa.Column(\"last_oura_sync\", sa.DateTime(), nullable=True))"
+      },
+      {
+        "file": "alembic/versions/001_add_last_oura_sync.py",
+        "line": 23,
+        "token": "settings",
+        "text": "op.drop_column(\"user_settings\", \"last_oura_sync\")"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application configuration using pydantic-settings.\"\"\""
+      },
+      {
+        "file": "backend/config.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, NoDecode"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 86,
+        "token": "settings",
+        "text": "\"\"\"Somnus application settings."
+      },
+      {
+        "file": "backend/config.py",
+        "line": 90,
+        "token": "settings",
+        "text": "settings (SOMNUS_ALLOWED_HOSTS, SOMNUS_CORS_ORIGINS) accept either a"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 105,
+        "token": "settings",
+        "text": "\"\"\"Accept a comma-separated string or a JSON array for list settings."
+      },
+      {
+        "file": "backend/config.py",
+        "line": 107,
+        "token": "settings",
+        "text": "Without ``NoDecode`` + this validator, pydantic-settings JSON-decodes the"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 119,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from backend.config import DEFAULT_DB_DIR, settings"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 48,
+        "token": "settings",
+        "text": "path = db_path or str(settings.db_path)"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 164,
+        "token": "settings",
+        "text": "Older shapes fall to FROZEN pre-fix markers: ``user_settings.last_oura_sync``"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 174,
+        "token": "settings",
+        "text": "if \"user_settings\" not in tables:"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 176,
+        "token": "settings",
+        "text": "f\"Database at {settings.db_path} contains tables but is not a \""
+      },
+      {
+        "file": "backend/database.py",
+        "line": 177,
+        "token": "settings",
+        "text": "\"recognizable Somnus database (no user_settings, no \""
+      },
+      {
+        "file": "backend/database.py",
+        "line": 186,
+        "token": "settings",
+        "text": "columns = {col[\"name\"] for col in inspector.get_columns(\"user_settings\")}"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 192,
+        "token": "settings",
+        "text": "\"user_settings\", Column(\"last_oura_sync\", DateTime(), nullable=True)"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 195,
+        "token": "settings",
+        "text": "\"Repaired a legacy hybrid schema: added user_settings.last_oura_sync \""
+      },
+      {
+        "file": "backend/database.py",
+        "line": 227,
+        "token": "settings",
+        "text": "path = settings.db_path"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 267,
+        "token": "settings",
+        "text": "settings.db_path.parent.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 295,
+        "token": "settings",
+        "text": "_harden_db_permissions(settings.db_path)"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 301,
+        "token": "settings",
+        "text": "if explicitly_configured and str(settings.db_path) != \":memory:\":"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 302,
+        "token": "settings",
+        "text": "mark_db_initialized(settings.db_path)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from backend.config import codespaces_hosts, settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from backend.routers import settings as settings_router"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 34,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 46,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "allowed_hosts=list(dict.fromkeys(settings.allowed_hosts + codespaces_hosts())),"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(daily_log.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(settings_router.router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

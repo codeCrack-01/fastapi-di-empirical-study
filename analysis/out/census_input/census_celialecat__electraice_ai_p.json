@@ -1,0 +1,298 @@
+{
+  "full_name": "celialecat/electraice_ai_p",
+  "commit_sha": "6364724989771a78667bbee9e764c0155fcf5848",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 13,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 13,
+  "coverage": {
+    "files_total": 28,
+    "files_production": 24,
+    "files_test": 4,
+    "pct_production": 0.8571
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 28,
+    "py_loc": 1720,
+    "import_table": {
+      "app": 42,
+      "sqlalchemy": 24,
+      "fastapi": 7,
+      "alembic": 6,
+      "logging": 4,
+      "collections": 4,
+      "pydantic": 2,
+      "asyncio": 2,
+      "contextlib": 2,
+      "datetime": 2,
+      "enum": 2,
+      "random": 2,
+      "os": 2,
+      "time": 2,
+      "urllib": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "threading": 1,
+      "typing": 1,
+      "abc": 1,
+      "dataclasses": 1,
+      "math": 1,
+      "json": 1,
+      "argparse": 1,
+      "httpx": 1,
+      "pytest": 1,
+      "concurrent": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "context.configure(url=get_settings().database_url, target_metadata=target_metadata, literal_binds=True)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 35,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "engine = create_engine(get_settings().database_url, pool_pre_ping=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "initial_price=settings.electricity_initial_price,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "minimum=settings.electricity_min_price,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "maximum=settings.electricity_max_price,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 30,
+        "token": "settings",
+        "text": "mean_reversion=settings.electricity_mean_reversion,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "max_step=settings.electricity_max_step,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "seed=settings.oracle_seed,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "regional_oracle = RegionalPriceOracle(seed=settings.oracle_seed)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "kwh_price, average_active_consumption(db, settings), settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 68,
+        "token": "settings",
+        "text": "await asyncio.sleep(settings.market_update_interval_seconds)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 83,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 85,
+        "token": "settings",
+        "text": "allow_origins=[origin.strip() for origin in settings.cors_origins.split(\",\")],"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 90,
+        "token": "include_router",
+        "text": "app.include_router(providers.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 91,
+        "token": "include_router",
+        "text": "app.include_router(consumers.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 92,
+        "token": "include_router",
+        "text": "app.include_router(market.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 93,
+        "token": "include_router",
+        "text": "app.include_router(jobs.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 94,
+        "token": "include_router",
+        "text": "app.include_router(jobs.jobs_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/routers/jobs.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/routers/jobs.py",
+        "line": 150,
+        "token": "get_settings",
+        "text": "await asyncio.sleep(get_settings().execution_duration_seconds)"
+      },
+      {
+        "file": "backend/app/routers/providers.py",
+        "line": 68,
+        "token": "get_provider",
+        "text": "def get_provider(provider_id: int, db: Session = Depends(get_db)) -> Provider:"
+      },
+      {
+        "file": "backend/app/routers/providers.py",
+        "line": 81,
+        "token": "get_provider",
+        "text": "provider = get_provider(provider_id, db)"
+      },
+      {
+        "file": "backend/app/routers/providers.py",
+        "line": 94,
+        "token": "get_provider",
+        "text": "provider = get_provider(provider_id, db)"
+      },
+      {
+        "file": "backend/app/services/pricing.py",
+        "line": 30,
+        "token": "settings",
+        "text": "def average_active_consumption(db: Session, settings: Settings) -> float:"
+      },
+      {
+        "file": "backend/app/services/pricing.py",
+        "line": 37,
+        "token": "settings",
+        "text": "else settings.fallback_kwh_consumption"
+      },
+      {
+        "file": "backend/app/services/pricing.py",
+        "line": 42,
+        "token": "settings",
+        "text": "kwh_price: float, average_kwh_consumption: float, settings: Settings"
+      },
+      {
+        "file": "backend/app/services/pricing.py",
+        "line": 45,
+        "token": "settings",
+        "text": "kwh_price, average_kwh_consumption, settings"
+      },
+      {
+        "file": "backend/app/services/pricing.py",
+        "line": 50,
+        "token": "settings",
+        "text": "kwh_price: float, average_kwh_consumption: float, settings: Settings"
+      },
+      {
+        "file": "backend/app/services/pricing.py",
+        "line": 53,
+        "token": "settings",
+        "text": "token_hour_fraction = settings.token_compute_seconds / 3600"
+      },
+      {
+        "file": "backend/app/services/pricing.py",
+        "line": 54,
+        "token": "settings",
+        "text": "gpu_amortization = settings.gpu_amortization_cost * token_hour_fraction"
+      },
+      {
+        "file": "backend/app/services/pricing.py",
+        "line": 57,
+        "token": "settings",
+        "text": "platform_margin = subtotal * settings.platform_margin_rate"
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 26,
+        "token": "settings",
+        "text": "original_duration = main_module.settings.execution_duration_seconds"
+      },
+      {
+        "file": "backend/tests/conftest.py",
+        "line": 27,
+        "token": "settings",
+        "text": "main_module.settings.execution_duration_seconds = 0"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

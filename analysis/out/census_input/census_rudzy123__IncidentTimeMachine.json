@@ -1,0 +1,292 @@
+{
+  "full_name": "rudzy123/IncidentTimeMachine",
+  "commit_sha": "b77bffe9dd0d4c3e7d00894369300fe1df337f2a",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 35,
+    "files_production": 24,
+    "files_test": 11,
+    "pct_production": 0.6857
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 35,
+    "py_loc": 3619,
+    "import_table": {
+      "app": 61,
+      "__future__": 19,
+      "evaluation": 15,
+      "fastapi": 8,
+      "pydantic": 7,
+      "typing": 7,
+      "pytest": 7,
+      "json": 5,
+      "dataclasses": 4,
+      "tests": 4,
+      "time": 3,
+      "sys": 2,
+      "re": 2,
+      "httpx": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "logging": 1,
+      "datetime": 1,
+      "enum": 1,
+      "urllib": 1,
+      "asyncio": 1,
+      "pathlib": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.app_env == \"development\" else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "application.state.settings = settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "None if settings.use_mock_analyzer else OllamaClient.from_settings(settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "add_middleware",
+        "text": "application.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "application.include_router(router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 18,
+        "token": "settings",
+        "text": "def _settings(request: Request) -> Settings:"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 19,
+        "token": "app.state",
+        "text": "return getattr(request.app.state, \"settings\", None) or get_settings()"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 24,
+        "token": "settings",
+        "text": "settings = _settings(request)"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 26,
+        "token": "settings",
+        "text": "app=settings.app_name,"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 27,
+        "token": "settings",
+        "text": "env=settings.app_env,"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 28,
+        "token": "settings",
+        "text": "mock_analyzer=settings.use_mock_analyzer,"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 34,
+        "token": "settings",
+        "text": "settings = _settings(request)"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 35,
+        "token": "settings",
+        "text": "if settings.use_mock_analyzer:"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 38,
+        "token": "settings",
+        "text": "base_url=settings.ollama_base_url,"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 39,
+        "token": "settings",
+        "text": "model=settings.ollama_model,"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 43,
+        "token": "app.state",
+        "text": "client = getattr(request.app.state, \"model_client\", None) or OllamaClient.from_settings("
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 44,
+        "token": "settings",
+        "text": "settings"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 49,
+        "token": "settings",
+        "text": "base_url=settings.ollama_base_url,"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 50,
+        "token": "settings",
+        "text": "model=settings.ollama_model,"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 60,
+        "token": "settings",
+        "text": "settings = _settings(request)"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 61,
+        "token": "app.state",
+        "text": "model_client = getattr(request.app.state, \"model_client\", None)"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 62,
+        "token": "settings",
+        "text": "return await analyze_incident(body, settings, model_client=model_client)"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 10,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from environment / .env.\"\"\""
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 41,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/core/logging.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/core/logging.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/core/logging.py",
+        "line": 11,
+        "token": "settings",
+        "text": "level = getattr(logging, settings.log_level.upper(), logging.INFO)"
+      },
+      {
+        "file": "backend/app/services/incident_analyzer.py",
+        "line": 524,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "backend/app/services/incident_analyzer.py",
+        "line": 528,
+        "token": "settings",
+        "text": "parsed = parse_logs(request.raw_logs, settings)"
+      },
+      {
+        "file": "backend/app/services/incident_analyzer.py",
+        "line": 539,
+        "token": "settings",
+        "text": "if settings.use_mock_analyzer:"
+      },
+      {
+        "file": "backend/app/services/log_parser.py",
+        "line": 293,
+        "token": "settings",
+        "text": "def parse_logs(raw_logs: str, settings: Settings) -> ParsedLogs:"
+      },
+      {
+        "file": "backend/app/services/log_parser.py",
+        "line": 309,
+        "token": "settings",
+        "text": "if len(text) > settings.max_log_chars:"
+      },
+      {
+        "file": "backend/app/services/log_parser.py",
+        "line": 310,
+        "token": "settings",
+        "text": "text = text[: settings.max_log_chars]"
+      },
+      {
+        "file": "backend/app/services/log_parser.py",
+        "line": 313,
+        "token": "settings",
+        "text": "f\"Input truncated to {settings.max_log_chars} characters for MVP safety.\""
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

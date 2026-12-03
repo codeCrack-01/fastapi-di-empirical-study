@@ -1,0 +1,258 @@
+{
+  "full_name": "MoayadAlshehry/homelab-sentinel",
+  "commit_sha": "2b8b0f5f6340094391165143ffbfab7f15cfdbbd",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 26,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 26,
+  "coverage": {
+    "files_total": 17,
+    "files_production": 17,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 17,
+    "py_loc": 2850,
+    "import_table": {
+      "app": 33,
+      "fastapi": 12,
+      "time": 11,
+      "os": 11,
+      "urllib": 11,
+      "sqlite3": 7,
+      "datetime": 7,
+      "json": 6,
+      "pydantic": 5,
+      "typing": 3,
+      "subprocess": 2,
+      "asyncio": 2,
+      "ipaddress": 2,
+      "starlette": 2,
+      "contextlib": 1,
+      "sys": 1,
+      "secrets": 1,
+      "logging": 1,
+      "threading": 1,
+      "re": 1,
+      "socket": 1,
+      "struct": 1,
+      "bcrypt": 1,
+      "jwt": 1
+    },
+    "hits": [
+      {
+        "file": "webapp/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from app.routes_settings import router as settings_router"
+      },
+      {
+        "file": "webapp/main.py",
+        "line": 66,
+        "token": "add_middleware",
+        "text": "app.add_middleware(IPRestrictionMiddleware)"
+      },
+      {
+        "file": "webapp/main.py",
+        "line": 68,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "webapp/main.py",
+        "line": 69,
+        "token": "include_router",
+        "text": "app.include_router(containers_router)"
+      },
+      {
+        "file": "webapp/main.py",
+        "line": 70,
+        "token": "include_router",
+        "text": "app.include_router(network_router)"
+      },
+      {
+        "file": "webapp/main.py",
+        "line": 71,
+        "token": "include_router",
+        "text": "app.include_router(monitoring_router)"
+      },
+      {
+        "file": "webapp/main.py",
+        "line": 72,
+        "token": "include_router",
+        "text": "app.include_router(settings_router)"
+      },
+      {
+        "file": "webapp/main.py",
+        "line": 73,
+        "token": "include_router",
+        "text": "app.include_router(system_router)"
+      },
+      {
+        "file": "webapp/main.py",
+        "line": 74,
+        "token": "include_router",
+        "text": "app.include_router(export_router)"
+      },
+      {
+        "file": "webapp/app/database.py",
+        "line": 56,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS settings ("
+      },
+      {
+        "file": "webapp/app/database.py",
+        "line": 104,
+        "token": "settings",
+        "text": "# Ensure default settings"
+      },
+      {
+        "file": "webapp/app/database.py",
+        "line": 105,
+        "token": "settings",
+        "text": "cursor.execute(\"INSERT OR IGNORE INTO settings (key, value) VALUES ('notification_level', 'minimum');\")"
+      },
+      {
+        "file": "webapp/app/maintenance.py",
+        "line": 19,
+        "token": "settings",
+        "text": "# Ensure settings table exists"
+      },
+      {
+        "file": "webapp/app/maintenance.py",
+        "line": 20,
+        "token": "settings",
+        "text": "cursor.execute(\"CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT);\")"
+      },
+      {
+        "file": "webapp/app/maintenance.py",
+        "line": 23,
+        "token": "settings",
+        "text": "cursor.execute(\"SELECT value FROM settings WHERE key = 'last_weekly_cleanup';\")"
+      },
+      {
+        "file": "webapp/app/maintenance.py",
+        "line": 57,
+        "token": "settings",
+        "text": "cursor.execute(\"INSERT OR REPLACE INTO settings (key, value) VALUES ('last_weekly_cleanup', ?);\", (today_str,))"
+      },
+      {
+        "file": "webapp/app/notifier.py",
+        "line": 14,
+        "token": "settings",
+        "text": "cursor.execute(\"SELECT value FROM settings WHERE key = ?\", (key,))"
+      },
+      {
+        "file": "webapp/app/routes_containers.py",
+        "line": 238,
+        "token": "get_container",
+        "text": "def get_container_logs(container_id: str, tail: int = Query(200, ge=1, le=2000), current_user: dict = Depends(get_current_user)):"
+      },
+      {
+        "file": "webapp/app/routes_export.py",
+        "line": 123,
+        "token": "get_container",
+        "text": "def get_containers_snapshot():"
+      },
+      {
+        "file": "webapp/app/routes_export.py",
+        "line": 286,
+        "token": "get_container",
+        "text": "ct_meta = get_containers_snapshot()"
+      },
+      {
+        "file": "webapp/app/routes_export.py",
+        "line": 309,
+        "token": "get_container",
+        "text": "ct_meta = get_containers_snapshot()"
+      },
+      {
+        "file": "webapp/app/routes_network.py",
+        "line": 66,
+        "token": "settings",
+        "text": "cursor.execute(\"SELECT value FROM settings WHERE key = 'last_network_scan'\")"
+      },
+      {
+        "file": "webapp/app/routes_network.py",
+        "line": 133,
+        "token": "settings",
+        "text": "cursor.execute(\"INSERT OR REPLACE INTO settings (key, value) VALUES ('last_network_scan', ?)\", (now_str,))"
+      },
+      {
+        "file": "webapp/app/routes_settings.py",
+        "line": 7,
+        "token": "settings",
+        "text": "router = APIRouter(prefix=\"/api/settings\", tags=[\"settings\"])"
+      },
+      {
+        "file": "webapp/app/routes_settings.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "def get_settings(current_user: dict = Depends(get_current_user)):"
+      },
+      {
+        "file": "webapp/app/routes_settings.py",
+        "line": 78,
+        "token": "settings",
+        "text": "def update_settings(req: UpdateSettingsRequest, current_user: dict = Depends(get_current_user)):"
+      },
+      {
+        "file": "webapp/app/routes_settings.py",
+        "line": 83,
+        "token": "settings",
+        "text": "cursor.execute(\"INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES ('telegram_bot_token', ?, datetime('now'))\", (req.telegram_bot_token.strip(),))"
+      },
+      {
+        "file": "webapp/app/routes_settings.py",
+        "line": 86,
+        "token": "settings",
+        "text": "cursor.execute(\"INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES ('telegram_chat_id', ?, datetime('now'))\", (req.telegram_chat_id.strip(),))"
+      },
+      {
+        "file": "webapp/app/routes_settings.py",
+        "line": 89,
+        "token": "settings",
+        "text": "cursor.execute(\"INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES ('discord_webhook_url', ?, datetime('now'))\", (req.discord_webhook_url.strip(),)"
+      },
+      {
+        "file": "webapp/app/routes_settings.py",
+        "line": 94,
+        "token": "settings",
+        "text": "cursor.execute(\"INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES ('notification_level', ?, datetime('now'))\", (val,))"
+      },
+      {
+        "file": "webapp/app/routes_settings.py",
+        "line": 98,
+        "token": "settings",
+        "text": "cursor.execute(\"INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES ('quiet_hours_enabled', ?, datetime('now'))\", (val,))"
+      },
+      {
+        "file": "webapp/app/routes_settings.py",
+        "line": 101,
+        "token": "settings",
+        "text": "cursor.execute(\"INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES ('quiet_hours_start', ?, datetime('now'))\", (req.quiet_hours_start.strip(),))"
+      },
+      {
+        "file": "webapp/app/routes_settings.py",
+        "line": 104,
+        "token": "settings",
+        "text": "cursor.execute(\"INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES ('quiet_hours_end', ?, datetime('now'))\", (req.quiet_hours_end.strip(),))"
+      },
+      {
+        "file": "webapp/app/routes_settings.py",
+        "line": 108,
+        "token": "settings",
+        "text": "return {\"message\": \"Notification settings updated successfully\"}"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 34
+}

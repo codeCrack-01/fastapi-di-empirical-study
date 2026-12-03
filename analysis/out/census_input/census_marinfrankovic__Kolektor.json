@@ -1,0 +1,305 @@
+{
+  "full_name": "marinfrankovic/Kolektor",
+  "commit_sha": "9cef3481ba3607316f92718814149b59b565551c",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 44,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 44,
+  "coverage": {
+    "files_total": 35,
+    "files_production": 25,
+    "files_test": 10,
+    "pct_production": 0.7143
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 35,
+    "py_loc": 4644,
+    "import_table": {
+      "app": 77,
+      "__future__": 28,
+      "sqlalchemy": 25,
+      "fastapi": 12,
+      "uuid": 9,
+      "datetime": 6,
+      "cv2": 6,
+      "pathlib": 5,
+      "decimal": 5,
+      "typing": 5,
+      "numpy": 5,
+      "pytest": 4,
+      "tests": 4,
+      "urllib": 3,
+      "logging": 3,
+      "PIL": 3,
+      "hashlib": 2,
+      "argon2": 2,
+      "shutil": 2,
+      "io": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "ipaddress": 1,
+      "socket": 1,
+      "contextlib": 1,
+      "pydantic": 1,
+      "hmac": 1,
+      "secrets": 1,
+      "signal": 1,
+      "time": 1,
+      "dataclasses": 1,
+      "rembg": 1,
+      "os": 1,
+      "tempfile": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 54,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 11,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "backend/app/deps.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/deps.py",
+        "line": 17,
+        "token": "settings",
+        "text": "def client_ip(request: Request, settings: Settings) -> str:"
+      },
+      {
+        "file": "backend/app/deps.py",
+        "line": 18,
+        "token": "settings",
+        "text": "if settings.behind_proxy:"
+      },
+      {
+        "file": "backend/app/deps.py",
+        "line": 25,
+        "token": "settings",
+        "text": "def issue_session(db: Session, user: User, request: Request, response: Response, settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/app/deps.py",
+        "line": 27,
+        "token": "settings",
+        "text": "expires = datetime.now(UTC) + timedelta(hours=settings.session_ttl_hours)"
+      },
+      {
+        "file": "backend/app/deps.py",
+        "line": 30,
+        "token": "settings",
+        "text": "token_hash=hash_session_token(token, settings.secret_key),"
+      },
+      {
+        "file": "backend/app/deps.py",
+        "line": 40,
+        "token": "settings",
+        "text": "max_age=settings.session_ttl_hours * 3600,"
+      },
+      {
+        "file": "backend/app/deps.py",
+        "line": 42,
+        "token": "settings",
+        "text": "secure=settings.cookie_secure,"
+      },
+      {
+        "file": "backend/app/deps.py",
+        "line": 43,
+        "token": "settings",
+        "text": "samesite=settings.cookie_samesite,"
+      },
+      {
+        "file": "backend/app/deps.py",
+        "line": 48,
+        "token": "settings",
+        "text": "def revoke_session(db: Session, request: Request, response: Response, settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/app/deps.py",
+        "line": 52,
+        "token": "settings",
+        "text": "SessionToken.token_hash == hash_session_token(raw, settings.secret_key)"
+      },
+      {
+        "file": "backend/app/deps.py",
+        "line": 61,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "backend/app/deps.py",
+        "line": 63,
+        "token": "get_config",
+        "text": "from app.seed import get_config  # imported here to avoid a circular import at module load"
+      },
+      {
+        "file": "backend/app/deps.py",
+        "line": 65,
+        "token": "get_config",
+        "text": "config = get_config(db)"
+      },
+      {
+        "file": "backend/app/deps.py",
+        "line": 79,
+        "token": "settings",
+        "text": "token_hash = hash_session_token(raw, settings.secret_key)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "if settings.cors_origin_list:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 66,
+        "token": "settings",
+        "text": "if settings.cookie_secure:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 80,
+        "token": "settings",
+        "text": "\"default_language\": settings.default_language,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 81,
+        "token": "settings",
+        "text": "\"autocrop\": settings.autocrop,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 82,
+        "token": "settings",
+        "text": "\"autoenhance\": settings.autoenhance,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 83,
+        "token": "settings",
+        "text": "\"max_upload_mb\": settings.max_upload_mb,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 84,
+        "token": "settings",
+        "text": "\"tls_terminated\": settings.cookie_secure,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 88,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 89,
+        "token": "include_router",
+        "text": "app.include_router(items.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 90,
+        "token": "include_router",
+        "text": "app.include_router(images.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 91,
+        "token": "include_router",
+        "text": "app.include_router(stats.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 92,
+        "token": "include_router",
+        "text": "app.include_router(reference.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 95,
+        "token": "settings",
+        "text": "static_dir = Path(settings.static_root)"
+      },
+      {
+        "file": "backend/app/seed.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/seed.py",
+        "line": 16,
+        "token": "get_config",
+        "text": "def get_config(db: Session) -> InstanceConfig:"
+      },
+      {
+        "file": "backend/app/seed.py",
+        "line": 61,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

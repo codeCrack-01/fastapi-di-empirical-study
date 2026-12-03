@@ -1,0 +1,286 @@
+{
+  "full_name": "devadathdev/SENTINEL",
+  "commit_sha": "825759e8a975adfa5a55933194f588812f05b217",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 52,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 52,
+  "coverage": {
+    "files_total": 22,
+    "files_production": 20,
+    "files_test": 2,
+    "pct_production": 0.9091
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 22,
+    "py_loc": 3991,
+    "import_table": {
+      "sentinel_api": 25,
+      "sqlalchemy": 20,
+      "sentinel_schemas": 17,
+      "__future__": 16,
+      "typing": 13,
+      "fastapi": 7,
+      "datetime": 6,
+      "pydantic": 6,
+      "json": 6,
+      "dataclasses": 5,
+      "httpx": 4,
+      "cryptography": 4,
+      "sentinel_security": 3,
+      "collections": 2,
+      "asyncio": 2,
+      "pytest": 2,
+      "hashlib": 2,
+      "time": 2,
+      "jose": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "traceback": 1,
+      "csv": 1,
+      "io": 1,
+      "abc": 1,
+      "re": 1,
+      "urllib": 1,
+      "enum": 1,
+      "ulid": 1,
+      "base64": 1,
+      "hmac": 1,
+      "os": 1,
+      "secrets": 1
+    },
+    "hits": [
+      {
+        "file": "sentinel/apps/api/sentinel_api/auth.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from sentinel_api.config import get_settings"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/auth.py",
+        "line": 32,
+        "token": "settings",
+        "text": "settings: dict[str, Any]"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/auth.py",
+        "line": 40,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/auth.py",
+        "line": 42,
+        "token": "settings",
+        "text": "expire = now + timedelta(minutes=settings.access_token_expire_minutes)"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/auth.py",
+        "line": 50,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.secret_key, algorithm=settings.jwt_algorithm)"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/auth.py",
+        "line": 54,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/auth.py",
+        "line": 56,
+        "token": "settings",
+        "text": "expire = now + timedelta(days=settings.refresh_token_expire_days)"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/auth.py",
+        "line": 64,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.secret_key, algorithm=settings.jwt_algorithm)"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/auth.py",
+        "line": 68,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/auth.py",
+        "line": 70,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.secret_key, algorithms=[settings.jwt_algorithm])"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/auth.py",
+        "line": 108,
+        "token": "settings",
+        "text": "settings=user.settings,"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/auth.py",
+        "line": 133,
+        "token": "settings",
+        "text": "settings=user.settings,"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/config.py",
+        "line": 56,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/database.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from sentinel_api.config import get_settings"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/database.py",
+        "line": 27,
+        "token": "settings",
+        "text": "settings: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/database.py",
+        "line": 217,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/database.py",
+        "line": 219,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/database.py",
+        "line": 220,
+        "token": "settings",
+        "text": "pool_size=settings.database_pool_size,"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/database.py",
+        "line": 221,
+        "token": "settings",
+        "text": "max_overflow=settings.database_max_overflow,"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/database.py",
+        "line": 222,
+        "token": "settings",
+        "text": "echo=settings.debug,"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from sentinel_api.config import get_settings"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/main.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/main.py",
+        "line": 33,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "allow_credentials=settings.cors_allow_credentials,"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "allow_methods=settings.cors_allow_methods,"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "allow_headers=settings.cors_allow_headers,"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/main.py",
+        "line": 68,
+        "token": "settings",
+        "text": "if settings.debug:"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/main.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api\")"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/routes.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "router.include_router(auth_router)"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/routes/auth.py",
+        "line": 46,
+        "token": "settings",
+        "text": "settings: dict"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/routes/auth.py",
+        "line": 68,
+        "token": "settings",
+        "text": "stored_hash = user.settings.get(\"password_hash\")"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/routes/auth.py",
+        "line": 69,
+        "token": "settings",
+        "text": "stored_salt = user.settings.get(\"password_salt\")"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/routes/auth.py",
+        "line": 120,
+        "token": "settings",
+        "text": "settings={"
+      },
+      {
+        "file": "sentinel/apps/api/sentinel_api/routes/auth.py",
+        "line": 208,
+        "token": "settings",
+        "text": "settings=db_user.settings,"
+      },
+      {
+        "file": "sentinel/packages/schemas/sentinel_schemas/__init__.py",
+        "line": 168,
+        "token": "settings",
+        "text": "settings: Dict[str, Any] = Field(default_factory=dict)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 37
+}

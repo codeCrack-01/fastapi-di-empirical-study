@@ -1,0 +1,195 @@
+{
+  "full_name": "Endika/feedback-form-api",
+  "commit_sha": "d6a114b6cf319dc0f9e81b142d3c0073edbaa84e",
+  "catalog_baseline": "C1; C2; C3",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 1,
+    "annotated_depends_total": 12,
+    "yield_dep_total": 0
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 89,
+    "files_production": 67,
+    "files_test": 22,
+    "pct_production": 0.7528
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 89,
+    "py_loc": 3273,
+    "import_table": {
+      "domain": 103,
+      "application": 56,
+      "logging": 18,
+      "infrastructure": 18,
+      "fastapi": 18,
+      "pytest": 16,
+      "presentation": 14,
+      "pydantic": 10,
+      "datetime": 8,
+      "dataclasses": 8,
+      "http": 6,
+      "typing": 4,
+      "uuid": 3,
+      "json": 3,
+      "enum": 3,
+      "abc": 2,
+      "pydantic_settings": 1,
+      "os": 1,
+      "collections": 1,
+      "contextlib": 1,
+      "starlette": 1
+    },
+    "hits": [
+      {
+        "file": "infrastructure/config/__init__.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "from infrastructure.config.settings import Settings, get_settings"
+      },
+      {
+        "file": "infrastructure/config/__init__.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "\"get_settings\","
+      },
+      {
+        "file": "infrastructure/config/settings.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "infrastructure/config/settings.py",
+        "line": 51,
+        "token": "settings",
+        "text": "_settings: Settings | None = None"
+      },
+      {
+        "file": "infrastructure/config/settings.py",
+        "line": 54,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "infrastructure/config/settings.py",
+        "line": 55,
+        "token": "settings",
+        "text": "global _settings  # noqa: PLW0603"
+      },
+      {
+        "file": "infrastructure/config/settings.py",
+        "line": 56,
+        "token": "settings",
+        "text": "if _settings is None:"
+      },
+      {
+        "file": "infrastructure/config/settings.py",
+        "line": 60,
+        "token": "settings",
+        "text": "_settings = Settings(api_secret_key=os.getenv(\"API_SECRET_KEY\", default_key))"
+      },
+      {
+        "file": "infrastructure/config/settings.py",
+        "line": 61,
+        "token": "settings",
+        "text": "return _settings"
+      },
+      {
+        "file": "presentation/api/main.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from infrastructure.config import get_form_repository, get_response_repository, get_settings"
+      },
+      {
+        "file": "presentation/api/main.py",
+        "line": 41,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "presentation/api/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "extra={\"app_name\": settings.app_name, \"version\": settings.app_version},"
+      },
+      {
+        "file": "presentation/api/main.py",
+        "line": 93,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "presentation/api/main.py",
+        "line": 95,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "presentation/api/main.py",
+        "line": 103,
+        "token": "include_router",
+        "text": "app.include_router("
+      },
+      {
+        "file": "presentation/api/main.py",
+        "line": 106,
+        "token": "include_router",
+        "text": "app.include_router("
+      },
+      {
+        "file": "presentation/api/main.py",
+        "line": 111,
+        "token": "include_router",
+        "text": "app.include_router(mobile.forms.router, prefix=\"/api/v1/mobile/forms\", tags=[\"mobile-forms\"])"
+      },
+      {
+        "file": "presentation/api/main.py",
+        "line": 112,
+        "token": "include_router",
+        "text": "app.include_router("
+      },
+      {
+        "file": "presentation/api/main.py",
+        "line": 115,
+        "token": "include_router",
+        "text": "app.include_router(gdpr.data.router, prefix=\"/api/v1/gdpr/data\", tags=[\"gdpr\"])"
+      },
+      {
+        "file": "presentation/api/main.py",
+        "line": 120,
+        "token": "settings",
+        "text": "return {\"status\": \"healthy\", \"version\": settings.app_version}"
+      },
+      {
+        "file": "presentation/api/middleware/auth.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from infrastructure.config import get_settings"
+      },
+      {
+        "file": "presentation/api/middleware/auth.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "presentation/api/middleware/auth.py",
+        "line": 18,
+        "token": "settings",
+        "text": "correct_username = settings.backoffice_username"
+      },
+      {
+        "file": "presentation/api/middleware/auth.py",
+        "line": 19,
+        "token": "settings",
+        "text": "correct_password = settings.backoffice_password"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 24
+}

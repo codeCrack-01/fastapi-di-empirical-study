@@ -1,0 +1,301 @@
+{
+  "full_name": "TheSR007/Full_Stack_Prep",
+  "commit_sha": "760d36da94ee91500ef1791a16d69be4a010315d",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 36,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 36,
+  "coverage": {
+    "files_total": 38,
+    "files_production": 28,
+    "files_test": 10,
+    "pct_production": 0.7368
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 38,
+    "py_loc": 2430,
+    "import_table": {
+      "app": 50,
+      "fastapi": 23,
+      "sqlalchemy": 22,
+      "typing": 13,
+      "pytest": 9,
+      "httpx": 7,
+      "datetime": 5,
+      "uuid": 4,
+      "pydantic": 4,
+      "os": 3,
+      "time": 2,
+      "starlette": 2,
+      "enum": 1,
+      "asyncio": 1,
+      "logging": 1,
+      "alembic": 1,
+      "json": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "prometheus_fastapi_instrumentator": 1,
+      "aiofiles": 1,
+      "math": 1,
+      "celery": 1,
+      "jose": 1,
+      "passlib": 1,
+      "pytest_asyncio": 1,
+      "io": 1,
+      "prometheus_client": 1,
+      "pymongo": 1,
+      "redis": 1,
+      "main": 1
+    },
+    "hits": [
+      {
+        "file": "projects/03-task-manager-htmx/app/main.py",
+        "line": 87,
+        "token": "settings",
+        "text": "@app.get(\"/settings\", response_class=HTMLResponse)"
+      },
+      {
+        "file": "projects/03-task-manager-htmx/app/main.py",
+        "line": 88,
+        "token": "settings",
+        "text": "async def settings_view(request: Request):"
+      },
+      {
+        "file": "projects/03-task-manager-htmx/app/main.py",
+        "line": 91,
+        "token": "settings",
+        "text": "\"active_view\": \"settings\""
+      },
+      {
+        "file": "projects/03-task-manager-htmx/app/main.py",
+        "line": 95,
+        "token": "settings",
+        "text": "return templates.TemplateResponse(request=request, name=\"components/settings.html\", context=context)"
+      },
+      {
+        "file": "projects/03-task-manager-htmx/app/main.py",
+        "line": 97,
+        "token": "settings",
+        "text": "return templates.TemplateResponse(request=request, name=\"base.html\", context={**context, \"content_template\": \"components/settings.html\"})"
+      },
+      {
+        "file": "projects/03-task-manager-htmx/app/main.py",
+        "line": 99,
+        "token": "settings",
+        "text": "@app.post(\"/settings/reset\", response_class=HTMLResponse)"
+      },
+      {
+        "file": "projects/03-task-manager-htmx/app/main.py",
+        "line": 100,
+        "token": "settings",
+        "text": "async def reset_settings(request: Request):"
+      },
+      {
+        "file": "projects/03-task-manager-htmx/app/main.py",
+        "line": 104,
+        "token": "settings",
+        "text": "\"active_view\": \"settings\""
+      },
+      {
+        "file": "projects/03-task-manager-htmx/app/main.py",
+        "line": 106,
+        "token": "settings",
+        "text": "content_html = templates.get_template(\"components/settings.html\").render(context)"
+      },
+      {
+        "file": "projects/06-api-fastapi/alembic/env.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "projects/06-api-fastapi/alembic/env.py",
+        "line": 13,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.DATABASE_URL.replace(\"+aiosqlite\", \"\"))"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/config.py",
+        "line": 32,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/database.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "settings.DATABASE_URL,"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/database.py",
+        "line": 11,
+        "token": "settings",
+        "text": "connect_args={\"check_same_thread\": False} if \"sqlite\" in settings.DATABASE_URL else {}"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/main.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "title=settings.PROJECT_NAME,"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/main.py",
+        "line": 33,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "projects/06-api-fastapi/app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "allow_origins=settings.CORS_ORIGINS,"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/main.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/api/router.py",
+        "line": 6,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router, prefix=\"/auth\", tags=[\"Auth\"])"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/api/router.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "api_router.include_router(tasks.router, prefix=\"/tasks\", tags=[\"Tasks\"])"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/api/router.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "api_router.include_router(subtasks.router, prefix=\"/tasks\", tags=[\"Subtasks\"])"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/api/router.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "api_router.include_router(categories.router, prefix=\"/categories\", tags=[\"Categories\"])"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/api/router.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "api_router.include_router(analytics.router, prefix=\"/analytics\", tags=[\"Analytics\"])"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/api/router.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "api_router.include_router(files.router, tags=[\"Files\"])"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/api/router.py",
+        "line": 12,
+        "token": "include_router",
+        "text": "api_router.include_router(websocket.router, tags=[\"WebSockets\"])"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/api/endpoints/files.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/api/endpoints/files.py",
+        "line": 31,
+        "token": "settings",
+        "text": "os.makedirs(settings.UPLOAD_DIR, exist_ok=True)"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/api/endpoints/files.py",
+        "line": 34,
+        "token": "settings",
+        "text": "filepath = os.path.join(settings.UPLOAD_DIR, unique_filename)"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/background/celery_app.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/background/celery_app.py",
+        "line": 6,
+        "token": "settings",
+        "text": "broker=settings.CELERY_BROKER_URL,"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/background/celery_app.py",
+        "line": 7,
+        "token": "settings",
+        "text": "backend=settings.CELERY_RESULT_BACKEND"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/core/security.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/core/security.py",
+        "line": 23,
+        "token": "settings",
+        "text": "expire = datetime.now(timezone.utc) + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/core/security.py",
+        "line": 25,
+        "token": "settings",
+        "text": "encoded_jwt = jwt.encode(to_encode, settings.SECRET_KEY, algorithm=ALGORITHM)"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/core/security.py",
+        "line": 33,
+        "token": "settings",
+        "text": "expire = datetime.now(timezone.utc) + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/core/security.py",
+        "line": 35,
+        "token": "settings",
+        "text": "encoded_jwt = jwt.encode(to_encode, settings.REFRESH_SECRET_KEY, algorithm=ALGORITHM)"
+      },
+      {
+        "file": "projects/06-api-fastapi/app/core/security.py",
+        "line": 41,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[ALGORITHM])"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

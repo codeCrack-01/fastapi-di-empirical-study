@@ -1,0 +1,335 @@
+{
+  "full_name": "NorthernLatitude40/onto-agent",
+  "commit_sha": "2f01c2f4d26e0d49e2be6d2db1aa05f8ff654b79",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 38,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 38,
+  "coverage": {
+    "files_total": 89,
+    "files_production": 73,
+    "files_test": 16,
+    "pct_production": 0.8202
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 89,
+    "py_loc": 10217,
+    "import_table": {
+      "src": 164,
+      "typing": 31,
+      "sqlalchemy": 26,
+      "pydantic": 25,
+      "os": 19,
+      "fastapi": 19,
+      "datetime": 16,
+      "langgraph": 15,
+      "json": 12,
+      "__future__": 11,
+      "langchain_core": 9,
+      "mcp": 9,
+      "sys": 8,
+      "traceback": 8,
+      "ontology": 8,
+      "logging": 7,
+      "pathlib": 7,
+      "asyncio": 6,
+      "httpx": 6,
+      "re": 6,
+      "openpyxl": 6,
+      "time": 5,
+      "pytest": 5,
+      "uuid": 4,
+      "enum": 4,
+      "opencc": 4,
+      "core": 3,
+      "jwt": 3,
+      "ast": 3,
+      "dotenv": 3,
+      "pandas": 3,
+      "streamlit": 2,
+      "uvicorn": 2,
+      "contextlib": 2,
+      "functools": 2,
+      "langfuse": 2,
+      "fastmcp": 2,
+      "langchain_google_genai": 2,
+      "warnings": 2,
+      "textwrap": 2,
+      "pymysql": 2,
+      "requests": 2,
+      "neo4j": 2,
+      "ui": 1,
+      "aiofiles": 1,
+      "hashlib": 1,
+      "redis": 1,
+      "pydantic_settings": 1,
+      "queue": 1,
+      "threading": 1,
+      "langchain_mcp_adapters": 1,
+      "copy": 1,
+      "langchain_huggingface": 1,
+      "langchain_openai": 1,
+      "abc": 1,
+      "dataclasses": 1,
+      "tree_sitter_languages": 1,
+      "tree_sitter": 1,
+      "unicodedata": 1,
+      "aiohttp": 1,
+      "discord": 1,
+      "flask": 1,
+      "yaml": 1,
+      "bs4": 1,
+      "typing_extensions": 1
+    },
+    "hits": [
+      {
+        "file": "src/api/agent_api.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from src.config.config import settings"
+      },
+      {
+        "file": "src/api/agent_api.py",
+        "line": 31,
+        "token": "app.state",
+        "text": "\"\"\"【依赖注入】从 app.state 获取 AgentHarness，避免全局变量污染\"\"\""
+      },
+      {
+        "file": "src/api/agent_api.py",
+        "line": 32,
+        "token": "app.state",
+        "text": "harness = getattr(request.app.state, \"worker\", None)"
+      },
+      {
+        "file": "src/api/agent_api.py",
+        "line": 125,
+        "token": "settings",
+        "text": "file_path = settings.UPLOAD_DIR / f\"{uuid.uuid4().hex[:8]}_{safe_filename}\""
+      },
+      {
+        "file": "src/api/agent_server.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from src.config.config import settings"
+      },
+      {
+        "file": "src/api/agent_server.py",
+        "line": 100,
+        "token": "app.state",
+        "text": "app.state.worker = harness"
+      },
+      {
+        "file": "src/api/agent_server.py",
+        "line": 111,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/api/agent_server.py",
+        "line": 120,
+        "token": "settings",
+        "text": "settings.UPLOAD_DIR.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "src/api/agent_server.py",
+        "line": 121,
+        "token": "settings",
+        "text": "settings.EXPORTS_DIR.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "src/api/agent_server.py",
+        "line": 124,
+        "token": "settings",
+        "text": "app.mount(\"/files\", StaticFiles(directory=str(settings.EXPORTS_DIR)), name=\"exports\")"
+      },
+      {
+        "file": "src/api/agent_server.py",
+        "line": 131,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "src/api/agent_server.py",
+        "line": 132,
+        "token": "include_router",
+        "text": "app.include_router(api_v1_router)"
+      },
+      {
+        "file": "src/api/agent_server.py",
+        "line": 133,
+        "token": "include_router",
+        "text": "app.include_router(dashboard_router)"
+      },
+      {
+        "file": "src/api/agent_server.py",
+        "line": 134,
+        "token": "include_router",
+        "text": "app.include_router(shop_router)"
+      },
+      {
+        "file": "src/api/agent_server.py",
+        "line": 135,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "src/api/auth_api.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from src.config.config import settings"
+      },
+      {
+        "file": "src/api/auth_api.py",
+        "line": 43,
+        "token": "settings",
+        "text": "return jwt.encode(to_encode, settings.JWT_SECRET_KEY, algorithm=JWT_ALGORITHM)"
+      },
+      {
+        "file": "src/api/auth_api.py",
+        "line": 64,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.JWT_SECRET_KEY, algorithms=[JWT_ALGORITHM])"
+      },
+      {
+        "file": "src/api/auth_api.py",
+        "line": 193,
+        "token": "settings",
+        "text": "\"appid\": settings.WX_APP_ID,"
+      },
+      {
+        "file": "src/api/auth_api.py",
+        "line": 194,
+        "token": "settings",
+        "text": "\"secret\": settings.WX_APP_SECRET,"
+      },
+      {
+        "file": "src/api/dashboard_api.py",
+        "line": 32,
+        "token": "settings",
+        "text": "from src.config.config import settings"
+      },
+      {
+        "file": "src/api/v1/router.py",
+        "line": 12,
+        "token": "include_router",
+        "text": "api_v1_router.include_router("
+      },
+      {
+        "file": "src/api/v1/router.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "api_v1_router.include_router("
+      },
+      {
+        "file": "src/api/v1/endpoints/clark_api.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from src.config.config import settings"
+      },
+      {
+        "file": "src/api/v1/endpoints/clark_api.py",
+        "line": 224,
+        "token": "settings",
+        "text": "is_production = getattr(settings, \"is_production\", True)"
+      },
+      {
+        "file": "src/api/v1/endpoints/clark_api.py",
+        "line": 349,
+        "token": "settings",
+        "text": "appid = settings.WX_APP_ID"
+      },
+      {
+        "file": "src/api/v1/endpoints/clark_api.py",
+        "line": 350,
+        "token": "settings",
+        "text": "secret = settings.WX_APP_SECRET"
+      },
+      {
+        "file": "src/api/v1/endpoints/clark_api.py",
+        "line": 388,
+        "token": "settings",
+        "text": "settings.JWT_SECRET_KEY,"
+      },
+      {
+        "file": "src/api/v1/endpoints/shop_api.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from src.config.config import settings"
+      },
+      {
+        "file": "src/common/database.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from src.config.config import settings"
+      },
+      {
+        "file": "src/common/database.py",
+        "line": 9,
+        "token": "settings",
+        "text": "engine = create_engine(DATABASE_URL, pool_pre_ping=True, echo=settings.is_development)"
+      },
+      {
+        "file": "src/config/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/config/config.py",
+        "line": 77,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/config/config.py",
+        "line": 78,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "src/config/config.py",
+        "line": 80,
+        "token": "settings",
+        "text": "settings.setup_global_env_vars()"
+      },
+      {
+        "file": "src/config/config.py",
+        "line": 81,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "src/config/config.py",
+        "line": 85,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/core/llm_router.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from src.config.config import settings"
+      },
+      {
+        "file": "src/core/llm_router.py",
+        "line": 33,
+        "token": "settings",
+        "text": "api_key=settings.GEMINI_API_KEY,"
+      },
+      {
+        "file": "src/core/llm_router.py",
+        "line": 42,
+        "token": "settings",
+        "text": "openai_api_key=settings.OPENROUTER_API_KEY,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

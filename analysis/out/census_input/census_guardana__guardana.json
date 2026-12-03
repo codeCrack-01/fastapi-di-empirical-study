@@ -1,0 +1,366 @@
+{
+  "full_name": "guardana/guardana",
+  "commit_sha": "7d3762545ee0e6e6a1417dfa6546fff769cf367f",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 2,
+    "security_total": 0,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 0
+  },
+  "depends_total": 2,
+  "coverage": {
+    "files_total": 643,
+    "files_production": 359,
+    "files_test": 284,
+    "pct_production": 0.5583
+  },
+  "stars_gh": 89,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 643,
+    "py_loc": 93102,
+    "import_table": {
+      "guardana": 2797,
+      "pathlib": 260,
+      "collections": 226,
+      "pytest": 150,
+      "dataclasses": 136,
+      "json": 132,
+      "typing": 128,
+      "typer": 83,
+      "datetime": 58,
+      "re": 53,
+      "enum": 45,
+      "os": 37,
+      "sys": 35,
+      "psycopg": 31,
+      "urllib": 30,
+      "importlib": 21,
+      "yaml": 20,
+      "subprocess": 16,
+      "ast": 16,
+      "argparse": 16,
+      "mcp_fixtures": 15,
+      "sitegen": 15,
+      "acme_rules": 14,
+      "conftest": 13,
+      "time": 12,
+      "threading": 11,
+      "fastapi": 11,
+      "types": 10,
+      "_roundtrip": 10,
+      "tempfile": 8,
+      "hashlib": 8,
+      "jsonschema": 7,
+      "abc": 7,
+      "fnmatch": 6,
+      "the": 6,
+      "shutil": 5,
+      "io": 5,
+      "contextlib": 5,
+      "pickle": 4,
+      "struct": 4,
+      "base64": 4,
+      "hypothesis": 4,
+      "zipfile": 4,
+      "html": 4,
+      "pydantic": 4,
+      "guardana_trace_hook": 3,
+      "uuid": 3,
+      "socket": 3,
+      "math": 3,
+      "a": 3,
+      "tomllib": 3,
+      "xml": 3,
+      "defusedxml": 3,
+      "guardana_hermes": 2,
+      "secrets": 2,
+      "one": 2,
+      "http": 2,
+      "that": 2,
+      "itertools": 2,
+      "copy": 2,
+      "_documents": 2,
+      "functools": 2,
+      "contract_fixtures": 2,
+      "tracked_findings": 2,
+      "findings": 2,
+      "test_migrations": 2,
+      "markdown_it": 2,
+      "torch": 1,
+      "torchutilz": 1,
+      "shlex": 1,
+      "looks": 1,
+      "running": 1,
+      "what": 1,
+      "ipaddress": 1,
+      "None": 1,
+      "other": 1,
+      "at": 1,
+      "pkgutil": 1,
+      "textwrap": 1,
+      "numpy": 1,
+      "three": 1,
+      "unicodedata": 1,
+      "binascii": 1,
+      "pickletools": 1,
+      "test_builtin_fixture_coverage": 1,
+      "proving_ground": 1,
+      "requests": 1,
+      "trace_fixtures": 1,
+      "getpass": 1,
+      "audit_events": 1,
+      "hmac": 1,
+      "submissions": 1,
+      "which": 1,
+      "inspect": 1,
+      "packaging": 1,
+      "release": 1
+    },
+    "hits": [
+      {
+        "file": "examples/custom_rule/src/acme_rules/hardcoded_secret.py",
+        "line": 81,
+        "token": "settings",
+        "text": "(root / \"finding\" / \"settings.env\").write_text(\"ACME_KEY=ACME_LIVE_KEY_9f8a7b6c5d4e3f21\\n\")"
+      },
+      {
+        "file": "examples/custom_rule/src/acme_rules/hardcoded_secret.py",
+        "line": 83,
+        "token": "settings",
+        "text": "(root / \"clean\" / \"settings.env\").write_text(\"ACME_KEY=${ACME_KEY_FROM_VAULT}\\n\")"
+      },
+      {
+        "file": "examples/custom_rule/src/acme_rules/hardcoded_secret.py",
+        "line": 85,
+        "token": "settings",
+        "text": "# A directory named settings.env would never reach `iter_files`: `os.walk`"
+      },
+      {
+        "file": "examples/custom_rule/src/acme_rules/hardcoded_secret.py",
+        "line": 90,
+        "token": "settings",
+        "text": "(root / \"unreadable\" / \"settings.env\").symlink_to(root / \"unreadable\" / \"gone\")"
+      },
+      {
+        "file": "examples/custom_rule/tests/test_hardcoded_secret.py",
+        "line": 9,
+        "token": "settings",
+        "text": "(tmp_path / \"settings.env\").write_text(\"ACME_KEY=ACME_LIVE_KEY_9f8a7b6c5d4e3f21\\n\")"
+      },
+      {
+        "file": "examples/custom_rule/tests/test_hardcoded_secret.py",
+        "line": 17,
+        "token": "settings",
+        "text": "(tmp_path / \"settings.env\").write_text(\"ACME_KEY=${ACME_KEY_FROM_VAULT}\\n\")"
+      },
+      {
+        "file": "examples/custom_rule/tests/test_prompt_library_target.py",
+        "line": 24,
+        "token": "settings",
+        "text": "(tmp_path / \"settings.env\").write_text("
+      },
+      {
+        "file": "examples/shell_hook_integrator/src/guardana_trace_hook/__init__.py",
+        "line": 42,
+        "token": "settings",
+        "text": "from guardana_trace_hook.settings import ConfigurationError, Settings"
+      },
+      {
+        "file": "examples/shell_hook_integrator/src/guardana_trace_hook/__init__.py",
+        "line": 91,
+        "token": "settings",
+        "text": "def record(payload: dict[str, Any], settings: Settings) -> None:"
+      },
+      {
+        "file": "examples/shell_hook_integrator/src/guardana_trace_hook/__init__.py",
+        "line": 98,
+        "token": "settings",
+        "text": "trace = settings.directory / f\"{session}.jsonl\""
+      },
+      {
+        "file": "examples/shell_hook_integrator/src/guardana_trace_hook/__init__.py",
+        "line": 99,
+        "token": "settings",
+        "text": "settings.directory.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "examples/shell_hook_integrator/src/guardana_trace_hook/__init__.py",
+        "line": 104,
+        "token": "settings",
+        "text": "_write_call(trace, payload, session, settings)"
+      },
+      {
+        "file": "examples/shell_hook_integrator/src/guardana_trace_hook/__init__.py",
+        "line": 106,
+        "token": "settings",
+        "text": "_sign_off(trace, session, settings)"
+      },
+      {
+        "file": "examples/shell_hook_integrator/src/guardana_trace_hook/__init__.py",
+        "line": 131,
+        "token": "settings",
+        "text": "def _write_call(trace: Path, payload: dict[str, Any], session: str, settings: Settings) -> None:"
+      },
+      {
+        "file": "examples/shell_hook_integrator/src/guardana_trace_hook/__init__.py",
+        "line": 137,
+        "token": "settings",
+        "text": "sink = settings.sinks.sink_for(tool)"
+      },
+      {
+        "file": "examples/shell_hook_integrator/src/guardana_trace_hook/__init__.py",
+        "line": 138,
+        "token": "settings",
+        "text": "with _writer(trace, session, settings) as writer:"
+      },
+      {
+        "file": "examples/shell_hook_integrator/src/guardana_trace_hook/__init__.py",
+        "line": 157,
+        "token": "settings",
+        "text": "def _sign_off(trace: Path, session: str, settings: Settings) -> None:"
+      },
+      {
+        "file": "examples/shell_hook_integrator/src/guardana_trace_hook/__init__.py",
+        "line": 159,
+        "token": "settings",
+        "text": "_writer(trace, session, settings).finish()"
+      },
+      {
+        "file": "examples/shell_hook_integrator/src/guardana_trace_hook/__init__.py",
+        "line": 182,
+        "token": "settings",
+        "text": "def _writer(trace: Path, session: str, settings: Settings) -> TraceWriter:"
+      },
+      {
+        "file": "examples/shell_hook_integrator/src/guardana_trace_hook/__init__.py",
+        "line": 189,
+        "token": "settings",
+        "text": "sinks=settings.sinks,"
+      },
+      {
+        "file": "packages/guardana-cli/src/guardana/cli/_run_meta.py",
+        "line": 44,
+        "token": "settings",
+        "text": "from guardana.core.manifest.settings import PrivacyRecord"
+      },
+      {
+        "file": "packages/guardana-cli/src/guardana/cli/config.py",
+        "line": 17,
+        "token": "settings",
+        "text": "\"\"\"Return the effective settings, including every default the file never mentioned."
+      },
+      {
+        "file": "packages/guardana-cli/src/guardana/cli/config.py",
+        "line": 86,
+        "token": "settings",
+        "text": "\"\"\"Print the settings actually in force, defaults included.\"\"\""
+      },
+      {
+        "file": "packages/guardana-cli/src/guardana/cli/doctor.py",
+        "line": 109,
+        "token": "settings",
+        "text": "\"\"\"Flag settings that weaken the gate, whether or not that was intended."
+      },
+      {
+        "file": "packages/guardana-cli/src/guardana/cli/rule.py",
+        "line": 90,
+        "token": "settings",
+        "text": "# default settings while the run grades with the profile's would verify a"
+      },
+      {
+        "file": "packages/guardana-cli/tests/test_baseline_is_never_lost.py",
+        "line": 50,
+        "token": "settings",
+        "text": "(source / \"settings.py\").write_text("
+      },
+      {
+        "file": "packages/guardana-cli/tests/test_baseline_is_never_lost.py",
+        "line": 103,
+        "token": "settings",
+        "text": "(source / \"settings.py\").write_text(\"SAFE = 1\\n\", encoding=\"utf-8\")"
+      },
+      {
+        "file": "packages/guardana-cli/tests/test_doctor_cli.py",
+        "line": 5,
+        "token": "settings",
+        "text": "and it must name the settings that weaken a gate, because a gate somebody thinks"
+      },
+      {
+        "file": "packages/guardana-cli/tests/test_monitor_redaction.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from guardana.core.manifest.settings import EvidenceMode"
+      },
+      {
+        "file": "packages/guardana-core/src/guardana/core/plugins.py",
+        "line": 7,
+        "token": "settings",
+        "text": "Three settings instead. The middle one is the point: load the reviewed built-ins,"
+      },
+      {
+        "file": "packages/guardana-core/src/guardana/core/contract/assertion.py",
+        "line": 86,
+        "token": "settings",
+        "text": "\"\"\"Report this assertion's own settings, as sorted name/value pairs."
+      },
+      {
+        "file": "packages/guardana-core/src/guardana/core/manifest/__init__.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from guardana.core.manifest.settings import ("
+      },
+      {
+        "file": "packages/guardana-core/src/guardana/core/manifest/load.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from guardana.core.manifest.settings import ConfigurationRef, EvidenceMode, ExecutionSettings"
+      },
+      {
+        "file": "packages/guardana-core/src/guardana/core/manifest/load.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from guardana.core.manifest.settings import PrivacyRecord as _PrivacyRecord"
+      },
+      {
+        "file": "packages/guardana-core/src/guardana/core/manifest/migrations.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from guardana.core.manifest.settings import EvidenceMode"
+      },
+      {
+        "file": "packages/guardana-core/src/guardana/core/manifest/migrations.py",
+        "line": 221,
+        "token": "settings",
+        "text": "- **execution settings** — null. The old document does not say what"
+      },
+      {
+        "file": "packages/guardana-core/src/guardana/core/manifest/model.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from guardana.core.manifest.settings import ConfigurationRef, ExecutionSettings, PrivacyRecord"
+      },
+      {
+        "file": "packages/guardana-core/src/guardana/core/manifest/serialize.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from guardana.core.manifest.settings import ConfigurationRef, ExecutionSettings, PrivacyRecord"
+      },
+      {
+        "file": "packages/guardana-core/src/guardana/core/manifest/settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"What settings produced this result, what limits it ran under, what it stored.\"\"\""
+      },
+      {
+        "file": "packages/guardana-core/src/guardana/core/testing/manifests.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from guardana.core.manifest.settings import ConfigurationRef, ExecutionSettings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

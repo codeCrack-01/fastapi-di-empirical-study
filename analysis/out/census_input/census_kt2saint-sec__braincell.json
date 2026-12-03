@@ -1,0 +1,340 @@
+{
+  "full_name": "kt2saint-sec/braincell",
+  "commit_sha": "1cb7f4e05d5d5a410da9f0dd703e8bdddc2822c0",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 129,
+    "files_production": 43,
+    "files_test": 86,
+    "pct_production": 0.3333
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 130,
+    "py_loc": 44725,
+    "import_table": {
+      "braincell": 606,
+      "__future__": 111,
+      "pytest": 57,
+      "pathlib": 54,
+      "asyncio": 51,
+      "sys": 49,
+      "os": 46,
+      "json": 42,
+      "tests": 33,
+      "sqlite3": 27,
+      "fastapi": 24,
+      "PySide6": 23,
+      "hashlib": 21,
+      "numpy": 19,
+      "subprocess": 18,
+      "collections": 17,
+      "time": 16,
+      "importlib": 16,
+      "dataclasses": 13,
+      "typing": 12,
+      "datetime": 11,
+      "logging": 11,
+      "ollama": 10,
+      "anyio": 10,
+      "contextlib": 9,
+      "re": 9,
+      "argparse": 8,
+      "shutil": 8,
+      "unittest": 8,
+      "pydantic": 6,
+      "urllib": 5,
+      "signal": 5,
+      "stat": 4,
+      "types": 4,
+      "textwrap": 4,
+      "math": 4,
+      "tempfile": 3,
+      "uuid": 3,
+      "ctypes": 3,
+      "threading": 3,
+      "shlex": 2,
+      "msvcrt": 2,
+      "fcntl": 2,
+      "aiosqlite": 2,
+      "unicodedata": 2,
+      "ulid": 2,
+      "secrets": 2,
+      "rich": 2,
+      "mcp": 2,
+      "io": 2,
+      "inspect": 2,
+      "tomllib": 2,
+      "validate_h7_leakage": 2,
+      "functools": 1,
+      "httpx": 1,
+      "openai": 1,
+      "the": 1,
+      "tomlkit": 1,
+      "uvicorn": 1,
+      "ntsecuritycon": 1,
+      "win32security": 1,
+      "recalled": 1,
+      "tarfile": 1,
+      "zipfile": 1,
+      "socket": 1,
+      "statistics": 1,
+      "multiprocessing": 1,
+      "happens": 1,
+      "builtins": 1,
+      "ast": 1
+    },
+    "hits": [
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 27,
+        "token": "settings",
+        "text": "def project_hook_settings_path(project_root: str | Path, scope: str) -> Path:"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 28,
+        "token": "settings",
+        "text": "\"\"\"Return one Project-local Claude settings path.\"\"\""
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 31,
+        "token": "settings",
+        "text": "relative = Path(\".claude\") / \"settings.local.json\""
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 33,
+        "token": "settings",
+        "text": "relative = Path(\".claude\") / \"settings.json\""
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 46,
+        "token": "settings",
+        "text": "def _load_settings(path: Path) -> tuple[dict[str, Any], str | None]:"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 92,
+        "token": "settings",
+        "text": "def _iter_inner_hooks(settings: dict[str, Any]):"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 93,
+        "token": "settings",
+        "text": "hooks = settings.get(\"hooks\")"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 134,
+        "token": "settings",
+        "text": "\"\"\"Enable one canonical Project-local hook, preserving unrelated settings.\"\"\""
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 140,
+        "token": "settings",
+        "text": "path = project_hook_settings_path(root, scope)"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 141,
+        "token": "settings",
+        "text": "settings, raw = _load_settings(path)"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 143,
+        "token": "settings",
+        "text": "marked = [hook for _entry, hook in _iter_inner_hooks(settings) if _MARKER in str(hook)]"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 148,
+        "token": "settings",
+        "text": "\"settings_path\": str(path), \"backup_path\": None,"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 154,
+        "token": "settings",
+        "text": "hooks = settings.setdefault(\"hooks\", {})"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 165,
+        "token": "settings",
+        "text": "rendered = json.dumps(settings, indent=2, ensure_ascii=False)"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 172,
+        "token": "settings",
+        "text": "\"settings_path\": str(path), \"backup_path\": str(backup) if backup else None,"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 179,
+        "token": "settings",
+        "text": "path = project_hook_settings_path(project_root, scope)"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 180,
+        "token": "settings",
+        "text": "settings, _raw = _load_settings(path)"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 181,
+        "token": "settings",
+        "text": "marked = [hook for _entry, hook in _iter_inner_hooks(settings) if _MARKER in str(hook)]"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 183,
+        "token": "settings",
+        "text": "return {\"enabled\": False, \"conflict\": False, \"settings_path\": str(path)}"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 186,
+        "token": "settings",
+        "text": "return {\"enabled\": False, \"conflict\": True, \"settings_path\": str(path)}"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 190,
+        "token": "settings",
+        "text": "\"project_id\": project_id, \"settings_path\": str(path),"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 197,
+        "token": "settings",
+        "text": "path = project_hook_settings_path(project_root, scope)"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 199,
+        "token": "settings",
+        "text": "return {\"changed\": False, \"enabled\": False, \"settings_path\": str(path)}"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 200,
+        "token": "settings",
+        "text": "settings, raw = _load_settings(path)"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 201,
+        "token": "settings",
+        "text": "marked = [hook for _entry, hook in _iter_inner_hooks(settings) if _MARKER in str(hook)]"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 207,
+        "token": "settings",
+        "text": "return {\"changed\": False, \"enabled\": False, \"settings_path\": str(path)}"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 209,
+        "token": "settings",
+        "text": "entries = settings[\"hooks\"][\"UserPromptSubmit\"]"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 218,
+        "token": "settings",
+        "text": "settings[\"hooks\"][\"UserPromptSubmit\"] = new_entries"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 219,
+        "token": "settings",
+        "text": "rendered = json.dumps(settings, indent=2, ensure_ascii=False)"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 224,
+        "token": "settings",
+        "text": "\"changed\": True, \"enabled\": False, \"settings_path\": str(path),"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 248,
+        "token": "settings",
+        "text": "settings, _raw = _load_settings(project_hook_settings_path(root, scope))"
+      },
+      {
+        "file": "braincell/automatic_pool_recall.py",
+        "line": 249,
+        "token": "settings",
+        "text": "if any(hook == expected for _entry, hook in _iter_inner_hooks(settings)):"
+      },
+      {
+        "file": "braincell/cli.py",
+        "line": 1778,
+        "token": "settings",
+        "text": "print(f\"  Claude settings: {result['settings_path']}\")"
+      },
+      {
+        "file": "braincell/cli.py",
+        "line": 2166,
+        "token": "settings",
+        "text": "help=\"Private local settings or intentional shareable settings.\")"
+      },
+      {
+        "file": "braincell/gui.py",
+        "line": 142,
+        "token": "app.state",
+        "text": "app.state.store = store"
+      },
+      {
+        "file": "braincell/gui.py",
+        "line": 147,
+        "token": "app.state",
+        "text": "sched_task = asyncio.ensure_future(scheduler_loop(app.state.ingest_manager))"
+      },
+      {
+        "file": "braincell/gui.py",
+        "line": 156,
+        "token": "app.state",
+        "text": "ingest = getattr(app.state, \"ingest_manager\", None)"
+      },
+      {
+        "file": "braincell/gui.py",
+        "line": 163,
+        "token": "app.state",
+        "text": "app.state.seed_project_id = seed_project_id"
+      },
+      {
+        "file": "braincell/gui.py",
+        "line": 195,
+        "token": "app.state",
+        "text": "return request.app.state.store  # type: ignore[return-value]"
+      },
+      {
+        "file": "braincell/gui.py",
+        "line": 209,
+        "token": "app.state",
+        "text": "connected = getattr(request.app.state, \"seed_project_id\", None)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

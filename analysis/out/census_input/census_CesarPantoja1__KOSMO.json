@@ -1,0 +1,333 @@
+{
+  "full_name": "CesarPantoja1/KOSMO",
+  "commit_sha": "53c5e6ecb99b93b84641ca44387164b9fe2cf469",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 157,
+    "security_total": 0,
+    "annotated_depends_total": 296,
+    "yield_dep_total": 0
+  },
+  "depends_total": 157,
+  "coverage": {
+    "files_total": 532,
+    "files_production": 345,
+    "files_test": 187,
+    "pct_production": 0.6485
+  },
+  "stars_gh": 3,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 532,
+    "py_loc": 91433,
+    "import_table": {
+      "kosmo": 2235,
+      "__future__": 326,
+      "pytest": 171,
+      "typing": 138,
+      "sqlalchemy": 127,
+      "dataclasses": 112,
+      "collections": 94,
+      "datetime": 93,
+      "tests": 91,
+      "fastapi": 63,
+      "structlog": 47,
+      "unittest": 47,
+      "alembic": 43,
+      "json": 37,
+      "contextlib": 35,
+      "asyncio": 34,
+      "re": 29,
+      "pathlib": 26,
+      "pydantic": 25,
+      "ulid": 22,
+      "enum": 16,
+      "base64": 15,
+      "pydantic_ai": 12,
+      "httpx": 11,
+      "cryptography": 10,
+      "logging": 9,
+      "os": 8,
+      "time": 8,
+      "hypothesis": 8,
+      "tempfile": 7,
+      "redis": 7,
+      "types": 7,
+      "sys": 4,
+      "urllib": 4,
+      "functools": 3,
+      "hashlib": 3,
+      "unicodedata": 3,
+      "importlib": 3,
+      "opentelemetry": 3,
+      "argon2": 3,
+      "pgvector": 2,
+      "secrets": 2,
+      "inspect": 2,
+      "tenacity": 2,
+      "subprocess": 2,
+      "shlex": 2,
+      "jose": 2,
+      "dotenv": 1,
+      "pydantic_settings": 1,
+      "contextvars": 1,
+      "hmac": 1,
+      "math": 1,
+      "sse_starlette": 1,
+      "shutil": 1,
+      "openai": 1,
+      "fastembed": 1,
+      "io": 1,
+      "tarfile": 1,
+      "logfire": 1,
+      "prometheus_fastapi_instrumentator": 1,
+      "schemathesis": 1,
+      "string": 1,
+      "starlette": 1
+    },
+    "hits": [
+      {
+        "file": "backend/src/kosmo/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/src/kosmo/config.py",
+        "line": 186,
+        "token": "settings",
+        "text": "settings = Settings()  # pyright: ignore[reportCallIssue]"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from kosmo.config import settings"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 261,
+        "token": "settings",
+        "text": "configure_telemetry(settings)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 262,
+        "token": "settings",
+        "text": "components = build_app_components(settings)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 263,
+        "token": "settings",
+        "text": "if settings.server_workers > 1 and not components.codegen.implementation_broker.is_distributed:"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 266,
+        "token": "settings",
+        "text": "workers=settings.server_workers,"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 274,
+        "token": "app.state",
+        "text": "app.state.container = components"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 275,
+        "token": "app.state",
+        "text": "app.state.requirement_repo = components.repos.requirements"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 276,
+        "token": "app.state",
+        "text": "app.state.diagram_repo = components.repos.diagrams"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 304,
+        "token": "settings",
+        "text": "instrument_app(settings, app=app, db_engine=components.db_engine)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 316,
+        "token": "settings",
+        "text": "version=settings.api_version,"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 322,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.env != \"production\" else None,"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 323,
+        "token": "settings",
+        "text": "redoc_url=\"/redoc\" if settings.env != \"production\" else None,"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 349,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 351,
+        "token": "settings",
+        "text": "allow_origins=settings.parsed_cors_origins,"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 357,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestLoggingMiddleware)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 359,
+        "token": "settings",
+        "text": "if not settings.auth_disabled:"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 360,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 361,
+        "token": "include_router",
+        "text": "app.include_router(ai_config_router)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 362,
+        "token": "include_router",
+        "text": "app.include_router(projects_router)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 363,
+        "token": "include_router",
+        "text": "app.include_router(discovery_router)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 364,
+        "token": "include_router",
+        "text": "app.include_router(features_router)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 365,
+        "token": "include_router",
+        "text": "app.include_router(feature_chat_router)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 366,
+        "token": "include_router",
+        "text": "app.include_router(requirements_router)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 367,
+        "token": "include_router",
+        "text": "app.include_router(requirement_chat_router)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 368,
+        "token": "include_router",
+        "text": "app.include_router(chat_sessions_router)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 369,
+        "token": "include_router",
+        "text": "app.include_router(modelo_router)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 370,
+        "token": "include_router",
+        "text": "app.include_router(consistency_router)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 371,
+        "token": "include_router",
+        "text": "app.include_router(schemas_router)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 372,
+        "token": "include_router",
+        "text": "app.include_router(knowledge_router)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 373,
+        "token": "include_router",
+        "text": "app.include_router(documents_router)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 374,
+        "token": "include_router",
+        "text": "app.include_router(traceability_router)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 375,
+        "token": "include_router",
+        "text": "app.include_router(mcp_router)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 376,
+        "token": "include_router",
+        "text": "app.include_router(implementations_router)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 377,
+        "token": "include_router",
+        "text": "app.include_router(integrations_router)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 378,
+        "token": "include_router",
+        "text": "app.include_router(github_router)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 379,
+        "token": "include_router",
+        "text": "app.include_router(deployment_router)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/main.py",
+        "line": 430,
+        "token": "app.state",
+        "text": "container = cast(AppContainer, request.app.state.container)"
+      },
+      {
+        "file": "backend/src/kosmo/infrastructure/api/composition/__init__.py",
+        "line": 74,
+        "token": "app.state",
+        "text": "\"\"\"Contenedor tipado de dependencias expuesto via ``app.state.container``.\"\"\""
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

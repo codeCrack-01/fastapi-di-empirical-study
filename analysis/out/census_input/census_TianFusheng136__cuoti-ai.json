@@ -1,0 +1,316 @@
+{
+  "full_name": "TianFusheng136/cuoti-ai",
+  "commit_sha": "e543eb7608ddc2a05d137868e2c46b4e3f62551f",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 1,
+    "yield_dep_total": 1
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 62,
+    "files_production": 54,
+    "files_test": 8,
+    "pct_production": 0.871
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 62,
+    "py_loc": 7633,
+    "import_table": {
+      "backend": 94,
+      "fastapi": 24,
+      "sqlalchemy": 24,
+      "datetime": 21,
+      "pathlib": 19,
+      "json": 13,
+      "typing": 12,
+      "httpx": 11,
+      "pydantic": 9,
+      "urllib": 7,
+      "dataclasses": 7,
+      "uuid": 7,
+      "time": 7,
+      "collections": 5,
+      "alembic": 5,
+      "starlette": 4,
+      "io": 4,
+      "os": 3,
+      "hashlib": 3,
+      "abc": 3,
+      "asyncio": 3,
+      "re": 3,
+      "sqlite3": 3,
+      "PIL": 3,
+      "ctypes": 2,
+      "tempfile": 2,
+      "fractions": 2,
+      "zipfile": 2,
+      "__future__": 2,
+      "socket": 1,
+      "sys": 1,
+      "threading": 1,
+      "webbrowser": 1,
+      "uvicorn": 1,
+      "contextlib": 1,
+      "csv": 1,
+      "functools": 1,
+      "secrets": 1,
+      "difflib": 1,
+      "base64": 1,
+      "shutil": 1,
+      "ast": 1,
+      "types": 1,
+      "pytest": 1,
+      "tomllib": 1,
+      "packaging": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "app.state",
+        "text": "app.state.paths = paths"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "app.state",
+        "text": "app.state.engine = engine"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 49,
+        "token": "app.state",
+        "text": "app.state.session_factory = create_session_factory(engine)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 50,
+        "token": "app.state",
+        "text": "app.state.secret_store = SecretStore("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "app.state",
+        "text": "app.state.provider_connection_tester = ProviderConnectionTester(provider_transport)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "app.state",
+        "text": "app.state.vision_provider_factory = VisionProviderFactory(provider_transport)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "app.state",
+        "text": "app.state.text_provider_factory = TextProviderFactory(provider_transport)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 56,
+        "token": "app.state",
+        "text": "app.state.variation_provider_factory = VariationProviderFactory(provider_transport)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "app.state",
+        "text": "app.state.active_model_operations: set[tuple[str, str]] = set()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 68,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 72,
+        "token": "add_middleware",
+        "text": "app.add_middleware(LocalOriginMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 73,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=f\"/api/{API_VERSION}\")"
+      },
+      {
+        "file": "backend/app/api/v1/analysis.py",
+        "line": 121,
+        "token": "app.state",
+        "text": "api_key = request.app.state.secret_store.read(provider.secret_ref)"
+      },
+      {
+        "file": "backend/app/api/v1/analysis.py",
+        "line": 122,
+        "token": "app.state",
+        "text": "text_provider = request.app.state.text_provider_factory.create(provider.provider_type)"
+      },
+      {
+        "file": "backend/app/api/v1/data_management.py",
+        "line": 26,
+        "token": "app.state",
+        "text": "backup = create_backup(request.app.state.paths)"
+      },
+      {
+        "file": "backend/app/api/v1/data_management.py",
+        "line": 48,
+        "token": "app.state",
+        "text": "dir=request.app.state.paths.runtime, suffix=\".upload\", delete=False"
+      },
+      {
+        "file": "backend/app/api/v1/data_management.py",
+        "line": 58,
+        "token": "app.state",
+        "text": "manifest = stage_restore(temporary_path, request.app.state.paths)"
+      },
+      {
+        "file": "backend/app/api/v1/data_management.py",
+        "line": 84,
+        "token": "app.state",
+        "text": "dir=request.app.state.paths.exports, suffix=suffix, delete=False"
+      },
+      {
+        "file": "backend/app/api/v1/learning.py",
+        "line": 134,
+        "token": "app.state",
+        "text": "api_key = request.app.state.secret_store.read(provider.secret_ref)"
+      },
+      {
+        "file": "backend/app/api/v1/learning.py",
+        "line": 135,
+        "token": "app.state",
+        "text": "generator = request.app.state.variation_provider_factory.create(provider.provider_type)"
+      },
+      {
+        "file": "backend/app/api/v1/operations.py",
+        "line": 25,
+        "token": "app.state",
+        "text": "active: set[tuple[str, str]] = request.app.state.active_model_operations"
+      },
+      {
+        "file": "backend/app/api/v1/providers.py",
+        "line": 19,
+        "token": "get_provider",
+        "text": "def get_provider(session: DatabaseSession, provider_id: str) -> ProviderConfig:"
+      },
+      {
+        "file": "backend/app/api/v1/providers.py",
+        "line": 52,
+        "token": "app.state",
+        "text": "secret_ref = request.app.state.secret_store.save(payload.api_key)"
+      },
+      {
+        "file": "backend/app/api/v1/providers.py",
+        "line": 68,
+        "token": "app.state",
+        "text": "request.app.state.secret_store.delete(secret_ref)"
+      },
+      {
+        "file": "backend/app/api/v1/providers.py",
+        "line": 84,
+        "token": "get_provider",
+        "text": "return provider_response(get_provider(session, provider_id))"
+      },
+      {
+        "file": "backend/app/api/v1/providers.py",
+        "line": 94,
+        "token": "get_provider",
+        "text": "provider = get_provider(session, provider_id)"
+      },
+      {
+        "file": "backend/app/api/v1/providers.py",
+        "line": 102,
+        "token": "app.state",
+        "text": "provider.secret_ref = request.app.state.secret_store.save(payload.api_key)"
+      },
+      {
+        "file": "backend/app/api/v1/providers.py",
+        "line": 104,
+        "token": "app.state",
+        "text": "request.app.state.secret_store.save(payload.api_key, provider.secret_ref)"
+      },
+      {
+        "file": "backend/app/api/v1/providers.py",
+        "line": 114,
+        "token": "get_provider",
+        "text": "provider = get_provider(session, provider_id)"
+      },
+      {
+        "file": "backend/app/api/v1/providers.py",
+        "line": 116,
+        "token": "app.state",
+        "text": "api_key = request.app.state.secret_store.read(provider.secret_ref)"
+      },
+      {
+        "file": "backend/app/api/v1/providers.py",
+        "line": 122,
+        "token": "app.state",
+        "text": "result = await request.app.state.provider_connection_tester.test(provider, api_key)"
+      },
+      {
+        "file": "backend/app/api/v1/providers.py",
+        "line": 135,
+        "token": "get_provider",
+        "text": "provider = get_provider(session, provider_id)"
+      },
+      {
+        "file": "backend/app/api/v1/providers.py",
+        "line": 139,
+        "token": "app.state",
+        "text": "request.app.state.secret_store.delete(secret_ref)"
+      },
+      {
+        "file": "backend/app/api/v1/questions.py",
+        "line": 75,
+        "token": "app.state",
+        "text": "stored = await store_question_image(file, request.app.state.paths.uploads)"
+      },
+      {
+        "file": "backend/app/api/v1/questions.py",
+        "line": 87,
+        "token": "app.state",
+        "text": "(request.app.state.paths.data_dir / stored.relative_path).unlink(missing_ok=True)"
+      },
+      {
+        "file": "backend/app/api/v1/questions.py",
+        "line": 102,
+        "token": "app.state",
+        "text": "data_root: Path = request.app.state.paths.data_dir"
+      },
+      {
+        "file": "backend/app/api/v1/questions.py",
+        "line": 116,
+        "token": "app.state",
+        "text": "data_root: Path = request.app.state.paths.data_dir"
+      },
+      {
+        "file": "backend/app/api/v1/recognition.py",
+        "line": 104,
+        "token": "app.state",
+        "text": "image_path = (request.app.state.paths.data_dir / asset.relative_path).resolve()"
+      },
+      {
+        "file": "backend/app/api/v1/recognition.py",
+        "line": 105,
+        "token": "app.state",
+        "text": "if not image_path.is_relative_to(request.app.state.paths.data_dir) or not image_path.is_file():"
+      },
+      {
+        "file": "backend/app/api/v1/recognition.py",
+        "line": 113,
+        "token": "app.state",
+        "text": "api_key = request.app.state.secret_store.read(provider.secret_ref)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

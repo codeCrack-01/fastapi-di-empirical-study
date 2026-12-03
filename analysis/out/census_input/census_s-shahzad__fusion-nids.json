@@ -1,0 +1,349 @@
+{
+  "full_name": "s-shahzad/fusion-nids",
+  "commit_sha": "2321c951458611afd4c23ae6f37a451d9a0418cc",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 15,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 15,
+  "coverage": {
+    "files_total": 182,
+    "files_production": 114,
+    "files_test": 68,
+    "pct_production": 0.6264
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 216,
+    "py_loc": 40386,
+    "import_table": {
+      "__future__": 158,
+      "pathlib": 133,
+      "src": 130,
+      "typing": 84,
+      "json": 69,
+      "datetime": 55,
+      "sqlite3": 35,
+      "time": 30,
+      "scapy": 27,
+      "dataclasses": 26,
+      "os": 22,
+      "argparse": 22,
+      "sys": 22,
+      "pytest": 19,
+      "collections": 15,
+      "fastapi": 15,
+      "re": 14,
+      "asyncio": 14,
+      "sklearn": 13,
+      "urllib": 13,
+      "socket": 12,
+      "logging": 11,
+      "subprocess": 10,
+      "yaml": 10,
+      "joblib": 9,
+      "threading": 8,
+      "pandas": 8,
+      "hashlib": 7,
+      "numpy": 7,
+      "docx": 7,
+      "scripts": 6,
+      "importlib": 6,
+      "zipfile": 5,
+      "struct": 5,
+      "shutil": 5,
+      "shlex": 4,
+      "csv": 4,
+      "pydantic": 4,
+      "starlette": 4,
+      "plotly": 4,
+      "types": 4,
+      "statistics": 3,
+      "posixpath": 3,
+      "copy": 3,
+      "hmac": 3,
+      "realtime_lab": 3,
+      "io": 2,
+      "ipaddress": 2,
+      "tarfile": 2,
+      "uuid": 2,
+      "nids": 2,
+      "uvicorn": 2,
+      "base64": 2,
+      "cryptography": 2,
+      "pypdf": 2,
+      "openpyxl": 2,
+      "math": 2,
+      "warnings": 2,
+      "flask": 1,
+      "paramiko": 1,
+      "random": 1,
+      "run_lab_scenario": 1,
+      "ssl": 1,
+      "live_vm_attack_validation": 1,
+      "queue": 1,
+      "ctypes": 1,
+      "gzip": 1,
+      "textwrap": 1,
+      "platform": 1,
+      "mimetypes": 1,
+      "magic": 1,
+      "pefile": 1,
+      "bs4": 1,
+      "ast": 1,
+      "functools": 1,
+      "tempfile": 1,
+      "xgboost": 1,
+      "tracemalloc": 1,
+      "an": 1
+    },
+    "hits": [
+      {
+        "file": "scripts/prepared_env_validation.py",
+        "line": 2406,
+        "token": "settings",
+        "text": "{\"scenario_id\": \"PREP-ENV-005\", \"slug\": \"phase5-benign-soak-tuned\", \"name\": \"Prepared Environment Benign Soak After Live Tuning\", \"kind\": \"custom_benign_soak\", "
+      },
+      {
+        "file": "src/nids/api/app.py",
+        "line": 440,
+        "token": "app.state",
+        "text": "app.state.rate_limiter = limiter"
+      },
+      {
+        "file": "src/nids/api/app.py",
+        "line": 441,
+        "token": "app.state",
+        "text": "app.state.rate_limit_clock = time.monotonic"
+      },
+      {
+        "file": "src/nids/api/app.py",
+        "line": 445,
+        "token": "request.state",
+        "text": "request.state.request_id = request_id_from_headers(request)"
+      },
+      {
+        "file": "src/nids/api/app.py",
+        "line": 446,
+        "token": "request.state",
+        "text": "request.state.started_at = time.time()"
+      },
+      {
+        "file": "src/nids/api/app.py",
+        "line": 452,
+        "token": "app.state",
+        "text": "allowed = limiter.allow(bucket_key, limit=limit, window_sec=window_sec, now=app.state.rate_limit_clock())"
+      },
+      {
+        "file": "src/nids/api/dependencies.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from ..platform.settings import PlatformSettings"
+      },
+      {
+        "file": "src/nids/api/dependencies.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "def get_settings(request: Request) -> PlatformSettings:"
+      },
+      {
+        "file": "src/nids/api/dependencies.py",
+        "line": 16,
+        "token": "app.state",
+        "text": "return request.app.state.settings"
+      },
+      {
+        "file": "src/nids/api/dependencies.py",
+        "line": 48,
+        "token": "get_settings",
+        "text": "settings = get_settings(request)"
+      },
+      {
+        "file": "src/nids/api/dependencies.py",
+        "line": 50,
+        "token": "settings",
+        "text": "if not settings.allow_remote_api and not _is_loopback(host):"
+      },
+      {
+        "file": "src/nids/api/dependencies.py",
+        "line": 58,
+        "token": "settings",
+        "text": "if not _is_loopback(host) and not settings.api_token:"
+      },
+      {
+        "file": "src/nids/api/dependencies.py",
+        "line": 64,
+        "token": "settings",
+        "text": "if settings.api_token:"
+      },
+      {
+        "file": "src/nids/api/dependencies.py",
+        "line": 69,
+        "token": "settings",
+        "text": "if not supplied or not hmac.compare_digest(supplied, settings.api_token):"
+      },
+      {
+        "file": "src/nids/api/dependencies.py",
+        "line": 84,
+        "token": "get_settings",
+        "text": "settings = get_settings(request)"
+      },
+      {
+        "file": "src/nids/api/dependencies.py",
+        "line": 85,
+        "token": "settings",
+        "text": "if not settings.allow_mutating_routes:"
+      },
+      {
+        "file": "src/nids/api/dependencies.py",
+        "line": 91,
+        "token": "settings",
+        "text": "if not _is_loopback(_client_host(request)) and not settings.action_token:"
+      },
+      {
+        "file": "src/nids/api/dependencies.py",
+        "line": 97,
+        "token": "settings",
+        "text": "if settings.action_token:"
+      },
+      {
+        "file": "src/nids/api/dependencies.py",
+        "line": 102,
+        "token": "settings",
+        "text": "if not supplied or not hmac.compare_digest(supplied, settings.action_token):"
+      },
+      {
+        "file": "src/nids/api/dependencies.py",
+        "line": 126,
+        "token": "app.state",
+        "text": "limiter = getattr(request.app.state, \"rate_limiter\", None)"
+      },
+      {
+        "file": "src/nids/api/dependencies.py",
+        "line": 127,
+        "token": "app.state",
+        "text": "clock = getattr(request.app.state, \"rate_limit_clock\", time.monotonic)"
+      },
+      {
+        "file": "src/nids/api/ops.py",
+        "line": 45,
+        "token": "request.state",
+        "text": "token = getattr(request.state, \"request_id\", None)"
+      },
+      {
+        "file": "src/nids/api/ops.py",
+        "line": 49,
+        "token": "request.state",
+        "text": "request.state.request_id = token"
+      },
+      {
+        "file": "src/nids/api/production_app.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from ..platform.settings import PlatformSettings"
+      },
+      {
+        "file": "src/nids/api/production_app.py",
+        "line": 14,
+        "token": "settings",
+        "text": "settings = PlatformSettings.from_env()"
+      },
+      {
+        "file": "src/nids/api/production_app.py",
+        "line": 15,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level)"
+      },
+      {
+        "file": "src/nids/api/production_app.py",
+        "line": 23,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "src/nids/api/production_app.py",
+        "line": 24,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.trusted_hosts or [\"127.0.0.1\", \"localhost\"])"
+      },
+      {
+        "file": "src/nids/api/production_app.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "app.include_router(v1_router)"
+      },
+      {
+        "file": "src/nids/api/production_app.py",
+        "line": 30,
+        "token": "settings",
+        "text": "status = HealthService(settings).live()"
+      },
+      {
+        "file": "src/nids/api/production_app.py",
+        "line": 35,
+        "token": "settings",
+        "text": "checks = HealthService(settings).ready()"
+      },
+      {
+        "file": "src/nids/api/router_v1.py",
+        "line": 35,
+        "token": "app.state",
+        "text": "service = ReportService(request.app.state.settings)"
+      },
+      {
+        "file": "src/nids/api/router_v1.py",
+        "line": 49,
+        "token": "app.state",
+        "text": "service = ReportService(request.app.state.settings)"
+      },
+      {
+        "file": "src/nids/services/health_service.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from ..platform.settings import PlatformSettings"
+      },
+      {
+        "file": "src/nids/services/health_service.py",
+        "line": 8,
+        "token": "settings",
+        "text": "def __init__(self, settings: PlatformSettings) -> None:"
+      },
+      {
+        "file": "src/nids/services/health_service.py",
+        "line": 9,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "src/nids/services/health_service.py",
+        "line": 18,
+        "token": "settings",
+        "text": "ok=self.settings.output_dir.exists(),"
+      },
+      {
+        "file": "src/nids/services/health_service.py",
+        "line": 19,
+        "token": "settings",
+        "text": "detail=str(self.settings.output_dir),"
+      },
+      {
+        "file": "src/nids/services/health_service.py",
+        "line": 23,
+        "token": "settings",
+        "text": "ok=self.settings.storage_backend != \"sqlite\" or self.settings.sqlite_path.exists(),"
+      },
+      {
+        "file": "src/nids/services/health_service.py",
+        "line": 24,
+        "token": "settings",
+        "text": "detail=str(self.settings.sqlite_path),"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

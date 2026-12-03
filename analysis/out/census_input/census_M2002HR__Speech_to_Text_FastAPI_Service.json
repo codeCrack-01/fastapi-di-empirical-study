@@ -1,0 +1,306 @@
+{
+  "full_name": "M2002HR/Speech_to_Text_FastAPI_Service",
+  "commit_sha": "95c4e6aded2f371cff08c4ff55d8b073df814683",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 25,
+    "files_production": 18,
+    "files_test": 7,
+    "pct_production": 0.72
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 33,
+    "py_loc": 9495,
+    "import_table": {
+      "__future__": 20,
+      "api": 19,
+      "fastapi": 19,
+      "typing": 17,
+      "pathlib": 15,
+      "json": 10,
+      "os": 10,
+      "time": 7,
+      "asyncio": 7,
+      "dataclasses": 6,
+      "httpx": 5,
+      "tempfile": 5,
+      "pytest": 5,
+      "starlette": 3,
+      "urllib": 3,
+      "uuid": 3,
+      "datetime": 3,
+      "subprocess": 3,
+      "yaml": 2,
+      "pydantic": 2,
+      "websockets": 2,
+      "contextlib": 2,
+      "shutil": 2,
+      "functools": 1,
+      "dotenv": 1,
+      "importlib": 1,
+      "collections": 1,
+      "traceback": 1,
+      "ctypes": 1,
+      "difflib": 1,
+      "mimetypes": 1,
+      "re": 1,
+      "faster_whisper": 1,
+      "sys": 1,
+      "textwrap": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "sitecustomize.py",
+        "line": 33,
+        "token": "app.state",
+        "text": "app.state.live_routes_installed = False"
+      },
+      {
+        "file": "api/app/asgi.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "app.include_router(realtime_router)"
+      },
+      {
+        "file": "api/app/config.py",
+        "line": 183,
+        "token": "settings",
+        "text": "def _validate_settings(self) -> \"Settings\":"
+      },
+      {
+        "file": "api/app/config.py",
+        "line": 381,
+        "token": "settings",
+        "text": "def _ensure_runtime_dirs(settings: Settings) -> None:"
+      },
+      {
+        "file": "api/app/config.py",
+        "line": 383,
+        "token": "settings",
+        "text": "settings.storage.runtime_dir,"
+      },
+      {
+        "file": "api/app/config.py",
+        "line": 384,
+        "token": "settings",
+        "text": "settings.storage.upload_dir,"
+      },
+      {
+        "file": "api/app/config.py",
+        "line": 385,
+        "token": "settings",
+        "text": "settings.storage.output_dir,"
+      },
+      {
+        "file": "api/app/config.py",
+        "line": 386,
+        "token": "settings",
+        "text": "settings.storage.model_dir,"
+      },
+      {
+        "file": "api/app/config.py",
+        "line": 391,
+        "token": "settings",
+        "text": "def load_settings(config_file: str | None = None) -> Settings:"
+      },
+      {
+        "file": "api/app/config.py",
+        "line": 401,
+        "token": "settings",
+        "text": "settings = Settings.model_validate(merged)"
+      },
+      {
+        "file": "api/app/config.py",
+        "line": 405,
+        "token": "settings",
+        "text": "_ensure_runtime_dirs(settings)"
+      },
+      {
+        "file": "api/app/config.py",
+        "line": 406,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "api/app/config.py",
+        "line": 410,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "api/app/config.py",
+        "line": 411,
+        "token": "settings",
+        "text": "return load_settings()"
+      },
+      {
+        "file": "api/app/deepgram_provider.py",
+        "line": 18,
+        "token": "app.state",
+        "text": "settings = request.app.state.settings"
+      },
+      {
+        "file": "api/app/deepgram_provider.py",
+        "line": 19,
+        "token": "settings",
+        "text": "cfg = getattr(_dg, 'get_dg_config')(settings)"
+      },
+      {
+        "file": "api/app/deepgram_provider.py",
+        "line": 20,
+        "token": "settings",
+        "text": "return {'default_provider': settings.transcription.default_provider, 'providers': ["
+      },
+      {
+        "file": "api/app/deepgram_provider.py",
+        "line": 21,
+        "token": "settings",
+        "text": "{'name': 'local', 'enabled': True, 'base_url': None, 'model': settings.local.model_id},"
+      },
+      {
+        "file": "api/app/deepgram_provider.py",
+        "line": 22,
+        "token": "settings",
+        "text": "{'name': 'openai', 'enabled': settings.providers.openai.enabled, 'base_url': settings.providers.openai.base_url if settings.providers.openai.enabled else None, "
+      },
+      {
+        "file": "api/app/deepgram_provider.py",
+        "line": 23,
+        "token": "settings",
+        "text": "{'name': 'groq', 'enabled': settings.providers.groq.enabled, 'base_url': settings.providers.groq.base_url if settings.providers.groq.enabled else None, 'model':"
+      },
+      {
+        "file": "api/app/deepgram_provider.py",
+        "line": 25,
+        "token": "settings",
+        "text": "{'name': 'custom', 'enabled': settings.providers.custom.enabled, 'base_url': settings.providers.custom.base_url if settings.providers.custom.enabled else None, "
+      },
+      {
+        "file": "api/app/dg_provider.py",
+        "line": 59,
+        "token": "settings",
+        "text": "def get_dg_config(settings: Any = None) -> DgConfig:"
+      },
+      {
+        "file": "api/app/dg_provider.py",
+        "line": 60,
+        "token": "settings",
+        "text": "provider = getattr(getattr(settings, \"providers\", None), \"deepgram\", None) if settings is not None else None"
+      },
+      {
+        "file": "api/app/dg_provider.py",
+        "line": 205,
+        "token": "app.state",
+        "text": "provider = provider or get_dg_config(request.app.state.settings)"
+      },
+      {
+        "file": "api/app/dg_provider.py",
+        "line": 214,
+        "token": "app.state",
+        "text": "client = request.app.state.services.transcription.client"
+      },
+      {
+        "file": "api/app/dg_runtime.py",
+        "line": 17,
+        "token": "settings",
+        "text": "return await transcribe_dg_with_rotation(self, get_dg_config(self.settings), audio_path, options)"
+      },
+      {
+        "file": "api/app/dg_status_route.py",
+        "line": 11,
+        "token": "app.state",
+        "text": "if getattr(app.state, 'dg_status_routes_added', False):"
+      },
+      {
+        "file": "api/app/dg_status_route.py",
+        "line": 13,
+        "token": "app.state",
+        "text": "app.state.dg_status_routes_added = True"
+      },
+      {
+        "file": "api/app/dg_status_route.py",
+        "line": 17,
+        "token": "app.state",
+        "text": "return await check_dg_provider(request, get_dg_config(request.app.state.settings))"
+      },
+      {
+        "file": "api/app/dg_status_route.py",
+        "line": 22,
+        "token": "app.state",
+        "text": "current = get_dg_config(request.app.state.settings)"
+      },
+      {
+        "file": "api/app/live.py",
+        "line": 27,
+        "token": "app.state",
+        "text": "if getattr(app.state, \"live_routes_installed\", False):"
+      },
+      {
+        "file": "api/app/live.py",
+        "line": 29,
+        "token": "app.state",
+        "text": "app.state.live_routes_installed = True"
+      },
+      {
+        "file": "api/app/live.py",
+        "line": 45,
+        "token": "settings",
+        "text": "self.settings: Any = None"
+      },
+      {
+        "file": "api/app/live.py",
+        "line": 59,
+        "token": "app.state",
+        "text": "self.settings = self.websocket.app.state.settings"
+      },
+      {
+        "file": "api/app/live.py",
+        "line": 60,
+        "token": "app.state",
+        "text": "self.transcription = self.websocket.app.state.services.transcription"
+      },
+      {
+        "file": "api/app/live.py",
+        "line": 103,
+        "token": "settings",
+        "text": "stt_model = self.settings.local.model_id"
+      },
+      {
+        "file": "api/app/live.py",
+        "line": 105,
+        "token": "settings",
+        "text": "provider_section = getattr(self.settings.providers, provider, None)"
+      },
+      {
+        "file": "api/app/live.py",
+        "line": 349,
+        "token": "settings",
+        "text": "provider = getattr(self.settings.providers, provider_name, None)"
+      },
+      {
+        "file": "api/app/live_analysis.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from .live_settings import LiveSettings"
+      },
+      {
+        "file": "api/app/live_analysis.py",
+        "line": 338,
+        "token": "settings",
+        "text": "def analysis_user_prompt(state: LiveSessionState, settings: LiveSettings, segment: str) -> str:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

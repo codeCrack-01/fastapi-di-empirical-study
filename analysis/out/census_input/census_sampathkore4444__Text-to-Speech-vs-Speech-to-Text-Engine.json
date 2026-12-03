@@ -1,0 +1,324 @@
+{
+  "full_name": "sampathkore4444/Text-to-Speech-vs-Speech-to-Text-Engine",
+  "commit_sha": "57daeec8e5d873cd8bc20bc86225fcfb5faf3bc8",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 70,
+    "files_production": 52,
+    "files_test": 18,
+    "pct_production": 0.7429
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 70,
+    "py_loc": 9034,
+    "import_table": {
+      "speechai": 205,
+      "__future__": 55,
+      "pathlib": 20,
+      "json": 16,
+      "typing": 16,
+      "dataclasses": 14,
+      "logging": 13,
+      "torch": 13,
+      "numpy": 12,
+      "time": 12,
+      "asyncio": 10,
+      "sys": 9,
+      "fastapi": 9,
+      "pytest": 8,
+      "argparse": 6,
+      "rich": 6,
+      "os": 5,
+      "starlette": 5,
+      "random": 4,
+      "transformers": 4,
+      "shutil": 3,
+      "io": 3,
+      "uuid": 3,
+      "threading": 3,
+      "collections": 3,
+      "re": 3,
+      "faster_whisper": 2,
+      "wave": 2,
+      "pydantic": 2,
+      "peft": 2,
+      "ctranslate2": 2,
+      "piper": 2,
+      "subprocess": 1,
+      "urllib": 1,
+      "tempfile": 1,
+      "contextlib": 1,
+      "hmac": 1,
+      "soundfile": 1,
+      "soxr": 1,
+      "webrtcvad": 1,
+      "yaml": 1,
+      "contextvars": 1,
+      "prometheus_client": 1,
+      "mlflow": 1,
+      "csv": 1,
+      "statistics": 1,
+      "jiwer": 1,
+      "huggingface_hub": 1,
+      "enum": 1,
+      "redis": 1,
+      "math": 1,
+      "num2words": 1,
+      "types": 1,
+      "importlib": 1
+    },
+    "hits": [
+      {
+        "file": "scripts/benchmark_vietnamese.py",
+        "line": 83,
+        "token": "settings",
+        "text": "settings = Settings(tts={\"engine\": \"piper\", \"voice\": voice})"
+      },
+      {
+        "file": "scripts/benchmark_vietnamese.py",
+        "line": 84,
+        "token": "settings",
+        "text": "engine = build_tts_engine(settings)"
+      },
+      {
+        "file": "scripts/benchmark_vietnamese.py",
+        "line": 107,
+        "token": "settings",
+        "text": "settings = Settings("
+      },
+      {
+        "file": "scripts/benchmark_vietnamese.py",
+        "line": 117,
+        "token": "settings",
+        "text": "engine = build_stt_engine(settings)"
+      },
+      {
+        "file": "scripts/make_sample_audio.py",
+        "line": 50,
+        "token": "settings",
+        "text": "settings = Settings.load()"
+      },
+      {
+        "file": "scripts/make_sample_audio.py",
+        "line": 51,
+        "token": "settings",
+        "text": "settings.ensure_dirs()"
+      },
+      {
+        "file": "scripts/make_sample_audio.py",
+        "line": 52,
+        "token": "settings",
+        "text": "redactor = Redactor(RedactionPolicy.from_settings(settings.redaction))"
+      },
+      {
+        "file": "scripts/make_sample_audio.py",
+        "line": 56,
+        "token": "settings",
+        "text": "engine = build_tts_engine(settings)"
+      },
+      {
+        "file": "scripts/make_sample_audio.py",
+        "line": 59,
+        "token": "settings",
+        "text": "samples_dir = settings.data_dir / \"samples\""
+      },
+      {
+        "file": "scripts/make_sample_audio.py",
+        "line": 61,
+        "token": "settings",
+        "text": "manifest_path = settings.data_dir / \"manifest.jsonl\""
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 176,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 188,
+        "token": "settings",
+        "text": "deep copy of the settings with a temp ``data_dir`` so the upload/job"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 196,
+        "token": "settings",
+        "text": "app_settings = settings.model_copy(deep=True)"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 197,
+        "token": "settings",
+        "text": "app_settings.storage.data_dir = str(tempfile.mkdtemp(prefix=\"verify_ct2_batch_\"))"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 198,
+        "token": "settings",
+        "text": "cleanup_dir = Path(app_settings.storage.data_dir)"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 199,
+        "token": "settings",
+        "text": "app = create_app(app_settings, stt_engine=stt_engine)"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 217,
+        "token": "app.state",
+        "text": "job = await client.app.state.pipeline.get_job(job_id)"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 218,
+        "token": "app.state",
+        "text": "return await client.app.state.pipeline.run_job(job)"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 238,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 251,
+        "token": "settings",
+        "text": "audio uses the platform's configured backend. ``settings.vad`` is deep-"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 260,
+        "token": "settings",
+        "text": "ws_settings = settings.model_copy(deep=True)"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 262,
+        "token": "settings",
+        "text": "ws_settings.vad.backend = \"energy\""
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 263,
+        "token": "settings",
+        "text": "app = create_app(ws_settings, stt_engine=stt_engine)"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 273,
+        "token": "settings",
+        "text": "\"language\": language or settings.stt.language or \"en\","
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 276,
+        "token": "settings",
+        "text": "if ws_settings.api.api_key:"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 277,
+        "token": "settings",
+        "text": "config[\"api_key\"] = ws_settings.api.api_key"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 318,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 330,
+        "token": "settings",
+        "text": "settings.stt.model_path = str(ct2_dir)"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 331,
+        "token": "settings",
+        "text": "settings.stt.device = device"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 332,
+        "token": "settings",
+        "text": "settings.stt.compute_type = compute_type"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 333,
+        "token": "settings",
+        "text": "return build_stt_engine(settings)"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 391,
+        "token": "settings",
+        "text": "settings = Settings.load()"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 411,
+        "token": "settings",
+        "text": "engine = build_int8_engine(ct2_dir, settings, device=args.device, compute_type=args.compute_type)"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 441,
+        "token": "settings",
+        "text": "settings, audio_path, stt_engine=engine, language=args.language"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 450,
+        "token": "settings",
+        "text": "settings, audio_path, stt_engine=engine, language=args.language,"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 464,
+        "token": "settings",
+        "text": "or str(settings.eval_report_dir / f\"verify_ct2-{report.dataset}-int8.json\")"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 496,
+        "token": "settings",
+        "text": "args.mlflow_tracking_uri or settings.tracking.enabled or os.environ.get(\"MLFLOW_TRACKING_URI\")"
+      },
+      {
+        "file": "scripts/verify_ct2_model.py",
+        "line": 500,
+        "token": "settings",
+        "text": "tracking_uri=args.mlflow_tracking_uri or settings.tracking.tracking_uri or None,"
+      },
+      {
+        "file": "src/speechai/api/app.py",
+        "line": 3,
+        "token": "settings",
+        "text": "``create_app`` wires settings, logging, the queue, the batch pipeline, the"
+      },
+      {
+        "file": "src/speechai/api/app.py",
+        "line": 37,
+        "token": "settings",
+        "text": "settings: Settings | None = None,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

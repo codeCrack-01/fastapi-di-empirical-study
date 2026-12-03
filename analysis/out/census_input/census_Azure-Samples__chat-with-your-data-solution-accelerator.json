@@ -1,0 +1,338 @@
+{
+  "full_name": "Azure-Samples/chat-with-your-data-solution-accelerator",
+  "commit_sha": "b5848ecb1bfa1b5056cfc8d0f451d22022118c3f",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 11,
+    "security_total": 0,
+    "annotated_depends_total": 11,
+    "yield_dep_total": 0
+  },
+  "depends_total": 11,
+  "coverage": {
+    "files_total": 245,
+    "files_production": 128,
+    "files_test": 117,
+    "pct_production": 0.5224
+  },
+  "stars_gh": 1172,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 246,
+    "py_loc": 49879,
+    "import_table": {
+      "backend": 467,
+      "functions": 129,
+      "pytest": 94,
+      "typing": 80,
+      "azure.core": 72,
+      "logging": 55,
+      "pydantic": 46,
+      "unittest": 45,
+      "fastapi": 28,
+      "json": 27,
+      "collections": 25,
+      "azure.storage": 22,
+      "httpx": 21,
+      "pathlib": 20,
+      "azure.functions": 18,
+      "enum": 14,
+      "re": 12,
+      "azure.ai": 12,
+      "importlib": 12,
+      "types": 12,
+      "uuid": 11,
+      "ast": 9,
+      "asyncpg": 8,
+      "asyncio": 8,
+      "abc": 8,
+      "http": 8,
+      "os": 7,
+      "datetime": 7,
+      "urllib": 6,
+      "azure.identity": 5,
+      "azure.cosmos": 5,
+      "agent_framework": 5,
+      "sys": 4,
+      "azure.search": 4,
+      "contextlib": 4,
+      "openai": 4,
+      "base64": 4,
+      "hashlib": 3,
+      "argparse": 2,
+      "subprocess": 2,
+      "azure.monitor": 2,
+      "functools": 2,
+      "the": 2,
+      "inspect": 2,
+      "starlette": 2,
+      "psycopg2": 1,
+      "__future__": 1,
+      "dataclasses": 1,
+      "time": 1,
+      "pydantic_settings": 1,
+      "agent_framework_foundry": 1,
+      "operator": 1,
+      "langgraph": 1,
+      "mimetypes": 1,
+      "a": 1,
+      "ipaddress": 1,
+      "socket": 1,
+      "either": 1,
+      "binascii": 1,
+      "bs4": 1,
+      "AAD": 1,
+      "tomllib": 1,
+      "yaml": 1,
+      "dotenv": 1,
+      "matching": 1,
+      "io": 1,
+      "tokenize": 1,
+      "an": 1
+    },
+    "hits": [
+      {
+        "file": "infra/scripts/post-provision/post_provision.py",
+        "line": 95,
+        "token": "settings",
+        "text": "# importing settings, matching `_ensure_search_index`'s DEFAULT_INDEX_NAME."
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 10,
+        "token": "app.state",
+        "text": "provider **once** and stashes them on `app.state` (see"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 35,
+        "token": "get_settings",
+        "text": "from backend.core.settings import AppSettings, IndexStore, NetworkSettings, get_settings"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 41,
+        "token": "settings",
+        "text": "settings: AppSettings,"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 56,
+        "token": "settings",
+        "text": "if not (settings.content_safety.enabled and settings.content_safety.endpoint):"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 59,
+        "token": "settings",
+        "text": "endpoint=settings.content_safety.endpoint,"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 66,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 68,
+        "token": "settings",
+        "text": "conn_str = settings.observability.app_insights_connection_string.strip()"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 75,
+        "token": "settings",
+        "text": "cred_key = credentials_registry.select_default(settings.identity.uami_client_id)"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 76,
+        "token": "settings",
+        "text": "cred_provider = credentials_registry.registry.get(cred_key)(settings=settings)"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 79,
+        "token": "settings",
+        "text": "settings=settings, credential=credential"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 91,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 93,
+        "token": "app.state",
+        "text": "runtime_overrides_getter=lambda: getattr(app.state, \"runtime_overrides\", None),"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 96,
+        "token": "app.state",
+        "text": "app.state.credential_provider = cred_provider"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 97,
+        "token": "app.state",
+        "text": "app.state.credential = credential"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 98,
+        "token": "app.state",
+        "text": "app.state.llm_provider = llm_provider"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 99,
+        "token": "app.state",
+        "text": "app.state.agents_provider = agents_provider"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 107,
+        "token": "settings",
+        "text": "# key matches the `Literal` value of `settings.database.db_type`"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 110,
+        "token": "settings",
+        "text": "database_client = databases_registry.registry.get(settings.database.db_type)("
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 111,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 114,
+        "token": "app.state",
+        "text": "app.state.database_client = database_client"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 115,
+        "token": "settings",
+        "text": "logger.info(\"Database client ready (%s).\", settings.database.db_type)"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 123,
+        "token": "app.state",
+        "text": "app.state.runtime_overrides = await database_client.get_runtime_config()"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 124,
+        "token": "app.state",
+        "text": "if app.state.runtime_overrides is not None:"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 127,
+        "token": "app.state",
+        "text": "app.state.runtime_overrides.updated_by or \"<unset>\","
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 138,
+        "token": "app.state",
+        "text": "#     back to pass-through retrieval when `app.state.search_provider`"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 144,
+        "token": "settings",
+        "text": "search_key = settings.database.index_store"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 147,
+        "token": "settings",
+        "text": "if needs_endpoint and not settings.search.endpoint:"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 155,
+        "token": "settings",
+        "text": "\"settings\": settings,"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 179,
+        "token": "app.state",
+        "text": "app.state.search_provider = search_provider"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 181,
+        "token": "settings",
+        "text": "content_safety_client = _init_content_safety_client(settings, credential)"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 182,
+        "token": "app.state",
+        "text": "app.state.content_safety_client = content_safety_client"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 186,
+        "token": "settings",
+        "text": "settings.content_safety.enabled,"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 187,
+        "token": "settings",
+        "text": "bool(settings.content_safety.endpoint),"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 301,
+        "token": "get_settings",
+        "text": "# Instantiated standalone (not via `get_settings()`) so module"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 312,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 320,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 321,
+        "token": "include_router",
+        "text": "app.include_router(conversation.router)"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 322,
+        "token": "include_router",
+        "text": "app.include_router(history.router)"
+      },
+      {
+        "file": "src/backend/app.py",
+        "line": 323,
+        "token": "include_router",
+        "text": "app.include_router(speech.router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

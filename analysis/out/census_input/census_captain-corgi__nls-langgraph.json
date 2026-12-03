@@ -1,0 +1,224 @@
+{
+  "full_name": "captain-corgi/nls-langgraph",
+  "commit_sha": "4e28a36cc1f309588da974cfeba885af2c03dc85",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 4,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 4,
+  "coverage": {
+    "files_total": 37,
+    "files_production": 36,
+    "files_test": 1,
+    "pct_production": 0.973
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 37,
+    "py_loc": 806,
+    "import_table": {
+      "infrastructure": 17,
+      "domain": 8,
+      "langchain_core": 7,
+      "application": 7,
+      "typing": 6,
+      "langgraph": 4,
+      "fastapi": 4,
+      "datetime": 3,
+      "uuid": 3,
+      "interface": 3,
+      "langchain_community": 2,
+      "dataclasses": 2,
+      "abc": 2,
+      "functools": 2,
+      "os": 2,
+      "enum": 1,
+      "pydantic_settings": 1,
+      "langchain_openai": 1,
+      "sqlite3": 1,
+      "pathlib": 1,
+      "sqlalchemy": 1,
+      "collections": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "pydantic": 1,
+      "sys": 1
+    },
+    "hits": [
+      {
+        "file": "nl_sql_chatbot/application/agents/graph_builder.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from infrastructure.settings import get_settings"
+      },
+      {
+        "file": "nl_sql_chatbot/application/agents/graph_builder.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "nl_sql_chatbot/application/agents/graph_builder.py",
+        "line": 18,
+        "token": "settings",
+        "text": "table_info=table_info, max_rows=settings.max_query_results"
+      },
+      {
+        "file": "nl_sql_chatbot/infrastructure/settings.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "nl_sql_chatbot/infrastructure/settings.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "nl_sql_chatbot/infrastructure/ai/langsmith_config.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from infrastructure.settings import get_settings"
+      },
+      {
+        "file": "nl_sql_chatbot/infrastructure/ai/langsmith_config.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "nl_sql_chatbot/infrastructure/ai/langsmith_config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "os.environ[\"LANGCHAIN_TRACING_V2\"] = settings.langchain_tracing_v2"
+      },
+      {
+        "file": "nl_sql_chatbot/infrastructure/ai/langsmith_config.py",
+        "line": 9,
+        "token": "settings",
+        "text": "os.environ[\"LANGCHAIN_API_KEY\"] = settings.langchain_api_key"
+      },
+      {
+        "file": "nl_sql_chatbot/infrastructure/ai/langsmith_config.py",
+        "line": 10,
+        "token": "settings",
+        "text": "os.environ[\"LANGCHAIN_PROJECT\"] = settings.langchain_project"
+      },
+      {
+        "file": "nl_sql_chatbot/infrastructure/ai/langsmith_config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "os.environ[\"LANGCHAIN_ENDPOINT\"] = settings.langchain_endpoint"
+      },
+      {
+        "file": "nl_sql_chatbot/infrastructure/ai/langsmith_config.py",
+        "line": 13,
+        "token": "settings",
+        "text": "if settings.langchain_tracing_v2.lower() == \"true\" and settings.langchain_api_key:"
+      },
+      {
+        "file": "nl_sql_chatbot/infrastructure/ai/langsmith_config.py",
+        "line": 15,
+        "token": "settings",
+        "text": "f\"[LangSmith] Tracing enabled — project: {settings.langchain_project}\""
+      },
+      {
+        "file": "nl_sql_chatbot/infrastructure/ai/llm_provider.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "from infrastructure.settings import get_settings"
+      },
+      {
+        "file": "nl_sql_chatbot/infrastructure/ai/llm_provider.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "nl_sql_chatbot/infrastructure/ai/llm_provider.py",
+        "line": 12,
+        "token": "settings",
+        "text": "model=model or settings.openai_model,"
+      },
+      {
+        "file": "nl_sql_chatbot/infrastructure/ai/llm_provider.py",
+        "line": 15,
+        "token": "settings",
+        "text": "api_key=settings.openai_api_key,"
+      },
+      {
+        "file": "nl_sql_chatbot/interface/api/dependencies.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "from infrastructure.settings import get_settings"
+      },
+      {
+        "file": "nl_sql_chatbot/interface/api/dependencies.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "nl_sql_chatbot/interface/api/dependencies.py",
+        "line": 13,
+        "token": "settings",
+        "text": "database_url=settings.database_url,"
+      },
+      {
+        "file": "nl_sql_chatbot/interface/api/dependencies.py",
+        "line": 14,
+        "token": "settings",
+        "text": "max_rows=settings.max_query_results,"
+      },
+      {
+        "file": "nl_sql_chatbot/interface/api/main.py",
+        "line": 25,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "nl_sql_chatbot/interface/api/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(chat_router)"
+      },
+      {
+        "file": "nl_sql_chatbot/interface/cli/chat_cli.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from infrastructure.settings import get_settings"
+      },
+      {
+        "file": "nl_sql_chatbot/interface/cli/chat_cli.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "nl_sql_chatbot/interface/cli/chat_cli.py",
+        "line": 16,
+        "token": "settings",
+        "text": "database_url=settings.database_url,"
+      },
+      {
+        "file": "nl_sql_chatbot/interface/cli/chat_cli.py",
+        "line": 17,
+        "token": "settings",
+        "text": "max_rows=settings.max_query_results,"
+      },
+      {
+        "file": "nl_sql_chatbot/interface/cli/chat_cli.py",
+        "line": 27,
+        "token": "settings",
+        "text": "print(f\"  Database: {settings.database_url}\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 28
+}

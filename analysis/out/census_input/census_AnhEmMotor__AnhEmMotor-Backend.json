@@ -1,0 +1,304 @@
+{
+  "full_name": "AnhEmMotor/AnhEmMotor-Backend",
+  "commit_sha": "02ec2d4b153d8ce0061b8cbaa0f03cea43753dca",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 8,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 8,
+  "coverage": {
+    "files_total": 67,
+    "files_production": 41,
+    "files_test": 26,
+    "pct_production": 0.6119
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 67,
+    "py_loc": 5612,
+    "import_table": {
+      "app": 96,
+      "langchain_core": 34,
+      "json": 19,
+      "fastapi": 15,
+      "logging": 13,
+      "pydantic": 11,
+      "pytest": 10,
+      "pathlib": 9,
+      "typing": 9,
+      "langgraph": 8,
+      "os": 5,
+      "functools": 5,
+      "re": 5,
+      "datetime": 4,
+      "uuid": 4,
+      "sys": 3,
+      "ast": 2,
+      "tokenize": 2,
+      "time": 2,
+      "asyncio": 2,
+      "dataclasses": 2,
+      "httpx": 2,
+      "hashlib": 2,
+      "dependencies": 2,
+      "uvicorn": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "langchain_ollama": 1,
+      "langchain_openai": 1,
+      "difflib": 1,
+      "respx": 1,
+      "glob": 1,
+      "importlib": 1,
+      "itertools": 1
+    },
+    "hits": [
+      {
+        "file": "AISidecar/app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "AISidecar/app/config.py",
+        "line": 46,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "AISidecar/app/main.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "AISidecar/app/main.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "app.include_router(chat.router)"
+      },
+      {
+        "file": "AISidecar/app/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(search_products.router)"
+      },
+      {
+        "file": "AISidecar/app/main.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "AISidecar/app/main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(store_chat.router)"
+      },
+      {
+        "file": "AISidecar/app/agents/manager_agent.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "AISidecar/app/api/deps.py",
+        "line": 2,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "AISidecar/app/api/deps.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "expected = get_settings().backend_internal_secret"
+      },
+      {
+        "file": "AISidecar/app/api/v1/chat.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "AISidecar/app/api/v1/chat.py",
+        "line": 86,
+        "token": "get_settings",
+        "text": "\"tool_flags_snapshot\": dict(get_settings().tool_flags),"
+      },
+      {
+        "file": "AISidecar/app/core/llm.py",
+        "line": 1,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "AISidecar/app/core/llm.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "AISidecar/app/core/llm.py",
+        "line": 8,
+        "token": "settings",
+        "text": "if settings.ai_provider.lower() == \"apiendpoint\":"
+      },
+      {
+        "file": "AISidecar/app/core/llm.py",
+        "line": 9,
+        "token": "settings",
+        "text": "kwargs = {\"model\": settings.ai_model, \"temperature\": temperature, \"num_ctx\": settings.ollama_num_ctx}"
+      },
+      {
+        "file": "AISidecar/app/core/llm.py",
+        "line": 10,
+        "token": "settings",
+        "text": "if settings.ai_api_endpoint:"
+      },
+      {
+        "file": "AISidecar/app/core/llm.py",
+        "line": 11,
+        "token": "settings",
+        "text": "kwargs[\"base_url\"] = settings.ai_api_endpoint"
+      },
+      {
+        "file": "AISidecar/app/core/llm.py",
+        "line": 16,
+        "token": "settings",
+        "text": "if not settings.ai_api_key:"
+      },
+      {
+        "file": "AISidecar/app/core/llm.py",
+        "line": 20,
+        "token": "settings",
+        "text": "\"api_key\": settings.ai_api_key,"
+      },
+      {
+        "file": "AISidecar/app/core/llm.py",
+        "line": 21,
+        "token": "settings",
+        "text": "\"model\": settings.ai_model,"
+      },
+      {
+        "file": "AISidecar/app/core/llm.py",
+        "line": 24,
+        "token": "settings",
+        "text": "if settings.ai_api_endpoint:"
+      },
+      {
+        "file": "AISidecar/app/core/llm.py",
+        "line": 25,
+        "token": "settings",
+        "text": "kwargs[\"base_url\"] = settings.ai_api_endpoint"
+      },
+      {
+        "file": "AISidecar/app/services/backend_client.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "AISidecar/app/services/backend_client.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "self._settings = get_settings()"
+      },
+      {
+        "file": "AISidecar/app/services/backend_client.py",
+        "line": 25,
+        "token": "settings",
+        "text": "\"X-Internal-Secret\": self._settings.backend_internal_secret,"
+      },
+      {
+        "file": "AISidecar/app/services/backend_client.py",
+        "line": 29,
+        "token": "settings",
+        "text": "url = f\"{self._settings.backend_base}{path}\""
+      },
+      {
+        "file": "AISidecar/app/services/backend_client.py",
+        "line": 30,
+        "token": "settings",
+        "text": "timeout = self._settings.request_timeout_seconds"
+      },
+      {
+        "file": "AISidecar/app/services/backend_client.py",
+        "line": 42,
+        "token": "settings",
+        "text": "url = f\"{self._settings.backend_base}/internal/chat/tools/manifest\""
+      },
+      {
+        "file": "AISidecar/app/services/backend_client.py",
+        "line": 43,
+        "token": "settings",
+        "text": "timeout = self._settings.request_timeout_seconds"
+      },
+      {
+        "file": "AISidecar/app/services/chat_tools.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "AISidecar/app/services/chat_tools.py",
+        "line": 118,
+        "token": "get_settings",
+        "text": "if get_settings().tool_flags.get(_name) == \"shadow\":"
+      },
+      {
+        "file": "AISidecar/app/tools/registry.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "AISidecar/app/tools/registry.py",
+        "line": 53,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "AISidecar/app/tools/registry.py",
+        "line": 72,
+        "token": "settings",
+        "text": "stale_build = bool(settings.expected_build_id) and manifest.get(\"buildId\") != settings.expected_build_id"
+      },
+      {
+        "file": "AISidecar/app/tools/registry.py",
+        "line": 75,
+        "token": "settings",
+        "text": "settings.expected_build_id, manifest.get(\"buildId\"))"
+      },
+      {
+        "file": "AISidecar/tests/conftest.py",
+        "line": 17,
+        "token": "settings",
+        "text": "def _clear_settings_cache():"
+      },
+      {
+        "file": "AISidecar/tests/conftest.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "AISidecar/tests/conftest.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      },
+      {
+        "file": "AISidecar/tests/conftest.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,220 @@
+{
+  "full_name": "deodice/flowsight-ai-demo",
+  "commit_sha": "0feb8c4b47af2b5aaec4466774617edd0238e1b8",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 75,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 75,
+  "coverage": {
+    "files_total": 38,
+    "files_production": 28,
+    "files_test": 10,
+    "pct_production": 0.7368
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 38,
+    "py_loc": 5696,
+    "import_table": {
+      "app": 18,
+      "sqlalchemy": 14,
+      "datetime": 11,
+      "typing": 6,
+      "alembic": 6,
+      "fastapi": 5,
+      "decimal": 5,
+      "reportlab": 4,
+      "abc": 3,
+      "dataclasses": 2,
+      "pathlib": 2,
+      "csv": 2,
+      "io": 2,
+      "os": 2,
+      "uuid": 2,
+      "numpy": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "celery": 1,
+      "time": 1,
+      "collections": 1,
+      "contextlib": 1,
+      "enum": 1,
+      "pydantic": 1,
+      "jwt": 1,
+      "pwdlib": 1,
+      "boto3": 1,
+      "math": 1,
+      "statsmodels": 1,
+      "pandas": 1,
+      "__future__": 1,
+      "logging": 1,
+      "pytest": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/app/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "apps/api/app/config.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "apps/api/app/database.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "apps/api/app/database.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/database.py",
+        "line": 11,
+        "token": "settings",
+        "text": "connect_args = {\"check_same_thread\": False} if settings.database_url.startswith(\"sqlite\") else {}"
+      },
+      {
+        "file": "apps/api/app/database.py",
+        "line": 12,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, pool_pre_ping=True, connect_args=connect_args)"
+      },
+      {
+        "file": "apps/api/app/jobs.py",
+        "line": 2,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "apps/api/app/jobs.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/jobs.py",
+        "line": 5,
+        "token": "settings",
+        "text": "celery_app = Celery(\"flowsight\", broker=settings.redis_url, backend=settings.redis_url)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 46,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 61,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 63,
+        "token": "settings",
+        "text": "allow_origins=[settings.app_url],"
+      },
+      {
+        "file": "apps/api/app/security.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "apps/api/app/security.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/security.py",
+        "line": 22,
+        "token": "settings",
+        "text": "\"iat\": now, \"exp\": now + timedelta(minutes=settings.access_token_minutes)"
+      },
+      {
+        "file": "apps/api/app/security.py",
+        "line": 24,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.jwt_secret, algorithm=\"HS256\")"
+      },
+      {
+        "file": "apps/api/app/security.py",
+        "line": 28,
+        "token": "get_settings",
+        "text": "return jwt.decode(token, get_settings().jwt_secret, algorithms=[\"HS256\"])"
+      },
+      {
+        "file": "apps/api/app/storage.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "apps/api/app/storage.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/storage.py",
+        "line": 18,
+        "token": "settings",
+        "text": "self.bucket = settings.s3_bucket"
+      },
+      {
+        "file": "apps/api/app/storage.py",
+        "line": 20,
+        "token": "settings",
+        "text": "\"s3\", endpoint_url=settings.s3_endpoint,"
+      },
+      {
+        "file": "apps/api/app/storage.py",
+        "line": 21,
+        "token": "settings",
+        "text": "aws_access_key_id=settings.s3_access_key,"
+      },
+      {
+        "file": "apps/api/app/storage.py",
+        "line": 22,
+        "token": "settings",
+        "text": "aws_secret_access_key=settings.s3_secret_key,"
+      },
+      {
+        "file": "apps/api/migrations/env.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "apps/api/migrations/env.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 26
+}

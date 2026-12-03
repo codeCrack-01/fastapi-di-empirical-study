@@ -1,0 +1,308 @@
+{
+  "full_name": "Feberdin/security-watchdog",
+  "commit_sha": "28303de6a98f4f4ad97141a164f7f6aecf0d3a36",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 32,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 32,
+  "coverage": {
+    "files_total": 72,
+    "files_production": 51,
+    "files_test": 21,
+    "pct_production": 0.7083
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 72,
+    "py_loc": 19238,
+    "import_table": {
+      "app": 186,
+      "__future__": 62,
+      "sqlalchemy": 54,
+      "logging": 22,
+      "datetime": 21,
+      "typing": 17,
+      "fastapi": 14,
+      "pathlib": 12,
+      "json": 10,
+      "collections": 10,
+      "httpx": 8,
+      "dataclasses": 6,
+      "urllib": 4,
+      "pydantic": 3,
+      "re": 3,
+      "apscheduler": 3,
+      "packaging": 3,
+      "subprocess": 2,
+      "docker": 2,
+      "redis": 2,
+      "secrets": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "sys": 1,
+      "hashlib": 1,
+      "slugify": 1,
+      "enum": 1,
+      "tomllib": 1,
+      "defusedxml": 1,
+      "ipaddress": 1,
+      "math": 1,
+      "smtplib": 1,
+      "email": 1,
+      "uuid": 1,
+      "feedparser": 1,
+      "dateutil": 1,
+      "time": 1,
+      "itertools": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(dashboard_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "if settings.run_embedded_scheduler and embedded_scheduler is None:"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/worker.py",
+        "line": 22,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level)"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 27,
+        "token": "settings",
+        "text": "configured_token = settings.deployment_gate_token"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 383,
+        "token": "settings",
+        "text": "@router.patch(\"/repositories/{repository_id}/scan-settings\", response_model=RepositoryOut)"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 384,
+        "token": "settings",
+        "text": "def update_repository_scan_settings("
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 386,
+        "token": "settings",
+        "text": "settings_request: RepositoryScanSettingsRequest,"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 394,
+        "token": "settings",
+        "text": "scan_enabled=settings_request.scan_enabled,"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 406,
+        "token": "settings",
+        "text": "@router.patch(\"/repositories/scan-settings/bulk\", response_model=list[RepositoryOut])"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 407,
+        "token": "settings",
+        "text": "def update_repository_scan_settings_bulk("
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 408,
+        "token": "settings",
+        "text": "settings_request: RepositoryBulkScanSettingsRequest,"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 415,
+        "token": "settings",
+        "text": "repository_ids=settings_request.repository_ids,"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 416,
+        "token": "settings",
+        "text": "scan_enabled=settings_request.scan_enabled,"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 418,
+        "token": "settings",
+        "text": "missing_ids = set(settings_request.repository_ids) - {repository.id for repository in repositories}"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 504,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 510,
+        "token": "settings",
+        "text": "return DeploymentSecurityGateService(settings).evaluate(session, gate_request)"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 535,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "app/api/routes.py",
+        "line": 546,
+        "token": "settings",
+        "text": "gate = DeploymentSecurityGateService(settings).evaluate(session, gate_request)"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 20,
+        "token": "settings",
+        "text": "\"\"\"Typed application settings with secure defaults.\"\"\""
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 143,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 144,
+        "token": "settings",
+        "text": "\"\"\"Return a shared settings instance and ensure only internal writable directories exist.\"\"\""
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 146,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 147,
+        "token": "settings",
+        "text": "settings.repo_storage_path.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 148,
+        "token": "settings",
+        "text": "settings.sbom_output_path.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 149,
+        "token": "settings",
+        "text": "settings.scans_output_path.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 150,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "app/db/session.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/db/session.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/db/session.py",
+        "line": 23,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "app/db/session.py",
+        "line": 26,
+        "token": "settings",
+        "text": "connect_args={\"check_same_thread\": False} if settings.database_url.startswith(\"sqlite\") else {},"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

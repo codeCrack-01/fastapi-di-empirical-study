@@ -1,0 +1,307 @@
+{
+  "full_name": "WangZhiYao/eink-dashboard",
+  "commit_sha": "8445cce4e8ba8fcfec7a6fa995517a76f23d6e8b",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 2,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 2,
+  "coverage": {
+    "files_total": 32,
+    "files_production": 20,
+    "files_test": 12,
+    "pct_production": 0.625
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 32,
+    "py_loc": 2953,
+    "import_table": {
+      "render": 23,
+      "fetchers": 16,
+      "datetime": 14,
+      "todos": 12,
+      "config": 10,
+      "daytypes": 9,
+      "fastapi": 8,
+      "logging": 7,
+      "os": 6,
+      "zoneinfo": 6,
+      "dataclasses": 5,
+      "json": 4,
+      "httpx": 4,
+      "pytest": 4,
+      "time": 3,
+      "re": 3,
+      "threading": 3,
+      "base64": 3,
+      "asyncio": 2,
+      "pydantic": 2,
+      "respx": 2,
+      "sys": 1,
+      "contextlib": 1,
+      "apscheduler": 1,
+      "pydantic_settings": 1,
+      "akshare": 1,
+      "lunardate": 1,
+      "playwright": 1,
+      "jinja2": 1,
+      "pathlib": 1,
+      "app": 1,
+      "unittest": 1,
+      "pandas": 1,
+      "PIL": 1,
+      "typing": 1,
+      "secrets": 1,
+      "sqlite3": 1
+    },
+    "hits": [
+      {
+        "file": "app.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "app.py",
+        "line": 42,
+        "token": "settings",
+        "text": "\"root\": {\"handlers\": [\"console\"], \"level\": settings.log_level.upper()},"
+      },
+      {
+        "file": "app.py",
+        "line": 55,
+        "token": "settings",
+        "text": "settings.tz, settings.calendar_file, calendar.render_interval_min,"
+      },
+      {
+        "file": "app.py",
+        "line": 57,
+        "token": "settings",
+        "text": "settings.todo_db, settings.log_level,"
+      },
+      {
+        "file": "app.py",
+        "line": 59,
+        "token": "settings",
+        "text": "todos_db.init_db(settings.todo_db)"
+      },
+      {
+        "file": "app.py",
+        "line": 60,
+        "token": "settings",
+        "text": "_scheduler = BackgroundScheduler(timezone=ZoneInfo(settings.tz))"
+      },
+      {
+        "file": "app.py",
+        "line": 82,
+        "token": "include_router",
+        "text": "app.include_router(todos_router)"
+      },
+      {
+        "file": "config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "config.py",
+        "line": 20,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "daytypes.py",
+        "line": 166,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "daytypes.py",
+        "line": 168,
+        "token": "settings",
+        "text": "calendar = Calendar.load(settings.calendar_file)"
+      },
+      {
+        "file": "render/caches.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "render/caches.py",
+        "line": 105,
+        "token": "settings",
+        "text": "return datetime.now(ZoneInfo(settings.tz)).hour"
+      },
+      {
+        "file": "render/caches.py",
+        "line": 109,
+        "token": "settings",
+        "text": "fetch=lambda: weather.fetch_weather(settings.qweather_host, settings.qweather_api_key, settings.qweather_location),"
+      },
+      {
+        "file": "render/caches.py",
+        "line": 118,
+        "token": "settings",
+        "text": "epoch_key=lambda: _gold_session_key(datetime.now(ZoneInfo(settings.tz))),"
+      },
+      {
+        "file": "render/context.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "render/context.py",
+        "line": 23,
+        "token": "settings",
+        "text": "return todos_db.list_todos(settings.todo_db, include_done=False)[:6]"
+      },
+      {
+        "file": "render/context.py",
+        "line": 30,
+        "token": "settings",
+        "text": "now = now or datetime.now(ZoneInfo(settings.tz))"
+      },
+      {
+        "file": "render/context.py",
+        "line": 33,
+        "token": "settings",
+        "text": "indoor = sht40.fetch_sht40(settings.sensecraft_device_id, settings.sensecraft_api_key)"
+      },
+      {
+        "file": "render/pomodoro.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from daytypes import calendar  # 模块级单例（Calendar.load(settings.calendar_file)）"
+      },
+      {
+        "file": "render/schedule.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "render/schedule.py",
+        "line": 39,
+        "token": "settings",
+        "text": "now = now or datetime.now(ZoneInfo(settings.tz))"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 3,
+        "token": "settings",
+        "text": "config.Settings is instantiated at import time (config.py: `settings = Settings()`)"
+      },
+      {
+        "file": "tests/test_app.py",
+        "line": 88,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "tests/test_app.py",
+        "line": 89,
+        "token": "settings",
+        "text": "monkeypatch.setattr(settings, \"admin_username\", \"admin\")"
+      },
+      {
+        "file": "tests/test_app.py",
+        "line": 90,
+        "token": "settings",
+        "text": "monkeypatch.setattr(settings, \"admin_password\", \"secret\")"
+      },
+      {
+        "file": "tests/test_config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "def test_settings_read_from_env(monkeypatch):"
+      },
+      {
+        "file": "tests/test_todos_api.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "tests/test_todos_api.py",
+        "line": 25,
+        "token": "settings",
+        "text": "monkeypatch.setattr(settings, \"admin_username\", \"admin\")"
+      },
+      {
+        "file": "tests/test_todos_api.py",
+        "line": 26,
+        "token": "settings",
+        "text": "monkeypatch.setattr(settings, \"admin_password\", \"secret\")"
+      },
+      {
+        "file": "tests/test_todos_api.py",
+        "line": 52,
+        "token": "settings",
+        "text": "monkeypatch.setattr(settings, \"admin_username\", \"admin\")"
+      },
+      {
+        "file": "tests/test_todos_api.py",
+        "line": 53,
+        "token": "settings",
+        "text": "monkeypatch.setattr(settings, \"admin_password\", \"secret\")"
+      },
+      {
+        "file": "tests/test_todos_api.py",
+        "line": 54,
+        "token": "settings",
+        "text": "monkeypatch.setattr(settings, \"todo_db\", str(tmp_path / \"t.db\"))"
+      },
+      {
+        "file": "tests/test_todos_api.py",
+        "line": 55,
+        "token": "settings",
+        "text": "todos_db.init_db(settings.todo_db)"
+      },
+      {
+        "file": "tests/test_todos_api.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "todos/api.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "todos/api.py",
+        "line": 26,
+        "token": "settings",
+        "text": "return [t.__dict__ for t in db.list_todos(settings.todo_db, include_done=include_done)]"
+      },
+      {
+        "file": "todos/api.py",
+        "line": 31,
+        "token": "settings",
+        "text": "return db.add_todo(settings.todo_db, todo.title, todo.prio).__dict__"
+      },
+      {
+        "file": "todos/api.py",
+        "line": 37,
+        "token": "settings",
+        "text": "affected = db.update_todo(settings.todo_db, todo_id, done=patch.done, title=patch.title, prio=patch.prio)"
+      },
+      {
+        "file": "todos/api.py",
+        "line": 45,
+        "token": "settings",
+        "text": "if db.delete_todo(settings.todo_db, todo_id) == 0:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

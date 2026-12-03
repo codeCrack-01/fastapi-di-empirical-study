@@ -1,0 +1,313 @@
+{
+  "full_name": "cameronhallau/Sprinter-OSS",
+  "commit_sha": "e3ffe2e603bb223b23eb4fd4a3ba008e634a6e66",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 9,
+    "security_total": 0,
+    "annotated_depends_total": 18,
+    "yield_dep_total": 0
+  },
+  "depends_total": 9,
+  "coverage": {
+    "files_total": 37,
+    "files_production": 25,
+    "files_test": 12,
+    "pct_production": 0.6757
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 37,
+    "py_loc": 3662,
+    "import_table": {
+      "sprinter": 56,
+      "__future__": 33,
+      "typing": 14,
+      "pathlib": 11,
+      "json": 9,
+      "sqlalchemy": 9,
+      "pytest": 9,
+      "fastapi": 7,
+      "os": 6,
+      "microsoft_agents": 6,
+      "hashlib": 5,
+      "urllib": 5,
+      "pydantic": 5,
+      "collections": 4,
+      "sqlite3": 4,
+      "re": 4,
+      "datetime": 4,
+      "alembic": 4,
+      "argparse": 3,
+      "asyncio": 3,
+      "httpx": 3,
+      "unittest": 3,
+      "sys": 2,
+      "contextlib": 2,
+      "time": 2,
+      "dataclasses": 2,
+      "hmac": 2,
+      "logging": 2,
+      "yaml": 2,
+      "sigma": 2,
+      "importlib": 2,
+      "getpass": 1,
+      "ssl": 1,
+      "stat": 1,
+      "starlette": 1,
+      "threading": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "enum": 1,
+      "uuid": 1,
+      "shutil": 1,
+      "signal": 1,
+      "azure.identity": 1
+    },
+    "hits": [
+      {
+        "file": "src/sprinter/api.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "from sprinter.config import Settings, get_settings"
+      },
+      {
+        "file": "src/sprinter/api.py",
+        "line": 88,
+        "token": "app.state",
+        "text": "return cast(Container, request.app.state.container)"
+      },
+      {
+        "file": "src/sprinter/api.py",
+        "line": 91,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None, container: Container | None = None) -> FastAPI:"
+      },
+      {
+        "file": "src/sprinter/api.py",
+        "line": 92,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "src/sprinter/api.py",
+        "line": 96,
+        "token": "settings",
+        "text": "settings.validate_runtime(\"api\")"
+      },
+      {
+        "file": "src/sprinter/api.py",
+        "line": 97,
+        "token": "Container(",
+        "text": "app.state.container = container or Container(settings)"
+      },
+      {
+        "file": "src/sprinter/api.py",
+        "line": 103,
+        "token": "settings",
+        "text": "docs_url=\"/api/docs\" if settings.environment == \"development\" else None,"
+      },
+      {
+        "file": "src/sprinter/api.py",
+        "line": 105,
+        "token": "settings",
+        "text": "openapi_url=\"/api/openapi.json\" if settings.environment == \"development\" else None,"
+      },
+      {
+        "file": "src/sprinter/api.py",
+        "line": 108,
+        "token": "add_middleware",
+        "text": "app.add_middleware(BodyLimitMiddleware, max_bytes=settings.max_body_bytes)"
+      },
+      {
+        "file": "src/sprinter/api.py",
+        "line": 138,
+        "token": "settings",
+        "text": "not settings.teams_enabled"
+      },
+      {
+        "file": "src/sprinter/api.py",
+        "line": 142,
+        "token": "settings",
+        "text": "checks[\"pi_version_expected\"] = settings.pi_expected_version"
+      },
+      {
+        "file": "src/sprinter/api.py",
+        "line": 227,
+        "token": "settings",
+        "text": "if not settings.teams_enabled or not container.teams:"
+      },
+      {
+        "file": "src/sprinter/auth.py",
+        "line": 28,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings):"
+      },
+      {
+        "file": "src/sprinter/auth.py",
+        "line": 29,
+        "token": "settings",
+        "text": "self.records: tuple[TokenRecord, ...] = settings.token_records"
+      },
+      {
+        "file": "src/sprinter/auth.py",
+        "line": 64,
+        "token": "app.state",
+        "text": "request.app.state.container.audit(\"auth.failed\", \"anonymous\", {\"reason\": \"missing_token\"})"
+      },
+      {
+        "file": "src/sprinter/auth.py",
+        "line": 70,
+        "token": "app.state",
+        "text": "container: Any = request.app.state.container"
+      },
+      {
+        "file": "src/sprinter/auth.py",
+        "line": 73,
+        "token": "app.state",
+        "text": "request.app.state.container.audit(\"auth.failed\", \"anonymous\", {\"reason\": \"invalid_token\"})"
+      },
+      {
+        "file": "src/sprinter/auth.py",
+        "line": 80,
+        "token": "app.state",
+        "text": "if not request.app.state.container.rate_limiter.check(f\"{principal.name}:{client}\"):"
+      },
+      {
+        "file": "src/sprinter/auth.py",
+        "line": 81,
+        "token": "app.state",
+        "text": "request.app.state.container.audit(\"rate_limited\", principal.name, {\"client\": client})"
+      },
+      {
+        "file": "src/sprinter/auth.py",
+        "line": 84,
+        "token": "app.state",
+        "text": "request.app.state.container.audit("
+      },
+      {
+        "file": "src/sprinter/config.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/sprinter/config.py",
+        "line": 294,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/sprinter/db.py",
+        "line": 60,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings):"
+      },
+      {
+        "file": "src/sprinter/db.py",
+        "line": 61,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "src/sprinter/db.py",
+        "line": 62,
+        "token": "settings",
+        "text": "self.path = settings.database_path"
+      },
+      {
+        "file": "src/sprinter/db.py",
+        "line": 129,
+        "token": "settings",
+        "text": "expires_at=utcnow() + timedelta(days=self.settings.audit_retention_days),"
+      },
+      {
+        "file": "src/sprinter/db.py",
+        "line": 172,
+        "token": "settings",
+        "text": "max_attempts=self.settings.job_max_attempts,"
+      },
+      {
+        "file": "src/sprinter/db.py",
+        "line": 265,
+        "token": "settings",
+        "text": "expires_at=now + timedelta(days=self.settings.evidence_retention_days),"
+      },
+      {
+        "file": "src/sprinter/db.py",
+        "line": 452,
+        "token": "settings",
+        "text": ">= utcnow() - timedelta(seconds=self.settings.worker_stale_seconds)"
+      },
+      {
+        "file": "src/sprinter/db.py",
+        "line": 492,
+        "token": "settings",
+        "text": "\"job_cutoff\": now - timedelta(days=self.settings.job_retention_days),"
+      },
+      {
+        "file": "src/sprinter/db.py",
+        "line": 493,
+        "token": "settings",
+        "text": "\"teams_cutoff\": now - timedelta(days=self.settings.teams_installation_retention_days),"
+      },
+      {
+        "file": "src/sprinter/db.py",
+        "line": 494,
+        "token": "settings",
+        "text": "\"audit_cutoff\": now - timedelta(days=self.settings.audit_retention_days),"
+      },
+      {
+        "file": "src/sprinter/engine.py",
+        "line": 31,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, *, initialize_teams: bool = True):"
+      },
+      {
+        "file": "src/sprinter/engine.py",
+        "line": 34,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "src/sprinter/engine.py",
+        "line": 35,
+        "token": "settings",
+        "text": "self.db = Database(settings)"
+      },
+      {
+        "file": "src/sprinter/engine.py",
+        "line": 36,
+        "token": "settings",
+        "text": "self.authenticator = TokenAuthenticator(settings)"
+      },
+      {
+        "file": "src/sprinter/engine.py",
+        "line": 37,
+        "token": "settings",
+        "text": "self.rate_limiter = SlidingWindowRateLimiter(settings.rate_limit_per_minute)"
+      },
+      {
+        "file": "src/sprinter/engine.py",
+        "line": 38,
+        "token": "settings",
+        "text": "self.pi = PiGateway(settings)"
+      },
+      {
+        "file": "src/sprinter/engine.py",
+        "line": 39,
+        "token": "settings",
+        "text": "self.splunk = SplunkClient(settings)"
+      },
+      {
+        "file": "src/sprinter/engine.py",
+        "line": 40,
+        "token": "settings",
+        "text": "self.adx = AdxClient(settings)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

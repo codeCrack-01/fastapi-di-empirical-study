@@ -1,0 +1,339 @@
+{
+  "full_name": "TryCaspian/caspian-sdk",
+  "commit_sha": "718a96d6d04cb76c7ccce942d2532fd4adbfd545",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 109,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 109,
+  "coverage": {
+    "files_total": 326,
+    "files_production": 204,
+    "files_test": 122,
+    "pct_production": 0.6258
+  },
+  "stars_gh": 516,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 326,
+    "py_loc": 55964,
+    "import_table": {
+      "caspian": 854,
+      "comm_gateway": 263,
+      "__future__": 178,
+      "json": 130,
+      "typing": 83,
+      "fastapi": 55,
+      "hmac": 52,
+      "hashlib": 50,
+      "httpx": 50,
+      "collections": 45,
+      "sqlalchemy": 43,
+      "urllib": 37,
+      "pytest": 37,
+      "pydantic": 27,
+      "os": 25,
+      "time": 25,
+      "base64": 22,
+      "logging": 20,
+      "asyncio": 19,
+      "secrets": 17,
+      "pathlib": 14,
+      "email": 14,
+      "cryptography": 13,
+      "app": 12,
+      "sys": 12,
+      "examples": 11,
+      "threading": 9,
+      "serve": 8,
+      "datetime": 7,
+      "re": 7,
+      "websockets": 5,
+      "enum": 4,
+      "dataclasses": 4,
+      "nacl": 4,
+      "uuid": 4,
+      "xml": 3,
+      "inspect": 3,
+      "random": 3,
+      "subprocess": 3,
+      "io": 3,
+      "http": 2,
+      "smtplib": 2,
+      "importlib": 2,
+      "mcp": 2,
+      "boto3": 2,
+      "langchain": 2,
+      "llama_index": 2,
+      "html": 2,
+      "telethon": 2,
+      "typing_extensions": 1,
+      "posthog": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "starlette": 1,
+      "and": 1,
+      "ipaddress": 1,
+      "socket": 1,
+      "agent": 1,
+      "agents": 1,
+      "langgraph": 1,
+      "anyio": 1,
+      "claude_agent_sdk": 1,
+      "crewai": 1,
+      "autogen_agentchat": 1,
+      "autogen_ext": 1,
+      "serial": 1,
+      "tempfile": 1,
+      "ast": 1
+    },
+    "hits": [
+      {
+        "file": "server/src/comm_gateway/auth.py",
+        "line": 16,
+        "token": "app.state",
+        "text": "with request.app.state.session_factory() as session:"
+      },
+      {
+        "file": "server/src/comm_gateway/billing.py",
+        "line": 42,
+        "token": "settings",
+        "text": "settings, method: str, path: str, data: dict | None = None,"
+      },
+      {
+        "file": "server/src/comm_gateway/billing.py",
+        "line": 50,
+        "token": "settings",
+        "text": "if not settings.stripe_secret_key:"
+      },
+      {
+        "file": "server/src/comm_gateway/billing.py",
+        "line": 55,
+        "token": "settings",
+        "text": "f\"{settings.stripe_base_url}/v1{path}\","
+      },
+      {
+        "file": "server/src/comm_gateway/billing.py",
+        "line": 58,
+        "token": "settings",
+        "text": "auth=(settings.stripe_secret_key, \"\"),"
+      },
+      {
+        "file": "server/src/comm_gateway/billing.py",
+        "line": 219,
+        "token": "app.state",
+        "text": "settings = request.app.state.settings"
+      },
+      {
+        "file": "server/src/comm_gateway/billing.py",
+        "line": 220,
+        "token": "settings",
+        "text": "base = settings.public_base_url or str(request.base_url).rstrip(\"/\")"
+      },
+      {
+        "file": "server/src/comm_gateway/billing.py",
+        "line": 226,
+        "token": "settings",
+        "text": "if settings.supabase_url and settings.supabase_anon_key and not project_has_account("
+      },
+      {
+        "file": "server/src/comm_gateway/billing.py",
+        "line": 258,
+        "token": "settings",
+        "text": "f\"dashboard to continue: {settings.billing_dashboard_url}\""
+      },
+      {
+        "file": "server/src/comm_gateway/billing.py",
+        "line": 261,
+        "token": "settings",
+        "text": "\"payment_options\": payment_options(settings.billing_dashboard_url),"
+      },
+      {
+        "file": "server/src/comm_gateway/billing.py",
+        "line": 289,
+        "token": "settings",
+        "text": "if balance < settings.billing_low_balance_cents:"
+      },
+      {
+        "file": "server/src/comm_gateway/billing.py",
+        "line": 293,
+        "token": "settings",
+        "text": "\"payment_options\": payment_options(settings.billing_dashboard_url),"
+      },
+      {
+        "file": "server/src/comm_gateway/billing.py",
+        "line": 296,
+        "token": "settings",
+        "text": "maybe_autopay(session, settings, account, balance)"
+      },
+      {
+        "file": "server/src/comm_gateway/billing.py",
+        "line": 315,
+        "token": "settings",
+        "text": "def maybe_autopay(session: Session, settings, account: BillingAccount, balance: int) -> None:"
+      },
+      {
+        "file": "server/src/comm_gateway/billing.py",
+        "line": 359,
+        "token": "settings",
+        "text": "_stripe(settings, \"POST\", \"/payment_intents\", {"
+      },
+      {
+        "file": "server/src/comm_gateway/billing.py",
+        "line": 361,
+        "token": "settings",
+        "text": "\"currency\": settings.billing_currency,"
+      },
+      {
+        "file": "server/src/comm_gateway/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "server/src/comm_gateway/config.py",
+        "line": 141,
+        "token": "settings",
+        "text": "# Bluesky deployment settings. Connected accounts provide their own"
+      },
+      {
+        "file": "server/src/comm_gateway/config.py",
+        "line": 142,
+        "token": "settings",
+        "text": "# identifier and app password; these settings configure the shared API"
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "def ensure_bootstrap(session_factory, settings: Settings) -> None:"
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "if not settings.bootstrap_api_key:"
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "key_hash = hash_key(settings.bootstrap_api_key)"
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 72,
+        "token": "settings",
+        "text": "settings: Settings | None = None,"
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 75,
+        "token": "settings",
+        "text": "settings = settings or Settings()"
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 76,
+        "token": "settings",
+        "text": "configure_cipher(resolve_credentials_key(settings))"
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 77,
+        "token": "settings",
+        "text": "resolve_stripe_keys(settings)"
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 79,
+        "token": "settings",
+        "text": "settings.posthog_key if settings.telemetry else \"\", settings.posthog_host"
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 81,
+        "token": "settings",
+        "text": "engine = make_engine(settings.database_url)"
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 86,
+        "token": "settings",
+        "text": "providers = providers or build_providers(settings)"
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 87,
+        "token": "settings",
+        "text": "ensure_bootstrap(session_factory, settings)"
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 97,
+        "token": "settings",
+        "text": "base_url=f\"http://{settings.host}:{settings.port}\","
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 98,
+        "token": "settings",
+        "text": "public_url=settings.public_base_url,"
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 107,
+        "token": "settings",
+        "text": "if settings.inline_worker:"
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 112,
+        "token": "settings",
+        "text": "listener_stop = run_listeners(session_factory, settings)"
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 124,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 125,
+        "token": "app.state",
+        "text": "app.state.session_factory = session_factory"
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 126,
+        "token": "app.state",
+        "text": "app.state.providers = providers"
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 127,
+        "token": "include_router",
+        "text": "app.include_router(api.router)"
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 128,
+        "token": "include_router",
+        "text": "app.include_router(billing.router)"
+      },
+      {
+        "file": "server/src/comm_gateway/main.py",
+        "line": 129,
+        "token": "include_router",
+        "text": "app.include_router(domains.router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

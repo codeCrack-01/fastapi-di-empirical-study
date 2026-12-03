@@ -1,0 +1,286 @@
+{
+  "full_name": "robdollard/flowforge_scaffold",
+  "commit_sha": "e881361677ba3a2cddc809f3749f9f06df9ff56b",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 31,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 2
+  },
+  "depends_total": 31,
+  "coverage": {
+    "files_total": 67,
+    "files_production": 67,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 67,
+    "py_loc": 2007,
+    "import_table": {
+      "fastapi": 25,
+      "sqlalchemy": 22,
+      "typing": 12,
+      "pydantic": 7,
+      "json": 7,
+      "datetime": 6,
+      "httpx": 4,
+      "deepdiff": 3,
+      "copy": 3,
+      "os": 3,
+      "asyncio": 3,
+      "re": 2,
+      "redis": 2,
+      "uuid": 2,
+      "random": 2,
+      "urllib": 2,
+      "jsonpath_ng": 1,
+      "pydantic_settings": 1,
+      "websockets": 1,
+      "mitmproxy": 1,
+      "bcrypt": 1,
+      "jose": 1
+    },
+    "hits": [
+      {
+        "file": "analyzer/app/main.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "app.include_router(analyze.router, prefix=\"/analyze\", tags=[\"analyzer\"])"
+      },
+      {
+        "file": "gateway/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "gateway/app/config.py",
+        "line": 16,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "gateway/app/db.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "gateway/app/db.py",
+        "line": 8,
+        "token": "settings",
+        "text": "engine = create_engine(settings.DATABASE_URL)"
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 16,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "allow_origins=settings.ALLOWED_ORIGINS,"
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "app.include_router(scenarios.router, prefix=\"/api/scenarios\", tags=[\"scenarios\"])"
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "app.include_router(runs.router, prefix=\"/api/runs\", tags=[\"runs\"])"
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "app.include_router(websocket.router, prefix=\"/ws\", tags=[\"websocket\"])"
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "app.include_router(recording.router, prefix=\"/api/recording\", tags=[\"recording\"])"
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(comparison.router, prefix=\"/api/comparison\", tags=[\"comparison\"])"
+      },
+      {
+        "file": "gateway/app/routes/recording.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "gateway/app/routes/recording.py",
+        "line": 12,
+        "token": "settings",
+        "text": "redis_client = redis.Redis.from_url(settings.REDIS_URL, decode_responses=True)"
+      },
+      {
+        "file": "gateway/app/routes/runs.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "gateway/app/routes/runs.py",
+        "line": 60,
+        "token": "settings",
+        "text": "f\"{settings.ORCHESTRATOR_URL}/execute/\","
+      },
+      {
+        "file": "gateway/app/services/orchestrator_client.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "mutation/app/main.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "app.include_router(mutate.router, prefix=\"/mutate\", tags=[\"mutations\"])"
+      },
+      {
+        "file": "orchestrator/app/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "orchestrator/app/main.py",
+        "line": 6,
+        "token": "include_router",
+        "text": "app.include_router(execute.router, prefix=\"/execute\", tags=[\"execute\"])"
+      },
+      {
+        "file": "orchestrator/app/main.py",
+        "line": 13,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "orchestrator/app/routes/execute.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "orchestrator/app/routes/execute.py",
+        "line": 93,
+        "token": "settings",
+        "text": "f\"{settings.MUTATION_URL}/mutate/\","
+      },
+      {
+        "file": "orchestrator/app/routes/execute.py",
+        "line": 178,
+        "token": "settings",
+        "text": "f\"{settings.ANALYZER_URL}/analyze/\","
+      },
+      {
+        "file": "shop/app/auth.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "shop/app/auth.py",
+        "line": 28,
+        "token": "settings",
+        "text": "expire = datetime.utcnow() + (expires_delta or timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES))"
+      },
+      {
+        "file": "shop/app/auth.py",
+        "line": 30,
+        "token": "settings",
+        "text": "return jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)"
+      },
+      {
+        "file": "shop/app/auth.py",
+        "line": 39,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])"
+      },
+      {
+        "file": "shop/app/config.py",
+        "line": 9,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "shop/app/db.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "shop/app/db.py",
+        "line": 6,
+        "token": "settings",
+        "text": "engine = create_engine(settings.DATABASE_URL, connect_args={\"check_same_thread\": False})"
+      },
+      {
+        "file": "shop/app/main.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "app.include_router(products.router)"
+      },
+      {
+        "file": "shop/app/main.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "app.include_router(cart.router)"
+      },
+      {
+        "file": "shop/app/main.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "app.include_router(orders.router)"
+      },
+      {
+        "file": "shop/app/main.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "app.include_router(discounts.router)"
+      },
+      {
+        "file": "shop/app/main.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "shop/app/main.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "shop/app/main.py",
+        "line": 24,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 39
+}

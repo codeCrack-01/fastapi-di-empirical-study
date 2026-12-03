@@ -1,0 +1,162 @@
+{
+  "full_name": "ShreyaGovil1/voyage",
+  "commit_sha": "c3126900563eb93e527b48c6676f2fbc555f0f8e",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 31,
+    "files_production": 26,
+    "files_test": 5,
+    "pct_production": 0.8387
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 31,
+    "py_loc": 1511,
+    "import_table": {
+      "app": 45,
+      "sqlalchemy": 14,
+      "uuid": 11,
+      "typing": 9,
+      "datetime": 8,
+      "json": 6,
+      "slowapi": 4,
+      "random": 4,
+      "fastapi": 3,
+      "time": 3,
+      "pytest": 3,
+      "pathlib": 2,
+      "pydantic": 2,
+      "asyncio": 2,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "dotenv": 1,
+      "starlette": 1,
+      "emergentintegrations": 1,
+      "logging": 1,
+      "abc": 1,
+      "os": 1,
+      "requests": 1,
+      "websockets": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 25,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(trips_router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(ws_router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "allow_origins=[o.strip() for o in settings.cors_origins.split(\",\") if o.strip()],"
+      },
+      {
+        "file": "backend/app/api/conversation_ws.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/api/conversation_ws.py",
+        "line": 70,
+        "token": "settings",
+        "text": "bucket = TokenBucket(settings.ws_bucket_capacity, settings.ws_refill_per_second)"
+      },
+      {
+        "file": "backend/app/api/conversation_ws.py",
+        "line": 86,
+        "token": "settings",
+        "text": "if time.monotonic() - session_start > settings.ws_max_session_seconds:"
+      },
+      {
+        "file": "backend/app/api/conversation_ws.py",
+        "line": 108,
+        "token": "settings",
+        "text": "text, err = validate_message_text(data.get(\"text\"), settings.max_message_chars)"
+      },
+      {
+        "file": "backend/app/core/agent.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/core/agent.py",
+        "line": 219,
+        "token": "settings",
+        "text": "chat = LlmChat(api_key=settings.emergent_llm_key, session_id=f\"trip-{trip.id}\","
+      },
+      {
+        "file": "backend/app/core/agent.py",
+        "line": 221,
+        "token": "settings",
+        "text": "chat.with_model(settings.llm_provider, settings.llm_model)"
+      },
+      {
+        "file": "backend/app/core/agent.py",
+        "line": 229,
+        "token": "settings",
+        "text": "tool_budget = settings.max_tool_calls_per_turn"
+      },
+      {
+        "file": "backend/app/models/db.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/models/db.py",
+        "line": 6,
+        "token": "settings",
+        "text": "engine = create_async_engine(f\"sqlite+aiosqlite:///{settings.sqlite_path}\", echo=False)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 18
+}

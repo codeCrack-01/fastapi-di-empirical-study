@@ -1,0 +1,294 @@
+{
+  "full_name": "SathishKumarHS/docpilot-ai",
+  "commit_sha": "a8149811a0dc0e0081719808dbce0b1865033cbb",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 48,
+    "files_production": 35,
+    "files_test": 13,
+    "pct_production": 0.7292
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 48,
+    "py_loc": 2339,
+    "import_table": {
+      "app": 80,
+      "uuid": 12,
+      "fastapi": 10,
+      "pytest": 10,
+      "unittest": 7,
+      "pydantic": 6,
+      "qdrant_client": 5,
+      "google.protobuf": 5,
+      "google.genai": 5,
+      "os": 3,
+      "grpc": 3,
+      "asyncio": 2,
+      "time": 2,
+      "collections": 2,
+      "contextlib": 1,
+      "google.": 1,
+      "pydantic_settings": 1,
+      "json": 1,
+      "logging": 1,
+      "sys": 1,
+      "typing": 1,
+      "warnings": 1,
+      "starlette": 1,
+      "re": 1
+    },
+    "hits": [
+      {
+        "file": "ai-worker/app/main.py",
+        "line": 47,
+        "token": "add_middleware",
+        "text": "app.add_middleware(ServiceKeyMiddleware)"
+      },
+      {
+        "file": "ai-worker/app/main.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "ai-worker/app/main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(embedding_router)"
+      },
+      {
+        "file": "ai-worker/app/main.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "app.include_router(search_router)"
+      },
+      {
+        "file": "ai-worker/app/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(ask_router)"
+      },
+      {
+        "file": "ai-worker/app/main.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(index_router)"
+      },
+      {
+        "file": "ai-worker/app/main.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "app.include_router(document_router)"
+      },
+      {
+        "file": "ai-worker/app/clients/gemini_client.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config.settings import settings"
+      },
+      {
+        "file": "ai-worker/app/clients/gemini_client.py",
+        "line": 5,
+        "token": "settings",
+        "text": "client = genai.Client(api_key=settings.gemini_api_key)"
+      },
+      {
+        "file": "ai-worker/app/clients/qdrant_client.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from app.config.settings import settings"
+      },
+      {
+        "file": "ai-worker/app/clients/qdrant_client.py",
+        "line": 5,
+        "token": "settings",
+        "text": "url=settings.qdrant_url,"
+      },
+      {
+        "file": "ai-worker/app/clients/qdrant_client.py",
+        "line": 6,
+        "token": "settings",
+        "text": "api_key=settings.qdrant_api_key,"
+      },
+      {
+        "file": "ai-worker/app/config/settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "ai-worker/app/config/settings.py",
+        "line": 17,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "ai-worker/app/grpc/service.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from app.config.settings import settings"
+      },
+      {
+        "file": "ai-worker/app/grpc/service.py",
+        "line": 27,
+        "token": "settings",
+        "text": "if not key or key != settings.service_api_key:"
+      },
+      {
+        "file": "ai-worker/app/middleware/auth.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config.settings import settings"
+      },
+      {
+        "file": "ai-worker/app/middleware/auth.py",
+        "line": 16,
+        "token": "settings",
+        "text": "if not key or key != settings.service_api_key:"
+      },
+      {
+        "file": "ai-worker/app/services/qdrant_service.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config.settings import settings"
+      },
+      {
+        "file": "ai-worker/app/services/qdrant_service.py",
+        "line": 25,
+        "token": "settings",
+        "text": "COLLECTION_NAME = settings.qdrant_collection_name"
+      },
+      {
+        "file": "ai-worker/app/services/qdrant_service.py",
+        "line": 54,
+        "token": "settings",
+        "text": "collection_name=settings.qdrant_collection_name,"
+      },
+      {
+        "file": "ai-worker/app/services/qdrant_service.py",
+        "line": 60,
+        "token": "settings",
+        "text": "collection_name=settings.qdrant_collection_name,"
+      },
+      {
+        "file": "ai-worker/tests/test_grpc_service.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config.settings import settings as app_settings"
+      },
+      {
+        "file": "ai-worker/tests/test_grpc_service.py",
+        "line": 46,
+        "token": "settings",
+        "text": "original = app_settings.service_api_key"
+      },
+      {
+        "file": "ai-worker/tests/test_grpc_service.py",
+        "line": 47,
+        "token": "settings",
+        "text": "app_settings.service_api_key = \"test-key\""
+      },
+      {
+        "file": "ai-worker/tests/test_grpc_service.py",
+        "line": 52,
+        "token": "settings",
+        "text": "app_settings.service_api_key = original"
+      },
+      {
+        "file": "ai-worker/tests/test_grpc_service.py",
+        "line": 65,
+        "token": "settings",
+        "text": "original = app_settings.service_api_key"
+      },
+      {
+        "file": "ai-worker/tests/test_grpc_service.py",
+        "line": 66,
+        "token": "settings",
+        "text": "app_settings.service_api_key = \"test-key\""
+      },
+      {
+        "file": "ai-worker/tests/test_grpc_service.py",
+        "line": 70,
+        "token": "settings",
+        "text": "app_settings.service_api_key = original"
+      },
+      {
+        "file": "ai-worker/tests/test_grpc_service.py",
+        "line": 88,
+        "token": "settings",
+        "text": "original = app_settings.service_api_key"
+      },
+      {
+        "file": "ai-worker/tests/test_grpc_service.py",
+        "line": 89,
+        "token": "settings",
+        "text": "app_settings.service_api_key = \"test-key\""
+      },
+      {
+        "file": "ai-worker/tests/test_grpc_service.py",
+        "line": 94,
+        "token": "settings",
+        "text": "app_settings.service_api_key = original"
+      },
+      {
+        "file": "ai-worker/tests/test_grpc_service.py",
+        "line": 120,
+        "token": "settings",
+        "text": "original = app_settings.service_api_key"
+      },
+      {
+        "file": "ai-worker/tests/test_grpc_service.py",
+        "line": 121,
+        "token": "settings",
+        "text": "app_settings.service_api_key = \"test-key\""
+      },
+      {
+        "file": "ai-worker/tests/test_grpc_service.py",
+        "line": 126,
+        "token": "settings",
+        "text": "app_settings.service_api_key = original"
+      },
+      {
+        "file": "ai-worker/tests/test_grpc_service.py",
+        "line": 142,
+        "token": "settings",
+        "text": "original = app_settings.service_api_key"
+      },
+      {
+        "file": "ai-worker/tests/test_grpc_service.py",
+        "line": 143,
+        "token": "settings",
+        "text": "app_settings.service_api_key = \"test-key\""
+      },
+      {
+        "file": "ai-worker/tests/test_grpc_service.py",
+        "line": 147,
+        "token": "settings",
+        "text": "app_settings.service_api_key = original"
+      },
+      {
+        "file": "ai-worker/tests/test_grpc_service.py",
+        "line": 167,
+        "token": "settings",
+        "text": "original = app_settings.service_api_key"
+      },
+      {
+        "file": "ai-worker/tests/test_grpc_service.py",
+        "line": 168,
+        "token": "settings",
+        "text": "app_settings.service_api_key = \"test-key\""
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

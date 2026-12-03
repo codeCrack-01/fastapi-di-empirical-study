@@ -1,0 +1,344 @@
+{
+  "full_name": "pcedison/taiwan-flood-risk-open-map",
+  "commit_sha": "0a2aa5916ec45cdbe6c873e1c2f531203129d8c8",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 9,
+    "security_total": 0,
+    "annotated_depends_total": 18,
+    "yield_dep_total": 0
+  },
+  "depends_total": 9,
+  "coverage": {
+    "files_total": 432,
+    "files_production": 248,
+    "files_test": 184,
+    "pct_production": 0.5741
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 434,
+    "py_loc": 167972,
+    "import_table": {
+      "app": 961,
+      "__future__": 345,
+      "typing": 204,
+      "datetime": 197,
+      "json": 173,
+      "pathlib": 169,
+      "urllib": 126,
+      "psycopg": 118,
+      "collections": 96,
+      "sys": 96,
+      "pytest": 79,
+      "dataclasses": 74,
+      "argparse": 55,
+      "yaml": 38,
+      "os": 37,
+      "re": 34,
+      "subprocess": 29,
+      "hashlib": 28,
+      "fastapi": 24,
+      "time": 21,
+      "uuid": 20,
+      "math": 20,
+      "infra": 20,
+      "importlib": 18,
+      "types": 17,
+      "contextlib": 11,
+      "redis": 11,
+      "threading": 11,
+      "defusedxml": 11,
+      "ssl": 11,
+      "gzip": 10,
+      "http": 8,
+      "email": 8,
+      "copy": 8,
+      "csv": 7,
+      "xml": 7,
+      "jsonschema": 7,
+      "io": 7,
+      "functools": 6,
+      "decimal": 6,
+      "pydantic": 5,
+      "html": 5,
+      "inspect": 5,
+      "shutil": 5,
+      "scripts": 5,
+      "warnings": 4,
+      "secrets": 3,
+      "logging": 3,
+      "tempfile": 3,
+      "zipfile": 3,
+      "shapefile": 3,
+      "ipaddress": 2,
+      "unicodedata": 2,
+      "psycopg_pool": 2,
+      "ast": 2,
+      "socket": 2,
+      "itertools": 2,
+      "signal": 2,
+      "shlex": 2,
+      "random": 2,
+      "concurrent": 1,
+      "mutating": 1,
+      "enum": 1,
+      "zoneinfo": 1,
+      "tests": 1,
+      "import_ncdr_alert_area_boundaries": 1,
+      "validate_flood_potential_import": 1,
+      "openapi_spec_validator": 1,
+      "render_source_catalog_runtime_state": 1,
+      "hosted_monitoring_evidence": 1,
+      "hosted_worker_evidence": 1,
+      "hosted_worker_policy_evidence": 1,
+      "unittest": 1,
+      "matches": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/app/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.core.config import _hosted_runtime, get_settings"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "database_url=settings.database_url,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "paths=settings.geocoder_open_data_paths,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "enabled=settings.geocoder_postgis_bootstrap_enabled,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "hosted = _hosted_runtime(settings.app_env)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 30,
+        "token": "settings",
+        "text": "title=settings.app_title,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 37,
+        "token": "add_middleware",
+        "text": "application.add_middleware("
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "allow_origins=list(settings.cors_origins),"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "application.include_router(api_router)"
+      },
+      {
+        "file": "apps/api/app/api/router.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "api_router.include_router(health_router)"
+      },
+      {
+        "file": "apps/api/app/api/router.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "api_router.include_router(public_router)"
+      },
+      {
+        "file": "apps/api/app/api/router.py",
+        "line": 12,
+        "token": "include_router",
+        "text": "api_router.include_router(reports_router)"
+      },
+      {
+        "file": "apps/api/app/api/router.py",
+        "line": 13,
+        "token": "include_router",
+        "text": "api_router.include_router(tiles_router)"
+      },
+      {
+        "file": "apps/api/app/api/router.py",
+        "line": 14,
+        "token": "include_router",
+        "text": "api_router.include_router(admin_router)"
+      },
+      {
+        "file": "apps/api/app/api/routes/admin.py",
+        "line": 38,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/app/api/routes/admin.py",
+        "line": 310,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/api/routes/admin.py",
+        "line": 314,
+        "token": "settings",
+        "text": "if settings.admin_sample_data_enabled:"
+      },
+      {
+        "file": "apps/api/app/api/routes/admin.py",
+        "line": 328,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/api/routes/admin.py",
+        "line": 332,
+        "token": "settings",
+        "text": "if settings.admin_sample_data_enabled:"
+      },
+      {
+        "file": "apps/api/app/api/routes/admin.py",
+        "line": 353,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/api/routes/admin.py",
+        "line": 355,
+        "token": "settings",
+        "text": "diagnostics = collect_db_diagnostics(database_url=settings.database_url)"
+      },
+      {
+        "file": "apps/api/app/api/routes/admin.py",
+        "line": 546,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/api/routes/admin.py",
+        "line": 548,
+        "token": "settings",
+        "text": "reports = list_pending_user_reports(database_url=settings.database_url, limit=limit)"
+      },
+      {
+        "file": "apps/api/app/api/routes/admin.py",
+        "line": 566,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/api/routes/admin.py",
+        "line": 569,
+        "token": "settings",
+        "text": "database_url=settings.database_url,"
+      },
+      {
+        "file": "apps/api/app/api/routes/admin.py",
+        "line": 601,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/api/routes/admin.py",
+        "line": 604,
+        "token": "settings",
+        "text": "database_url=settings.database_url,"
+      },
+      {
+        "file": "apps/api/app/api/routes/admin.py",
+        "line": 637,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/api/routes/admin.py",
+        "line": 638,
+        "token": "settings",
+        "text": "if not settings.admin_bearer_token:"
+      },
+      {
+        "file": "apps/api/app/api/routes/admin.py",
+        "line": 644,
+        "token": "settings",
+        "text": "if not secrets.compare_digest(credentials.credentials, settings.admin_bearer_token):"
+      },
+      {
+        "file": "apps/api/app/api/routes/admin.py",
+        "line": 693,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/api/routes/admin.py",
+        "line": 694,
+        "token": "settings",
+        "text": "with psycopg.connect(settings.database_url, connect_timeout=2, row_factory=dict_row) as connection:"
+      },
+      {
+        "file": "apps/api/app/api/routes/admin.py",
+        "line": 828,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/api/routes/admin.py",
+        "line": 829,
+        "token": "settings",
+        "text": "with psycopg.connect(settings.database_url, connect_timeout=2, row_factory=dict_row) as connection:"
+      },
+      {
+        "file": "apps/api/app/api/routes/health.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/app/api/routes/health.py",
+        "line": 34,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/api/routes/health.py",
+        "line": 37,
+        "token": "settings",
+        "text": "service=settings.service_id,"
+      },
+      {
+        "file": "apps/api/app/api/routes/health.py",
+        "line": 38,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

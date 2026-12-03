@@ -1,0 +1,295 @@
+{
+  "full_name": "tanaypusalkar-jpg/Smart_email_automation_sysytem_to_handle_customer",
+  "commit_sha": "0f8657b5d0176dff3edd5ae779a564b7a77114a0",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 18,
+    "files_production": 16,
+    "files_test": 2,
+    "pct_production": 0.8889
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 18,
+    "py_loc": 997,
+    "import_table": {
+      "app": 28,
+      "sqlalchemy": 9,
+      "logging": 8,
+      "fastapi": 6,
+      "slowapi": 5,
+      "typing": 2,
+      "google.auth": 1,
+      "google.oauth2": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "contextlib": 1,
+      "pydantic": 1,
+      "datetime": 1,
+      "json": 1,
+      "anthropic": 1,
+      "tenacity": 1,
+      "email": 1,
+      "aiosmtplib": 1,
+      "uuid": 1,
+      "chromadb": 1,
+      "os": 1,
+      "tempfile": 1,
+      "unittest": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "app/auth.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 23,
+        "token": "settings",
+        "text": "if not settings.oauth_enabled:"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 32,
+        "token": "settings",
+        "text": "token, google_requests.Request(), settings.google_client_id"
+      },
+      {
+        "file": "app/config.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 58,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/db.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/db.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/db.py",
+        "line": 20,
+        "token": "settings",
+        "text": "connect_args = {\"check_same_thread\": False} if settings.database_url.startswith(\"sqlite\") else {}"
+      },
+      {
+        "file": "app/db.py",
+        "line": 22,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, connect_args=connect_args)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "level=settings.log_level,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "settings.dry_run,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "settings.oauth_enabled,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 62,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "app/main.py",
+        "line": 67,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SlowAPIMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 72,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 80,
+        "token": "include_router",
+        "text": "app.include_router(emails.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 81,
+        "token": "include_router",
+        "text": "app.include_router(compose.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 88,
+        "token": "settings",
+        "text": "claude_configured=bool(settings.anthropic_api_key),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 89,
+        "token": "settings",
+        "text": "smtp_configured=bool(settings.smtp_username and settings.smtp_password),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 90,
+        "token": "settings",
+        "text": "oauth_enabled=settings.oauth_enabled,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 91,
+        "token": "settings",
+        "text": "dry_run=settings.dry_run,"
+      },
+      {
+        "file": "app/rate_limit.py",
+        "line": 3,
+        "token": "app.state",
+        "text": "registered on app.state.limiter (see main.py) - creating separate Limiter()"
+      },
+      {
+        "file": "app/routers/compose.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/routers/compose.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/routers/compose.py",
+        "line": 17,
+        "token": "settings",
+        "text": "@limiter.limit(settings.rate_limit_compose)"
+      },
+      {
+        "file": "app/routers/emails.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/routers/emails.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/routers/emails.py",
+        "line": 78,
+        "token": "settings",
+        "text": "@limiter.limit(settings.rate_limit_send)"
+      },
+      {
+        "file": "app/services/claude_service.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/services/claude_service.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/services/claude_service.py",
+        "line": 32,
+        "token": "settings",
+        "text": "if not settings.anthropic_api_key:"
+      },
+      {
+        "file": "app/services/claude_service.py",
+        "line": 36,
+        "token": "settings",
+        "text": "_client = Anthropic(api_key=settings.anthropic_api_key)"
+      },
+      {
+        "file": "app/services/claude_service.py",
+        "line": 51,
+        "token": "settings",
+        "text": "model=settings.claude_model,"
+      },
+      {
+        "file": "app/services/email_service.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/services/email_service.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/services/email_service.py",
+        "line": 22,
+        "token": "settings",
+        "text": "if settings.dry_run:"
+      },
+      {
+        "file": "app/services/email_service.py",
+        "line": 26,
+        "token": "settings",
+        "text": "if not settings.smtp_username or not settings.smtp_password:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

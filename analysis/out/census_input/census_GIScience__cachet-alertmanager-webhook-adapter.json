@@ -1,0 +1,295 @@
+{
+  "full_name": "GIScience/cachet-alertmanager-webhook-adapter",
+  "commit_sha": "89d04b08ed86ff073df94aa14767cafdad4ea483",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 37,
+    "files_production": 25,
+    "files_test": 12,
+    "pct_production": 0.6757
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 37,
+    "py_loc": 4493,
+    "import_table": {
+      "cachet_adapter": 54,
+      "typing": 12,
+      "logging": 9,
+      "fastapi": 9,
+      "sqlmodel": 9,
+      "json": 8,
+      "requests": 8,
+      "pydantic": 7,
+      "datetime": 7,
+      "starlette": 7,
+      "responses": 7,
+      "enum": 4,
+      "sqlalchemy": 4,
+      "argparse": 4,
+      "test": 3,
+      "pathlib": 2,
+      "csv": 2,
+      "icalendar": 2,
+      "pytest": 2,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "pydantic_settings": 1,
+      "recurring_ical_events": 1,
+      "urllib3": 1,
+      "freezegun": 1
+    },
+    "hits": [
+      {
+        "file": "src/cachet_adapter/api.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from cachet_adapter.settings import AdapterSettings"
+      },
+      {
+        "file": "src/cachet_adapter/api.py",
+        "line": 21,
+        "token": "settings",
+        "text": "# Reading settings from .env file"
+      },
+      {
+        "file": "src/cachet_adapter/api.py",
+        "line": 23,
+        "token": "settings",
+        "text": "settings = AdapterSettings()"
+      },
+      {
+        "file": "src/cachet_adapter/api.py",
+        "line": 25,
+        "token": "app.state",
+        "text": "the_app.state.cachet_api = CachetApi(base_url=str(settings.cachet_api_url), token=settings.cachet_token)"
+      },
+      {
+        "file": "src/cachet_adapter/api.py",
+        "line": 27,
+        "token": "settings",
+        "text": "sqlite_url = f'sqlite:///{settings.sqlite_file}'"
+      },
+      {
+        "file": "src/cachet_adapter/api.py",
+        "line": 33,
+        "token": "app.state",
+        "text": "the_app.state.db_engine = engine"
+      },
+      {
+        "file": "src/cachet_adapter/api.py",
+        "line": 34,
+        "token": "app.state",
+        "text": "the_app.state.override_mode = settings.message_override"
+      },
+      {
+        "file": "src/cachet_adapter/api.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "src/cachet_adapter/api.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(adapt.router)"
+      },
+      {
+        "file": "src/cachet_adapter/api.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(schedule.router)"
+      },
+      {
+        "file": "src/cachet_adapter/api.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "app.include_router(component_mapping.router)"
+      },
+      {
+        "file": "src/cachet_adapter/api.py",
+        "line": 58,
+        "token": "settings",
+        "text": "# Reading settings from .env file"
+      },
+      {
+        "file": "src/cachet_adapter/api.py",
+        "line": 60,
+        "token": "settings",
+        "text": "settings = AdapterSettings()"
+      },
+      {
+        "file": "src/cachet_adapter/api.py",
+        "line": 61,
+        "token": "settings",
+        "text": "logging.basicConfig(level=settings.log_level.upper())"
+      },
+      {
+        "file": "src/cachet_adapter/api.py",
+        "line": 65,
+        "token": "settings",
+        "text": "port=settings.port,"
+      },
+      {
+        "file": "src/cachet_adapter/api.py",
+        "line": 66,
+        "token": "settings",
+        "text": "root_path=settings.root_path,"
+      },
+      {
+        "file": "src/cachet_adapter/api.py",
+        "line": 67,
+        "token": "settings",
+        "text": "log_level=settings.log_level.lower(),"
+      },
+      {
+        "file": "src/cachet_adapter/settings.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/cachet_adapter/route/adapt.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from cachet_adapter.settings import OverrideMode"
+      },
+      {
+        "file": "src/cachet_adapter/route/adapt.py",
+        "line": 49,
+        "token": "app.state",
+        "text": "cachet_api = request.app.state.cachet_api"
+      },
+      {
+        "file": "src/cachet_adapter/route/adapt.py",
+        "line": 57,
+        "token": "app.state",
+        "text": "with Session(request.app.state.db_engine) as db_session:"
+      },
+      {
+        "file": "src/cachet_adapter/route/adapt.py",
+        "line": 63,
+        "token": "app.state",
+        "text": "message_override=request.app.state.override_mode,"
+      },
+      {
+        "file": "src/cachet_adapter/route/component_mapping.py",
+        "line": 30,
+        "token": "app.state",
+        "text": "with Session(request.app.state.db_engine) as db_session:"
+      },
+      {
+        "file": "src/cachet_adapter/route/component_mapping.py",
+        "line": 49,
+        "token": "app.state",
+        "text": "with Session(request.app.state.db_engine) as db_session:"
+      },
+      {
+        "file": "src/cachet_adapter/route/component_mapping.py",
+        "line": 60,
+        "token": "app.state",
+        "text": "with Session(request.app.state.db_engine) as db_session:"
+      },
+      {
+        "file": "src/cachet_adapter/route/component_mapping.py",
+        "line": 79,
+        "token": "app.state",
+        "text": "with Session(request.app.state.db_engine) as db_session:"
+      },
+      {
+        "file": "src/cachet_adapter/route/schedule.py",
+        "line": 32,
+        "token": "app.state",
+        "text": "cachet_api = request.app.state.cachet_api"
+      },
+      {
+        "file": "src/cachet_adapter/route/schedule.py",
+        "line": 35,
+        "token": "app.state",
+        "text": "with Session(request.app.state.db_engine) as db_session:"
+      },
+      {
+        "file": "src/cachet_adapter/scripts/load_components.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from cachet_adapter.settings import AdapterSettings"
+      },
+      {
+        "file": "src/cachet_adapter/scripts/load_components.py",
+        "line": 90,
+        "token": "settings",
+        "text": "# Reading settings from .env file"
+      },
+      {
+        "file": "src/cachet_adapter/scripts/load_components.py",
+        "line": 92,
+        "token": "settings",
+        "text": "settings = AdapterSettings()"
+      },
+      {
+        "file": "src/cachet_adapter/scripts/load_components.py",
+        "line": 93,
+        "token": "settings",
+        "text": "api = CachetApi(base_url=str(settings.cachet_api_url), token=settings.cachet_token)"
+      },
+      {
+        "file": "test/conftest.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from cachet_adapter.settings import OverrideMode"
+      },
+      {
+        "file": "test/conftest.py",
+        "line": 44,
+        "token": "app.state",
+        "text": "app.state.cachet_api = mocked_api"
+      },
+      {
+        "file": "test/conftest.py",
+        "line": 46,
+        "token": "app.state",
+        "text": "app.state.db_engine = database"
+      },
+      {
+        "file": "test/conftest.py",
+        "line": 48,
+        "token": "app.state",
+        "text": "app.state.override_mode = OverrideMode.SUPPLIER"
+      },
+      {
+        "file": "test/route/test_adapt.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from cachet_adapter.settings import OverrideMode"
+      },
+      {
+        "file": "test/route/test_adapt.py",
+        "line": 355,
+        "token": "app.state",
+        "text": "app.state.cachet_api = mocked_api"
+      },
+      {
+        "file": "test/route/test_adapt.py",
+        "line": 356,
+        "token": "app.state",
+        "text": "app.state.db_engine = database"
+      },
+      {
+        "file": "test/route/test_adapt.py",
+        "line": 357,
+        "token": "app.state",
+        "text": "app.state.override_mode = mode"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

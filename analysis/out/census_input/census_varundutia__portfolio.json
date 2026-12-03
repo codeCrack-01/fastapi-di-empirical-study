@@ -1,0 +1,306 @@
+{
+  "full_name": "varundutia/portfolio",
+  "commit_sha": "134378d7e7da055a1f8c55c872b4edce7a83abd2",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 17,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 17,
+  "coverage": {
+    "files_total": 62,
+    "files_production": 53,
+    "files_test": 9,
+    "pct_production": 0.8548
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 62,
+    "py_loc": 3134,
+    "import_table": {
+      "app": 122,
+      "sqlalchemy": 45,
+      "fastapi": 12,
+      "uuid": 12,
+      "datetime": 10,
+      "pydantic": 6,
+      "dataclasses": 6,
+      "typing": 3,
+      "pathlib": 3,
+      "functools": 3,
+      "re": 3,
+      "hashlib": 3,
+      "pytest": 3,
+      "logging": 2,
+      "alembic": 2,
+      "pgvector": 2,
+      "abc": 2,
+      "openai": 2,
+      "tests": 2,
+      "pydantic_settings": 1,
+      "starlette": 1,
+      "collections": 1,
+      "enum": 1,
+      "time": 1,
+      "base64": 1,
+      "httpx": 1,
+      "pypdf": 1,
+      "pytesseract": 1,
+      "pdf2image": 1,
+      "docx": 1,
+      "fastembed": 1,
+      "voyageai": 1,
+      "anthropic": 1,
+      "google.": 1,
+      "google.genai": 1,
+      "os": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 24,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "allow_origin_regex=settings.frontend_origin_regex,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(routes_health.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(routes_documents.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(routes_github.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "app.include_router(routes_search.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(routes_ask.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(routes_projects.router)"
+      },
+      {
+        "file": "backend/app/api/routes_github.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/api/routes_github.py",
+        "line": 56,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/routes_github.py",
+        "line": 57,
+        "token": "settings",
+        "text": "result = sync_github(db, settings.github_username, settings.github_token)"
+      },
+      {
+        "file": "backend/app/api/routes_health.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/api/routes_health.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/routes_health.py",
+        "line": 22,
+        "token": "settings",
+        "text": "\"embedding_provider\": settings.embedding_provider,"
+      },
+      {
+        "file": "backend/app/api/routes_health.py",
+        "line": 23,
+        "token": "settings",
+        "text": "\"llm_provider\": settings.llm_provider,"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 68,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 10,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, pool_pre_ping=True, future=True)"
+      },
+      {
+        "file": "backend/app/models/chunk.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/models/chunk.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "_settings = get_settings()"
+      },
+      {
+        "file": "backend/app/models/chunk.py",
+        "line": 36,
+        "token": "settings",
+        "text": "embedding: Mapped[list[float]] = mapped_column(Vector(_settings.embedding_dimensions))"
+      },
+      {
+        "file": "backend/app/services/retrieval.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/services/retrieval.py",
+        "line": 54,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/services/retrieval.py",
+        "line": 55,
+        "token": "settings",
+        "text": "top_k = top_k or settings.retrieval_top_k"
+      },
+      {
+        "file": "backend/app/services/retrieval.py",
+        "line": 56,
+        "token": "settings",
+        "text": "min_score = min_score if min_score is not None else settings.retrieval_min_score"
+      },
+      {
+        "file": "backend/app/services/ingestion/pipeline.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/services/ingestion/pipeline.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/services/ingestion/pipeline.py",
+        "line": 60,
+        "token": "settings",
+        "text": "storage_path = settings.storage_path / storage_name"
+      },
+      {
+        "file": "backend/app/services/providers/factory.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/services/providers/factory.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/services/providers/factory.py",
+        "line": 12,
+        "token": "settings",
+        "text": "return _build_embedding_provider(settings)"
+      },
+      {
+        "file": "backend/app/services/providers/factory.py",
+        "line": 15,
+        "token": "settings",
+        "text": "def _build_embedding_provider(settings: Settings) -> EmbeddingProvider:"
+      },
+      {
+        "file": "backend/app/services/providers/factory.py",
+        "line": 16,
+        "token": "settings",
+        "text": "provider = settings.embedding_provider.lower()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

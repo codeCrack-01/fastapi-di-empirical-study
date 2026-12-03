@@ -1,0 +1,305 @@
+{
+  "full_name": "jkelly-dev1/agentic-review-gate",
+  "commit_sha": "7fa8a04c1f4c96bd8de9f881c3a277fc283f446d",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 2,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 2,
+  "coverage": {
+    "files_total": 22,
+    "files_production": 15,
+    "files_test": 7,
+    "pct_production": 0.6818
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 22,
+    "py_loc": 2314,
+    "import_table": {
+      "app": 48,
+      "__future__": 13,
+      "json": 8,
+      "pathlib": 6,
+      "dataclasses": 5,
+      "typing": 5,
+      "hashlib": 4,
+      "pydantic": 4,
+      "time": 4,
+      "pytest": 4,
+      "functools": 3,
+      "langgraph": 3,
+      "threading": 3,
+      "fastapi": 3,
+      "tempfile": 3,
+      "re": 2,
+      "anthropic": 2,
+      "openai": 2,
+      "uuid": 2,
+      "collections": 2,
+      "hmac": 2,
+      "contextlib": 2,
+      "sys": 2,
+      "os": 2,
+      "pydantic_settings": 1,
+      "datetime": 1,
+      "enum": 1,
+      "difflib": 1,
+      "math": 1,
+      "langfuse": 1,
+      "argparse": 1,
+      "itertools": 1,
+      "warnings": 1,
+      "shutil": 1,
+      "tests": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application configuration via pydantic-settings."
+      },
+      {
+        "file": "app/config.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 78,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/graph.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/graph.py",
+        "line": 28,
+        "token": "get_provider",
+        "text": "from app.llm import LLMProvider, get_provider"
+      },
+      {
+        "file": "app/graph.py",
+        "line": 255,
+        "token": "settings",
+        "text": "settings=None,"
+      },
+      {
+        "file": "app/graph.py",
+        "line": 259,
+        "token": "settings",
+        "text": "When `provider` is omitted, it is selected from `settings` (falling back to the"
+      },
+      {
+        "file": "app/graph.py",
+        "line": 260,
+        "token": "settings",
+        "text": "global settings), so the caller's Settings, not just process env, drives which"
+      },
+      {
+        "file": "app/graph.py",
+        "line": 263,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "app/graph.py",
+        "line": 265,
+        "token": "get_provider",
+        "text": "provider=provider or get_provider(settings),"
+      },
+      {
+        "file": "app/graph.py",
+        "line": 267,
+        "token": "settings",
+        "text": "audit=audit_log or AuditLog(settings.audit_log_path),"
+      },
+      {
+        "file": "app/llm.py",
+        "line": 11,
+        "token": "get_provider",
+        "text": "provider-agnostic. `get_provider()` reads config and returns the right one."
+      },
+      {
+        "file": "app/llm.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "app/llm.py",
+        "line": 212,
+        "token": "get_provider",
+        "text": "def get_provider(settings: Settings | None = None) -> LLMProvider:"
+      },
+      {
+        "file": "app/llm.py",
+        "line": 220,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "app/llm.py",
+        "line": 221,
+        "token": "settings",
+        "text": "provider = settings.agent_provider"
+      },
+      {
+        "file": "app/llm.py",
+        "line": 222,
+        "token": "settings",
+        "text": "if provider == \"anthropic\" and settings.anthropic_api_key:"
+      },
+      {
+        "file": "app/llm.py",
+        "line": 223,
+        "token": "settings",
+        "text": "return AnthropicProvider(settings.anthropic_api_key, settings.model_for(\"anthropic\"))"
+      },
+      {
+        "file": "app/llm.py",
+        "line": 224,
+        "token": "settings",
+        "text": "if provider == \"openai\" and settings.openai_api_key:"
+      },
+      {
+        "file": "app/llm.py",
+        "line": 225,
+        "token": "settings",
+        "text": "return OpenAIProvider(settings.openai_api_key, settings.model_for(\"openai\"))"
+      },
+      {
+        "file": "app/main.py",
+        "line": 28,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 85,
+        "token": "settings",
+        "text": "def create_app(settings=None) -> FastAPI:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 86,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 89,
+        "token": "settings",
+        "text": "audit = AuditLog(settings.audit_log_path)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 90,
+        "token": "settings",
+        "text": "graph = build_graph(audit_log=audit, settings=settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 91,
+        "token": "settings",
+        "text": "replay_guard = ReplayGuard(ttl_seconds=settings.replay_ttl_seconds)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 92,
+        "token": "settings",
+        "text": "limiter = RateLimiter(settings.rate_limit_max_requests, settings.rate_limit_window_seconds)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 98,
+        "token": "app.state",
+        "text": "app.state.audit = audit"
+      },
+      {
+        "file": "app/main.py",
+        "line": 99,
+        "token": "app.state",
+        "text": "app.state.graph = graph"
+      },
+      {
+        "file": "app/main.py",
+        "line": 100,
+        "token": "app.state",
+        "text": "app.state.reviews = reviews"
+      },
+      {
+        "file": "app/main.py",
+        "line": 101,
+        "token": "app.state",
+        "text": "app.state.metrics = metrics"
+      },
+      {
+        "file": "app/main.py",
+        "line": 102,
+        "token": "app.state",
+        "text": "app.state.replay_guard = replay_guard"
+      },
+      {
+        "file": "app/main.py",
+        "line": 121,
+        "token": "settings",
+        "text": "verify_github_signature(settings.github_webhook_secret, body, x_hub_signature_256)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 184,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"provider\": settings.agent_provider}"
+      },
+      {
+        "file": "app/tracing.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/tracing.py",
+        "line": 79,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/tracing.py",
+        "line": 80,
+        "token": "settings",
+        "text": "if not settings.langfuse_enabled:"
+      },
+      {
+        "file": "app/tracing.py",
+        "line": 90,
+        "token": "settings",
+        "text": "public_key=settings.langfuse_public_key,"
+      },
+      {
+        "file": "app/tracing.py",
+        "line": 91,
+        "token": "settings",
+        "text": "secret_key=settings.langfuse_secret_key,"
+      },
+      {
+        "file": "app/tracing.py",
+        "line": 92,
+        "token": "settings",
+        "text": "host=settings.langfuse_host,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

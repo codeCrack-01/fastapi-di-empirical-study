@@ -1,0 +1,310 @@
+{
+  "full_name": "Robibiruk/PulseWatch",
+  "commit_sha": "814cdc724a9c9a2cf838a288c4e5afe597f590da",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 77,
+    "security_total": 0,
+    "annotated_depends_total": 4,
+    "yield_dep_total": 1
+  },
+  "depends_total": 77,
+  "coverage": {
+    "files_total": 22,
+    "files_production": 22,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 22,
+    "py_loc": 4194,
+    "import_table": {
+      "sqlalchemy": 31,
+      "fastapi": 18,
+      "database": 15,
+      "models": 15,
+      "datetime": 13,
+      "config": 12,
+      "notifications": 11,
+      "auth": 7,
+      "httpx": 6,
+      "worker": 6,
+      "asyncio": 6,
+      "secrets": 6,
+      "schemas": 5,
+      "os": 4,
+      "emailer": 4,
+      "pydantic": 4,
+      "urllib": 3,
+      "contextlib": 3,
+      "typing": 2,
+      "socket": 2,
+      "dataclasses": 2,
+      "sys": 2,
+      "re": 2,
+      "checker": 2,
+      "resend": 2,
+      "jose": 1,
+      "passlib": 1,
+      "math": 1,
+      "ssl": 1,
+      "time": 1,
+      "calendar": 1,
+      "pydantic_settings": 1,
+      "html": 1,
+      "starlette": 1,
+      "routers": 1,
+      "telegram_bot": 1,
+      "tempfile": 1,
+      "main": 1,
+      "ai_explain": 1,
+      "hashlib": 1
+    },
+    "hits": [
+      {
+        "file": "backend/ai_explain.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "backend/ai_explain.py",
+        "line": 111,
+        "token": "settings",
+        "text": "if not settings.openrouter_api_key:"
+      },
+      {
+        "file": "backend/ai_explain.py",
+        "line": 125,
+        "token": "settings",
+        "text": "\"Authorization\": f\"Bearer {settings.openrouter_api_key}\","
+      },
+      {
+        "file": "backend/ai_explain.py",
+        "line": 129,
+        "token": "settings",
+        "text": "\"model\": settings.openrouter_model,"
+      },
+      {
+        "file": "backend/auth.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "backend/auth.py",
+        "line": 34,
+        "token": "settings",
+        "text": "expire = datetime.now(timezone.utc) + timedelta(minutes=settings.access_token_expire_minutes)"
+      },
+      {
+        "file": "backend/auth.py",
+        "line": 36,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)"
+      },
+      {
+        "file": "backend/auth.py",
+        "line": 44,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 89,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 7,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, echo=False, pool_pre_ping=True)"
+      },
+      {
+        "file": "backend/database.py",
+        "line": 14,
+        "token": "settings",
+        "text": "if \"sqlite\" in settings.database_url:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 33,
+        "token": "app.state",
+        "text": "app.state.db_available = True"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 34,
+        "token": "app.state",
+        "text": "app.state.db_error = None"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 40,
+        "token": "app.state",
+        "text": "app.state.db_available = False"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 41,
+        "token": "app.state",
+        "text": "app.state.db_error = f\"{type(exc).__name__}: {exc}\""
+      },
+      {
+        "file": "backend/main.py",
+        "line": 44,
+        "token": "app.state",
+        "text": "f\"({app.state.db_error}).\\n\""
+      },
+      {
+        "file": "backend/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "if not settings.no_worker:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "if settings.telegram_bot_token and not settings.no_telegram_bot:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "elif not settings.telegram_bot_token:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 122,
+        "token": "add_middleware",
+        "text": "# Middleware order matters. add_middleware() prepends, so the LAST call is the"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 127,
+        "token": "add_middleware",
+        "text": "app.add_middleware(DBUnavailableMiddleware)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 128,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 130,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 135,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 137,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 138,
+        "token": "include_router",
+        "text": "app.include_router(monitors.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 139,
+        "token": "include_router",
+        "text": "app.include_router(status.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 140,
+        "token": "include_router",
+        "text": "app.include_router(telegram.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 141,
+        "token": "include_router",
+        "text": "app.include_router(heartbeat.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 142,
+        "token": "include_router",
+        "text": "app.include_router(statuspage.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 143,
+        "token": "include_router",
+        "text": "app.include_router(notifications.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 144,
+        "token": "include_router",
+        "text": "app.include_router(platform.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 158,
+        "token": "app.state",
+        "text": "if not getattr(request.app.state, \"db_available\", True):"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 164,
+        "token": "app.state",
+        "text": "\"detail\": getattr(request.app.state, \"db_error\", None),"
+      },
+      {
+        "file": "backend/notifications.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "backend/notifications.py",
+        "line": 44,
+        "token": "settings",
+        "text": "url = f\"https://api.telegram.org/bot{settings.telegram_bot_token}/sendMessage\""
+      },
+      {
+        "file": "backend/notifications.py",
+        "line": 120,
+        "token": "settings",
+        "text": "if target.has(\"telegram\") and settings.telegram_bot_token and target.telegram_chat_id:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

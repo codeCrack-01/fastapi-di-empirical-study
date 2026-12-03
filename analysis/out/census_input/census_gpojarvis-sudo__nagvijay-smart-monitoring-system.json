@@ -1,0 +1,318 @@
+{
+  "full_name": "gpojarvis-sudo/nagvijay-smart-monitoring-system",
+  "commit_sha": "154b8e0461f15c978f84e6b0cc53e5f9756ad644",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 135,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 135,
+  "coverage": {
+    "files_total": 121,
+    "files_production": 113,
+    "files_test": 8,
+    "pct_production": 0.9339
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 122,
+    "py_loc": 10414,
+    "import_table": {
+      "app": 339,
+      "sqlalchemy": 100,
+      "__future__": 71,
+      "typing": 69,
+      "datetime": 53,
+      "fastapi": 36,
+      "structlog": 29,
+      "asyncio": 10,
+      "uuid": 10,
+      "pydantic": 10,
+      "time": 6,
+      "starlette": 6,
+      "sys": 5,
+      "re": 5,
+      "reportlab": 5,
+      "pytest": 5,
+      "pathlib": 4,
+      "alembic": 4,
+      "openpyxl": 4,
+      "os": 3,
+      "traceback": 3,
+      "io": 3,
+      "json": 3,
+      "httpx": 3,
+      "apscheduler": 3,
+      "unittest": 3,
+      "logging": 2,
+      "csv": 2,
+      "enum": 2,
+      "functools": 2,
+      "google.generativeai": 2,
+      "main": 2,
+      "types": 2,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "pydantic_settings": 1,
+      "jwt": 1,
+      "passlib": 1,
+      "secrets": 1,
+      "abc": 1,
+      "google.oauth2": 1,
+      "googleapiclient": 1,
+      "supabase": 1,
+      "random": 1,
+      "string": 1,
+      "dataclasses": 1,
+      "pytest_asyncio": 1,
+      "api": 1
+    },
+    "hits": [
+      {
+        "file": "backend/main.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "logger.info(\"starting_nsms\", version=settings.APP_VERSION, env=settings.APP_ENV)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "if settings.ENABLE_SCHEDULER:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 59,
+        "token": "settings",
+        "text": "if settings.ENABLE_SCHEDULER:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 72,
+        "token": "settings",
+        "text": "title=settings.APP_NAME,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 73,
+        "token": "settings",
+        "text": "version=settings.APP_VERSION,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 102,
+        "token": "settings",
+        "text": "docs_url=\"/api/docs\" if settings.DEBUG else None,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 103,
+        "token": "settings",
+        "text": "redoc_url=\"/api/redoc\" if settings.DEBUG else None,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 116,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 117,
+        "token": "add_middleware",
+        "text": "app.add_middleware(LoggingMiddleware)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 120,
+        "token": "settings",
+        "text": "origins = [o.strip() for o in settings.CORS_ORIGINS.split(\",\") if o.strip()] if settings.CORS_ORIGINS else [\"*\"]"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 121,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 130,
+        "token": "settings",
+        "text": "if not settings.DEBUG:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 131,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 142,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.API_V1_PREFIX)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 148,
+        "token": "settings",
+        "text": "\"name\": settings.APP_NAME,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 149,
+        "token": "settings",
+        "text": "\"version\": settings.APP_VERSION,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 151,
+        "token": "settings",
+        "text": "\"environment\": settings.APP_ENV,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 152,
+        "token": "settings",
+        "text": "\"docs\": f\"{settings.API_V1_PREFIX}/docs\" if settings.DEBUG else \"disabled in production\","
+      },
+      {
+        "file": "backend/main.py",
+        "line": 153,
+        "token": "settings",
+        "text": "\"health\": f\"{settings.API_V1_PREFIX}/health\","
+      },
+      {
+        "file": "backend/main.py",
+        "line": 182,
+        "token": "settings",
+        "text": "host=settings.HOST,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 183,
+        "token": "settings",
+        "text": "port=settings.BACKEND_PORT,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 184,
+        "token": "settings",
+        "text": "reload=settings.DEBUG,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 185,
+        "token": "settings",
+        "text": "workers=1 if settings.DEBUG else 2,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 186,
+        "token": "settings",
+        "text": "log_level=settings.LOG_LEVEL.lower(),"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 21,
+        "token": "settings",
+        "text": "db_url = settings.DATABASE_URL.replace(\"+asyncpg\", \"\")  # Use sync driver for migrations"
+      },
+      {
+        "file": "backend/app/api/v1/ai.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/api/v1/ai.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/v1/ai.py",
+        "line": 31,
+        "token": "settings",
+        "text": "if not settings.ENABLE_AI_CHATBOT:"
+      },
+      {
+        "file": "backend/app/api/v1/ai.py",
+        "line": 36,
+        "token": "settings",
+        "text": "\"response\": \"AI assistant is currently disabled. Please enable ENABLE_AI_CHATBOT in settings.\","
+      },
+      {
+        "file": "backend/app/api/v1/ai.py",
+        "line": 84,
+        "token": "settings",
+        "text": "\"enabled\": settings.ENABLE_AI_CHATBOT,"
+      },
+      {
+        "file": "backend/app/api/v1/ai.py",
+        "line": 86,
+        "token": "settings",
+        "text": "\"model\": settings.GEMINI_MODEL,"
+      },
+      {
+        "file": "backend/app/api/v1/auth.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/api/v1/auth.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/v1/auth.py",
+        "line": 60,
+        "token": "settings",
+        "text": "\"expires_in\": settings.JWT_ACCESS_TOKEN_EXPIRE_MINUTES * 60,"
+      },
+      {
+        "file": "backend/app/api/v1/auth.py",
+        "line": 98,
+        "token": "settings",
+        "text": "\"expires_in\": settings.JWT_ACCESS_TOKEN_EXPIRE_MINUTES * 60,"
+      },
+      {
+        "file": "backend/app/api/v1/auth.py",
+        "line": 135,
+        "token": "settings",
+        "text": "\"expires_in\": settings.JWT_ACCESS_TOKEN_EXPIRE_MINUTES * 60,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

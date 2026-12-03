@@ -1,0 +1,91 @@
+{
+  "full_name": "ignaciah/mediaflux",
+  "commit_sha": "661f05dd032dcb445da48fbd83595a864aaa87f1",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 7,
+    "files_production": 7,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 7,
+    "py_loc": 96,
+    "import_table": {
+      "fastapi": 3,
+      "json": 2,
+      "b2sdk": 1,
+      "pydantic": 1,
+      "redis": 1,
+      "hashlib": 1,
+      "uuid": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/b2_client.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/b2_client.py",
+        "line": 6,
+        "token": "settings",
+        "text": "b2_api.authorize_account(\"production\", settings.B2_KEY_ID, settings.B2_APP_KEY)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 22,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/events.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/events.py",
+        "line": 5,
+        "token": "settings",
+        "text": "r = redis.Redis.from_url(settings.REDIS_URL)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 6,
+        "token": "include_router",
+        "text": "app.include_router(upload.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "backend/app/routers/upload.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/routers/upload.py",
+        "line": 14,
+        "token": "settings",
+        "text": "upload_bytes(settings.B2_BUCKET_UPLOADS, f\"{job_id}/input.mp4\", video_bytes, \"video/mp4\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 9
+}

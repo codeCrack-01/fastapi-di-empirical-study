@@ -1,0 +1,140 @@
+{
+  "full_name": "krazywarez/hutch-notify",
+  "commit_sha": "848c0ce289718bcc92626a5c82ef4b7759d96941",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 14,
+    "files_production": 14,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 14,
+    "py_loc": 418,
+    "import_table": {
+      "app": 28,
+      "sqlalchemy": 13,
+      "fastapi": 6,
+      "datetime": 2,
+      "__future__": 1,
+      "json": 1,
+      "time": 1,
+      "pathlib": 1,
+      "httpx": 1,
+      "jwt": 1,
+      "pydantic_settings": 1,
+      "apscheduler": 1,
+      "contextlib": 1,
+      "pydantic": 1
+    },
+    "hits": [
+      {
+        "file": "app/apns.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/apns.py",
+        "line": 15,
+        "token": "settings",
+        "text": "self._key_text = Path(settings.apns_private_key_path).read_text()"
+      },
+      {
+        "file": "app/apns.py",
+        "line": 28,
+        "token": "settings",
+        "text": "{\"iss\": settings.apns_team_id, \"iat\": now},"
+      },
+      {
+        "file": "app/apns.py",
+        "line": 31,
+        "token": "settings",
+        "text": "headers={\"kid\": settings.apns_key_id},"
+      },
+      {
+        "file": "app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 23,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/db.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/db.py",
+        "line": 10,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, future=True)"
+      },
+      {
+        "file": "app/jobs.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/jobs.py",
+        "line": 10,
+        "token": "settings",
+        "text": "scheduler.add_job(run_build_poll, \"interval\", seconds=settings.poll_interval_seconds, id=\"build-poll\", replace_existing=True)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "app.include_router(devices_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(subscriptions_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "app.include_router(test_router)"
+      },
+      {
+        "file": "app/security.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/security.py",
+        "line": 6,
+        "token": "settings",
+        "text": "if x_api_key != settings.api_key:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 16
+}

@@ -1,0 +1,303 @@
+{
+  "full_name": "andrey067/Manager.Api",
+  "commit_sha": "f7cab336ba8d10894b7c47ead7d8c6675d6bf9ed",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 45,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 45,
+  "coverage": {
+    "files_total": 91,
+    "files_production": 48,
+    "files_test": 43,
+    "pct_production": 0.5275
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 91,
+    "py_loc": 5168,
+    "import_table": {
+      "features": 79,
+      "authentication": 76,
+      "sqlalchemy": 67,
+      "__future__": 66,
+      "common": 65,
+      "database": 52,
+      "pytest": 27,
+      "tests": 23,
+      "fastapi": 19,
+      "dataclasses": 16,
+      "app": 13,
+      "pydantic": 13,
+      "datetime": 12,
+      "httpx": 12,
+      "typing": 7,
+      "collections": 6,
+      "asyncio": 3,
+      "alembic": 3,
+      "os": 3,
+      "sys": 2,
+      "pathlib": 2,
+      "argon2": 2,
+      "base64": 2,
+      "hashlib": 2,
+      "logging": 1,
+      "dotenv": 1,
+      "secrets": 1,
+      "jwt": 1,
+      "starlette": 1,
+      "enum": 1,
+      "importlib": 1,
+      "authorization": 1,
+      "uuid": 1
+    },
+    "hits": [
+      {
+        "file": "python/scripts/seed_admin.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from authentication.config import get_hash_settings  # noqa: E402"
+      },
+      {
+        "file": "python/scripts/seed_admin.py",
+        "line": 41,
+        "token": "settings",
+        "text": "password_hasher=Argon2PasswordHasher(get_hash_settings()),"
+      },
+      {
+        "file": "python/src/app/registry.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "app.include_router(login_router)"
+      },
+      {
+        "file": "python/src/app/registry.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "app.include_router(refresh_token_router)"
+      },
+      {
+        "file": "python/src/app/registry.py",
+        "line": 23,
+        "token": "include_router",
+        "text": "app.include_router(register_bootstrap_router)"
+      },
+      {
+        "file": "python/src/app/registry.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "app.include_router(create_user_router)"
+      },
+      {
+        "file": "python/src/app/registry.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "app.include_router(get_all_users_router)"
+      },
+      {
+        "file": "python/src/app/registry.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "app.include_router(get_user_by_email_router)"
+      },
+      {
+        "file": "python/src/app/registry.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "app.include_router(search_users_by_name_router)"
+      },
+      {
+        "file": "python/src/app/registry.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "app.include_router(search_users_by_email_router)"
+      },
+      {
+        "file": "python/src/app/registry.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(get_user_router)"
+      },
+      {
+        "file": "python/src/app/registry.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "app.include_router(update_user_router)"
+      },
+      {
+        "file": "python/src/app/registry.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(remove_user_router)"
+      },
+      {
+        "file": "python/src/authentication/config.py",
+        "line": 35,
+        "token": "settings",
+        "text": "def get_hash_settings() -> HashSettings:"
+      },
+      {
+        "file": "python/src/authentication/config.py",
+        "line": 44,
+        "token": "settings",
+        "text": "def get_jwt_settings() -> JwtSettings:"
+      },
+      {
+        "file": "python/src/authentication/dependencies.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from authentication.config import get_jwt_settings"
+      },
+      {
+        "file": "python/src/authentication/dependencies.py",
+        "line": 16,
+        "token": "settings",
+        "text": "return JwtTokenService(get_jwt_settings(), clock=SystemClock())"
+      },
+      {
+        "file": "python/src/authentication/password_hasher.py",
+        "line": 10,
+        "token": "settings",
+        "text": "def __init__(self, settings: HashSettings) -> None:"
+      },
+      {
+        "file": "python/src/authentication/password_hasher.py",
+        "line": 12,
+        "token": "settings",
+        "text": "time_cost=settings.time_cost,"
+      },
+      {
+        "file": "python/src/authentication/password_hasher.py",
+        "line": 13,
+        "token": "settings",
+        "text": "memory_cost=settings.memory_cost,"
+      },
+      {
+        "file": "python/src/authentication/password_hasher.py",
+        "line": 14,
+        "token": "settings",
+        "text": "parallelism=settings.parallelism,"
+      },
+      {
+        "file": "python/src/authentication/password_hasher.py",
+        "line": 15,
+        "token": "settings",
+        "text": "hash_len=settings.hash_len,"
+      },
+      {
+        "file": "python/src/authentication/token_service.py",
+        "line": 17,
+        "token": "settings",
+        "text": "settings: JwtSettings,"
+      },
+      {
+        "file": "python/src/authentication/token_service.py",
+        "line": 20,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "python/src/authentication/token_service.py",
+        "line": 29,
+        "token": "settings",
+        "text": "\"iss\": self._settings.issuer,"
+      },
+      {
+        "file": "python/src/authentication/token_service.py",
+        "line": 30,
+        "token": "settings",
+        "text": "\"aud\": self._settings.audience,"
+      },
+      {
+        "file": "python/src/authentication/token_service.py",
+        "line": 36,
+        "token": "settings",
+        "text": "self._settings.secret,"
+      },
+      {
+        "file": "python/src/authentication/token_service.py",
+        "line": 37,
+        "token": "settings",
+        "text": "algorithm=self._settings.algorithm,"
+      },
+      {
+        "file": "python/src/authentication/token_service.py",
+        "line": 49,
+        "token": "settings",
+        "text": "return self._clock.utc_now() + timedelta(hours=self._settings.hours_to_expire)"
+      },
+      {
+        "file": "python/src/authentication/token_service.py",
+        "line": 53,
+        "token": "settings",
+        "text": "days=self._settings.refresh_days_to_expire"
+      },
+      {
+        "file": "python/src/authentication/token_service.py",
+        "line": 60,
+        "token": "settings",
+        "text": "self._settings.secret,"
+      },
+      {
+        "file": "python/src/authentication/token_service.py",
+        "line": 61,
+        "token": "settings",
+        "text": "algorithms=[self._settings.algorithm],"
+      },
+      {
+        "file": "python/src/authentication/token_service.py",
+        "line": 62,
+        "token": "settings",
+        "text": "audience=self._settings.audience,"
+      },
+      {
+        "file": "python/src/authentication/token_service.py",
+        "line": 63,
+        "token": "settings",
+        "text": "issuer=self._settings.issuer,"
+      },
+      {
+        "file": "python/src/authentication/user_context.py",
+        "line": 21,
+        "token": "request.state",
+        "text": "subject = self._request.state.user_id"
+      },
+      {
+        "file": "python/src/features/auth/login.py",
+        "line": 122,
+        "token": "settings",
+        "text": "from authentication.config import get_hash_settings"
+      },
+      {
+        "file": "python/src/features/auth/login.py",
+        "line": 124,
+        "token": "settings",
+        "text": "return Argon2PasswordHasher(get_hash_settings())"
+      },
+      {
+        "file": "python/src/features/auth/login.py",
+        "line": 128,
+        "token": "settings",
+        "text": "from authentication.config import get_jwt_settings"
+      },
+      {
+        "file": "python/src/features/auth/login.py",
+        "line": 130,
+        "token": "settings",
+        "text": "return JwtTokenService(get_jwt_settings(), clock=SystemClock())"
+      },
+      {
+        "file": "python/src/features/auth/refresh_token.py",
+        "line": 124,
+        "token": "settings",
+        "text": "from authentication.config import get_jwt_settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

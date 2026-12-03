@@ -1,0 +1,205 @@
+{
+  "full_name": "Danush-Aries/darkweb-intel",
+  "commit_sha": "f4b2c7b0e1996122db06b4e46cbc4f9c09b5943f",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 37,
+    "files_production": 33,
+    "files_test": 4,
+    "pct_production": 0.8919
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 38,
+    "py_loc": 2460,
+    "import_table": {
+      "tortoise": 9,
+      "typing": 9,
+      "fastapi": 7,
+      "app": 5,
+      "asyncio": 5,
+      "pydantic": 4,
+      "pytest": 4,
+      "re": 3,
+      "requests": 2,
+      "pydantic_settings": 2,
+      "enum": 2,
+      "os": 2,
+      "telegram": 2,
+      "scrapy": 2,
+      "sys": 1,
+      "datetime": 1,
+      "stripe": 1,
+      "paypalrestsdk": 1,
+      "razorpay": 1,
+      "json": 1,
+      "anthropic": 1,
+      "aiohttp": 1,
+      "urllib": 1,
+      "bs4": 1,
+      "random": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from .core.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 7,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.PROJECT_NAME)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "app.include_router(monetization_router, prefix=\"/api/v1/monetization\", tags=[\"monetization\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "db_url=settings.DATABASE_URL,"
+      },
+      {
+        "file": "backend/app/api/endpoints.py",
+        "line": 260,
+        "token": "include_router",
+        "text": "router.include_router(scanner_router, prefix=\"/scanner\", tags=[\"scanner\"])"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 28,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/monetization/services.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from ..core.config import settings"
+      },
+      {
+        "file": "backend/app/monetization/services.py",
+        "line": 15,
+        "token": "settings",
+        "text": "stripe.api_key = settings.STRIPE_SECRET_KEY"
+      },
+      {
+        "file": "backend/app/monetization/services.py",
+        "line": 20,
+        "token": "settings",
+        "text": "\"client_id\": settings.PAYPAL_CLIENT_ID,"
+      },
+      {
+        "file": "backend/app/monetization/services.py",
+        "line": 21,
+        "token": "settings",
+        "text": "\"client_secret\": settings.PAYPAL_CLIENT_SECRET"
+      },
+      {
+        "file": "backend/app/monetization/services.py",
+        "line": 26,
+        "token": "settings",
+        "text": "auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET)"
+      },
+      {
+        "file": "backend/app/services/ai_triage.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from ..core.config import settings"
+      },
+      {
+        "file": "backend/app/services/ai_triage.py",
+        "line": 25,
+        "token": "settings",
+        "text": "_client = anthropic.AsyncAnthropic(api_key=settings.ANTHROPIC_API_KEY)"
+      },
+      {
+        "file": "backend/app/services/ai_triage.py",
+        "line": 65,
+        "token": "settings",
+        "text": "api_key = settings.ANTHROPIC_API_KEY"
+      },
+      {
+        "file": "backend/app/services/telegram_bot.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from ..core.config import settings"
+      },
+      {
+        "file": "backend/app/services/telegram_bot.py",
+        "line": 7,
+        "token": "settings",
+        "text": "bot = Bot(token=settings.TELEGRAM_BOT_TOKEN)"
+      },
+      {
+        "file": "backend/app/services/telegram_bot.py",
+        "line": 8,
+        "token": "settings",
+        "text": "await bot.send_message(chat_id=settings.TELEGRAM_CHAT_ID, text=message)"
+      },
+      {
+        "file": "backend/scraper/middlewares.py",
+        "line": 7,
+        "token": "settings",
+        "text": "return cls(settings=crawler.settings)"
+      },
+      {
+        "file": "backend/scraper/middlewares.py",
+        "line": 9,
+        "token": "settings",
+        "text": "def __init__(self, settings):"
+      },
+      {
+        "file": "backend/scraper/middlewares.py",
+        "line": 10,
+        "token": "settings",
+        "text": "self.proxy = settings.get(\"SOCKS_PROXY\")"
+      },
+      {
+        "file": "backend/scraper/middlewares.py",
+        "line": 21,
+        "token": "settings",
+        "text": "spider.logger.error(\"SOCKS_PROXY not configured in settings.py!\")"
+      },
+      {
+        "file": "backend/scraper/settings.py",
+        "line": 5,
+        "token": "settings",
+        "text": "# Playwright settings"
+      },
+      {
+        "file": "llm-fragility-lab/backend/app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 25
+}

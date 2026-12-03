@@ -1,0 +1,325 @@
+{
+  "full_name": "Hardonian/continuityos",
+  "commit_sha": "90b624ae2445cb9f3a1f1dd92050ec7a80db2f4d",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 98,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 98,
+  "coverage": {
+    "files_total": 164,
+    "files_production": 83,
+    "files_test": 81,
+    "pct_production": 0.5061
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 164,
+    "py_loc": 34052,
+    "import_table": {
+      "continuityos": 419,
+      "__future__": 143,
+      "datetime": 76,
+      "pydantic": 52,
+      "pytest": 45,
+      "json": 44,
+      "pathlib": 42,
+      "typing": 40,
+      "uuid": 37,
+      "hashlib": 32,
+      "cryptography": 22,
+      "asyncio": 18,
+      "enum": 17,
+      "httpx": 15,
+      "os": 14,
+      "unittest": 14,
+      "fastapi": 11,
+      "collections": 10,
+      "starlette": 10,
+      "urllib": 9,
+      "math": 9,
+      "time": 8,
+      "sys": 7,
+      "argparse": 6,
+      "dataclasses": 6,
+      "contextlib": 6,
+      "tempfile": 5,
+      "logging": 5,
+      "sqlite3": 4,
+      "struct": 4,
+      "kubernetes": 4,
+      "io": 4,
+      "hmac": 4,
+      "xml": 3,
+      "yaml": 3,
+      "statistics": 3,
+      "zipfile": 3,
+      "orjson": 3,
+      "re": 2,
+      "abc": 2,
+      "msvcrt": 2,
+      "fcntl": 2,
+      "threading": 2,
+      "csv": 2,
+      "tomllib": 1,
+      "tomli": 1,
+      "itertools": 1,
+      "pydantic_settings": 1,
+      "base64": 1,
+      "email": 1,
+      "functools": 1,
+      "warnings": 1,
+      "concurrent": 1,
+      "tests": 1,
+      "importlib": 1
+    },
+    "hits": [
+      {
+        "file": "src/continuityos/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/continuityos/config.py",
+        "line": 28,
+        "token": "settings",
+        "text": "# Intelligence Plane settings"
+      },
+      {
+        "file": "src/continuityos/config.py",
+        "line": 32,
+        "token": "settings",
+        "text": "# Edge Data Plane settings"
+      },
+      {
+        "file": "src/continuityos/ecosystem.py",
+        "line": 23,
+        "token": "get_provider",
+        "text": "def get_provider_schema() -> dict[str, Any]:"
+      },
+      {
+        "file": "src/continuityos/sbom.py",
+        "line": 61,
+        "token": "settings",
+        "text": "\"description\": \"Data validation and settings management using Python type annotations\","
+      },
+      {
+        "file": "src/continuityos/security.py",
+        "line": 58,
+        "token": "app.state",
+        "text": "settings: Any = request.app.state.settings"
+      },
+      {
+        "file": "src/continuityos/security.py",
+        "line": 59,
+        "token": "settings",
+        "text": "configured = settings.api_key"
+      },
+      {
+        "file": "src/continuityos/security.py",
+        "line": 61,
+        "token": "settings",
+        "text": "if settings.environment == \"production\":"
+      },
+      {
+        "file": "src/continuityos/security.py",
+        "line": 76,
+        "token": "app.state",
+        "text": "settings: Any = request.app.state.settings"
+      },
+      {
+        "file": "src/continuityos/security.py",
+        "line": 77,
+        "token": "app.state",
+        "text": "limiter: FixedWindowLimiter = request.app.state.rate_limiter"
+      },
+      {
+        "file": "src/continuityos/security.py",
+        "line": 80,
+        "token": "settings",
+        "text": "retry_after = limiter.check(key, settings.rate_limit_per_minute)"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 204,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 208,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 209,
+        "token": "get_settings",
+        "text": "configured = settings or get_settings()"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 250,
+        "token": "add_middleware",
+        "text": "app.add_middleware(GZipMiddleware, minimum_size=1000)"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 251,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 258,
+        "token": "app.state",
+        "text": "app.state.settings = configured"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 259,
+        "token": "app.state",
+        "text": "app.state.ledger = ledger"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 260,
+        "token": "app.state",
+        "text": "app.state.metrics = Metrics()"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 261,
+        "token": "app.state",
+        "text": "app.state.rate_limiter = FixedWindowLimiter()"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 262,
+        "token": "app.state",
+        "text": "app.state.persistent_state = PersistentState(configured.data_dir / \"state.json\")"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 263,
+        "token": "app.state",
+        "text": "app.state.public_data = PublicDataPlane("
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 269,
+        "token": "app.state",
+        "text": "app.state.intelligence_engine = AgenticIntelligenceEngine("
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 274,
+        "token": "app.state",
+        "text": "app.state.edge_node = EdgeNode("
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 276,
+        "token": "app.state",
+        "text": "cache=app.state.public_data.cache,"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 293,
+        "token": "app.state",
+        "text": "cached = app.state.persistent_state.get_idempotent(namespace, key, fingerprint)"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 304,
+        "token": "app.state",
+        "text": "app.state.persistent_state.save_idempotent("
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 339,
+        "token": "app.state",
+        "text": "app.state.metrics.observe(perf_counter() - started, 500)"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 341,
+        "token": "app.state",
+        "text": "app.state.metrics.observe(perf_counter() - started, response.status_code)"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 466,
+        "token": "app.state",
+        "text": "snapshot = await cast(PublicDataPlane, app.state.public_data).fetch("
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 496,
+        "token": "app.state",
+        "text": "plane = cast(PublicDataPlane, app.state.public_data)"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 549,
+        "token": "app.state",
+        "text": "return cast(Metrics, app.state.metrics).prometheus()"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 732,
+        "token": "app.state",
+        "text": "previous = app.state.persistent_state.get_value(\"strategic_alerts\", alert.alert_key)"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 735,
+        "token": "app.state",
+        "text": "app.state.persistent_state.set_value("
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 747,
+        "token": "app.state",
+        "text": "previous = app.state.persistent_state.get_value(\"strategic_alerts\", alert.alert_key)"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 766,
+        "token": "app.state",
+        "text": "app.state.persistent_state.set_value("
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 777,
+        "token": "app.state",
+        "text": "app.state.persistent_state.set_value(\"strategic\", \"latest\", report_payload)"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 789,
+        "token": "app.state",
+        "text": "previous = app.state.persistent_state.get_value(\"strategic_alerts\", alert_key)"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 793,
+        "token": "app.state",
+        "text": "app.state.persistent_state.set_value(\"strategic_alerts\", alert_key, record)"
+      },
+      {
+        "file": "src/continuityos/service.py",
+        "line": 794,
+        "token": "app.state",
+        "text": "latest = app.state.persistent_state.get_value(\"strategic\", \"latest\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

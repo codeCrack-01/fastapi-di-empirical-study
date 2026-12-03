@@ -1,0 +1,309 @@
+{
+  "full_name": "Bobbyjsx/cognito-chat-api",
+  "commit_sha": "e1e43ff25b553c4e91cf611438ad7b31ff53a5d3",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 48,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 48,
+  "coverage": {
+    "files_total": 63,
+    "files_production": 51,
+    "files_test": 12,
+    "pct_production": 0.8095
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 63,
+    "py_loc": 6302,
+    "import_table": {
+      "app": 181,
+      "google.cloud": 23,
+      "fastapi": 19,
+      "uuid": 18,
+      "__future__": 16,
+      "datetime": 15,
+      "logging": 14,
+      "os": 12,
+      "asyncio": 11,
+      "typing": 9,
+      "sys": 9,
+      "pydantic": 7,
+      "collections": 6,
+      "pytest": 6,
+      "unittest": 5,
+      "json": 4,
+      "google.genai": 4,
+      "jwt": 3,
+      "abc": 3,
+      "dataclasses": 3,
+      "google.": 3,
+      "firebase_admin": 2,
+      "enum": 2,
+      "base64": 2,
+      "contextlib": 1,
+      "dotenv": 1,
+      "pydantic_settings": 1,
+      "redis": 1,
+      "anyio": 1,
+      "bcrypt": 1,
+      "tempfile": 1,
+      "html": 1,
+      "io": 1,
+      "re": 1,
+      "zipfile": 1,
+      "xml": 1,
+      "pathlib": 1,
+      "mimetypes": 1,
+      "httpx": 1
+    },
+    "hits": [
+      {
+        "file": "app/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 15,
+        "token": "settings",
+        "text": "if settings.firebase_credentials_path and os.path.exists(settings.firebase_credentials_path):"
+      },
+      {
+        "file": "app/database.py",
+        "line": 16,
+        "token": "settings",
+        "text": "cred = credentials.Certificate(settings.firebase_credentials_path)"
+      },
+      {
+        "file": "app/database.py",
+        "line": 37,
+        "token": "settings",
+        "text": "database = settings.firestore_database or \"(default)\""
+      },
+      {
+        "file": "app/database.py",
+        "line": 43,
+        "token": "app.state",
+        "text": "return request.app.state.db_client"
+      },
+      {
+        "file": "app/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 24,
+        "token": "app.state",
+        "text": "db = app.state.db_client"
+      },
+      {
+        "file": "app/main.py",
+        "line": 25,
+        "token": "app.state",
+        "text": "provider = app.state.provider"
+      },
+      {
+        "file": "app/main.py",
+        "line": 45,
+        "token": "app.state",
+        "text": "app.state.db_client = create_db_client()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 46,
+        "token": "app.state",
+        "text": "app.state.provider = GeminiProvider(api_key=settings.gemini_api_key)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 49,
+        "token": "app.state",
+        "text": "app.state.tool_registry = registry"
+      },
+      {
+        "file": "app/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 67,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "app.include_router(chats.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 77,
+        "token": "include_router",
+        "text": "app.include_router(config.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 78,
+        "token": "include_router",
+        "text": "app.include_router(stt.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 79,
+        "token": "include_router",
+        "text": "app.include_router(attachments.router)"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 17,
+        "token": "get_provider",
+        "text": "def get_provider(request: Request) -> BaseProvider:"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 19,
+        "token": "app.state",
+        "text": "return request.app.state.provider"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 24,
+        "token": "app.state",
+        "text": "return request.app.state.tool_registry"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 51,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 41,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/core/redis.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/redis.py",
+        "line": 17,
+        "token": "settings",
+        "text": "if settings.redis_url:"
+      },
+      {
+        "file": "app/core/redis.py",
+        "line": 19,
+        "token": "settings",
+        "text": "self.redis_client = redis.from_url(settings.redis_url, decode_responses=True)"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 39,
+        "token": "settings",
+        "text": "expire = datetime.now(timezone.utc) + timedelta(minutes=settings.access_token_expire_minutes)"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 41,
+        "token": "settings",
+        "text": "encoded_jwt = jwt.encode(to_encode, settings.secret_key, algorithm=settings.algorithm)"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 50,
+        "token": "settings",
+        "text": "expire = datetime.now(timezone.utc) + timedelta(days=settings.refresh_token_expire_days)"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 52,
+        "token": "settings",
+        "text": "encoded_jwt = jwt.encode(to_encode, settings.secret_key, algorithm=settings.algorithm)"
+      },
+      {
+        "file": "app/repositories/config.py",
+        "line": 12,
+        "token": "get_config",
+        "text": "async def get_config(self) -> AppConfigDB:"
+      },
+      {
+        "file": "app/router/attachments.py",
+        "line": 16,
+        "token": "get_provider",
+        "text": "from app.api.dependencies import get_current_user, get_provider, get_storage_backend"
+      },
+      {
+        "file": "app/router/attachments.py",
+        "line": 33,
+        "token": "Depends(get_provider",
+        "text": "provider: BaseProvider = Depends(get_provider),"
+      },
+      {
+        "file": "app/router/attachments.py",
+        "line": 65,
+        "token": "get_config",
+        "text": "config = await ConfigRepository(db).get_config()"
+      },
+      {
+        "file": "app/router/auth.py",
+        "line": 27,
+        "token": "get_config",
+        "text": "def get_config_repo(db: AsyncClient = Depends(get_db)) -> ConfigRepository:"
+      },
+      {
+        "file": "app/router/auth.py",
+        "line": 35,
+        "token": "get_config",
+        "text": "config_repo: ConfigRepository = Depends(get_config_repo),"
+      },
+      {
+        "file": "app/router/auth.py",
+        "line": 38,
+        "token": "get_config",
+        "text": "config = await config_repo.get_config()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

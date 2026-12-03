@@ -1,0 +1,337 @@
+{
+  "full_name": "renjianguojinqianfan/interview-agent-py",
+  "commit_sha": "c32062d55611b540a2767d828f37f27668bb078f",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 118,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 118,
+  "coverage": {
+    "files_total": 369,
+    "files_production": 202,
+    "files_test": 167,
+    "pct_production": 0.5474
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 369,
+    "py_loc": 45390,
+    "import_table": {
+      "app": 1076,
+      "sqlalchemy": 123,
+      "pytest": 86,
+      "unittest": 75,
+      "logging": 64,
+      "datetime": 57,
+      "fastapi": 55,
+      "collections": 48,
+      "typing": 48,
+      "json": 38,
+      "asyncio": 28,
+      "dataclasses": 28,
+      "pydantic": 21,
+      "alembic": 19,
+      "langchain_core": 18,
+      "pathlib": 14,
+      "uuid": 12,
+      "websockets": 11,
+      "langchain_openai": 10,
+      "os": 10,
+      "contextlib": 9,
+      "langgraph": 9,
+      "re": 9,
+      "base64": 8,
+      "enum": 7,
+      "urllib": 6,
+      "slowapi": 5,
+      "openai": 5,
+      "secrets": 5,
+      "sys": 4,
+      "random": 4,
+      "httpx": 4,
+      "starlette": 3,
+      "redis": 3,
+      "hashlib": 3,
+      "abc": 3,
+      "socket": 3,
+      "ast": 3,
+      "types": 3,
+      "tests": 3,
+      "time": 2,
+      "yaml": 2,
+      "struct": 2,
+      "subprocess": 2,
+      "importlib": 2,
+      "pkgutil": 2,
+      "pydantic_settings": 1,
+      "unicodedata": 1,
+      "operator": 1,
+      "cryptography": 1,
+      "aiofiles": 1,
+      "json_repair": 1,
+      "tenacity": 1,
+      "jwt": 1,
+      "weasyprint": 1,
+      "tiktoken": 1,
+      "filetype": 1,
+      "io": 1,
+      "pdfminer": 1,
+      "unstructured": 1,
+      "apscheduler": 1,
+      "pypinyin": 1,
+      "aioboto3": 1,
+      "http": 1,
+      "hmac": 1,
+      "asyncpg": 1,
+      "functools": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config.settings import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 19,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 50,
+        "token": "settings",
+        "text": "url=settings.database_url,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "from app.config.settings import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "encryption_service = ApiKeyEncryptionService(settings.app_ai_config_encryption_key)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "await seed_default_provider(async_session_factory, encryption_service, settings.ai_bailian_api_key)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 86,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 88,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 94,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 96,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SlowAPIASGIMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 99,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 100,
+        "token": "include_router",
+        "text": "app.include_router(resume_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 101,
+        "token": "include_router",
+        "text": "app.include_router(skill_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 102,
+        "token": "include_router",
+        "text": "app.include_router(interview_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 103,
+        "token": "include_router",
+        "text": "app.include_router(interview_schedule_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 104,
+        "token": "include_router",
+        "text": "app.include_router(knowledgebase_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 105,
+        "token": "include_router",
+        "text": "app.include_router(knowledgebase_interview_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 106,
+        "token": "include_router",
+        "text": "app.include_router(rag_chat_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 107,
+        "token": "include_router",
+        "text": "app.include_router(llm_provider_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 108,
+        "token": "include_router",
+        "text": "app.include_router(voice_interview_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 109,
+        "token": "include_router",
+        "text": "app.include_router(voice_ws_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 110,
+        "token": "include_router",
+        "text": "app.include_router(agent_interview_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 111,
+        "token": "include_router",
+        "text": "app.include_router(agent_rag_router)"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 27,
+        "token": "settings",
+        "text": "from app.config.settings import settings"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 148,
+        "token": "settings",
+        "text": "encryption_service = ApiKeyEncryptionService(settings.app_ai_config_encryption_key)"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 162,
+        "token": "settings",
+        "text": "encryption_service=ApiKeyEncryptionService(settings.app_ai_config_encryption_key),"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 204,
+        "token": "settings",
+        "text": "allowed_types=settings.resume_allowed_content_types,"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 205,
+        "token": "settings",
+        "text": "max_file_size=settings.resume_max_file_size,"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 249,
+        "token": "settings",
+        "text": "allowed_types=settings.knowledge_base_allowed_content_types,"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 250,
+        "token": "settings",
+        "text": "max_file_size=settings.knowledge_base_max_file_size,"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 335,
+        "token": "settings",
+        "text": "min_score=settings.rag_min_score,"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 336,
+        "token": "settings",
+        "text": "probe_window=settings.rag_probe_window,"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 337,
+        "token": "settings",
+        "text": "query_rewrite_enabled=settings.rag_query_rewrite_enabled,"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 338,
+        "token": "settings",
+        "text": "max_context_chars=settings.rag_max_context_chars,"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 339,
+        "token": "settings",
+        "text": "history_limit=settings.rag_history_limit,"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 568,
+        "token": "settings",
+        "text": "encryption_service=ApiKeyEncryptionService(settings.app_ai_config_encryption_key),"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 604,
+        "token": "settings",
+        "text": "encryption_service=ApiKeyEncryptionService(settings.app_ai_config_encryption_key),"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 612,
+        "token": "settings",
+        "text": "if settings.voice_agent_enabled:"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 750,
+        "token": "settings",
+        "text": "_agent_checkpointer_cm = RedisSaver.from_conn_string(settings.redis_url)"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 753,
+        "token": "settings",
+        "text": "logger.info(\"Agent checkpointer 已初始化: RedisSaver -> %s\", settings.redis_url)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,277 @@
+{
+  "full_name": "RokhyatouSF/brief-rag-huggingface",
+  "commit_sha": "7e004dcec86f77cd8d9a9a1f8ac99c9776f703e3",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 20,
+    "files_production": 17,
+    "files_test": 3,
+    "pct_production": 0.85
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 20,
+    "py_loc": 1484,
+    "import_table": {
+      "app": 27,
+      "logging": 7,
+      "fastapi": 7,
+      "typing": 7,
+      "PIL": 6,
+      "functools": 4,
+      "os": 3,
+      "pathlib": 3,
+      "io": 3,
+      "transformers": 3,
+      "torch": 2,
+      "numpy": 2,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "uuid": 1,
+      "datetime": 1,
+      "enum": 1,
+      "pydantic": 1,
+      "tempfile": 1,
+      "json": 1,
+      "sentence_transformers": 1,
+      "wave": 1,
+      "struct": 1,
+      "math": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 43,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "level=logging.INFO if settings.DEBUG else logging.WARNING,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "title=settings.APP_NAME,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "version=settings.APP_VERSION,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 67,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 85,
+        "token": "settings",
+        "text": "\"details\": str(exc) if settings.DEBUG else None"
+      },
+      {
+        "file": "app/main.py",
+        "line": 91,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 92,
+        "token": "include_router",
+        "text": "app.include_router(ticket_router)"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 20,
+        "token": "settings",
+        "text": "\"app_name\": settings.APP_NAME,"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 21,
+        "token": "settings",
+        "text": "\"version\": settings.APP_VERSION,"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 22,
+        "token": "settings",
+        "text": "\"device\": settings.DEVICE,"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 25,
+        "token": "settings",
+        "text": "\"model_id\": settings.WHISPER_MODEL_ID,"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 29,
+        "token": "settings",
+        "text": "\"model_id\": settings.VIT_MODEL_ID,"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 33,
+        "token": "settings",
+        "text": "\"model_id\": settings.EMBEDDING_MODEL_ID,"
+      },
+      {
+        "file": "app/services/audio_service.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/audio_service.py",
+        "line": 32,
+        "token": "settings",
+        "text": "logger.info(f\"Chargement du modèle Whisper ASR ({settings.WHISPER_MODEL_ID}) sur {settings.DEVICE}...\")"
+      },
+      {
+        "file": "app/services/audio_service.py",
+        "line": 36,
+        "token": "settings",
+        "text": "device_id = 0 if settings.DEVICE == \"cuda\" and torch.cuda.is_available() else -1"
+      },
+      {
+        "file": "app/services/audio_service.py",
+        "line": 39,
+        "token": "settings",
+        "text": "model=settings.WHISPER_MODEL_ID,"
+      },
+      {
+        "file": "app/services/audio_service.py",
+        "line": 40,
+        "token": "settings",
+        "text": "revision=settings.WHISPER_REVISION,"
+      },
+      {
+        "file": "app/services/llm_reasoning_service.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/llm_reasoning_service.py",
+        "line": 34,
+        "token": "settings",
+        "text": "model_id = getattr(settings, \"LLM_REASONING_MODEL_ID\", \"sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2\")"
+      },
+      {
+        "file": "app/services/llm_reasoning_service.py",
+        "line": 41,
+        "token": "settings",
+        "text": "device_id = 0 if settings.DEVICE == \"cuda\" else -1"
+      },
+      {
+        "file": "app/services/rag_service.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/rag_service.py",
+        "line": 36,
+        "token": "settings",
+        "text": "kb_file = settings.KNOWLEDGE_BASE_DIR / \"cgv_retours.json\""
+      },
+      {
+        "file": "app/services/rag_service.py",
+        "line": 52,
+        "token": "settings",
+        "text": "logger.info(f\"Chargement du modèle d'embedding sémantique ({settings.EMBEDDING_MODEL_ID})...\")"
+      },
+      {
+        "file": "app/services/rag_service.py",
+        "line": 57,
+        "token": "settings",
+        "text": "settings.EMBEDDING_MODEL_ID,"
+      },
+      {
+        "file": "app/services/rag_service.py",
+        "line": 58,
+        "token": "settings",
+        "text": "revision=settings.EMBEDDING_REVISION,"
+      },
+      {
+        "file": "app/services/rag_service.py",
+        "line": 59,
+        "token": "settings",
+        "text": "device=settings.DEVICE"
+      },
+      {
+        "file": "app/services/vision_service.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/vision_service.py",
+        "line": 34,
+        "token": "settings",
+        "text": "logger.info(f\"Chargement du modèle Vision ({settings.VIT_MODEL_ID}) sur {settings.DEVICE}...\")"
+      },
+      {
+        "file": "app/services/vision_service.py",
+        "line": 38,
+        "token": "settings",
+        "text": "device_id = 0 if settings.DEVICE == \"cuda\" and torch.cuda.is_available() else -1"
+      },
+      {
+        "file": "app/services/vision_service.py",
+        "line": 39,
+        "token": "settings",
+        "text": "task = \"zero-shot-image-classification\" if \"clip\" in settings.VIT_MODEL_ID.lower() else \"image-classification\""
+      },
+      {
+        "file": "app/services/vision_service.py",
+        "line": 42,
+        "token": "settings",
+        "text": "model=settings.VIT_MODEL_ID,"
+      },
+      {
+        "file": "app/services/vision_service.py",
+        "line": 43,
+        "token": "settings",
+        "text": "revision=settings.VIT_REVISION,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 37
+}

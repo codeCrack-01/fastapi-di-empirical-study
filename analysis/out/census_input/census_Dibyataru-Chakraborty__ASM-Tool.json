@@ -1,0 +1,319 @@
+{
+  "full_name": "Dibyataru-Chakraborty/ASM-Tool",
+  "commit_sha": "57ab8f93ebed9d560727ce2681d656967c352fab",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 344,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 344,
+  "coverage": {
+    "files_total": 116,
+    "files_production": 111,
+    "files_test": 5,
+    "pct_production": 0.9569
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 119,
+    "py_loc": 23862,
+    "import_table": {
+      "app": 459,
+      "sqlalchemy": 108,
+      "typing": 60,
+      "datetime": 42,
+      "logging": 35,
+      "fastapi": 32,
+      "__future__": 31,
+      "json": 24,
+      "asyncio": 18,
+      "pydantic": 17,
+      "alembic": 10,
+      "uuid": 10,
+      "os": 8,
+      "httpx": 8,
+      "redis": 8,
+      "re": 7,
+      "shutil": 7,
+      "pathlib": 6,
+      "urllib": 6,
+      "dataclasses": 5,
+      "sys": 4,
+      "subprocess": 4,
+      "tempfile": 4,
+      "google.": 4,
+      "celery": 4,
+      "time": 3,
+      "croniter": 3,
+      "enum": 3,
+      "functools": 2,
+      "starlette": 2,
+      "anthropic": 2,
+      "openai": 2,
+      "email": 2,
+      "pytest": 2,
+      "requests": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "jose": 1,
+      "passlib": 1,
+      "pytz": 1,
+      "collections": 1,
+      "random": 1,
+      "hashlib": 1,
+      "ipaddress": 1,
+      "shlex": 1,
+      "xml": 1,
+      "google.genai": 1,
+      "base64": 1
+    },
+    "hits": [
+      {
+        "file": "backend/check_all_data.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/check_all_data.py",
+        "line": 4,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url)"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 32,
+        "token": "settings",
+        "text": "url = settings.database_url"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 47,
+        "token": "settings",
+        "text": "configuration[\"sqlalchemy.url\"] = settings.database_url"
+      },
+      {
+        "file": "backend/alembic/versions/004_phishing_campaigns.py",
+        "line": 95,
+        "token": "settings",
+        "text": "# Create phishing settings table (org-level configuration)"
+      },
+      {
+        "file": "backend/alembic/versions/004_phishing_campaigns.py",
+        "line": 97,
+        "token": "settings",
+        "text": "'phishing_settings',"
+      },
+      {
+        "file": "backend/alembic/versions/004_phishing_campaigns.py",
+        "line": 107,
+        "token": "settings",
+        "text": "sa.Index('ix_phishing_settings_org_id', 'organization_id'),"
+      },
+      {
+        "file": "backend/alembic/versions/004_phishing_campaigns.py",
+        "line": 113,
+        "token": "settings",
+        "text": "op.drop_table('phishing_settings')"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 149,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 143,
+        "token": "Container(",
+        "text": "return ServiceContainer(db)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "logging.basicConfig(level=settings.log_level)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "logger.info(f\"Starting {settings.app_name} v{settings.app_version}\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "title=settings.api_title if hasattr(settings, 'api_title') else \"Digi Samurai ASM Platform\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "version=settings.api_version if hasattr(settings, 'api_version') else \"2.0.0\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "add_middleware",
+        "text": "app.add_middleware(AuditMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins_list if hasattr(settings, 'cors_origins_list') else [\"*\"],"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "return {\"status\": \"healthy\", \"app\": settings.app_name}"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 81,
+        "token": "settings",
+        "text": "return {\"message\": f\"Welcome to {settings.app_name}\", \"docs\": \"/docs\"}"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 88,
+        "token": "include_router",
+        "text": "app.include_router(v1_router, dependencies=[Depends(check_write_permission)])"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 44,
+        "token": "settings",
+        "text": "expires_delta = timedelta(minutes=settings.jwt_access_token_expire_minutes)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 58,
+        "token": "settings",
+        "text": "settings.jwt_secret_key,"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 59,
+        "token": "settings",
+        "text": "algorithm=settings.jwt_algorithm,"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 66,
+        "token": "settings",
+        "text": "expires_delta = timedelta(days=settings.jwt_refresh_token_expire_days)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 79,
+        "token": "settings",
+        "text": "settings.jwt_secret_key,"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 80,
+        "token": "settings",
+        "text": "algorithms=[settings.jwt_algorithm],"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 109,
+        "token": "settings",
+        "text": "self.expires_in = settings.jwt_access_token_expire_minutes * 60"
+      },
+      {
+        "file": "backend/app/api/v1/ai_analysis.py",
+        "line": 260,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/api/v1/ai_analysis.py",
+        "line": 265,
+        "token": "settings",
+        "text": "\"available\": bool(settings.claude_api_key),"
+      },
+      {
+        "file": "backend/app/api/v1/ai_analysis.py",
+        "line": 270,
+        "token": "settings",
+        "text": "\"available\": bool(settings.openai_api_key),"
+      },
+      {
+        "file": "backend/app/api/v1/ai_analysis.py",
+        "line": 275,
+        "token": "settings",
+        "text": "\"available\": bool(settings.gemini_api_key),"
+      },
+      {
+        "file": "backend/app/api/v1/ai_analysis.py",
+        "line": 280,
+        "token": "settings",
+        "text": "\"available\": bool(settings.cohere_api_key),"
+      },
+      {
+        "file": "backend/app/api/v1/ai_analysis.py",
+        "line": 287,
+        "token": "settings",
+        "text": "\"recommended\": \"claude\" if settings.claude_api_key else \"openai\""
+      },
+      {
+        "file": "backend/app/api/v1/phases_2_to_10.py",
+        "line": 581,
+        "token": "include_router",
+        "text": "router.include_router(ports_router)"
+      },
+      {
+        "file": "backend/app/api/v1/phases_2_to_10.py",
+        "line": 582,
+        "token": "include_router",
+        "text": "router.include_router(vuln_router)"
+      },
+      {
+        "file": "backend/app/api/v1/phases_2_to_10.py",
+        "line": 583,
+        "token": "include_router",
+        "text": "router.include_router(ti_router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

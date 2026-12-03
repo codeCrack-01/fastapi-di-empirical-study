@@ -1,0 +1,154 @@
+{
+  "full_name": "turner-townsend/engineering-assessment-tasks",
+  "commit_sha": "39558b07db4ab6c78c86098bf001cff280a2ee4b",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 12,
+    "security_total": 0,
+    "annotated_depends_total": 24,
+    "yield_dep_total": 1
+  },
+  "depends_total": 12,
+  "coverage": {
+    "files_total": 24,
+    "files_production": 19,
+    "files_test": 5,
+    "pct_production": 0.7917
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 24,
+    "py_loc": 1195,
+    "import_table": {
+      "app": 37,
+      "sqlalchemy": 14,
+      "fastapi": 7,
+      "pathlib": 5,
+      "typing": 5,
+      "datetime": 4,
+      "pydantic": 4,
+      "__future__": 3,
+      "tests": 3,
+      "sys": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "enum": 1,
+      "time": 1,
+      "contextlib": 1,
+      "uuid": 1,
+      "sqlite3": 1,
+      "collections": 1,
+      "json": 1,
+      "os": 1,
+      "tempfile": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "base-app/apps/api/app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "base-app/apps/api/app/config.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "base-app/apps/api/app/main.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "base-app/apps/api/app/main.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "base-app/apps/api/app/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "is_sqlite = settings.database_url.startswith(\"sqlite\")"
+      },
+      {
+        "file": "base-app/apps/api/app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "if settings.seed_on_startup:"
+      },
+      {
+        "file": "base-app/apps/api/app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "seed_database(db, settings.seed_path)"
+      },
+      {
+        "file": "base-app/apps/api/app/main.py",
+        "line": 54,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "base-app/apps/api/app/main.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(projects.router)"
+      },
+      {
+        "file": "base-app/apps/api/app/main.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(change_orders.router)"
+      },
+      {
+        "file": "base-app/apps/api/app/main.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(benchmarks.router)"
+      },
+      {
+        "file": "base-app/apps/api/app/seed.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "base-app/apps/api/app/seed.py",
+        "line": 45,
+        "token": "get_settings",
+        "text": "data = load_seed(seed_path or get_settings().seed_path)"
+      },
+      {
+        "file": "base-app/apps/api/app/db/base.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "base-app/apps/api/app/db/base.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "base-app/apps/api/app/db/base.py",
+        "line": 11,
+        "token": "settings",
+        "text": "_is_sqlite = settings.database_url.startswith(\"sqlite\")"
+      },
+      {
+        "file": "base-app/apps/api/app/db/base.py",
+        "line": 14,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, connect_args=_connect_args, future=True)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 17
+}

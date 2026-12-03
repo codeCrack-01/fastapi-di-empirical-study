@@ -1,0 +1,320 @@
+{
+  "full_name": "qa-p1/anm-player",
+  "commit_sha": "25d26008a4e9e83e155657fc6464b0b14367eec7",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 98,
+    "security_total": 0,
+    "annotated_depends_total": 127,
+    "yield_dep_total": 1
+  },
+  "depends_total": 98,
+  "coverage": {
+    "files_total": 141,
+    "files_production": 104,
+    "files_test": 37,
+    "pct_production": 0.7376
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 142,
+    "py_loc": 21606,
+    "import_table": {
+      "app": 364,
+      "sqlalchemy": 107,
+      "typing": 41,
+      "fastapi": 36,
+      "pathlib": 32,
+      "__future__": 26,
+      "datetime": 21,
+      "logging": 20,
+      "collections": 19,
+      "asyncio": 18,
+      "urllib": 18,
+      "alembic": 16,
+      "os": 13,
+      "re": 13,
+      "pydantic": 12,
+      "threading": 12,
+      "json": 12,
+      "pytest": 12,
+      "dataclasses": 10,
+      "hashlib": 7,
+      "contextlib": 6,
+      "shutil": 6,
+      "mutagen": 6,
+      "uuid": 5,
+      "secrets": 5,
+      "sqlite3": 5,
+      "time": 4,
+      "sys": 4,
+      "http": 2,
+      "mimetypes": 2,
+      "warnings": 2,
+      "io": 2,
+      "httpx": 2,
+      "yt_dlp": 2,
+      "copy": 2,
+      "importlib": 2,
+      "socket": 2,
+      "subprocess": 2,
+      "argparse": 2,
+      "pydantic_settings": 1,
+      "enum": 1,
+      "PIL": 1,
+      "unicodedata": 1,
+      "abc": 1,
+      "gc": 1,
+      "types": 1,
+      "ast": 1,
+      "atexit": 1,
+      "signal": 1,
+      "webbrowser": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/alembic/versions/20260704_0001_initial_schema.py",
+        "line": 68,
+        "token": "settings",
+        "text": "\"user_settings\","
+      },
+      {
+        "file": "apps/api/alembic/versions/20260704_0001_initial_schema.py",
+        "line": 73,
+        "token": "settings",
+        "text": "sa.PrimaryKeyConstraint(\"id\", name=op.f(\"pk_user_settings\")),"
+      },
+      {
+        "file": "apps/api/alembic/versions/20260704_0001_initial_schema.py",
+        "line": 74,
+        "token": "settings",
+        "text": "sa.UniqueConstraint(\"key\", name=\"uq_user_settings_key\"),"
+      },
+      {
+        "file": "apps/api/alembic/versions/20260704_0001_initial_schema.py",
+        "line": 76,
+        "token": "settings",
+        "text": "op.create_index(\"ix_user_settings_key\", \"user_settings\", [\"key\"])"
+      },
+      {
+        "file": "apps/api/alembic/versions/20260704_0001_initial_schema.py",
+        "line": 211,
+        "token": "settings",
+        "text": "op.drop_index(\"ix_user_settings_key\", table_name=\"user_settings\")"
+      },
+      {
+        "file": "apps/api/alembic/versions/20260704_0001_initial_schema.py",
+        "line": 212,
+        "token": "settings",
+        "text": "op.drop_table(\"user_settings\")"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from app.services.settings import SettingsService"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 143,
+        "token": "settings",
+        "text": "title=f\"{settings.app_name} API\","
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 144,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 152,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 154,
+        "token": "settings",
+        "text": "allowed_hosts=settings.trusted_hosts,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 156,
+        "token": "add_middleware",
+        "text": "app.add_middleware(StorageGateMiddleware)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 162,
+        "token": "include_router",
+        "text": "app.include_router(api_v1_router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 165,
+        "token": "settings",
+        "text": "f\"{settings.api_prefix}/openapi.json\","
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 173,
+        "token": "settings",
+        "text": "f\"{settings.api_prefix}/docs\","
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 179,
+        "token": "settings",
+        "text": "openapi_url=f\"{settings.api_prefix}/openapi.json\","
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 180,
+        "token": "settings",
+        "text": "title=f\"{settings.app_name} API documentation\","
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 184,
+        "token": "settings",
+        "text": "f\"{settings.api_prefix}/redoc\","
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 190,
+        "token": "settings",
+        "text": "openapi_url=f\"{settings.api_prefix}/openapi.json\","
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 191,
+        "token": "settings",
+        "text": "title=f\"{settings.app_name} API documentation\","
+      },
+      {
+        "file": "apps/api/app/api/deps.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "apps/api/app/api/deps.py",
+        "line": 57,
+        "token": "settings",
+        "text": "configured_token = settings.api_access_token"
+      },
+      {
+        "file": "apps/api/app/api/deps.py",
+        "line": 59,
+        "token": "settings",
+        "text": "if settings.api_env == \"test\":"
+      },
+      {
+        "file": "apps/api/app/api/deps.py",
+        "line": 61,
+        "token": "settings",
+        "text": "if settings.api_env == \"development\" and _is_loopback(client_host):"
+      },
+      {
+        "file": "apps/api/app/api/deps.py",
+        "line": 87,
+        "token": "get_settings",
+        "text": "def get_settings_service(session: DbSession) -> SettingsService:"
+      },
+      {
+        "file": "apps/api/app/api/v1/router.py",
+        "line": 20,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "apps/api/app/api/v1/router.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "api_v1_router.include_router(health.router, prefix=\"/health\", tags=[\"health\"])"
+      },
+      {
+        "file": "apps/api/app/api/v1/router.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "protected_router.include_router(library.router, prefix=\"/library\", tags=[\"library\"])"
+      },
+      {
+        "file": "apps/api/app/api/v1/router.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "protected_router.include_router(downloads.router, prefix=\"/downloads\", tags=[\"downloads\"])"
+      },
+      {
+        "file": "apps/api/app/api/v1/router.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "protected_router.include_router(settings.router, prefix=\"/settings\", tags=[\"settings\"])"
+      },
+      {
+        "file": "apps/api/app/api/v1/router.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "protected_router.include_router(playlists.router, prefix=\"/playlists\", tags=[\"playlists\"])"
+      },
+      {
+        "file": "apps/api/app/api/v1/router.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "protected_router.include_router(artists.router, prefix=\"/artists\", tags=[\"artists\"])"
+      },
+      {
+        "file": "apps/api/app/api/v1/router.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "protected_router.include_router(albums.router, prefix=\"/albums\", tags=[\"albums\"])"
+      },
+      {
+        "file": "apps/api/app/api/v1/router.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "protected_router.include_router(songs.router, prefix=\"/songs\", tags=[\"songs\"])"
+      },
+      {
+        "file": "apps/api/app/api/v1/router.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "protected_router.include_router(favorites.router, prefix=\"/favorites\", tags=[\"favorites\"])"
+      },
+      {
+        "file": "apps/api/app/api/v1/router.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "protected_router.include_router(history.router, prefix=\"/history\", tags=[\"history\"])"
+      },
+      {
+        "file": "apps/api/app/api/v1/router.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "protected_router.include_router(insights.router, prefix=\"/insights\", tags=[\"insights\"])"
+      },
+      {
+        "file": "apps/api/app/api/v1/router.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "protected_router.include_router(media.router, prefix=\"/media\", tags=[\"media\"])"
+      },
+      {
+        "file": "apps/api/app/api/v1/router.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "protected_router.include_router(advanced_search.router, prefix=\"/advanced-search\", tags=[\"advanced-search\"])"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

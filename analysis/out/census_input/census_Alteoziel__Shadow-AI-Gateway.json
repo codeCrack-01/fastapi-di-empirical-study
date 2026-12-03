@@ -1,0 +1,314 @@
+{
+  "full_name": "Alteoziel/Shadow-AI-Gateway",
+  "commit_sha": "3a57f7a21eb4bd78ff4c044fa33d106036de06d8",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 12,
+    "yield_dep_total": 0
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 63,
+    "files_production": 42,
+    "files_test": 21,
+    "pct_production": 0.6667
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 63,
+    "py_loc": 8583,
+    "import_table": {
+      "app": 103,
+      "__future__": 28,
+      "governance": 26,
+      "fastapi": 22,
+      "typing": 18,
+      "httpx": 15,
+      "pytest": 14,
+      "pathlib": 13,
+      "os": 10,
+      "collections": 9,
+      "json": 7,
+      "unittest": 7,
+      "tests": 6,
+      "pydantic": 5,
+      "rich": 5,
+      "time": 4,
+      "re": 4,
+      "datetime": 4,
+      "ast": 4,
+      "logging": 3,
+      "dataclasses": 3,
+      "hashlib": 3,
+      "uuid": 2,
+      "enum": 2,
+      "threading": 2,
+      "urllib": 2,
+      "sys": 2,
+      "subprocess": 2,
+      "hypothesis": 2,
+      "inspect": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "abc": 1,
+      "hmac": 1,
+      "typer": 1,
+      "math": 1,
+      "random": 1,
+      "tempfile": 1,
+      "textwrap": 1,
+      "traceback": 1,
+      "locust": 1,
+      "starlette": 1,
+      "respx": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 36,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/config.py",
+        "line": 40,
+        "token": "settings",
+        "text": "def clear_settings_cache() -> None:"
+      },
+      {
+        "file": "app/config.py",
+        "line": 41,
+        "token": "settings",
+        "text": "\"\"\"Test helper — reload settings after env changes.\"\"\""
+      },
+      {
+        "file": "app/config.py",
+        "line": 42,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 34,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "_configure_logging(settings.log_level)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "settings.gateway_host,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "settings.gateway_port,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 84,
+        "token": "request.state",
+        "text": "request.state.correlation_id = correlation_id"
+      },
+      {
+        "file": "app/main.py",
+        "line": 85,
+        "token": "request.state",
+        "text": "request.state.received_at = received_at"
+      },
+      {
+        "file": "app/main.py",
+        "line": 117,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 118,
+        "token": "include_router",
+        "text": "app.include_router(chat_router)"
+      },
+      {
+        "file": "app/api/v1/chat.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/api/v1/chat.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/api/v1/chat.py",
+        "line": 31,
+        "token": "settings",
+        "text": "return request.provider or settings.default_provider"
+      },
+      {
+        "file": "app/api/v1/chat.py",
+        "line": 34,
+        "token": "get_provider",
+        "text": "def _get_provider_adapter(provider_name: str) -> BaseLLMProvider:"
+      },
+      {
+        "file": "app/api/v1/chat.py",
+        "line": 35,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/api/v1/chat.py",
+        "line": 37,
+        "token": "settings",
+        "text": "return OpenAIProvider(settings)"
+      },
+      {
+        "file": "app/api/v1/chat.py",
+        "line": 39,
+        "token": "settings",
+        "text": "return AnthropicProvider(settings)"
+      },
+      {
+        "file": "app/api/v1/chat.py",
+        "line": 96,
+        "token": "request.state",
+        "text": "correlation_id = getattr(request.state, \"correlation_id\", \"unknown\")"
+      },
+      {
+        "file": "app/api/v1/chat.py",
+        "line": 97,
+        "token": "request.state",
+        "text": "key_id = getattr(request.state, \"gateway_key_id\", _auth_key)"
+      },
+      {
+        "file": "app/api/v1/chat.py",
+        "line": 156,
+        "token": "get_provider",
+        "text": "provider = _get_provider_adapter(provider_name)"
+      },
+      {
+        "file": "app/proxy/providers/anthropic.py",
+        "line": 22,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "app/proxy/providers/anthropic.py",
+        "line": 23,
+        "token": "settings",
+        "text": "self._api_key = settings.anthropic_api_key"
+      },
+      {
+        "file": "app/proxy/providers/openai.py",
+        "line": 20,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "app/proxy/providers/openai.py",
+        "line": 21,
+        "token": "settings",
+        "text": "self._api_key = settings.openai_api_key"
+      },
+      {
+        "file": "app/security/auth.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "app/security/auth.py",
+        "line": 22,
+        "token": "settings",
+        "text": "def _configured_keys(settings: Settings) -> frozenset[str]:"
+      },
+      {
+        "file": "app/security/auth.py",
+        "line": 24,
+        "token": "settings",
+        "text": "if settings.gateway_api_key.strip():"
+      },
+      {
+        "file": "app/security/auth.py",
+        "line": 25,
+        "token": "settings",
+        "text": "keys.add(settings.gateway_api_key.strip())"
+      },
+      {
+        "file": "app/security/auth.py",
+        "line": 26,
+        "token": "settings",
+        "text": "for part in settings.gateway_api_keys.split(\",\"):"
+      },
+      {
+        "file": "app/security/auth.py",
+        "line": 54,
+        "token": "request.state",
+        "text": "existing = getattr(request.state, \"correlation_id\", None)"
+      },
+      {
+        "file": "app/security/auth.py",
+        "line": 62,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "app/security/auth.py",
+        "line": 70,
+        "token": "request.state",
+        "text": "request.state.correlation_id = correlation_id"
+      },
+      {
+        "file": "app/security/auth.py",
+        "line": 72,
+        "token": "settings",
+        "text": "allowed = _configured_keys(settings)"
+      },
+      {
+        "file": "app/security/auth.py",
+        "line": 105,
+        "token": "request.state",
+        "text": "request.state.gateway_key_id = fingerprint"
+      },
+      {
+        "file": "app/security/rate_limit.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "app/security/rate_limit.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

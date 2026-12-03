@@ -1,0 +1,315 @@
+{
+  "full_name": "davidmonterocrespo24/ArduKidAI",
+  "commit_sha": "acd058f333caaef660b59b994b8a1c7507282d5d",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 0,
+    "annotated_depends_total": 3,
+    "yield_dep_total": 0
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 71,
+    "files_production": 57,
+    "files_test": 14,
+    "pct_production": 0.8028
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 71,
+    "py_loc": 8448,
+    "import_table": {
+      "__future__": 37,
+      "app": 29,
+      "typing": 20,
+      "fastapi": 13,
+      "google.adk": 13,
+      "re": 10,
+      "asyncio": 10,
+      "dataclasses": 9,
+      "pathlib": 8,
+      "google.genai": 8,
+      "pytest": 6,
+      "os": 5,
+      "collections": 5,
+      "sys": 5,
+      "pydantic": 4,
+      "slowapi": 4,
+      "uuid": 4,
+      "json": 4,
+      "httpx": 4,
+      "xml": 3,
+      "google.": 3,
+      "datetime": 3,
+      "argparse": 3,
+      "functools": 2,
+      "contextlib": 2,
+      "time": 2,
+      "motor": 2,
+      "tempfile": 2,
+      "numpy": 2,
+      "logging": 2,
+      "mcp": 2,
+      "pydantic_settings": 1,
+      "base64": 1,
+      "bcrypt": 1,
+      "jwt": 1,
+      "sse_starlette": 1,
+      "shutil": 1,
+      "markitdown": 1,
+      "hashlib": 1,
+      "pymongo": 1,
+      "mimetypes": 1,
+      "pypdf": 1,
+      "io": 1,
+      "bs4": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 48,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 26,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=\"/api/auth\", tags=[\"auth\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(agent.router, prefix=\"/api/agent\", tags=[\"agent\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(compile_route.router, prefix=\"/api\", tags=[\"compile\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "app.include_router(projects.router, prefix=\"/api/projects\", tags=[\"projects\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(examples.router, prefix=\"/api/examples\", tags=[\"examples\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(libraries.router, prefix=\"/api/libraries\", tags=[\"libraries\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(knowledge.router, prefix=\"/api/knowledge\", tags=[\"knowledge\"])"
+      },
+      {
+        "file": "backend/app/agent/adk_client.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "from ..config import get_settings"
+      },
+      {
+        "file": "backend/app/agent/adk_client.py",
+        "line": 299,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/agent/adk_client.py",
+        "line": 300,
+        "token": "settings",
+        "text": "if not settings.google_cloud_project:"
+      },
+      {
+        "file": "backend/app/agent/adk_client.py",
+        "line": 306,
+        "token": "settings",
+        "text": "os.environ[\"GOOGLE_CLOUD_PROJECT\"] = settings.google_cloud_project"
+      },
+      {
+        "file": "backend/app/agent/adk_client.py",
+        "line": 307,
+        "token": "settings",
+        "text": "os.environ[\"GOOGLE_CLOUD_LOCATION\"] = settings.ardukid_gemini_location"
+      },
+      {
+        "file": "backend/app/agent/adk_client.py",
+        "line": 328,
+        "token": "settings",
+        "text": "tools.extend(build_web_tools(settings.ardukid_gemini_model))"
+      },
+      {
+        "file": "backend/app/agent/adk_client.py",
+        "line": 342,
+        "token": "settings",
+        "text": "model=settings.ardukid_gemini_model,"
+      },
+      {
+        "file": "backend/app/agent/runner.py",
+        "line": 3,
+        "token": "settings",
+        "text": "The choice between the real Gemini client and the mock is made via settings,"
+      },
+      {
+        "file": "backend/app/agent/runner.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from ..config import get_settings"
+      },
+      {
+        "file": "backend/app/agent/runner.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/agent/runner.py",
+        "line": 33,
+        "token": "settings",
+        "text": "if settings.agent_mode == \"real\":"
+      },
+      {
+        "file": "backend/app/agent/web_tools.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "from ..config import get_settings"
+      },
+      {
+        "file": "backend/app/agent/web_tools.py",
+        "line": 62,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/agent/web_tools.py",
+        "line": 65,
+        "token": "settings",
+        "text": "project=settings.google_cloud_project,"
+      },
+      {
+        "file": "backend/app/agent/web_tools.py",
+        "line": 66,
+        "token": "settings",
+        "text": "location=settings.ardukid_gemini_location,"
+      },
+      {
+        "file": "backend/app/agent/web_tools.py",
+        "line": 101,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/agent/web_tools.py",
+        "line": 108,
+        "token": "settings",
+        "text": "model=settings.ardukid_gemini_model, contents=q, config=config"
+      },
+      {
+        "file": "backend/app/agent/web_tools.py",
+        "line": 128,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/agent/web_tools.py",
+        "line": 136,
+        "token": "settings",
+        "text": "model=settings.ardukid_gemini_model, contents=prompt, config=config"
+      },
+      {
+        "file": "backend/app/agent/web_tools.py",
+        "line": 156,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/agent/web_tools.py",
+        "line": 161,
+        "token": "settings",
+        "text": "model=settings.ardukid_gemini_model,"
+      },
+      {
+        "file": "backend/app/agent/web_tools.py",
+        "line": 171,
+        "token": "settings",
+        "text": "compatibility; each tool reads the configured model from settings.\"\"\""
+      },
+      {
+        "file": "backend/app/auth/tokens.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from ..config import get_settings"
+      },
+      {
+        "file": "backend/app/auth/tokens.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/auth/tokens.py",
+        "line": 22,
+        "token": "settings",
+        "text": "\"exp\": int((now + timedelta(hours=settings.jwt_ttl_hours)).timestamp()),"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

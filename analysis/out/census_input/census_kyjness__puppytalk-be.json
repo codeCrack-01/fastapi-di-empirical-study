@@ -1,0 +1,318 @@
+{
+  "full_name": "kyjness/puppytalk-be",
+  "commit_sha": "4a885c96712133d886ce55bdc1cce28617f08f8d",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 100,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 2
+  },
+  "depends_total": 100,
+  "coverage": {
+    "files_total": 196,
+    "files_production": 149,
+    "files_test": 47,
+    "pct_production": 0.7602
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 196,
+    "py_loc": 20051,
+    "import_table": {
+      "app": 573,
+      "sqlalchemy": 125,
+      "typing": 63,
+      "uuid": 54,
+      "collections": 33,
+      "logging": 29,
+      "fastapi": 29,
+      "pytest": 27,
+      "datetime": 26,
+      "asyncio": 25,
+      "starlette": 24,
+      "pydantic": 21,
+      "alembic": 16,
+      "tests": 16,
+      "json": 15,
+      "httpx": 12,
+      "__future__": 6,
+      "hashlib": 5,
+      "redis": 5,
+      "botocore": 5,
+      "types": 5,
+      "time": 4,
+      "re": 4,
+      "inspect": 4,
+      "sys": 3,
+      "contextlib": 3,
+      "jwt": 3,
+      "pathlib": 3,
+      "prometheus_client": 3,
+      "dataclasses": 3,
+      "os": 3,
+      "boto3": 3,
+      "enum": 2,
+      "celery": 2,
+      "ulid": 2,
+      "urllib": 2,
+      "secrets": 2,
+      "argparse": 2,
+      "pydantic_settings": 1,
+      "uuid_extensions": 1,
+      "bcrypt": 1,
+      "ipaddress": 1,
+      "contextvars": 1,
+      "random": 1,
+      "struct": 1,
+      "zlib": 1,
+      "pytest_asyncio": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.core.config import settings, validate_settings_for_environment"
+      },
+      {
+        "file": "app/main.py",
+        "line": 95,
+        "token": "settings",
+        "text": "interval = settings.VIEW_BUFFER_FLUSH_INTERVAL_SECONDS"
+      },
+      {
+        "file": "app/main.py",
+        "line": 117,
+        "token": "settings",
+        "text": "validate_settings_for_environment()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 123,
+        "token": "settings",
+        "text": "settings.DB_INIT_MAX_ATTEMPTS,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 137,
+        "token": "settings",
+        "text": "if settings.SIGNUP_IMAGE_CLEANUP_INTERVAL > 0:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 142,
+        "token": "settings",
+        "text": "interval_seconds=max(60, settings.SIGNUP_IMAGE_CLEANUP_INTERVAL),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 146,
+        "token": "settings",
+        "text": "if redis_client is not None and settings.VIEW_BUFFER_FLUSH_INTERVAL_SECONDS > 0:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 148,
+        "token": "settings",
+        "text": "if settings.REDIS_URL:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 150,
+        "token": "app.state",
+        "text": "# app.state.redis(부팅 핑 성공)에 게이트하지 않는다 — 리스너는 자기 연결을"
+      },
+      {
+        "file": "app/main.py",
+        "line": 162,
+        "token": "settings",
+        "text": "redis_url=settings.REDIS_URL,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 208,
+        "token": "settings",
+        "text": "_prefix = settings.API_PREFIX.rstrip(\"/\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 227,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RateLimitMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 228,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 230,
+        "token": "settings",
+        "text": "allow_origins=settings.CORS_ORIGINS,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 235,
+        "token": "settings",
+        "text": "if settings.TRUSTED_HOSTS != [\"*\"]:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 236,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.TRUSTED_HOSTS)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 241,
+        "token": "add_middleware",
+        "text": "app.add_middleware(GZipMiddleware, minimum_size=1024)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 242,
+        "token": "add_middleware",
+        "text": "app.add_middleware(ProxyHeadersMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 243,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestIdMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 325,
+        "token": "include_router",
+        "text": "app.include_router(base_router)  # /v1, /v1/health 등록"
+      },
+      {
+        "file": "app/main.py",
+        "line": 326,
+        "token": "include_router",
+        "text": "app.include_router(v1_router)  # /v1/auth, /v1/users 등 기존 도메인 등록"
+      },
+      {
+        "file": "app/api/v1/__init__.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "v1_router.include_router(auth_router)"
+      },
+      {
+        "file": "app/api/v1/__init__.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "v1_router.include_router(users_router)"
+      },
+      {
+        "file": "app/api/v1/__init__.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "v1_router.include_router(notifications_router)"
+      },
+      {
+        "file": "app/api/v1/__init__.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "v1_router.include_router(dogs_router)"
+      },
+      {
+        "file": "app/api/v1/__init__.py",
+        "line": 23,
+        "token": "include_router",
+        "text": "v1_router.include_router(media_router)"
+      },
+      {
+        "file": "app/api/v1/__init__.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "v1_router.include_router(posts_router)"
+      },
+      {
+        "file": "app/api/v1/__init__.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "v1_router.include_router(comments_router)"
+      },
+      {
+        "file": "app/api/v1/__init__.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "v1_router.include_router(likes_router)"
+      },
+      {
+        "file": "app/api/v1/__init__.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "v1_router.include_router(reports_router)"
+      },
+      {
+        "file": "app/api/v1/__init__.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "v1_router.include_router(admin_router)"
+      },
+      {
+        "file": "app/api/v1/__init__.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "v1_router.include_router(chat_router)"
+      },
+      {
+        "file": "app/api/v1/__init__.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "v1_router.include_router(chat_ws_router)"
+      },
+      {
+        "file": "app/common/logging_config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/common/logging_config.py",
+        "line": 69,
+        "token": "settings",
+        "text": "if settings.ENVIRONMENT in (\"production\", \"prod\"):"
+      },
+      {
+        "file": "app/common/logging_config.py",
+        "line": 78,
+        "token": "settings",
+        "text": "level = getattr(logging, settings.LOG_LEVEL, logging.INFO)"
+      },
+      {
+        "file": "app/common/logging_config.py",
+        "line": 91,
+        "token": "settings",
+        "text": "if settings.LOG_FILE_PATH:"
+      },
+      {
+        "file": "app/common/logging_config.py",
+        "line": 92,
+        "token": "settings",
+        "text": "log_path = Path(settings.LOG_FILE_PATH)"
+      },
+      {
+        "file": "app/common/paths.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/common/paths.py",
+        "line": 10,
+        "token": "settings",
+        "text": "_prefix = settings.API_PREFIX.rstrip(\"/\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

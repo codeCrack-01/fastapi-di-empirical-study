@@ -1,0 +1,343 @@
+{
+  "full_name": "FaheemorFAB/DataForge_v3",
+  "commit_sha": "48d57dabf1e73ee964c71371319b6ac6a794f9d7",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 1,
+    "yield_dep_total": 0
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 110,
+    "files_production": 98,
+    "files_test": 12,
+    "pct_production": 0.8909
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 113,
+    "py_loc": 21906,
+    "import_table": {
+      "dataforge": 317,
+      "pandas": 50,
+      "typing": 41,
+      "__future__": 41,
+      "logging": 38,
+      "json": 36,
+      "flask": 34,
+      "numpy": 31,
+      "fastapi": 29,
+      "datetime": 27,
+      "pathlib": 22,
+      "os": 18,
+      "sklearn": 16,
+      "google.auth": 11,
+      "flask_login": 11,
+      "re": 10,
+      "requests": 9,
+      "io": 8,
+      "math": 8,
+      "weasyprint": 8,
+      "google.oauth2": 7,
+      "pydantic": 7,
+      "time": 6,
+      "starlette": 6,
+      "sys": 6,
+      "dotenv": 5,
+      "redis": 5,
+      "warnings": 4,
+      "asyncio": 4,
+      "uuid": 4,
+      "supabase": 3,
+      "sqlalchemy": 3,
+      "statsmodels": 3,
+      "authlib": 3,
+      "slowapi": 3,
+      "functools": 3,
+      "filelock": 3,
+      "duckdb": 3,
+      "tests": 3,
+      "dataclasses": 2,
+      "concurrent": 2,
+      "joblib": 2,
+      "watchdog": 2,
+      "flask_socketio": 2,
+      "orjson": 2,
+      "celery": 2,
+      "shutil": 2,
+      "dicebear": 2,
+      "unittest": 2,
+      "uvicorn": 1,
+      "shap": 1,
+      "flaml": 1,
+      "abc": 1,
+      "threading": 1,
+      "janitor": 1,
+      "difflib": 1,
+      "spacy": 1,
+      "deterministic_engine": 1,
+      "ast": 1,
+      "html": 1,
+      "gspread": 1,
+      "gspread_dataframe": 1,
+      "contextlib": 1,
+      "pydantic_settings": 1,
+      "jose": 1,
+      "jinja2": 1,
+      "collections": 1,
+      "celery_app": 1,
+      "tasks": 1,
+      "importlib": 1,
+      "subprocess": 1,
+      "tempfile": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "backend/dataforge/gemini_pipeline.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from .settings import ROOT_DIR"
+      },
+      {
+        "file": "backend/dataforge/supabase_storage.py",
+        "line": 56,
+        "token": "settings",
+        "text": "from .settings import ROOT_DIR, PROJECTS_DIR"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 35,
+        "token": "get_settings",
+        "text": "from dataforge.api.config import get_settings"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 44,
+        "token": "settings",
+        "text": "level=logging.DEBUG if settings.DEBUG else logging.INFO,"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 56,
+        "token": "settings",
+        "text": "log.info(\"Starting DataForge API v%s\", settings.APP_VERSION)"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 61,
+        "token": "app.state",
+        "text": "app.state.ws_manager = ws_manager"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 67,
+        "token": "app.state",
+        "text": "app.state.executor = executor"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 76,
+        "token": "app.state",
+        "text": "app.state.job_manager = get_job_manager()"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 79,
+        "token": "settings",
+        "text": "if settings.GOOGLE_AUTH_ENABLED:"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 85,
+        "token": "settings",
+        "text": "client_id=settings.GOOGLE_CLIENT_ID,"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 86,
+        "token": "settings",
+        "text": "client_secret=settings.GOOGLE_CLIENT_SECRET,"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 90,
+        "token": "app.state",
+        "text": "app.state.oauth = oauth"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 91,
+        "token": "settings",
+        "text": "log.info(\"Google OAuth registered (client_id=%s...)\", settings.GOOGLE_CLIENT_ID[:8])"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 94,
+        "token": "app.state",
+        "text": "app.state.oauth = None"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 96,
+        "token": "app.state",
+        "text": "app.state.oauth = None"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 111,
+        "token": "settings",
+        "text": "title=settings.APP_NAME,"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 112,
+        "token": "settings",
+        "text": "version=settings.APP_VERSION,"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 123,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 125,
+        "token": "settings",
+        "text": "allow_origins=settings.ALLOWED_ORIGINS,"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 132,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 134,
+        "token": "settings",
+        "text": "secret_key=settings.JWT_SECRET,"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 142,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestLoggingMiddleware)"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 152,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 154,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SlowAPIMiddleware)"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 163,
+        "token": "include_router",
+        "text": "app.include_router(pages.router)"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 164,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 165,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 178,
+        "token": "include_router",
+        "text": "app.include_router(r, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 179,
+        "token": "include_router",
+        "text": "app.include_router(r, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 225,
+        "token": "settings",
+        "text": "content={\"error\": \"Internal server error\", \"detail\": str(exc) if settings.DEBUG else None},"
+      },
+      {
+        "file": "backend/dataforge/api/app.py",
+        "line": 229,
+        "token": "settings",
+        "text": "static_dir = settings.STATIC_DIR"
+      },
+      {
+        "file": "backend/dataforge/api/config.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/dataforge/api/config.py",
+        "line": 128,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/dataforge/api/deps.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "from dataforge.api.config import get_settings"
+      },
+      {
+        "file": "backend/dataforge/api/deps.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/dataforge/api/deps.py",
+        "line": 47,
+        "token": "request.state",
+        "text": "request.state.user_id = user.id"
+      },
+      {
+        "file": "backend/dataforge/api/auth/jwt.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from dataforge.api.config import get_settings"
+      },
+      {
+        "file": "backend/dataforge/api/auth/jwt.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/dataforge/api/auth/jwt.py",
+        "line": 22,
+        "token": "settings",
+        "text": "expires_delta or timedelta(minutes=settings.JWT_EXPIRE_MINUTES)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

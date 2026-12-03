@@ -1,0 +1,253 @@
+{
+  "full_name": "DGuckert/Butler",
+  "commit_sha": "0fd3962d66cfef604dfaafba21b2e1e827e9841e",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 53,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 53,
+  "coverage": {
+    "files_total": 20,
+    "files_production": 20,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 66,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 20,
+    "py_loc": 4660,
+    "import_table": {
+      "config": 12,
+      "database": 11,
+      "os": 10,
+      "fastapi": 8,
+      "sqlite3": 8,
+      "logging": 7,
+      "re": 6,
+      "time": 6,
+      "requests": 5,
+      "api_keys": 5,
+      "spotify": 5,
+      "secrets": 4,
+      "asyncio": 4,
+      "downloader": 4,
+      "urllib": 4,
+      "hashlib": 3,
+      "sys": 3,
+      "settings": 3,
+      "csv": 3,
+      "auth": 3,
+      "songs_db": 3,
+      "oidc": 3,
+      "base64": 3,
+      "datetime": 2,
+      "jose": 2,
+      "random": 2,
+      "typing": 2,
+      "scrobbling": 2,
+      "httpx": 2,
+      "passlib": 1,
+      "pathlib": 1,
+      "dotenv": 1,
+      "__future__": 1,
+      "yt_dlp": 1,
+      "log_filter": 1,
+      "pydantic": 1,
+      "recommend": 1,
+      "album_art": 1,
+      "artist_info": 1,
+      "subsonic": 1,
+      "manual_uploads": 1,
+      "json": 1,
+      "concurrent": 1,
+      "uuid": 1,
+      "subprocess": 1,
+      "shutil": 1,
+      "mutagen": 1,
+      "gzip": 1,
+      "io": 1
+    },
+    "hits": [
+      {
+        "file": "database.py",
+        "line": 117,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS server_settings ("
+      },
+      {
+        "file": "downloader.py",
+        "line": 73,
+        "token": "settings",
+        "text": "from settings import get_bool_setting"
+      },
+      {
+        "file": "downloader.py",
+        "line": 214,
+        "token": "settings",
+        "text": "from settings import get_bool_setting"
+      },
+      {
+        "file": "main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "import settings"
+      },
+      {
+        "file": "main.py",
+        "line": 28,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CORSMiddleware, allow_origins=[\"*\"], allow_credentials=True, allow_methods=[\"*\"], allow_headers=[\"*\"])"
+      },
+      {
+        "file": "main.py",
+        "line": 305,
+        "token": "settings",
+        "text": "# ── Server settings (admin only) ──────────────────────────────────"
+      },
+      {
+        "file": "main.py",
+        "line": 306,
+        "token": "settings",
+        "text": "@app.get(\"/admin/settings\")"
+      },
+      {
+        "file": "main.py",
+        "line": 307,
+        "token": "settings",
+        "text": "def get_admin_settings(user=Depends(get_current_user)):"
+      },
+      {
+        "file": "main.py",
+        "line": 310,
+        "token": "settings",
+        "text": "\"lossless_downloads\": settings.get_bool_setting(\"lossless_downloads\"),"
+      },
+      {
+        "file": "main.py",
+        "line": 311,
+        "token": "settings",
+        "text": "\"ytdlp_downloads_enabled\": settings.get_bool_setting(\"ytdlp_downloads_enabled\"),"
+      },
+      {
+        "file": "main.py",
+        "line": 314,
+        "token": "settings",
+        "text": "@app.post(\"/admin/settings\")"
+      },
+      {
+        "file": "main.py",
+        "line": 315,
+        "token": "settings",
+        "text": "def update_admin_settings(body: dict, user=Depends(get_current_user)):"
+      },
+      {
+        "file": "main.py",
+        "line": 318,
+        "token": "settings",
+        "text": "settings.set_setting(\"lossless_downloads\", \"1\" if body[\"lossless_downloads\"] else \"0\")"
+      },
+      {
+        "file": "main.py",
+        "line": 320,
+        "token": "settings",
+        "text": "settings.set_setting(\"ytdlp_downloads_enabled\", \"1\" if body[\"ytdlp_downloads_enabled\"] else \"0\")"
+      },
+      {
+        "file": "main.py",
+        "line": 348,
+        "token": "settings",
+        "text": "if len(downloaded) + len(local_meta) < 5 and settings.get_bool_setting(\"ytdlp_downloads_enabled\"):"
+      },
+      {
+        "file": "main.py",
+        "line": 1359,
+        "token": "settings",
+        "text": "@app.get(\"/settings/scrobbling\")"
+      },
+      {
+        "file": "main.py",
+        "line": 1360,
+        "token": "settings",
+        "text": "def get_scrobble_settings(user=Depends(get_current_user)):"
+      },
+      {
+        "file": "main.py",
+        "line": 1361,
+        "token": "get_config",
+        "text": "cfg = scrobbling.get_config(user[\"id\"])"
+      },
+      {
+        "file": "main.py",
+        "line": 1369,
+        "token": "settings",
+        "text": "@app.post(\"/settings/scrobbling\")"
+      },
+      {
+        "file": "main.py",
+        "line": 1370,
+        "token": "settings",
+        "text": "def save_scrobble_settings(body: dict, user=Depends(get_current_user)):"
+      },
+      {
+        "file": "main.py",
+        "line": 1397,
+        "token": "include_router",
+        "text": "app.include_router(subsonic_router)"
+      },
+      {
+        "file": "scrobbling.py",
+        "line": 27,
+        "token": "get_config",
+        "text": "def get_config(user_id: int) -> dict | None:"
+      },
+      {
+        "file": "scrobbling.py",
+        "line": 47,
+        "token": "get_config",
+        "text": "cfg = get_config(user_id)"
+      },
+      {
+        "file": "settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Tiny server-wide key/value settings store, admin-controlled."
+      },
+      {
+        "file": "settings.py",
+        "line": 3,
+        "token": "settings",
+        "text": "Distinct from per-user settings (scrobbling) -- these apply to the whole"
+      },
+      {
+        "file": "settings.py",
+        "line": 21,
+        "token": "settings",
+        "text": "row = db.execute(\"SELECT value FROM server_settings WHERE key=?\", (key,)).fetchone()"
+      },
+      {
+        "file": "settings.py",
+        "line": 35,
+        "token": "settings",
+        "text": "\"INSERT INTO server_settings (key, value) VALUES (?,?) \""
+      },
+      {
+        "file": "subsonic.py",
+        "line": 137,
+        "token": "settings",
+        "text": "# third-party Subsonic clients: generate a key in account settings, use"
+      },
+      {
+        "file": "subsonic.py",
+        "line": 200,
+        "token": "settings",
+        "text": "\"username\": user[\"username\"], \"adminRole\": user[\"id\"] == 1, \"settingsRole\": True,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 29
+}

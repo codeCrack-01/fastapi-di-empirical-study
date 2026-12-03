@@ -1,0 +1,309 @@
+{
+  "full_name": "latheeshmahendran/soloV1",
+  "commit_sha": "c86c2c89fe3ce18e39c078b8bffb63b3f4f3f3fb",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 16,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 16,
+  "coverage": {
+    "files_total": 120,
+    "files_production": 105,
+    "files_test": 15,
+    "pct_production": 0.875
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 120,
+    "py_loc": 12048,
+    "import_table": {
+      "backend": 308,
+      "typing": 40,
+      "datetime": 26,
+      "dataclasses": 24,
+      "fastapi": 22,
+      "sqlalchemy": 22,
+      "pytest": 14,
+      "pydantic": 9,
+      "asyncio": 8,
+      "os": 7,
+      "psutil": 5,
+      "json": 5,
+      "unittest": 5,
+      "time": 4,
+      "subprocess": 4,
+      "httpx": 4,
+      "uuid": 4,
+      "enum": 3,
+      "collections": 2,
+      "pathlib": 2,
+      "ast": 2,
+      "abc": 2,
+      "urllib": 2,
+      "contextlib": 1,
+      "shutil": 1,
+      "re": 1,
+      "glob": 1,
+      "platform": 1,
+      "base64": 1,
+      "PIL": 1,
+      "io": 1,
+      "pyttsx3": 1,
+      "concurrent": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "logging": 1,
+      "sys": 1,
+      "pytest_asyncio": 1,
+      "tests": 1
+    },
+    "hits": [
+      {
+        "file": "backend/main.py",
+        "line": 11,
+        "token": "app.state",
+        "text": "- Stores shared objects on ``app.state`` for injection via ``Request``"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "from backend.config.settings import Settings, get_settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 41,
+        "token": "app.state",
+        "text": "6. Store shared objects on app.state"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 46,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "logger.info(\"Starting %s v%s\", settings.app_name, settings.app_version)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "logger.info(\"Debug mode: %s\", settings.debug)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "logger.info(\"Ollama URL: %s\", settings.ollama_base_url)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "logger.info(\"Default model: %s\", settings.ollama_model)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "llm_service = LLMService(settings)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 84,
+        "token": "settings",
+        "text": "planner = Planner(reflection_enabled=settings.reflection_enabled)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 85,
+        "token": "settings",
+        "text": "prompt_builder = PromptBuilder(settings)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 89,
+        "token": "settings",
+        "text": "timeout_seconds=settings.reflection_timeout_seconds,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 99,
+        "token": "settings",
+        "text": "settings.reflection_enabled,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 100,
+        "token": "settings",
+        "text": "settings.memory_enabled,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 104,
+        "token": "app.state",
+        "text": "# Store shared objects on app.state for dependency injection"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 105,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 106,
+        "token": "app.state",
+        "text": "app.state.llm_service = llm_service"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 107,
+        "token": "app.state",
+        "text": "app.state.model_manager = model_manager"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 108,
+        "token": "app.state",
+        "text": "app.state.task_router = task_router"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 109,
+        "token": "app.state",
+        "text": "app.state.planner = planner"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 110,
+        "token": "app.state",
+        "text": "app.state.prompt_builder = prompt_builder"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 111,
+        "token": "app.state",
+        "text": "app.state.skill_registry = skill_registry"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 112,
+        "token": "app.state",
+        "text": "app.state.reflection_engine = reflection_engine"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 113,
+        "token": "app.state",
+        "text": "app.state.confidence_engine = confidence_engine"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 114,
+        "token": "app.state",
+        "text": "app.state.learning_engine = learning_engine"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 115,
+        "token": "app.state",
+        "text": "app.state.proactive_engine = proactive_engine"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 116,
+        "token": "app.state",
+        "text": "app.state.swarm_engine = swarm_engine"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 117,
+        "token": "app.state",
+        "text": "app.state.kernel = kernel"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 119,
+        "token": "settings",
+        "text": "logger.info(\"SOLO backend is ready. Docs at: http://localhost:%d/docs\", settings.port)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 135,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 138,
+        "token": "settings",
+        "text": "title=f\"{settings.app_name} API\","
+      },
+      {
+        "file": "backend/main.py",
+        "line": 139,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 152,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 154,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 164,
+        "token": "include_router",
+        "text": "app.include_router(api_v1_router)"
+      },
+      {
+        "file": "backend/api/v1/router.py",
+        "line": 13,
+        "token": "include_router",
+        "text": "api_v1_router.include_router(health.router)"
+      },
+      {
+        "file": "backend/api/v1/router.py",
+        "line": 14,
+        "token": "include_router",
+        "text": "api_v1_router.include_router(conversation.router)"
+      },
+      {
+        "file": "backend/api/v1/router.py",
+        "line": 15,
+        "token": "include_router",
+        "text": "api_v1_router.include_router(conversations_bulk.router)"
+      },
+      {
+        "file": "backend/api/v1/router.py",
+        "line": 16,
+        "token": "include_router",
+        "text": "api_v1_router.include_router(models.router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

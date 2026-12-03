@@ -1,0 +1,294 @@
+{
+  "full_name": "elieh999/MoneyPilot",
+  "commit_sha": "34e02329b7ff5c400744bde1afa96d47ce295263",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 87,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 87,
+  "coverage": {
+    "files_total": 33,
+    "files_production": 25,
+    "files_test": 8,
+    "pct_production": 0.7576
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 33,
+    "py_loc": 4574,
+    "import_table": {
+      "sqlalchemy": 34,
+      "__future__": 23,
+      "fastapi": 22,
+      "datetime": 12,
+      "typing": 8,
+      "money_pilot_api": 8,
+      "pathlib": 5,
+      "uuid": 5,
+      "dataclasses": 4,
+      "json": 4,
+      "alembic": 4,
+      "money_pilot_financial_core": 3,
+      "sys": 3,
+      "collections": 3,
+      "secrets": 3,
+      "argon2": 3,
+      "decimal": 2,
+      "pytest": 2,
+      "os": 2,
+      "hashlib": 2,
+      "pydantic": 2,
+      "logging": 1,
+      "contextlib": 1,
+      "jwt": 1
+    },
+    "hits": [
+      {
+        "file": "services/api/src/money_pilot_api/config.py",
+        "line": 22,
+        "token": "settings",
+        "text": "settings = cls("
+      },
+      {
+        "file": "services/api/src/money_pilot_api/config.py",
+        "line": 33,
+        "token": "settings",
+        "text": "settings.validate()"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/config.py",
+        "line": 34,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/database.py",
+        "line": 46,
+        "token": "app.state",
+        "text": "database: Database = request.app.state.database"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/dependencies.py",
+        "line": 25,
+        "token": "app.state",
+        "text": "credentials.credentials, request.app.state.settings, \"access\""
+      },
+      {
+        "file": "services/api/src/money_pilot_api/dependencies.py",
+        "line": 40,
+        "token": "request.state",
+        "text": "request.state.session_id = session.id"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "resolved_settings = settings or Settings.from_env()"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "resolved_settings.validate()"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "database = Database(resolved_settings.database_url)"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/main.py",
+        "line": 45,
+        "token": "app.state",
+        "text": "app.state.settings = resolved_settings"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/main.py",
+        "line": 46,
+        "token": "app.state",
+        "text": "app.state.database = database"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/main.py",
+        "line": 47,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "services/api/src/money_pilot_api/main.py",
+        "line": 58,
+        "token": "request.state",
+        "text": "request.state.request_id = request_id"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/main.py",
+        "line": 78,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=api_prefix)"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/main.py",
+        "line": 79,
+        "token": "include_router",
+        "text": "app.include_router(accounts.router, prefix=api_prefix)"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/main.py",
+        "line": 80,
+        "token": "include_router",
+        "text": "app.include_router(categories.router, prefix=api_prefix)"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/main.py",
+        "line": 81,
+        "token": "include_router",
+        "text": "app.include_router(transactions.router, prefix=api_prefix)"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/main.py",
+        "line": 82,
+        "token": "include_router",
+        "text": "app.include_router(planning.router, prefix=api_prefix)"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/main.py",
+        "line": 83,
+        "token": "include_router",
+        "text": "app.include_router(dashboard.router, prefix=api_prefix)"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/main.py",
+        "line": 84,
+        "token": "include_router",
+        "text": "app.include_router(sync.router, prefix=api_prefix)"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/main.py",
+        "line": 85,
+        "token": "include_router",
+        "text": "app.include_router(ai.router, prefix=api_prefix)"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/main.py",
+        "line": 86,
+        "token": "include_router",
+        "text": "app.include_router(dev.router, prefix=api_prefix)"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/security.py",
+        "line": 77,
+        "token": "settings",
+        "text": "def create_session_tokens(db: Session, user: User, settings: Settings) -> IssuedTokens:"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/security.py",
+        "line": 80,
+        "token": "settings",
+        "text": "refresh_expires = utc_now() + timedelta(days=settings.refresh_token_days)"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/security.py",
+        "line": 92,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/security.py",
+        "line": 101,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/security.py",
+        "line": 104,
+        "token": "settings",
+        "text": "access_expires = utc_now() + timedelta(minutes=settings.access_token_minutes)"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/security.py",
+        "line": 111,
+        "token": "settings",
+        "text": "secret=settings.jwt_secret,"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/security.py",
+        "line": 119,
+        "token": "settings",
+        "text": "secret=settings.jwt_secret,"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/security.py",
+        "line": 125,
+        "token": "settings",
+        "text": "access_expires_in_seconds=settings.access_token_minutes * 60,"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/security.py",
+        "line": 129,
+        "token": "settings",
+        "text": "def decode_token(token: str, settings: Settings, expected_type: str) -> dict[str, Any]:"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/security.py",
+        "line": 136,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.jwt_secret, algorithms=[ALGORITHM])"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/security.py",
+        "line": 149,
+        "token": "settings",
+        "text": "db: Session, token: str, settings: Settings"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/security.py",
+        "line": 151,
+        "token": "settings",
+        "text": "payload = decode_token(token, settings, \"refresh\")"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/security.py",
+        "line": 180,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/routers/auth.py",
+        "line": 83,
+        "token": "app.state",
+        "text": "tokens = create_session_tokens(db, user, request.app.state.settings)"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/routers/auth.py",
+        "line": 100,
+        "token": "app.state",
+        "text": "tokens = create_session_tokens(db, user, request.app.state.settings)"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/routers/auth.py",
+        "line": 112,
+        "token": "app.state",
+        "text": "db, payload.refresh_token, request.app.state.settings"
+      },
+      {
+        "file": "services/api/src/money_pilot_api/routers/auth.py",
+        "line": 129,
+        "token": "request.state",
+        "text": "session = db.get(UserSession, request.state.session_id)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

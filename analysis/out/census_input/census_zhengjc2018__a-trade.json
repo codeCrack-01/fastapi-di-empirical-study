@@ -1,0 +1,321 @@
+{
+  "full_name": "zhengjc2018/a-trade",
+  "commit_sha": "49209558cbc3c533ce8e09ee47cf384db7b5e472",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 11,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 11,
+  "coverage": {
+    "files_total": 148,
+    "files_production": 78,
+    "files_test": 70,
+    "pct_production": 0.527
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 148,
+    "py_loc": 20081,
+    "import_table": {
+      "atrade": 271,
+      "__future__": 92,
+      "pandas": 49,
+      "pathlib": 46,
+      "sys": 42,
+      "datetime": 41,
+      "typing": 39,
+      "pytest": 39,
+      "loguru": 30,
+      "dataclasses": 26,
+      "fastapi": 26,
+      "json": 25,
+      "os": 23,
+      "threading": 15,
+      "botpy": 15,
+      "numpy": 14,
+      "unittest": 14,
+      "time": 12,
+      "dotenv": 12,
+      "scripts": 11,
+      "requests": 10,
+      "akshare": 9,
+      "collections": 9,
+      "asyncio": 6,
+      "re": 5,
+      "math": 5,
+      "argparse": 5,
+      "functools": 4,
+      "hashlib": 3,
+      "urllib": 3,
+      "itertools": 3,
+      "apscheduler": 3,
+      "socketserver": 3,
+      "enum": 2,
+      "sqlite3": 2,
+      "base64": 2,
+      "hmac": 2,
+      "inspect": 2,
+      "socket": 2,
+      "websockets": 2,
+      "types": 2,
+      "warnings": 1,
+      "uuid": 1,
+      "contextlib": 1,
+      "abc": 1,
+      "logging": 1,
+      "ast": 1,
+      "signal": 1,
+      "importlib": 1,
+      "run_backtest": 1,
+      "glob": 1
+    },
+    "hits": [
+      {
+        "file": "atrade/backtest/api.py",
+        "line": 307,
+        "token": "app.state",
+        "text": "\"\"\"从 request.app.state 取 notifier；测试时为 None。\"\"\""
+      },
+      {
+        "file": "atrade/backtest/api.py",
+        "line": 309,
+        "token": "app.state",
+        "text": "notifier = getattr(request.app.state, \"notifier\", None)"
+      },
+      {
+        "file": "atrade/backtest/sweep.py",
+        "line": 220,
+        "token": "settings",
+        "text": "f\"`PUT /api/t-settings/{symbol}` \""
+      },
+      {
+        "file": "atrade/web/app.py",
+        "line": 7,
+        "token": "settings",
+        "text": "- GET /api/t-settings"
+      },
+      {
+        "file": "atrade/web/app.py",
+        "line": 8,
+        "token": "settings",
+        "text": "- PUT /api/t-settings/{symbol}"
+      },
+      {
+        "file": "atrade/web/app.py",
+        "line": 63,
+        "token": "settings",
+        "text": "t_settings = storage.read_t_settings()"
+      },
+      {
+        "file": "atrade/web/app.py",
+        "line": 69,
+        "token": "settings",
+        "text": "override = dict(t_settings[\"symbols\"].get(h2.get(\"symbol\"), {}))"
+      },
+      {
+        "file": "atrade/web/app.py",
+        "line": 70,
+        "token": "settings",
+        "text": "effective = dict(t_settings[\"defaults\"])"
+      },
+      {
+        "file": "atrade/web/app.py",
+        "line": 74,
+        "token": "settings",
+        "text": "h2[\"trailing_defaults\"] = t_settings[\"defaults\"]"
+      },
+      {
+        "file": "atrade/web/app.py",
+        "line": 97,
+        "token": "settings",
+        "text": "validated[\"t_settings\"] = storage.update_t_settings(sym, trailing)"
+      },
+      {
+        "file": "atrade/web/app.py",
+        "line": 108,
+        "token": "settings",
+        "text": "storage.remove_t_settings(removed)"
+      },
+      {
+        "file": "atrade/web/app.py",
+        "line": 116,
+        "token": "settings",
+        "text": "@app.get(\"/api/t-settings\", dependencies=[Depends(require_bearer)])"
+      },
+      {
+        "file": "atrade/web/app.py",
+        "line": 117,
+        "token": "settings",
+        "text": "def get_t_settings() -> dict:"
+      },
+      {
+        "file": "atrade/web/app.py",
+        "line": 118,
+        "token": "settings",
+        "text": "return storage.read_t_settings()"
+      },
+      {
+        "file": "atrade/web/app.py",
+        "line": 121,
+        "token": "settings",
+        "text": "@app.put(\"/api/t-settings/{symbol}\", dependencies=[Depends(require_bearer)])"
+      },
+      {
+        "file": "atrade/web/app.py",
+        "line": 122,
+        "token": "settings",
+        "text": "def put_t_settings(symbol: str, patch: dict) -> dict:"
+      },
+      {
+        "file": "atrade/web/app.py",
+        "line": 124,
+        "token": "settings",
+        "text": "return storage.update_t_settings(symbol, patch)"
+      },
+      {
+        "file": "atrade/web/app.py",
+        "line": 226,
+        "token": "include_router",
+        "text": "app.include_router(backtest_router, dependencies=[Depends(require_bearer)])"
+      },
+      {
+        "file": "atrade/web/storage.py",
+        "line": 113,
+        "token": "settings",
+        "text": "def read_t_settings() -> dict:"
+      },
+      {
+        "file": "atrade/web/storage.py",
+        "line": 134,
+        "token": "settings",
+        "text": "def update_t_settings(symbol: str, patch: dict) -> dict:"
+      },
+      {
+        "file": "atrade/web/storage.py",
+        "line": 143,
+        "token": "settings",
+        "text": "validated_patch = validate_t_settings_patch(patch)"
+      },
+      {
+        "file": "atrade/web/storage.py",
+        "line": 171,
+        "token": "settings",
+        "text": "settings = read_t_settings()"
+      },
+      {
+        "file": "atrade/web/storage.py",
+        "line": 172,
+        "token": "settings",
+        "text": "override = settings[\"symbols\"].get(normalized_symbol, {})"
+      },
+      {
+        "file": "atrade/web/storage.py",
+        "line": 173,
+        "token": "settings",
+        "text": "effective = dict(settings[\"defaults\"])"
+      },
+      {
+        "file": "atrade/web/storage.py",
+        "line": 179,
+        "token": "settings",
+        "text": "\"defaults\": settings[\"defaults\"],"
+      },
+      {
+        "file": "atrade/web/storage.py",
+        "line": 183,
+        "token": "settings",
+        "text": "def remove_t_settings(symbol: str) -> None:"
+      },
+      {
+        "file": "atrade/web/storage.py",
+        "line": 319,
+        "token": "settings",
+        "text": "def validate_t_settings_patch(patch: dict) -> dict:"
+      },
+      {
+        "file": "tests/test_backtest_sweep.py",
+        "line": 107,
+        "token": "settings",
+        "text": "assert \"PUT /api/t-settings/600522\" in md"
+      },
+      {
+        "file": "tests/test_web_app.py",
+        "line": 142,
+        "token": "settings",
+        "text": "def test_holdings_include_effective_t_settings(monkeypatch, tmp_path):"
+      },
+      {
+        "file": "tests/test_web_app.py",
+        "line": 172,
+        "token": "settings",
+        "text": "def test_put_t_settings_updates_monitor_override(monkeypatch, tmp_path):"
+      },
+      {
+        "file": "tests/test_web_app.py",
+        "line": 189,
+        "token": "settings",
+        "text": "\"/api/t-settings/600522\","
+      },
+      {
+        "file": "tests/test_web_app.py",
+        "line": 197,
+        "token": "settings",
+        "text": "def test_put_t_settings_rejects_unknown_holding(monkeypatch):"
+      },
+      {
+        "file": "tests/test_web_app.py",
+        "line": 208,
+        "token": "settings",
+        "text": "\"/api/t-settings/600519\","
+      },
+      {
+        "file": "tests/test_web_e2e.py",
+        "line": 108,
+        "token": "settings",
+        "text": "def test_put_t_settings_then_reload(fake_scheduler):"
+      },
+      {
+        "file": "tests/test_web_e2e.py",
+        "line": 113,
+        "token": "settings",
+        "text": "\"/api/t-settings/600522\","
+      },
+      {
+        "file": "tests/test_web_storage.py",
+        "line": 107,
+        "token": "settings",
+        "text": "def test_update_t_settings_writes_only_current_holdings(tmp_path, monkeypatch):"
+      },
+      {
+        "file": "tests/test_web_storage.py",
+        "line": 130,
+        "token": "settings",
+        "text": "result = storage.update_t_settings("
+      },
+      {
+        "file": "tests/test_web_storage.py",
+        "line": 145,
+        "token": "settings",
+        "text": "def test_clear_t_settings_falls_back_to_defaults(tmp_path, monkeypatch):"
+      },
+      {
+        "file": "tests/test_web_storage.py",
+        "line": 164,
+        "token": "settings",
+        "text": "result = storage.update_t_settings("
+      },
+      {
+        "file": "tests/test_web_storage.py",
+        "line": 175,
+        "token": "settings",
+        "text": "def test_update_t_settings_rejects_non_holding(tmp_path, monkeypatch):"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

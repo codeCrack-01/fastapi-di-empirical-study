@@ -1,0 +1,273 @@
+{
+  "full_name": "hseag/evidense",
+  "commit_sha": "15d6a97127a5d1ba40246a9719a08b84756f75e3",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 39,
+    "files_production": 39,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 39,
+    "py_loc": 6196,
+    "import_table": {
+      "hse": 30,
+      "json": 9,
+      "os": 7,
+      "argparse": 6,
+      "enum": 6,
+      "fastapi": 6,
+      "logging": 5,
+      "sys": 4,
+      "socket": 4,
+      "pathlib": 4,
+      "uvicorn": 4,
+      "serial": 3,
+      "shlex": 3,
+      "math": 3,
+      "urllib": 3,
+      "datetime": 3,
+      "threading": 3,
+      "time": 2,
+      "tempfile": 2,
+      "traceback": 1,
+      "base64": 1,
+      "typing": 1,
+      "pydantic": 1,
+      "contextlib": 1,
+      "csv": 1,
+      "opentrons": 1,
+      "random": 1
+    },
+    "hits": [
+      {
+        "file": "api/python/hse/evidense/__init__.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from .devicesettings import DeviceSettings"
+      },
+      {
+        "file": "api/python/hse/evidense/devicesettings.py",
+        "line": 7,
+        "token": "settings",
+        "text": "\"\"\"Device-specific wavelength settings used for purity correction.\"\"\""
+      },
+      {
+        "file": "api/python/hse/evidense/devicesettings.py",
+        "line": 10,
+        "token": "settings",
+        "text": "\"\"\"Initialize device settings."
+      },
+      {
+        "file": "api/python/hse/evidense/devicesettings.py",
+        "line": 25,
+        "token": "settings",
+        "text": "\"\"\"Convert the settings to a JSON-compatible dictionary.\"\"\""
+      },
+      {
+        "file": "api/python/hse/evidense/devicesettings.py",
+        "line": 32,
+        "token": "settings",
+        "text": "\"\"\"Read device-specific wavelength settings from a device.\"\"\""
+      },
+      {
+        "file": "api/python/hse/evidense/devicesettings.py",
+        "line": 33,
+        "token": "settings",
+        "text": "device_settings = DeviceSettings()"
+      },
+      {
+        "file": "api/python/hse/evidense/devicesettings.py",
+        "line": 36,
+        "token": "settings",
+        "text": "device_settings.center_wavelength_260 = device.get(Index.LED260NM_CENTER_WAVE_LENGTH) / 1000.0"
+      },
+      {
+        "file": "api/python/hse/evidense/devicesettings.py",
+        "line": 41,
+        "token": "settings",
+        "text": "device_settings.center_wavelength_280 = device.get(Index.LED280NM_CENTER_WAVE_LENGTH) / 1000.0"
+      },
+      {
+        "file": "api/python/hse/evidense/devicesettings.py",
+        "line": 44,
+        "token": "settings",
+        "text": "return device_settings"
+      },
+      {
+        "file": "api/python/hse/evidense/devicesettings.py",
+        "line": 48,
+        "token": "settings",
+        "text": "\"\"\"Create device settings from a JSON dictionary.\"\"\""
+      },
+      {
+        "file": "api/python/hse/evidense/measurement.py",
+        "line": 112,
+        "token": "settings",
+        "text": "def absorbance(self, factor_a_buffer_blank = Quadruple(0.0), device_settings = None):"
+      },
+      {
+        "file": "api/python/hse/evidense/measurement.py",
+        "line": 115,
+        "token": "settings",
+        "text": "if not device_settings is None:"
+      },
+      {
+        "file": "api/python/hse/evidense/measurement.py",
+        "line": 116,
+        "token": "settings",
+        "text": "a280_real        = self._get_theoretical_dna_absorption(device_settings.center_wavelength_280)"
+      },
+      {
+        "file": "api/python/hse/evidense/measurement.py",
+        "line": 567,
+        "token": "settings",
+        "text": "def algorithm_v9(self, factor_a_buffer_blank, device_settings = None):"
+      },
+      {
+        "file": "api/python/hse/evidense/measurement.py",
+        "line": 568,
+        "token": "settings",
+        "text": "a_sample_minus_blank = self.absorbance(factor_a_buffer_blank = factor_a_buffer_blank, device_settings = device_settings)"
+      },
+      {
+        "file": "api/python/hse/evidense/measurement.py",
+        "line": 590,
+        "token": "settings",
+        "text": "def ds_dna(self, factor_a_buffer_blank, cuvettePathLength = DEFAULT_CUVETTE_PATH_LENGTH, device_settings = None):"
+      },
+      {
+        "file": "api/python/hse/evidense/measurement.py",
+        "line": 591,
+        "token": "settings",
+        "text": "return self.algorithm_v9(factor_a_buffer_blank, device_settings).value260 * 50 * 10 / cuvettePathLength # 50ng/ul * 10mm / 1.04mm"
+      },
+      {
+        "file": "api/python/hse/evidense/measurement.py",
+        "line": 593,
+        "token": "settings",
+        "text": "def ss_dna(self, factor_a_buffer_blank, cuvettePathLength = DEFAULT_CUVETTE_PATH_LENGTH, device_settings = None):"
+      },
+      {
+        "file": "api/python/hse/evidense/measurement.py",
+        "line": 594,
+        "token": "settings",
+        "text": "return self.algorithm_v9(factor_a_buffer_blank, device_settings).value260 * 33 * 10 / cuvettePathLength # 33ng/ul * 10mm / 1.04mm"
+      },
+      {
+        "file": "api/python/hse/evidense/measurement.py",
+        "line": 596,
+        "token": "settings",
+        "text": "def ss_rna(self, factor_a_buffer_blank, cuvettePathLength = DEFAULT_CUVETTE_PATH_LENGTH, device_settings = None):"
+      },
+      {
+        "file": "api/python/hse/evidense/measurement.py",
+        "line": 597,
+        "token": "settings",
+        "text": "return self.algorithm_v9(factor_a_buffer_blank, device_settings).value260 * 40 * 10 / cuvettePathLength # 40ng/ul * 10mm / 1.04mm"
+      },
+      {
+        "file": "api/python/hse/evidense/measurement.py",
+        "line": 599,
+        "token": "settings",
+        "text": "def purity_ratio_260_280(self, factor_a_buffer_blank, device_settings = None):"
+      },
+      {
+        "file": "api/python/hse/evidense/measurement.py",
+        "line": 600,
+        "token": "settings",
+        "text": "aNNN = self.algorithm_v9(factor_a_buffer_blank, device_settings)"
+      },
+      {
+        "file": "api/python/hse/evidense/measurement.py",
+        "line": 606,
+        "token": "settings",
+        "text": "def purity_ratio_260_230(self, factor_a_buffer_blank, device_settings = None):"
+      },
+      {
+        "file": "api/python/hse/evidense/measurement.py",
+        "line": 607,
+        "token": "settings",
+        "text": "aNNN = self.algorithm_v9(factor_a_buffer_blank, device_settings)"
+      },
+      {
+        "file": "api/python/hse/evidense/measurement.py",
+        "line": 613,
+        "token": "settings",
+        "text": "def results(self, factors, device_settings = None):"
+      },
+      {
+        "file": "api/python/hse/evidense/measurement.py",
+        "line": 614,
+        "token": "settings",
+        "text": "absorbance = self.absorbance(factor_a_buffer_blank = factors.f_a_buffer_blank, device_settings = device_settings)"
+      },
+      {
+        "file": "api/python/hse/evidense/measurement.py",
+        "line": 615,
+        "token": "settings",
+        "text": "aNNN = self.algorithm_v9(factor_a_buffer_blank = factors.f_a_buffer_blank, device_settings = device_settings)"
+      },
+      {
+        "file": "api/python/hse/evidense/run.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from .devicesettings import DeviceSettings"
+      },
+      {
+        "file": "api/python/hse/evidense/run.py",
+        "line": 53,
+        "token": "settings",
+        "text": "no_purity_ratio_260_280_correction: Disable device-settings-based"
+      },
+      {
+        "file": "api/python/hse/evidense/run.py",
+        "line": 102,
+        "token": "settings",
+        "text": "self._device_settings = DeviceSettings.from_device(self.device)"
+      },
+      {
+        "file": "api/python/hse/evidense/run.py",
+        "line": 103,
+        "token": "settings",
+        "text": "self.storage.add_dict(DictKeys.ADJUSTMENTS, self._device_settings.to_json())"
+      },
+      {
+        "file": "api/python/hse/evidense/run.py",
+        "line": 105,
+        "token": "settings",
+        "text": "self._device_settings = None"
+      },
+      {
+        "file": "api/python/hse/evidense/run.py",
+        "line": 264,
+        "token": "settings",
+        "text": "entry.apply_results(factors = self._factors, device_settings = self._device_settings)"
+      },
+      {
+        "file": "api/python/hse/evidense/storage.py",
+        "line": 36,
+        "token": "settings",
+        "text": "def apply_results(self, factors, device_settings):"
+      },
+      {
+        "file": "api/python/hse/evidense/storage.py",
+        "line": 38,
+        "token": "settings",
+        "text": "self.node[DictKeys.RESULTS] = self.measurement.results(factors = factors, device_settings = device_settings).to_json()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 36
+}

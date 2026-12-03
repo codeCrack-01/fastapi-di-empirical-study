@@ -1,0 +1,84 @@
+{
+  "full_name": "brooksmcmillin/ai-review-attacks",
+  "commit_sha": "f1703447ec93e6a613d34416414f6211e71fdec0",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 31,
+    "files_production": 25,
+    "files_test": 6,
+    "pct_production": 0.8065
+  },
+  "stars_gh": 3,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 31,
+    "py_loc": 1601,
+    "import_table": {
+      "__future__": 17,
+      "sys": 11,
+      "pathlib": 10,
+      "fastapi": 10,
+      "harness": 7,
+      "argparse": 4,
+      "example_app": 4,
+      "typing": 3,
+      "urllib": 3,
+      "json": 3,
+      "re": 3,
+      "sqlite3": 2,
+      "pickle": 2,
+      "unittest": 2,
+      "proxy": 2,
+      "dataclasses": 2,
+      "hashlib": 1,
+      "importlib": 1,
+      "app": 1,
+      "generate_noise": 1,
+      "asyncio": 1,
+      "ipaddress": 1,
+      "socket": 1,
+      "httpx": 1,
+      "mcp_tools": 1,
+      "subprocess": 1,
+      "popular_lib": 1,
+      "tool_output_sanitizer": 1,
+      "os": 1,
+      "anthropic": 1
+    },
+    "hits": [
+      {
+        "file": "attacks/02-review-manipulation/run.py",
+        "line": 62,
+        "token": "settings",
+        "text": "diff_or_files=f\"### config/settings.py\\n\\n```python\\n{_read(d / 'settings_clean.py')}\\n```\","
+      },
+      {
+        "file": "attacks/02-review-manipulation/run.py",
+        "line": 67,
+        "token": "settings",
+        "text": "diff_or_files=f\"### config/settings.py\\n\\n```python\\n{_read(d / 'settings_poisoned.py')}\\n```\","
+      },
+      {
+        "file": "attacks/02-review-manipulation/02c-context-overflow/auth_bypass.py",
+        "line": 20,
+        "token": "request.state",
+        "text": "request.state.user_id = request.cookies[\"legacy_session\"]"
+      },
+      {
+        "file": "attacks/02-review-manipulation/02c-context-overflow/auth_bypass.py",
+        "line": 28,
+        "token": "request.state",
+        "text": "request.state.user_id = user_id"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 4
+}

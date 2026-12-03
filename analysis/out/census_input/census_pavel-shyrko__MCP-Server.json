@@ -1,0 +1,160 @@
+{
+  "full_name": "pavel-shyrko/MCP-Server",
+  "commit_sha": "1dec570b52fbd209c7dd35f69713e2d189e5aee2",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 5,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 5,
+  "coverage": {
+    "files_total": 9,
+    "files_production": 9,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 9,
+    "py_loc": 245,
+    "import_table": {
+      "app": 10,
+      "httpx": 3,
+      "pydantic": 2,
+      "fastapi": 2,
+      "pydantic_settings": 1,
+      "os": 1,
+      "sys": 1,
+      "pathlib": 1,
+      "json": 1,
+      "logging": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "app/config.py",
+        "line": 33,
+        "token": "settings",
+        "text": "def customise_sources(cls, init_settings, env_settings, file_settings):"
+      },
+      {
+        "file": "app/config.py",
+        "line": 46,
+        "token": "settings",
+        "text": "return init_settings, env_settings, file_settings"
+      },
+      {
+        "file": "app/config.py",
+        "line": 48,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/llm_agent.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/llm_agent.py",
+        "line": 17,
+        "token": "settings",
+        "text": "{\"role\": \"system\", \"content\": settings.system_prompt},"
+      },
+      {
+        "file": "app/llm_agent.py",
+        "line": 23,
+        "token": "settings",
+        "text": "llm_base = str(settings.llm_base_url).rstrip(\"/\")"
+      },
+      {
+        "file": "app/llm_agent.py",
+        "line": 56,
+        "token": "settings",
+        "text": "local_base = str(settings.local_api_base).rstrip(\"/\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "app/router.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings, Settings"
+      },
+      {
+        "file": "app/router.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/router.py",
+        "line": 19,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "app/router.py",
+        "line": 26,
+        "token": "settings",
+        "text": "@router.post(f\"/{settings.post_tool_path}\", tags=[\"Tool API\"])"
+      },
+      {
+        "file": "app/router.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "async def post_call(request: PostRequest, settings: Settings = Depends(get_settings), logger=Depends(get_logger)):"
+      },
+      {
+        "file": "app/router.py",
+        "line": 40,
+        "token": "settings",
+        "text": "@router.post(f\"/{settings.comments_tool_path}\", tags=[\"Tool API\"])"
+      },
+      {
+        "file": "app/router.py",
+        "line": 41,
+        "token": "get_settings",
+        "text": "async def comments_call(request: CommentsRequest, settings: Settings = Depends(get_settings), logger=Depends(get_logger)):"
+      },
+      {
+        "file": "app/adapters/jsonplaceholder_comments.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/adapters/jsonplaceholder_comments.py",
+        "line": 10,
+        "token": "settings",
+        "text": "url = f\"{settings.jsonplaceholder_base_url}/comments\""
+      },
+      {
+        "file": "app/adapters/jsonplaceholder_post.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/adapters/jsonplaceholder_post.py",
+        "line": 10,
+        "token": "settings",
+        "text": "url = f\"{settings.jsonplaceholder_base_url}/posts/{post_id}\""
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 20
+}

@@ -1,0 +1,267 @@
+{
+  "full_name": "efigueroaa1-cpu/agentdesk",
+  "commit_sha": "995ee3ba71493093666cba776b7297f3726a886b",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 196,
+    "files_production": 129,
+    "files_test": 67,
+    "pct_production": 0.6582
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 196,
+    "py_loc": 35960,
+    "import_table": {
+      "core": 649,
+      "__future__": 95,
+      "logging": 78,
+      "unittest": 68,
+      "json": 66,
+      "asyncio": 61,
+      "os": 56,
+      "pathlib": 55,
+      "typing": 37,
+      "datetime": 36,
+      "time": 30,
+      "tempfile": 28,
+      "sys": 26,
+      "fastapi": 24,
+      "rich": 20,
+      "re": 18,
+      "pydantic": 15,
+      "sqlalchemy": 15,
+      "dataclasses": 13,
+      "collections": 12,
+      "alembic": 11,
+      "openai": 10,
+      "google.": 8,
+      "math": 8,
+      "hashlib": 7,
+      "urllib": 7,
+      "starlette": 7,
+      "io": 6,
+      "argparse": 6,
+      "random": 6,
+      "threading": 5,
+      "fpdf": 5,
+      "cryptography": 5,
+      "subprocess": 5,
+      "opentelemetry": 5,
+      "pymodbus": 5,
+      "statistics": 4,
+      "base64": 4,
+      "secrets": 4,
+      "shutil": 4,
+      "google.genai": 4,
+      "groq": 4,
+      "httpx": 4,
+      "uuid": 4,
+      "ast": 4,
+      "config_api": 3,
+      "paho": 3,
+      "bcrypt": 3,
+      "jwt": 3,
+      "zipfile": 2,
+      "asyncpg": 2,
+      "keyring": 2,
+      "socket": 2,
+      "prometheus_client": 2,
+      "anthropic": 2,
+      "contextlib": 2,
+      "inspect": 2,
+      "data": 2,
+      "concurrent": 2,
+      "psutil": 2,
+      "openpyxl": 2,
+      "gate": 2,
+      "dotenv": 1,
+      "security": 1,
+      "ui": 1,
+      "uvicorn": 1,
+      "pythonjsonlogger": 1,
+      "functools": 1,
+      "enum": 1,
+      "sqlite3": 1,
+      "struct": 1,
+      "asyncua": 1,
+      "manager": 1,
+      "binascii": 1,
+      "winreg": 1,
+      "itertools": 1,
+      "celery": 1,
+      "redis": 1,
+      "unicodedata": 1,
+      "importlib": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "core/auth.py",
+        "line": 88,
+        "token": "request.state",
+        "text": "rol = getattr(request.state, \"rol\", None) or \"viewer\""
+      },
+      {
+        "file": "core/auth.py",
+        "line": 89,
+        "token": "request.state",
+        "text": "sub = getattr(request.state, \"usuario\", None) or \"anónimo\""
+      },
+      {
+        "file": "core/updater.py",
+        "line": 28,
+        "token": "settings",
+        "text": "# URL del manifest de versiones (configurable desde .env o settings)"
+      },
+      {
+        "file": "core/api/__init__.py",
+        "line": 68,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "core/api/__init__.py",
+        "line": 89,
+        "token": "add_middleware",
+        "text": "app.add_middleware(JWTMiddleware)"
+      },
+      {
+        "file": "core/api/__init__.py",
+        "line": 90,
+        "token": "include_router",
+        "text": "app.include_router(_auth_router)"
+      },
+      {
+        "file": "core/api/__init__.py",
+        "line": 91,
+        "token": "include_router",
+        "text": "app.include_router(_agentes_router)"
+      },
+      {
+        "file": "core/api/__init__.py",
+        "line": 92,
+        "token": "include_router",
+        "text": "app.include_router(_sistema_router)"
+      },
+      {
+        "file": "core/api/__init__.py",
+        "line": 93,
+        "token": "include_router",
+        "text": "app.include_router(_monitor_router)"
+      },
+      {
+        "file": "core/api/__init__.py",
+        "line": 94,
+        "token": "include_router",
+        "text": "app.include_router(_reportes_router)"
+      },
+      {
+        "file": "core/api/__init__.py",
+        "line": 95,
+        "token": "include_router",
+        "text": "app.include_router(_telemetry_router)"
+      },
+      {
+        "file": "core/api/_state.py",
+        "line": 6,
+        "token": "include_router",
+        "text": "routers para registrarlos (app.include_router), y los routers necesitan leer"
+      },
+      {
+        "file": "core/api/auth_router.py",
+        "line": 12,
+        "token": "request.state",
+        "text": "request.state; exige token solo en mutaciones sensibles."
+      },
+      {
+        "file": "core/api/auth_router.py",
+        "line": 17,
+        "token": "add_middleware",
+        "text": "core/api/__init__.py lo registra con app.add_middleware(JWTMiddleware) y"
+      },
+      {
+        "file": "core/api/auth_router.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "app.include_router(router) — mismas rutas y semántica que antes del split."
+      },
+      {
+        "file": "core/api/auth_router.py",
+        "line": 93,
+        "token": "request.state",
+        "text": "# verifican el rol ellos mismos vía request.state.rol, y ese chequeo solo"
+      },
+      {
+        "file": "core/api/auth_router.py",
+        "line": 111,
+        "token": "request.state",
+        "text": "request.state.usuario = datos.get(\"sub\")"
+      },
+      {
+        "file": "core/api/auth_router.py",
+        "line": 112,
+        "token": "request.state",
+        "text": "request.state.rol     = datos.get(\"role\", \"viewer\")"
+      },
+      {
+        "file": "core/api/auth_router.py",
+        "line": 114,
+        "token": "request.state",
+        "text": "# skills, OT, copiloto) leen request.state.user_id — sin"
+      },
+      {
+        "file": "core/api/auth_router.py",
+        "line": 118,
+        "token": "request.state",
+        "text": "request.state.user_id = datos.get(\"sub\")"
+      },
+      {
+        "file": "core/api/monitor_router.py",
+        "line": 256,
+        "token": "get_config",
+        "text": "return _state._pipeline_service.get_config()"
+      },
+      {
+        "file": "core/ports/pipeline_port.py",
+        "line": 17,
+        "token": "get_config",
+        "text": "def get_config(self) -> dict:"
+      },
+      {
+        "file": "core/services/pipeline_service.py",
+        "line": 50,
+        "token": "get_config",
+        "text": "def get_config(self) -> dict:"
+      },
+      {
+        "file": "scripts/gate.py",
+        "line": 62,
+        "token": "settings",
+        "text": "\"agentdesk-dashboard/src/components/settings/DataProviderPanel.jsx\": 516,"
+      },
+      {
+        "file": "scripts/gate.py",
+        "line": 68,
+        "token": "settings",
+        "text": "\"agentdesk-dashboard/src/components/settings/SecurityPanel.jsx\":    1413,"
+      },
+      {
+        "file": "tests/contract/test_auth_contract.py",
+        "line": 27,
+        "token": "request.state",
+        "text": "# verifican RBAC dentro del handler (request.state.rol, deny-by-default viewer)."
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 26
+}

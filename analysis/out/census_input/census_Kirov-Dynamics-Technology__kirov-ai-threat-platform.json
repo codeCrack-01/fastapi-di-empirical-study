@@ -1,0 +1,188 @@
+{
+  "full_name": "Kirov-Dynamics-Technology/kirov-ai-threat-platform",
+  "commit_sha": "dda9000faff0a88e44ea4689aab306d15a83eea7",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 34,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 34,
+  "coverage": {
+    "files_total": 25,
+    "files_production": 25,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 25,
+    "py_loc": 1366,
+    "import_table": {
+      "sqlalchemy": 26,
+      "models": 15,
+      "database": 14,
+      "datetime": 14,
+      "fastapi": 13,
+      "config": 4,
+      "typing": 4,
+      "pydantic": 3,
+      "detection": 2,
+      "contextlib": 1,
+      "api": 1,
+      "monitoring": 1,
+      "auth": 1,
+      "math": 1,
+      "jose": 1,
+      "passlib": 1,
+      "pydantic_settings": 1,
+      "json": 1,
+      "re": 1,
+      "pathlib": 1
+    },
+    "hits": [
+      {
+        "file": "server/main.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from config.settings import settings"
+      },
+      {
+        "file": "server/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "server/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "server/main.py",
+        "line": 26,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True, allow_methods=[\"*\"], allow_headers=[\"*\"])"
+      },
+      {
+        "file": "server/main.py",
+        "line": 27,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware, allowed_hosts=[\"*\"])"
+      },
+      {
+        "file": "server/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "server/api/auth_routes.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from config.settings import settings"
+      },
+      {
+        "file": "server/api/router.py",
+        "line": 13,
+        "token": "include_router",
+        "text": "api_router.include_router(auth_router)"
+      },
+      {
+        "file": "server/api/router.py",
+        "line": 14,
+        "token": "include_router",
+        "text": "api_router.include_router(threat_router)"
+      },
+      {
+        "file": "server/api/router.py",
+        "line": 15,
+        "token": "include_router",
+        "text": "api_router.include_router(alert_router)"
+      },
+      {
+        "file": "server/api/router.py",
+        "line": 16,
+        "token": "include_router",
+        "text": "api_router.include_router(incident_router)"
+      },
+      {
+        "file": "server/api/router.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "api_router.include_router(logs_router)"
+      },
+      {
+        "file": "server/api/router.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "api_router.include_router(analytics_router)"
+      },
+      {
+        "file": "server/api/router.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "api_router.include_router(dashboard_router)"
+      },
+      {
+        "file": "server/auth/handler.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from config.settings import settings"
+      },
+      {
+        "file": "server/auth/handler.py",
+        "line": 14,
+        "token": "settings",
+        "text": "oauth2_scheme = OAuth2PasswordBearer(tokenUrl=f\"{settings.api_v1_prefix}/auth/login\")"
+      },
+      {
+        "file": "server/auth/handler.py",
+        "line": 35,
+        "token": "settings",
+        "text": "expires_delta = timedelta(minutes=settings.access_token_expire_minutes)"
+      },
+      {
+        "file": "server/auth/handler.py",
+        "line": 39,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)"
+      },
+      {
+        "file": "server/auth/handler.py",
+        "line": 45,
+        "token": "settings",
+        "text": "token, settings.jwt_secret, algorithms=[settings.jwt_algorithm]"
+      },
+      {
+        "file": "server/config/settings.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "server/config/settings.py",
+        "line": 65,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "server/database/connection.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from config.settings import settings"
+      },
+      {
+        "file": "server/database/connection.py",
+        "line": 5,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, echo=settings.debug, pool_size=20, max_overflow=10)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 23
+}

@@ -1,0 +1,153 @@
+{
+  "full_name": "itsdaibend/proth",
+  "commit_sha": "79cfa346fff1d736266f5a64daffa07cb9bd3f20",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 38,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 38,
+  "coverage": {
+    "files_total": 23,
+    "files_production": 22,
+    "files_test": 1,
+    "pct_production": 0.9565
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 23,
+    "py_loc": 1365,
+    "import_table": {
+      "sqlalchemy": 12,
+      "aiogram": 10,
+      "fastapi": 5,
+      "uuid": 4,
+      "datetime": 4,
+      "logging": 4,
+      "app": 4,
+      "tortoise": 4,
+      "alembic": 3,
+      "utils": 3,
+      "keyboards": 3,
+      "misc": 3,
+      "typing": 2,
+      "config": 2,
+      "handlers": 2,
+      "aiohttp": 2,
+      "models": 2,
+      "states": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "contextlib": 1,
+      "enum": 1,
+      "pydantic": 1,
+      "hashlib": 1,
+      "secrets": 1,
+      "jwt": 1,
+      "pwdlib": 1,
+      "os": 1,
+      "dotenv": 1,
+      "database": 1,
+      "bot_logging": 1,
+      "random": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "apps/api/app/config.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "apps/api/app/database.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "apps/api/app/database.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "engine = create_engine(get_settings().database_url, pool_pre_ping=True)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 48,
+        "token": "get_settings",
+        "text": "expires_at=datetime.now(timezone.utc) + timedelta(days=get_settings().refresh_token_days),"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 105,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 107,
+        "token": "get_settings",
+        "text": "allow_origins=get_settings().allowed_origins,"
+      },
+      {
+        "file": "apps/api/app/security.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "apps/api/app/security.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/security.py",
+        "line": 37,
+        "token": "settings",
+        "text": "\"exp\": now + timedelta(minutes=settings.access_token_minutes),"
+      },
+      {
+        "file": "apps/api/app/security.py",
+        "line": 40,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.jwt_secret, algorithm=\"HS256\")"
+      },
+      {
+        "file": "apps/api/app/security.py",
+        "line": 60,
+        "token": "get_settings",
+        "text": "get_settings().jwt_secret,"
+      },
+      {
+        "file": "apps/api/migrations/env.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "apps/api/migrations/env.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 15
+}

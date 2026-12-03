@@ -1,0 +1,292 @@
+{
+  "full_name": "swyss/home-dashboard",
+  "commit_sha": "82fb291c405950d7086ff51b1526f7ef672317db",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 24,
+    "files_production": 24,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 24,
+    "py_loc": 1222,
+    "import_table": {
+      "app": 27,
+      "fastapi": 12,
+      "datetime": 7,
+      "pydantic": 4,
+      "pathlib": 3,
+      "loguru": 3,
+      "typing": 3,
+      "threading": 2,
+      "starlette": 2,
+      "multiprocessing": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "psutil": 1,
+      "pydantic_settings": 1,
+      "sys": 1,
+      "shelve": 1,
+      "os": 1,
+      "platform": 1,
+      "time": 1,
+      "pandas": 1,
+      "asyncio": 1,
+      "httpx": 1
+    },
+    "hits": [
+      {
+        "file": "src/backend/main.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "src/backend/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "src/backend/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "src/backend/main.py",
+        "line": 32,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/backend/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "src/backend/main.py",
+        "line": 41,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api\")"
+      },
+      {
+        "file": "src/backend/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "mount_frontend(app, settings.frontend_dist)"
+      },
+      {
+        "file": "src/backend/app/api/router.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.api.endpoints import health, plants, settings, system, tasks, weather"
+      },
+      {
+        "file": "src/backend/app/api/router.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "api_router.include_router(health.router)"
+      },
+      {
+        "file": "src/backend/app/api/router.py",
+        "line": 12,
+        "token": "include_router",
+        "text": "api_router.include_router(system.router)"
+      },
+      {
+        "file": "src/backend/app/api/router.py",
+        "line": 13,
+        "token": "include_router",
+        "text": "api_router.include_router(settings.router)"
+      },
+      {
+        "file": "src/backend/app/api/router.py",
+        "line": 14,
+        "token": "include_router",
+        "text": "api_router.include_router(plants.router)"
+      },
+      {
+        "file": "src/backend/app/api/router.py",
+        "line": 15,
+        "token": "include_router",
+        "text": "api_router.include_router(tasks.router)"
+      },
+      {
+        "file": "src/backend/app/api/router.py",
+        "line": 16,
+        "token": "include_router",
+        "text": "api_router.include_router(weather.router)"
+      },
+      {
+        "file": "src/backend/app/api/endpoints/settings.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.models.settings import AppSettings"
+      },
+      {
+        "file": "src/backend/app/api/endpoints/settings.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.services.settings_service import settings_service"
+      },
+      {
+        "file": "src/backend/app/api/endpoints/settings.py",
+        "line": 6,
+        "token": "settings",
+        "text": "router = APIRouter(prefix=\"/settings\", tags=[\"settings\"])"
+      },
+      {
+        "file": "src/backend/app/api/endpoints/settings.py",
+        "line": 9,
+        "token": "settings",
+        "text": "# Application settings endpoints"
+      },
+      {
+        "file": "src/backend/app/api/endpoints/settings.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "def get_settings() -> AppSettings:"
+      },
+      {
+        "file": "src/backend/app/api/endpoints/settings.py",
+        "line": 15,
+        "token": "settings",
+        "text": "return settings_service.get()"
+      },
+      {
+        "file": "src/backend/app/api/endpoints/settings.py",
+        "line": 19,
+        "token": "settings",
+        "text": "def update_settings(settings: AppSettings) -> AppSettings:"
+      },
+      {
+        "file": "src/backend/app/api/endpoints/settings.py",
+        "line": 20,
+        "token": "settings",
+        "text": "return settings_service.save(settings)"
+      },
+      {
+        "file": "src/backend/app/api/endpoints/weather.py",
+        "line": 28,
+        "token": "settings",
+        "text": "@router.get(\"/settings\")"
+      },
+      {
+        "file": "src/backend/app/api/endpoints/weather.py",
+        "line": 29,
+        "token": "settings",
+        "text": "def get_weather_settings() -> WeatherSettings:"
+      },
+      {
+        "file": "src/backend/app/api/endpoints/weather.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "return weather_service.get_settings()"
+      },
+      {
+        "file": "src/backend/app/api/endpoints/weather.py",
+        "line": 33,
+        "token": "settings",
+        "text": "@router.put(\"/settings\")"
+      },
+      {
+        "file": "src/backend/app/api/endpoints/weather.py",
+        "line": 34,
+        "token": "settings",
+        "text": "def update_weather_settings(settings: WeatherSettings) -> WeatherSettings:"
+      },
+      {
+        "file": "src/backend/app/api/endpoints/weather.py",
+        "line": 35,
+        "token": "settings",
+        "text": "return weather_service.save_settings(settings)"
+      },
+      {
+        "file": "src/backend/app/core/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/backend/app/core/config.py",
+        "line": 41,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "src/backend/app/core/config.py",
+        "line": 44,
+        "token": "settings",
+        "text": "settings.data_path.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "src/backend/app/core/config.py",
+        "line": 45,
+        "token": "settings",
+        "text": "settings.shelve_file.parent.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "src/backend/app/core/config.py",
+        "line": 46,
+        "token": "settings",
+        "text": "settings.weather_parquet_dir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "src/backend/app/core/logger.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "src/backend/app/core/logger.py",
+        "line": 17,
+        "token": "settings",
+        "text": "level=settings.log_level,"
+      },
+      {
+        "file": "src/backend/app/core/logger.py",
+        "line": 28,
+        "token": "settings",
+        "text": "log_file = settings.data_path / \"logs\" / \"app.log\""
+      },
+      {
+        "file": "src/backend/app/core/logger.py",
+        "line": 33,
+        "token": "settings",
+        "text": "level=settings.log_level,"
+      },
+      {
+        "file": "src/backend/app/core/persistence.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "src/backend/app/core/persistence.py",
+        "line": 14,
+        "token": "settings",
+        "text": "self._path = settings.shelve_path_str"
+      },
+      {
+        "file": "src/backend/app/core/timeseries.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

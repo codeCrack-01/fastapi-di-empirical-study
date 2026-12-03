@@ -1,0 +1,338 @@
+{
+  "full_name": "liu-kan/pdf2othersAPI",
+  "commit_sha": "9c7356a2c387b28c5154ac9be1c25ec53ed68232",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 14,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 14,
+  "coverage": {
+    "files_total": 72,
+    "files_production": 61,
+    "files_test": 11,
+    "pct_production": 0.8472
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 74,
+    "py_loc": 13413,
+    "import_table": {
+      "app": 104,
+      "typing": 42,
+      "sqlalchemy": 38,
+      "pathlib": 33,
+      "fastapi": 22,
+      "datetime": 19,
+      "asyncio": 16,
+      "structlog": 14,
+      "sys": 13,
+      "exceptions": 12,
+      "os": 11,
+      "config": 10,
+      "json": 8,
+      "time": 8,
+      "logger": 7,
+      "traceback": 6,
+      "uuid": 6,
+      "tempfile": 6,
+      "dataclasses": 6,
+      "scanner": 6,
+      "pytest": 6,
+      "pydantic": 5,
+      "shutil": 5,
+      "requests": 5,
+      "api_client": 5,
+      "starlette": 4,
+      "enum": 4,
+      "logging": 4,
+      "storage": 4,
+      "path_manager": 4,
+      "subprocess": 3,
+      "httpx": 3,
+      "hashlib": 3,
+      "unittest": 3,
+      "main": 2,
+      "secrets": 2,
+      "base64": 2,
+      "bcrypt": 2,
+      "functools": 2,
+      "aiofiles": 2,
+      "signal": 2,
+      "random": 2,
+      "tqdm": 2,
+      "progress": 2,
+      "math": 2,
+      "asyncpg": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "dotenv": 1,
+      "platform": 1,
+      "importlib": 1,
+      "pydantic_settings": 1,
+      "tools": 1,
+      "blake3": 1,
+      "multiprocessing": 1,
+      "queue": 1,
+      "threading": 1,
+      "setuptools": 1,
+      "click": 1,
+      "cli": 1,
+      "processor": 1,
+      "re": 1,
+      "b64_fname": 1,
+      "concurrent": 1,
+      "downloader": 1,
+      "mimetypes": 1,
+      "pytest_asyncio": 1,
+      "io": 1
+    },
+    "hits": [
+      {
+        "file": "fix_enum_migration.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "fix_enum_migration.py",
+        "line": 12,
+        "token": "settings",
+        "text": "conn = await asyncpg.connect(settings.database.url)"
+      },
+      {
+        "file": "main.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "main.py",
+        "line": 67,
+        "token": "settings",
+        "text": "settings.storage.pdfs_path.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "main.py",
+        "line": 68,
+        "token": "settings",
+        "text": "settings.storage.tmp_trs_dir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "main.py",
+        "line": 101,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "main.py",
+        "line": 110,
+        "token": "add_middleware",
+        "text": "app.add_middleware(ErrorHandlingMiddleware)"
+      },
+      {
+        "file": "main.py",
+        "line": 111,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RateLimitMiddleware, max_requests=100, window_seconds=60)"
+      },
+      {
+        "file": "main.py",
+        "line": 112,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestSizeMiddleware)"
+      },
+      {
+        "file": "main.py",
+        "line": 113,
+        "token": "add_middleware",
+        "text": "app.add_middleware(ResponseTimeMiddleware)"
+      },
+      {
+        "file": "main.py",
+        "line": 114,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestLoggingMiddleware)"
+      },
+      {
+        "file": "main.py",
+        "line": 117,
+        "token": "settings",
+        "text": "if settings.auth_enabled:"
+      },
+      {
+        "file": "main.py",
+        "line": 118,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "main.py",
+        "line": 121,
+        "token": "settings",
+        "text": "api_key_header=settings.api_key_header"
+      },
+      {
+        "file": "main.py",
+        "line": 125,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "main.py",
+        "line": 126,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)  # 认证路由（在其他路由之前）"
+      },
+      {
+        "file": "main.py",
+        "line": 127,
+        "token": "include_router",
+        "text": "app.include_router(convert_router)"
+      },
+      {
+        "file": "main.py",
+        "line": 128,
+        "token": "include_router",
+        "text": "app.include_router(async_convert_router)  # 异步转换路由"
+      },
+      {
+        "file": "main.py",
+        "line": 129,
+        "token": "include_router",
+        "text": "app.include_router(status_router)"
+      },
+      {
+        "file": "main.py",
+        "line": 130,
+        "token": "include_router",
+        "text": "app.include_router(static_router)"
+      },
+      {
+        "file": "main.py",
+        "line": 150,
+        "token": "settings",
+        "text": "host=settings.api.host,"
+      },
+      {
+        "file": "main.py",
+        "line": 151,
+        "token": "settings",
+        "text": "port=settings.api.port,"
+      },
+      {
+        "file": "main.py",
+        "line": 153,
+        "token": "settings",
+        "text": "log_level=settings.log_level.lower()"
+      },
+      {
+        "file": "test_auth_integration.py",
+        "line": 52,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "test_auth_integration.py",
+        "line": 53,
+        "token": "settings",
+        "text": "print(f\"   ✅ 配置系统正常，认证已{'启用' if settings.auth_enabled else '禁用'}\")"
+      },
+      {
+        "file": "verify_async_system.py",
+        "line": 84,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "verify_async_system.py",
+        "line": 97,
+        "token": "settings",
+        "text": "if hasattr(settings, attr):"
+      },
+      {
+        "file": "verify_async_system.py",
+        "line": 98,
+        "token": "settings",
+        "text": "value = getattr(settings, attr)"
+      },
+      {
+        "file": "app/config.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 293,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/config.py",
+        "line": 297,
+        "token": "settings",
+        "text": "settings.validate_required_configs()"
+      },
+      {
+        "file": "app/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 18,
+        "token": "settings",
+        "text": "settings.database.async_url,"
+      },
+      {
+        "file": "app/database.py",
+        "line": 19,
+        "token": "settings",
+        "text": "echo=settings.log_level.upper() == \"DEBUG\","
+      },
+      {
+        "file": "app/api/async_convert.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/api/async_convert.py",
+        "line": 66,
+        "token": "settings",
+        "text": "if file_size_mb > settings.performance.max_file_size_mb:"
+      },
+      {
+        "file": "app/api/async_convert.py",
+        "line": 69,
+        "token": "settings",
+        "text": "detail=f\"File too large. Maximum size: {settings.performance.max_file_size_mb}MB\""
+      },
+      {
+        "file": "app/api/async_convert.py",
+        "line": 134,
+        "token": "settings",
+        "text": "check_interval_seconds=settings.task_check_interval,"
+      },
+      {
+        "file": "app/api/async_convert.py",
+        "line": 204,
+        "token": "settings",
+        "text": "check_interval_seconds=settings.task_check_interval,"
+      },
+      {
+        "file": "app/api/async_convert.py",
+        "line": 259,
+        "token": "settings",
+        "text": "check_interval_seconds=settings.task_check_interval,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

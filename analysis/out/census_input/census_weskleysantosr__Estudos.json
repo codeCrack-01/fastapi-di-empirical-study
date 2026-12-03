@@ -1,0 +1,177 @@
+{
+  "full_name": "weskleysantosr/Estudos",
+  "commit_sha": "8e5159fb92c5cf288e7d6495f68bc6054a8f952d",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 21,
+    "files_production": 19,
+    "files_test": 2,
+    "pct_production": 0.9048
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 21,
+    "py_loc": 2004,
+    "import_table": {
+      "app": 16,
+      "__future__": 12,
+      "fastapi": 7,
+      "logging": 6,
+      "slowapi": 5,
+      "os": 5,
+      "collections": 4,
+      "sys": 4,
+      "requests": 4,
+      "contextlib": 3,
+      "starlette": 3,
+      "pydantic": 2,
+      "unittest": 2,
+      "pyspark": 2,
+      "typing": 2,
+      "databricks": 2,
+      "time": 2,
+      "json": 2,
+      "pathlib": 2,
+      "dotenv": 2,
+      "cachetools": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "psycopg_pool": 1,
+      "pytest": 1,
+      "datetime": 1,
+      "dataclasses": 1,
+      "urllib3": 1,
+      "databricks_writer": 1,
+      "digi_api_client": 1,
+      "psycopg": 1,
+      "html": 1,
+      "streamlit": 1
+    },
+    "hits": [
+      {
+        "file": "digimon-lakehouse/api/app/cache.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "digimon-lakehouse/api/app/cache.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "_cache: TTLCache = TTLCache(maxsize=256, ttl=get_settings().api_cache_ttl_seconds or 1)"
+      },
+      {
+        "file": "digimon-lakehouse/api/app/config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "digimon-lakehouse/api/app/config.py",
+        "line": 28,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "digimon-lakehouse/api/app/db.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "digimon-lakehouse/api/app/db.py",
+        "line": 28,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "digimon-lakehouse/api/app/db.py",
+        "line": 30,
+        "token": "settings",
+        "text": "conninfo=settings.pg_reader_dsn,"
+      },
+      {
+        "file": "digimon-lakehouse/api/app/main.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "digimon-lakehouse/api/app/main.py",
+        "line": 42,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "digimon-lakehouse/api/app/main.py",
+        "line": 51,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "digimon-lakehouse/api/app/main.py",
+        "line": 53,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SlowAPIMiddleware)"
+      },
+      {
+        "file": "digimon-lakehouse/api/app/main.py",
+        "line": 55,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "digimon-lakehouse/api/app/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins_list,"
+      },
+      {
+        "file": "digimon-lakehouse/api/app/main.py",
+        "line": 62,
+        "token": "add_middleware",
+        "text": "app.add_middleware(GZipMiddleware, minimum_size=1024)"
+      },
+      {
+        "file": "digimon-lakehouse/api/app/main.py",
+        "line": 63,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "digimon-lakehouse/api/app/main.py",
+        "line": 80,
+        "token": "include_router",
+        "text": "app.include_router(digimons.router)"
+      },
+      {
+        "file": "digimon-lakehouse/api/app/main.py",
+        "line": 81,
+        "token": "include_router",
+        "text": "app.include_router(stats.router)"
+      },
+      {
+        "file": "digimon-lakehouse/api/app/security.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "digimon-lakehouse/api/app/security.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "limiter = Limiter(key_func=get_remote_address, default_limits=[f\"{get_settings().api_rate_limit_per_minute}/minute\"])"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 19
+}

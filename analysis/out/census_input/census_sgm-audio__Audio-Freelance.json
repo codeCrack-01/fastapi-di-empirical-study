@@ -1,0 +1,324 @@
+{
+  "full_name": "sgm-audio/Audio-Freelance",
+  "commit_sha": "e5e9e8e4fe0b4de7205ba634cff54b84a64098a1",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 61,
+    "files_production": 45,
+    "files_test": 16,
+    "pct_production": 0.7377
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 63,
+    "py_loc": 8920,
+    "import_table": {
+      "leads": 48,
+      "search": 32,
+      "scoring": 29,
+      "config": 15,
+      "datetime": 14,
+      "generate": 13,
+      "pathlib": 11,
+      "re": 11,
+      "fastapi": 10,
+      "research": 10,
+      "graph": 9,
+      "api": 8,
+      "httpx": 8,
+      "pytest": 8,
+      "contextlib": 7,
+      "dataclasses": 7,
+      "uuid": 6,
+      "debug": 6,
+      "os": 6,
+      "sys": 6,
+      "typing": 6,
+      "__future__": 5,
+      "yaml": 5,
+      "shutil": 4,
+      "json": 4,
+      "chromadb": 4,
+      "logging": 4,
+      "slowapi": 3,
+      "urllib": 3,
+      "pydantic": 3,
+      "assets": 3,
+      "asyncio": 3,
+      "time": 2,
+      "uvicorn": 2,
+      "argparse": 2,
+      "collections": 2,
+      "ollama": 2,
+      "pydantic_settings": 1,
+      "string": 1,
+      "sentry_sdk": 1,
+      "signal": 1,
+      "socket": 1,
+      "subprocess": 1,
+      "prometheus_client": 1,
+      "contextvars": 1,
+      "structlog": 1,
+      "pythonjsonlogger": 1,
+      "langgraph": 1,
+      "enum": 1,
+      "difflib": 1,
+      "tenacity": 1,
+      "html": 1,
+      "main": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Centralized configuration via pydantic-settings."
+      },
+      {
+        "file": "config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "Import `settings` from this module everywhere."
+      },
+      {
+        "file": "config.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "config.py",
+        "line": 90,
+        "token": "settings",
+        "text": "settings = Settings()  # type: ignore[call-arg]  # pydantic-settings loads from .env"
+      },
+      {
+        "file": "main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "setup_logging(log_level=settings.log_level)"
+      },
+      {
+        "file": "main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "_api_key = settings.api_key"
+      },
+      {
+        "file": "main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "rotation_days = settings.cold_rotation_days"
+      },
+      {
+        "file": "main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "extra_list = settings.as_cors_list()"
+      },
+      {
+        "file": "main.py",
+        "line": 66,
+        "token": "settings",
+        "text": "if settings.sentry_dsn:"
+      },
+      {
+        "file": "main.py",
+        "line": 70,
+        "token": "settings",
+        "text": "dsn=settings.sentry_dsn,"
+      },
+      {
+        "file": "main.py",
+        "line": 71,
+        "token": "settings",
+        "text": "environment=settings.environment,"
+      },
+      {
+        "file": "main.py",
+        "line": 72,
+        "token": "settings",
+        "text": "traces_sample_rate=1.0 if settings.environment == \"development\" else 0.1,"
+      },
+      {
+        "file": "main.py",
+        "line": 84,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "main.py",
+        "line": 87,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "main.py",
+        "line": 149,
+        "token": "include_router",
+        "text": "app.include_router(public, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "main.py",
+        "line": 150,
+        "token": "include_router",
+        "text": "app.include_router(router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "main.py",
+        "line": 200,
+        "token": "settings",
+        "text": "host=settings.host,"
+      },
+      {
+        "file": "main.py",
+        "line": 201,
+        "token": "settings",
+        "text": "port=settings.port,"
+      },
+      {
+        "file": "run.py",
+        "line": 244,
+        "token": "settings",
+        "text": "# .env is required for settings import; empty search keys still boot but limit Prospect."
+      },
+      {
+        "file": "run.py",
+        "line": 249,
+        "token": "settings",
+        "text": "f\"{YELLOW}[WARN]{NC} .env missing — copy .env.example (settings need it to import). \""
+      },
+      {
+        "file": "api/auth.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 21,
+        "token": "settings",
+        "text": "api_key = settings.api_key"
+      },
+      {
+        "file": "api/routes.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "api/routes.py",
+        "line": 245,
+        "token": "settings",
+        "text": "\"rotation_due_days\": settings.cold_rotation_days,"
+      },
+      {
+        "file": "debug/diagnostics.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "debug/diagnostics.py",
+        "line": 113,
+        "token": "settings",
+        "text": "(\"TAVILY_API_KEY\", settings.tavily_api_key),"
+      },
+      {
+        "file": "debug/diagnostics.py",
+        "line": 114,
+        "token": "settings",
+        "text": "(\"SERPER_API_KEY\", settings.serper_api_key),"
+      },
+      {
+        "file": "debug/diagnostics.py",
+        "line": 115,
+        "token": "settings",
+        "text": "(\"FIRECRAWL_API_KEY\", settings.firecrawl_api_key),"
+      },
+      {
+        "file": "generate/rate.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "generate/rate.py",
+        "line": 5,
+        "token": "settings",
+        "text": "MIN_RATE_CAD = settings.min_rate_cad"
+      },
+      {
+        "file": "generate/rate.py",
+        "line": 6,
+        "token": "settings",
+        "text": "HOURLY_FLOOR_CAD = settings.hourly_floor_cad"
+      },
+      {
+        "file": "leads/schema.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "leads/schema.py",
+        "line": 17,
+        "token": "settings",
+        "text": "PREFERRED_NICHES: list[str] = settings.as_niche_list()"
+      },
+      {
+        "file": "leads/store.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "leads/store.py",
+        "line": 18,
+        "token": "settings",
+        "text": "CHROMA_COLLECTION_LEADS: str = settings.chroma_collection_leads"
+      },
+      {
+        "file": "leads/store.py",
+        "line": 19,
+        "token": "settings",
+        "text": "CHROMA_COLLECTION_OUTREACH: str = settings.chroma_collection_outreach"
+      },
+      {
+        "file": "leads/store.py",
+        "line": 20,
+        "token": "settings",
+        "text": "EMBEDDING_MODEL: str = settings.embedding_model"
+      },
+      {
+        "file": "leads/store.py",
+        "line": 21,
+        "token": "settings",
+        "text": "DEDUP_SIMILARITY_THRESHOLD: float = settings.dedup_similarity_threshold"
+      },
+      {
+        "file": "leads/store.py",
+        "line": 24,
+        "token": "settings",
+        "text": "Path(settings.leads_data_dir)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

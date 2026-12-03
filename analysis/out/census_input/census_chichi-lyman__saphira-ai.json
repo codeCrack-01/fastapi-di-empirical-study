@@ -1,0 +1,287 @@
+{
+  "full_name": "chichi-lyman/saphira-ai",
+  "commit_sha": "932f77daf7c3d81e347b0e26cb12d03f04c8fc64",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 191,
+    "files_production": 169,
+    "files_test": 22,
+    "pct_production": 0.8848
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 191,
+    "py_loc": 12484,
+    "import_table": {
+      "src": 128,
+      "typing": 109,
+      "__future__": 75,
+      "dataclasses": 39,
+      "logging": 37,
+      "os": 32,
+      "asyncio": 19,
+      "time": 17,
+      "enum": 15,
+      "json": 14,
+      "pydantic": 13,
+      "pytest": 13,
+      "fastapi": 12,
+      "uuid": 10,
+      "hashlib": 8,
+      "requests": 8,
+      "datetime": 7,
+      "saphira": 7,
+      "re": 7,
+      "pathlib": 6,
+      "sqlalchemy": 5,
+      "urllib": 5,
+      "dotenv": 4,
+      "core": 4,
+      "httpx": 4,
+      "celery": 3,
+      "storage": 3,
+      "sys": 3,
+      "secrets": 3,
+      "csv": 3,
+      "unittest": 3,
+      "hmac": 2,
+      "flask": 2,
+      "stripe": 2,
+      "redis": 2,
+      "cryptography": 2,
+      "argparse": 2,
+      "functools": 2,
+      "math": 2,
+      "traceback": 2,
+      "openai": 2,
+      "google.": 2,
+      "threading": 2,
+      "random": 2,
+      "html": 2,
+      "observability": 1,
+      "uvicorn": 1,
+      "ast": 1,
+      "tools": 1,
+      "starlette": 1,
+      "governance": 1,
+      "decimal": 1,
+      "finance": 1,
+      "prometheus_client": 1,
+      "pydantic_settings": 1,
+      "websocket": 1,
+      "collections": 1,
+      "main": 1,
+      "inspect": 1,
+      "subprocess": 1,
+      "github": 1,
+      "numpy": 1,
+      "queue": 1,
+      "sounddevice": 1,
+      "faster_whisper": 1
+    },
+    "hits": [
+      {
+        "file": "main.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from src.config.settings import get_settings, validate_environment"
+      },
+      {
+        "file": "main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "settings = validate_environment(strict=False)"
+      },
+      {
+        "file": "main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "allowed_origins = settings.allowed_origins_list()"
+      },
+      {
+        "file": "main.py",
+        "line": 36,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "main.py",
+        "line": 44,
+        "token": "add_middleware",
+        "text": "app.add_middleware(AuditEventMiddleware)"
+      },
+      {
+        "file": "main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "app.include_router(chat_router, prefix=\"/api\")"
+      },
+      {
+        "file": "main.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "app.include_router(device_router, prefix=\"/api\")"
+      },
+      {
+        "file": "main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "app.include_router(tiktok_router, prefix=\"/api\")"
+      },
+      {
+        "file": "main.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(platform_router, prefix=\"/api\")"
+      },
+      {
+        "file": "main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(control_plane_router)"
+      },
+      {
+        "file": "main.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "app.include_router(telemetry_router)"
+      },
+      {
+        "file": "main.py",
+        "line": 63,
+        "token": "settings",
+        "text": "\"environment\": settings.environment,"
+      },
+      {
+        "file": "main.py",
+        "line": 69,
+        "token": "settings",
+        "text": "report = settings.validation_report()"
+      },
+      {
+        "file": "main.py",
+        "line": 81,
+        "token": "settings",
+        "text": "uvicorn.run(app, host=\"0.0.0.0\", port=settings.port)"
+      },
+      {
+        "file": "core/audit_middleware.py",
+        "line": 26,
+        "token": "request.state",
+        "text": "tenant_id = getattr(request.state, \"tenant_id\", None) or request.headers.get(\"X-Tenant-ID\", \"unknown\")"
+      },
+      {
+        "file": "core/audit_middleware.py",
+        "line": 27,
+        "token": "request.state",
+        "text": "actor_did = getattr(request.state, \"actor_did\", None) or request.headers.get(\"X-Agent-DID\", \"did:saphira:system:anonymous\")"
+      },
+      {
+        "file": "scripts/validate_env.py",
+        "line": 43,
+        "token": "settings",
+        "text": "from src.config.settings import validate_environment"
+      },
+      {
+        "file": "scripts/validate_env.py",
+        "line": 47,
+        "token": "settings",
+        "text": "settings = validate_environment(strict=args.strict)"
+      },
+      {
+        "file": "scripts/validate_env.py",
+        "line": 56,
+        "token": "settings",
+        "text": "report = settings.validation_report()"
+      },
+      {
+        "file": "src/api/tiktok_router.py",
+        "line": 68,
+        "token": "settings",
+        "text": "headers={\"Location\": f\"{frontend.rstrip('/')}/settings/tiktok?connected=1&open_id={token.open_id}\"},"
+      },
+      {
+        "file": "src/config/__init__.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from src.config.settings import Settings, get_settings, validate_environment"
+      },
+      {
+        "file": "src/config/__init__.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "__all__ = [\"Settings\", \"get_settings\", \"validate_environment\"]"
+      },
+      {
+        "file": "src/config/settings.py",
+        "line": 2,
+        "token": "settings",
+        "text": "Saphira AI — validated environment settings."
+      },
+      {
+        "file": "src/config/settings.py",
+        "line": 5,
+        "token": "settings",
+        "text": "then validates types and presence rules via pydantic-settings."
+      },
+      {
+        "file": "src/config/settings.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/config/settings.py",
+        "line": 18,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from environment variables / dotenv files.\"\"\""
+      },
+      {
+        "file": "src/config/settings.py",
+        "line": 125,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/config/settings.py",
+        "line": 126,
+        "token": "settings",
+        "text": "\"\"\"Cached settings singleton for application use.\"\"\""
+      },
+      {
+        "file": "src/config/settings.py",
+        "line": 137,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "src/config/settings.py",
+        "line": 138,
+        "token": "settings",
+        "text": "if strict and not settings.has_any_llm_provider():"
+      },
+      {
+        "file": "src/config/settings.py",
+        "line": 142,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "src/core/saphira_voice.py",
+        "line": 54,
+        "token": "settings",
+        "text": "\"voice_settings\": {"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 32
+}

@@ -1,0 +1,232 @@
+{
+  "full_name": "SHalimoosavi/SYJ-LaunchPad",
+  "commit_sha": "105268c4878842476f8e734f699abe4565fb883a",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 2,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 2,
+  "coverage": {
+    "files_total": 19,
+    "files_production": 18,
+    "files_test": 1,
+    "pct_production": 0.9474
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 19,
+    "py_loc": 509,
+    "import_table": {
+      "app": 14,
+      "sqlalchemy": 10,
+      "fastapi": 7,
+      "slowapi": 3,
+      "logging": 2,
+      "collections": 2,
+      "typing": 2,
+      "pydantic": 2,
+      "asyncio": 1,
+      "alembic": 1,
+      "contextlib": 1,
+      "starlette": 1,
+      "dataclasses": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "os": 1,
+      "sys": 1,
+      "structlog": 1,
+      "uuid": 1,
+      "datetime": 1,
+      "pytest": 1,
+      "httpx": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 21,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "backend/app/api_router.py",
+        "line": 3,
+        "token": "include_router",
+        "text": "Adding a new feature = add one `include_router` line here. This is the only"
+      },
+      {
+        "file": "backend/app/api_router.py",
+        "line": 13,
+        "token": "include_router",
+        "text": "api_router.include_router(health_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 4,
+        "token": "settings",
+        "text": "with overridden settings/dependencies."
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "configure_logging(settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "limiter = Limiter(key_func=get_remote_address, default_limits=[settings.rate_limit_default])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 30,
+        "token": "settings",
+        "text": "logger.info(\"startup\", environment=settings.environment)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if not settings.is_production else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "redoc_url=\"/redoc\" if not settings.is_production else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.api_v1_prefix)"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 66,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 67,
+        "token": "settings",
+        "text": "\"\"\"Cached settings singleton. Use as a FastAPI dependency.\"\"\""
+      },
+      {
+        "file": "backend/app/core/logging.py",
+        "line": 12,
+        "token": "settings",
+        "text": "def configure_logging(settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/app/core/logging.py",
+        "line": 16,
+        "token": "settings",
+        "text": "level=logging.DEBUG if settings.debug else logging.INFO,"
+      },
+      {
+        "file": "backend/app/core/logging.py",
+        "line": 28,
+        "token": "settings",
+        "text": "if not settings.is_production"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 17,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 18,
+        "token": "settings",
+        "text": "echo=settings.debug,"
+      },
+      {
+        "file": "backend/app/features/health/routes.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/features/health/routes.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "backend/app/features/health/routes.py",
+        "line": 21,
+        "token": "settings",
+        "text": "environment=settings.environment,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 30
+}

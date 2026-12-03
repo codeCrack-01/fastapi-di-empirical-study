@@ -1,0 +1,300 @@
+{
+  "full_name": "dhananjay8/fortinet-job-service",
+  "commit_sha": "404dfbc8d1d9414ac359454454aeed2c42e88b82",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 22,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 22,
+  "coverage": {
+    "files_total": 68,
+    "files_production": 47,
+    "files_test": 21,
+    "pct_production": 0.6912
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 69,
+    "py_loc": 3694,
+    "import_table": {
+      "app": 123,
+      "typing": 20,
+      "fastapi": 19,
+      "datetime": 16,
+      "pytest": 15,
+      "starlette": 7,
+      "collections": 6,
+      "elasticsearch": 6,
+      "time": 4,
+      "dataclasses": 4,
+      "pydantic": 4,
+      "asyncio": 3,
+      "structlog": 3,
+      "uuid": 3,
+      "json": 2,
+      "enum": 2,
+      "os": 2,
+      "tests": 2,
+      "contextlib": 1,
+      "jose": 1,
+      "bcrypt": 1,
+      "redis": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "logging": 1,
+      "re": 1,
+      "__future__": 1,
+      "argparse": 1,
+      "random": 1,
+      "pathlib": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.config.settings import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "client = get_es_client(settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "await create_jobs_index(client, settings.es_index)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 31,
+        "token": "app.state",
+        "text": "app.state.start_time = time.time()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 37,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "if not settings.secret_key:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 55,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SearchRateLimitMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 56,
+        "token": "add_middleware",
+        "text": "app.add_middleware(JWTAuthMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 57,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestLoggingMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(jobs.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 74,
+        "token": "get_settings",
+        "text": "version=get_settings().app_version,"
+      },
+      {
+        "file": "app/api/health.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config.settings import get_settings"
+      },
+      {
+        "file": "app/api/health.py",
+        "line": 18,
+        "token": "app.state",
+        "text": "uptime = round(time.time() - request.app.state.start_time, 3)"
+      },
+      {
+        "file": "app/api/health.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "version=get_settings().app_version,"
+      },
+      {
+        "file": "app/api/jobs.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config.settings import Settings, get_settings"
+      },
+      {
+        "file": "app/api/jobs.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "app/api/jobs.py",
+        "line": 26,
+        "token": "settings",
+        "text": "return JobRepository(get_es_client(settings), settings.es_index)"
+      },
+      {
+        "file": "app/api/jobs.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/api/jobs.py",
+        "line": 33,
+        "token": "settings",
+        "text": "if settings.redis_url:"
+      },
+      {
+        "file": "app/api/jobs.py",
+        "line": 37,
+        "token": "settings",
+        "text": "_cache = RedisCache(settings.redis_url, settings.cache_ttl_seconds)"
+      },
+      {
+        "file": "app/api/jobs.py",
+        "line": 39,
+        "token": "settings",
+        "text": "_cache = MemoryCache(settings.cache_ttl_seconds)"
+      },
+      {
+        "file": "app/api/jobs.py",
+        "line": 41,
+        "token": "settings",
+        "text": "_cache = MemoryCache(settings.cache_ttl_seconds)"
+      },
+      {
+        "file": "app/auth/dependencies.py",
+        "line": 7,
+        "token": "request.state",
+        "text": "user = getattr(request.state, \"user\", None)"
+      },
+      {
+        "file": "app/auth/jwt.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config.settings import Settings, get_settings"
+      },
+      {
+        "file": "app/auth/jwt.py",
+        "line": 18,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "app/auth/jwt.py",
+        "line": 28,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)"
+      },
+      {
+        "file": "app/auth/jwt.py",
+        "line": 31,
+        "token": "settings",
+        "text": "def create_access_token(user_id: str, role: str, settings: Settings | None = None) -> str:"
+      },
+      {
+        "file": "app/auth/jwt.py",
+        "line": 32,
+        "token": "settings",
+        "text": "if settings is None:"
+      },
+      {
+        "file": "app/auth/jwt.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/auth/jwt.py",
+        "line": 38,
+        "token": "settings",
+        "text": "timedelta(minutes=settings.access_token_expire_minutes),"
+      },
+      {
+        "file": "app/auth/jwt.py",
+        "line": 39,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "app/auth/jwt.py",
+        "line": 43,
+        "token": "settings",
+        "text": "def create_refresh_token(user_id: str, role: str, settings: Settings | None = None) -> str:"
+      },
+      {
+        "file": "app/auth/jwt.py",
+        "line": 44,
+        "token": "settings",
+        "text": "if settings is None:"
+      },
+      {
+        "file": "app/auth/jwt.py",
+        "line": 45,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/auth/jwt.py",
+        "line": 50,
+        "token": "settings",
+        "text": "timedelta(days=settings.refresh_token_expire_days),"
+      },
+      {
+        "file": "app/auth/jwt.py",
+        "line": 51,
+        "token": "settings",
+        "text": "settings,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

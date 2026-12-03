@@ -1,0 +1,309 @@
+{
+  "full_name": "jakgyamfi/knowledgeforge-ai",
+  "commit_sha": "97d5e3897d2447a75e042f06de4eee91b2374aa2",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 13,
+    "files_production": 11,
+    "files_test": 2,
+    "pct_production": 0.8462
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 13,
+    "py_loc": 4340,
+    "import_table": {
+      "__future__": 9,
+      "pathlib": 9,
+      "knowledgeforge": 9,
+      "logging": 7,
+      "openai": 7,
+      "json": 6,
+      "datetime": 5,
+      "typing": 5,
+      "re": 4,
+      "anthropic": 4,
+      "shutil": 4,
+      "fastapi": 4,
+      "pydantic": 3,
+      "os": 3,
+      "keyring": 3,
+      "mimetypes": 2,
+      "urllib": 2,
+      "llama_api_client": 2,
+      "whisper": 2,
+      "gzip": 2,
+      "threading": 2,
+      "pypdf": 2,
+      "docx": 2,
+      "base64": 1,
+      "ipaddress": 1,
+      "socket": 1,
+      "time": 1,
+      "xml": 1,
+      "html": 1,
+      "argparse": 1,
+      "getpass": 1,
+      "sys": 1,
+      "uvicorn": 1,
+      "dataclasses": 1,
+      "sqlite3": 1,
+      "collections": 1,
+      "the": 1,
+      "contextlib": 1,
+      "uuid": 1
+    },
+    "hits": [
+      {
+        "file": "src/knowledgeforge/ai.py",
+        "line": 228,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, library: Library) -> None:"
+      },
+      {
+        "file": "src/knowledgeforge/ai.py",
+        "line": 229,
+        "token": "settings",
+        "text": "self.settings, self.library = settings, library"
+      },
+      {
+        "file": "src/knowledgeforge/ai.py",
+        "line": 238,
+        "token": "settings",
+        "text": "return self.library.get_setting(\"ai_provider\", self.settings.ai_provider)"
+      },
+      {
+        "file": "src/knowledgeforge/ai.py",
+        "line": 242,
+        "token": "settings",
+        "text": "return self.library.get_setting(\"ai_model\", self.settings.ai_model)"
+      },
+      {
+        "file": "src/knowledgeforge/ai.py",
+        "line": 251,
+        "token": "settings",
+        "text": "return list(json.loads(self.settings.provider_catalog.read_text(encoding=\"utf-8\"))[\"providers\"])"
+      },
+      {
+        "file": "src/knowledgeforge/ai.py",
+        "line": 262,
+        "token": "settings",
+        "text": "endpoint = self.settings.ollama_url if config.get(\"adapter\") == \"ollama\" else config.get(\"base_url\", \"\")"
+      },
+      {
+        "file": "src/knowledgeforge/ai.py",
+        "line": 360,
+        "token": "settings",
+        "text": "with urllib.request.urlopen(f\"{self.settings.ollama_url.rstrip('/')}/api/tags\", timeout=2) as response:"
+      },
+      {
+        "file": "src/knowledgeforge/ai.py",
+        "line": 371,
+        "token": "settings",
+        "text": "f\"{self.settings.ollama_url.rstrip('/')}/api/chat\","
+      },
+      {
+        "file": "src/knowledgeforge/ai.py",
+        "line": 553,
+        "token": "settings",
+        "text": "f\"{self.settings.ollama_url.rstrip('/')}/api/chat\","
+      },
+      {
+        "file": "src/knowledgeforge/ai.py",
+        "line": 641,
+        "token": "settings",
+        "text": "f\"Default book: {self.settings.default_project}\\nSOURCE NOTE ID: {note_id}\\n\\n{note['transcript']}\""
+      },
+      {
+        "file": "src/knowledgeforge/ai.py",
+        "line": 647,
+        "token": "settings",
+        "text": "result[\"project_name\"] = self.settings.default_project"
+      },
+      {
+        "file": "src/knowledgeforge/ai.py",
+        "line": 1018,
+        "token": "settings",
+        "text": "self.library.set_settings("
+      },
+      {
+        "file": "src/knowledgeforge/cli.py",
+        "line": 22,
+        "token": "settings",
+        "text": "def _provider_secret(settings: Settings, provider: str) -> str:"
+      },
+      {
+        "file": "src/knowledgeforge/cli.py",
+        "line": 24,
+        "token": "settings",
+        "text": "catalog = json.loads(settings.provider_catalog.read_text(encoding=\"utf-8\"))"
+      },
+      {
+        "file": "src/knowledgeforge/cli.py",
+        "line": 31,
+        "token": "settings",
+        "text": "def manage_secrets(settings: Settings, action: str, provider: str | None) -> int:"
+      },
+      {
+        "file": "src/knowledgeforge/cli.py",
+        "line": 35,
+        "token": "settings",
+        "text": "catalog = json.loads(settings.provider_catalog.read_text(encoding=\"utf-8\"))"
+      },
+      {
+        "file": "src/knowledgeforge/cli.py",
+        "line": 42,
+        "token": "settings",
+        "text": "name = _provider_secret(settings, provider)"
+      },
+      {
+        "file": "src/knowledgeforge/cli.py",
+        "line": 56,
+        "token": "settings",
+        "text": "def configure_logging(settings: Settings, verbose: bool = False) -> None:"
+      },
+      {
+        "file": "src/knowledgeforge/cli.py",
+        "line": 59,
+        "token": "settings",
+        "text": "settings.logs,"
+      },
+      {
+        "file": "src/knowledgeforge/cli.py",
+        "line": 61,
+        "token": "settings",
+        "text": "max_mb=settings.log_max_mb,"
+      },
+      {
+        "file": "src/knowledgeforge/cli.py",
+        "line": 62,
+        "token": "settings",
+        "text": "backups=settings.log_backups,"
+      },
+      {
+        "file": "src/knowledgeforge/cli.py",
+        "line": 66,
+        "token": "settings",
+        "text": "def verify(settings: Settings) -> int:"
+      },
+      {
+        "file": "src/knowledgeforge/cli.py",
+        "line": 89,
+        "token": "settings",
+        "text": "(\"Inbox\", settings.inbox),"
+      },
+      {
+        "file": "src/knowledgeforge/cli.py",
+        "line": 90,
+        "token": "settings",
+        "text": "(\"Recordings\", settings.recordings),"
+      },
+      {
+        "file": "src/knowledgeforge/cli.py",
+        "line": 91,
+        "token": "settings",
+        "text": "(\"Transcripts\", settings.transcripts),"
+      },
+      {
+        "file": "src/knowledgeforge/cli.py",
+        "line": 92,
+        "token": "settings",
+        "text": "(\"Database\", settings.database),"
+      },
+      {
+        "file": "src/knowledgeforge/cli.py",
+        "line": 116,
+        "token": "settings",
+        "text": "settings = Settings.load()"
+      },
+      {
+        "file": "src/knowledgeforge/cli.py",
+        "line": 117,
+        "token": "settings",
+        "text": "configure_logging(settings, args.verbose)"
+      },
+      {
+        "file": "src/knowledgeforge/cli.py",
+        "line": 120,
+        "token": "settings",
+        "text": "return manage_secrets(settings, args.action, args.provider)"
+      },
+      {
+        "file": "src/knowledgeforge/cli.py",
+        "line": 125,
+        "token": "settings",
+        "text": "return verify(settings)"
+      },
+      {
+        "file": "src/knowledgeforge/cli.py",
+        "line": 126,
+        "token": "settings",
+        "text": "pipeline = TranscriptionPipeline(settings, Library(settings.database))"
+      },
+      {
+        "file": "src/knowledgeforge/cli.py",
+        "line": 142,
+        "token": "settings",
+        "text": "uvicorn.run(\"knowledgeforge.web:create_app\", factory=True, host=settings.web_host, port=settings.web_port)"
+      },
+      {
+        "file": "src/knowledgeforge/config.py",
+        "line": 95,
+        "token": "settings",
+        "text": "settings = cls("
+      },
+      {
+        "file": "src/knowledgeforge/config.py",
+        "line": 121,
+        "token": "settings",
+        "text": "settings.ensure_directories()"
+      },
+      {
+        "file": "src/knowledgeforge/config.py",
+        "line": 122,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "src/knowledgeforge/library.py",
+        "line": 34,
+        "token": "settings",
+        "text": "\"\"\"CREATE TABLE IF NOT EXISTS app_settings ("
+      },
+      {
+        "file": "src/knowledgeforge/library.py",
+        "line": 176,
+        "token": "settings",
+        "text": "\"INSERT OR IGNORE INTO app_settings(key,value,updated_at) VALUES(?,?,?)\","
+      },
+      {
+        "file": "src/knowledgeforge/library.py",
+        "line": 179,
+        "token": "settings",
+        "text": "return str(db.execute(\"SELECT value FROM app_settings WHERE key=?\", (key,)).fetchone()[0])"
+      },
+      {
+        "file": "src/knowledgeforge/library.py",
+        "line": 183,
+        "token": "settings",
+        "text": "row = db.execute(\"SELECT value FROM app_settings WHERE key=?\", (key,)).fetchone()"
+      },
+      {
+        "file": "src/knowledgeforge/library.py",
+        "line": 186,
+        "token": "settings",
+        "text": "def set_settings(self, values: dict[str, str]) -> None:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

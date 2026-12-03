@@ -1,0 +1,185 @@
+{
+  "full_name": "axahainc/mac_flask",
+  "commit_sha": "1aa855c809f5c4979306986bcf2ec2ec8b8be13b",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 28,
+    "files_production": 27,
+    "files_test": 1,
+    "pct_production": 0.9643
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 28,
+    "py_loc": 1037,
+    "import_table": {
+      "app": 44,
+      "sqlalchemy": 23,
+      "uuid": 6,
+      "datetime": 6,
+      "decimal": 5,
+      "fastapi": 3,
+      "enum": 3,
+      "celery": 3,
+      "wtforms": 2,
+      "httpx": 2,
+      "structlog": 2,
+      "flask": 1,
+      "flask_sqlalchemy": 1,
+      "flask_wtf": 1,
+      "pydantic": 1,
+      "hmac": 1,
+      "hashlib": 1,
+      "pydantic_settings": 1,
+      "abc": 1,
+      "dataclasses": 1,
+      "typing": 1,
+      "time": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "app.include_router(routes_topup.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "app.include_router(routes_webhook.router)"
+      },
+      {
+        "file": "app/api/routes_webhook.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/api/routes_webhook.py",
+        "line": 22,
+        "token": "settings",
+        "text": "settings.WEBHOOK_SIGNING_SECRET.encode(), raw_body, hashlib.sha512"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 31,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/core/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/database.py",
+        "line": 10,
+        "token": "settings",
+        "text": "engine = create_engine(settings.DATABASE_URL, pool_pre_ping=True, pool_size=10, max_overflow=20)"
+      },
+      {
+        "file": "app/integrations/registry.py",
+        "line": 16,
+        "token": "get_provider",
+        "text": "def get_provider_client(code: str):"
+      },
+      {
+        "file": "app/integrations/reloadly_client.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/integrations/reloadly_client.py",
+        "line": 20,
+        "token": "settings",
+        "text": "self.base_url = settings.RELOADLY_BASE_URL"
+      },
+      {
+        "file": "app/integrations/reloadly_client.py",
+        "line": 29,
+        "token": "settings",
+        "text": "\"client_id\": settings.RELOADLY_CLIENT_ID,"
+      },
+      {
+        "file": "app/integrations/reloadly_client.py",
+        "line": 30,
+        "token": "settings",
+        "text": "\"client_secret\": settings.RELOADLY_CLIENT_SECRET,"
+      },
+      {
+        "file": "app/integrations/vtpass_client.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/integrations/vtpass_client.py",
+        "line": 17,
+        "token": "settings",
+        "text": "self.base_url = settings.VTPASS_BASE_URL"
+      },
+      {
+        "file": "app/integrations/vtpass_client.py",
+        "line": 18,
+        "token": "settings",
+        "text": "self.auth = (settings.VTPASS_API_KEY, settings.VTPASS_SECRET_KEY)"
+      },
+      {
+        "file": "app/services/reconciliation_service.py",
+        "line": 14,
+        "token": "get_provider",
+        "text": "from app.integrations.registry import get_provider_client"
+      },
+      {
+        "file": "app/services/reconciliation_service.py",
+        "line": 38,
+        "token": "get_provider",
+        "text": "client = get_provider_client(txn.provider_code)"
+      },
+      {
+        "file": "app/services/topup_service.py",
+        "line": 29,
+        "token": "get_provider",
+        "text": "from app.integrations.registry import get_provider_client"
+      },
+      {
+        "file": "app/services/topup_service.py",
+        "line": 68,
+        "token": "get_provider",
+        "text": "client = get_provider_client(provider_row.code)"
+      },
+      {
+        "file": "app/tasks/celery_app.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/tasks/celery_app.py",
+        "line": 6,
+        "token": "settings",
+        "text": "celery_app = Celery(\"vtu\", broker=settings.REDIS_URL, backend=settings.REDIS_URL)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 22
+}

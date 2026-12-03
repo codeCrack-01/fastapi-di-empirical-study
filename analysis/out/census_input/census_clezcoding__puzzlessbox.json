@@ -1,0 +1,324 @@
+{
+  "full_name": "clezcoding/puzzlessbox",
+  "commit_sha": "67b56becd79dc0ddd2573611d939d17d613ca0b6",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 37,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 2
+  },
+  "depends_total": 37,
+  "coverage": {
+    "files_total": 96,
+    "files_production": 63,
+    "files_test": 33,
+    "pct_production": 0.6562
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 104,
+    "py_loc": 11232,
+    "import_table": {
+      "app": 146,
+      "__future__": 67,
+      "sqlalchemy": 38,
+      "uuid": 34,
+      "typing": 29,
+      "httpx": 27,
+      "fastapi": 27,
+      "sqlmodel": 25,
+      "datetime": 24,
+      "pytest": 23,
+      "tests": 22,
+      "unittest": 17,
+      "fastmcp": 14,
+      "json": 11,
+      "os": 11,
+      "pydantic": 11,
+      "pathlib": 10,
+      "asyncio": 10,
+      "alembic": 8,
+      "hashlib": 7,
+      "mcp": 6,
+      "dataclasses": 5,
+      "sys": 5,
+      "time": 5,
+      "collections": 5,
+      "functools": 5,
+      "cryptography": 5,
+      "urllib": 5,
+      "logging": 4,
+      "googleapiclient": 4,
+      "starlette": 3,
+      "hmac": 3,
+      "pydantic_settings": 3,
+      "google.oauth2": 3,
+      "re": 3,
+      "schemas": 3,
+      "inspect": 3,
+      "argparse": 2,
+      "contextlib": 2,
+      "jwt": 2,
+      "secrets": 2,
+      "base64": 2,
+      "ipaddress": 2,
+      "socket": 2,
+      "formatters": 2,
+      "tools": 2,
+      "dialog": 2,
+      "contextvars": 1,
+      "enum": 1,
+      "google_auth_oauthlib": 1,
+      "main": 1,
+      "subprocess": 1,
+      "config": 1,
+      "yaml": 1
+    },
+    "hits": [
+      {
+        "file": "api/alembic/env.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "api/alembic/env.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "return get_settings().DATABASE_URL"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 54,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "ensure_service_principal(settings)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "ensure_mcp_client(settings)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 61,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 62,
+        "token": "settings",
+        "text": "docs_url = None if settings.is_prod else \"/docs\""
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 63,
+        "token": "settings",
+        "text": "redoc_url = None if settings.is_prod else \"/redoc\""
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "openapi_url = None if settings.is_prod else \"/openapi.json\""
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 73,
+        "token": "settings",
+        "text": "cors_origins = [o.strip() for o in settings.CORS_ORIGINS.split(\",\") if o.strip()]"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 74,
+        "token": "add_middleware",
+        "text": "application.add_middleware("
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 81,
+        "token": "add_middleware",
+        "text": "application.add_middleware(AcceptVersionMiddleware)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 82,
+        "token": "include_router",
+        "text": "application.include_router(health.router)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 83,
+        "token": "include_router",
+        "text": "application.include_router(internal.router)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 84,
+        "token": "include_router",
+        "text": "application.include_router(auth.router)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 85,
+        "token": "include_router",
+        "text": "application.include_router(capture.router)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 86,
+        "token": "include_router",
+        "text": "application.include_router(categories.router)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 87,
+        "token": "include_router",
+        "text": "application.include_router(items.router)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 88,
+        "token": "include_router",
+        "text": "application.include_router(links.router)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 89,
+        "token": "include_router",
+        "text": "application.include_router(calendar.router)"
+      },
+      {
+        "file": "api/app/main.py",
+        "line": 90,
+        "token": "include_router",
+        "text": "application.include_router(events.router)"
+      },
+      {
+        "file": "api/app/auth/jwt.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "api/app/auth/jwt.py",
+        "line": 28,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "api/app/auth/jwt.py",
+        "line": 30,
+        "token": "settings",
+        "text": "settings.BETTER_AUTH_JWKS_URL,"
+      },
+      {
+        "file": "api/app/auth/jwt.py",
+        "line": 71,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "api/app/auth/jwt.py",
+        "line": 72,
+        "token": "settings",
+        "text": "expected = settings.SERVICE_BEARER_TOKEN"
+      },
+      {
+        "file": "api/app/core/bootstrap.py",
+        "line": 30,
+        "token": "settings",
+        "text": "def _resolve_bootstrap_token(settings: Settings) -> str | None:"
+      },
+      {
+        "file": "api/app/core/bootstrap.py",
+        "line": 31,
+        "token": "settings",
+        "text": "bootstrap_token = settings.MCP_BOOTSTRAP_TOKEN.strip()"
+      },
+      {
+        "file": "api/app/core/bootstrap.py",
+        "line": 34,
+        "token": "settings",
+        "text": "if settings.is_prod:"
+      },
+      {
+        "file": "api/app/core/bootstrap.py",
+        "line": 47,
+        "token": "settings",
+        "text": "def ensure_service_principal(settings: Settings) -> None:"
+      },
+      {
+        "file": "api/app/core/bootstrap.py",
+        "line": 48,
+        "token": "settings",
+        "text": "owner_id = settings.SERVICE_OWNER_ID.strip()"
+      },
+      {
+        "file": "api/app/core/bootstrap.py",
+        "line": 52,
+        "token": "settings",
+        "text": "bearer_hash = hashlib.sha256(settings.SERVICE_BEARER_TOKEN.encode()).hexdigest()"
+      },
+      {
+        "file": "api/app/core/bootstrap.py",
+        "line": 70,
+        "token": "settings",
+        "text": "def ensure_mcp_client(settings: Settings) -> None:"
+      },
+      {
+        "file": "api/app/core/bootstrap.py",
+        "line": 71,
+        "token": "settings",
+        "text": "bootstrap_token = settings.MCP_BOOTSTRAP_TOKEN.strip()"
+      },
+      {
+        "file": "api/app/core/bootstrap.py",
+        "line": 72,
+        "token": "settings",
+        "text": "owner_id = settings.SERVICE_OWNER_ID.strip()"
+      },
+      {
+        "file": "api/app/core/bootstrap.py",
+        "line": 100,
+        "token": "settings",
+        "text": "def check_and_bootstrap_first_user(session: Session, settings: Settings) -> None:"
+      },
+      {
+        "file": "api/app/core/bootstrap.py",
+        "line": 121,
+        "token": "settings",
+        "text": "owner_id_env = settings.SERVICE_OWNER_ID.strip()"
+      },
+      {
+        "file": "api/app/core/bootstrap.py",
+        "line": 141,
+        "token": "settings",
+        "text": "bootstrap_token = _resolve_bootstrap_token(settings)"
+      },
+      {
+        "file": "api/app/core/bootstrap.py",
+        "line": 147,
+        "token": "settings",
+        "text": "service_bearer = settings.SERVICE_BEARER_TOKEN.strip()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

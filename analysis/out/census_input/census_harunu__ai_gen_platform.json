@@ -1,0 +1,308 @@
+{
+  "full_name": "harunu/ai_gen_platform",
+  "commit_sha": "2df1b0b88abb7f6c2458b3c4c04d7a1d6a4114db",
+  "catalog_baseline": "C1; C2; C3",
+  "aggregate": {
+    "depends_total": 13,
+    "security_total": 1,
+    "annotated_depends_total": 3,
+    "yield_dep_total": 0
+  },
+  "depends_total": 13,
+  "coverage": {
+    "files_total": 71,
+    "files_production": 64,
+    "files_test": 7,
+    "pct_production": 0.9014
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 71,
+    "py_loc": 5260,
+    "import_table": {
+      "app": 196,
+      "typing": 29,
+      "fastapi": 15,
+      "time": 11,
+      "asyncio": 7,
+      "httpx": 7,
+      "slowapi": 6,
+      "pytest": 6,
+      "pathlib": 5,
+      "sys": 4,
+      "abc": 3,
+      "functools": 3,
+      "dataclasses": 3,
+      "re": 3,
+      "jose": 3,
+      "tests": 3,
+      "json": 2,
+      "structlog": 2,
+      "uuid": 2,
+      "datetime": 2,
+      "chromadb": 2,
+      "contextlib": 1,
+      "collections": 1,
+      "sentence_transformers": 1,
+      "azure.ai": 1,
+      "tenacity": 1,
+      "pydantic": 1,
+      "pydantic_settings": 1,
+      "hmac": 1,
+      "logging": 1,
+      "starlette": 1,
+      "bcrypt": 1,
+      "faiss": 1,
+      "numpy": 1,
+      "unicodedata": 1,
+      "unittest": 1,
+      "pytest_asyncio": 1,
+      "math": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "setup_logging(settings.log_level)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "name=settings.app_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 43,
+        "token": "settings",
+        "text": "environment=settings.app_env,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "mock_llm=settings.use_mock_llm,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "if not settings.use_mock_llm or True:  # Always pre-warm embeddings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "logger.info(\"app_ready\", port=settings.port)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "if not settings.use_mock_llm:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 68,
+        "token": "app.state",
+        "text": "# Note: in a real app, store the LLM instance in app.state and close it here"
+      },
+      {
+        "file": "app/main.py",
+        "line": 81,
+        "token": "settings",
+        "text": "- Tests can call create_app() to get a fresh app with test settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 85,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 88,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 89,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 95,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if not settings.is_production else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 96,
+        "token": "settings",
+        "text": "redoc_url=\"/redoc\" if not settings.is_production else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 97,
+        "token": "settings",
+        "text": "openapi_url=\"/openapi.json\" if not settings.is_production else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 103,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "app/main.py",
+        "line": 105,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SlowAPIMiddleware)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 115,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "app/ai/agents/memory.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/ai/agents/memory.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/ai/agents/memory.py",
+        "line": 28,
+        "token": "settings",
+        "text": "limit = max_turns or settings.agent_memory_turns"
+      },
+      {
+        "file": "app/ai/agents/orchestrator.py",
+        "line": 30,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/ai/agents/orchestrator.py",
+        "line": 52,
+        "token": "get_settings",
+        "text": "self.settings = get_settings()"
+      },
+      {
+        "file": "app/ai/embeddings/provider.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/ai/embeddings/provider.py",
+        "line": 35,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/ai/embeddings/provider.py",
+        "line": 36,
+        "token": "settings",
+        "text": "self._model_name = settings.embedding_model"
+      },
+      {
+        "file": "app/ai/embeddings/provider.py",
+        "line": 37,
+        "token": "settings",
+        "text": "self._batch_size = settings.embedding_batch_size"
+      },
+      {
+        "file": "app/ai/evaluation/rag_eval.py",
+        "line": 4,
+        "token": "settings",
+        "text": "# you don't know if your chunking, embedding, or retrieval settings are good."
+      },
+      {
+        "file": "app/ai/llm/openai_compatible.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/ai/llm/openai_compatible.py",
+        "line": 34,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/ai/llm/openai_compatible.py",
+        "line": 35,
+        "token": "settings",
+        "text": "self.base_url = settings.llm_base_url.rstrip(\"/\")"
+      },
+      {
+        "file": "app/ai/llm/openai_compatible.py",
+        "line": 36,
+        "token": "settings",
+        "text": "self.api_key = settings.llm_api_key"
+      },
+      {
+        "file": "app/ai/llm/openai_compatible.py",
+        "line": 37,
+        "token": "settings",
+        "text": "self.model = settings.llm_model"
+      },
+      {
+        "file": "app/ai/llm/openai_compatible.py",
+        "line": 38,
+        "token": "settings",
+        "text": "self.timeout = settings.llm_timeout_seconds"
+      },
+      {
+        "file": "app/ai/llm/openai_compatible.py",
+        "line": 39,
+        "token": "settings",
+        "text": "self.max_tokens = settings.llm_max_tokens"
+      },
+      {
+        "file": "app/ai/llm/openai_compatible.py",
+        "line": 40,
+        "token": "settings",
+        "text": "self.temperature = settings.llm_temperature"
+      },
+      {
+        "file": "app/ai/rag/retriever.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

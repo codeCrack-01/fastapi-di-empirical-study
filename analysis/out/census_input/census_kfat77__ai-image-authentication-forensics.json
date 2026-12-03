@@ -1,0 +1,327 @@
+{
+  "full_name": "kfat77/ai-image-authentication-forensics",
+  "commit_sha": "4c7f6fc18e4fb62cc8e008a06c8310d223f81ba8",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 96,
+    "files_production": 78,
+    "files_test": 18,
+    "pct_production": 0.8125
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 96,
+    "py_loc": 6467,
+    "import_table": {
+      "__future__": 63,
+      "dataclasses": 38,
+      "typing": 31,
+      "hashlib": 27,
+      "json": 25,
+      "pathlib": 25,
+      "PIL": 19,
+      "pytest": 14,
+      "evidence": 12,
+      "io": 11,
+      "datetime": 10,
+      "models": 9,
+      "fastapi": 8,
+      "deployment": 8,
+      "detection": 7,
+      "governance": 7,
+      "math": 7,
+      "app": 7,
+      "institutional": 6,
+      "datasets": 6,
+      "authentication": 6,
+      "urllib": 5,
+      "institutional_registry": 5,
+      "reportlab": 5,
+      "metrics": 5,
+      "enum": 4,
+      "statistics": 4,
+      "platform": 4,
+      "logging": 3,
+      "uuid": 3,
+      "httpx": 3,
+      "collections": 3,
+      "os": 3,
+      "torch": 3,
+      "sys": 3,
+      "time": 2,
+      "hmac": 2,
+      "detectors": 2,
+      "random": 2,
+      "torchvision": 2,
+      "subprocess": 2,
+      "experiments": 2,
+      "pydantic": 1,
+      "jwt": 1,
+      "html": 1,
+      "string": 1,
+      "sqlite3": 1,
+      "cmath": 1,
+      "warnings": 1,
+      "visualization": 1,
+      "asyncio": 1,
+      "yaml": 1,
+      "shutil": 1,
+      "cases": 1,
+      "evidence_storage": 1,
+      "audit": 1,
+      "validation_package": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from .settings import Settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "settings: Settings | None = None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "settings = settings or Settings.from_env()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "Image.MAX_IMAGE_PIXELS = settings.max_image_pixels"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "docs_url=None if settings.production else \"/docs\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "redoc_url=None if settings.production else \"/redoc\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "app.state",
+        "text": "app.state.limiter = RateLimiter(settings.requests_per_minute)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "app.state",
+        "text": "app.state.token_verifier = token_verifier or (OidcVerifier(settings.oidc) if settings.oidc else None)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "app.state",
+        "text": "app.state.vision_provider = vision_provider or (InternalVisionProvider(settings.vision_provider) if settings.vision_provider else None)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "app.state",
+        "text": "app.state.provenance_provider = provenance_provider or (C2paVerificationProvider(settings.provenance_provider) if settings.provenance_provider else None)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "allow_origins=list(settings.allowed_origins),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "request.state",
+        "text": "request.state.request_id = supplied_request_id[:128] if supplied_request_id else str(uuid.uuid4())"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "if \"*\" not in settings.allowed_hosts and host not in settings.allowed_hosts:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 60,
+        "token": "app.state",
+        "text": "principal = await authenticate(request, settings, app.state.token_verifier)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 63,
+        "token": "app.state",
+        "text": "app.state.limiter.check(principal.client_id)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 71,
+        "token": "settings",
+        "text": "if declared_length is not None and declared_length > settings.max_request_bytes:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 75,
+        "token": "request.state",
+        "text": "request.state.principal = principal"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 85,
+        "token": "request.state",
+        "text": "request.state.principal = principal"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 89,
+        "token": "request.state",
+        "text": "response.headers[\"X-Request-ID\"] = request.state.request_id"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 106,
+        "token": "request.state",
+        "text": "principal: Principal = request.state.principal"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 108,
+        "token": "settings",
+        "text": "return {\"status\": \"ready\", \"environment\": settings.environment}"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 113,
+        "token": "request.state",
+        "text": "principal: Principal = request.state.principal"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 118,
+        "token": "settings",
+        "text": "if len(contents) > settings.max_upload_bytes:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 129,
+        "token": "app.state",
+        "text": "if app.state.provenance_provider:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 130,
+        "token": "app.state",
+        "text": "provenance = await app.state.provenance_provider.verify(contents, image.content_type or \"image/*\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 131,
+        "token": "app.state",
+        "text": "if app.state.vision_provider:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 132,
+        "token": "app.state",
+        "text": "vision_context = await app.state.vision_provider.analyze(contents, image.content_type or \"image/*\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 138,
+        "token": "request.state",
+        "text": "\"analysis_id\": request.state.request_id,"
+      },
+      {
+        "file": "backend/app/provenance.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from .settings import ProvenanceProviderSettings"
+      },
+      {
+        "file": "backend/app/provenance.py",
+        "line": 28,
+        "token": "settings",
+        "text": "def __init__(self, settings: ProvenanceProviderSettings) -> None:"
+      },
+      {
+        "file": "backend/app/provenance.py",
+        "line": 29,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "backend/app/provenance.py",
+        "line": 35,
+        "token": "settings",
+        "text": "self.settings.url,"
+      },
+      {
+        "file": "backend/app/provenance.py",
+        "line": 36,
+        "token": "settings",
+        "text": "headers={\"Authorization\": f\"Bearer {self.settings.token}\"},"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from .settings import OidcSettings, Settings"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 58,
+        "token": "settings",
+        "text": "def __init__(self, settings: OidcSettings) -> None:"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 59,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 76,
+        "token": "settings",
+        "text": "audience=self.settings.audience,"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 77,
+        "token": "settings",
+        "text": "issuer=self.settings.issuer,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

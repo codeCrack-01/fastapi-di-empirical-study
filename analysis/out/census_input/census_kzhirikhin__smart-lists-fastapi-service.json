@@ -1,0 +1,215 @@
+{
+  "full_name": "kzhirikhin/smart-lists-fastapi-service",
+  "commit_sha": "1a09e08b3a03394b1e0161b8beca9d2dc41b5004",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 19,
+    "files_production": 15,
+    "files_test": 4,
+    "pct_production": 0.7895
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 19,
+    "py_loc": 1670,
+    "import_table": {
+      "app": 18,
+      "anthropic": 6,
+      "fastapi": 6,
+      "logging": 5,
+      "slowapi": 3,
+      "json": 3,
+      "pytest": 3,
+      "unittest": 3,
+      "requests": 2,
+      "typing": 2,
+      "time": 1,
+      "base64": 1,
+      "binascii": 1,
+      "google.auth": 1,
+      "google.oauth2": 1,
+      "pydantic_settings": 1,
+      "sys": 1,
+      "starlette": 1,
+      "collections": 1,
+      "pydantic": 1,
+      "asyncio": 1,
+      "httpx": 1,
+      "tests": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.debug else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "redoc_url=\"/redoc\" if settings.debug else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "openapi_url=\"/openapi.json\" if settings.debug else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 32,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "add_middleware",
+        "text": "app.add_middleware(InsightsBoundaryMiddleware)"
+      },
+      {
+        "file": "app/core/anthropic_auth.py",
+        "line": 22,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/anthropic_auth.py",
+        "line": 66,
+        "token": "settings",
+        "text": "federation_rule_id=settings.anthropic_federation_rule_id,"
+      },
+      {
+        "file": "app/core/anthropic_auth.py",
+        "line": 67,
+        "token": "settings",
+        "text": "organization_id=settings.anthropic_organization_id,"
+      },
+      {
+        "file": "app/core/anthropic_auth.py",
+        "line": 68,
+        "token": "settings",
+        "text": "service_account_id=settings.anthropic_service_account_id,"
+      },
+      {
+        "file": "app/core/anthropic_auth.py",
+        "line": 69,
+        "token": "settings",
+        "text": "workspace_id=settings.anthropic_workspace_id,"
+      },
+      {
+        "file": "app/core/caller_auth.py",
+        "line": 37,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/caller_auth.py",
+        "line": 68,
+        "token": "settings",
+        "text": "raw = settings.service_audience or \"\""
+      },
+      {
+        "file": "app/core/caller_auth.py",
+        "line": 93,
+        "token": "settings",
+        "text": "if not settings.expected_caller_sa or not audiences:"
+      },
+      {
+        "file": "app/core/caller_auth.py",
+        "line": 123,
+        "token": "settings",
+        "text": "if email != settings.expected_caller_sa:"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 33,
+        "token": "settings",
+        "text": "settings = Settings() # type: ignore[call-arg]"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 9,
+        "token": "settings",
+        "text": "def mock_settings():"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 15,
+        "token": "settings",
+        "text": "with patch(\"app.core.caller_auth.settings\") as s:"
+      },
+      {
+        "file": "tests/test_insights.py",
+        "line": 20,
+        "token": "app.state",
+        "text": "app.state.limiter.reset()"
+      },
+      {
+        "file": "tests/test_insights.py",
+        "line": 821,
+        "token": "settings",
+        "text": "self, mock_settings, accept_caller_token"
+      },
+      {
+        "file": "tests/test_insights.py",
+        "line": 823,
+        "token": "settings",
+        "text": "mock_settings.expected_caller_sa = None"
+      },
+      {
+        "file": "tests/test_insights.py",
+        "line": 824,
+        "token": "settings",
+        "text": "mock_settings.service_audience = None"
+      },
+      {
+        "file": "tests/test_insights.py",
+        "line": 848,
+        "token": "settings",
+        "text": "def test_audience_list_is_split_on_commas(mock_settings):"
+      },
+      {
+        "file": "tests/test_insights.py",
+        "line": 857,
+        "token": "settings",
+        "text": "mock_settings.service_audience = \" https://a.example , https://b.example ,\""
+      },
+      {
+        "file": "tests/test_insights.py",
+        "line": 860,
+        "token": "settings",
+        "text": "mock_settings.service_audience = None"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 27
+}

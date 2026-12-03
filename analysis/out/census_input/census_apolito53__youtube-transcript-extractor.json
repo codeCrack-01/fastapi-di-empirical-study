@@ -1,0 +1,303 @@
+{
+  "full_name": "apolito53/youtube-transcript-extractor",
+  "commit_sha": "7ea6f34bba52022a05502b66ac2747dc35f5b583",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 22,
+    "files_production": 14,
+    "files_test": 8,
+    "pct_production": 0.6364
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 23,
+    "py_loc": 3982,
+    "import_table": {
+      "youtube_transcript_extractor": 17,
+      "fastapi": 16,
+      "typing": 11,
+      "json": 8,
+      "datetime": 5,
+      "dataclasses": 5,
+      "x402": 5,
+      "pathlib": 4,
+      "sqlite3": 4,
+      "os": 4,
+      "pytest": 4,
+      "hashlib": 3,
+      "contextlib": 3,
+      "re": 3,
+      "urllib": 3,
+      "__future__": 3,
+      "asyncio": 3,
+      "web3": 3,
+      "youtube_transcript_api": 3,
+      "logging": 2,
+      "time": 2,
+      "uuid": 2,
+      "pydantic": 2,
+      "decimal": 2,
+      "types": 2,
+      "setuptools": 1,
+      "uvicorn": 1,
+      "dotenv": 1,
+      "openai": 1,
+      "html": 1,
+      "collections": 1,
+      "enum": 1,
+      "base64": 1
+    },
+    "hits": [
+      {
+        "file": "src/youtube_transcript_extractor/__main__.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/__main__.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/__main__.py",
+        "line": 10,
+        "token": "settings",
+        "text": "host=settings.host,"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/__main__.py",
+        "line": 11,
+        "token": "settings",
+        "text": "port=settings.port,"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from .config import Settings, get_settings"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 51,
+        "token": "request.state",
+        "text": "return dict(getattr(request.state, \"log_context\", {}))"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 59,
+        "token": "request.state",
+        "text": "request.state.failure = {"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 71,
+        "token": "request.state",
+        "text": "failures = getattr(request.state, \"dependency_failures\", None)"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 74,
+        "token": "request.state",
+        "text": "request.state.dependency_failures = failures"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 94,
+        "token": "request.state",
+        "text": "\"request_id\": request.state.request_id,"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 126,
+        "token": "settings",
+        "text": "settings: Optional[Settings] = None,"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 131,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 133,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 134,
+        "token": "app.state",
+        "text": "app.state.transcript_client = ("
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 137,
+        "token": "settings",
+        "text": "else YouTubeTranscriptClient(proxy_url=settings.proxy_url)"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 139,
+        "token": "app.state",
+        "text": "app.state.formatter = ("
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 143,
+        "token": "settings",
+        "text": "api_key=settings.openai_api_key,"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 144,
+        "token": "settings",
+        "text": "model=settings.openai_model,"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 147,
+        "token": "app.state",
+        "text": "app.state.transcript_cache = ("
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 150,
+        "token": "settings",
+        "text": "else TranscriptCache(settings.cache_path)"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 153,
+        "token": "settings",
+        "text": "attach_phase0_x402_routes(app, settings)"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 154,
+        "token": "settings",
+        "text": "install_phase0_event_chain_recovery(app, settings)"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 158,
+        "token": "request.state",
+        "text": "request.state.request_id = uuid4().hex"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 176,
+        "token": "request.state",
+        "text": "for failure in getattr(request.state, \"dependency_failures\", []):"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 187,
+        "token": "request.state",
+        "text": "request.state,"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 197,
+        "token": "request.state",
+        "text": "response.headers[\"X-Request-ID\"] = request.state.request_id"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 208,
+        "token": "app.state",
+        "text": "\"ai_formatting_configured\": app.state.formatter.available,"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 209,
+        "token": "settings",
+        "text": "\"proxy_configured\": bool(settings.proxy_url),"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 210,
+        "token": "settings",
+        "text": "\"phase0_x402_enabled\": settings.phase0_x402_enabled,"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 222,
+        "token": "request.state",
+        "text": "http_request.state.log_context = {"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 232,
+        "token": "app.state",
+        "text": "cached = app.state.transcript_cache.get_latest("
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 245,
+        "token": "app.state",
+        "text": "document = app.state.transcript_client.fetch("
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 260,
+        "token": "app.state",
+        "text": "cached = app.state.transcript_cache.store_new_version("
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 288,
+        "token": "settings",
+        "text": "if len(clean_markdown) > settings.max_transcript_chars:"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 297,
+        "token": "app.state",
+        "text": "formatter_key = _formatter_cache_key(app.state.formatter)"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 301,
+        "token": "app.state",
+        "text": "cached_format = app.state.transcript_cache.get_formatted("
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 319,
+        "token": "app.state",
+        "text": "elif not app.state.formatter.available:"
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 325,
+        "token": "app.state",
+        "text": "formatted_markdown, formatter_warnings = app.state.formatter.format("
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 339,
+        "token": "app.state",
+        "text": "app.state.transcript_cache.store_formatted("
+      },
+      {
+        "file": "src/youtube_transcript_extractor/app.py",
+        "line": 374,
+        "token": "request.state",
+        "text": "http_request.state.log_context = {\"transcript_chars\": len(request.clean_markdown)}"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

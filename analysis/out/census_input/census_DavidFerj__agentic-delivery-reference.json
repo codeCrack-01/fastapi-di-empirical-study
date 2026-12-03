@@ -1,0 +1,299 @@
+{
+  "full_name": "DavidFerj/agentic-delivery-reference",
+  "commit_sha": "e3b47a7bcecd4b20b4c90273d5d46a3fa760d6d4",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 26,
+    "security_total": 0,
+    "annotated_depends_total": 52,
+    "yield_dep_total": 0
+  },
+  "depends_total": 26,
+  "coverage": {
+    "files_total": 46,
+    "files_production": 33,
+    "files_test": 13,
+    "pct_production": 0.7174
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 46,
+    "py_loc": 5707,
+    "import_table": {
+      "agentic_api": 48,
+      "agentic_runtime": 43,
+      "agentic_governance": 22,
+      "typing": 16,
+      "pydantic": 11,
+      "fastapi": 11,
+      "datetime": 10,
+      "pytest": 9,
+      "re": 8,
+      "dataclasses": 6,
+      "collections": 6,
+      "json": 5,
+      "pathlib": 5,
+      "agentic_evaluator": 4,
+      "hashlib": 3,
+      "uuid": 3,
+      "starlette": 3,
+      "enum": 2,
+      "yaml": 2,
+      "langgraph": 2,
+      "threading": 2,
+      "time": 2,
+      "agentic_worker": 2,
+      "__future__": 1,
+      "sys": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "httpx2": 1,
+      "os": 1
+    },
+    "hits": [
+      {
+        "file": "services/api/src/agentic_api/cloud_config.py",
+        "line": 43,
+        "token": "settings",
+        "text": "def build_gcp_adapter_manifest(settings: GcpAdapterSettings) -> GcpAdapterManifest:"
+      },
+      {
+        "file": "services/api/src/agentic_api/cloud_config.py",
+        "line": 46,
+        "token": "settings",
+        "text": "project = settings.project_id"
+      },
+      {
+        "file": "services/api/src/agentic_api/cloud_config.py",
+        "line": 47,
+        "token": "settings",
+        "text": "region = settings.region"
+      },
+      {
+        "file": "services/api/src/agentic_api/cloud_config.py",
+        "line": 52,
+        "token": "settings",
+        "text": "resource=settings.identity_audience,"
+      },
+      {
+        "file": "services/api/src/agentic_api/cloud_config.py",
+        "line": 57,
+        "token": "settings",
+        "text": "resource=f\"projects/{project}/databases/{settings.firestore_database}\","
+      },
+      {
+        "file": "services/api/src/agentic_api/cloud_config.py",
+        "line": 62,
+        "token": "settings",
+        "text": "resource=f\"projects/{project}/locations/{region}/queues/{settings.task_queue}\","
+      },
+      {
+        "file": "services/api/src/agentic_api/cloud_config.py",
+        "line": 67,
+        "token": "settings",
+        "text": "resource=str(settings.worker_audience),"
+      },
+      {
+        "file": "services/api/src/agentic_api/cloud_config.py",
+        "line": 87,
+        "token": "settings",
+        "text": "resource=f\"gs://{settings.artifact_bucket}\","
+      },
+      {
+        "file": "services/api/src/agentic_api/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "services/api/src/agentic_api/config.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "def get_settings() -> ApiSettings:"
+      },
+      {
+        "file": "services/api/src/agentic_api/config.py",
+        "line": 33,
+        "token": "settings",
+        "text": "\"\"\"Return one immutable settings snapshot per process.\"\"\""
+      },
+      {
+        "file": "services/api/src/agentic_api/main.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "from agentic_api.config import ApiSettings, get_settings"
+      },
+      {
+        "file": "services/api/src/agentic_api/main.py",
+        "line": 76,
+        "token": "settings",
+        "text": "def create_app(settings: ApiSettings) -> FastAPI:"
+      },
+      {
+        "file": "services/api/src/agentic_api/main.py",
+        "line": 79,
+        "token": "settings",
+        "text": "settings.assert_safe_profile()"
+      },
+      {
+        "file": "services/api/src/agentic_api/main.py",
+        "line": 83,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.environment != \"production\" else None,"
+      },
+      {
+        "file": "services/api/src/agentic_api/main.py",
+        "line": 86,
+        "token": "add_middleware",
+        "text": "application.add_middleware("
+      },
+      {
+        "file": "services/api/src/agentic_api/main.py",
+        "line": 88,
+        "token": "settings",
+        "text": "allow_origins=[settings.web_origin],"
+      },
+      {
+        "file": "services/api/src/agentic_api/main.py",
+        "line": 97,
+        "token": "settings",
+        "text": "settings.rate_limit_requests, settings.rate_limit_window_seconds"
+      },
+      {
+        "file": "services/api/src/agentic_api/main.py",
+        "line": 106,
+        "token": "settings",
+        "text": "BaselinePolicyEngine(settings.governance_mode),"
+      },
+      {
+        "file": "services/api/src/agentic_api/main.py",
+        "line": 117,
+        "token": "request.state",
+        "text": "request.state.correlation_id = str(uuid4())"
+      },
+      {
+        "file": "services/api/src/agentic_api/main.py",
+        "line": 120,
+        "token": "request.state",
+        "text": "request.state.correlation_id = incoming"
+      },
+      {
+        "file": "services/api/src/agentic_api/main.py",
+        "line": 123,
+        "token": "request.state",
+        "text": "request.state.correlation_id = \"unavailable\""
+      },
+      {
+        "file": "services/api/src/agentic_api/main.py",
+        "line": 145,
+        "token": "request.state",
+        "text": "correlation_id=request.state.correlation_id,"
+      },
+      {
+        "file": "services/api/src/agentic_api/main.py",
+        "line": 147,
+        "token": "request.state",
+        "text": "response.headers[\"X-Correlation-ID\"] = request.state.correlation_id"
+      },
+      {
+        "file": "services/api/src/agentic_api/main.py",
+        "line": 164,
+        "token": "request.state",
+        "text": "correlation = getattr(request.state, \"correlation_id\", \"unavailable\")"
+      },
+      {
+        "file": "services/api/src/agentic_api/main.py",
+        "line": 177,
+        "token": "request.state",
+        "text": "correlation = getattr(request.state, \"correlation_id\", \"unavailable\")"
+      },
+      {
+        "file": "services/api/src/agentic_api/main.py",
+        "line": 193,
+        "token": "settings",
+        "text": "return HealthResponse(environment=settings.environment)"
+      },
+      {
+        "file": "services/api/src/agentic_api/main.py",
+        "line": 392,
+        "token": "get_settings",
+        "text": "app = create_app(get_settings())"
+      },
+      {
+        "file": "services/api/src/agentic_api/security.py",
+        "line": 24,
+        "token": "app.state",
+        "text": "return cast(IdentityProvider, request.app.state.identity_provider)"
+      },
+      {
+        "file": "services/api/src/agentic_api/security.py",
+        "line": 42,
+        "token": "request.state",
+        "text": "generated = getattr(request.state, \"correlation_id\", None) or str(uuid4())"
+      },
+      {
+        "file": "services/api/src/agentic_api/security.py",
+        "line": 43,
+        "token": "request.state",
+        "text": "request.state.correlation_id = generated"
+      },
+      {
+        "file": "services/api/src/agentic_api/security.py",
+        "line": 47,
+        "token": "request.state",
+        "text": "request.state.correlation_id = value"
+      },
+      {
+        "file": "services/api/src/agentic_api/security.py",
+        "line": 63,
+        "token": "app.state",
+        "text": "limiter = cast(InMemoryRateLimiter, request.app.state.rate_limiter)"
+      },
+      {
+        "file": "services/api/tests/test_cloud_config.py",
+        "line": 9,
+        "token": "settings",
+        "text": "def _settings() -> GcpAdapterSettings:"
+      },
+      {
+        "file": "services/api/tests/test_cloud_config.py",
+        "line": 21,
+        "token": "settings",
+        "text": "manifest = build_gcp_adapter_manifest(_settings())"
+      },
+      {
+        "file": "services/api/tests/test_cloud_config.py",
+        "line": 55,
+        "token": "settings",
+        "text": "values = _settings().model_dump(mode=\"json\")"
+      },
+      {
+        "file": "services/api/tests/test_cloud_config.py",
+        "line": 62,
+        "token": "settings",
+        "text": "def test_settings_reject_unknown_fields() -> None:"
+      },
+      {
+        "file": "services/api/tests/test_cloud_config.py",
+        "line": 63,
+        "token": "settings",
+        "text": "values = _settings().model_dump(mode=\"json\")"
+      },
+      {
+        "file": "services/api/tests/test_config.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from agentic_api.config import ApiSettings, get_settings"
+      },
+      {
+        "file": "services/api/tests/test_config.py",
+        "line": 10,
+        "token": "settings",
+        "text": "def test_default_settings_are_safe_for_local_use(monkeypatch: pytest.MonkeyPatch) -> None:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

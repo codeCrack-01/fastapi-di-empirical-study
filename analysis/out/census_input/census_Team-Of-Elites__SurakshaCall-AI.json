@@ -1,0 +1,330 @@
+{
+  "full_name": "Team-Of-Elites/SurakshaCall-AI",
+  "commit_sha": "c56713fde86cd9828e0b55cfcef3115ac14a4480",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 222,
+    "files_production": 192,
+    "files_test": 30,
+    "pct_production": 0.8649
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 234,
+    "py_loc": 19030,
+    "import_table": {
+      "backend": 449,
+      "__future__": 84,
+      "typing": 66,
+      "pathlib": 65,
+      "json": 52,
+      "sys": 44,
+      "pydantic": 34,
+      "fastapi": 32,
+      "argparse": 30,
+      "asyncio": 29,
+      "datetime": 29,
+      "time": 28,
+      "os": 27,
+      "dataclasses": 26,
+      "re": 19,
+      "numpy": 15,
+      "sqlite3": 15,
+      "uuid": 13,
+      "pytest": 11,
+      "sklearn": 10,
+      "contextlib": 9,
+      "math": 9,
+      "wave": 9,
+      "enum": 8,
+      "urllib": 7,
+      "collections": 6,
+      "socket": 5,
+      "joblib": 5,
+      "sentence_transformers": 5,
+      "subprocess": 5,
+      "io": 4,
+      "hashlib": 4,
+      "reportlab": 4,
+      "functools": 3,
+      "faster_whisper": 3,
+      "ollama": 3,
+      "sounddevice": 3,
+      "yaml": 3,
+      "threading": 2,
+      "shutil": 2,
+      "phonenumbers": 2,
+      "unicodedata": 2,
+      "statistics": 2,
+      "random": 2,
+      "importlib": 2,
+      "uvicorn": 2,
+      "scripts": 2,
+      "traceback": 1,
+      "csv": 1,
+      "logging": 1,
+      "difflib": 1,
+      "app": 1,
+      "ctypes": 1,
+      "atexit": 1,
+      "signal": 1,
+      "check_resources": 1,
+      "webbrowser": 1,
+      "click": 1,
+      "inspect": 1,
+      "starlette": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 55,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from backend.app.audio.settings import audio_settings_from_env"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from backend.app.config import get_settings"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 26,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 27,
+        "token": "app.state",
+        "text": "app.state.loop = asyncio.get_running_loop()"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 28,
+        "token": "app.state",
+        "text": "app.state.websocket_manager = WebSocketManager(settings.websocket_max_payload_bytes)"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 29,
+        "token": "app.state",
+        "text": "app.state.session_manager = SessionManager(settings, app.state.websocket_manager)"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 30,
+        "token": "app.state",
+        "text": "app.state.session_manager.mobile_pusher = make_mobile_pusher(app.state.websocket_manager)"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 31,
+        "token": "app.state",
+        "text": "app.state.audio_queues = AudioQueueRegistry(settings.max_queue_size)"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 32,
+        "token": "app.state",
+        "text": "app.state.database_connection = None"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 33,
+        "token": "app.state",
+        "text": "app.state.database_writer = None"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 34,
+        "token": "app.state",
+        "text": "app.state.database_config = database_config_from_env()"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 35,
+        "token": "app.state",
+        "text": "if app.state.database_config.enabled:"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 37,
+        "token": "app.state",
+        "text": "app.state.database_connection = create_connection(app.state.database_config.path, app.state.database_config)"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 38,
+        "token": "app.state",
+        "text": "apply_migrations(app.state.database_connection)"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 39,
+        "token": "app.state",
+        "text": "app.state.database_writer = DatabaseWriter(app.state.database_connection, app.state.database_config)"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 40,
+        "token": "app.state",
+        "text": "app.state.database_writer.start()"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 41,
+        "token": "app.state",
+        "text": "app.state.session_manager.database_writer = app.state.database_writer"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 43,
+        "token": "app.state",
+        "text": "app.state.database_writer = None"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 44,
+        "token": "app.state",
+        "text": "app.state.database_connection = None"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 45,
+        "token": "app.state",
+        "text": "app.state.session_manager.database_writer = None"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 46,
+        "token": "app.state",
+        "text": "app.state.database_init_error = type(exc).__name__"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 49,
+        "token": "app.state",
+        "text": "await app.state.session_manager.submit_transcript("
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 62,
+        "token": "app.state",
+        "text": "app.state.audio_resource_manager = AudioResourceManager("
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 63,
+        "token": "settings",
+        "text": "settings=audio_settings_from_env(),"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 65,
+        "token": "settings",
+        "text": "model_size=settings.whisper_model,"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 66,
+        "token": "settings",
+        "text": "device=settings.whisper_device,"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 67,
+        "token": "settings",
+        "text": "compute_type=settings.whisper_compute_type,"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 68,
+        "token": "settings",
+        "text": "test_override_text=settings.test_transcript_override,"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 72,
+        "token": "app.state",
+        "text": "app.state.mobile_audio_transcriber = MobileAudioTranscriptionService("
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 73,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 74,
+        "token": "app.state",
+        "text": "audio_queues=app.state.audio_queues,"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 75,
+        "token": "app.state",
+        "text": "sessions=app.state.session_manager,"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 77,
+        "token": "app.state",
+        "text": "app.state.replay_tasks = {}"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 78,
+        "token": "app.state",
+        "text": "app.state.microphone_captures = {}"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 79,
+        "token": "app.state",
+        "text": "app.state.diagnostics = {"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 85,
+        "token": "app.state",
+        "text": "if app.state.database_writer is not None:"
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 86,
+        "token": "app.state",
+        "text": "app.state.diagnostics[\"database\"] = \"ready\""
+      },
+      {
+        "file": "backend/app/lifespan.py",
+        "line": 87,
+        "token": "app.state",
+        "text": "elif getattr(app.state, \"database_init_error\", None):"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

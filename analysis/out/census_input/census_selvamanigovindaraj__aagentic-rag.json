@@ -1,0 +1,330 @@
+{
+  "full_name": "selvamanigovindaraj/aagentic-rag",
+  "commit_sha": "b699a4b8796644e7e2d737b22a4b447c32f0e91b",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 19,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 19,
+  "coverage": {
+    "files_total": 89,
+    "files_production": 70,
+    "files_test": 19,
+    "pct_production": 0.7865
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 89,
+    "py_loc": 10573,
+    "import_table": {
+      "app": 83,
+      "json": 27,
+      "asyncio": 26,
+      "__future__": 25,
+      "evaluation": 18,
+      "pathlib": 15,
+      "uuid": 15,
+      "httpx": 13,
+      "argparse": 12,
+      "redis": 11,
+      "logging": 10,
+      "pytest": 10,
+      "asyncpg": 9,
+      "collections": 8,
+      "time": 8,
+      "fastapi": 8,
+      "dataclasses": 7,
+      "typing": 7,
+      "re": 6,
+      "pydantic": 6,
+      "openinference": 6,
+      "openai": 6,
+      "neo4j": 5,
+      "datetime": 5,
+      "math": 4,
+      "langgraph": 4,
+      "hashlib": 4,
+      "langchain_core": 4,
+      "phoenix": 4,
+      "contextlib": 3,
+      "os": 3,
+      "langsmith": 3,
+      "types": 3,
+      "litellm": 2,
+      "langchain_litellm": 2,
+      "voyageai": 2,
+      "langchain_voyageai": 2,
+      "tenacity": 2,
+      "zipfile": 2,
+      "pymupdf": 2,
+      "sklearn": 2,
+      "random": 2,
+      "pandas": 2,
+      "shutil": 2,
+      "subprocess": 2,
+      "socket": 1,
+      "opentelemetry": 1,
+      "starlette": 1,
+      "boto3": 1,
+      "botocore": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "enum": 1,
+      "jose": 1,
+      "statistics": 1,
+      "xml": 1,
+      "numpy": 1,
+      "langsmith_support": 1,
+      "export_data": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "from .core.config import assert_safe_for_environment, get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "app.state",
+        "text": "if getattr(app.state, \"store\", None):"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "app.state",
+        "text": "app.state.events = getattr(app.state, \"events\", MemoryEventBroker())"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "assert_safe_for_environment(settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "app.state",
+        "text": "httpx.AsyncClient(timeout=5) as app.state.http,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "AsyncPostgresSaver.from_conn_string(settings.database_url) as checkpointer,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "pool = await asyncpg.create_pool(settings.database_url)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "redis = Redis.from_url(settings.redis_url, decode_responses=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 50,
+        "token": "app.state",
+        "text": "app.state.redis = redis"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "app.state",
+        "text": "app.state.object_store = S3ObjectStore(settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "app.state",
+        "text": "await app.state.object_store.setup()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "voyage = VoyageGateway(settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "settings.neo4j_uri,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "settings.neo4j_user,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "settings.neo4j_password,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 58,
+        "token": "settings",
+        "text": "settings.index_version,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 62,
+        "token": "settings",
+        "text": "store = PostgresStore(pool, settings.index_version)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 63,
+        "token": "settings",
+        "text": "retriever = build_retrieval_stack(settings, voyage, graph, redis, store)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 64,
+        "token": "app.state",
+        "text": "app.state.store = store"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 65,
+        "token": "app.state",
+        "text": "app.state.events = RedisEventBroker(redis)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 66,
+        "token": "app.state",
+        "text": "app.state.agent = RagPipeline("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 67,
+        "token": "settings",
+        "text": "retriever, settings, LiteLLMGateway(settings), checkpointer"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 78,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "from .core.config import Settings, assert_safe_for_environment, get_settings"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 43,
+        "token": "settings",
+        "text": "# disabled), so this doesn't need gating on settings.phoenix_enabled -- only"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 266,
+        "token": "settings",
+        "text": "\"flash_model\": agent.settings.llm_flash_model,"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 267,
+        "token": "settings",
+        "text": "\"pro_model\": agent.settings.llm_pro_model,"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 268,
+        "token": "settings",
+        "text": "\"index_version\": agent.settings.index_version,"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 342,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 348,
+        "token": "settings",
+        "text": "models = LiteLLMGateway(settings)"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 349,
+        "token": "settings",
+        "text": "embedder = VoyageGateway(settings)"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 350,
+        "token": "settings",
+        "text": "object_store = S3ObjectStore(settings)"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 353,
+        "token": "settings",
+        "text": "settings.weaviate_url,"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 354,
+        "token": "settings",
+        "text": "settings.weaviate_api_key,"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 358,
+        "token": "settings",
+        "text": "settings.weaviate_collection,"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 359,
+        "token": "settings",
+        "text": "settings.index_version,"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 362,
+        "token": "settings",
+        "text": "settings.neo4j_uri,"
+      },
+      {
+        "file": "backend/app/worker.py",
+        "line": 363,
+        "token": "settings",
+        "text": "settings.neo4j_user,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

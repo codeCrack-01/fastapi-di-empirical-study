@@ -1,0 +1,293 @@
+{
+  "full_name": "SteveDigital-Dev/day-one-agent-academy",
+  "commit_sha": "2287923d442bfeda4d91da367b390e08ba9517a3",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 65,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 65,
+  "coverage": {
+    "files_total": 49,
+    "files_production": 43,
+    "files_test": 6,
+    "pct_production": 0.8776
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 49,
+    "py_loc": 3639,
+    "import_table": {
+      "app": 96,
+      "sqlalchemy": 36,
+      "uuid": 19,
+      "datetime": 15,
+      "fastapi": 9,
+      "pydantic": 6,
+      "pytest": 6,
+      "slowapi": 5,
+      "httpx": 4,
+      "asyncio": 3,
+      "typing": 2,
+      "os": 2,
+      "random": 2,
+      "bcrypt": 2,
+      "logging": 1,
+      "alembic": 1,
+      "pydantic_settings": 1,
+      "pathlib": 1,
+      "abc": 1,
+      "json": 1,
+      "re": 1,
+      "jwt": 1,
+      "jinja2": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 15,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 57,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 63,
+        "token": "settings",
+        "text": "if not settings.debug and settings.secret_key in INSECURE_SECRET_KEYS:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 72,
+        "token": "settings",
+        "text": "if not settings.debug and len(settings.secret_key) < MIN_SECRET_KEY_LENGTH:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 74,
+        "token": "settings",
+        "text": "f\"AA_SECRET_KEY is only {len(settings.secret_key)} characters - RFC 7518 \""
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, echo=settings.database_echo)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.debug else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 25,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SlowAPIMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 27,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(auth_router, prefix=\"/api/auth\", tags=[\"auth\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(users_router, prefix=\"/api/users\", tags=[\"users\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(curriculum_router, prefix=\"/api/curriculum\", tags=[\"curriculum\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "app.include_router(learning_router, prefix=\"/api/learning\", tags=[\"learning\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(compliance_router, prefix=\"/api/compliance\", tags=[\"compliance\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(ai_router, prefix=\"/api/ai\", tags=[\"ai\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"app\": settings.app_name}"
+      },
+      {
+        "file": "backend/app/ai/router.py",
+        "line": 91,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/ai/router.py",
+        "line": 92,
+        "token": "settings",
+        "text": "return {\"provider\": settings.ai_provider}"
+      },
+      {
+        "file": "backend/app/ai/service.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/ai/service.py",
+        "line": 14,
+        "token": "get_provider",
+        "text": "def _get_provider() -> AIProvider:"
+      },
+      {
+        "file": "backend/app/ai/service.py",
+        "line": 15,
+        "token": "settings",
+        "text": "name = settings.ai_provider"
+      },
+      {
+        "file": "backend/app/ai/service.py",
+        "line": 32,
+        "token": "get_provider",
+        "text": "provider = _get_provider()"
+      },
+      {
+        "file": "backend/app/ai/service.py",
+        "line": 44,
+        "token": "get_provider",
+        "text": "provider = _get_provider()"
+      },
+      {
+        "file": "backend/app/ai/service.py",
+        "line": 54,
+        "token": "get_provider",
+        "text": "provider = _get_provider()"
+      },
+      {
+        "file": "backend/app/ai/service.py",
+        "line": 64,
+        "token": "get_provider",
+        "text": "provider = _get_provider()"
+      },
+      {
+        "file": "backend/app/ai/providers/anthropic_provider.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/ai/providers/anthropic_provider.py",
+        "line": 9,
+        "token": "settings",
+        "text": "self.api_key = settings.anthropic_api_key"
+      },
+      {
+        "file": "backend/app/ai/providers/ollama_provider.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/ai/providers/ollama_provider.py",
+        "line": 9,
+        "token": "settings",
+        "text": "self.base_url = settings.ollama_base_url.rstrip(\"/\")"
+      },
+      {
+        "file": "backend/app/ai/providers/ollama_provider.py",
+        "line": 10,
+        "token": "settings",
+        "text": "self.model = settings.ollama_model"
+      },
+      {
+        "file": "backend/app/ai/providers/openai_provider.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/ai/providers/openai_provider.py",
+        "line": 9,
+        "token": "settings",
+        "text": "self.api_key = settings.openai_api_key"
+      },
+      {
+        "file": "backend/app/auth/service.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

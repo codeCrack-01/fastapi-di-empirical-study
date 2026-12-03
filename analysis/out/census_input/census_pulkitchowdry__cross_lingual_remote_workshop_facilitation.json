@@ -1,0 +1,199 @@
+{
+  "full_name": "pulkitchowdry/cross_lingual_remote_workshop_facilitation",
+  "commit_sha": "0bd58af95c51d8a96c4044ea8ddaea80758526ce",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 22,
+    "files_production": 13,
+    "files_test": 9,
+    "pct_production": 0.5909
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 22,
+    "py_loc": 885,
+    "import_table": {
+      "app": 31,
+      "fastapi": 8,
+      "threading": 4,
+      "io": 3,
+      "pydantic": 3,
+      "pytest": 2,
+      "hashlib": 1,
+      "hmac": 1,
+      "pydantic_settings": 1,
+      "the": 1,
+      "ctranslate2": 1,
+      "transformers": 1,
+      "wave": 1,
+      "piper": 1,
+      "re": 1,
+      "faster_whisper": 1,
+      "time": 1,
+      "concurrent": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "local-inference/app/auth.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "local-inference/app/auth.py",
+        "line": 21,
+        "token": "settings",
+        "text": "if not settings.local_inference_secret:"
+      },
+      {
+        "file": "local-inference/app/auth.py",
+        "line": 26,
+        "token": "settings",
+        "text": "expected = settings.local_inference_secret"
+      },
+      {
+        "file": "local-inference/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "local-inference/app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "\"\"\"Env-driven settings for the local-inference service. `LOCAL_INFERENCE_SECRET`"
+      },
+      {
+        "file": "local-inference/app/config.py",
+        "line": 19,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "local-inference/app/main.py",
+        "line": 13,
+        "token": "include_router",
+        "text": "app.include_router(translate.router)"
+      },
+      {
+        "file": "local-inference/app/main.py",
+        "line": 14,
+        "token": "include_router",
+        "text": "app.include_router(stt.router)"
+      },
+      {
+        "file": "local-inference/app/main.py",
+        "line": 15,
+        "token": "include_router",
+        "text": "app.include_router(tts.router)"
+      },
+      {
+        "file": "local-inference/app/models/nllb.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "local-inference/app/models/nllb.py",
+        "line": 41,
+        "token": "settings",
+        "text": "f\"{settings.model_root}/nllb\","
+      },
+      {
+        "file": "local-inference/app/models/nllb.py",
+        "line": 43,
+        "token": "settings",
+        "text": "inter_threads=settings.inference_threads,"
+      },
+      {
+        "file": "local-inference/app/models/nllb.py",
+        "line": 44,
+        "token": "settings",
+        "text": "intra_threads=settings.inference_threads,"
+      },
+      {
+        "file": "local-inference/app/models/nllb.py",
+        "line": 54,
+        "token": "settings",
+        "text": "_tokenizer_instance = AutoTokenizer.from_pretrained(f\"{settings.model_root}/nllb-tokenizer\")"
+      },
+      {
+        "file": "local-inference/app/models/piper.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "local-inference/app/models/piper.py",
+        "line": 33,
+        "token": "settings",
+        "text": "f\"{settings.model_root}/piper/{voice_name}.onnx\","
+      },
+      {
+        "file": "local-inference/app/models/piper.py",
+        "line": 34,
+        "token": "settings",
+        "text": "config_path=f\"{settings.model_root}/piper/{voice_name}.onnx.json\","
+      },
+      {
+        "file": "local-inference/app/models/whisper.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "local-inference/app/models/whisper.py",
+        "line": 58,
+        "token": "settings",
+        "text": "f\"{settings.model_root}/whisper-small\","
+      },
+      {
+        "file": "local-inference/app/models/whisper.py",
+        "line": 61,
+        "token": "settings",
+        "text": "cpu_threads=settings.inference_threads,"
+      },
+      {
+        "file": "local-inference/tests/conftest.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "local-inference/tests/conftest.py",
+        "line": 11,
+        "token": "settings",
+        "text": "monkeypatch.setattr(settings, \"local_inference_secret\", TEST_SECRET)"
+      },
+      {
+        "file": "local-inference/tests/test_auth.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "local-inference/tests/test_auth.py",
+        "line": 8,
+        "token": "settings",
+        "text": "# `settings.local_inference_secret` to this same value for every test in this"
+      },
+      {
+        "file": "local-inference/tests/test_auth.py",
+        "line": 57,
+        "token": "settings",
+        "text": "monkeypatch.setattr(settings, \"local_inference_secret\", \"\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 25
+}

@@ -1,0 +1,337 @@
+{
+  "full_name": "teaching-practice-lab-oral/oral",
+  "commit_sha": "5f3ce05697cecd393e77a97fb25624086027d21d",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 197,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 197,
+  "coverage": {
+    "files_total": 94,
+    "files_production": 87,
+    "files_test": 7,
+    "pct_production": 0.9255
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 94,
+    "py_loc": 21051,
+    "import_table": {
+      "app": 380,
+      "sqlalchemy": 76,
+      "fastapi": 55,
+      "logging": 25,
+      "typing": 22,
+      "datetime": 19,
+      "asyncio": 18,
+      "__future__": 18,
+      "dataclasses": 14,
+      "json": 12,
+      "re": 9,
+      "io": 9,
+      "hashlib": 7,
+      "uuid": 7,
+      "alembic": 6,
+      "urllib": 6,
+      "secrets": 6,
+      "zipfile": 6,
+      "openpyxl": 6,
+      "docx": 6,
+      "pydantic": 5,
+      "httpx": 5,
+      "pytest": 5,
+      "os": 4,
+      "unicodedata": 4,
+      "collections": 4,
+      "pathlib": 4,
+      "types": 4,
+      "starlette": 3,
+      "copy": 3,
+      "decimal": 3,
+      "base64": 3,
+      "openai": 3,
+      "sys": 3,
+      "jwt": 2,
+      "contextlib": 2,
+      "html": 2,
+      "zoneinfo": 2,
+      "tempfile": 2,
+      "math": 2,
+      "subprocess": 2,
+      "threading": 2,
+      "hmac": 2,
+      "email": 2,
+      "tenacity": 2,
+      "enum": 2,
+      "argparse": 2,
+      "dotenv": 1,
+      "passlib": 1,
+      "pydantic_settings": 1,
+      "ipaddress": 1,
+      "string": 1,
+      "concurrent": 1,
+      "warnings": 1,
+      "PIL": 1,
+      "pillow_heif": 1,
+      "aiosmtplib": 1,
+      "one": 1,
+      "difflib": 1,
+      "botocore": 1,
+      "boto3": 1,
+      "statistics": 1,
+      "contextvars": 1,
+      "random": 1,
+      "time": 1,
+      "pprint": 1,
+      "getpass": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/versions/002_v203_security_limits.py",
+        "line": 9,
+        "token": "settings",
+        "text": "v2.0.3 application no longer exposes or consumes those settings."
+      },
+      {
+        "file": "app/auth.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 39,
+        "token": "settings",
+        "text": "expire = taipei_now() + (expires_delta or timedelta(hours=settings.ACCESS_TOKEN_EXPIRE_HOURS))"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 41,
+        "token": "settings",
+        "text": "return jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 46,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 74,
+        "token": "settings",
+        "text": "expire_hours = settings.ADMIN_TOKEN_EXPIRE_HOURS if user.role == \"admin\" else settings.ACCESS_TOKEN_EXPIRE_HOURS"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 79,
+        "token": "settings",
+        "text": "touch_before = now - timedelta(seconds=settings.SESSION_TOUCH_SECONDS)"
+      },
+      {
+        "file": "app/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 178,
+        "token": "settings",
+        "text": "def validate_production_settings(self):"
+      },
+      {
+        "file": "app/config.py",
+        "line": 209,
+        "token": "settings",
+        "text": "raise ValueError(f\"Missing required production settings: {', '.join(missing)}\")"
+      },
+      {
+        "file": "app/config.py",
+        "line": 276,
+        "token": "settings",
+        "text": "raise ValueError(\"operation lock pool settings must be positive\")"
+      },
+      {
+        "file": "app/config.py",
+        "line": 288,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/database.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 13,
+        "token": "settings",
+        "text": "settings.DATABASE_URL,"
+      },
+      {
+        "file": "app/database.py",
+        "line": 15,
+        "token": "settings",
+        "text": "pool_size=settings.DB_POOL_SIZE,"
+      },
+      {
+        "file": "app/database.py",
+        "line": 16,
+        "token": "settings",
+        "text": "max_overflow=settings.DB_MAX_OVERFLOW,"
+      },
+      {
+        "file": "app/database.py",
+        "line": 17,
+        "token": "settings",
+        "text": "pool_timeout=settings.DB_POOL_TIMEOUT,"
+      },
+      {
+        "file": "app/database.py",
+        "line": 18,
+        "token": "settings",
+        "text": "pool_recycle=settings.DB_POOL_RECYCLE,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "if settings.WORKER_ONLY:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 55,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.trusted_hosts_list)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 56,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestBodyLimitMiddleware, max_body_size=settings.MAX_REQUEST_BODY_BYTES)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 59,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins_list,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 117,
+        "token": "settings",
+        "text": "secure=settings.APP_ENV == \"production\","
+      },
+      {
+        "file": "app/main.py",
+        "line": 144,
+        "token": "settings",
+        "text": "if settings.APP_ENV == \"production\":"
+      },
+      {
+        "file": "app/main.py",
+        "line": 152,
+        "token": "add_middleware",
+        "text": "app.add_middleware(GZipMiddleware, minimum_size=500)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 155,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 156,
+        "token": "include_router",
+        "text": "app.include_router(student.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 157,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 158,
+        "token": "include_router",
+        "text": "app.include_router(workflow.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 159,
+        "token": "include_router",
+        "text": "app.include_router(result_downloads.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 243,
+        "token": "settings",
+        "text": "body = body.replace(\"__TURNSTILE_SITE_KEY__\", escape(settings.TURNSTILE_SITE_KEY, quote=True))"
+      },
+      {
+        "file": "app/main.py",
+        "line": 251,
+        "token": "settings",
+        "text": "body = body.replace(\"__TURNSTILE_SITE_KEY__\", escape(settings.TURNSTILE_SITE_KEY, quote=True))"
+      },
+      {
+        "file": "app/models.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/models.py",
+        "line": 77,
+        "token": "settings",
+        "text": "return bool(settings.PROTECTED_ADMIN_STUDENT_ID) and self.student_id == settings.PROTECTED_ADMIN_STUDENT_ID"
+      },
+      {
+        "file": "app/utils.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/utils.py",
+        "line": 28,
+        "token": "settings",
+        "text": "trusted = settings.trusted_proxy_ips_list"
+      },
+      {
+        "file": "app/worker_main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/worker_main.py",
+        "line": 23,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestBodyLimitMiddleware, max_body_size=settings.WORKER_MAX_REQUEST_BODY_BYTES)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

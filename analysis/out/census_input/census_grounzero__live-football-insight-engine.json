@@ -1,0 +1,323 @@
+{
+  "full_name": "grounzero/live-football-insight-engine",
+  "commit_sha": "27714d34c078e51e44f2b6e30a0c5d582117530a",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 2,
+    "security_total": 0,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 0
+  },
+  "depends_total": 2,
+  "coverage": {
+    "files_total": 74,
+    "files_production": 59,
+    "files_test": 15,
+    "pct_production": 0.7973
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 74,
+    "py_loc": 21318,
+    "import_table": {
+      "football_insights": 344,
+      "__future__": 63,
+      "typing": 52,
+      "numpy": 43,
+      "dataclasses": 36,
+      "collections": 25,
+      "pathlib": 24,
+      "json": 20,
+      "fastapi": 15,
+      "pytest": 12,
+      "asyncio": 11,
+      "logging": 10,
+      "time": 7,
+      "sklearn": 7,
+      "the": 5,
+      "random": 5,
+      "torch": 5,
+      "contextlib": 5,
+      "tests": 5,
+      "sys": 4,
+      "urllib": 4,
+      "hashlib": 4,
+      "enum": 4,
+      "itertools": 4,
+      "os": 3,
+      "pydantic": 3,
+      "warnings": 3,
+      "argparse": 2,
+      "a": 2,
+      "math": 2,
+      "datetime": 2,
+      "onnxruntime": 2,
+      "sse_starlette": 2,
+      "multiprocessing": 2,
+      "uuid": 2,
+      "prometheus_client": 2,
+      "importlib": 1,
+      "typer": 1,
+      "uvicorn": 1,
+      "yaml": 1,
+      "pydantic_settings": 1,
+      "csv": 1,
+      "xml": 1,
+      "bisect": 1,
+      "tracking": 1,
+      "subprocess": 1,
+      "pickle": 1,
+      "producing": 1,
+      "traceback": 1,
+      "Python": 1,
+      "contextvars": 1,
+      "unittest": 1,
+      "frame": 1
+    },
+    "hits": [
+      {
+        "file": "scripts/calibrate-from-metrica.py",
+        "line": 75,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "scripts/calibrate-from-metrica.py",
+        "line": 87,
+        "token": "settings",
+        "text": "tracking, events, _ = load_match(settings, match_id)"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 36,
+        "token": "settings",
+        "text": "def _settings(config: Path | None) -> Settings:"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 37,
+        "token": "settings",
+        "text": "\"\"\"Resolve settings and configure logging.\"\"\""
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 38,
+        "token": "settings",
+        "text": "settings = Settings.load(config)"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 39,
+        "token": "settings",
+        "text": "configure_logging(settings.service.log_level)"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 40,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 57,
+        "token": "settings",
+        "text": "settings = _settings(config)"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 58,
+        "token": "settings",
+        "text": "manifest = run(settings.paths.raw_dir, match, force)"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 70,
+        "token": "settings",
+        "text": "settings = _settings(config)"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 71,
+        "token": "settings",
+        "text": "report = prepare_dataset(settings, match)"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 79,
+        "token": "settings",
+        "text": "typer.echo(f\"reports written to {settings.paths.reports_dir}\")"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 94,
+        "token": "settings",
+        "text": "settings = _settings(config)"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 95,
+        "token": "settings",
+        "text": "fingerprint = load_manifest(settings.paths.raw_dir).get(\"fingerprint\")"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 96,
+        "token": "settings",
+        "text": "report = train_reference(settings, test_match, match, str(fingerprint))"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 105,
+        "token": "settings",
+        "text": "typer.echo(f\"artifacts in {settings.paths.registry_dir}\")"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 121,
+        "token": "settings",
+        "text": "settings = _settings(config)"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 122,
+        "token": "settings",
+        "text": "fingerprint = load_manifest(settings.paths.raw_dir).get(\"fingerprint\")"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 123,
+        "token": "settings",
+        "text": "report = run_cross_validation(settings, match, str(fingerprint), bootstrap)"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 130,
+        "token": "settings",
+        "text": "path = settings.paths.reports_dir / \"cross_validation.json\""
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 143,
+        "token": "settings",
+        "text": "settings = _settings(config)"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 144,
+        "token": "settings",
+        "text": "predictor = TemporalPredictor.load(settings.paths.registry_dir / \"gru-temporal.pt\")"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 145,
+        "token": "settings",
+        "text": "path = run(predictor, settings.paths.registry_dir / \"gru-temporal.onnx\")"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 146,
+        "token": "settings",
+        "text": "windows = load_matches(settings)[0].windows[:512]"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 167,
+        "token": "settings",
+        "text": "settings = _settings(config)"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 168,
+        "token": "settings",
+        "text": "_echo_json(build_demo_model(settings, out or settings.paths.registry_dir, seed=seed))"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 182,
+        "token": "settings",
+        "text": "settings = _settings(config)"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 183,
+        "token": "settings",
+        "text": "predictor = TemporalPredictor.load(settings.paths.registry_dir / \"gru-temporal.pt\")"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 187,
+        "token": "settings",
+        "text": "path = export(predictor, settings.paths.registry_dir / \"gru-temporal.onnx\")"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 188,
+        "token": "settings",
+        "text": "windows = load_matches(settings)[0].windows[:2000]"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 190,
+        "token": "settings",
+        "text": "write_benchmark(report, settings.paths.reports_dir / \"benchmark.json\")"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 206,
+        "token": "settings",
+        "text": "settings = _settings(config)"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 207,
+        "token": "settings",
+        "text": "report = drift_report(settings, reference, target)"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 208,
+        "token": "settings",
+        "text": "path = settings.paths.reports_dir / \"drift.json\""
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 230,
+        "token": "settings",
+        "text": "settings = _settings(config)"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 232,
+        "token": "settings",
+        "text": "engine, player = load_replay(settings, match, fault_profile, seed)"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 296,
+        "token": "settings",
+        "text": "settings = _settings(config)"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 310,
+        "token": "settings",
+        "text": "settings.service.enable_pipeline_controls = True"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 312,
+        "token": "settings",
+        "text": "settings.service.public_demo = True"
+      },
+      {
+        "file": "src/football_insights/cli.py",
+        "line": 314,
+        "token": "settings",
+        "text": "# After the flags above have been folded into `settings`, because the public"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

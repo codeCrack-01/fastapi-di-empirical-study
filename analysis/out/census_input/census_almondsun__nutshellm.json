@@ -1,0 +1,300 @@
+{
+  "full_name": "almondsun/nutshellm",
+  "commit_sha": "c874874911103240a8bda4ec34a254d1188b264f",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 23,
+    "files_production": 16,
+    "files_test": 7,
+    "pct_production": 0.6957
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 23,
+    "py_loc": 2660,
+    "import_table": {
+      "nutshellm": 24,
+      "__future__": 15,
+      "httpx": 7,
+      "pathlib": 5,
+      "fastapi": 5,
+      "dataclasses": 5,
+      "json": 5,
+      "asyncio": 4,
+      "time": 3,
+      "typing": 3,
+      "os": 2,
+      "uuid": 2,
+      "datetime": 2,
+      "re": 2,
+      "uvicorn": 2,
+      "argparse": 2,
+      "pytest": 2,
+      "logging": 1,
+      "contextlib": 1,
+      "starlette": 1,
+      "enum": 1,
+      "pydantic": 1,
+      "hashlib": 1,
+      "hmac": 1,
+      "ipaddress": 1,
+      "secrets": 1,
+      "sqlite3": 1,
+      "threading": 1,
+      "math": 1,
+      "tiktoken": 1
+    },
+    "hits": [
+      {
+        "file": "backend/nutshellm/api.py",
+        "line": 90,
+        "token": "settings",
+        "text": "settings: Settings | None = None,"
+      },
+      {
+        "file": "backend/nutshellm/api.py",
+        "line": 95,
+        "token": "settings",
+        "text": "cfg = settings or Settings.from_env()"
+      },
+      {
+        "file": "backend/nutshellm/api.py",
+        "line": 176,
+        "token": "app.state",
+        "text": "app.state.settings = cfg"
+      },
+      {
+        "file": "backend/nutshellm/api.py",
+        "line": 177,
+        "token": "app.state",
+        "text": "app.state.store = store"
+      },
+      {
+        "file": "backend/nutshellm/api.py",
+        "line": 178,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/nutshellm/api.py",
+        "line": 299,
+        "token": "settings",
+        "text": "def _validate_limits(body: RunCreate, settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/nutshellm/api.py",
+        "line": 304,
+        "token": "settings",
+        "text": "if len(task) > settings.max_task_chars:"
+      },
+      {
+        "file": "backend/nutshellm/api.py",
+        "line": 306,
+        "token": "settings",
+        "text": "if len(segments) > settings.max_segments:"
+      },
+      {
+        "file": "backend/nutshellm/api.py",
+        "line": 308,
+        "token": "settings",
+        "text": "if sum(len(segment.content) for segment in segments) > settings.max_context_chars:"
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 71,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, http_client: httpx.AsyncClient):"
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 72,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 79,
+        "token": "settings",
+        "text": "\"model\": self.settings.paritok_model,"
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 84,
+        "token": "settings",
+        "text": "\"upstream_model\": self.settings.task_model,"
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 89,
+        "token": "settings",
+        "text": "f\"{self.settings.paritok_base_url}/compress\","
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 90,
+        "token": "settings",
+        "text": "headers={\"Authorization\": f\"Bearer {self.settings.paritok_api_key}\"},"
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 92,
+        "token": "settings",
+        "text": "timeout=self.settings.paritok_timeout_seconds,"
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 112,
+        "token": "settings",
+        "text": "if len(compressed) > min(len(content), self.settings.max_context_chars):"
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 118,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, http_client: httpx.AsyncClient):"
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 119,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 130,
+        "token": "settings",
+        "text": "selected_model = model or self.settings.task_model"
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 134,
+        "token": "settings",
+        "text": "\"max_tokens\": self.settings.task_max_output_tokens,"
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 140,
+        "token": "settings",
+        "text": "if self.settings.task_reasoning_effort:"
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 141,
+        "token": "settings",
+        "text": "payload[\"reasoning_effort\"] = self.settings.task_reasoning_effort"
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 144,
+        "token": "settings",
+        "text": "for attempt in range(self.settings.task_model_max_retries + 1):"
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 147,
+        "token": "settings",
+        "text": "f\"{self.settings.task_model_base_url}/chat/completions\","
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 149,
+        "token": "settings",
+        "text": "\"Authorization\": f\"Bearer {self.settings.task_model_api_key}\","
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 160,
+        "token": "settings",
+        "text": "if attempt < self.settings.task_model_max_retries:"
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 163,
+        "token": "settings",
+        "text": "self.settings.task_model_retry_max_delay_seconds,"
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 190,
+        "token": "settings",
+        "text": "if len(content) > self.settings.task_max_output_tokens * 16:"
+      },
+      {
+        "file": "backend/nutshellm/clients.py",
+        "line": 223,
+        "token": "settings",
+        "text": "model=self.settings.judge_model or self.settings.task_model,"
+      },
+      {
+        "file": "backend/nutshellm/orchestrator.py",
+        "line": 50,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "backend/nutshellm/orchestrator.py",
+        "line": 54,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "backend/nutshellm/orchestrator.py",
+        "line": 119,
+        "token": "settings",
+        "text": "optimized_context, self.settings.task_model"
+      },
+      {
+        "file": "backend/nutshellm/orchestrator.py",
+        "line": 140,
+        "token": "settings",
+        "text": "segments=original_decisions(prepared.segments, self.settings.task_model),"
+      },
+      {
+        "file": "backend/nutshellm/orchestrator.py",
+        "line": 147,
+        "token": "settings",
+        "text": "context_tokens=count_tokens(original_context, self.settings.task_model),"
+      },
+      {
+        "file": "backend/nutshellm/orchestrator.py",
+        "line": 183,
+        "token": "settings",
+        "text": "original_tokens = count_tokens(segment.content, self.settings.task_model)"
+      },
+      {
+        "file": "backend/nutshellm/orchestrator.py",
+        "line": 184,
+        "token": "settings",
+        "text": "classification = classify(segment, seen, self.settings.task_model)"
+      },
+      {
+        "file": "backend/nutshellm/orchestrator.py",
+        "line": 240,
+        "token": "settings",
+        "text": "optimized, self.settings.task_model"
+      },
+      {
+        "file": "backend/nutshellm/orchestrator.py",
+        "line": 259,
+        "token": "settings",
+        "text": "self.settings.enable_llm_judge"
+      },
+      {
+        "file": "backend/nutshellm/orchestrator.py",
+        "line": 285,
+        "token": "settings",
+        "text": "original_context + task + system_prompt, self.settings.task_model"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

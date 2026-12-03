@@ -1,0 +1,254 @@
+{
+  "full_name": "stoyanov-x/mflux-playground",
+  "commit_sha": "156809d5e9f6d3503bf9b767d447209ca8455976",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 10,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 10,
+  "coverage": {
+    "files_total": 11,
+    "files_production": 11,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 11,
+    "py_loc": 1521,
+    "import_table": {
+      "app": 16,
+      "mflux": 14,
+      "__future__": 6,
+      "pathlib": 4,
+      "structlog": 4,
+      "contextlib": 3,
+      "io": 3,
+      "time": 3,
+      "fastapi": 3,
+      "base64": 2,
+      "threading": 2,
+      "PIL": 2,
+      "os": 2,
+      "json": 2,
+      "pydantic_settings": 1,
+      "tempfile": 1,
+      "mlx": 1,
+      "uvicorn": 1,
+      "enum": 1,
+      "pydantic": 1,
+      "asyncio": 1,
+      "uuid": 1,
+      "starlette": 1,
+      "sqlite3": 1,
+      "shutil": 1,
+      "zipfile": 1
+    },
+    "hits": [
+      {
+        "file": "inference-service/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "Uses pydantic-settings so all values can be overridden via env vars."
+      },
+      {
+        "file": "inference-service/app/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "inference-service/app/config.py",
+        "line": 65,
+        "token": "settings",
+        "text": "settings = InferenceSettings()"
+      },
+      {
+        "file": "inference-service/app/inference.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "inference-service/app/inference.py",
+        "line": 185,
+        "token": "settings",
+        "text": "self._model_alias = settings.model_alias"
+      },
+      {
+        "file": "inference-service/app/inference.py",
+        "line": 186,
+        "token": "settings",
+        "text": "self._quantize = settings.quantize"
+      },
+      {
+        "file": "inference-service/app/inference.py",
+        "line": 215,
+        "token": "settings",
+        "text": "_os.nice(settings.nice_level)"
+      },
+      {
+        "file": "inference-service/app/inference.py",
+        "line": 217,
+        "token": "settings",
+        "text": "limit_gb = settings.mlx_cache_limit_gb or 8.0"
+      },
+      {
+        "file": "inference-service/app/inference.py",
+        "line": 320,
+        "token": "settings",
+        "text": "steps = num_inference_steps or settings.default_num_steps"
+      },
+      {
+        "file": "inference-service/app/inference.py",
+        "line": 321,
+        "token": "settings",
+        "text": "h = height or settings.default_height"
+      },
+      {
+        "file": "inference-service/app/inference.py",
+        "line": 322,
+        "token": "settings",
+        "text": "w = width or settings.default_width"
+      },
+      {
+        "file": "inference-service/app/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "inference-service/app/main.py",
+        "line": 41,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "inference-service/app/main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "app.include_router(generate.router)"
+      },
+      {
+        "file": "inference-service/app/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "model_alias=settings.model_alias,"
+      },
+      {
+        "file": "inference-service/app/main.py",
+        "line": 62,
+        "token": "settings",
+        "text": "quantize=settings.quantize,"
+      },
+      {
+        "file": "inference-service/app/main.py",
+        "line": 71,
+        "token": "settings",
+        "text": "host=settings.host,"
+      },
+      {
+        "file": "inference-service/app/main.py",
+        "line": 72,
+        "token": "settings",
+        "text": "port=settings.port,"
+      },
+      {
+        "file": "inference-service/app/main.py",
+        "line": 73,
+        "token": "settings",
+        "text": "log_level=settings.log_level,"
+      },
+      {
+        "file": "inference-service/app/main.py",
+        "line": 76,
+        "token": "settings",
+        "text": "# limit_max_request_body_size=settings.max_request_body_size_mb * 1024 * 1024,"
+      },
+      {
+        "file": "inference-service/app/services/job_store.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "inference-service/app/services/job_store.py",
+        "line": 33,
+        "token": "settings",
+        "text": "self._max_images = settings.max_completed_jobs"
+      },
+      {
+        "file": "inference-service/app/services/job_worker.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "inference-service/app/services/job_worker.py",
+        "line": 186,
+        "token": "settings",
+        "text": "max_resolution=req.get(\"max_resolution\", settings.training_max_resolution),"
+      },
+      {
+        "file": "inference-service/app/services/training.py",
+        "line": 22,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "inference-service/app/services/training.py",
+        "line": 27,
+        "token": "settings",
+        "text": "TRAINING_DIR = Path(settings.training_dir).resolve()"
+      },
+      {
+        "file": "inference-service/app/services/training.py",
+        "line": 206,
+        "token": "settings",
+        "text": "os.nice(settings.nice_level)"
+      },
+      {
+        "file": "inference-service/app/services/training.py",
+        "line": 209,
+        "token": "settings",
+        "text": "model = model_alias or settings.model_alias"
+      },
+      {
+        "file": "inference-service/app/services/training.py",
+        "line": 210,
+        "token": "settings",
+        "text": "n_steps = steps or settings.training_steps"
+      },
+      {
+        "file": "inference-service/app/services/training.py",
+        "line": 211,
+        "token": "settings",
+        "text": "n_epochs = num_epochs or settings.training_epochs"
+      },
+      {
+        "file": "inference-service/app/services/training.py",
+        "line": 212,
+        "token": "settings",
+        "text": "lr = learning_rate or settings.training_learning_rate"
+      },
+      {
+        "file": "inference-service/app/services/training.py",
+        "line": 213,
+        "token": "settings",
+        "text": "quant = settings.quantize"
+      },
+      {
+        "file": "inference-service/app/services/training.py",
+        "line": 254,
+        "token": "settings",
+        "text": "low_ram=settings.low_ram,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 33
+}

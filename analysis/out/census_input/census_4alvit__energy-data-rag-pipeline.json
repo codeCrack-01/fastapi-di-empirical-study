@@ -1,0 +1,305 @@
+{
+  "full_name": "4alvit/energy-data-rag-pipeline",
+  "commit_sha": "b44ef2014996cb3a2145e1ab0821ef6e03d6ed17",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 26,
+    "files_production": 24,
+    "files_test": 2,
+    "pct_production": 0.9231
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 26,
+    "py_loc": 2283,
+    "import_table": {
+      "energy_rag": 47,
+      "logging": 12,
+      "langchain_core": 11,
+      "typing": 8,
+      "sqlalchemy": 7,
+      "collections": 6,
+      "pathlib": 5,
+      "fastapi": 5,
+      "uuid": 3,
+      "asyncio": 2,
+      "pydantic": 2,
+      "contextlib": 2,
+      "langchain_community": 2,
+      "langchain_text_splitters": 2,
+      "datetime": 2,
+      "argparse": 1,
+      "sys": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "structlog": 1,
+      "langchain_huggingface": 1,
+      "langchain_openai": 1,
+      "langchain_anthropic": 1,
+      "uvicorn": 1,
+      "json": 1,
+      "urllib": 1,
+      "requests": 1,
+      "bs4": 1,
+      "hashlib": 1,
+      "fitz": 1,
+      "time": 1,
+      "re": 1,
+      "sentence_transformers": 1,
+      "pgvector": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "src/energy_rag/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Configuration settings for Energy RAG Pipeline.\"\"\""
+      },
+      {
+        "file": "src/energy_rag/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/energy_rag/config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from environment variables.\"\"\""
+      },
+      {
+        "file": "src/energy_rag/config.py",
+        "line": 102,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/energy_rag/config.py",
+        "line": 103,
+        "token": "settings",
+        "text": "\"\"\"Get cached settings instance.\"\"\""
+      },
+      {
+        "file": "src/energy_rag/config.py",
+        "line": 107,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from energy_rag.config import settings"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "logging.basicConfig(level=settings.log_level)"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "model_name=settings.embedding_model,"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "logger.info(\"Initialized embeddings\", model=settings.embedding_model)"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 62,
+        "token": "settings",
+        "text": "if settings.llm_provider == \"ollama\":"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "model=settings.llm_model,"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 66,
+        "token": "settings",
+        "text": "base_url=settings.ollama_base_url,"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 69,
+        "token": "settings",
+        "text": "elif settings.llm_provider == \"openai\":"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 72,
+        "token": "settings",
+        "text": "model=settings.llm_model,"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 73,
+        "token": "settings",
+        "text": "api_key=settings.openai_api_key,"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 76,
+        "token": "settings",
+        "text": "elif settings.llm_provider == \"anthropic\":"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 79,
+        "token": "settings",
+        "text": "model=settings.llm_model,"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 80,
+        "token": "settings",
+        "text": "api_key=settings.anthropic_api_key,"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 84,
+        "token": "settings",
+        "text": "raise ValueError(f\"Unknown LLM provider: {settings.llm_provider}\")"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 86,
+        "token": "settings",
+        "text": "logger.info(\"Initialized LLM\", provider=settings.llm_provider, model=settings.llm_model)"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 98,
+        "token": "settings",
+        "text": "connection=settings.database_url,"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 139,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 148,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 149,
+        "token": "include_router",
+        "text": "app.include_router(query.router)"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 150,
+        "token": "include_router",
+        "text": "app.include_router(ingest.router)"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 172,
+        "token": "settings",
+        "text": "host=settings.api_host,"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 173,
+        "token": "settings",
+        "text": "port=settings.api_port,"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 174,
+        "token": "settings",
+        "text": "workers=settings.api_workers,"
+      },
+      {
+        "file": "src/energy_rag/api/main.py",
+        "line": 175,
+        "token": "settings",
+        "text": "log_level=settings.log_level.lower(),"
+      },
+      {
+        "file": "src/energy_rag/api/routes/query.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from energy_rag.config import settings"
+      },
+      {
+        "file": "src/energy_rag/api/routes/query.py",
+        "line": 71,
+        "token": "settings",
+        "text": "\"embedding_model\": settings.embedding_model,"
+      },
+      {
+        "file": "src/energy_rag/api/routes/query.py",
+        "line": 72,
+        "token": "settings",
+        "text": "\"embedding_dimension\": settings.embedding_dimension,"
+      },
+      {
+        "file": "src/energy_rag/api/routes/query.py",
+        "line": 73,
+        "token": "settings",
+        "text": "\"llm_provider\": settings.llm_provider,"
+      },
+      {
+        "file": "src/energy_rag/api/routes/query.py",
+        "line": 74,
+        "token": "settings",
+        "text": "\"llm_model\": settings.llm_model,"
+      },
+      {
+        "file": "src/energy_rag/api/routes/query.py",
+        "line": 75,
+        "token": "settings",
+        "text": "\"default_top_k\": settings.default_top_k,"
+      },
+      {
+        "file": "src/energy_rag/api/routes/query.py",
+        "line": 76,
+        "token": "settings",
+        "text": "\"similarity_threshold\": settings.similarity_threshold,"
+      },
+      {
+        "file": "src/energy_rag/chunking/technical.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from energy_rag.config import settings"
+      },
+      {
+        "file": "src/energy_rag/chunking/technical.py",
+        "line": 34,
+        "token": "settings",
+        "text": "self.chunk_size = chunk_size or settings.chunk_size"
+      },
+      {
+        "file": "src/energy_rag/chunking/technical.py",
+        "line": 35,
+        "token": "settings",
+        "text": "self.chunk_overlap = chunk_overlap or settings.chunk_overlap"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

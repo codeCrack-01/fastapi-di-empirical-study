@@ -1,0 +1,301 @@
+{
+  "full_name": "Amit-Mahato54322/TxstAssistant",
+  "commit_sha": "f1bc5c1b86f9a69145ce019c9afb877160dede8d",
+  "catalog_baseline": "C1; C2; C3",
+  "aggregate": {
+    "depends_total": 5,
+    "security_total": 1,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 0
+  },
+  "depends_total": 5,
+  "coverage": {
+    "files_total": 34,
+    "files_production": 23,
+    "files_test": 11,
+    "pct_production": 0.6765
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 34,
+    "py_loc": 2864,
+    "import_table": {
+      "app": 66,
+      "__future__": 21,
+      "logging": 12,
+      "typing": 10,
+      "pathlib": 8,
+      "collections": 8,
+      "urllib": 7,
+      "re": 5,
+      "fastapi": 4,
+      "dataclasses": 4,
+      "sys": 4,
+      "time": 3,
+      "httpx": 3,
+      "pytest": 3,
+      "functools": 2,
+      "pydantic": 2,
+      "json": 2,
+      "datetime": 2,
+      "bs4": 2,
+      "google.genai": 2,
+      "os": 1,
+      "dotenv": 1,
+      "secrets": 1,
+      "hashlib": 1,
+      "signal": 1,
+      "threading": 1,
+      "posixpath": 1,
+      "google.": 1,
+      "chromadb": 1,
+      "argparse": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 56,
+        "token": "settings",
+        "text": "\"\"\"Validated runtime settings loaded from environment variables.\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 92,
+        "token": "settings",
+        "text": "\"\"\"Build settings from the current process environment.\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 135,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 136,
+        "token": "settings",
+        "text": "\"\"\"Return the cached process-wide settings object.\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 138,
+        "token": "settings",
+        "text": "settings = Settings.from_env()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 139,
+        "token": "settings",
+        "text": "settings.ensure_directories()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 140,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "get_settings",
+        "text": "return VectorStore(get_settings())"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 59,
+        "token": "settings",
+        "text": "\"collection\": settings.collection_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 63,
+        "token": "settings",
+        "text": "\"api_key_configured\": bool(settings.gemini_api_key),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "\"chat_model_configured\": bool(settings.gemini_chat_model),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "\"embedding_model\": settings.gemini_embedding_model,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 79,
+        "token": "get_settings",
+        "text": "result = TxstCrawler(get_settings()).crawl()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 104,
+        "token": "get_settings",
+        "text": "result = ingest_saved_pages(get_settings(), get_vector_store())"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 119,
+        "token": "get_settings",
+        "text": "crawl_result = TxstCrawler(get_settings()).crawl()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 120,
+        "token": "get_settings",
+        "text": "ingest_result = ingest_saved_pages(get_settings(), get_vector_store())"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 144,
+        "token": "get_settings",
+        "text": "settings=get_settings(), vector_store=get_vector_store()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 163,
+        "token": "get_settings",
+        "text": "details={\"collection\": get_settings().collection_name, \"chunk_count\": 0},"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 25,
+        "token": "settings",
+        "text": "if not settings.admin_api_key:"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 33,
+        "token": "settings",
+        "text": "provided_key, settings.admin_api_key"
+      },
+      {
+        "file": "backend/app/crawler/crawler.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/crawler/crawler.py",
+        "line": 52,
+        "token": "settings",
+        "text": "settings: Settings | None = None,"
+      },
+      {
+        "file": "backend/app/crawler/crawler.py",
+        "line": 56,
+        "token": "get_settings",
+        "text": "self.settings = settings or get_settings()"
+      },
+      {
+        "file": "backend/app/crawler/crawler.py",
+        "line": 57,
+        "token": "settings",
+        "text": "self.fetcher = fetcher or HtmlFetcher(self.settings)"
+      },
+      {
+        "file": "backend/app/crawler/crawler.py",
+        "line": 59,
+        "token": "settings",
+        "text": "self.settings.user_agent,"
+      },
+      {
+        "file": "backend/app/crawler/crawler.py",
+        "line": 60,
+        "token": "settings",
+        "text": "self.settings.request_timeout_seconds,"
+      },
+      {
+        "file": "backend/app/crawler/crawler.py",
+        "line": 61,
+        "token": "settings",
+        "text": "self.settings.allowed_domains,"
+      },
+      {
+        "file": "backend/app/crawler/crawler.py",
+        "line": 84,
+        "token": "settings",
+        "text": "configured = self.settings.crawl_delay_seconds"
+      },
+      {
+        "file": "backend/app/crawler/crawler.py",
+        "line": 93,
+        "token": "settings",
+        "text": "destination = self.settings.crawled_pages_path / safe_filename(page[\"url\"])"
+      },
+      {
+        "file": "backend/app/crawler/crawler.py",
+        "line": 110,
+        "token": "settings",
+        "text": "\"max_pages\": self.settings.max_pages,"
+      },
+      {
+        "file": "backend/app/crawler/crawler.py",
+        "line": 111,
+        "token": "settings",
+        "text": "\"max_depth\": self.settings.max_depth,"
+      },
+      {
+        "file": "backend/app/crawler/crawler.py",
+        "line": 114,
+        "token": "settings",
+        "text": "write_json(self.settings.crawl_state_path / \"latest_crawl.json\", state)"
+      },
+      {
+        "file": "backend/app/crawler/crawler.py",
+        "line": 126,
+        "token": "settings",
+        "text": "for existing_path in self.settings.crawled_pages_path.glob(\"*.json\"):"
+      },
+      {
+        "file": "backend/app/crawler/crawler.py",
+        "line": 144,
+        "token": "settings",
+        "text": "for seed in self.settings.seed_urls:"
+      },
+      {
+        "file": "backend/app/crawler/crawler.py",
+        "line": 148,
+        "token": "settings",
+        "text": "and is_allowed_domain(normalized, self.settings.allowed_domains)"
+      },
+      {
+        "file": "backend/app/crawler/crawler.py",
+        "line": 167,
+        "token": "settings",
+        "text": "while active_hosts and result.visited_count < self.settings.max_pages:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

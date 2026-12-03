@@ -1,0 +1,216 @@
+{
+  "full_name": "3rr0r-505/Presenz",
+  "commit_sha": "3be8b27555122e5a0386bba211cb48f5f4ffe90a",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 18,
+    "files_production": 17,
+    "files_test": 1,
+    "pct_production": 0.9444
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 18,
+    "py_loc": 1089,
+    "import_table": {
+      "server": 19,
+      "fastapi": 5,
+      "slowapi": 4,
+      "typing": 4,
+      "pathlib": 3,
+      "asyncio": 2,
+      "json": 2,
+      "sqlite3": 2,
+      "csv": 2,
+      "datetime": 2,
+      "string": 2,
+      "threading": 2,
+      "sys": 1,
+      "argparse": 1,
+      "traceback": 1,
+      "uvicorn": 1,
+      "os": 1,
+      "pydantic": 1,
+      "re": 1,
+      "secrets": 1,
+      "requests": 1,
+      "concurrent": 1,
+      "random": 1,
+      "time": 1
+    },
+    "hits": [
+      {
+        "file": "python/src/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from server.config import settings"
+      },
+      {
+        "file": "python/src/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "db_path = args.db if args.db else settings.default_db"
+      },
+      {
+        "file": "python/src/main.py",
+        "line": 85,
+        "token": "settings",
+        "text": "config = uvicorn.Config(app, host=settings.server_host, port=settings.server_port)"
+      },
+      {
+        "file": "python/src/main.py",
+        "line": 124,
+        "token": "settings",
+        "text": "killswitch = KillSwitchService(timeout_minutes=settings.inactivity_timeout)"
+      },
+      {
+        "file": "python/src/main.py",
+        "line": 126,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "python/src/main.py",
+        "line": 131,
+        "token": "include_router",
+        "text": "app.include_router(router, prefix=\"/attendance\")"
+      },
+      {
+        "file": "python/src/main.py",
+        "line": 132,
+        "token": "add_middleware",
+        "text": "app.add_middleware(ActivityMiddleware, killswitch=killswitch)"
+      },
+      {
+        "file": "python/src/server/config/__init__.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from .settings import settings"
+      },
+      {
+        "file": "python/src/server/config/__init__.py",
+        "line": 5,
+        "token": "settings",
+        "text": "__all__ = [\"settings\"]"
+      },
+      {
+        "file": "python/src/server/config/settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "# server/config/settings.py"
+      },
+      {
+        "file": "python/src/server/config/settings.py",
+        "line": 94,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "python/src/server/routes/attendance.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from server.config import settings"
+      },
+      {
+        "file": "python/src/server/routes/attendance.py",
+        "line": 42,
+        "token": "settings",
+        "text": "@limiter.limit(settings.rate_limit)"
+      },
+      {
+        "file": "python/src/server/security/validators.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from server.config import settings"
+      },
+      {
+        "file": "python/src/server/security/validators.py",
+        "line": 44,
+        "token": "settings",
+        "text": "if not (2 <= len(name) <= settings.max_name_length):"
+      },
+      {
+        "file": "python/src/server/security/validators.py",
+        "line": 45,
+        "token": "settings",
+        "text": "raise ValidationError(f\"Name length must be between 2 and {settings.max_name_length} characters\")"
+      },
+      {
+        "file": "python/src/server/security/validators.py",
+        "line": 66,
+        "token": "settings",
+        "text": "if not (1 <= len(roll) <= settings.max_roll_length):"
+      },
+      {
+        "file": "python/src/server/security/validators.py",
+        "line": 67,
+        "token": "settings",
+        "text": "raise ValidationError(f\"Roll number length must be between 1 and {settings.max_roll_length} characters\")"
+      },
+      {
+        "file": "python/src/server/services/db_service.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from server.config import settings"
+      },
+      {
+        "file": "python/src/server/services/db_service.py",
+        "line": 19,
+        "token": "settings",
+        "text": "timeout=settings.db_timeout,"
+      },
+      {
+        "file": "python/src/server/services/db_service.py",
+        "line": 23,
+        "token": "settings",
+        "text": "if settings.db_wal_mode:"
+      },
+      {
+        "file": "python/src/server/services/export_service.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from server.config import settings"
+      },
+      {
+        "file": "python/src/server/services/export_service.py",
+        "line": 12,
+        "token": "settings",
+        "text": "backup_dir = Path(settings.backup_path)"
+      },
+      {
+        "file": "python/src/server/services/session_service.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from server.config import settings"
+      },
+      {
+        "file": "python/src/server/services/session_service.py",
+        "line": 43,
+        "token": "settings",
+        "text": "self._session_id = self._generate_token(settings.session_id_length)"
+      },
+      {
+        "file": "python/src/server/services/session_service.py",
+        "line": 44,
+        "token": "settings",
+        "text": "self._session_code = self._generate_token(settings.session_code_length)"
+      },
+      {
+        "file": "python/src/server/services/session_service.py",
+        "line": 60,
+        "token": "settings",
+        "text": "self._db_path = settings.db_base_path + db_filename"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 27
+}

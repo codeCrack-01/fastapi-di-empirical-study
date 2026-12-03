@@ -1,0 +1,304 @@
+{
+  "full_name": "elthommy/local-inbox-assistant",
+  "commit_sha": "d649f4caf5d28abbed04b5a81e89fb986d2fce88",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 38,
+    "files_production": 23,
+    "files_test": 15,
+    "pct_production": 0.6053
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 38,
+    "py_loc": 5319,
+    "import_table": {
+      "app": 56,
+      "__future__": 15,
+      "datetime": 13,
+      "email": 8,
+      "pytest": 8,
+      "collections": 6,
+      "asyncio": 5,
+      "logging": 5,
+      "fastapi": 5,
+      "pathlib": 5,
+      "json": 4,
+      "sqlite3": 4,
+      "httpx": 4,
+      "re": 3,
+      "os": 3,
+      "pydantic": 2,
+      "contextlib": 2,
+      "anthropic": 2,
+      "dataclasses": 2,
+      "bs4": 2,
+      "argparse": 2,
+      "mcp": 1,
+      "pydantic_settings": 1,
+      "unicodedata": 1,
+      "chromadb": 1,
+      "typing": 1,
+      "markdownify": 1,
+      "csv": 1,
+      "random": 1,
+      "statistics": 1,
+      "time": 1,
+      "shutil": 1,
+      "scripts": 1,
+      "respx": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/api.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from .config import BACKEND_DIR, settings"
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 73,
+        "token": "settings",
+        "text": "return name != settings.embed_model and \"embed\" not in name"
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 89,
+        "token": "settings",
+        "text": "\"url\": settings.ollama_url,"
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 90,
+        "token": "settings",
+        "text": "\"chat_model\": settings.chat_model,"
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 91,
+        "token": "settings",
+        "text": "\"extraction_model\": settings.extraction_model,"
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 92,
+        "token": "settings",
+        "text": "\"embed_model\": settings.embed_model,"
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 93,
+        "token": "settings",
+        "text": "\"chat_model_pulled\": _model_pulled(settings.chat_model, models),"
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 94,
+        "token": "settings",
+        "text": "\"extraction_model_pulled\": _model_pulled(settings.extraction_model, models),"
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 99,
+        "token": "settings",
+        "text": "\"model\": settings.claude_model,"
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 101,
+        "token": "settings",
+        "text": "\"chat_provider\": settings.chat_provider,"
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 106,
+        "token": "settings",
+        "text": "\"window_days\": settings.window_days,"
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 107,
+        "token": "settings",
+        "text": "\"maildir\": str(settings.maildir),"
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 184,
+        "token": "settings",
+        "text": "rendered = render_email(settings.maildir / row[\"maildir_file\"])"
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 301,
+        "token": "settings",
+        "text": "@router.get(\"/settings\")"
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 302,
+        "token": "settings",
+        "text": "def read_settings():"
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 303,
+        "token": "settings",
+        "text": "\"\"\"Current values of the UI-tunable settings.\"\"\""
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 304,
+        "token": "settings",
+        "text": "return {k: getattr(settings, k) for k in TUNABLE_SETTINGS}"
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 307,
+        "token": "settings",
+        "text": "@router.post(\"/settings\")"
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 308,
+        "token": "settings",
+        "text": "def update_settings(req: SettingsUpdate):"
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 315,
+        "token": "settings",
+        "text": "setattr(settings, key, value)"
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 316,
+        "token": "settings",
+        "text": "return {k: getattr(settings, k) for k in TUNABLE_SETTINGS}"
+      },
+      {
+        "file": "backend/app/api.py",
+        "line": 336,
+        "token": "settings",
+        "text": "datetime.now(UTC) - timedelta(days=settings.extraction_window_days)"
+      },
+      {
+        "file": "backend/app/chat.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/chat.py",
+        "line": 128,
+        "token": "settings",
+        "text": "hits = await rag.search_emails(ollama, query, settings.rag_top_k)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 62,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 89,
+        "token": "settings",
+        "text": "conn = sqlite3.connect(settings.db_path, timeout=30)"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 144,
+        "token": "settings",
+        "text": "\"\"\"Load UI-tuned setting overrides from the meta table into settings.\"\"\""
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 149,
+        "token": "settings",
+        "text": "setattr(settings, key, cast(value))"
+      },
+      {
+        "file": "backend/app/extract.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/extract.py",
+        "line": 68,
+        "token": "settings",
+        "text": "datetime.now(UTC) - timedelta(days=settings.extraction_window_days)"
+      },
+      {
+        "file": "backend/app/extract.py",
+        "line": 77,
+        "token": "settings",
+        "text": "(cutoff, settings.extraction_max_emails),"
+      },
+      {
+        "file": "backend/app/indexer.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/indexer.py",
+        "line": 99,
+        "token": "settings",
+        "text": "await _extract_pending(OllamaClient(settings.extraction_model))"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 27,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "backend/app/rag.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/rag.py",
+        "line": 17,
+        "token": "settings",
+        "text": "_client = chromadb.PersistentClient(path=str(settings.chroma_path))"
+      },
+      {
+        "file": "backend/app/rag.py",
+        "line": 23,
+        "token": "settings",
+        "text": "size, overlap = settings.chunk_size, settings.chunk_overlap"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

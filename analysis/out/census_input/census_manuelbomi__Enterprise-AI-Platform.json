@@ -1,0 +1,127 @@
+{
+  "full_name": "manuelbomi/Enterprise-AI-Platform",
+  "commit_sha": "f7307409721d224a1adbdbbfe8c2449381eecd55",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 4,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 4,
+  "coverage": {
+    "files_total": 12,
+    "files_production": 10,
+    "files_test": 2,
+    "pct_production": 0.8333
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 12,
+    "py_loc": 228,
+    "import_table": {
+      "app": 13,
+      "sqlalchemy": 6,
+      "fastapi": 3,
+      "prometheus_client": 2,
+      "pytest": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "pathlib": 1,
+      "time": 1,
+      "contextlib": 1,
+      "datetime": 1,
+      "dataclasses": 1,
+      "re": 1,
+      "abc": 1,
+      "pydantic": 1,
+      "hmac": 1,
+      "os": 1,
+      "httpx": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/database.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/database.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/database.py",
+        "line": 11,
+        "token": "settings",
+        "text": "if settings.database_url.startswith(\"sqlite\"):"
+      },
+      {
+        "file": "app/database.py",
+        "line": 16,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url.replace(\"+aiosqlite\", \"\").replace(\"+asyncpg\", \"+psycopg\"), pool_pre_ping=True, connect_args=connect_args)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "async def ready(): return {\"status\":\"ready\",\"provider\":get_settings().default_provider}"
+      },
+      {
+        "file": "app/main.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "started=time.perf_counter(); request_id=str(uuid.uuid4()); provider_name=request.provider or get_settings().default_provider"
+      },
+      {
+        "file": "app/security.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/security.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "settings=get_settings()"
+      },
+      {
+        "file": "app/security.py",
+        "line": 7,
+        "token": "settings",
+        "text": "if not settings.require_api_key: return"
+      },
+      {
+        "file": "app/security.py",
+        "line": 8,
+        "token": "settings",
+        "text": "if x_api_key is None or not hmac.compare_digest(x_api_key, settings.api_key):"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 13
+}

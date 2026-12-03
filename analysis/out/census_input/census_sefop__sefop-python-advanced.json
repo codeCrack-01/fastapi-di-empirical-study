@@ -1,0 +1,304 @@
+{
+  "full_name": "sefop/sefop-python-advanced",
+  "commit_sha": "4a1a8946b726e174f0c27ac33b9f7d41810c106a",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 96,
+    "files_production": 50,
+    "files_test": 46,
+    "pct_production": 0.5208
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 96,
+    "py_loc": 5031,
+    "import_table": {
+      "use_cases": 106,
+      "domain": 78,
+      "__future__": 34,
+      "pytest": 27,
+      "pathlib": 26,
+      "adapters": 17,
+      "math": 12,
+      "logging": 9,
+      "dataclasses": 8,
+      "datetime": 7,
+      "frameworks_and_drivers": 7,
+      "json": 6,
+      "typing": 5,
+      "abc": 5,
+      "fastapi": 4,
+      "startup": 3,
+      "csv": 2,
+      "shutil": 2,
+      "os": 1,
+      "a": 1,
+      "uuid": 1,
+      "request": 1,
+      "argparse": 1,
+      "sys": 1,
+      "them": 1,
+      "pydantic": 1,
+      "Settings": 1,
+      "scanning": 1,
+      "itertools": 1,
+      "it": 1,
+      "google.protobuf": 1,
+      "ortools": 1,
+      "highspy": 1,
+      "numpy": 1
+    },
+    "hits": [
+      {
+        "file": "src/startup.py",
+        "line": 85,
+        "token": "settings",
+        "text": "def build_mip_solution_provider(settings: Settings) -> SolutionProvider:"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 86,
+        "token": "settings",
+        "text": "\"\"\"Resolve settings.solver_name to a concrete MIP SolutionProvider."
+      },
+      {
+        "file": "src/startup.py",
+        "line": 95,
+        "token": "settings",
+        "text": "settings: Application settings; only solver_name is used."
+      },
+      {
+        "file": "src/startup.py",
+        "line": 98,
+        "token": "settings",
+        "text": "The provider instance matching settings.solver_name."
+      },
+      {
+        "file": "src/startup.py",
+        "line": 101,
+        "token": "settings",
+        "text": "ValueError: If settings.solver_name does not match a known solver."
+      },
+      {
+        "file": "src/startup.py",
+        "line": 103,
+        "token": "settings",
+        "text": "if settings.solver_name == \"highs\":"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 105,
+        "token": "settings",
+        "text": "if settings.solver_name == \"google_scip\":"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 107,
+        "token": "settings",
+        "text": "raise ValueError(f\"Unknown solver '{settings.solver_name}'. Available: ['highs', 'google_scip']\")"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 110,
+        "token": "settings",
+        "text": "def build_orchestrator(settings: Settings) -> Orchestrator:"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 114,
+        "token": "settings",
+        "text": "settings: Application settings; forwarded to"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 123,
+        "token": "settings",
+        "text": "mip_solution_provider=build_mip_solution_provider(settings),"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 129,
+        "token": "settings",
+        "text": "def build_solve_single_request(settings: Settings, folder_path: str | None = None) -> SolveSingleRequest:"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 133,
+        "token": "settings",
+        "text": "settings: Application settings; solver_name is forwarded to"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 136,
+        "token": "settings",
+        "text": "settings.folder_path when omitted, so a caller solving a batch"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 144,
+        "token": "settings",
+        "text": "request_loader=JsonDataLoader(folder_path=folder_path or settings.folder_path),"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 145,
+        "token": "settings",
+        "text": "orchestrator=build_orchestrator(settings),"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 161,
+        "token": "settings",
+        "text": "def build_solve_multiple_requests(settings: Settings, folder_path: str) -> SolveMultipleRequests:"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 165,
+        "token": "settings",
+        "text": "settings: Application settings; solver_name is forwarded to"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 176,
+        "token": "settings",
+        "text": "solve_single_request=build_solve_single_request(settings, folder_path=folder_path),"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 181,
+        "token": "settings",
+        "text": "settings: Settings, folder_path: str | None = None"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 186,
+        "token": "settings",
+        "text": "settings: Application settings."
+      },
+      {
+        "file": "src/startup.py",
+        "line": 188,
+        "token": "settings",
+        "text": "settings.folder_path when omitted."
+      },
+      {
+        "file": "src/startup.py",
+        "line": 195,
+        "token": "settings",
+        "text": "request_loader=JsonDataLoader(folder_path=folder_path or settings.folder_path),"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 200,
+        "token": "settings",
+        "text": "def build_result_writer(settings: Settings, format_: str = \"csv\") -> BaseResultWriter:"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 204,
+        "token": "settings",
+        "text": "settings: Application settings; output_folder_path is where the"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 215,
+        "token": "settings",
+        "text": "return CsvResultWriter(output_folder_path=settings.output_folder_path)"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 217,
+        "token": "settings",
+        "text": "return JsonResultWriter(output_folder_path=settings.output_folder_path)"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 221,
+        "token": "settings",
+        "text": "def build_web_solve_single_request(settings: WebSettings, request_loader: BaseDataLoader) -> SolveSingleRequest:"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 233,
+        "token": "settings",
+        "text": "settings: Web application settings; solver_name is forwarded to"
+      },
+      {
+        "file": "src/startup.py",
+        "line": 244,
+        "token": "settings",
+        "text": "orchestrator=build_orchestrator(Settings(solver_name=settings.solver_name)),"
+      },
+      {
+        "file": "src/frameworks_and_drivers/cli.py",
+        "line": 79,
+        "token": "settings",
+        "text": "def _solve(args: argparse.Namespace, settings: Settings) -> int:"
+      },
+      {
+        "file": "src/frameworks_and_drivers/cli.py",
+        "line": 81,
+        "token": "settings",
+        "text": "data_folder = args.data_folder or settings.folder_path"
+      },
+      {
+        "file": "src/frameworks_and_drivers/cli.py",
+        "line": 82,
+        "token": "settings",
+        "text": "output_folder = args.output_folder or settings.output_folder_path"
+      },
+      {
+        "file": "src/frameworks_and_drivers/cli.py",
+        "line": 83,
+        "token": "settings",
+        "text": "settings = replace(settings, folder_path=data_folder, output_folder_path=output_folder)"
+      },
+      {
+        "file": "src/frameworks_and_drivers/cli.py",
+        "line": 85,
+        "token": "settings",
+        "text": "writer = startup.build_result_writer(settings, args.format)"
+      },
+      {
+        "file": "src/frameworks_and_drivers/cli.py",
+        "line": 86,
+        "token": "settings",
+        "text": "solve_single_request = startup.build_solve_single_request(settings)"
+      },
+      {
+        "file": "src/frameworks_and_drivers/cli.py",
+        "line": 107,
+        "token": "settings",
+        "text": "def _solve_batch(args: argparse.Namespace, settings: Settings) -> int:"
+      },
+      {
+        "file": "src/frameworks_and_drivers/cli.py",
+        "line": 112,
+        "token": "settings",
+        "text": "output_folder = args.output_folder or settings.output_folder_path"
+      },
+      {
+        "file": "src/frameworks_and_drivers/cli.py",
+        "line": 113,
+        "token": "settings",
+        "text": "settings = replace(settings, folder_path=args.data_folder, output_folder_path=output_folder)"
+      },
+      {
+        "file": "src/frameworks_and_drivers/cli.py",
+        "line": 115,
+        "token": "settings",
+        "text": "writer = startup.build_result_writer(settings, args.format)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,209 @@
+{
+  "full_name": "Mangu-Platforms/hathor-red",
+  "commit_sha": "5b2adc2f12ce08a3c3224806317c3f3577859272",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 30,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 30,
+  "coverage": {
+    "files_total": 34,
+    "files_production": 32,
+    "files_test": 2,
+    "pct_production": 0.9412
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 34,
+    "py_loc": 3611,
+    "import_table": {
+      "app": 36,
+      "__future__": 24,
+      "fastapi": 14,
+      "sqlmodel": 11,
+      "typing": 10,
+      "json": 7,
+      "datetime": 7,
+      "dataclasses": 7,
+      "magic": 6,
+      "pathlib": 6,
+      "os": 5,
+      "argparse": 5,
+      "logging": 5,
+      "opentelemetry": 5,
+      "hashlib": 4,
+      "sys": 3,
+      "pydantic": 3,
+      "re": 3,
+      "enum": 2,
+      "pytest": 2,
+      "asyncio": 2,
+      "collections": 2,
+      "React": 2,
+      "requests": 1,
+      "contextlib": 1,
+      "jose": 1,
+      "passlib": 1,
+      "pydantic_settings": 1,
+      "flask": 1,
+      "shlex": 1,
+      "subprocess": 1,
+      "time": 1,
+      "shutil": 1,
+      "mmap": 1,
+      "tempfile": 1,
+      "threading": 1,
+      "zlib": 1,
+      "importlib": 1,
+      "Component": 1,
+      "base64": 1,
+      "hmac": 1,
+      "textwrap": 1,
+      "abc": 1,
+      "httpx": 1,
+      "structlog": 1,
+      "redis": 1,
+      "uvicorn": 1
+    },
+    "hits": [
+      {
+        "file": "current-state-doc-tool/app/cli.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.settings import settings"
+      },
+      {
+        "file": "current-state-doc-tool/app/cli.py",
+        "line": 37,
+        "token": "settings",
+        "text": "if not settings.admin_email or not settings.admin_password:"
+      },
+      {
+        "file": "current-state-doc-tool/app/cli.py",
+        "line": 40,
+        "token": "settings",
+        "text": "user = db.exec(select(User).where(User.email == settings.admin_email)).first()"
+      },
+      {
+        "file": "current-state-doc-tool/app/cli.py",
+        "line": 42,
+        "token": "settings",
+        "text": "user = User(email=settings.admin_email, password_hash=hash_password(settings.admin_password))"
+      },
+      {
+        "file": "current-state-doc-tool/app/cli.py",
+        "line": 54,
+        "token": "settings",
+        "text": "print(f\"Admin ready: {settings.admin_email}\")"
+      },
+      {
+        "file": "current-state-doc-tool/app/db.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.settings import settings"
+      },
+      {
+        "file": "current-state-doc-tool/app/db.py",
+        "line": 10,
+        "token": "settings",
+        "text": "if settings.db_url.startswith(\"sqlite\"):"
+      },
+      {
+        "file": "current-state-doc-tool/app/db.py",
+        "line": 13,
+        "token": "settings",
+        "text": "engine = create_engine(settings.db_url, echo=False, connect_args=connect_args)"
+      },
+      {
+        "file": "current-state-doc-tool/app/main.py",
+        "line": 16,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "current-state-doc-tool/app/main.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "current-state-doc-tool/app/main.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "app.include_router(ui_router)"
+      },
+      {
+        "file": "current-state-doc-tool/app/otel.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.settings import settings"
+      },
+      {
+        "file": "current-state-doc-tool/app/otel.py",
+        "line": 7,
+        "token": "settings",
+        "text": "if not settings.otel_enabled:"
+      },
+      {
+        "file": "current-state-doc-tool/app/otel.py",
+        "line": 18,
+        "token": "settings",
+        "text": "resource = Resource.create({\"service.name\": settings.otel_service_name})"
+      },
+      {
+        "file": "current-state-doc-tool/app/security.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.settings import settings"
+      },
+      {
+        "file": "current-state-doc-tool/app/security.py",
+        "line": 25,
+        "token": "settings",
+        "text": "exp = now + timedelta(minutes=settings.jwt_ttl_minutes)"
+      },
+      {
+        "file": "current-state-doc-tool/app/security.py",
+        "line": 27,
+        "token": "settings",
+        "text": "\"iss\": settings.jwt_issuer,"
+      },
+      {
+        "file": "current-state-doc-tool/app/security.py",
+        "line": 33,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.jwt_secret, algorithm=ALGORITHM)"
+      },
+      {
+        "file": "current-state-doc-tool/app/security.py",
+        "line": 39,
+        "token": "settings",
+        "text": "settings.jwt_secret,"
+      },
+      {
+        "file": "current-state-doc-tool/app/security.py",
+        "line": 41,
+        "token": "settings",
+        "text": "issuer=settings.jwt_issuer,"
+      },
+      {
+        "file": "current-state-doc-tool/app/settings.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "current-state-doc-tool/app/settings.py",
+        "line": 19,
+        "token": "settings",
+        "text": "settings = Settings()  # type: ignore[arg-type]"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 22
+}

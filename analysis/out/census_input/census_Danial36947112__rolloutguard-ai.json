@@ -1,0 +1,305 @@
+{
+  "full_name": "Danial36947112/rolloutguard-ai",
+  "commit_sha": "be491a40a21a1988641ca6c4b760b0053e6e5f97",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 25,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 25,
+  "coverage": {
+    "files_total": 55,
+    "files_production": 38,
+    "files_test": 17,
+    "pct_production": 0.6909
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 55,
+    "py_loc": 9217,
+    "import_table": {
+      "rolloutguard_api": 181,
+      "__future__": 34,
+      "typing": 24,
+      "sqlalchemy": 21,
+      "pathlib": 18,
+      "fastapi": 18,
+      "datetime": 14,
+      "json": 10,
+      "pydantic": 7,
+      "re": 6,
+      "dataclasses": 6,
+      "dotenv": 5,
+      "openpyxl": 5,
+      "collections": 4,
+      "composio": 3,
+      "hashlib": 3,
+      "logging": 2,
+      "uuid": 2,
+      "httpx": 2,
+      "os": 2,
+      "pytest": 2,
+      "alembic": 1,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "abc": 1,
+      "time": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "sys": 1,
+      "structlog": 1,
+      "argparse": 1,
+      "email": 1,
+      "shutil": 1,
+      "pypdf": 1,
+      "docx": 1
+    },
+    "hits": [
+      {
+        "file": "backend/src/rolloutguard_api/main.py",
+        "line": 7,
+        "token": "settings",
+        "text": "# Reload repo .env before settings are cached (shell env may carry stale DEEPSEEK_*)."
+      },
+      {
+        "file": "backend/src/rolloutguard_api/main.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "from rolloutguard_api.core.config import get_settings"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/main.py",
+        "line": 37,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/main.py",
+        "line": 38,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "settings.upload_dir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "settings.synthetic_dir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "env=settings.app_env,"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "llm_enabled=settings.llm_enabled,"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "composio_configured=bool(settings.composio_api_key.strip()),"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "upload_dir=str(settings.upload_dir.resolve()),"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/main.py",
+        "line": 58,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/main.py",
+        "line": 68,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/src/rolloutguard_api/main.py",
+        "line": 70,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/main.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/main.py",
+        "line": 77,
+        "token": "include_router",
+        "text": "app.include_router(analysis_router)"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/main.py",
+        "line": 78,
+        "token": "include_router",
+        "text": "app.include_router(assistant_router)"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/main.py",
+        "line": 79,
+        "token": "include_router",
+        "text": "app.include_router(actions_router)"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/main.py",
+        "line": 83,
+        "token": "get_settings",
+        "text": "s = get_settings()"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/ai/provider.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from rolloutguard_api.core.config import get_settings"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/ai/provider.py",
+        "line": 538,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/ai/provider.py",
+        "line": 541,
+        "token": "settings",
+        "text": "if not settings.has_deepseek_api_key:"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/ai/provider.py",
+        "line": 543,
+        "token": "settings",
+        "text": "if not settings.llm_enabled:"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/ai/provider.py",
+        "line": 549,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/ai/provider.py",
+        "line": 555,
+        "token": "settings",
+        "text": "api_key=settings.deepseek_api_key,"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/ai/provider.py",
+        "line": 556,
+        "token": "settings",
+        "text": "base_url=settings.deepseek_base_url,"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/ai/provider.py",
+        "line": 557,
+        "token": "settings",
+        "text": "model=settings.deepseek_model,"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/ai/provider.py",
+        "line": 558,
+        "token": "settings",
+        "text": "reasoning_effort=settings.deepseek_reasoning_effort,"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/api/actions.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from rolloutguard_api.core.config import get_settings"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/api/actions.py",
+        "line": 111,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/api/actions.py",
+        "line": 112,
+        "token": "settings",
+        "text": "dest_dir = Path(settings.upload_dir) / \"documents\""
+      },
+      {
+        "file": "backend/src/rolloutguard_api/api/analysis.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from rolloutguard_api.core.config import get_settings"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/api/analysis.py",
+        "line": 45,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/api/analysis.py",
+        "line": 46,
+        "token": "settings",
+        "text": "synth = Path(settings.synthetic_dir)"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/api/analysis.py",
+        "line": 128,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/api/analysis.py",
+        "line": 129,
+        "token": "settings",
+        "text": "upload_root = Path(settings.upload_dir) / \"incoming\""
+      },
+      {
+        "file": "backend/src/rolloutguard_api/api/analysis.py",
+        "line": 208,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/api/analysis.py",
+        "line": 209,
+        "token": "settings",
+        "text": "synth = Path(settings.synthetic_dir)"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/api/analysis.py",
+        "line": 281,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/api/analysis.py",
+        "line": 286,
+        "token": "settings",
+        "text": "user_id=settings.demo_user_name,"
+      },
+      {
+        "file": "backend/src/rolloutguard_api/api/analysis.py",
+        "line": 314,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

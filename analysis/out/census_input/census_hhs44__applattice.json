@@ -1,0 +1,287 @@
+{
+  "full_name": "hhs44/applattice",
+  "commit_sha": "c5aae05bfaa62a92147f96896be0ce70ae2226f6",
+  "catalog_baseline": "C1; C2; C3",
+  "aggregate": {
+    "depends_total": 23,
+    "security_total": 3,
+    "annotated_depends_total": 46,
+    "yield_dep_total": 0
+  },
+  "depends_total": 23,
+  "coverage": {
+    "files_total": 19,
+    "files_production": 16,
+    "files_test": 3,
+    "pct_production": 0.8421
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 19,
+    "py_loc": 907,
+    "import_table": {
+      "fastapi": 12,
+      "service": 9,
+      "pathlib": 8,
+      "json": 5,
+      "uuid": 5,
+      "datetime": 4,
+      "typing": 3,
+      "functools": 3,
+      "pydantic_settings": 3,
+      "collections": 2,
+      "contextlib": 2,
+      "uvicorn": 2,
+      "pydantic": 2,
+      "hashlib": 2,
+      "sqlite3": 2,
+      "threading": 2,
+      "logging": 1
+    },
+    "hits": [
+      {
+        "file": "service-workspaces/todo-list-service/scripts/export_openapi.py",
+        "line": 9,
+        "token": "settings",
+        "text": "settings = Settings(todo_database_path=Path(\":memory:\"))"
+      },
+      {
+        "file": "service-workspaces/todo-list-service/scripts/export_openapi.py",
+        "line": 11,
+        "token": "settings",
+        "text": "json.dumps(create_app(settings).openapi(), ensure_ascii=False, indent=2) + \"\\n\","
+      },
+      {
+        "file": "service-workspaces/todo-list-service/src/service/app.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from .config import Settings, get_settings"
+      },
+      {
+        "file": "service-workspaces/todo-list-service/src/service/app.py",
+        "line": 21,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "service-workspaces/todo-list-service/src/service/app.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "current_settings = settings or get_settings()"
+      },
+      {
+        "file": "service-workspaces/todo-list-service/src/service/app.py",
+        "line": 26,
+        "token": "app.state",
+        "text": "app.state.repository = TodoRepository(current_settings.todo_database_path)"
+      },
+      {
+        "file": "service-workspaces/todo-list-service/src/service/app.py",
+        "line": 28,
+        "token": "app.state",
+        "text": "app.state.repository.close()"
+      },
+      {
+        "file": "service-workspaces/todo-list-service/src/service/app.py",
+        "line": 35,
+        "token": "request.state",
+        "text": "request.state.correlation_id = correlation_id"
+      },
+      {
+        "file": "service-workspaces/todo-list-service/src/service/app.py",
+        "line": 58,
+        "token": "request.state",
+        "text": "\"correlationId\": request.state.correlation_id,"
+      },
+      {
+        "file": "service-workspaces/todo-list-service/src/service/app.py",
+        "line": 91,
+        "token": "app.state",
+        "text": "return cast(TodoRepository, request.app.state.repository)"
+      },
+      {
+        "file": "service-workspaces/todo-list-service/src/service/app.py",
+        "line": 102,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"service\": current_settings.service_name}"
+      },
+      {
+        "file": "service-workspaces/todo-list-service/src/service/app.py",
+        "line": 107,
+        "token": "settings",
+        "text": "return {\"status\": \"ready\", \"service\": current_settings.service_name}"
+      },
+      {
+        "file": "service-workspaces/todo-list-service/src/service/app.py",
+        "line": 112,
+        "token": "settings",
+        "text": "\"id\": current_settings.service_name,"
+      },
+      {
+        "file": "service-workspaces/todo-list-service/src/service/app.py",
+        "line": 114,
+        "token": "request.state",
+        "text": "\"correlationId\": request.state.correlation_id,"
+      },
+      {
+        "file": "service-workspaces/todo-list-service/src/service/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "service-workspaces/todo-list-service/src/service/config.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "service-workspaces/todo-list-service/src/service/main.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "service-workspaces/todo-list-service/src/service/main.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "service-workspaces/todo-list-service/src/service/main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "uvicorn.run(\"service.app:app\", host=\"0.0.0.0\", port=settings.service_port)"
+      },
+      {
+        "file": "templates/business-app/backend-empty/python/src/service/app.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from .config import Settings, get_settings"
+      },
+      {
+        "file": "templates/business-app/backend-empty/python/src/service/app.py",
+        "line": 12,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "templates/business-app/backend-empty/python/src/service/app.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "current = settings or get_settings()"
+      },
+      {
+        "file": "templates/business-app/backend-empty/python/src/service/app.py",
+        "line": 18,
+        "token": "request.state",
+        "text": "request.state.correlation_id = request.headers.get(\"x-correlation-id\") or str(uuid4())"
+      },
+      {
+        "file": "templates/business-app/backend-empty/python/src/service/app.py",
+        "line": 20,
+        "token": "request.state",
+        "text": "response.headers[\"x-correlation-id\"] = request.state.correlation_id"
+      },
+      {
+        "file": "templates/business-app/backend-empty/python/src/service/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "templates/business-app/backend-empty/python/src/service/config.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "templates/service-python/src/service/app.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from .config import Settings, get_settings"
+      },
+      {
+        "file": "templates/service-python/src/service/app.py",
+        "line": 17,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "templates/service-python/src/service/app.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "current = settings or get_settings()"
+      },
+      {
+        "file": "templates/service-python/src/service/app.py",
+        "line": 22,
+        "token": "app.state",
+        "text": "app.state.repository = RecordRepository(current.database_path)"
+      },
+      {
+        "file": "templates/service-python/src/service/app.py",
+        "line": 24,
+        "token": "app.state",
+        "text": "app.state.repository.close()"
+      },
+      {
+        "file": "templates/service-python/src/service/app.py",
+        "line": 30,
+        "token": "request.state",
+        "text": "request.state.correlation_id = request.headers.get(\"x-correlation-id\") or str(uuid4())"
+      },
+      {
+        "file": "templates/service-python/src/service/app.py",
+        "line": 32,
+        "token": "request.state",
+        "text": "response.headers[\"x-correlation-id\"] = request.state.correlation_id"
+      },
+      {
+        "file": "templates/service-python/src/service/app.py",
+        "line": 36,
+        "token": "request.state",
+        "text": "return {\"code\": code, \"message\": message, \"correlationId\": request.state.correlation_id}"
+      },
+      {
+        "file": "templates/service-python/src/service/app.py",
+        "line": 49,
+        "token": "app.state",
+        "text": "return cast(RecordRepository, request.app.state.repository)"
+      },
+      {
+        "file": "templates/service-python/src/service/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "templates/service-python/src/service/config.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "templates/service-python/src/service/main.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "templates/service-python/src/service/main.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "templates/service-python/src/service/main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "uvicorn.run(\"service.app:app\", host=\"0.0.0.0\", port=settings.service_port)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

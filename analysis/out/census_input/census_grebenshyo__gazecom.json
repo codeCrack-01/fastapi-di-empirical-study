@@ -1,0 +1,302 @@
+{
+  "full_name": "grebenshyo/gazecom",
+  "commit_sha": "a4949668bbe386f7640799915d1ad9955f69e408",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 12,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 12,
+  "coverage": {
+    "files_total": 21,
+    "files_production": 15,
+    "files_test": 6,
+    "pct_production": 0.7143
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 21,
+    "py_loc": 4406,
+    "import_table": {
+      "gazecom": 39,
+      "__future__": 18,
+      "fastapi": 12,
+      "pathlib": 11,
+      "json": 9,
+      "logging": 5,
+      "typing": 5,
+      "pytest": 4,
+      "uuid": 3,
+      "httpx": 3,
+      "pydantic": 3,
+      "os": 3,
+      "re": 3,
+      "socket": 2,
+      "urllib": 2,
+      "sys": 2,
+      "uvicorn": 2,
+      "io": 2,
+      "asyncio": 1,
+      "dataclasses": 1,
+      "websockets": 1,
+      "pydantic_settings": 1,
+      "the": 1,
+      "atexit": 1,
+      "shutil": 1,
+      "threading": 1,
+      "time": 1,
+      "webbrowser": 1,
+      "random": 1,
+      "base64": 1,
+      "collections": 1,
+      "pytest_httpx": 1
+    },
+    "hits": [
+      {
+        "file": "backend/gazecom/comfy_client.py",
+        "line": 81,
+        "token": "settings",
+        "text": "failed and what the client's tolerance settings are."
+      },
+      {
+        "file": "backend/gazecom/config.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/gazecom/config.py",
+        "line": 38,
+        "token": "settings",
+        "text": "# ComfyUI and persisted through the app settings drawer."
+      },
+      {
+        "file": "backend/gazecom/config.py",
+        "line": 76,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/gazecom/config.py",
+        "line": 78,
+        "token": "settings",
+        "text": "return _settings"
+      },
+      {
+        "file": "backend/gazecom/config.py",
+        "line": 81,
+        "token": "settings",
+        "text": "_settings = Settings()"
+      },
+      {
+        "file": "backend/gazecom/main.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "from gazecom.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/gazecom/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "def _cors_origins(settings: Settings) -> list[str]:"
+      },
+      {
+        "file": "backend/gazecom/main.py",
+        "line": 30,
+        "token": "settings",
+        "text": "raw = settings.cors_origins.strip()"
+      },
+      {
+        "file": "backend/gazecom/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "backend/gazecom/main.py",
+        "line": 37,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "backend/gazecom/main.py",
+        "line": 40,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/gazecom/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "allow_origins=_cors_origins(settings),"
+      },
+      {
+        "file": "backend/gazecom/main.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(config_route.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/gazecom/main.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "app.include_router(workflows_route.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/gazecom/main.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "app.include_router(images_route.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/gazecom/main.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "app.include_router(llm_route.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/gazecom/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(generate_route.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/gazecom/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "images_dir = images_route.get_image_dir(settings)"
+      },
+      {
+        "file": "backend/gazecom/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "repo_root = settings.workflows_dir.parent.resolve()"
+      },
+      {
+        "file": "backend/gazecom/main.py",
+        "line": 81,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/gazecom/main.py",
+        "line": 84,
+        "token": "settings",
+        "text": "host=settings.host,"
+      },
+      {
+        "file": "backend/gazecom/main.py",
+        "line": 85,
+        "token": "settings",
+        "text": "port=settings.port,"
+      },
+      {
+        "file": "backend/gazecom/user_config.py",
+        "line": 91,
+        "token": "settings",
+        "text": "def resolve_comfy_host(settings: Settings) -> str:"
+      },
+      {
+        "file": "backend/gazecom/user_config.py",
+        "line": 98,
+        "token": "settings",
+        "text": "return settings.comfy_host"
+      },
+      {
+        "file": "backend/gazecom/user_config.py",
+        "line": 101,
+        "token": "settings",
+        "text": "def resolve_ollama_host(settings: Settings) -> str:"
+      },
+      {
+        "file": "backend/gazecom/user_config.py",
+        "line": 106,
+        "token": "settings",
+        "text": "return settings.ollama_host"
+      },
+      {
+        "file": "backend/gazecom/user_config.py",
+        "line": 109,
+        "token": "settings",
+        "text": "def resolve_ollama_keep_model_loaded(settings: Settings) -> bool:"
+      },
+      {
+        "file": "backend/gazecom/user_config.py",
+        "line": 114,
+        "token": "settings",
+        "text": "return settings.ollama_keep_model_loaded"
+      },
+      {
+        "file": "backend/gazecom/routes/config.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from gazecom.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/gazecom/routes/config.py",
+        "line": 38,
+        "token": "settings",
+        "text": "def _config_out(settings: Settings) -> ConfigOut:"
+      },
+      {
+        "file": "backend/gazecom/routes/config.py",
+        "line": 52,
+        "token": "settings",
+        "text": "comfy_host=comfy_override or settings.comfy_host,"
+      },
+      {
+        "file": "backend/gazecom/routes/config.py",
+        "line": 53,
+        "token": "settings",
+        "text": "ollama_host=ollama_override or settings.ollama_host,"
+      },
+      {
+        "file": "backend/gazecom/routes/config.py",
+        "line": 57,
+        "token": "settings",
+        "text": "else settings.ollama_keep_model_loaded"
+      },
+      {
+        "file": "backend/gazecom/routes/config.py",
+        "line": 65,
+        "token": "get_config",
+        "text": "async def get_config(settings: Settings = Depends(get_settings)) -> ConfigOut:"
+      },
+      {
+        "file": "backend/gazecom/routes/config.py",
+        "line": 66,
+        "token": "settings",
+        "text": "return _config_out(settings)"
+      },
+      {
+        "file": "backend/gazecom/routes/config.py",
+        "line": 71,
+        "token": "get_settings",
+        "text": "body: ConfigUpdate, settings: Settings = Depends(get_settings)"
+      },
+      {
+        "file": "backend/gazecom/routes/config.py",
+        "line": 81,
+        "token": "settings",
+        "text": "return _config_out(settings)"
+      },
+      {
+        "file": "backend/gazecom/routes/config.py",
+        "line": 85,
+        "token": "get_settings",
+        "text": "async def delete_config(settings: Settings = Depends(get_settings)) -> ConfigOut:"
+      },
+      {
+        "file": "backend/gazecom/routes/config.py",
+        "line": 87,
+        "token": "settings",
+        "text": "return _config_out(settings)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

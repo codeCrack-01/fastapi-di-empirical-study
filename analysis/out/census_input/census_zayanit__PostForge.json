@@ -1,0 +1,306 @@
+{
+  "full_name": "zayanit/PostForge",
+  "commit_sha": "a53e0fab847080c87064549d1d2c812b6fad07cb",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 9,
+    "security_total": 0,
+    "annotated_depends_total": 8,
+    "yield_dep_total": 0
+  },
+  "depends_total": 9,
+  "coverage": {
+    "files_total": 48,
+    "files_production": 26,
+    "files_test": 22,
+    "pct_production": 0.5417
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 48,
+    "py_loc": 12477,
+    "import_table": {
+      "backend": 108,
+      "sqlalchemy": 40,
+      "__future__": 36,
+      "uuid": 28,
+      "fastapi": 27,
+      "pytest": 15,
+      "dataclasses": 14,
+      "httpx": 14,
+      "datetime": 13,
+      "typing": 12,
+      "os": 11,
+      "functools": 10,
+      "time": 9,
+      "logging": 9,
+      "collections": 9,
+      "asyncio": 7,
+      "json": 6,
+      "jwt": 5,
+      "pydantic": 5,
+      "re": 4,
+      "sys": 3,
+      "types": 3,
+      "concurrent": 3,
+      "urllib": 2,
+      "contextlib": 2,
+      "starlette": 2,
+      "enum": 2,
+      "hashlib": 2,
+      "pathlib": 1,
+      "io": 1,
+      "secrets": 1,
+      "unittest": 1,
+      "math": 1,
+      "base64": 1,
+      "threading": 1,
+      "hmac": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/auth.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from .config import load_settings"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 33,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 34,
+        "token": "settings",
+        "text": "return PyJWKClient(f\"{settings.supabase_url}/auth/v1/.well-known/jwks.json\")"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 38,
+        "token": "request.state",
+        "text": "deadline = getattr(request.state, \"validation_deadline\", None)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 45,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 47,
+        "token": "settings",
+        "text": "f\"{settings.supabase_url}/auth/v1/.well-known/jwks.json\","
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 52,
+        "token": "settings",
+        "text": "def _decode_access_token(request: Request, token: str, settings) -> dict:"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 59,
+        "token": "settings",
+        "text": "settings.supabase_jwt_secret,"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 86,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 89,
+        "token": "request.state",
+        "text": "deadline = getattr(request.state, \"validation_deadline\", None)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 91,
+        "token": "settings",
+        "text": "payload = _decode_access_token(request, token, settings)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 98,
+        "token": "settings",
+        "text": "asyncio.to_thread(_decode_access_token, request, token, settings),"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 27,
+        "token": "settings",
+        "text": "def load_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 40,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 41,
+        "token": "settings",
+        "text": "if not settings.database_url:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 45,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 121,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 128,
+        "token": "settings",
+        "text": "hostname = urlparse(settings.database_url).hostname"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from .config import assert_database_role_privileges, load_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 73,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 75,
+        "token": "settings",
+        "text": "allow_origins=list(load_settings().allowed_origins),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 98,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", str(uuid4()))"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 103,
+        "token": "request.state",
+        "text": "return getattr(request.state, \"validation_deadline\", None)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 109,
+        "token": "request.state",
+        "text": "request.state.request_id = request_id"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 111,
+        "token": "request.state",
+        "text": "request.state.validation_deadline = ("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 121,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", str(uuid4()))"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 136,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", str(uuid4()))"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 144,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", str(uuid4()))"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 153,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 154,
+        "token": "include_router",
+        "text": "app.include_router(brand_kits_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 155,
+        "token": "include_router",
+        "text": "app.include_router(brands_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 156,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 157,
+        "token": "include_router",
+        "text": "app.include_router(me_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 158,
+        "token": "include_router",
+        "text": "app.include_router(provider_keys_router)"
+      },
+      {
+        "file": "backend/app/routes/auth.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from ..config import load_settings"
+      },
+      {
+        "file": "backend/app/routes/auth.py",
+        "line": 62,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "backend/app/routes/auth.py",
+        "line": 63,
+        "token": "settings",
+        "text": "url = f\"{settings.supabase_url}/auth/v1/token?grant_type=password\""
+      },
+      {
+        "file": "backend/app/routes/auth.py",
+        "line": 69,
+        "token": "settings",
+        "text": "headers={\"apikey\": settings.supabase_secret_key},"
+      },
+      {
+        "file": "backend/app/routes/auth.py",
+        "line": 94,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", \"unknown\")"
+      },
+      {
+        "file": "backend/app/routes/brand_kits.py",
+        "line": 73,
+        "token": "request.state",
+        "text": "\"request_id\": getattr(request.state, \"request_id\", \"unknown\"),"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

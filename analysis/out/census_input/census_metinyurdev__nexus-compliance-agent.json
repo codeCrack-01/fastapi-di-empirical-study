@@ -1,0 +1,286 @@
+{
+  "full_name": "metinyurdev/nexus-compliance-agent",
+  "commit_sha": "c03a57b63c50a7a05cfef47352d86718e379386d",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 20,
+    "files_production": 20,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 20,
+    "py_loc": 1276,
+    "import_table": {
+      "backend": 28,
+      "llama_index": 22,
+      "logging": 14,
+      "typing": 11,
+      "os": 5,
+      "fastapi": 4,
+      "qdrant_client": 4,
+      "deepeval": 3,
+      "langfuse": 2,
+      "pydantic_settings": 1,
+      "uvicorn": 1,
+      "json": 1,
+      "duckduckgo_search": 1,
+      "datetime": 1,
+      "pydantic": 1,
+      "shutil": 1
+    },
+    "hits": [
+      {
+        "file": "backend/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 43,
+        "token": "settings",
+        "text": "# Only one settings from Singleton pattern to be used across the application"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 44,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 47,
+        "token": "settings",
+        "text": "os.environ[\"OPENAI_API_KEY\"] = settings.OPENAI_API_KEY"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from backend.config import settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "level=logging.INFO if settings.DEBUG else logging.WARNING,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "if getattr(settings, \"ENABLE_LANGFUSE\", False) and getattr(settings, \"LANGFUSE_PUBLIC_KEY\", None):"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "public_key=settings.LANGFUSE_PUBLIC_KEY,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "secret_key=settings.LANGFUSE_SECRET_KEY,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "host=settings.LANGFUSE_HOST"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "title=settings.APP_NAME,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 40,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(upload.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(chat.router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 69,
+        "token": "settings",
+        "text": "\"app_name\": settings.APP_NAME,"
+      },
+      {
+        "file": "backend/agents/contract_agent.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from backend.config import settings"
+      },
+      {
+        "file": "backend/agents/contract_agent.py",
+        "line": 15,
+        "token": "settings",
+        "text": "llm = OpenAI(model=settings.OPENAI_MODEL, temperature=0.1)"
+      },
+      {
+        "file": "backend/agents/orchestrator.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from backend.config import settings"
+      },
+      {
+        "file": "backend/agents/orchestrator.py",
+        "line": 30,
+        "token": "settings",
+        "text": "model=settings.OPENAI_MODEL,"
+      },
+      {
+        "file": "backend/agents/regulation_agent.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from backend.config import settings"
+      },
+      {
+        "file": "backend/agents/regulation_agent.py",
+        "line": 15,
+        "token": "settings",
+        "text": "llm = OpenAI(model=settings.OPENAI_MODEL, temperature=0.1)"
+      },
+      {
+        "file": "backend/agents/web_search_agent.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from backend.config import settings"
+      },
+      {
+        "file": "backend/agents/web_search_agent.py",
+        "line": 15,
+        "token": "settings",
+        "text": "llm = OpenAI(model=settings.OPENAI_MODEL, temperature=0.1)"
+      },
+      {
+        "file": "backend/core/embeddings.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from backend.config import settings"
+      },
+      {
+        "file": "backend/core/embeddings.py",
+        "line": 22,
+        "token": "settings",
+        "text": "logger.info(f\"Loading embedding model: {settings.EMBEDDING_MODEL_NAME}...\")"
+      },
+      {
+        "file": "backend/core/embeddings.py",
+        "line": 24,
+        "token": "settings",
+        "text": "model_name=settings.EMBEDDING_MODEL_NAME,"
+      },
+      {
+        "file": "backend/core/embeddings.py",
+        "line": 45,
+        "token": "settings",
+        "text": "logger.info(f\"Loading reranker model: {settings.RERANKER_MODEL_NAME} (Top {top_n})...\")"
+      },
+      {
+        "file": "backend/core/embeddings.py",
+        "line": 47,
+        "token": "settings",
+        "text": "model=settings.RERANKER_MODEL_NAME,"
+      },
+      {
+        "file": "backend/core/embeddings.py",
+        "line": 56,
+        "token": "settings",
+        "text": "def setup_global_llama_settings():"
+      },
+      {
+        "file": "backend/core/embeddings.py",
+        "line": 58,
+        "token": "settings",
+        "text": "Configures the LlamaIndex global settings with the custom embedding model."
+      },
+      {
+        "file": "backend/core/embeddings.py",
+        "line": 61,
+        "token": "settings",
+        "text": "logger.info(\"Configuring global LlamaIndex settings...\")"
+      },
+      {
+        "file": "backend/core/ingestion.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from backend.config import settings"
+      },
+      {
+        "file": "backend/core/qdrant_client.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from backend.config import settings"
+      },
+      {
+        "file": "backend/core/qdrant_client.py",
+        "line": 17,
+        "token": "settings",
+        "text": "qdrant_url = getattr(settings, \"QDRANT_URL\", None)"
+      },
+      {
+        "file": "backend/core/qdrant_client.py",
+        "line": 21,
+        "token": "settings",
+        "text": "api_key=settings.QDRANT_API_KEY,"
+      },
+      {
+        "file": "backend/core/qdrant_client.py",
+        "line": 27,
+        "token": "settings",
+        "text": "host=settings.QDRANT_HOST,"
+      },
+      {
+        "file": "backend/core/qdrant_client.py",
+        "line": 28,
+        "token": "settings",
+        "text": "port=settings.QDRANT_PORT,"
+      },
+      {
+        "file": "backend/core/qdrant_client.py",
+        "line": 29,
+        "token": "settings",
+        "text": "api_key=settings.QDRANT_API_KEY,"
+      },
+      {
+        "file": "backend/core/qdrant_client.py",
+        "line": 43,
+        "token": "settings",
+        "text": "qdrant_url = getattr(settings, \"QDRANT_URL\", None)"
+      },
+      {
+        "file": "backend/core/qdrant_client.py",
+        "line": 47,
+        "token": "settings",
+        "text": "api_key=settings.QDRANT_API_KEY,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,181 @@
+{
+  "full_name": "mattiavivi/osq-intel",
+  "commit_sha": "81cefdda706cbd7fb1ea841923466f0969a4bc7f",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 28,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 2
+  },
+  "depends_total": 28,
+  "coverage": {
+    "files_total": 41,
+    "files_production": 36,
+    "files_test": 5,
+    "pct_production": 0.878
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 41,
+    "py_loc": 4291,
+    "import_table": {
+      "server": 71,
+      "json": 13,
+      "sqlalchemy": 13,
+      "datetime": 12,
+      "typing": 12,
+      "fastapi": 11,
+      "os": 10,
+      "logging": 10,
+      "urllib": 10,
+      "uuid": 7,
+      "asyncio": 6,
+      "pathlib": 6,
+      "threading": 4,
+      "time": 4,
+      "unittest": 4,
+      "sqlite3": 3,
+      "agent": 3,
+      "pydantic": 3,
+      "platform": 2,
+      "sys": 2,
+      "subprocess": 2,
+      "dotenv": 2,
+      "csv": 2,
+      "re": 2,
+      "socket": 1,
+      "websockets": 1,
+      "shutil": 1,
+      "tempfile": 1,
+      "CVE": 1,
+      "io": 1,
+      "concurrent": 1
+    },
+    "hits": [
+      {
+        "file": "server/src/main.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "app.include_router(osquery_router)"
+      },
+      {
+        "file": "server/src/main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(scripting_router)"
+      },
+      {
+        "file": "server/src/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(cve_router)"
+      },
+      {
+        "file": "server/src/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(remediation_router)"
+      },
+      {
+        "file": "server/src/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(automation_router)"
+      },
+      {
+        "file": "server/src/main.py",
+        "line": 195,
+        "token": "settings",
+        "text": "@app.get(\"/api/settings/retention\")"
+      },
+      {
+        "file": "server/src/main.py",
+        "line": 196,
+        "token": "settings",
+        "text": "def get_retention_settings(db: Session = Depends(get_db)):"
+      },
+      {
+        "file": "server/src/main.py",
+        "line": 203,
+        "token": "settings",
+        "text": "@app.post(\"/api/settings/retention\")"
+      },
+      {
+        "file": "server/src/main.py",
+        "line": 204,
+        "token": "settings",
+        "text": "def update_retention_settings(req: RetentionSettingsRequest, db: Session = Depends(get_db)):"
+      },
+      {
+        "file": "server/src/core/database.py",
+        "line": 87,
+        "token": "settings",
+        "text": "__tablename__ = \"system_settings\""
+      },
+      {
+        "file": "server/src/modules/cve/router.py",
+        "line": 454,
+        "token": "settings",
+        "text": "@router.get(\"/settings\")"
+      },
+      {
+        "file": "server/src/modules/cve/router.py",
+        "line": 455,
+        "token": "settings",
+        "text": "async def get_cve_settings():"
+      },
+      {
+        "file": "server/src/modules/cve/router.py",
+        "line": 467,
+        "token": "settings",
+        "text": "@router.post(\"/settings\")"
+      },
+      {
+        "file": "server/src/modules/cve/router.py",
+        "line": 468,
+        "token": "settings",
+        "text": "async def update_cve_settings(data: dict):"
+      },
+      {
+        "file": "tests/test_medium_tasks.py",
+        "line": 4,
+        "token": "settings",
+        "text": "get_retention_settings,"
+      },
+      {
+        "file": "tests/test_medium_tasks.py",
+        "line": 5,
+        "token": "settings",
+        "text": "update_retention_settings,"
+      },
+      {
+        "file": "tests/test_medium_tasks.py",
+        "line": 28,
+        "token": "settings",
+        "text": "def test_b3_retention_settings_and_purge(self):"
+      },
+      {
+        "file": "tests/test_medium_tasks.py",
+        "line": 31,
+        "token": "settings",
+        "text": "# GET retention settings"
+      },
+      {
+        "file": "tests/test_medium_tasks.py",
+        "line": 32,
+        "token": "settings",
+        "text": "data = get_retention_settings(db=session)"
+      },
+      {
+        "file": "tests/test_medium_tasks.py",
+        "line": 38,
+        "token": "settings",
+        "text": "res_post = update_retention_settings(req=req, db=session)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 20
+}

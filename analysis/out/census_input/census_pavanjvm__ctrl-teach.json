@@ -1,0 +1,334 @@
+{
+  "full_name": "pavanjvm/ctrl-teach",
+  "commit_sha": "3f2dfddfafdcb4ca1b1b118365f332c160e2ba9d",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 65,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 65,
+  "coverage": {
+    "files_total": 91,
+    "files_production": 70,
+    "files_test": 21,
+    "pct_production": 0.7692
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 91,
+    "py_loc": 26880,
+    "import_table": {
+      "app": 208,
+      "__future__": 81,
+      "sqlalchemy": 47,
+      "typing": 40,
+      "fastapi": 39,
+      "unittest": 36,
+      "logging": 29,
+      "datetime": 21,
+      "agents": 17,
+      "pydantic": 16,
+      "json": 14,
+      "asyncio": 14,
+      "re": 13,
+      "uuid": 13,
+      "base64": 12,
+      "pathlib": 12,
+      "pptx": 11,
+      "os": 8,
+      "openai": 8,
+      "time": 8,
+      "PIL": 7,
+      "sys": 7,
+      "hashlib": 6,
+      "io": 5,
+      "inspect": 4,
+      "urllib": 4,
+      "math": 4,
+      "secrets": 3,
+      "httpx": 3,
+      "binascii": 3,
+      "argparse": 3,
+      "tempfile": 3,
+      "types": 3,
+      "contextlib": 2,
+      "concurrent": 2,
+      "hmac": 2,
+      "collections": 2,
+      "contextvars": 2,
+      "firecrawl": 2,
+      "socket": 2,
+      "html": 2,
+      "dataclasses": 2,
+      "functools": 2,
+      "pydantic_settings": 1,
+      "dotenv": 1,
+      "numpy": 1,
+      "uvicorn": 1,
+      "each": 1,
+      "passlib": 1,
+      "threading": 1,
+      "starlette": 1,
+      "shutil": 1,
+      "ipaddress": 1,
+      "mimetypes": 1,
+      "without": 1,
+      "copy": 1,
+      "textwrap": 1,
+      "ast": 1,
+      "traceback": 1,
+      "enum": 1,
+      "ssl": 1,
+      "certifi": 1,
+      "wave": 1,
+      "zipfile": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application configuration using pydantic-settings."
+      },
+      {
+        "file": "apps/api/app/config.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "apps/api/app/config.py",
+        "line": 16,
+        "token": "settings",
+        "text": "\"\"\"Centralised application settings loaded from environment / .env file.\"\"\""
+      },
+      {
+        "file": "apps/api/app/config.py",
+        "line": 19,
+        "token": "settings",
+        "text": "# .env.local is ignored by git and may override local demo settings"
+      },
+      {
+        "file": "apps/api/app/config.py",
+        "line": 115,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "apps/api/app/db.py",
+        "line": 9,
+        "token": "settings",
+        "text": "settings.app_users (bcrypt-hashed)."
+      },
+      {
+        "file": "apps/api/app/db.py",
+        "line": 39,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "apps/api/app/db.py",
+        "line": 46,
+        "token": "settings",
+        "text": "_url = settings.database_url"
+      },
+      {
+        "file": "apps/api/app/db.py",
+        "line": 393,
+        "token": "settings",
+        "text": "\"\"\"Seed users from settings.app_users (list of {username,password}).\"\"\""
+      },
+      {
+        "file": "apps/api/app/db.py",
+        "line": 394,
+        "token": "settings",
+        "text": "users = settings.seeded_users"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 62,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 249,
+        "token": "settings",
+        "text": "setup_logging(settings.log_level)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 261,
+        "token": "settings",
+        "text": "os.makedirs(settings.uploads_dir, exist_ok=True)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 283,
+        "token": "include_router",
+        "text": "app.include_router(users.router)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 284,
+        "token": "include_router",
+        "text": "app.include_router(auth_router.router)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 285,
+        "token": "include_router",
+        "text": "app.include_router(dashboard.router)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 286,
+        "token": "include_router",
+        "text": "app.include_router(schedule.router)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 287,
+        "token": "include_router",
+        "text": "app.include_router(teaching_profiles_router.router)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 288,
+        "token": "include_router",
+        "text": "app.include_router(discover_router.router)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 289,
+        "token": "include_router",
+        "text": "app.include_router(tars_router.router)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 290,
+        "token": "include_router",
+        "text": "app.include_router(generated_courses_router.router)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 291,
+        "token": "include_router",
+        "text": "app.include_router(learning_paths_router.router)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 292,
+        "token": "include_router",
+        "text": "app.include_router(browser_labs_router.router)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 293,
+        "token": "include_router",
+        "text": "app.include_router(roleplay_router.router)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 294,
+        "token": "include_router",
+        "text": "app.include_router(platform_courses_router.public_router)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 295,
+        "token": "include_router",
+        "text": "app.include_router(platform_courses_router.admin_router)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 300,
+        "token": "settings",
+        "text": "_generated_uploads = _os.path.join(settings.uploads_dir, \"generated\")"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 308,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestBodyLimitMiddleware, max_bytes=25 * 1024 * 1024)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 310,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 312,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins_list,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 366,
+        "token": "settings",
+        "text": "model_settings = {"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 367,
+        "token": "settings",
+        "text": "\"model_name\": settings.realtime_model,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 368,
+        "token": "settings",
+        "text": "\"reasoning\": {\"effort\": settings.realtime_reasoning_effort},"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 372,
+        "token": "settings",
+        "text": "\"transcription\": {\"model\": settings.transcription_model},"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 377,
+        "token": "settings",
+        "text": "\"voice\": voice or settings.realtime_voice,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 378,
+        "token": "settings",
+        "text": "\"transcription\": {\"model\": settings.transcription_model},"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 392,
+        "token": "settings",
+        "text": "config={\"model_settings\": model_settings},"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 398,
+        "token": "settings",
+        "text": "if settings.openai_api_key:"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 399,
+        "token": "settings",
+        "text": "cfg[\"api_key\"] = settings.openai_api_key"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 517,
+        "token": "settings",
+        "text": "else settings.realtime_voice"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

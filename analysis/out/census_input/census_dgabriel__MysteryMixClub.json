@@ -1,0 +1,328 @@
+{
+  "full_name": "dgabriel/MysteryMixClub",
+  "commit_sha": "1fcbc92429429151a12a5d6b7ddd7e11612c5bdb",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 180,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 180,
+  "coverage": {
+    "files_total": 218,
+    "files_production": 137,
+    "files_test": 81,
+    "pct_production": 0.6284
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 218,
+    "py_loc": 48334,
+    "import_table": {
+      "app": 799,
+      "sqlalchemy": 218,
+      "uuid": 89,
+      "datetime": 88,
+      "typing": 80,
+      "alembic": 43,
+      "__future__": 30,
+      "httpx": 29,
+      "pytest": 28,
+      "fastapi": 25,
+      "collections": 23,
+      "asyncio": 21,
+      "logging": 15,
+      "pydantic": 13,
+      "dataclasses": 12,
+      "json": 11,
+      "sys": 10,
+      "functools": 9,
+      "jose": 9,
+      "urllib": 8,
+      "re": 8,
+      "pytest_asyncio": 7,
+      "pathlib": 7,
+      "resend": 6,
+      "tests": 6,
+      "random": 5,
+      "time": 5,
+      "_common": 5,
+      "secrets": 4,
+      "zoneinfo": 4,
+      "hashlib": 4,
+      "base64": 4,
+      "starlette": 3,
+      "cryptography": 3,
+      "subprocess": 3,
+      "argon2": 2,
+      "html": 2,
+      "contextlib": 2,
+      "the": 2,
+      "argparse": 2,
+      "os": 2,
+      "pydantic_settings": 1,
+      "just": 1,
+      "being": 1,
+      "signal": 1,
+      "asyncpg": 1,
+      "a": 1,
+      "difflib": 1,
+      "yaml": 1,
+      "types": 1,
+      "scripts": 1,
+      "hmac": 1,
+      "glob": 1,
+      "http": 1,
+      "itertools": 1,
+      "csv": 1,
+      "sqlite3": 1,
+      "traceback": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 142,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "if settings.environment == \"development\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins or [\"http://localhost:5173\"],"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(health.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 64,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 65,
+        "token": "include_router",
+        "text": "app.include_router(users.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(clubs.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(invites.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 68,
+        "token": "include_router",
+        "text": "app.include_router(mixes.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 69,
+        "token": "include_router",
+        "text": "app.include_router(submissions.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 70,
+        "token": "include_router",
+        "text": "app.include_router(votes.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 71,
+        "token": "include_router",
+        "text": "app.include_router(notes.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 72,
+        "token": "include_router",
+        "text": "app.include_router(notifications.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 73,
+        "token": "include_router",
+        "text": "app.include_router(spotify.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 74,
+        "token": "include_router",
+        "text": "app.include_router(apple_music.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(songs.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "app.include_router(admin.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 77,
+        "token": "include_router",
+        "text": "app.include_router(waitlist.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 78,
+        "token": "include_router",
+        "text": "app.include_router(webhooks.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/routes/admin.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/api/routes/admin.py",
+        "line": 178,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "backend/app/api/routes/admin.py",
+        "line": 211,
+        "token": "settings",
+        "text": "f\"{settings.app_base_url.rstrip('/')}/auth/verify\""
+      },
+      {
+        "file": "backend/app/api/routes/admin.py",
+        "line": 215,
+        "token": "settings",
+        "text": "send_waitlist_invite(sender, settings, entry.email, signin_url)"
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 42,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 256,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 275,
+        "token": "settings",
+        "text": "if settings.max_users and (total_users or 0) >= settings.max_users:"
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 363,
+        "token": "settings",
+        "text": "def _set_refresh_cookie(response: Response, raw_refresh_token: str, settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 373,
+        "token": "settings",
+        "text": "secure=settings.secure_cookies,"
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 392,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 438,
+        "token": "settings",
+        "text": "link = f\"{settings.app_base_url.rstrip('/')}/auth/verify?token={raw_token}\""
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 451,
+        "token": "settings",
+        "text": "if settings.environment == \"production\":"
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 460,
+        "token": "settings",
+        "text": "if settings.environment != \"production\":"
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 471,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 503,
+        "token": "settings",
+        "text": "user = await _create_invited_user(db, email, invite_row, settings, now)"
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 519,
+        "token": "settings",
+        "text": "settings,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

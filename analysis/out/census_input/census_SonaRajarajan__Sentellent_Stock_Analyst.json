@@ -1,0 +1,185 @@
+{
+  "full_name": "SonaRajarajan/Sentellent_Stock_Analyst",
+  "commit_sha": "5a600c72baf1a57f28159e11755393dad786e1f3",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 10,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 2
+  },
+  "depends_total": 10,
+  "coverage": {
+    "files_total": 18,
+    "files_production": 14,
+    "files_test": 4,
+    "pct_production": 0.7778
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 18,
+    "py_loc": 1876,
+    "import_table": {
+      "app": 41,
+      "sqlalchemy": 12,
+      "logging": 7,
+      "fastapi": 5,
+      "datetime": 5,
+      "json": 4,
+      "typing": 3,
+      "pydantic": 3,
+      "os": 3,
+      "re": 3,
+      "pytest": 3,
+      "urllib": 2,
+      "uvicorn": 1,
+      "jose": 1,
+      "pydantic_settings": 1,
+      "sqlite3": 1,
+      "hashlib": 1,
+      "xml": 1,
+      "feedparser": 1,
+      "bs4": 1,
+      "math": 1,
+      "unittest": 1,
+      "sys": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "title=settings.PROJECT_NAME,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "version=settings.VERSION,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "openapi_url=f\"{settings.API_V1_STR}/openapi.json\""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(stocks.router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(agent.router, prefix=settings.API_V1_STR)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "for email in settings.TEST_USERS:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 79,
+        "token": "settings",
+        "text": "\"service\": settings.PROJECT_NAME,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 80,
+        "token": "settings",
+        "text": "\"version\": settings.VERSION,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 81,
+        "token": "settings",
+        "text": "\"test_users\": settings.TEST_USERS"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 26,
+        "token": "settings",
+        "text": "expire = datetime.datetime.utcnow() + datetime.timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 28,
+        "token": "settings",
+        "text": "return jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 60,
+        "token": "settings",
+        "text": "is_test = email_clean in settings.TEST_USERS"
+      },
+      {
+        "file": "backend/app/api/auth.py",
+        "line": 83,
+        "token": "settings",
+        "text": "\"test_users_configured\": settings.TEST_USERS"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 29,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 9,
+        "token": "settings",
+        "text": "connect_args = {\"check_same_thread\": False} if \"sqlite\" in settings.DATABASE_URL else {}"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 10,
+        "token": "settings",
+        "text": "engine = create_engine(settings.DATABASE_URL, connect_args=connect_args, pool_pre_ping=True)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 22
+}

@@ -1,0 +1,238 @@
+{
+  "full_name": "lmolteno/prescient",
+  "commit_sha": "4c2ea3567f7afaa736693d7c94e95de73be7397d",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 2,
+    "security_total": 0,
+    "annotated_depends_total": 3,
+    "yield_dep_total": 1
+  },
+  "depends_total": 2,
+  "coverage": {
+    "files_total": 44,
+    "files_production": 36,
+    "files_test": 8,
+    "pct_production": 0.8182
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 44,
+    "py_loc": 2643,
+    "import_table": {
+      "prescient": 67,
+      "__future__": 35,
+      "sqlalchemy": 26,
+      "datetime": 16,
+      "collections": 10,
+      "structlog": 10,
+      "pydantic": 9,
+      "httpx": 9,
+      "typing": 8,
+      "asyncio": 5,
+      "fastapi": 5,
+      "tests": 4,
+      "alembic": 3,
+      "logging": 2,
+      "contextlib": 2,
+      "enum": 2,
+      "cv2": 2,
+      "numpy": 2,
+      "respx": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "sys": 1,
+      "uvicorn": 1,
+      "the": 1,
+      "tenacity": 1,
+      "pytest": 1,
+      "pytest_asyncio": 1,
+      "testcontainers": 1
+    },
+    "hits": [
+      {
+        "file": "migrations/env.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from prescient.config import get_settings"
+      },
+      {
+        "file": "migrations/env.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "src/prescient/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/prescient/config.py",
+        "line": 52,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/prescient/api/__main__.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from prescient.config import get_settings"
+      },
+      {
+        "file": "src/prescient/api/__main__.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/prescient/api/__main__.py",
+        "line": 15,
+        "token": "settings",
+        "text": "host=settings.api_host,"
+      },
+      {
+        "file": "src/prescient/api/__main__.py",
+        "line": 16,
+        "token": "settings",
+        "text": "port=settings.api_port,"
+      },
+      {
+        "file": "src/prescient/api/app.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from prescient.config import Settings, get_settings"
+      },
+      {
+        "file": "src/prescient/api/app.py",
+        "line": 17,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "src/prescient/api/app.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "src/prescient/api/app.py",
+        "line": 20,
+        "token": "settings",
+        "text": "configure_logging(level=settings.log_level, json=settings.log_json)"
+      },
+      {
+        "file": "src/prescient/api/app.py",
+        "line": 24,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url)"
+      },
+      {
+        "file": "src/prescient/api/app.py",
+        "line": 27,
+        "token": "app.state",
+        "text": "app.state.session_factory = factory"
+      },
+      {
+        "file": "src/prescient/api/app.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "app.include_router(swpc.router)"
+      },
+      {
+        "file": "src/prescient/api/app.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "app.include_router(sdo.router)"
+      },
+      {
+        "file": "src/prescient/api/app.py",
+        "line": 49,
+        "token": "include_router",
+        "text": "app.include_router(geomag.router)"
+      },
+      {
+        "file": "src/prescient/poller/__main__.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from prescient.config import get_settings"
+      },
+      {
+        "file": "src/prescient/poller/__main__.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/prescient/poller/__main__.py",
+        "line": 25,
+        "token": "settings",
+        "text": "configure_logging(level=settings.log_level, json=settings.log_json)"
+      },
+      {
+        "file": "src/prescient/poller/__main__.py",
+        "line": 26,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url)"
+      },
+      {
+        "file": "src/prescient/poller/__main__.py",
+        "line": 35,
+        "token": "settings",
+        "text": "interval_seconds=settings.swpc_poll_interval_seconds,"
+      },
+      {
+        "file": "src/prescient/poller/__main__.py",
+        "line": 36,
+        "token": "settings",
+        "text": "base_url=settings.swpc_base_url,"
+      },
+      {
+        "file": "src/prescient/poller/__main__.py",
+        "line": 42,
+        "token": "settings",
+        "text": "times_url=settings.hmi_times_url,"
+      },
+      {
+        "file": "src/prescient/poller/__main__.py",
+        "line": 43,
+        "token": "settings",
+        "text": "image_base_url=settings.hmi_image_base_url,"
+      },
+      {
+        "file": "src/prescient/poller/__main__.py",
+        "line": 44,
+        "token": "settings",
+        "text": "idle_interval_seconds=settings.hmi_poll_interval_seconds,"
+      },
+      {
+        "file": "src/prescient/poller/__main__.py",
+        "line": 45,
+        "token": "settings",
+        "text": "backfill_days=settings.hmi_backfill_days,"
+      },
+      {
+        "file": "src/prescient/poller/__main__.py",
+        "line": 51,
+        "token": "settings",
+        "text": "interval_seconds=settings.gfz_poll_interval_seconds,"
+      },
+      {
+        "file": "src/prescient/poller/__main__.py",
+        "line": 52,
+        "token": "settings",
+        "text": "hp30_url=settings.gfz_hp30_url,"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 25,
+        "token": "Container(",
+        "text": "with PostgresContainer(\"postgres:16\", driver=\"asyncpg\") as pg:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 30
+}

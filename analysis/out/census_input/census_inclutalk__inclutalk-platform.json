@@ -1,0 +1,293 @@
+{
+  "full_name": "inclutalk/inclutalk-platform",
+  "commit_sha": "6b91cf0337ce17f439c2117620e0da1adddaa168",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 17,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 17,
+  "coverage": {
+    "files_total": 39,
+    "files_production": 39,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 39,
+    "py_loc": 2306,
+    "import_table": {
+      "app": 81,
+      "sqlalchemy": 24,
+      "typing": 14,
+      "fastapi": 10,
+      "datetime": 7,
+      "pydantic": 6,
+      "sys": 4,
+      "os": 4,
+      "slowapi": 4,
+      "logging": 2,
+      "alembic": 2,
+      "json": 2,
+      "numpy": 2,
+      "tensorflow": 2,
+      "enum": 2,
+      "pydantic_settings": 1,
+      "starlette": 1,
+      "uvicorn": 1,
+      "jose": 1,
+      "passlib": 1,
+      "re": 1,
+      "random": 1,
+      "whisper": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 14,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.DATABASE_URL)"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 15,
+        "token": "settings",
+        "text": "config.set_section_option(config.config_ini_section, \"sqlalchemy.url\", settings.DATABASE_URL)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from environment variables\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 95,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 11,
+        "token": "settings",
+        "text": "settings.DATABASE_URL,"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 12,
+        "token": "settings",
+        "text": "pool_size=settings.DATABASE_POOL_SIZE,"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 13,
+        "token": "settings",
+        "text": "max_overflow=settings.DATABASE_MAX_OVERFLOW,"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 15,
+        "token": "settings",
+        "text": "echo=settings.DEBUG"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "title=settings.PROJECT_NAME,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "allow_origins=settings.BACKEND_CORS_ORIGINS,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=settings.API_V1_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "app.include_router(lsp.router, prefix=settings.API_V1_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "app.include_router(sessions.router, prefix=settings.API_V1_PREFIX)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 72,
+        "token": "settings",
+        "text": "log_info(f\"Environment: {settings.ENVIRONMENT}\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 73,
+        "token": "settings",
+        "text": "log_info(f\"ML Demo Mode: {settings.ML_DEMO_MODE}\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 74,
+        "token": "settings",
+        "text": "log_info(f\"STT Demo Mode: {settings.STT_DEMO_MODE}\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 79,
+        "token": "settings",
+        "text": "uvicorn.run(\"app.main:app\", host=\"0.0.0.0\", port=8000, reload=settings.DEBUG)"
+      },
+      {
+        "file": "backend/app/auth/jwt.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/auth/jwt.py",
+        "line": 30,
+        "token": "settings",
+        "text": "expire = datetime.utcnow() + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "backend/app/auth/jwt.py",
+        "line": 33,
+        "token": "settings",
+        "text": "encoded_jwt = jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)"
+      },
+      {
+        "file": "backend/app/auth/jwt.py",
+        "line": 54,
+        "token": "settings",
+        "text": "expire = datetime.utcnow() + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)"
+      },
+      {
+        "file": "backend/app/auth/jwt.py",
+        "line": 57,
+        "token": "settings",
+        "text": "encoded_jwt = jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)"
+      },
+      {
+        "file": "backend/app/auth/jwt.py",
+        "line": 73,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])"
+      },
+      {
+        "file": "backend/app/ml/model.py",
+        "line": 3,
+        "token": "settings",
+        "text": "- Loads model from settings.ML_MODEL_PATH"
+      },
+      {
+        "file": "backend/app/ml/model.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/ml/model.py",
+        "line": 33,
+        "token": "settings",
+        "text": "if not settings.ML_DEMO_MODE and TENSORFLOW_AVAILABLE:"
+      },
+      {
+        "file": "backend/app/ml/model.py",
+        "line": 37,
+        "token": "settings",
+        "text": "if settings.ML_DEMO_MODE:"
+      },
+      {
+        "file": "backend/app/ml/model.py",
+        "line": 43,
+        "token": "settings",
+        "text": "# If you don't have ML_LABELS_PATH in settings, fallback to app/ml/models/etiquetas.json"
+      },
+      {
+        "file": "backend/app/ml/model.py",
+        "line": 44,
+        "token": "settings",
+        "text": "return getattr(settings, \"ML_LABELS_PATH\", os.path.join(\"app\", \"ml\", \"models\", \"etiquetas.json\"))"
+      },
+      {
+        "file": "backend/app/ml/model.py",
+        "line": 87,
+        "token": "settings",
+        "text": "model_path = settings.ML_MODEL_PATH"
+      },
+      {
+        "file": "backend/app/ml/model.py",
+        "line": 122,
+        "token": "settings",
+        "text": "if settings.ML_DEMO_MODE or (not self.is_loaded) or (self.model is None):"
+      },
+      {
+        "file": "backend/app/ml/predict.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/ml/predict.py",
+        "line": 27,
+        "token": "settings",
+        "text": "sequence_length=settings.ML_SEQUENCE_LENGTH"
+      },
+      {
+        "file": "backend/app/ml/predict.py",
+        "line": 40,
+        "token": "settings",
+        "text": "is_confident = confidence >= settings.ML_CONFIDENCE_THRESHOLD"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,363 @@
+{
+  "full_name": "Git-me-Harish/Mentora",
+  "commit_sha": "8d5115980c43e5f7cb25464e54c73fff766b307f",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 100,
+    "security_total": 0,
+    "annotated_depends_total": 6,
+    "yield_dep_total": 0
+  },
+  "depends_total": 100,
+  "coverage": {
+    "files_total": 167,
+    "files_production": 150,
+    "files_test": 17,
+    "pct_production": 0.8982
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 167,
+    "py_loc": 45742,
+    "import_table": {
+      "ai_service": 202,
+      "services": 162,
+      "__future__": 127,
+      "typing": 95,
+      "logging": 69,
+      "datetime": 64,
+      "json": 61,
+      "fastapi": 55,
+      "asyncpg": 53,
+      "config": 50,
+      "pydantic": 49,
+      "engines": 48,
+      "uuid": 41,
+      "asyncio": 37,
+      "schemas": 36,
+      "core": 28,
+      "dependencies": 28,
+      "time": 26,
+      "numpy": 26,
+      "sys": 25,
+      "os": 24,
+      "re": 19,
+      "dataclasses": 19,
+      "httpx": 16,
+      "pytest": 15,
+      "torch": 14,
+      "sqlalchemy": 14,
+      "workers": 13,
+      "routers": 12,
+      "alembic": 12,
+      "celery": 11,
+      "qdrant_client": 10,
+      "opentelemetry": 10,
+      "pathlib": 10,
+      "io": 10,
+      "base64": 8,
+      "cryptography": 8,
+      "langchain_core": 8,
+      "collections": 7,
+      "i18n": 7,
+      "unittest": 7,
+      "redis": 6,
+      "secrets": 6,
+      "math": 6,
+      "langchain_groq": 6,
+      "reportlab": 6,
+      "main": 6,
+      "argparse": 6,
+      "sentry_sdk": 5,
+      "hashlib": 5,
+      "langchain": 5,
+      "importlib": 5,
+      "botocore": 5,
+      "pyotp": 4,
+      "random": 4,
+      "pipelines": 4,
+      "urllib": 4,
+      "boto3": 4,
+      "types": 4,
+      "starlette": 3,
+      "hmac": 3,
+      "youtube_transcript_api": 3,
+      "bleach": 3,
+      "string": 3,
+      "groq": 3,
+      "csv": 3,
+      "structlog": 2,
+      "prometheus_client": 2,
+      "jose": 2,
+      "sentence_transformers": 2,
+      "sklearn": 2,
+      "langchain_community": 2,
+      "langchain_huggingface": 2,
+      "pdfplumber": 2,
+      "ebooklib": 2,
+      "bs4": 2,
+      "tempfile": 2,
+      "pytest_asyncio": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "langfuse": 1,
+      "bcrypt": 1,
+      "onnxruntime": 1,
+      "threading": 1,
+      "transformers": 1,
+      "docx": 1,
+      "textwrap": 1,
+      "livekit": 1,
+      "fakeredis": 1,
+      "PIL": 1,
+      "playwright": 1,
+      "axe_core_playwright": 1
+    },
+    "hits": [
+      {
+        "file": "ai_service/config.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "ai_service/config.py",
+        "line": 396,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "ai_service/dependencies.py",
+        "line": 21,
+        "token": "request.state",
+        "text": "return request.state.db"
+      },
+      {
+        "file": "ai_service/dependencies.py",
+        "line": 26,
+        "token": "request.state",
+        "text": "async with request.state.db.acquire() as conn:"
+      },
+      {
+        "file": "ai_service/dependencies.py",
+        "line": 33,
+        "token": "request.state",
+        "text": "return request.state.redis"
+      },
+      {
+        "file": "ai_service/dependencies.py",
+        "line": 39,
+        "token": "request.state",
+        "text": "return request.state.qdrant"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "from config import get_settings"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 77,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 89,
+        "token": "settings",
+        "text": "init_all_observability(settings)"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 95,
+        "token": "app.state",
+        "text": "app.state.db_pool = await asyncpg.create_pool("
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 96,
+        "token": "settings",
+        "text": "dsn=settings.DATABASE_URL,"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 104,
+        "token": "app.state",
+        "text": "app.state.redis = await aioredis.from_url("
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 105,
+        "token": "settings",
+        "text": "settings.REDIS_URL,"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 113,
+        "token": "settings",
+        "text": "qdrant_kwargs = {\"url\": settings.QDRANT_URL, \"timeout\": 30}"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 114,
+        "token": "settings",
+        "text": "if settings.QDRANT_API_KEY:"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 115,
+        "token": "settings",
+        "text": "qdrant_kwargs[\"api_key\"] = settings.QDRANT_API_KEY"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 116,
+        "token": "app.state",
+        "text": "app.state.qdrant = QdrantClient(**qdrant_kwargs)"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 117,
+        "token": "app.state",
+        "text": "app.state.async_qdrant = AsyncQdrantClient(**qdrant_kwargs)"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 121,
+        "token": "settings",
+        "text": "if settings.ENVIRONMENT != \"test\":"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 124,
+        "token": "app.state",
+        "text": "rag = RAGService(qdrant=app.state.qdrant, async_qdrant=app.state.async_qdrant)"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 126,
+        "token": "settings",
+        "text": "logger.info(f\"✅ Qdrant collection '{settings.QDRANT_COLLECTION}' ready\")"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 131,
+        "token": "settings",
+        "text": "if settings.ENVIRONMENT != \"test\":"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 139,
+        "token": "settings",
+        "text": "logger.info(f\"✅ Email backend: {settings.EMAIL_BACKEND}\")"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 140,
+        "token": "settings",
+        "text": "logger.info(f\"✅ RAG: chunk_size={settings.RAG_CHUNK_SIZE}, top_k={settings.RAG_TOP_K}, \""
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 141,
+        "token": "settings",
+        "text": "f\"mmr_lambda={settings.RAG_MMR_LAMBDA}\")"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 151,
+        "token": "app.state",
+        "text": "# Expose settings on app.state so request handlers can access them"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 152,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 156,
+        "token": "app.state",
+        "text": "await app.state.db_pool.close()"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 157,
+        "token": "app.state",
+        "text": "await app.state.redis.close()"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 158,
+        "token": "app.state",
+        "text": "await app.state.async_qdrant.close()"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 164,
+        "token": "settings",
+        "text": "version=settings.VERSION,"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 167,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.ENVIRONMENT != \"production\" else None,"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 168,
+        "token": "settings",
+        "text": "redoc_url=\"/redoc\" if settings.ENVIRONMENT != \"production\" else None,"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 182,
+        "token": "add_middleware",
+        "text": "app.add_middleware(PrometheusMiddleware)"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 183,
+        "token": "add_middleware",
+        "text": "app.add_middleware(StructuredLoggingMiddleware)"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 184,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestIdMiddleware)"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 188,
+        "token": "add_middleware",
+        "text": "app.add_middleware(GZipMiddleware, minimum_size=1000)"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 190,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 192,
+        "token": "settings",
+        "text": "allow_origins=settings.ALLOWED_ORIGINS,"
+      },
+      {
+        "file": "ai_service/main.py",
+        "line": 215,
+        "token": "app.state",
+        "text": "request.state.db = request.app.state.db_pool"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,295 @@
+{
+  "full_name": "mozilla-mobile/pr-radar",
+  "commit_sha": "0104f3fc9f1e1981d741e5369af2fdaa0db74cda",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 14,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 14,
+  "coverage": {
+    "files_total": 40,
+    "files_production": 39,
+    "files_test": 1,
+    "pct_production": 0.975
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 40,
+    "py_loc": 2017,
+    "import_table": {
+      "app": 72,
+      "__future__": 28,
+      "sqlalchemy": 18,
+      "datetime": 11,
+      "fastapi": 9,
+      "logging": 5,
+      "dataclasses": 4,
+      "collections": 4,
+      "pydantic": 3,
+      "functools": 2,
+      "httpx": 2,
+      "asyncio": 2,
+      "re": 2,
+      "alembic": 2,
+      "pathlib": 1,
+      "pydantic_settings": 1,
+      "starlette": 1,
+      "secrets": 1,
+      "json": 1,
+      "enum": 1,
+      "abc": 1,
+      "githubkit": 1,
+      "hashlib": 1,
+      "hmac": 1,
+      "slack_sdk": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 70,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "logging.basicConfig(level=settings.log_level)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 20,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SessionMiddleware, secret_key=settings.session_secret)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "allow_origins=[settings.frontend_origin],"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "app.include_router(prs.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(stats.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(notifications.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(webhooks.router)"
+      },
+      {
+        "file": "backend/app/api/routers/auth.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/api/routers/auth.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "f\"Access restricted to members of {get_settings().allowed_github_org}.\","
+      },
+      {
+        "file": "backend/app/api/routers/auth.py",
+        "line": 57,
+        "token": "get_settings",
+        "text": "return RedirectResponse(get_settings().frontend_origin)"
+      },
+      {
+        "file": "backend/app/api/routers/prs.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/api/routers/prs.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/routers/prs.py",
+        "line": 26,
+        "token": "settings",
+        "text": "stale_hours = dev.stale_pr_hours or settings.stale_pr_hours"
+      },
+      {
+        "file": "backend/app/api/routers/prs.py",
+        "line": 29,
+        "token": "settings",
+        "text": "for src, repo in settings.tracked_repo_list():"
+      },
+      {
+        "file": "backend/app/api/routers/stats.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/api/routers/webhooks.py",
+        "line": 20,
+        "token": "get_provider",
+        "text": "from app.providers.registry import get_provider"
+      },
+      {
+        "file": "backend/app/api/routers/webhooks.py",
+        "line": 48,
+        "token": "get_provider",
+        "text": "provider = get_provider(Source(source))"
+      },
+      {
+        "file": "backend/app/auth/github_oauth.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/auth/github_oauth.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "s = get_settings()"
+      },
+      {
+        "file": "backend/app/auth/github_oauth.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "s = get_settings()"
+      },
+      {
+        "file": "backend/app/auth/github_oauth.py",
+        "line": 54,
+        "token": "get_settings",
+        "text": "s = get_settings()"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "_engine = create_async_engine(get_settings().database_url, pool_pre_ping=True)"
+      },
+      {
+        "file": "backend/app/jobs/poll.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/jobs/poll.py",
+        "line": 27,
+        "token": "get_provider",
+        "text": "from app.providers.registry import get_provider"
+      },
+      {
+        "file": "backend/app/jobs/poll.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "logging.basicConfig(level=get_settings().log_level)"
+      },
+      {
+        "file": "backend/app/jobs/poll.py",
+        "line": 37,
+        "token": "get_provider",
+        "text": "provider = get_provider(source)"
+      },
+      {
+        "file": "backend/app/jobs/poll.py",
+        "line": 77,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/jobs/poll.py",
+        "line": 78,
+        "token": "settings",
+        "text": "for src, repo in settings.tracked_repo_list():"
+      },
+      {
+        "file": "backend/app/providers/registry.py",
+        "line": 23,
+        "token": "get_provider",
+        "text": "def get_provider(source: Source) -> SourceProvider:"
+      },
+      {
+        "file": "backend/app/providers/github/client.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/providers/github/client.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "s = get_settings()"
+      },
+      {
+        "file": "backend/app/providers/github/webhooks.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/providers/github/webhooks.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "secret = get_settings().github_webhook_secret"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

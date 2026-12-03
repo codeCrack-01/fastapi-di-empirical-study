@@ -1,0 +1,270 @@
+{
+  "full_name": "amanjha7783/ai-crime-analytics-platform",
+  "commit_sha": "516f9b3f147f213585f6be1cec3f676187b8653f",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 67,
+    "files_production": 60,
+    "files_test": 7,
+    "pct_production": 0.8955
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 69,
+    "py_loc": 3351,
+    "import_table": {
+      "__future__": 35,
+      "ml": 28,
+      "pandas": 27,
+      "app": 22,
+      "pathlib": 15,
+      "fastapi": 13,
+      "sklearn": 8,
+      "os": 7,
+      "numpy": 5,
+      "sqlalchemy": 5,
+      "datetime": 4,
+      "backend": 4,
+      "random": 3,
+      "sys": 3,
+      "dataclasses": 3,
+      "typing": 3,
+      "PyPDF2": 2,
+      "faker": 2,
+      "pptx": 2,
+      "argparse": 2,
+      "etl": 2,
+      "json": 2,
+      "csv": 1,
+      "functools": 1,
+      "bcrypt": 1,
+      "jose": 1,
+      "pydantic": 1,
+      "networkx": 1,
+      "joblib": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 25,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "allow_origins=list(settings.backend_cors_origins),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "app.include_router(router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/api/health.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/api/health.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/health.py",
+        "line": 16,
+        "token": "settings",
+        "text": "\"service\": settings.app_name,"
+      },
+      {
+        "file": "backend/app/api/health.py",
+        "line": 17,
+        "token": "settings",
+        "text": "\"environment\": settings.app_env,"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 42,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 38,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 39,
+        "token": "settings",
+        "text": "expire = datetime.now(UTC) + timedelta(minutes=settings.access_token_expire_minutes)"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 46,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.secret_key, algorithm=ALGORITHM)"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 51,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 53,
+        "token": "settings",
+        "text": "payload: dict = jwt.decode(token, settings.secret_key, algorithms=[ALGORITHM])"
+      },
+      {
+        "file": "backend/app/services/auth_service.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/services/auth_service.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "self.settings = get_settings()"
+      },
+      {
+        "file": "backend/app/services/auth_service.py",
+        "line": 28,
+        "token": "settings",
+        "text": "self._engine = self._create_engine() if self.settings.use_database else None"
+      },
+      {
+        "file": "backend/app/services/auth_service.py",
+        "line": 63,
+        "token": "settings",
+        "text": "return create_engine(self.settings.database_url)"
+      },
+      {
+        "file": "backend/app/services/auth_service.py",
+        "line": 101,
+        "token": "settings",
+        "text": "if self.settings.use_database:"
+      },
+      {
+        "file": "backend/app/services/auth_service.py",
+        "line": 126,
+        "token": "settings",
+        "text": "if not self.settings.use_database or self._engine is None:"
+      },
+      {
+        "file": "backend/app/services/auth_service.py",
+        "line": 202,
+        "token": "settings",
+        "text": "if self.settings.use_database and self._engine is not None:"
+      },
+      {
+        "file": "backend/app/services/data_repository.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/services/data_repository.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/services/data_repository.py",
+        "line": 16,
+        "token": "settings",
+        "text": "self.data_path = Path(data_path or settings.crime_data_path)"
+      },
+      {
+        "file": "backend/app/services/postgis_repository.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/services/postgis_repository.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/services/postgis_repository.py",
+        "line": 15,
+        "token": "settings",
+        "text": "self.database_url = database_url or settings.database_url"
+      },
+      {
+        "file": "backend/app/services/repository_factory.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/services/repository_factory.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/services/repository_factory.py",
+        "line": 10,
+        "token": "settings",
+        "text": "if settings.use_database:"
+      },
+      {
+        "file": "backend/app/services/repository_factory.py",
+        "line": 11,
+        "token": "settings",
+        "text": "return PostGISCrimeRepository(settings.database_url)"
+      },
+      {
+        "file": "backend/app/services/repository_factory.py",
+        "line": 12,
+        "token": "settings",
+        "text": "return CrimeDataRepository(settings.crime_data_path)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 35
+}

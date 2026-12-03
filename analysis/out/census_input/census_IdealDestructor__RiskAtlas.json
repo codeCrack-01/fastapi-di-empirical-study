@@ -1,0 +1,152 @@
+{
+  "full_name": "IdealDestructor/RiskAtlas",
+  "commit_sha": "00a256194208d25101ad1ef333cd88cee48a78d5",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 31,
+    "files_production": 29,
+    "files_test": 2,
+    "pct_production": 0.9355
+  },
+  "stars_gh": 10,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 31,
+    "py_loc": 2181,
+    "import_table": {
+      "app": 44,
+      "__future__": 22,
+      "datetime": 11,
+      "typing": 10,
+      "logging": 8,
+      "asyncio": 6,
+      "urllib": 6,
+      "httpx": 5,
+      "fastapi": 4,
+      "dataclasses": 4,
+      "json": 3,
+      "pydantic": 3,
+      "collections": 3,
+      "math": 2,
+      "functools": 1,
+      "pathlib": 1,
+      "pydantic_settings": 1,
+      "os": 1,
+      "random": 1,
+      "anthropic": 1,
+      "openai": 1,
+      "uuid": 1,
+      "sse_starlette": 1,
+      "re": 1,
+      "time": 1,
+      "feedparser": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/app/config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "apps/api/app/config.py",
+        "line": 118,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 15,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "app.include_router(health.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "app.include_router(analyses.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "apps/api/app/llm/gateway.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "apps/api/app/llm/gateway.py",
+        "line": 120,
+        "token": "get_settings",
+        "text": "s = get_settings()"
+      },
+      {
+        "file": "apps/api/app/llm/gateway.py",
+        "line": 246,
+        "token": "get_settings",
+        "text": "mode = get_settings().llm_structured_mode"
+      },
+      {
+        "file": "apps/api/app/pipeline/analyzer.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "apps/api/app/pipeline/analyzer.py",
+        "line": 71,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/pipeline/analyzer.py",
+        "line": 77,
+        "token": "settings",
+        "text": "if cost is not None and cost.remaining(settings.analysis_budget_cny) <= 0:"
+      },
+      {
+        "file": "apps/api/app/sources/registry.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "apps/api/app/sources/registry.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "s = get_settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 16
+}

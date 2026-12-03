@@ -1,0 +1,327 @@
+{
+  "full_name": "uditmahato/KathaSajha",
+  "commit_sha": "ec865314bc0ead74935b53c1c574ced6e8e53702",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 5,
+    "security_total": 0,
+    "annotated_depends_total": 8,
+    "yield_dep_total": 1
+  },
+  "depends_total": 5,
+  "coverage": {
+    "files_total": 66,
+    "files_production": 48,
+    "files_test": 18,
+    "pct_production": 0.7273
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 66,
+    "py_loc": 10736,
+    "import_table": {
+      "app": 93,
+      "sqlalchemy": 46,
+      "datetime": 23,
+      "asyncio": 20,
+      "logging": 20,
+      "fastapi": 19,
+      "pytest": 19,
+      "typing": 14,
+      "alembic": 11,
+      "os": 9,
+      "json": 7,
+      "uuid": 7,
+      "re": 6,
+      "dataclasses": 6,
+      "pathlib": 5,
+      "time": 5,
+      "hashlib": 4,
+      "abc": 4,
+      "io": 4,
+      "arq": 3,
+      "__future__": 3,
+      "PIL": 3,
+      "html": 2,
+      "sentry_sdk": 2,
+      "pydantic": 2,
+      "secrets": 2,
+      "google.genai": 2,
+      "fpdf": 2,
+      "httpx": 2,
+      "types": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "mimetypes": 1,
+      "contextlib": 1,
+      "sys": 1,
+      "contextvars": 1,
+      "starlette": 1,
+      "redis": 1,
+      "unicodedata": 1,
+      "bcrypt": 1,
+      "jwt": 1,
+      "shutil": 1,
+      "boto3": 1,
+      "urllib": 1,
+      "configured": 1,
+      "smtplib": 1,
+      "email": 1,
+      "google.": 1,
+      "random": 1,
+      "hmac": 1,
+      "stripe": 1,
+      "tempfile": 1,
+      "pytest_asyncio": 1,
+      "firing": 1,
+      "ast": 1,
+      "pypdf": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/billing_guard.py",
+        "line": 25,
+        "token": "settings",
+        "text": "def validate_billing_settings(settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/app/billing_guard.py",
+        "line": 27,
+        "token": "settings",
+        "text": "\"STRIPE_SECRET_KEY\": settings.stripe_secret_key,"
+      },
+      {
+        "file": "backend/app/billing_guard.py",
+        "line": 28,
+        "token": "settings",
+        "text": "\"STRIPE_WEBHOOK_SECRET\": settings.stripe_webhook_secret,"
+      },
+      {
+        "file": "backend/app/billing_guard.py",
+        "line": 29,
+        "token": "settings",
+        "text": "\"STRIPE_PRICE_IDS\": settings.stripe_price_ids,"
+      },
+      {
+        "file": "backend/app/billing_guard.py",
+        "line": 48,
+        "token": "settings",
+        "text": "for code, price_id in settings.stripe_price_id_map.items():"
+      },
+      {
+        "file": "backend/app/billing_guard.py",
+        "line": 62,
+        "token": "settings",
+        "text": "if plan.monthly_price_usd > 0 and not settings.price_id_for(code):"
+      },
+      {
+        "file": "backend/app/billing_guard.py",
+        "line": 69,
+        "token": "settings",
+        "text": "if settings.stripe_secret_key.startswith(\"sk_live_\") and settings.environment != \"production\":"
+      },
+      {
+        "file": "backend/app/billing_guard.py",
+        "line": 71,
+        "token": "settings",
+        "text": "f\"A live Stripe key is configured but ENVIRONMENT is '{settings.environment}'. \""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 20,
+        "token": "settings",
+        "text": "# repo-root file is listed last because later files win in pydantic-settings."
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 235,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 24,
+        "token": "settings",
+        "text": "url = settings.database_url"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 34,
+        "token": "settings",
+        "text": "kwargs.update(pool_size=settings.db_pool_size, max_overflow=settings.db_max_overflow)"
+      },
+      {
+        "file": "backend/app/jobs.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/app/jobs.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "_arq_pool = await create_pool(RedisSettings.from_dsn(get_settings().redis_url))"
+      },
+      {
+        "file": "backend/app/jobs.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/jobs.py",
+        "line": 27,
+        "token": "settings",
+        "text": "if settings.job_backend == \"arq\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from .billing_guard import validate_billing_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "def validate_production_settings(settings) -> None:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 63,
+        "token": "settings",
+        "text": "if settings.environment != \"production\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 65,
+        "token": "settings",
+        "text": "if settings.email_backend == \"console\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 69,
+        "token": "settings",
+        "text": "\"and the SMTP_* settings.\""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 71,
+        "token": "settings",
+        "text": "if settings.resolved_image_provider == \"mock\" and settings.resolved_provider != \"mock\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 82,
+        "token": "settings",
+        "text": "if settings.email_backend == \"smtp\" and not settings.smtp_host:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 97,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 98,
+        "token": "settings",
+        "text": "if settings.sentry_dsn:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 104,
+        "token": "settings",
+        "text": "dsn=settings.sentry_dsn,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 105,
+        "token": "settings",
+        "text": "environment=settings.environment,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 112,
+        "token": "settings",
+        "text": "if settings.environment == \"production\" and ("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 113,
+        "token": "settings",
+        "text": "settings.secret_key in _KNOWN_DEV_SECRETS or len(settings.secret_key) < 32"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 116,
+        "token": "settings",
+        "text": "validate_production_settings(settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 121,
+        "token": "settings",
+        "text": "validate_billing_settings(settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 122,
+        "token": "settings",
+        "text": "if settings.job_backend == \"inline\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 158,
+        "token": "settings",
+        "text": "settings.environment,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 159,
+        "token": "settings",
+        "text": "settings.resolved_provider,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 160,
+        "token": "settings",
+        "text": "settings.job_backend,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 161,
+        "token": "settings",
+        "text": "settings.storage_backend,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

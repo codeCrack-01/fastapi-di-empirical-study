@@ -1,0 +1,333 @@
+{
+  "full_name": "COS301-SE-2026/Gesture-Based-Drone-Control",
+  "commit_sha": "f81f666bd8a99b5e986d58ff455c3f2b5e065769",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 27,
+    "security_total": 0,
+    "annotated_depends_total": 48,
+    "yield_dep_total": 1
+  },
+  "depends_total": 27,
+  "coverage": {
+    "files_total": 155,
+    "files_production": 81,
+    "files_test": 74,
+    "pct_production": 0.5226
+  },
+  "stars_gh": 23,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 155,
+    "py_loc": 21874,
+    "import_table": {
+      "services": 208,
+      "pytest": 47,
+      "__future__": 40,
+      "app": 39,
+      "fastapi": 36,
+      "asyncio": 34,
+      "logging": 34,
+      "sqlalchemy": 33,
+      "typing": 32,
+      "apps": 26,
+      "unittest": 25,
+      "uuid": 17,
+      "sys": 17,
+      "datetime": 17,
+      "time": 15,
+      "dataclasses": 15,
+      "math": 12,
+      "pathlib": 11,
+      "numpy": 11,
+      "cv_pipeline": 11,
+      "cv2": 10,
+      "tests": 10,
+      "contextlib": 9,
+      "pydantic": 9,
+      "os": 9,
+      "collections": 6,
+      "enum": 5,
+      "airsim": 5,
+      "pytest_asyncio": 5,
+      "json": 4,
+      "types": 4,
+      "importlib": 4,
+      "inspect": 4,
+      "projectairsim": 4,
+      "_gesture_helpers": 4,
+      "starlette": 3,
+      "jwt": 3,
+      "sklearn": 3,
+      "abc": 3,
+      "threading": 3,
+      "uvicorn": 2,
+      "the": 2,
+      "functools": 2,
+      "pydantic_settings": 2,
+      "bcrypt": 2,
+      "hashlib": 2,
+      "csv": 2,
+      "joblib": 2,
+      "all": 1,
+      "base64": 1,
+      "argparse": 1,
+      "shutil": 1,
+      "subprocess": 1,
+      "yaml": 1,
+      "openapi_spec_validator": 1,
+      "keyboard": 1,
+      "re": 1,
+      "secrets": 1,
+      "mediapipe": 1,
+      "msgpack": 1,
+      "djitellopy": 1,
+      "telemetry": 1,
+      "platform": 1
+    },
+    "hits": [
+      {
+        "file": "apps/backend/app/dependencies.py",
+        "line": 22,
+        "token": "app.state",
+        "text": "from apps.backend.app.state import AppState"
+      },
+      {
+        "file": "apps/backend/app/dependencies.py",
+        "line": 28,
+        "token": "app.state",
+        "text": "return request.app.state.app"
+      },
+      {
+        "file": "apps/backend/app/dependencies.py",
+        "line": 33,
+        "token": "app.state",
+        "text": "return websocket.app.state.app"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 24,
+        "token": "app.state",
+        "text": "from app.state import AppState"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 47,
+        "token": "app.state",
+        "text": "app.state.app = AppState()"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 57,
+        "token": "app.state",
+        "text": "await app.state.app.shutdown()"
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 74,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/backend/app/main.py",
+        "line": 86,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "apps/backend/app/api/__init__.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "router.include_router(drone.router)"
+      },
+      {
+        "file": "apps/backend/app/api/__init__.py",
+        "line": 23,
+        "token": "include_router",
+        "text": "router.include_router(gestures.router)"
+      },
+      {
+        "file": "apps/backend/app/api/__init__.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "router.include_router(auth.router)"
+      },
+      {
+        "file": "apps/backend/app/api/__init__.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "router.include_router(input.router)"
+      },
+      {
+        "file": "apps/backend/app/api/__init__.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "router.include_router(analytics.router)"
+      },
+      {
+        "file": "apps/backend/app/api/__init__.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "router.include_router(calibration.router)"
+      },
+      {
+        "file": "apps/backend/app/api/__init__.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "router.include_router(game.router)"
+      },
+      {
+        "file": "apps/backend/app/api/auth.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from services.auth.auth_settings import get_auth_settings"
+      },
+      {
+        "file": "apps/backend/app/api/auth.py",
+        "line": 28,
+        "token": "settings",
+        "text": "settings = get_auth_settings()"
+      },
+      {
+        "file": "apps/backend/app/api/auth.py",
+        "line": 91,
+        "token": "settings",
+        "text": "refresh_token: Annotated[str | None, Cookie(alias=settings.refresh_cookie_name)] = None,"
+      },
+      {
+        "file": "apps/backend/app/api/auth.py",
+        "line": 117,
+        "token": "settings",
+        "text": "refresh_token: Annotated[str | None, Cookie(alias=settings.refresh_cookie_name)] = None,"
+      },
+      {
+        "file": "apps/backend/app/api/auth.py",
+        "line": 136,
+        "token": "settings",
+        "text": "access_token: Annotated[str | None, Cookie(alias=settings.access_cookie_name)] = None,"
+      },
+      {
+        "file": "apps/backend/app/api/drone.py",
+        "line": 34,
+        "token": "app.state",
+        "text": "from apps.backend.app.state import AppState"
+      },
+      {
+        "file": "apps/backend/app/api/game.py",
+        "line": 31,
+        "token": "app.state",
+        "text": "from app.state import AppState"
+      },
+      {
+        "file": "apps/backend/app/api/input.py",
+        "line": 30,
+        "token": "app.state",
+        "text": "from apps.backend.app.state import AppState"
+      },
+      {
+        "file": "apps/backend/tests/test_api_setup.py",
+        "line": 14,
+        "token": "app.state",
+        "text": "from apps.backend.app.state import AppState"
+      },
+      {
+        "file": "apps/backend/tests/test_api_setup.py",
+        "line": 66,
+        "token": "app.state",
+        "text": "app.state.app = app_state"
+      },
+      {
+        "file": "apps/backend/tests/test_api_setup.py",
+        "line": 67,
+        "token": "app.state",
+        "text": "assert app.state.app is app_state"
+      },
+      {
+        "file": "apps/backend/tests/test_api_setup.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "apps/backend/tests/test_api_setup.py",
+        "line": 103,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "apps/backend/tests/test_auth.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "apps/backend/tests/test_calibration.py",
+        "line": 326,
+        "token": "include_router",
+        "text": "app.include_router(calibration_module.router, prefix='/api')"
+      },
+      {
+        "file": "apps/backend/tests/test_drone_api.py",
+        "line": 21,
+        "token": "app.state",
+        "text": "from apps.backend.app.state import AppState"
+      },
+      {
+        "file": "apps/backend/tests/test_drone_api.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "apps/backend/tests/test_drone_api.py",
+        "line": 30,
+        "token": "app.state",
+        "text": "app.state.app = state"
+      },
+      {
+        "file": "apps/backend/tests/test_game_api.py",
+        "line": 9,
+        "token": "app.state",
+        "text": "from apps.backend.app.state import AppState"
+      },
+      {
+        "file": "apps/backend/tests/test_game_api.py",
+        "line": 15,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "apps/backend/tests/test_game_api.py",
+        "line": 16,
+        "token": "app.state",
+        "text": "app.state.app = state"
+      },
+      {
+        "file": "apps/backend/tests/test_gestures.py",
+        "line": 91,
+        "token": "include_router",
+        "text": "app.include_router(gestures_module.router, prefix='/api')"
+      },
+      {
+        "file": "apps/backend/tests/test_input_api.py",
+        "line": 19,
+        "token": "app.state",
+        "text": "from apps.backend.app.state import AppState"
+      },
+      {
+        "file": "apps/backend/tests/test_input_api.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "app.include_router(router)"
+      },
+      {
+        "file": "apps/backend/tests/test_input_gesture_events.py",
+        "line": 14,
+        "token": "app.state",
+        "text": "from apps.backend.app.state import AppState"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

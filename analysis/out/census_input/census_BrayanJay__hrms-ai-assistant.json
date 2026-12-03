@@ -1,0 +1,299 @@
+{
+  "full_name": "BrayanJay/hrms-ai-assistant",
+  "commit_sha": "6708189a486211a458cc72a5361a926ab0412564",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 18,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 18,
+  "coverage": {
+    "files_total": 54,
+    "files_production": 54,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 54,
+    "py_loc": 2099,
+    "import_table": {
+      "app": 75,
+      "sqlalchemy": 33,
+      "typing": 12,
+      "alembic": 9,
+      "fastapi": 8,
+      "datetime": 7,
+      "uuid": 6,
+      "json": 6,
+      "qdrant_client": 6,
+      "asyncio": 5,
+      "slowapi": 4,
+      "pydantic": 4,
+      "openai": 3,
+      "docling": 3,
+      "logging": 2,
+      "base64": 2,
+      "pathlib": 2,
+      "re": 2,
+      "sentence_transformers": 2,
+      "io": 2,
+      "collections": 2,
+      "aiofiles": 1,
+      "time": 1,
+      "pydantic_settings": 1,
+      "sys": 1,
+      "PIL": 1,
+      "traceback": 1,
+      "redis": 1,
+      "httpx": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 11,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "app/main.py",
+        "line": 13,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "allow_origins=settings.get_allowed_origins(),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "app.include_router(documents.router, prefix=\"/api/documents\", tags=[\"documents\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "app.include_router(query.router, prefix=\"/api/query\", tags=[\"query\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 23,
+        "token": "include_router",
+        "text": "app.include_router(chat_sessions.router, prefix=\"/api/chat_session\", tags=[\"chat_session\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "app.include_router(analytics.router, prefix=\"/api/analytics\", tags=[\"analytics\"])"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 73,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/core/database.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/database.py",
+        "line": 5,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "app/core/llm_client.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/llm_client.py",
+        "line": 5,
+        "token": "settings",
+        "text": "base_url=settings.llm_base_url,"
+      },
+      {
+        "file": "app/core/llm_client.py",
+        "line": 6,
+        "token": "settings",
+        "text": "api_key=settings.llm_api_key,"
+      },
+      {
+        "file": "app/services/generation/llm.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/services/generation/llm.py",
+        "line": 75,
+        "token": "settings",
+        "text": "model=settings.llm_model,"
+      },
+      {
+        "file": "app/services/generation/rewriter.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/services/generation/rewriter.py",
+        "line": 5,
+        "token": "settings",
+        "text": "client = AsyncOpenAI(api_key=settings.openai_api_key)"
+      },
+      {
+        "file": "app/services/generation/rewriter.py",
+        "line": 19,
+        "token": "settings",
+        "text": "model=settings.openai_model"
+      },
+      {
+        "file": "app/services/ingestion/chunker.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/services/ingestion/chunker.py",
+        "line": 61,
+        "token": "settings",
+        "text": "for i in range(0, len(words), settings.child_threshold):"
+      },
+      {
+        "file": "app/services/ingestion/chunker.py",
+        "line": 67,
+        "token": "settings",
+        "text": "\"content\": \" \".join(words[i:i+settings.child_threshold]),"
+      },
+      {
+        "file": "app/services/ingestion/embedder.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/services/ingestion/embedder.py",
+        "line": 10,
+        "token": "settings",
+        "text": "_model = SentenceTransformer(settings.embedding_model)"
+      },
+      {
+        "file": "app/services/ingestion/image_optimizer.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/services/ingestion/image_optimizer.py",
+        "line": 7,
+        "token": "settings",
+        "text": "max_size = settings.max_image_size"
+      },
+      {
+        "file": "app/services/ingestion/storer.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/services/ingestion/storer.py",
+        "line": 6,
+        "token": "settings",
+        "text": "client = AsyncQdrantClient(host=settings.qdrant_host, port=settings.qdrant_port)"
+      },
+      {
+        "file": "app/services/ingestion/storer.py",
+        "line": 9,
+        "token": "settings",
+        "text": "if not await client.collection_exists(settings.qdrant_collection):"
+      },
+      {
+        "file": "app/services/ingestion/storer.py",
+        "line": 10,
+        "token": "settings",
+        "text": "await client.create_collection(collection_name=settings.qdrant_collection, vectors_config={\"dense\": VectorParams(size=settings.embedding_dimension, distance=Dis"
+      },
+      {
+        "file": "app/services/ingestion/storer.py",
+        "line": 14,
+        "token": "settings",
+        "text": "if not await client.collection_exists(settings.qdrant_collection):"
+      },
+      {
+        "file": "app/services/ingestion/storer.py",
+        "line": 17,
+        "token": "settings",
+        "text": "collection_name=settings.qdrant_collection,"
+      },
+      {
+        "file": "app/services/ingestion/storer.py",
+        "line": 47,
+        "token": "settings",
+        "text": "await client.upsert(collection_name=settings.qdrant_collection, points=[point])"
+      },
+      {
+        "file": "app/services/ingestion/vlm.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/services/ingestion/vlm.py",
+        "line": 6,
+        "token": "settings",
+        "text": "client = AsyncOpenAI(api_key=settings.openai_api_key)"
+      },
+      {
+        "file": "app/services/ingestion/vlm.py",
+        "line": 20,
+        "token": "settings",
+        "text": "model=settings.openai_model,"
+      },
+      {
+        "file": "app/services/retrieval/assembler.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/services/retrieval/assembler.py",
+        "line": 4,
+        "token": "settings",
+        "text": "client = AsyncQdrantClient(host=settings.qdrant_host, port=settings.qdrant_port)"
+      },
+      {
+        "file": "app/services/retrieval/assembler.py",
+        "line": 14,
+        "token": "settings",
+        "text": "collection_name=settings.qdrant_collection,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

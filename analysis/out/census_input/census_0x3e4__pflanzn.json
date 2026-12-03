@@ -1,0 +1,309 @@
+{
+  "full_name": "0x3e4/pflanzn",
+  "commit_sha": "05f2968c7649b8a126b8542d5caa57282028b168",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 146,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 146,
+  "coverage": {
+    "files_total": 39,
+    "files_production": 31,
+    "files_test": 8,
+    "pct_production": 0.7949
+  },
+  "stars_gh": 6,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 39,
+    "py_loc": 6525,
+    "import_table": {
+      "app": 109,
+      "sqlalchemy": 21,
+      "logging": 20,
+      "typing": 20,
+      "fastapi": 17,
+      "datetime": 11,
+      "os": 11,
+      "unittest": 7,
+      "json": 5,
+      "pytest": 3,
+      "time": 3,
+      "pydantic": 3,
+      "traceback": 3,
+      "io": 3,
+      "PIL": 3,
+      "asyncio": 2,
+      "dotenv": 2,
+      "httpx": 2,
+      "redis": 2,
+      "uuid": 2,
+      "pillow_heif": 2,
+      "re": 2,
+      "base64": 2,
+      "requests": 2,
+      "mariadb": 1,
+      "starlette": 1,
+      "urllib": 1,
+      "authlib": 1,
+      "zoneinfo": 1,
+      "secrets": 1,
+      "pydantic_settings": 1,
+      "jose": 1,
+      "passlib": 1,
+      "anthropic": 1,
+      "huggingface_hub": 1,
+      "ollama": 1,
+      "openai": 1,
+      "__future__": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 15,
+        "token": "settings",
+        "text": "DATABASE_URL = f\"mariadb+mariadbconnector://{settings.DB_USER}:{settings.DB_PASSWORD}@{settings.DB_HOST}:{settings.DB_PORT}/{settings.DB_NAME}\""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "# CORS settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "allow_origins=[settings.DOMAIN],"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "if settings.AUTH_MODE == \"oidc\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "settings",
+        "text": "same_site_setting = \"none\" if \"://\" in settings.OIDC_PROVIDER_URL and not settings.DOMAIN.endswith(settings.OIDC_PROVIDER_URL.split(\"//\")[1]) else \"strict\""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "secret_key=settings.SECRET_KEY,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(config_route.router, prefix=\"/api/config\", tags=[\"Config\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(uploads.router, prefix=\"/api/uploads\", tags=[\"Uploads\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=\"/api/auth\", tags=[\"Auth\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(plants.router, prefix=\"/api/plants\", tags=[\"Plants\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(users.router, prefix=\"/api/users\", tags=[\"Users\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(audit.router, prefix=\"/api/audit\", tags=[\"Audit\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 64,
+        "token": "include_router",
+        "text": "app.include_router(statistics.router, prefix=\"/api/statistics\", tags=[\"Statistics\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 65,
+        "token": "include_router",
+        "text": "app.include_router(tags.router, prefix=\"/api/tags\", tags=[\"Tags\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 66,
+        "token": "settings",
+        "text": "if settings.ENABLE_LOCATIONS:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(locations.router, prefix=\"/api/locations\", tags=[\"Locations\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 68,
+        "token": "include_router",
+        "text": "app.include_router(share.router, prefix=\"/api/share\", tags=[\"Share\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 69,
+        "token": "include_router",
+        "text": "app.include_router(weather.router, prefix=\"/api/weather\", tags=[\"Weather\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 78,
+        "token": "settings",
+        "text": "interval_seconds = settings.WEATHER_CHECK_INTERVAL_HOURS * 3600"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 94,
+        "token": "settings",
+        "text": "if settings.AUTH_MODE == \"local\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 97,
+        "token": "settings",
+        "text": "if settings.WEATHER_ENABLED:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 100,
+        "token": "settings",
+        "text": "f\"Weather auto-watering enabled (interval: {settings.WEATHER_CHECK_INTERVAL_HOURS}h)\""
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 29,
+        "token": "settings",
+        "text": "AUTH_MODE = settings.AUTH_MODE"
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 32,
+        "token": "settings",
+        "text": "OIDC_PROVIDER_URL = settings.OIDC_PROVIDER_URL"
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 33,
+        "token": "settings",
+        "text": "OIDC_CLIENT_ID = settings.OIDC_CLIENT_ID"
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 34,
+        "token": "settings",
+        "text": "OIDC_CLIENT_SECRET = settings.OIDC_CLIENT_SECRET"
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 35,
+        "token": "settings",
+        "text": "OIDC_REDIRECT_URI = settings.DOMAIN + \"/api/auth/oidc/callback\""
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 38,
+        "token": "settings",
+        "text": "REDIS_URL = settings.REDIS_URL"
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 41,
+        "token": "settings",
+        "text": "# Cookie settings"
+      },
+      {
+        "file": "backend/app/api/routes/auth.py",
+        "line": 47,
+        "token": "settings",
+        "text": "parsed_domain = urlparse(settings.DOMAIN or \"\")"
+      },
+      {
+        "file": "backend/app/api/routes/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/routes/config.py",
+        "line": 16,
+        "token": "settings",
+        "text": "tz=settings.TZ,"
+      },
+      {
+        "file": "backend/app/api/routes/config.py",
+        "line": 17,
+        "token": "settings",
+        "text": "locale=settings.LOCALE,"
+      },
+      {
+        "file": "backend/app/api/routes/config.py",
+        "line": 18,
+        "token": "settings",
+        "text": "auth_mode=settings.AUTH_MODE,"
+      },
+      {
+        "file": "backend/app/api/routes/config.py",
+        "line": 19,
+        "token": "settings",
+        "text": "show_protected_view=settings.SHOW_PROTECTED_VIEW,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

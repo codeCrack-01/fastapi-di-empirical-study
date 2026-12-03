@@ -1,0 +1,334 @@
+{
+  "full_name": "habinrahman/microdegree-outreach-platform",
+  "commit_sha": "2af472ca06088564bbae2e32d2b83cc3023e254c",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 138,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 4
+  },
+  "depends_total": 138,
+  "coverage": {
+    "files_total": 239,
+    "files_production": 203,
+    "files_test": 36,
+    "pct_production": 0.8494
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 239,
+    "py_loc": 31470,
+    "import_table": {
+      "app": 668,
+      "sqlalchemy": 188,
+      "__future__": 110,
+      "uuid": 87,
+      "datetime": 75,
+      "logging": 58,
+      "typing": 54,
+      "fastapi": 42,
+      "os": 37,
+      "pathlib": 28,
+      "dataclasses": 19,
+      "alembic": 19,
+      "argparse": 18,
+      "pydantic": 18,
+      "json": 18,
+      "dotenv": 16,
+      "email": 16,
+      "sys": 16,
+      "time": 13,
+      "re": 11,
+      "pytest": 10,
+      "csv": 9,
+      "smtplib": 7,
+      "collections": 7,
+      "threading": 6,
+      "googleapiclient": 6,
+      "unittest": 5,
+      "models": 4,
+      "database": 4,
+      "io": 4,
+      "random": 4,
+      "apscheduler": 3,
+      "email_sender": 2,
+      "google.oauth2": 2,
+      "asyncio": 2,
+      "contextlib": 2,
+      "bcrypt": 2,
+      "shutil": 2,
+      "base64": 2,
+      "gspread": 2,
+      "imaplib": 2,
+      "main": 2,
+      "google.auth": 1,
+      "starlette": 1,
+      "contextvars": 1,
+      "google_auth_oauthlib": 1,
+      "subprocess": 1,
+      "tempfile": 1,
+      "urllib": 1,
+      "oauth2client": 1,
+      "student_id": 1,
+      "secrets": 1,
+      "itsdangerous": 1,
+      "math": 1,
+      "hashlib": 1,
+      "calendar": 1,
+      "pypdf": 1,
+      "zlib": 1,
+      "pytz": 1,
+      "pandas": 1,
+      "assignment_engine": 1,
+      "getpass": 1,
+      "ast": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/versions/20260423_0010_autonomous_sequencer.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Runtime operator settings + email_campaigns suppression_reason (autonomous sequencer)."
+      },
+      {
+        "file": "backend/alembic/versions/20260423_0010_autonomous_sequencer.py",
+        "line": 22,
+        "token": "settings",
+        "text": "if not insp.has_table(\"runtime_settings\"):"
+      },
+      {
+        "file": "backend/alembic/versions/20260423_0010_autonomous_sequencer.py",
+        "line": 24,
+        "token": "settings",
+        "text": "\"runtime_settings\","
+      },
+      {
+        "file": "backend/alembic/versions/20260423_0010_autonomous_sequencer.py",
+        "line": 29,
+        "token": "settings",
+        "text": "sa.UniqueConstraint(\"key\", name=\"uq_runtime_settings_key\"),"
+      },
+      {
+        "file": "backend/alembic/versions/20260423_0010_autonomous_sequencer.py",
+        "line": 49,
+        "token": "settings",
+        "text": "if insp.has_table(\"runtime_settings\"):"
+      },
+      {
+        "file": "backend/alembic/versions/20260423_0010_autonomous_sequencer.py",
+        "line": 50,
+        "token": "settings",
+        "text": "op.drop_table(\"runtime_settings\")"
+      },
+      {
+        "file": "backend/alembic/versions/20260423_0012_runtime_settings_idempotent.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"runtime_settings: idempotent CREATE + seed (drift / missed migration safety)."
+      },
+      {
+        "file": "backend/alembic/versions/20260423_0012_runtime_settings_idempotent.py",
+        "line": 3,
+        "token": "settings",
+        "text": "Revision ID: 20260423_0012_runtime_settings_idempotent"
+      },
+      {
+        "file": "backend/alembic/versions/20260423_0012_runtime_settings_idempotent.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.services.runtime_settings_bootstrap import ensure_runtime_settings_schema_connection"
+      },
+      {
+        "file": "backend/alembic/versions/20260423_0012_runtime_settings_idempotent.py",
+        "line": 12,
+        "token": "settings",
+        "text": "revision = \"20260423_0012_runtime_settings_idempotent\""
+      },
+      {
+        "file": "backend/alembic/versions/20260423_0012_runtime_settings_idempotent.py",
+        "line": 20,
+        "token": "settings",
+        "text": "ensure_runtime_settings_schema_connection(bind)"
+      },
+      {
+        "file": "backend/alembic/versions/20260423_0012_runtime_settings_idempotent.py",
+        "line": 24,
+        "token": "settings",
+        "text": "op.execute(\"DROP TABLE IF EXISTS runtime_settings\")"
+      },
+      {
+        "file": "backend/alembic/versions/20260423_0013_autonomous_sequencer_v1.py",
+        "line": 4,
+        "token": "settings",
+        "text": "Revises: 20260423_0012_runtime_settings_idempotent"
+      },
+      {
+        "file": "backend/alembic/versions/20260423_0013_autonomous_sequencer_v1.py",
+        "line": 13,
+        "token": "settings",
+        "text": "down_revision = \"20260423_0012_runtime_settings_idempotent\""
+      },
+      {
+        "file": "backend/alembic/versions/20260428_0020_outbound_safety_controls.py",
+        "line": 65,
+        "token": "settings",
+        "text": "# We intentionally do NOT fail migration if runtime_settings is unavailable."
+      },
+      {
+        "file": "backend/alembic/versions/20260428_0020_outbound_safety_controls.py",
+        "line": 67,
+        "token": "settings",
+        "text": "from app.services.runtime_settings_bootstrap import ensure_runtime_settings_schema_connection, KEY_OUTBOUND_ENABLED"
+      },
+      {
+        "file": "backend/alembic/versions/20260428_0020_outbound_safety_controls.py",
+        "line": 73,
+        "token": "settings",
+        "text": "ensure_runtime_settings_schema_connection(conn)"
+      },
+      {
+        "file": "backend/alembic/versions/20260428_0020_outbound_safety_controls.py",
+        "line": 74,
+        "token": "settings",
+        "text": "row = conn.execute(text(\"SELECT 1 FROM runtime_settings WHERE key = :k LIMIT 1\"), {\"k\": KEY_OUTBOUND_ENABLED}).first()"
+      },
+      {
+        "file": "backend/alembic/versions/20260428_0020_outbound_safety_controls.py",
+        "line": 78,
+        "token": "settings",
+        "text": "\"INSERT INTO runtime_settings (id, key, value, updated_at) \""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 164,
+        "token": "settings",
+        "text": "# If runtime_settings is unavailable, treat as unsafe and do not start scheduler in production."
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 168,
+        "token": "settings",
+        "text": "from app.services.runtime_settings_store import set_outbound_enabled"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 231,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 280,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 313,
+        "token": "include_router",
+        "text": "app.include_router(students.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 314,
+        "token": "include_router",
+        "text": "app.include_router(hr.router, prefix=\"/hr\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 315,
+        "token": "include_router",
+        "text": "app.include_router(hrs_legacy.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 316,
+        "token": "include_router",
+        "text": "app.include_router(assignments.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 317,
+        "token": "include_router",
+        "text": "app.include_router(outreach.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 318,
+        "token": "include_router",
+        "text": "app.include_router(responses.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 319,
+        "token": "include_router",
+        "text": "app.include_router(campaigns.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 320,
+        "token": "include_router",
+        "text": "app.include_router(campaign_manager.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 321,
+        "token": "include_router",
+        "text": "app.include_router(replies.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 322,
+        "token": "include_router",
+        "text": "app.include_router(analytics.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 323,
+        "token": "include_router",
+        "text": "app.include_router(notifications.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 324,
+        "token": "include_router",
+        "text": "app.include_router(interviews.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 325,
+        "token": "include_router",
+        "text": "app.include_router(audit.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 326,
+        "token": "include_router",
+        "text": "app.include_router(backups_admin.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 327,
+        "token": "include_router",
+        "text": "app.include_router(reliability_admin.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 328,
+        "token": "include_router",
+        "text": "app.include_router(campaigns_admin.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 329,
+        "token": "include_router",
+        "text": "app.include_router(outbound_admin.router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

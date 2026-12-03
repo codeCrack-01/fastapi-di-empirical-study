@@ -1,0 +1,331 @@
+{
+  "full_name": "aws-samples/sample-agent-platform-with-agentcore",
+  "commit_sha": "3a886e4448e2facb2cff56e9a5c8dc765e8c1596",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 76,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 76,
+  "coverage": {
+    "files_total": 83,
+    "files_production": 81,
+    "files_test": 2,
+    "pct_production": 0.9759
+  },
+  "stars_gh": 16,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 83,
+    "py_loc": 15944,
+    "import_table": {
+      "app": 131,
+      "urllib": 39,
+      "boto3": 38,
+      "aws_cdk": 38,
+      "json": 35,
+      "logging": 34,
+      "time": 20,
+      "os": 20,
+      "sys": 19,
+      "fastapi": 18,
+      "uuid": 17,
+      "stacks": 17,
+      "botocore": 16,
+      "datetime": 14,
+      "re": 9,
+      "hmac": 8,
+      "secrets": 8,
+      "argparse": 8,
+      "jwt": 7,
+      "subprocess": 6,
+      "constructs": 6,
+      "hashlib": 5,
+      "asyncio": 5,
+      "threading": 5,
+      "bedrock_agentcore": 5,
+      "opentelemetry": 5,
+      "base64": 5,
+      "concurrent": 4,
+      "mcp": 4,
+      "functools": 3,
+      "pydantic": 3,
+      "decimal": 3,
+      "__future__": 3,
+      "http": 3,
+      "mcphub_hmac": 3,
+      "starlette": 3,
+      "contextvars": 2,
+      "requests": 2,
+      "tempfile": 2,
+      "pathlib": 2,
+      "atexit": 2,
+      "playwright": 2,
+      "TeamAuthStack": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "yaml": 1,
+      "math": 1,
+      "croniter": 1,
+      "shutil": 1,
+      "random": 1,
+      "string": 1,
+      "signal": 1,
+      "termios": 1,
+      "tty": 1,
+      "websockets": 1,
+      "llm_shim": 1,
+      "claude_agent_sdk": 1,
+      "ast": 1,
+      "io": 1,
+      "zipfile": 1,
+      "uvicorn": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/auth.py",
+        "line": 27,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 38,
+        "token": "settings",
+        "text": "f\"https://cognito-idp.{settings.aws_region}.amazonaws.com/\""
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 39,
+        "token": "settings",
+        "text": "f\"{settings.cognito_pool_id}\""
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 47,
+        "token": "settings",
+        "text": "f\"https://cognito-idp.{settings.aws_region}.amazonaws.com/\""
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 48,
+        "token": "settings",
+        "text": "f\"{settings.cognito_pool_id}\""
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 55,
+        "token": "settings",
+        "text": "audience=settings.cognito_client_id,"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 68,
+        "token": "settings",
+        "text": "discovery = f\"{settings.oidc_issuer.rstrip('/')}/.well-known/openid-configuration\""
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 76,
+        "token": "settings",
+        "text": "issuer = settings.oidc_issuer.rstrip(\"/\")"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 79,
+        "token": "settings",
+        "text": "if settings.oidc_audience:"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 80,
+        "token": "settings",
+        "text": "kwargs[\"audience\"] = settings.oidc_audience"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 117,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 54,
+        "token": "settings",
+        "text": "admin_users = {u.strip() for u in settings.admin_users.split(\",\") if u.strip()}"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 55,
+        "token": "settings",
+        "text": "admin = settings.admin_group in principal.groups or username in admin_users"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 56,
+        "token": "settings",
+        "text": "super_users = {u.strip() for u in settings.super_admin_users.split(\",\") if u.strip()}"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 58,
+        "token": "settings",
+        "text": "settings.super_admin_group in principal.groups"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 81,
+        "token": "settings",
+        "text": "Admin role: membership of ``settings.admin_group`` in the token's group"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 82,
+        "token": "settings",
+        "text": "claims, or the username appearing in ``settings.admin_users``. Super-admin"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 89,
+        "token": "settings",
+        "text": "if settings.oidc_issuer:"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 100,
+        "token": "settings",
+        "text": "if settings.cognito_pool_id and settings.cognito_client_id:"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 110,
+        "token": "settings",
+        "text": "if settings.cognito_pool_id and settings.cognito_client_id:"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 121,
+        "token": "settings",
+        "text": "if settings.api_token:"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 122,
+        "token": "settings",
+        "text": "if authorization != f\"Bearer {settings.api_token}\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "if settings.entry_only:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "title=\"Agent Platform Data Plane\" if settings.entry_only else \"Agent Platform Control Plane\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "if settings.entry_only"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "if settings.entry_only:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 70,
+        "token": "include_router",
+        "text": "app.include_router(service_entry.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 74,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CallerTokenMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 76,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 78,
+        "token": "settings",
+        "text": "allow_origins=[o.strip() for o in settings.cors_origins.split(\",\") if o.strip()],"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 84,
+        "token": "include_router",
+        "text": "app.include_router(sessions.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 85,
+        "token": "include_router",
+        "text": "app.include_router(kernels.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 86,
+        "token": "include_router",
+        "text": "app.include_router(ecosystem.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 87,
+        "token": "include_router",
+        "text": "app.include_router(agents.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 88,
+        "token": "include_router",
+        "text": "app.include_router(schedules.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 89,
+        "token": "include_router",
+        "text": "app.include_router(channels.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 90,
+        "token": "include_router",
+        "text": "app.include_router(evals.router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

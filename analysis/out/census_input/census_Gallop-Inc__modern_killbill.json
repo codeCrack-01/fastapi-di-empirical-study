@@ -1,0 +1,315 @@
+{
+  "full_name": "Gallop-Inc/modern_killbill",
+  "commit_sha": "fd9c055cfe5487c6e07f112ef1ddef5f44a40d6e",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 71,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 2
+  },
+  "depends_total": 71,
+  "coverage": {
+    "files_total": 117,
+    "files_production": 94,
+    "files_test": 23,
+    "pct_production": 0.8034
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 117,
+    "py_loc": 23598,
+    "import_table": {
+      "billing": 568,
+      "sqlalchemy": 127,
+      "datetime": 61,
+      "uuid": 54,
+      "typing": 41,
+      "fastapi": 26,
+      "structlog": 23,
+      "pytest": 18,
+      "pydantic": 16,
+      "starlette": 14,
+      "httpx": 13,
+      "decimal": 10,
+      "enum": 8,
+      "opentelemetry": 7,
+      "asyncio": 5,
+      "alembic": 4,
+      "stripe": 4,
+      "strawberry": 4,
+      "logging": 3,
+      "json": 3,
+      "prometheus_client": 3,
+      "jwt": 3,
+      "cryptography": 3,
+      "sys": 2,
+      "pathlib": 2,
+      "os": 2,
+      "redis": 2,
+      "functools": 2,
+      "weasyprint": 2,
+      "locust": 2,
+      "argparse": 1,
+      "subprocess": 1,
+      "gzip": 1,
+      "shutil": 1,
+      "urllib": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "traceback": 1,
+      "base64": 1,
+      "time": 1,
+      "jinja2": 1,
+      "pytest_asyncio": 1,
+      "random": 1,
+      "io": 1,
+      "faker": 1
+    },
+    "hits": [
+      {
+        "file": "backend/src/billing/cache.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from billing.config import settings"
+      },
+      {
+        "file": "backend/src/billing/cache.py",
+        "line": 35,
+        "token": "settings",
+        "text": "redis_url_str = str(settings.redis_url)"
+      },
+      {
+        "file": "backend/src/billing/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application configuration using pydantic-settings.\"\"\""
+      },
+      {
+        "file": "backend/src/billing/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/src/billing/config.py",
+        "line": 9,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from environment variables.\"\"\""
+      },
+      {
+        "file": "backend/src/billing/config.py",
+        "line": 84,
+        "token": "settings",
+        "text": "# Global settings instance"
+      },
+      {
+        "file": "backend/src/billing/config.py",
+        "line": 85,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/src/billing/database.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from billing.config import settings"
+      },
+      {
+        "file": "backend/src/billing/database.py",
+        "line": 11,
+        "token": "settings",
+        "text": "str(settings.database_url),"
+      },
+      {
+        "file": "backend/src/billing/database.py",
+        "line": 12,
+        "token": "settings",
+        "text": "echo=settings.debug,"
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from billing.config import settings"
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "logger.info(\"application_starting\", env=settings.app_env)"
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 47,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 56,
+        "token": "add_middleware",
+        "text": "app.add_middleware(MetricsMiddleware)"
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 59,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 62,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityEventMonitor)"
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 159,
+        "token": "settings",
+        "text": "error_message = \"Database temporarily unavailable\" if settings.app_env == \"production\" else str(exc)"
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 222,
+        "token": "settings",
+        "text": "\"message\": stripe_message if settings.app_env != \"production\" else user_message,"
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 267,
+        "token": "settings",
+        "text": "\"message\": str(exc) if settings.debug else \"Internal server error\","
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 294,
+        "token": "include_router",
+        "text": "app.include_router(health.router, tags=[\"Health\"])"
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 295,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=\"/v1\", tags=[\"Authentication\"])"
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 296,
+        "token": "include_router",
+        "text": "app.include_router(accounts.router, prefix=\"/v1\", tags=[\"Accounts\"])"
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 297,
+        "token": "include_router",
+        "text": "app.include_router(plans.router, prefix=\"/v1\", tags=[\"Plans\"])"
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 298,
+        "token": "include_router",
+        "text": "app.include_router(subscriptions.router, prefix=\"/v1\", tags=[\"Subscriptions\"])"
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 299,
+        "token": "include_router",
+        "text": "app.include_router(invoices.router, prefix=\"/v1\", tags=[\"Invoices\"])"
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 300,
+        "token": "include_router",
+        "text": "app.include_router(payments.router, prefix=\"/v1\", tags=[\"Payments\"])"
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 301,
+        "token": "include_router",
+        "text": "app.include_router(usage.router, prefix=\"/v1\", tags=[\"Usage\"])"
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 302,
+        "token": "include_router",
+        "text": "app.include_router(credits.router, prefix=\"/v1\", tags=[\"Credits\"])"
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 303,
+        "token": "include_router",
+        "text": "app.include_router(webhook_endpoints.router, prefix=\"/v1\", tags=[\"Webhooks\"])"
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 304,
+        "token": "include_router",
+        "text": "app.include_router(stripe_webhooks.router, tags=[\"Webhooks\"])"
+      },
+      {
+        "file": "backend/src/billing/main.py",
+        "line": 305,
+        "token": "include_router",
+        "text": "app.include_router(analytics.router, prefix=\"/v1\", tags=[\"Analytics\"])"
+      },
+      {
+        "file": "backend/src/billing/tracing.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from billing.config import settings"
+      },
+      {
+        "file": "backend/src/billing/tracing.py",
+        "line": 21,
+        "token": "settings",
+        "text": "resource = Resource(attributes={SERVICE_NAME: settings.otel_service_name})"
+      },
+      {
+        "file": "backend/src/billing/tracing.py",
+        "line": 27,
+        "token": "settings",
+        "text": "otlp_exporter = OTLPSpanExporter(endpoint=settings.otel_exporter_otlp_endpoint)"
+      },
+      {
+        "file": "backend/src/billing/adapters/stripe_adapter.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from billing.config import settings"
+      },
+      {
+        "file": "backend/src/billing/adapters/stripe_adapter.py",
+        "line": 13,
+        "token": "settings",
+        "text": "stripe.api_key = settings.stripe_secret_key"
+      },
+      {
+        "file": "backend/src/billing/adapters/stripe_adapter.py",
+        "line": 58,
+        "token": "settings",
+        "text": "invoice_settings={\"default_payment_method\": payment_method_id},"
+      },
+      {
+        "file": "backend/src/billing/adapters/stripe_adapter.py",
+        "line": 269,
+        "token": "settings",
+        "text": "payload, signature, settings.stripe_webhook_secret"
+      },
+      {
+        "file": "backend/src/billing/api/v1/health.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from billing.config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

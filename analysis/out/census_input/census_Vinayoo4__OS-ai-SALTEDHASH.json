@@ -1,0 +1,193 @@
+{
+  "full_name": "Vinayoo4/OS-ai-SALTEDHASH",
+  "commit_sha": "8f2ab888fdaf1cc3430ec92bbb256ac6a9a5744f",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 25,
+    "files_production": 25,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 5,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 25,
+    "py_loc": 828,
+    "import_table": {
+      "app": 29,
+      "typing": 12,
+      "os": 5,
+      "fastapi": 3,
+      "json": 3,
+      "time": 3,
+      "uuid": 2,
+      "httpx": 2,
+      "uvicorn": 1,
+      "re": 1,
+      "pydantic_settings": 1,
+      "hashlib": 1,
+      "fitz": 1,
+      "faiss": 1,
+      "numpy": 1,
+      "sqlite3": 1,
+      "pydantic": 1,
+      "subprocess": 1,
+      "shutil": 1
+    },
+    "hits": [
+      {
+        "file": "jarvis/backend/app/main.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config.settings import settings"
+      },
+      {
+        "file": "jarvis/backend/app/main.py",
+        "line": 6,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.APP_NAME, version=settings.APP_VERSION)"
+      },
+      {
+        "file": "jarvis/backend/app/main.py",
+        "line": 8,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "jarvis/backend/app/main.py",
+        "line": 16,
+        "token": "include_router",
+        "text": "app.include_router(router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "jarvis/backend/app/config/settings.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "jarvis/backend/app/config/settings.py",
+        "line": 34,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "jarvis/backend/app/config/settings.py",
+        "line": 37,
+        "token": "settings",
+        "text": "os.makedirs(os.path.join(settings.DATA_DIR, \"db\"), exist_ok=True)"
+      },
+      {
+        "file": "jarvis/backend/app/config/settings.py",
+        "line": 38,
+        "token": "settings",
+        "text": "os.makedirs(settings.KNOWLEDGE_DIR, exist_ok=True)"
+      },
+      {
+        "file": "jarvis/backend/app/config/settings.py",
+        "line": 39,
+        "token": "settings",
+        "text": "os.makedirs(os.path.join(settings.DATA_DIR, \"logs\"), exist_ok=True)"
+      },
+      {
+        "file": "jarvis/backend/app/config/settings.py",
+        "line": 40,
+        "token": "settings",
+        "text": "os.makedirs(os.path.join(settings.DATA_DIR, \"seeds\"), exist_ok=True)"
+      },
+      {
+        "file": "jarvis/backend/app/core/policy.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.config.settings import settings"
+      },
+      {
+        "file": "jarvis/backend/app/core/policy.py",
+        "line": 13,
+        "token": "settings",
+        "text": "for allowed_dir in settings.ALLOWED_TOOL_PATHS:"
+      },
+      {
+        "file": "jarvis/backend/app/core/policy.py",
+        "line": 31,
+        "token": "settings",
+        "text": "if settings.REQUIRE_CONFIRMATION_FOR_DESTRUCTIVE:"
+      },
+      {
+        "file": "jarvis/backend/app/knowledge/store.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config.settings import settings"
+      },
+      {
+        "file": "jarvis/backend/app/knowledge/store.py",
+        "line": 11,
+        "token": "settings",
+        "text": "self.index_path = settings.INDEX_PATH"
+      },
+      {
+        "file": "jarvis/backend/app/knowledge/store.py",
+        "line": 12,
+        "token": "settings",
+        "text": "self.metadata_path = os.path.join(settings.DATA_DIR, \"db\", \"faiss_meta.json\")"
+      },
+      {
+        "file": "jarvis/backend/app/knowledge/store.py",
+        "line": 36,
+        "token": "settings",
+        "text": "settings.EMBEDDING_API_BASE,"
+      },
+      {
+        "file": "jarvis/backend/app/knowledge/store.py",
+        "line": 37,
+        "token": "settings",
+        "text": "json={\"model\": settings.EMBEDDING_MODEL, \"prompt\": text},"
+      },
+      {
+        "file": "jarvis/backend/app/knowledge/store.py",
+        "line": 48,
+        "token": "settings",
+        "text": "raise Exception(f\"Failed to generate embedding from provider ({settings.EMBEDDING_API_BASE}): {str(e)}\")"
+      },
+      {
+        "file": "jarvis/backend/app/memory/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config.settings import settings"
+      },
+      {
+        "file": "jarvis/backend/app/memory/database.py",
+        "line": 9,
+        "token": "settings",
+        "text": "conn = sqlite3.connect(settings.DB_PATH)"
+      },
+      {
+        "file": "jarvis/backend/app/services/llm.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config.settings import settings"
+      },
+      {
+        "file": "jarvis/backend/app/services/llm.py",
+        "line": 11,
+        "token": "settings",
+        "text": "self.api_base = settings.LLM_API_BASE"
+      },
+      {
+        "file": "jarvis/backend/app/services/llm.py",
+        "line": 12,
+        "token": "settings",
+        "text": "self.model = settings.LLM_MODEL"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 24
+}

@@ -1,0 +1,332 @@
+{
+  "full_name": "0x3e4/hecate",
+  "commit_sha": "ed10481ba4351a42d156fba12983b2d171736a8e",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 183,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 183,
+  "coverage": {
+    "files_total": 194,
+    "files_production": 182,
+    "files_test": 12,
+    "pct_production": 0.9381
+  },
+  "stars_gh": 4,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 194,
+    "py_loc": 60666,
+    "import_table": {
+      "app": 654,
+      "__future__": 162,
+      "typing": 115,
+      "structlog": 92,
+      "datetime": 78,
+      "pydantic": 41,
+      "re": 40,
+      "fastapi": 33,
+      "asyncio": 31,
+      "pymongo": 22,
+      "motor": 20,
+      "httpx": 19,
+      "json": 18,
+      "pathlib": 15,
+      "urllib": 15,
+      "time": 14,
+      "collections": 13,
+      "os": 10,
+      "bson": 10,
+      "pytest": 10,
+      "dataclasses": 9,
+      "mcp": 9,
+      "uuid": 7,
+      "copy": 7,
+      "functools": 6,
+      "dateutil": 5,
+      "opensearchpy": 4,
+      "base64": 4,
+      "logging": 4,
+      "hashlib": 4,
+      "zoneinfo": 4,
+      "tomllib": 3,
+      "contextlib": 3,
+      "apscheduler": 3,
+      "shutil": 3,
+      "starlette": 2,
+      "binascii": 2,
+      "the": 2,
+      "hmac": 2,
+      "secrets": 2,
+      "contextvars": 2,
+      "traceback": 2,
+      "xml": 2,
+      "io": 2,
+      "zipfile": 2,
+      "yaml": 2,
+      "argparse": 1,
+      "importlib": 1,
+      "pydantic_settings": 1,
+      "sys": 1,
+      "ssl": 1,
+      "warnings": 1,
+      "urllib3": 1,
+      "ipaddress": 1,
+      "google.": 1,
+      "google.genai": 1,
+      "inventing": 1,
+      "EUVD": 1,
+      "fnmatch": 1,
+      "csv": 1,
+      "signal": 1,
+      "tempfile": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/cli.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 243,
+        "token": "settings",
+        "text": "collection = database[settings.mongo_vulnerabilities_collection]"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 313,
+        "token": "settings",
+        "text": "intel = database[settings.mongo_malware_intel_collection]"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 314,
+        "token": "settings",
+        "text": "vulns = database[settings.mongo_vulnerabilities_collection]"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 439,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 453,
+        "token": "settings",
+        "text": "ensure_vulnerability_index(settings.opensearch_index)"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 454,
+        "token": "settings",
+        "text": "log.info(\"opensearch.reindex_started\", index=settings.opensearch_index)"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 480,
+        "token": "settings",
+        "text": "os_doc[\"_index\"] = settings.opensearch_index"
+      },
+      {
+        "file": "backend/app/cli.py",
+        "line": 517,
+        "token": "settings",
+        "text": "client.indices.refresh(index=settings.opensearch_index)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "if not settings.is_production_like():"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "insecure = settings.insecure_default_warnings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "environment=settings.environment,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "cors_origins = [o.strip() for o in settings.cors_origins.split(\",\") if o.strip()]"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 71,
+        "token": "settings",
+        "text": "if settings.mcp_enabled and ("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 72,
+        "token": "settings",
+        "text": "settings.mcp_auth_disabled"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 74,
+        "token": "settings",
+        "text": "settings.mcp_oauth_provider"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 75,
+        "token": "settings",
+        "text": "and settings.mcp_oauth_client_id"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 76,
+        "token": "settings",
+        "text": "and settings.mcp_oauth_client_secret"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 83,
+        "token": "include_router",
+        "text": "app.include_router(oauth_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 96,
+        "token": "app.state",
+        "text": "app.state.mcp_session_cm = _mcp_server.session_manager.run()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 97,
+        "token": "app.state",
+        "text": "await app.state.mcp_session_cm.__aenter__()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 198,
+        "token": "app.state",
+        "text": "if hasattr(app.state, \"mcp_session_cm\"):"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 199,
+        "token": "app.state",
+        "text": "await app.state.mcp_session_cm.__aexit__(None, None, None)"
+      },
+      {
+        "file": "backend/app/api/v1/app_settings.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.services.app_settings_service import ("
+      },
+      {
+        "file": "backend/app/api/v1/app_settings.py",
+        "line": 7,
+        "token": "settings",
+        "text": "get_app_settings_service,"
+      },
+      {
+        "file": "backend/app/api/v1/app_settings.py",
+        "line": 30,
+        "token": "settings",
+        "text": "@router.put(\"/app-settings\", response_model=AppSettingsResponse)"
+      },
+      {
+        "file": "backend/app/api/v1/app_settings.py",
+        "line": 31,
+        "token": "settings",
+        "text": "async def update_app_settings("
+      },
+      {
+        "file": "backend/app/api/v1/app_settings.py",
+        "line": 33,
+        "token": "settings",
+        "text": "service: AppSettingsService = Depends(get_app_settings_service),"
+      },
+      {
+        "file": "backend/app/api/v1/app_settings.py",
+        "line": 35,
+        "token": "settings",
+        "text": "\"\"\"Update runtime-editable app settings. Gated by the global admin write gate.\"\"\""
+      },
+      {
+        "file": "backend/app/api/v1/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/v1/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.services.app_settings_service import AppSettingsService, get_app_settings_service"
+      },
+      {
+        "file": "backend/app/api/v1/config.py",
+        "line": 30,
+        "token": "settings",
+        "text": "app_settings: AppSettingsService = Depends(get_app_settings_service),"
+      },
+      {
+        "file": "backend/app/api/v1/config.py",
+        "line": 32,
+        "token": "settings",
+        "text": "\"\"\"Runtime feature flags derived from backend settings."
+      },
+      {
+        "file": "backend/app/api/v1/config.py",
+        "line": 38,
+        "token": "settings",
+        "text": "settings.openai_api_key"
+      },
+      {
+        "file": "backend/app/api/v1/config.py",
+        "line": 39,
+        "token": "settings",
+        "text": "or settings.anthropic_api_key"
+      },
+      {
+        "file": "backend/app/api/v1/config.py",
+        "line": 40,
+        "token": "settings",
+        "text": "or settings.google_gemini_api_key"
+      },
+      {
+        "file": "backend/app/api/v1/config.py",
+        "line": 41,
+        "token": "settings",
+        "text": "or (settings.openai_compatible_base_url and settings.openai_compatible_model)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,322 @@
+{
+  "full_name": "Astral420/CardFlow",
+  "commit_sha": "a83739af01d5ddf96f9ef5bd671045b04449cfdc",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 55,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 55,
+  "coverage": {
+    "files_total": 96,
+    "files_production": 70,
+    "files_test": 26,
+    "pct_production": 0.7292
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 96,
+    "py_loc": 10555,
+    "import_table": {
+      "app": 274,
+      "sqlalchemy": 76,
+      "typing": 26,
+      "fastapi": 20,
+      "datetime": 20,
+      "logging": 12,
+      "alembic": 10,
+      "time": 10,
+      "__future__": 10,
+      "celery": 9,
+      "pytest": 9,
+      "unittest": 7,
+      "collections": 5,
+      "redis": 5,
+      "dataclasses": 5,
+      "io": 4,
+      "pathlib": 4,
+      "enum": 4,
+      "cv2": 4,
+      "numpy": 4,
+      "contextlib": 3,
+      "uuid": 3,
+      "botocore": 3,
+      "hashlib": 3,
+      "zipfile": 3,
+      "starlette": 3,
+      "PIL": 3,
+      "sys": 3,
+      "re": 2,
+      "threading": 2,
+      "pydantic": 2,
+      "functools": 2,
+      "math": 2,
+      "os": 2,
+      "json": 2,
+      "platform": 2,
+      "shutil": 2,
+      "subprocess": 2,
+      "pydantic_settings": 1,
+      "bcrypt": 1,
+      "jose": 1,
+      "boto3": 1,
+      "secrets": 1,
+      "argparse": 1,
+      "the": 1,
+      "contextvars": 1,
+      "socket": 1,
+      "traceback": 1,
+      "kombu": 1,
+      "imagehash": 1,
+      "fakeredis": 1,
+      "scripts": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 9,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "backend/app/celery_app.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/celery_app.py",
+        "line": 7,
+        "token": "settings",
+        "text": "broker=settings.redis_url,"
+      },
+      {
+        "file": "backend/app/celery_app.py",
+        "line": 8,
+        "token": "settings",
+        "text": "backend=settings.redis_result_backend_url,"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 88,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/db.py",
+        "line": 8,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, pool_pre_ping=True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "insecure = settings.insecure_defaults()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "f\"Refusing to start: can't reach Redis at {settings.redis_auth_url} \""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "logger.info(\"cardflow-api ready\", extra={\"environment\": settings.environment})"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestLoggingMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 58,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 61,
+        "token": "settings",
+        "text": "allow_origin_regex=settings.cors_origin_regex or None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 70,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 71,
+        "token": "include_router",
+        "text": "app.include_router(users.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 72,
+        "token": "include_router",
+        "text": "app.include_router(batches.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 73,
+        "token": "include_router",
+        "text": "app.include_router(rotation.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 74,
+        "token": "include_router",
+        "text": "app.include_router(duplicates.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(cards.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 77,
+        "token": "include_router",
+        "text": "app.include_router(ops.router)"
+      },
+      {
+        "file": "backend/app/redis_client.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/redis_client.py",
+        "line": 5,
+        "token": "settings",
+        "text": "redis_client = redis.Redis.from_url(settings.redis_auth_url, decode_responses=True)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 52,
+        "token": "settings",
+        "text": "token = jwt.encode(payload, settings.secret_key, algorithm=settings.jwt_algorithm)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 58,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.secret_key, algorithms=[settings.jwt_algorithm])"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 68,
+        "token": "settings",
+        "text": "user_id, _ACCESS_TOKEN_TYPE, timedelta(minutes=settings.access_token_expires_minutes)"
+      },
+      {
+        "file": "backend/app/security.py",
+        "line": 78,
+        "token": "settings",
+        "text": "user_id, _REFRESH_TOKEN_TYPE, timedelta(days=settings.refresh_token_expires_days)"
+      },
+      {
+        "file": "backend/app/storage.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/storage.py",
+        "line": 20,
+        "token": "settings",
+        "text": "settings.r2_endpoint_url"
+      },
+      {
+        "file": "backend/app/storage.py",
+        "line": 21,
+        "token": "settings",
+        "text": "or f\"https://{settings.r2_account_id}.r2.cloudflarestorage.com\""
+      },
+      {
+        "file": "backend/app/storage.py",
+        "line": 26,
+        "token": "settings",
+        "text": "aws_access_key_id=settings.r2_access_key_id,"
+      },
+      {
+        "file": "backend/app/storage.py",
+        "line": 27,
+        "token": "settings",
+        "text": "aws_secret_access_key=settings.r2_secret_access_key,"
+      },
+      {
+        "file": "backend/app/storage.py",
+        "line": 36,
+        "token": "settings",
+        "text": "_client().head_bucket(Bucket=settings.r2_bucket_name)"
+      },
+      {
+        "file": "backend/app/storage.py",
+        "line": 41,
+        "token": "settings",
+        "text": "Bucket=settings.r2_bucket_name,"
+      },
+      {
+        "file": "backend/app/storage.py",
+        "line": 49,
+        "token": "settings",
+        "text": "response = _client().get_object(Bucket=settings.r2_bucket_name, Key=key)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

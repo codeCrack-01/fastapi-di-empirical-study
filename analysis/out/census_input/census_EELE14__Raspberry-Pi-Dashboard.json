@@ -1,0 +1,310 @@
+{
+  "full_name": "EELE14/Raspberry-Pi-Dashboard",
+  "commit_sha": "0356d12773abdc597c72c9f77d84fc9416dd35f6",
+  "catalog_baseline": "C1; C2",
+  "aggregate": {
+    "depends_total": 39,
+    "security_total": 1,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 39,
+  "coverage": {
+    "files_total": 53,
+    "files_production": 53,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 5,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 53,
+    "py_loc": 5490,
+    "import_table": {
+      "app": 99,
+      "fastapi": 38,
+      "logging": 19,
+      "asyncio": 18,
+      "pathlib": 14,
+      "pydantic": 10,
+      "json": 8,
+      "re": 6,
+      "os": 5,
+      "starlette": 5,
+      "datetime": 5,
+      "slowapi": 4,
+      "psutil": 4,
+      "aiosqlite": 3,
+      "hashlib": 2,
+      "stat": 2,
+      "platform": 2,
+      "shutil": 2,
+      "time": 2,
+      "secrets": 2,
+      "hmac": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "mimetypes": 1,
+      "enum": 1,
+      "typing": 1,
+      "tarfile": 1,
+      "zipfile": 1,
+      "dataclasses": 1,
+      "socket": 1,
+      "errno": 1,
+      "fcntl": 1,
+      "pty": 1,
+      "struct": 1,
+      "termios": 1,
+      "__future__": 1,
+      "threading": 1,
+      "pyotp": 1,
+      "urllib": 1
+    },
+    "hits": [
+      {
+        "file": "Server/app/auth.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "Server/app/auth.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "Server/app/auth.py",
+        "line": 26,
+        "token": "settings",
+        "text": "if not _tokens_match(credentials.credentials, settings.api_token_hash):"
+      },
+      {
+        "file": "Server/app/auth.py",
+        "line": 36,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "Server/app/auth.py",
+        "line": 39,
+        "token": "settings",
+        "text": "if not _tokens_match(token, settings.api_token_hash):"
+      },
+      {
+        "file": "Server/app/auth.py",
+        "line": 49,
+        "token": "get_settings",
+        "text": "settings: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "Server/app/auth.py",
+        "line": 54,
+        "token": "settings",
+        "text": "if not _tokens_match(token, settings.api_token_hash):"
+      },
+      {
+        "file": "Server/app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "Server/app/config.py",
+        "line": 85,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.config import get_settings as _get_settings"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from app.routers import settings as settings_router_module"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 103,
+        "token": "get_settings",
+        "text": "_docs_url = \"/docs\" if _get_settings().enable_docs else None"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 104,
+        "token": "get_settings",
+        "text": "_redoc_url = \"/redoc\" if _get_settings().enable_docs else None"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 124,
+        "token": "include_router",
+        "text": "app.include_router(bots.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 125,
+        "token": "include_router",
+        "text": "app.include_router(system.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 126,
+        "token": "include_router",
+        "text": "app.include_router(files.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 127,
+        "token": "include_router",
+        "text": "app.include_router(raw_router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 128,
+        "token": "include_router",
+        "text": "app.include_router(audit_router_module.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 129,
+        "token": "include_router",
+        "text": "app.include_router(auth_router_module.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 130,
+        "token": "include_router",
+        "text": "app.include_router(network_router_module.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 131,
+        "token": "include_router",
+        "text": "app.include_router(security_router_module.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 132,
+        "token": "include_router",
+        "text": "app.include_router(settings_router_module.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 133,
+        "token": "include_router",
+        "text": "app.include_router(containers_router_module.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 136,
+        "token": "include_router",
+        "text": "app.include_router(log_stream.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 137,
+        "token": "include_router",
+        "text": "app.include_router(container_log_stream.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 138,
+        "token": "include_router",
+        "text": "app.include_router(container_exec.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 139,
+        "token": "include_router",
+        "text": "app.include_router(terminal.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 140,
+        "token": "include_router",
+        "text": "app.include_router(system_stream.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 141,
+        "token": "include_router",
+        "text": "app.include_router(network_stream.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "Server/app/main.py",
+        "line": 142,
+        "token": "include_router",
+        "text": "app.include_router(update_stream.router, prefix=API_PREFIX)"
+      },
+      {
+        "file": "Server/app/middleware/__init__.py",
+        "line": 25,
+        "token": "add_middleware",
+        "text": "app.add_middleware(IpBanMiddleware)"
+      },
+      {
+        "file": "Server/app/middleware/cors.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "Server/app/middleware/cors.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "Server/app/middleware/cors.py",
+        "line": 12,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "Server/app/middleware/cors.py",
+        "line": 14,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "Server/app/middleware/rate_limit.py",
+        "line": 16,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "Server/app/middleware/rate_limit.py",
+        "line": 18,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SlowAPIMiddleware)"
+      },
+      {
+        "file": "Server/app/middleware/totp.py",
+        "line": 69,
+        "token": "add_middleware",
+        "text": "app.add_middleware(TotpMiddleware)"
+      },
+      {
+        "file": "Server/app/routers/bots.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "Server/app/routers/bots.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "async def create_bot(body: CreateBotRequest, request: Request, settings: Settings = Depends(get_settings)) -> BotStatus:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

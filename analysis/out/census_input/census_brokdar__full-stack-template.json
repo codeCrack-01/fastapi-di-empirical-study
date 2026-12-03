@@ -1,0 +1,292 @@
+{
+  "full_name": "brokdar/full-stack-template",
+  "commit_sha": "e3dea5f419f5614c3cd3a5c49a448590906cbfb5",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 0,
+    "annotated_depends_total": 3,
+    "yield_dep_total": 1
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 32,
+    "files_production": 23,
+    "files_test": 9,
+    "pct_production": 0.7188
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 33,
+    "py_loc": 1271,
+    "import_table": {
+      "app": 37,
+      "sqlalchemy": 13,
+      "fastapi": 10,
+      "typing": 9,
+      "pydantic": 9,
+      "alembic": 6,
+      "uuid": 6,
+      "collections": 5,
+      "httpx": 5,
+      "pytest": 3,
+      "re": 2,
+      "logging": 2,
+      "datetime": 2,
+      "json": 1,
+      "sys": 1,
+      "contextlib": 1,
+      "asyncio": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "structlog": 1,
+      "arq": 1,
+      "pathlib": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 36,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "title=settings.application_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "api = APIRouter(prefix=settings.api_path)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "api.include_router(items_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(api)"
+      },
+      {
+        "file": "backend/app/alembic/env.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/alembic/env.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().postgres.async_url)"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "``POSTGRES__HOST`` -> ``settings.postgres.host``. Keep `.env.example` at the"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 18,
+        "token": "settings",
+        "text": "\"\"\"PostgreSQL connection settings.\"\"\""
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 36,
+        "token": "settings",
+        "text": "\"\"\"Redis connection settings.\"\"\""
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 42,
+        "token": "settings",
+        "text": "\"\"\"JWT signing and lifetime settings.\"\"\""
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 51,
+        "token": "settings",
+        "text": "\"\"\"Authentication settings.\"\"\""
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 57,
+        "token": "settings",
+        "text": "\"\"\"Logging settings.\"\"\""
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 64,
+        "token": "settings",
+        "text": "\"\"\"Root application settings.\"\"\""
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 100,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 101,
+        "token": "settings",
+        "text": "\"\"\"Return the process-wide settings singleton.\"\"\""
+      },
+      {
+        "file": "backend/app/core/db.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/core/db.py",
+        "line": 31,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/core/db.py",
+        "line": 34,
+        "token": "settings",
+        "text": "pool_kwargs = {\"poolclass\": NullPool} if settings.environment == \"test\" else {}"
+      },
+      {
+        "file": "backend/app/core/db.py",
+        "line": 35,
+        "token": "settings",
+        "text": "_engine = create_async_engine(settings.postgres.async_url, **pool_kwargs)"
+      },
+      {
+        "file": "backend/app/core/logging.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/core/logging.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/core/logging.py",
+        "line": 13,
+        "token": "settings",
+        "text": "level = getattr(logging, settings.log.level)"
+      },
+      {
+        "file": "backend/app/core/logging.py",
+        "line": 24,
+        "token": "settings",
+        "text": "if settings.environment == \"production\""
+      },
+      {
+        "file": "backend/app/worker/main.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/worker/main.py",
+        "line": 31,
+        "token": "get_settings",
+        "text": "redis_settings = RedisSettings.from_dsn(get_settings().redis.url)"
+      },
+      {
+        "file": "backend/tests/integration/conftest.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/tests/integration/conftest.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "get_settings.cache_clear()  # settings are cached; pick up POSTGRES__* env"
+      },
+      {
+        "file": "backend/tests/integration/conftest.py",
+        "line": 42,
+        "token": "get_settings",
+        "text": "engine = create_async_engine(get_settings().postgres.async_url)"
+      },
+      {
+        "file": "backend/tests/unit/test_config.py",
+        "line": 13,
+        "token": "settings",
+        "text": "settings = Settings("
+      },
+      {
+        "file": "backend/tests/unit/test_config.py",
+        "line": 20,
+        "token": "settings",
+        "text": "assert settings.environment == \"production\""
+      },
+      {
+        "file": "backend/tests/unit/test_config.py",
+        "line": 24,
+        "token": "settings",
+        "text": "settings = Settings(environment=\"development\", _env_file=None)"
+      },
+      {
+        "file": "backend/tests/unit/test_config.py",
+        "line": 26,
+        "token": "settings",
+        "text": "assert settings.postgres.password.get_secret_value() == \"postgres\""
+      },
+      {
+        "file": "backend/tests/unit/test_env_example_completeness.py",
+        "line": 3,
+        "token": "settings",
+        "text": "When you add a field to the settings model, add it (commented with its"
+      },
+      {
+        "file": "backend/tests/unit/test_env_example_completeness.py",
+        "line": 28,
+        "token": "settings",
+        "text": "def test_env_example_documents_all_settings() -> None:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

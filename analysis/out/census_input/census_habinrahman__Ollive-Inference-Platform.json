@@ -1,0 +1,301 @@
+{
+  "full_name": "habinrahman/Ollive-Inference-Platform",
+  "commit_sha": "9e1ccf2cf4f725e87ea60cc339e8a136fa8e501b",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 12,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 12,
+  "coverage": {
+    "files_total": 39,
+    "files_production": 39,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 39,
+    "py_loc": 2271,
+    "import_table": {
+      "app": 46,
+      "__future__": 33,
+      "llm_sdk": 27,
+      "sqlalchemy": 27,
+      "uuid": 9,
+      "datetime": 9,
+      "fastapi": 7,
+      "collections": 6,
+      "pydantic": 5,
+      "json": 5,
+      "logging": 5,
+      "typing": 5,
+      "inference_logs": 4,
+      "httpx": 4,
+      "time": 3,
+      "starlette": 3,
+      "argparse": 3,
+      "asyncio": 3,
+      "functools": 2,
+      "contextlib": 1,
+      "pydantic_settings": 1,
+      "contextvars": 1,
+      "ssl": 1,
+      "ingestion_events": 1,
+      "conversations": 1,
+      "chat_messages": 1,
+      "recent_conversations": 1,
+      "urllib": 1,
+      "information_schema": 1,
+      "re": 1,
+      "abc": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/app/main.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 11,
+        "token": "RequestContext",
+        "text": "from app.core.middleware import RequestContextMiddleware"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 33,
+        "token": "RequestContext",
+        "text": "app.add_middleware(RequestContextMiddleware)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 34,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 42,
+        "token": "include_router",
+        "text": "app.include_router(chat.router)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(ingest.router)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(analytics.router)"
+      },
+      {
+        "file": "apps/api/app/api/deps.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/app/api/deps.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "return build_inference_client(get_settings())"
+      },
+      {
+        "file": "apps/api/app/core/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "apps/api/app/core/config.py",
+        "line": 31,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "apps/api/app/core/middleware.py",
+        "line": 16,
+        "token": "RequestContext",
+        "text": "class RequestContextMiddleware(BaseHTTPMiddleware):"
+      },
+      {
+        "file": "apps/api/app/db/session.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/app/db/session.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/db/session.py",
+        "line": 13,
+        "token": "settings",
+        "text": "\"prepared_statement_cache_size\": settings.database_prepared_statement_cache_size,"
+      },
+      {
+        "file": "apps/api/app/db/session.py",
+        "line": 15,
+        "token": "settings",
+        "text": "if settings.database_ssl:"
+      },
+      {
+        "file": "apps/api/app/db/session.py",
+        "line": 17,
+        "token": "settings",
+        "text": "enabled=settings.database_ssl,"
+      },
+      {
+        "file": "apps/api/app/db/session.py",
+        "line": 18,
+        "token": "settings",
+        "text": "mode=settings.database_ssl_mode,"
+      },
+      {
+        "file": "apps/api/app/db/session.py",
+        "line": 22,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "apps/api/app/services/inference_factory.py",
+        "line": 9,
+        "token": "settings",
+        "text": "def build_inference_client(settings: Settings) -> InferenceClient:"
+      },
+      {
+        "file": "apps/api/app/services/inference_factory.py",
+        "line": 12,
+        "token": "settings",
+        "text": "api_key=settings.gemini_api_key,"
+      },
+      {
+        "file": "apps/api/app/services/inference_factory.py",
+        "line": 13,
+        "token": "settings",
+        "text": "allow_mock=settings.allow_mock_provider,"
+      },
+      {
+        "file": "apps/api/app/services/inference_factory.py",
+        "line": 16,
+        "token": "settings",
+        "text": "api_key=settings.openai_api_key,"
+      },
+      {
+        "file": "apps/api/app/services/inference_factory.py",
+        "line": 17,
+        "token": "settings",
+        "text": "allow_mock=settings.allow_mock_provider,"
+      },
+      {
+        "file": "apps/api/app/services/inference_factory.py",
+        "line": 21,
+        "token": "settings",
+        "text": "HttpTelemetryEmitter(endpoint=settings.ingestion_endpoint)"
+      },
+      {
+        "file": "apps/api/app/services/inference_factory.py",
+        "line": 27,
+        "token": "settings",
+        "text": "default_model=settings.gemini_model,"
+      },
+      {
+        "file": "apps/api/app/services/inference_factory.py",
+        "line": 29,
+        "token": "settings",
+        "text": "\"gemini\": settings.gemini_model,"
+      },
+      {
+        "file": "apps/api/app/services/inference_factory.py",
+        "line": 30,
+        "token": "settings",
+        "text": "\"openai\": settings.openai_model,"
+      },
+      {
+        "file": "infrastructure/scripts/check_db.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "infrastructure/scripts/check_db.py",
+        "line": 42,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "infrastructure/scripts/check_db.py",
+        "line": 44,
+        "token": "settings",
+        "text": "\"prepared_statement_cache_size\": settings.database_prepared_statement_cache_size,"
+      },
+      {
+        "file": "infrastructure/scripts/check_db.py",
+        "line": 46,
+        "token": "settings",
+        "text": "if settings.database_ssl:"
+      },
+      {
+        "file": "infrastructure/scripts/check_db.py",
+        "line": 48,
+        "token": "settings",
+        "text": "enabled=settings.database_ssl,"
+      },
+      {
+        "file": "infrastructure/scripts/check_db.py",
+        "line": 49,
+        "token": "settings",
+        "text": "mode=settings.database_ssl_mode,"
+      },
+      {
+        "file": "infrastructure/scripts/check_db.py",
+        "line": 52,
+        "token": "settings",
+        "text": "print(f\"Checking database: {mask_database_url(settings.database_url)}\")"
+      },
+      {
+        "file": "infrastructure/scripts/check_db.py",
+        "line": 53,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, pool_pre_ping=True, connect_args=connect_args)"
+      },
+      {
+        "file": "infrastructure/scripts/cleanup_provider.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "infrastructure/scripts/cleanup_provider.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

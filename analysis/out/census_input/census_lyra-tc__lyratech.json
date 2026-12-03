@@ -1,0 +1,297 @@
+{
+  "full_name": "lyra-tc/lyratech",
+  "commit_sha": "f8a9b3f9cab804e3e14484db74c93f0e9c8f6e71",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 64,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 64,
+  "coverage": {
+    "files_total": 68,
+    "files_production": 46,
+    "files_test": 22,
+    "pct_production": 0.6765
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 70,
+    "py_loc": 8169,
+    "import_table": {
+      "app": 47,
+      "sqlalchemy": 43,
+      "typing": 16,
+      "datetime": 16,
+      "fastapi": 14,
+      "pydantic": 10,
+      "httpx": 9,
+      "slowapi": 8,
+      "logging": 5,
+      "decimal": 5,
+      "pytest": 5,
+      "io": 4,
+      "openpyxl": 3,
+      "json": 3,
+      "jwt": 2,
+      "csv": 2,
+      "enum": 2,
+      "time": 2,
+      "pydantic_settings": 1,
+      "html": 1,
+      "hashlib": 1,
+      "re": 1,
+      "unicodedata": 1,
+      "bcrypt": 1,
+      "threading": 1,
+      "base64": 1,
+      "sys": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 47,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "f\"mysql+pymysql://{settings.DATABASE_USER}:{settings.DATABASE_PASSWORD}\""
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 7,
+        "token": "settings",
+        "text": "f\"@{settings.DATABASE_HOST}:{settings.DATABASE_PORT}/{settings.DATABASE_NAME}\""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 236,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 238,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SlowAPIMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 240,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 242,
+        "token": "settings",
+        "text": "allow_origins=settings.BACKEND_CORS_ORIGINS,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 264,
+        "token": "include_router",
+        "text": "app.include_router(auth.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 265,
+        "token": "include_router",
+        "text": "app.include_router(users.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 266,
+        "token": "include_router",
+        "text": "app.include_router(leads.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 267,
+        "token": "include_router",
+        "text": "app.include_router(prospects.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 268,
+        "token": "include_router",
+        "text": "app.include_router(notifications.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 269,
+        "token": "include_router",
+        "text": "app.include_router(diagnostics.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 270,
+        "token": "include_router",
+        "text": "app.include_router(clients.router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/core/cookies.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/core/cookies.py",
+        "line": 10,
+        "token": "settings",
+        "text": "key=settings.AUTH_COOKIE_NAME,"
+      },
+      {
+        "file": "backend/app/core/cookies.py",
+        "line": 12,
+        "token": "settings",
+        "text": "max_age=settings.JWT_ACCESS_TOKEN_EXPIRE_MINUTES * 60,"
+      },
+      {
+        "file": "backend/app/core/cookies.py",
+        "line": 14,
+        "token": "settings",
+        "text": "secure=settings.auth_cookie_secure,"
+      },
+      {
+        "file": "backend/app/core/cookies.py",
+        "line": 16,
+        "token": "settings",
+        "text": "domain=settings.AUTH_COOKIE_DOMAIN or None,"
+      },
+      {
+        "file": "backend/app/core/cookies.py",
+        "line": 23,
+        "token": "settings",
+        "text": "key=settings.AUTH_COOKIE_NAME,"
+      },
+      {
+        "file": "backend/app/core/cookies.py",
+        "line": 24,
+        "token": "settings",
+        "text": "domain=settings.AUTH_COOKIE_DOMAIN or None,"
+      },
+      {
+        "file": "backend/app/core/deps.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/core/deps.py",
+        "line": 37,
+        "token": "settings",
+        "text": "token = request.cookies.get(settings.AUTH_COOKIE_NAME)"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 24,
+        "token": "settings",
+        "text": "if not settings.RESEND_API_KEY:"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 27,
+        "token": "settings",
+        "text": "headers = {\"Authorization\": f\"Bearer {settings.RESEND_API_KEY}\"}"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 114,
+        "token": "settings",
+        "text": "if settings.FRONTEND_URL:"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 117,
+        "token": "settings",
+        "text": "f'{_build_email_button(\"Ver en el dashboard\", f\"{settings.FRONTEND_URL}/dashboard/leads\")}'"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 154,
+        "token": "settings",
+        "text": "if settings.FRONTEND_URL:"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 157,
+        "token": "settings",
+        "text": "f'{_build_email_button(\"Abrir notificaciones\", f\"{settings.FRONTEND_URL}/dashboard/notifications\")}'"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 172,
+        "token": "settings",
+        "text": "\"from\": f\"{settings.NOTIFICATION_FROM_NAME} <{settings.NOTIFICATION_FROM_EMAIL}>\","
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 187,
+        "token": "settings",
+        "text": "if not settings.RESEND_API_KEY:"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 200,
+        "token": "settings",
+        "text": "\"from\": f\"{settings.NOTIFICATION_FROM_NAME} <{settings.NOTIFICATION_FROM_EMAIL}>\","
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 246,
+        "token": "settings",
+        "text": "if settings.FRONTEND_URL:"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 249,
+        "token": "settings",
+        "text": "f'{_build_email_button(labels[\"cta\"], f\"{settings.FRONTEND_URL}/contact\")}'"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 267,
+        "token": "settings",
+        "text": "if not settings.RESEND_API_KEY:"
+      },
+      {
+        "file": "backend/app/core/email.py",
+        "line": 271,
+        "token": "settings",
+        "text": "\"from\": f\"{settings.NOTIFICATION_FROM_NAME} <{settings.NOTIFICATION_FROM_EMAIL}>\","
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,310 @@
+{
+  "full_name": "Vincent-P-essy/CyberPass",
+  "commit_sha": "8256710fbfb4593b03c3f88c0caf8ea3eec354d3",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 19,
+    "security_total": 0,
+    "annotated_depends_total": 26,
+    "yield_dep_total": 1
+  },
+  "depends_total": 19,
+  "coverage": {
+    "files_total": 34,
+    "files_production": 31,
+    "files_test": 3,
+    "pct_production": 0.9118
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 34,
+    "py_loc": 6762,
+    "import_table": {
+      "app": 84,
+      "sqlalchemy": 27,
+      "fastapi": 20,
+      "uuid": 16,
+      "datetime": 14,
+      "typing": 14,
+      "pydantic": 6,
+      "re": 6,
+      "collections": 5,
+      "pathlib": 5,
+      "openpyxl": 5,
+      "logging": 4,
+      "starlette": 4,
+      "dataclasses": 4,
+      "json": 4,
+      "secrets": 4,
+      "io": 4,
+      "pytest": 3,
+      "alembic": 2,
+      "csv": 2,
+      "hashlib": 2,
+      "threading": 2,
+      "zipfile": 2,
+      "enum": 1,
+      "functools": 1,
+      "urllib": 1,
+      "pydantic_settings": 1,
+      "hmac": 1,
+      "math": 1,
+      "time": 1,
+      "jwt": 1,
+      "pwdlib": 1,
+      "openai": 1,
+      "itertools": 1,
+      "mimetypes": 1,
+      "boto3": 1,
+      "os": 1,
+      "tempfile": 1,
+      "types": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/alembic/env.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/alembic/env.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.app_env != \"production\" else None,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "redoc_url=\"/redoc\" if settings.app_env != \"production\" else None,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "openapi_url=\"/openapi.json\" if settings.app_env != \"production\" else None,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 37,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 44,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestBodyLimitMiddleware, max_bytes=settings.max_request_body_bytes)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "if request.url.path.startswith(settings.api_prefix):"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "if request.url.path.startswith((\"/docs\", \"/redoc\")) and settings.app_env != \"production\":"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 70,
+        "token": "settings",
+        "text": "if settings.app_env == \"production\":"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 100,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "apps/api/app/api/router.py",
+        "line": 14,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router)"
+      },
+      {
+        "file": "apps/api/app/api/router.py",
+        "line": 15,
+        "token": "include_router",
+        "text": "api_router.include_router(organizations.router)"
+      },
+      {
+        "file": "apps/api/app/api/router.py",
+        "line": 16,
+        "token": "include_router",
+        "text": "api_router.include_router(controls.router)"
+      },
+      {
+        "file": "apps/api/app/api/router.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "api_router.include_router(evidences.router)"
+      },
+      {
+        "file": "apps/api/app/api/router.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "api_router.include_router(questionnaires.router)"
+      },
+      {
+        "file": "apps/api/app/api/router.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "api_router.include_router(shares.router)"
+      },
+      {
+        "file": "apps/api/app/api/router.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "api_router.include_router(operations.router)"
+      },
+      {
+        "file": "apps/api/app/api/routes/auth.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/app/api/routes/auth.py",
+        "line": 34,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/api/routes/auth.py",
+        "line": 56,
+        "token": "settings",
+        "text": "settings.auth_ip_rate_limit,"
+      },
+      {
+        "file": "apps/api/app/api/routes/auth.py",
+        "line": 57,
+        "token": "settings",
+        "text": "settings.auth_rate_window_seconds,"
+      },
+      {
+        "file": "apps/api/app/api/routes/auth.py",
+        "line": 61,
+        "token": "settings",
+        "text": "settings.auth_rate_limit,"
+      },
+      {
+        "file": "apps/api/app/api/routes/auth.py",
+        "line": 62,
+        "token": "settings",
+        "text": "settings.auth_rate_window_seconds,"
+      },
+      {
+        "file": "apps/api/app/api/routes/auth.py",
+        "line": 83,
+        "token": "settings",
+        "text": "settings.auth_ip_rate_limit,"
+      },
+      {
+        "file": "apps/api/app/api/routes/auth.py",
+        "line": 84,
+        "token": "settings",
+        "text": "settings.auth_rate_window_seconds,"
+      },
+      {
+        "file": "apps/api/app/api/routes/auth.py",
+        "line": 88,
+        "token": "settings",
+        "text": "settings.auth_rate_limit,"
+      },
+      {
+        "file": "apps/api/app/api/routes/auth.py",
+        "line": 89,
+        "token": "settings",
+        "text": "settings.auth_rate_window_seconds,"
+      },
+      {
+        "file": "apps/api/app/api/routes/evidences.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/app/api/routes/evidences.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/api/routes/evidences.py",
+        "line": 44,
+        "token": "settings",
+        "text": "storage = build_storage(settings)"
+      },
+      {
+        "file": "apps/api/app/api/routes/evidences.py",
+        "line": 102,
+        "token": "settings",
+        "text": "content = await upload.read(settings.max_upload_bytes + 1)"
+      },
+      {
+        "file": "apps/api/app/api/routes/evidences.py",
+        "line": 103,
+        "token": "settings",
+        "text": "if len(content) > settings.max_upload_bytes:"
+      },
+      {
+        "file": "apps/api/app/api/routes/evidences.py",
+        "line": 145,
+        "token": "settings",
+        "text": "settings.upload_rate_limit,"
+      },
+      {
+        "file": "apps/api/app/api/routes/evidences.py",
+        "line": 146,
+        "token": "settings",
+        "text": "settings.file_rate_window_seconds,"
+      },
+      {
+        "file": "apps/api/app/api/routes/evidences.py",
+        "line": 156,
+        "token": "settings",
+        "text": "if evidence_count >= settings.tenant_evidence_quota:"
+      },
+      {
+        "file": "apps/api/app/api/routes/evidences.py",
+        "line": 174,
+        "token": "settings",
+        "text": "file.filename or \"document\", file.content_type, content, settings.max_upload_bytes"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

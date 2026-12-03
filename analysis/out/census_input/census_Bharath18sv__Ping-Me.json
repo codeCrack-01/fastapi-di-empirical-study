@@ -1,0 +1,252 @@
+{
+  "full_name": "Bharath18sv/Ping-Me",
+  "commit_sha": "1831d4549564388c808ed4c442cd9b8d91329d73",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 25,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 25,
+  "coverage": {
+    "files_total": 55,
+    "files_production": 55,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 55,
+    "py_loc": 3326,
+    "import_table": {
+      "app": 108,
+      "sqlalchemy": 50,
+      "uuid": 24,
+      "fastapi": 15,
+      "typing": 9,
+      "datetime": 9,
+      "alembic": 8,
+      "pydantic": 8,
+      "logging": 5,
+      "jose": 2,
+      "redis": 2,
+      "socketio": 2,
+      "contextlib": 1,
+      "passlib": 1,
+      "os": 1,
+      "json": 1,
+      "pydantic_settings": 1,
+      "http": 1,
+      "threading": 1,
+      "sys": 1,
+      "asyncio": 1,
+      "boto3": 1,
+      "botocore": 1,
+      "pathlib": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 21,
+        "token": "settings",
+        "text": "db_url = (settings.DATABASE_URL or \"\").strip().strip('\"\\'')"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "allow_origins=settings.CORS_ORIGINS,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(auth_router, prefix='/auth', tags=[\"Authentication\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "app.include_router(users_router, prefix='/users', tags=[\"Users\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "include_router",
+        "text": "app.include_router(conversations_router, prefix=\"/conversations\", tags=[\"Conversations\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 56,
+        "token": "include_router",
+        "text": "app.include_router(messages_router, tags=[\"Messages\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "include_router",
+        "text": "app.include_router(storage_router, tags=[\"Storage\"],)"
+      },
+      {
+        "file": "backend/app/auth/jwt.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/auth/jwt.py",
+        "line": 11,
+        "token": "settings",
+        "text": "expire = datetime.now(timezone.utc) + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "backend/app/auth/jwt.py",
+        "line": 19,
+        "token": "settings",
+        "text": "return jwt.encode(payload, key=settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)"
+      },
+      {
+        "file": "backend/app/auth/jwt.py",
+        "line": 23,
+        "token": "settings",
+        "text": "expire = datetime.now(timezone.utc) + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)"
+      },
+      {
+        "file": "backend/app/auth/jwt.py",
+        "line": 31,
+        "token": "settings",
+        "text": "return jwt.encode(payload, key=settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)"
+      },
+      {
+        "file": "backend/app/auth/jwt.py",
+        "line": 36,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, key=settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM])"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 50,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/db/database.py",
+        "line": 5,
+        "token": "settings",
+        "text": "raw_url = (settings.DATABASE_URL or \"\").strip().strip('\"\\'')"
+      },
+      {
+        "file": "backend/app/db/models/participant.py",
+        "line": 44,
+        "token": "settings",
+        "text": "# this is where we define the constraints, indexes and table-level settings"
+      },
+      {
+        "file": "backend/app/redis/client.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/redis/client.py",
+        "line": 5,
+        "token": "settings",
+        "text": "settings.REDIS_URL,"
+      },
+      {
+        "file": "backend/app/sockets/server.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/sockets/server.py",
+        "line": 5,
+        "token": "settings",
+        "text": "settings.REDIS_URL"
+      },
+      {
+        "file": "backend/app/sockets/server.py",
+        "line": 11,
+        "token": "settings",
+        "text": "cors_allowed_origins=settings.CORS_ORIGINS,"
+      },
+      {
+        "file": "backend/app/storage/s3.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/storage/s3.py",
+        "line": 11,
+        "token": "settings",
+        "text": "region_name=settings.AWS_REGION,"
+      },
+      {
+        "file": "backend/app/storage/s3.py",
+        "line": 12,
+        "token": "settings",
+        "text": "aws_access_key_id=settings.AWS_ACCESS_KEY_ID,"
+      },
+      {
+        "file": "backend/app/storage/s3.py",
+        "line": 13,
+        "token": "settings",
+        "text": "aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,"
+      },
+      {
+        "file": "backend/app/storage/s3.py",
+        "line": 32,
+        "token": "settings",
+        "text": "Bucket=settings.AWS_S3_BUCKET,"
+      },
+      {
+        "file": "backend/app/storage/s3.py",
+        "line": 55,
+        "token": "settings",
+        "text": "Bucket=settings.AWS_S3_BUCKET,"
+      },
+      {
+        "file": "backend/app/storage/service.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 33
+}

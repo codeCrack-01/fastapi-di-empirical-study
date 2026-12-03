@@ -1,0 +1,107 @@
+{
+  "full_name": "jarmbrust/our-recipe-app",
+  "commit_sha": "72cd6b2336576f4b619e96919801f8a9d420dbf6",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 10,
+    "files_production": 10,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 10,
+    "py_loc": 130,
+    "import_table": {
+      "__future__": 6,
+      "app": 5,
+      "fastapi": 3,
+      "sqlalchemy": 3,
+      "typing": 1,
+      "pydantic": 1,
+      "pydantic_settings": 1,
+      "logging": 1,
+      "sys": 1,
+      "loguru": 1,
+      "collections": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 31,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 30,
+        "token": "settings",
+        "text": "allow_origins=settings.CORS_ORIGINS,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "api_router.include_router(health.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "backend/app/api/routes/health.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/api/routes/health.py",
+        "line": 15,
+        "token": "settings",
+        "text": "\"env\": settings.ENV,"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 13,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.DATABASE_URL, echo=settings.ENV == \"dev\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 11
+}

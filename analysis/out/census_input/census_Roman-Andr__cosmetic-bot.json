@@ -1,0 +1,306 @@
+{
+  "full_name": "Roman-Andr/cosmetic-bot",
+  "commit_sha": "e69ca559718ae926cc78372e85035498ea0c1613",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 8,
+    "security_total": 0,
+    "annotated_depends_total": 8,
+    "yield_dep_total": 1
+  },
+  "depends_total": 8,
+  "coverage": {
+    "files_total": 57,
+    "files_production": 46,
+    "files_test": 11,
+    "pct_production": 0.807
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 57,
+    "py_loc": 5235,
+    "import_table": {
+      "app": 109,
+      "sqlalchemy": 37,
+      "aiogram": 26,
+      "__future__": 18,
+      "datetime": 18,
+      "decimal": 16,
+      "collections": 10,
+      "fastapi": 7,
+      "uuid": 7,
+      "pytest": 7,
+      "typing": 6,
+      "pydantic": 6,
+      "logging": 5,
+      "asyncio": 5,
+      "alembic": 4,
+      "hmac": 4,
+      "dataclasses": 4,
+      "contextlib": 3,
+      "redis": 3,
+      "hashlib": 3,
+      "functools": 2,
+      "pathlib": 2,
+      "json": 2,
+      "urllib": 2,
+      "hypothesis": 2,
+      "uvicorn": 1,
+      "pydantic_settings": 1,
+      "enum": 1,
+      "gspread": 1,
+      "secrets": 1,
+      "zoneinfo": 1,
+      "shutil": 1,
+      "time": 1,
+      "io": 1,
+      "openpyxl": 1,
+      "os": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "get_settings().database_url.replace(\"postgresql+asyncpg\", \"postgresql+psycopg\"),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 21,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 30,
+        "token": "settings",
+        "text": "bot = create_bot(settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "dispatcher = create_dispatcher(settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "if not settings.google_sheets_credentials_file:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "service = CatalogService(settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "await asyncio.sleep(settings.product_sync_interval_seconds)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "\"\"\"Seed first-run settings and cleanly stop background resources.\"\"\""
+      },
+      {
+        "file": "app/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "await seed_defaults(session, settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "asyncio.create_task(run_telegram(bot, dispatcher, settings), name=\"telegram-runtime\"),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 62,
+        "token": "settings",
+        "text": "asyncio.create_task(health_monitor_loop(bot, settings), name=\"health-monitor\"),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 79,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 80,
+        "token": "settings",
+        "text": "docs_url=\"/api/docs\" if settings.app_env != \"production\" else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 82,
+        "token": "settings",
+        "text": "openapi_url=\"/api/openapi.json\" if settings.app_env != \"production\" else None,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 85,
+        "token": "include_router",
+        "text": "app.include_router(health.router, prefix=\"/api\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 86,
+        "token": "include_router",
+        "text": "app.include_router(loyalty.router, prefix=\"/api\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 87,
+        "token": "include_router",
+        "text": "app.include_router(admin.router, prefix=\"/api\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 88,
+        "token": "include_router",
+        "text": "app.include_router(create_webhook_router(bot, dispatcher, settings), prefix=\"/api\")"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "SettingsDependency = Annotated[Settings, Depends(get_settings)]"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 21,
+        "token": "settings",
+        "text": "settings: SettingsDependency,"
+      },
+      {
+        "file": "app/api/dependencies.py",
+        "line": 30,
+        "token": "settings",
+        "text": "return validate_init_data(x_telegram_init_data, settings.bot_token)"
+      },
+      {
+        "file": "app/api/routes/admin.py",
+        "line": 108,
+        "token": "settings",
+        "text": "settings: SettingsDependency,"
+      },
+      {
+        "file": "app/api/routes/admin.py",
+        "line": 114,
+        "token": "settings",
+        "text": "preview = await LoyaltyService(settings).preview_purchase("
+      },
+      {
+        "file": "app/api/routes/admin.py",
+        "line": 142,
+        "token": "settings",
+        "text": "settings: SettingsDependency,"
+      },
+      {
+        "file": "app/api/routes/admin.py",
+        "line": 149,
+        "token": "settings",
+        "text": "buyer = await LoyaltyService(settings).lookup_buyer("
+      },
+      {
+        "file": "app/api/routes/admin.py",
+        "line": 173,
+        "token": "settings",
+        "text": "settings: SettingsDependency,"
+      },
+      {
+        "file": "app/api/routes/admin.py",
+        "line": 179,
+        "token": "settings",
+        "text": "result = await LoyaltyService(settings).record_purchase("
+      },
+      {
+        "file": "app/api/routes/admin.py",
+        "line": 215,
+        "token": "settings",
+        "text": "settings: SettingsDependency,"
+      },
+      {
+        "file": "app/api/routes/admin.py",
+        "line": 223,
+        "token": "settings",
+        "text": "code_pepper=settings.loyalty_code_pepper,"
+      },
+      {
+        "file": "app/api/routes/loyalty.py",
+        "line": 106,
+        "token": "settings",
+        "text": "settings: SettingsDependency,"
+      },
+      {
+        "file": "app/api/routes/loyalty.py",
+        "line": 135,
+        "token": "settings",
+        "text": "window_days=settings.birthday_cashback_window_days,"
+      },
+      {
+        "file": "app/api/routes/loyalty.py",
+        "line": 137,
+        "token": "settings",
+        "text": "birthday_cashback_percent=settings.birthday_cashback_percent,"
+      },
+      {
+        "file": "app/api/routes/loyalty.py",
+        "line": 138,
+        "token": "settings",
+        "text": "birthday_cashback_window_days=settings.birthday_cashback_window_days,"
+      },
+      {
+        "file": "app/api/routes/loyalty.py",
+        "line": 165,
+        "token": "settings",
+        "text": "settings: SettingsDependency,"
+      },
+      {
+        "file": "app/api/routes/loyalty.py",
+        "line": 211,
+        "token": "settings",
+        "text": "return await profile_response(session, customer, settings)"
+      },
+      {
+        "file": "app/api/routes/loyalty.py",
+        "line": 217,
+        "token": "settings",
+        "text": "settings: SettingsDependency,"
+      },
+      {
+        "file": "app/api/routes/loyalty.py",
+        "line": 221,
+        "token": "settings",
+        "text": "return await profile_response(session, customer, settings)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

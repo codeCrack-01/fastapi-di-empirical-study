@@ -1,0 +1,326 @@
+{
+  "full_name": "iurii-izman/VacancyPilot",
+  "commit_sha": "63d78e20a23b4b52fb9d6e3e77b0fd4d3a0af716",
+  "catalog_baseline": "C1; C2; C3; C4",
+  "aggregate": {
+    "depends_total": 49,
+    "security_total": 1,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 2
+  },
+  "depends_total": 49,
+  "coverage": {
+    "files_total": 105,
+    "files_production": 76,
+    "files_test": 29,
+    "pct_production": 0.7238
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 105,
+    "py_loc": 27791,
+    "import_table": {
+      "app": 363,
+      "sqlalchemy": 106,
+      "__future__": 88,
+      "fastapi": 56,
+      "typing": 35,
+      "json": 29,
+      "pydantic": 23,
+      "pathlib": 22,
+      "pytest": 17,
+      "re": 14,
+      "hashlib": 13,
+      "datetime": 11,
+      "collections": 9,
+      "starlette": 9,
+      "time": 9,
+      "dataclasses": 9,
+      "logging": 9,
+      "alembic": 8,
+      "httpx": 7,
+      "sys": 7,
+      "argparse": 6,
+      "threading": 6,
+      "os": 6,
+      "shutil": 6,
+      "secrets": 4,
+      "asyncio": 4,
+      "uuid": 4,
+      "keyring": 4,
+      "io": 4,
+      "urllib": 3,
+      "tempfile": 3,
+      "types": 3,
+      "sqlite3": 3,
+      "contextlib": 2,
+      "abc": 2,
+      "yaml": 2,
+      "base64": 2,
+      "hmac": 2,
+      "concurrent": 2,
+      "subprocess": 2,
+      "pydantic_settings": 1,
+      "uvicorn": 1,
+      "webbrowser": 1,
+      "statistics": 1,
+      "random": 1,
+      "getpass": 1,
+      "html": 1,
+      "difflib": 1,
+      "the": 1,
+      "binascii": 1,
+      "log": 1,
+      "unittest": 1,
+      "socket": 1,
+      "scripts": 1,
+      "tests": 1,
+      "zipfile": 1
+    },
+    "hits": [
+      {
+        "file": "companion/app/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "companion/app/config.py",
+        "line": 12,
+        "token": "settings",
+        "text": "\"\"\"Companion settings loaded from environment with safe defaults."
+      },
+      {
+        "file": "companion/app/config.py",
+        "line": 53,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "companion/app/config.py",
+        "line": 58,
+        "token": "settings",
+        "text": "configured = settings.engine_package_root.strip()"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 38,
+        "token": "RequestContext",
+        "text": "from app.observability.request_context import RequestContextMiddleware"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 44,
+        "token": "get_config",
+        "text": "get_configured_origins,"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 60,
+        "token": "settings",
+        "text": "validate_loopback_bind(settings.host)"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 68,
+        "token": "app.state",
+        "text": "if app.state.initialize_db:"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 70,
+        "token": "app.state",
+        "text": "app.state.db_engine = owned_engine"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 71,
+        "token": "app.state",
+        "text": "if getattr(app.state, 'receipt_signer', None) is None:"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 76,
+        "token": "app.state",
+        "text": "app.state.receipt_signer = ReceiptSigner.from_keyring(backend)"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 82,
+        "token": "app.state",
+        "text": "del app.state.db_engine"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 96,
+        "token": "settings",
+        "text": "version=settings.service_version,"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 102,
+        "token": "app.state",
+        "text": "app.state.initialize_db = initialize_db"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 103,
+        "token": "app.state",
+        "text": "app.state.receipt_signer = receipt_signer"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 107,
+        "token": "add_middleware",
+        "text": "app.add_middleware(ContentTypeMiddleware)"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 108,
+        "token": "add_middleware",
+        "text": "app.add_middleware(BodySizeLimitMiddleware)"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 109,
+        "token": "RequestContext",
+        "text": "app.add_middleware(RequestContextMiddleware)"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 110,
+        "token": "get_config",
+        "text": "cors_middleware_class = build_cors_middleware(get_configured_origins())"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 111,
+        "token": "add_middleware",
+        "text": "app.add_middleware(cors_middleware_class)"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 114,
+        "token": "settings",
+        "text": "api_prefix = settings.api_prefix"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 115,
+        "token": "include_router",
+        "text": "app.include_router(health_router, prefix=api_prefix)"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 116,
+        "token": "include_router",
+        "text": "app.include_router(pairing_router, prefix=api_prefix)"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 117,
+        "token": "include_router",
+        "text": "app.include_router(migration_router, prefix=api_prefix)"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 118,
+        "token": "include_router",
+        "text": "app.include_router(vacancies_router, prefix=api_prefix)"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 119,
+        "token": "include_router",
+        "text": "app.include_router(ops_projection_router, prefix=api_prefix)"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 120,
+        "token": "include_router",
+        "text": "app.include_router(application_ops_router, prefix=api_prefix)"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 121,
+        "token": "include_router",
+        "text": "app.include_router(r5_application_factory_router, prefix=api_prefix)"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 122,
+        "token": "include_router",
+        "text": "app.include_router(r5_analytics_router, prefix=api_prefix)"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 123,
+        "token": "include_router",
+        "text": "app.include_router(analysis_router, prefix=api_prefix)"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 124,
+        "token": "include_router",
+        "text": "app.include_router(letters_router, prefix=api_prefix)"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 125,
+        "token": "include_router",
+        "text": "app.include_router(engine_router, prefix=api_prefix)"
+      },
+      {
+        "file": "companion/app/main.py",
+        "line": 126,
+        "token": "include_router",
+        "text": "app.include_router(hh_router, prefix=api_prefix)"
+      },
+      {
+        "file": "companion/app/server.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "companion/app/server.py",
+        "line": 19,
+        "token": "settings",
+        "text": "effective_host = host or settings.host"
+      },
+      {
+        "file": "companion/app/server.py",
+        "line": 20,
+        "token": "settings",
+        "text": "effective_port = settings.port if port is None else port"
+      },
+      {
+        "file": "companion/app/server.py",
+        "line": 28,
+        "token": "settings",
+        "text": "log_level=settings.log_level,"
+      },
+      {
+        "file": "companion/app/api/analysis.py",
+        "line": 40,
+        "token": "request.state",
+        "text": "return str(request.state.request_id)"
+      },
+      {
+        "file": "companion/app/api/analysis.py",
+        "line": 51,
+        "token": "app.state",
+        "text": "return getattr(request.app.state, 'receipt_signer', None)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

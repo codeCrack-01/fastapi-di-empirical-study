@@ -1,0 +1,322 @@
+{
+  "full_name": "microsoft/customer-chatbot-solution-accelerator",
+  "commit_sha": "cb86d1153df30a1bc6e744d74d3ff583764cd154",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 24,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 24,
+  "coverage": {
+    "files_total": 83,
+    "files_production": 73,
+    "files_test": 10,
+    "pct_production": 0.8795
+  },
+  "stars_gh": 46,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 83,
+    "py_loc": 15622,
+    "import_table": {
+      "app": 43,
+      "typing": 39,
+      "fastapi": 26,
+      "logging": 25,
+      "os": 21,
+      "azure.ai": 18,
+      "datetime": 13,
+      "sys": 13,
+      "re": 13,
+      "azure.identity": 13,
+      "pathlib": 12,
+      "json": 11,
+      "uuid": 9,
+      "dotenv": 8,
+      "azure.search": 8,
+      "azure.cosmos": 5,
+      "asyncio": 5,
+      "agent_framework": 5,
+      "scenarios": 5,
+      "argparse": 5,
+      "services": 4,
+      "azure.monitor": 4,
+      "base64": 4,
+      "__future__": 3,
+      "functools": 3,
+      "dataclasses": 3,
+      "time": 3,
+      "azure_credential_utils": 3,
+      "playwright": 3,
+      "pydantic_settings": 2,
+      "abc": 2,
+      "cosmos_service": 2,
+      "uvicorn": 2,
+      "starlette": 2,
+      "opentelemetry": 2,
+      "enum": 2,
+      "pydantic": 2,
+      "random": 2,
+      "decimal": 2,
+      "csv": 2,
+      "azure.core": 2,
+      "openai": 2,
+      "base": 2,
+      "pytest": 2,
+      "config": 2,
+      "pandas": 1,
+      "atexit": 1,
+      "glob": 1,
+      "io": 1,
+      "bs4": 1,
+      "pytest_html": 1,
+      "pages": 1
+    },
+    "hits": [
+      {
+        "file": "chat-app/backend/app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "chat-app/backend/app/config.py",
+        "line": 104,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "chat-app/backend/app/config.py",
+        "line": 107,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "chat-app/backend/app/config.py",
+        "line": 108,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "chat-app/backend/app/config.py",
+        "line": 112,
+        "token": "settings",
+        "text": "return settings.cosmos_db_endpoint is not None"
+      },
+      {
+        "file": "chat-app/backend/app/config.py",
+        "line": 117,
+        "token": "settings",
+        "text": "settings.azure_openai_endpoint is not None"
+      },
+      {
+        "file": "chat-app/backend/app/config.py",
+        "line": 118,
+        "token": "settings",
+        "text": "and settings.azure_openai_api_key is not None"
+      },
+      {
+        "file": "chat-app/backend/app/config.py",
+        "line": 125,
+        "token": "settings",
+        "text": "settings.azure_client_id,"
+      },
+      {
+        "file": "chat-app/backend/app/config.py",
+        "line": 126,
+        "token": "settings",
+        "text": "settings.azure_client_secret,"
+      },
+      {
+        "file": "chat-app/backend/app/config.py",
+        "line": 127,
+        "token": "settings",
+        "text": "settings.azure_tenant_id,"
+      },
+      {
+        "file": "chat-app/backend/app/config.py",
+        "line": 133,
+        "token": "settings",
+        "text": "return settings.azure_search_endpoint is not None"
+      },
+      {
+        "file": "chat-app/backend/app/config.py",
+        "line": 137,
+        "token": "settings",
+        "text": "return settings.azure_search_endpoint is not None"
+      },
+      {
+        "file": "chat-app/backend/app/config.py",
+        "line": 141,
+        "token": "settings",
+        "text": "return settings.azure_foundry_endpoint is not None and ("
+      },
+      {
+        "file": "chat-app/backend/app/config.py",
+        "line": 142,
+        "token": "settings",
+        "text": "settings.foundry_chat_agent != \"\" and settings.foundry_policy_agent != \"\""
+      },
+      {
+        "file": "chat-app/backend/app/cosmos_service.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "chat-app/backend/app/cosmos_service.py",
+        "line": 36,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "chat-app/backend/app/cosmos_service.py",
+        "line": 84,
+        "token": "settings",
+        "text": "if not settings.cosmos_db_endpoint:"
+      },
+      {
+        "file": "chat-app/backend/app/cosmos_service.py",
+        "line": 94,
+        "token": "settings",
+        "text": "client_id = str(settings.azure_client_id) if settings.azure_client_id else None"
+      },
+      {
+        "file": "chat-app/backend/app/cosmos_service.py",
+        "line": 100,
+        "token": "settings",
+        "text": "self.client = CosmosClient(settings.cosmos_db_endpoint, credential=credential)  # type: ignore"
+      },
+      {
+        "file": "chat-app/backend/app/cosmos_service.py",
+        "line": 154,
+        "token": "settings",
+        "text": "settings.cosmos_db_database_name"
+      },
+      {
+        "file": "chat-app/backend/app/cosmos_service.py",
+        "line": 189,
+        "token": "settings",
+        "text": "id=settings.cosmos_db_database_name"
+      },
+      {
+        "file": "chat-app/backend/app/cosmos_service.py",
+        "line": 194,
+        "token": "settings",
+        "text": "id=settings.cosmos_db_containers[\"products\"],"
+      },
+      {
+        "file": "chat-app/backend/app/cosmos_service.py",
+        "line": 200,
+        "token": "settings",
+        "text": "id=settings.cosmos_db_containers[\"users\"],"
+      },
+      {
+        "file": "chat-app/backend/app/cosmos_service.py",
+        "line": 206,
+        "token": "settings",
+        "text": "id=settings.cosmos_db_containers[\"chat_sessions\"],"
+      },
+      {
+        "file": "chat-app/backend/app/cosmos_service.py",
+        "line": 212,
+        "token": "settings",
+        "text": "id=settings.cosmos_db_containers[\"carts\"],"
+      },
+      {
+        "file": "chat-app/backend/app/cosmos_service.py",
+        "line": 218,
+        "token": "settings",
+        "text": "id=settings.cosmos_db_containers[\"transactions\"],"
+      },
+      {
+        "file": "chat-app/backend/app/foundry_client.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "chat-app/backend/app/foundry_client.py",
+        "line": 19,
+        "token": "settings",
+        "text": "endpoint = endpoint or settings.azure_foundry_endpoint"
+      },
+      {
+        "file": "chat-app/backend/app/foundry_client.py",
+        "line": 22,
+        "token": "settings",
+        "text": "\"settings.azure_foundry_endpoint is empty. \""
+      },
+      {
+        "file": "chat-app/backend/app/foundry_client.py",
+        "line": 26,
+        "token": "settings",
+        "text": "client_id = str(settings.azure_client_id) if settings.azure_client_id else None"
+      },
+      {
+        "file": "chat-app/backend/app/main.py",
+        "line": 73,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "chat-app/backend/app/main.py",
+        "line": 78,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "chat-app/backend/app/main.py",
+        "line": 84,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "chat-app/backend/app/main.py",
+        "line": 85,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "chat-app/backend/app/main.py",
+        "line": 157,
+        "token": "settings",
+        "text": "_cors_origins = frozenset(settings.allowed_origins)"
+      },
+      {
+        "file": "chat-app/backend/app/main.py",
+        "line": 170,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "chat-app/backend/app/main.py",
+        "line": 177,
+        "token": "add_middleware",
+        "text": "app.add_middleware(_FixCredentialedCorsMiddleware)"
+      },
+      {
+        "file": "chat-app/backend/app/main.py",
+        "line": 179,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "chat-app/backend/app/main.py",
+        "line": 180,
+        "token": "include_router",
+        "text": "app.include_router(chat.router)"
+      },
+      {
+        "file": "chat-app/backend/app/main.py",
+        "line": 181,
+        "token": "include_router",
+        "text": "app.include_router(chat_config.router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

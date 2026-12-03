@@ -1,0 +1,175 @@
+{
+  "full_name": "drakeg/secscan",
+  "commit_sha": "433b51964ce2792ca54e4174a869968de80023e1",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 128,
+    "files_production": 54,
+    "files_test": 74,
+    "pct_production": 0.4219
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 128,
+    "py_loc": 20175,
+    "import_table": {
+      "secscan": 258,
+      "__future__": 116,
+      "pathlib": 111,
+      "fastapi": 51,
+      "json": 47,
+      "pytest": 37,
+      "typing": 34,
+      "datetime": 24,
+      "dataclasses": 23,
+      "sqlite3": 21,
+      "hashlib": 20,
+      "subprocess": 20,
+      "os": 17,
+      "time": 14,
+      "cryptography": 14,
+      "urllib": 11,
+      "base64": 11,
+      "re": 10,
+      "pydantic": 8,
+      "starlette": 8,
+      "collections": 8,
+      "yaml": 8,
+      "argparse": 7,
+      "secrets": 7,
+      "tempfile": 7,
+      "sys": 6,
+      "uuid": 6,
+      "hmac": 4,
+      "importlib": 4,
+      "html": 3,
+      "boto3": 3,
+      "concurrent": 3,
+      "threading": 3,
+      "ipaddress": 2,
+      "socket": 2,
+      "shutil": 2,
+      "tomllib": 1,
+      "zipfile": 1,
+      "contextvars": 1,
+      "csv": 1,
+      "math": 1,
+      "uvicorn": 1,
+      "binascii": 1,
+      "paramiko": 1,
+      "abc": 1,
+      "itertools": 1,
+      "xml": 1,
+      "contextlib": 1,
+      "types": 1
+    },
+    "hits": [
+      {
+        "file": "secscan/auth.py",
+        "line": 581,
+        "token": "request.state",
+        "text": "request.state.secscan_user = user"
+      },
+      {
+        "file": "secscan/auth.py",
+        "line": 726,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SessionAuthMiddleware, store=store, api_token=api_token)"
+      },
+      {
+        "file": "secscan/public_site.py",
+        "line": 406,
+        "token": "add_middleware",
+        "text": "app.add_middleware(PlanEntitlementMiddleware, database=database)"
+      },
+      {
+        "file": "secscan/service_cli.py",
+        "line": 78,
+        "token": "add_middleware",
+        "text": "app.add_middleware(PublicSessionNavigationMiddleware, database=database)"
+      },
+      {
+        "file": "secscan/service_cli.py",
+        "line": 79,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SshCredentialTenantMiddleware, database=database)"
+      },
+      {
+        "file": "secscan/ssh_host_trust_web.py",
+        "line": 21,
+        "token": "request.state",
+        "text": "user = getattr(request.state, \"secscan_user\", None)"
+      },
+      {
+        "file": "secscan/tenancy.py",
+        "line": 10,
+        "token": "request.state",
+        "text": "user = getattr(request.state, \"secscan_user\", None)"
+      },
+      {
+        "file": "secscan/tenant_invitations.py",
+        "line": 215,
+        "token": "request.state",
+        "text": "user = getattr(request.state, \"secscan_user\", None)"
+      },
+      {
+        "file": "secscan/web.py",
+        "line": 357,
+        "token": "settings",
+        "text": "\"profile or configure the server-side SECSCAN_SSH_* fallback settings.\""
+      },
+      {
+        "file": "secscan/windows_host_web.py",
+        "line": 301,
+        "token": "settings",
+        "text": "\"profile or configure the server-side SECSCAN_SSH_* fallback settings.\""
+      },
+      {
+        "file": "tests/test_auth.py",
+        "line": 15,
+        "token": "request.state",
+        "text": "return {\"email\": request.state.secscan_user.email}"
+      },
+      {
+        "file": "tests/test_env_example.py",
+        "line": 6,
+        "token": "settings",
+        "text": "def test_env_example_covers_local_compose_settings() -> None:"
+      },
+      {
+        "file": "tests/test_public_navigation.py",
+        "line": 32,
+        "token": "add_middleware",
+        "text": "app.add_middleware(PublicSessionNavigationMiddleware, database=database)"
+      },
+      {
+        "file": "tests/test_ssh_credential_tenant_isolation.py",
+        "line": 194,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SshCredentialTenantMiddleware, database=database)"
+      },
+      {
+        "file": "tests/test_tenant_membership.py",
+        "line": 22,
+        "token": "request.state",
+        "text": "\"user_id\": request.state.secscan_user.id,"
+      },
+      {
+        "file": "tests/test_tenant_membership.py",
+        "line": 23,
+        "token": "request.state",
+        "text": "\"tenant_id\": request.state.secscan_user.tenant_id,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 16
+}

@@ -1,0 +1,310 @@
+{
+  "full_name": "ewilmoth23/grounded-pdf",
+  "commit_sha": "ff056b66a86c446715a85cf4ac59620f0cfde24d",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 37,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 37,
+  "coverage": {
+    "files_total": 75,
+    "files_production": 59,
+    "files_test": 16,
+    "pct_production": 0.7867
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 75,
+    "py_loc": 8654,
+    "import_table": {
+      "app": 207,
+      "sqlalchemy": 47,
+      "__future__": 35,
+      "fastapi": 25,
+      "collections": 23,
+      "pathlib": 18,
+      "typing": 13,
+      "logging": 10,
+      "alembic": 9,
+      "json": 9,
+      "pydantic": 9,
+      "datetime": 9,
+      "pytest": 9,
+      "re": 8,
+      "dataclasses": 8,
+      "fitz": 7,
+      "starlette": 5,
+      "time": 4,
+      "uuid": 3,
+      "httpx": 3,
+      "shutil": 3,
+      "contextlib": 2,
+      "functools": 2,
+      "threading": 2,
+      "hashlib": 2,
+      "math": 2,
+      "asyncio": 1,
+      "pydantic_settings": 1,
+      "enum": 1,
+      "sentence_transformers": 1,
+      "html": 1,
+      "pytesseract": 1,
+      "PIL": 1,
+      "chromadb": 1,
+      "os": 1,
+      "argparse": 1,
+      "tomllib": 1,
+      "runpy": 1,
+      "sys": 1,
+      "generate_sample_pdf": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/alembic/env.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/alembic/env.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", _x_arguments.get(\"db_url\") or get_settings().database_url)"
+      },
+      {
+        "file": "apps/api/alembic/versions/0001_initial_schema.py",
+        "line": 39,
+        "token": "settings",
+        "text": "\"application_settings\","
+      },
+      {
+        "file": "apps/api/alembic/versions/0001_initial_schema.py",
+        "line": 202,
+        "token": "settings",
+        "text": "\"application_settings\","
+      },
+      {
+        "file": "apps/api/alembic/versions/0003_outline_and_fingerprint.py",
+        "line": 7,
+        "token": "settings",
+        "text": "settings. Existing rows stay NULL (no outline; legacy index of unknown"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 18,
+        "token": "RequestContext",
+        "text": "RequestContextMiddleware,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "def create_app(app_settings: Settings) -> FastAPI:"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 34,
+        "token": "settings",
+        "text": "app_settings.ensure_data_directories()"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "docs_enabled = app_settings.environment != \"production\""
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "title=app_settings.app_name,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "version=app_settings.version,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 58,
+        "token": "add_middleware",
+        "text": "application.add_middleware("
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 59,
+        "token": "settings",
+        "text": "RateLimitMiddleware, requests_per_minute=app_settings.rate_limit_per_minute"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 61,
+        "token": "add_middleware",
+        "text": "application.add_middleware("
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 63,
+        "token": "settings",
+        "text": "max_bytes=app_settings.max_upload_request_bytes,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "upload_path=f\"{app_settings.api_prefix}/documents\","
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 66,
+        "token": "RequestContext",
+        "text": "application.add_middleware(RequestContextMiddleware)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 67,
+        "token": "add_middleware",
+        "text": "application.add_middleware("
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 69,
+        "token": "settings",
+        "text": "allow_origins=app_settings.cors_origins,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "application.include_router(api_router, prefix=app_settings.api_prefix)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 85,
+        "token": "request.state",
+        "text": "\"request_id\": getattr(request.state, \"request_id\", None),"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 99,
+        "token": "request.state",
+        "text": "\"request_id\": getattr(request.state, \"request_id\", None),"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 106,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", None)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 128,
+        "token": "settings",
+        "text": "info = {\"name\": app_settings.app_name, \"health\": f\"{app_settings.api_prefix}/health\"}"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 136,
+        "token": "settings",
+        "text": "app = create_app(settings)"
+      },
+      {
+        "file": "apps/api/app/api/router.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.api.routes import conversations, documents, health, search, settings"
+      },
+      {
+        "file": "apps/api/app/api/router.py",
+        "line": 6,
+        "token": "include_router",
+        "text": "api_router.include_router(health.router, tags=[\"health\"])"
+      },
+      {
+        "file": "apps/api/app/api/router.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "api_router.include_router(documents.router, prefix=\"/documents\", tags=[\"documents\"])"
+      },
+      {
+        "file": "apps/api/app/api/router.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "api_router.include_router("
+      },
+      {
+        "file": "apps/api/app/api/router.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "api_router.include_router(search.router, prefix=\"/search\", tags=[\"search\"])"
+      },
+      {
+        "file": "apps/api/app/api/router.py",
+        "line": 12,
+        "token": "include_router",
+        "text": "api_router.include_router(settings.router, prefix=\"/settings\", tags=[\"settings\"])"
+      },
+      {
+        "file": "apps/api/app/api/routes/conversations.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "apps/api/app/api/routes/conversations.py",
+        "line": 46,
+        "token": "settings",
+        "text": "from app.services.settings import effective_settings"
+      },
+      {
+        "file": "apps/api/app/api/routes/conversations.py",
+        "line": 76,
+        "token": "settings",
+        "text": "runtime = effective_settings(db, base)"
+      },
+      {
+        "file": "apps/api/app/api/routes/conversations.py",
+        "line": 244,
+        "token": "get_settings",
+        "text": "base: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "apps/api/app/api/routes/conversations.py",
+        "line": 262,
+        "token": "settings",
+        "text": "runtime = effective_settings(db, base)"
+      },
+      {
+        "file": "apps/api/app/api/routes/conversations.py",
+        "line": 295,
+        "token": "get_settings",
+        "text": "base: Settings = Depends(get_settings),"
+      },
+      {
+        "file": "apps/api/app/api/routes/conversations.py",
+        "line": 300,
+        "token": "settings",
+        "text": "order, citation rows, runtime settings, and recomputed verification"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

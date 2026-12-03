@@ -1,0 +1,305 @@
+{
+  "full_name": "chickon1/L2-Compliance-Checker",
+  "commit_sha": "0d0a0458b35a5a177f8ba06f7e8e5c8cd87dc422",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 31,
+    "files_production": 18,
+    "files_test": 13,
+    "pct_production": 0.5806
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 31,
+    "py_loc": 3437,
+    "import_table": {
+      "compliance_checker": 38,
+      "__future__": 16,
+      "unittest": 14,
+      "pathlib": 11,
+      "typing": 10,
+      "datetime": 10,
+      "fastapi": 6,
+      "tempfile": 6,
+      "re": 5,
+      "cryptography": 4,
+      "uuid": 3,
+      "sys": 3,
+      "keyring": 3,
+      "netmiko": 3,
+      "sqlite3": 2,
+      "pydantic": 2,
+      "os": 2,
+      "threading": 2,
+      "time": 2,
+      "win32crypt": 2,
+      "yaml": 2,
+      "secrets": 1,
+      "bcrypt": 1,
+      "dataclasses": 1,
+      "uvicorn": 1,
+      "webview": 1,
+      "webbrowser": 1,
+      "shutil": 1,
+      "subprocess": 1,
+      "enum": 1,
+      "json": 1,
+      "apscheduler": 1,
+      "ipaddress": 1,
+      "socket": 1,
+      "concurrent": 1
+    },
+    "hits": [
+      {
+        "file": "src/compliance_checker/api.py",
+        "line": 177,
+        "token": "get_settings",
+        "text": "return scheduler.get_settings()"
+      },
+      {
+        "file": "src/compliance_checker/api.py",
+        "line": 183,
+        "token": "settings",
+        "text": "return scheduler.update_settings(request)"
+      },
+      {
+        "file": "src/compliance_checker/bootstrap.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from .config import load_settings"
+      },
+      {
+        "file": "src/compliance_checker/bootstrap.py",
+        "line": 67,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "src/compliance_checker/bootstrap.py",
+        "line": 68,
+        "token": "settings",
+        "text": "rules = load_rules(settings.rules_dir)"
+      },
+      {
+        "file": "src/compliance_checker/bootstrap.py",
+        "line": 78,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/compliance_checker/bootstrap.py",
+        "line": 85,
+        "token": "include_router",
+        "text": "app.include_router(create_auth_router(repository))"
+      },
+      {
+        "file": "src/compliance_checker/bootstrap.py",
+        "line": 86,
+        "token": "include_router",
+        "text": "app.include_router(create_router(service, repository, scheduler))"
+      },
+      {
+        "file": "src/compliance_checker/bootstrap.py",
+        "line": 87,
+        "token": "app.state",
+        "text": "app.state.scheduler = scheduler"
+      },
+      {
+        "file": "src/compliance_checker/bootstrap.py",
+        "line": 106,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "src/compliance_checker/bootstrap.py",
+        "line": 107,
+        "token": "settings",
+        "text": "if not settings.credential_key:"
+      },
+      {
+        "file": "src/compliance_checker/bootstrap.py",
+        "line": 109,
+        "token": "settings",
+        "text": "repository = Repository(settings.db_path, settings.credential_key)"
+      },
+      {
+        "file": "src/compliance_checker/bootstrap.py",
+        "line": 115,
+        "token": "settings",
+        "text": "settings = load_settings()"
+      },
+      {
+        "file": "src/compliance_checker/bootstrap.py",
+        "line": 116,
+        "token": "settings",
+        "text": "repository = Repository(settings.db_path, settings.credential_key)"
+      },
+      {
+        "file": "src/compliance_checker/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Environment-driven settings.\"\"\""
+      },
+      {
+        "file": "src/compliance_checker/config.py",
+        "line": 17,
+        "token": "settings",
+        "text": "def load_settings() -> Settings:"
+      },
+      {
+        "file": "src/compliance_checker/repository.py",
+        "line": 74,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS schedule_settings ("
+      },
+      {
+        "file": "src/compliance_checker/repository.py",
+        "line": 425,
+        "token": "settings",
+        "text": "# Schedule settings"
+      },
+      {
+        "file": "src/compliance_checker/repository.py",
+        "line": 427,
+        "token": "settings",
+        "text": "def get_schedule_settings(self) -> ScheduleSettings:"
+      },
+      {
+        "file": "src/compliance_checker/repository.py",
+        "line": 429,
+        "token": "settings",
+        "text": "\"SELECT enabled, interval_hours FROM schedule_settings WHERE id = 1\""
+      },
+      {
+        "file": "src/compliance_checker/repository.py",
+        "line": 436,
+        "token": "settings",
+        "text": "def set_schedule_settings(self, settings: ScheduleSettings) -> None:"
+      },
+      {
+        "file": "src/compliance_checker/repository.py",
+        "line": 438,
+        "token": "settings",
+        "text": "\"\"\"INSERT INTO schedule_settings (id, enabled, interval_hours) VALUES (1, ?, ?)"
+      },
+      {
+        "file": "src/compliance_checker/repository.py",
+        "line": 441,
+        "token": "settings",
+        "text": "(int(settings.enabled), settings.interval_hours),"
+      },
+      {
+        "file": "src/compliance_checker/scheduler.py",
+        "line": 20,
+        "token": "settings",
+        "text": "self._apply(repository.get_schedule_settings())"
+      },
+      {
+        "file": "src/compliance_checker/scheduler.py",
+        "line": 22,
+        "token": "settings",
+        "text": "def _apply(self, settings: ScheduleSettings) -> None:"
+      },
+      {
+        "file": "src/compliance_checker/scheduler.py",
+        "line": 25,
+        "token": "settings",
+        "text": "if settings.enabled:"
+      },
+      {
+        "file": "src/compliance_checker/scheduler.py",
+        "line": 29,
+        "token": "settings",
+        "text": "hours=settings.interval_hours,"
+      },
+      {
+        "file": "src/compliance_checker/scheduler.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "def get_settings(self) -> ScheduleSettings:"
+      },
+      {
+        "file": "src/compliance_checker/scheduler.py",
+        "line": 34,
+        "token": "settings",
+        "text": "return self._repository.get_schedule_settings()"
+      },
+      {
+        "file": "src/compliance_checker/scheduler.py",
+        "line": 36,
+        "token": "settings",
+        "text": "def update_settings(self, settings: ScheduleSettings) -> ScheduleSettings:"
+      },
+      {
+        "file": "src/compliance_checker/scheduler.py",
+        "line": 37,
+        "token": "settings",
+        "text": "self._repository.set_schedule_settings(settings)"
+      },
+      {
+        "file": "src/compliance_checker/scheduler.py",
+        "line": 38,
+        "token": "settings",
+        "text": "self._apply(settings)"
+      },
+      {
+        "file": "src/compliance_checker/scheduler.py",
+        "line": 39,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "tests/test_changes_and_schedule.py",
+        "line": 101,
+        "token": "settings",
+        "text": "settings = self.repository.get_schedule_settings()"
+      },
+      {
+        "file": "tests/test_changes_and_schedule.py",
+        "line": 102,
+        "token": "settings",
+        "text": "self.assertFalse(settings.enabled)"
+      },
+      {
+        "file": "tests/test_changes_and_schedule.py",
+        "line": 103,
+        "token": "settings",
+        "text": "self.assertEqual(settings.interval_hours, 24)"
+      },
+      {
+        "file": "tests/test_changes_and_schedule.py",
+        "line": 106,
+        "token": "settings",
+        "text": "self.repository.set_schedule_settings(ScheduleSettings(enabled=True, interval_hours=6))"
+      },
+      {
+        "file": "tests/test_changes_and_schedule.py",
+        "line": 107,
+        "token": "settings",
+        "text": "settings = self.repository.get_schedule_settings()"
+      },
+      {
+        "file": "tests/test_changes_and_schedule.py",
+        "line": 108,
+        "token": "settings",
+        "text": "self.assertTrue(settings.enabled)"
+      },
+      {
+        "file": "tests/test_changes_and_schedule.py",
+        "line": 109,
+        "token": "settings",
+        "text": "self.assertEqual(settings.interval_hours, 6)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

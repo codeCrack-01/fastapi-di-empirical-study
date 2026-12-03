@@ -1,0 +1,294 @@
+{
+  "full_name": "yaduveer19/crypto-intel",
+  "commit_sha": "97c2ad910c0344cfa19efbdbe84aa00357d26910",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 23,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 23,
+  "coverage": {
+    "files_total": 57,
+    "files_production": 57,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 58,
+    "py_loc": 4819,
+    "import_table": {
+      "app": 105,
+      "logging": 22,
+      "typing": 20,
+      "datetime": 15,
+      "sqlalchemy": 13,
+      "httpx": 10,
+      "fastapi": 9,
+      "json": 8,
+      "time": 5,
+      "pydantic": 4,
+      "asyncio": 3,
+      "random": 3,
+      "sys": 2,
+      "websockets": 2,
+      "celery": 2,
+      "threading": 2,
+      "yfinance": 2,
+      "pandas": 2,
+      "pandas_ta": 2,
+      "os": 1,
+      "uvicorn": 1,
+      "pydantic_settings": 1,
+      "hashlib": 1,
+      "ccxt": 1,
+      "hyperliquid": 1,
+      "xml": 1,
+      "raw": 1,
+      "abc": 1,
+      "dataclasses": 1,
+      "requests": 1
+    },
+    "hits": [
+      {
+        "file": "backend/mock_server.py",
+        "line": 21,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CORSMiddleware, allow_origins=[\"*\"], allow_methods=[\"*\"], allow_headers=[\"*\"])"
+      },
+      {
+        "file": "backend/app/celery_app.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/celery_app.py",
+        "line": 6,
+        "token": "settings",
+        "text": "broker=settings.redis_url,"
+      },
+      {
+        "file": "backend/app/celery_app.py",
+        "line": 7,
+        "token": "settings",
+        "text": "backend=settings.redis_url,"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 42,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 5,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, pool_pre_ping=True, pool_size=10, max_overflow=20)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 14,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "app.include_router(auth_router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "include_router",
+        "text": "app.include_router(strategy_router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "app.include_router(telegram_router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/tasks.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/tasks.py",
+        "line": 159,
+        "token": "settings",
+        "text": "if settings.telegram_bot_token:"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 105,
+        "token": "settings",
+        "text": "f\"{settings.llm_api_base}/chat/completions\","
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 107,
+        "token": "settings",
+        "text": "\"Authorization\": f\"Bearer {settings.llm_api_key}\","
+      },
+      {
+        "file": "backend/app/api/routes.py",
+        "line": 111,
+        "token": "settings",
+        "text": "\"model\": settings.llm_model,"
+      },
+      {
+        "file": "backend/app/bot/telegram_bot.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/bot/telegram_bot.py",
+        "line": 39,
+        "token": "settings",
+        "text": "if not settings.telegram_bot_token or not settings.telegram_chat_id:"
+      },
+      {
+        "file": "backend/app/bot/telegram_bot.py",
+        "line": 51,
+        "token": "settings",
+        "text": "f\"https://api.telegram.org/bot{settings.telegram_bot_token}/sendMessage\","
+      },
+      {
+        "file": "backend/app/bot/telegram_bot.py",
+        "line": 53,
+        "token": "settings",
+        "text": "\"chat_id\": settings.telegram_chat_id,"
+      },
+      {
+        "file": "backend/app/bot/telegram_bot.py",
+        "line": 69,
+        "token": "settings",
+        "text": "if not settings.telegram_bot_token:"
+      },
+      {
+        "file": "backend/app/bot/telegram_bot.py",
+        "line": 73,
+        "token": "settings",
+        "text": "f\"https://api.telegram.org/bot{settings.telegram_bot_token}/setWebhook\","
+      },
+      {
+        "file": "backend/app/ingestion/macro_client.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/ingestion/macro_client.py",
+        "line": 72,
+        "token": "settings",
+        "text": "if not settings.fred_api_key:"
+      },
+      {
+        "file": "backend/app/ingestion/macro_client.py",
+        "line": 79,
+        "token": "settings",
+        "text": "\"api_key\": settings.fred_api_key,"
+      },
+      {
+        "file": "backend/app/ingestion/news_client.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/ingestion/news_client.py",
+        "line": 18,
+        "token": "settings",
+        "text": "if settings.cryptopanic_api_key:"
+      },
+      {
+        "file": "backend/app/ingestion/news_client.py",
+        "line": 21,
+        "token": "settings",
+        "text": "\"auth_token\": settings.cryptopanic_api_key,"
+      },
+      {
+        "file": "backend/app/lanes/narrative_lane.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/lanes/narrative_lane.py",
+        "line": 46,
+        "token": "settings",
+        "text": "f\"{settings.llm_api_base}/chat/completions\","
+      },
+      {
+        "file": "backend/app/lanes/narrative_lane.py",
+        "line": 48,
+        "token": "settings",
+        "text": "\"Authorization\": f\"Bearer {settings.llm_api_key}\","
+      },
+      {
+        "file": "backend/app/lanes/narrative_lane.py",
+        "line": 52,
+        "token": "settings",
+        "text": "\"model\": settings.llm_model,"
+      },
+      {
+        "file": "backend/app/synthesizer/synthesizer.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/synthesizer/synthesizer.py",
+        "line": 111,
+        "token": "settings",
+        "text": "f\"{settings.llm_api_base}/chat/completions\","
+      },
+      {
+        "file": "backend/app/synthesizer/synthesizer.py",
+        "line": 113,
+        "token": "settings",
+        "text": "\"Authorization\": f\"Bearer {settings.llm_api_key}\","
+      },
+      {
+        "file": "backend/app/synthesizer/synthesizer.py",
+        "line": 117,
+        "token": "settings",
+        "text": "\"model\": settings.llm_model,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 39
+}

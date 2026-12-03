@@ -1,0 +1,312 @@
+{
+  "full_name": "web4uai-cpu/socioauto",
+  "commit_sha": "f709336237520c16c1c26d8816efb0813d70510f",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 73,
+    "security_total": 0,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 1
+  },
+  "depends_total": 73,
+  "coverage": {
+    "files_total": 117,
+    "files_production": 91,
+    "files_test": 26,
+    "pct_production": 0.7778
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 117,
+    "py_loc": 13394,
+    "import_table": {
+      "src": 350,
+      "__future__": 92,
+      "sqlalchemy": 39,
+      "fastapi": 28,
+      "datetime": 24,
+      "typing": 21,
+      "pytest": 18,
+      "os": 17,
+      "uuid": 15,
+      "dataclasses": 13,
+      "collections": 10,
+      "json": 10,
+      "pydantic": 8,
+      "re": 7,
+      "hashlib": 7,
+      "time": 6,
+      "hmac": 6,
+      "alembic": 4,
+      "base64": 4,
+      "logging": 2,
+      "sys": 2,
+      "functools": 2,
+      "openai": 2,
+      "threading": 2,
+      "enum": 2,
+      "jwt": 2,
+      "cryptography": 2,
+      "abc": 1,
+      "contextlib": 1,
+      "anthropic": 1,
+      "google.": 1,
+      "contextvars": 1,
+      "redis": 1,
+      "celery": 1,
+      "httpx": 1,
+      "tenacity": 1,
+      "secrets": 1,
+      "urllib": 1,
+      "zoneinfo": 1,
+      "mimetypes": 1,
+      "pathlib": 1,
+      "tempfile": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/versions/0d35d88ebd83_engagements_and_app_settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"engagements and app settings"
+      },
+      {
+        "file": "alembic/versions/0d35d88ebd83_engagements_and_app_settings.py",
+        "line": 23,
+        "token": "settings",
+        "text": "op.create_table('app_settings',"
+      },
+      {
+        "file": "alembic/versions/0d35d88ebd83_engagements_and_app_settings.py",
+        "line": 54,
+        "token": "settings",
+        "text": "op.drop_table('app_settings')"
+      },
+      {
+        "file": "src/runtime_config.py",
+        "line": 123,
+        "token": "settings",
+        "text": "# --- Legacy single-provider settings ---------------------------------------------"
+      },
+      {
+        "file": "src/runtime_config.py",
+        "line": 124,
+        "token": "settings",
+        "text": "# Superseded by the per-slot settings above, but still honoured as a fallback so an"
+      },
+      {
+        "file": "src/runtime_config.py",
+        "line": 230,
+        "token": "settings",
+        "text": "\"\"\"Read and decrypt all DB-stored settings. Never raises — falls back to no overrides.\"\"\""
+      },
+      {
+        "file": "src/runtime_config.py",
+        "line": 232,
+        "token": "settings",
+        "text": "from src.db.repositories.settings import all_settings"
+      },
+      {
+        "file": "src/runtime_config.py",
+        "line": 237,
+        "token": "settings",
+        "text": "return all_settings(db)"
+      },
+      {
+        "file": "src/runtime_config.py",
+        "line": 239,
+        "token": "settings",
+        "text": "logger.error(\"failed to load settings overrides\", extra={\"error\": str(exc)})"
+      },
+      {
+        "file": "src/agents/audio.py",
+        "line": 17,
+        "token": "get_provider",
+        "text": "from src.llm.provider import get_provider"
+      },
+      {
+        "file": "src/agents/audio.py",
+        "line": 69,
+        "token": "get_provider",
+        "text": "provider = get_provider(\"writing\")"
+      },
+      {
+        "file": "src/agents/content_creation.py",
+        "line": 15,
+        "token": "get_provider",
+        "text": "from src.llm.provider import get_provider"
+      },
+      {
+        "file": "src/agents/content_creation.py",
+        "line": 138,
+        "token": "get_provider",
+        "text": "provider = get_provider(\"writing\")"
+      },
+      {
+        "file": "src/agents/content_strategy.py",
+        "line": 6,
+        "token": "get_provider",
+        "text": "from src.llm.provider import get_provider"
+      },
+      {
+        "file": "src/agents/content_strategy.py",
+        "line": 82,
+        "token": "get_provider",
+        "text": "plan = get_provider(\"analysis\").complete_json(prompt, CALENDAR_SCHEMA, system=SYSTEM)"
+      },
+      {
+        "file": "src/agents/engagement.py",
+        "line": 6,
+        "token": "get_provider",
+        "text": "from src.llm.provider import get_provider"
+      },
+      {
+        "file": "src/agents/engagement.py",
+        "line": 48,
+        "token": "get_provider",
+        "text": "draft = get_provider(\"writing\").complete(prompt, system=SYSTEM, max_tokens=2048)"
+      },
+      {
+        "file": "src/agents/input_parser.py",
+        "line": 12,
+        "token": "get_provider",
+        "text": "from src.llm.provider import get_provider"
+      },
+      {
+        "file": "src/agents/input_parser.py",
+        "line": 90,
+        "token": "get_provider",
+        "text": "result = get_provider(\"writing\").complete_json(prompt, BRIEF_SCHEMA, system=SYSTEM)"
+      },
+      {
+        "file": "src/agents/seo.py",
+        "line": 14,
+        "token": "get_provider",
+        "text": "from src.llm.provider import get_provider"
+      },
+      {
+        "file": "src/agents/seo.py",
+        "line": 133,
+        "token": "get_provider",
+        "text": "provider = get_provider(\"analysis\")"
+      },
+      {
+        "file": "src/agents/trend_research.py",
+        "line": 15,
+        "token": "get_provider",
+        "text": "from src.llm.provider import get_provider"
+      },
+      {
+        "file": "src/agents/trend_research.py",
+        "line": 200,
+        "token": "get_provider",
+        "text": "result = get_provider(\"research\").complete_json(prompt, RESEARCH_SCHEMA, system=SYSTEM)"
+      },
+      {
+        "file": "src/agents/video.py",
+        "line": 13,
+        "token": "get_provider",
+        "text": "from src.llm.provider import get_provider"
+      },
+      {
+        "file": "src/agents/video.py",
+        "line": 76,
+        "token": "get_provider",
+        "text": "provider = get_provider(\"writing\")"
+      },
+      {
+        "file": "src/agents/visual.py",
+        "line": 12,
+        "token": "get_provider",
+        "text": "from src.llm.provider import get_provider"
+      },
+      {
+        "file": "src/agents/visual.py",
+        "line": 76,
+        "token": "get_provider",
+        "text": "provider = get_provider(\"writing\")"
+      },
+      {
+        "file": "src/api/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "src/api/main.py",
+        "line": 49,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/api/main.py",
+        "line": 58,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "src/api/main.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "app.include_router(campaigns.router)"
+      },
+      {
+        "file": "src/api/main.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(analytics.router)"
+      },
+      {
+        "file": "src/api/main.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(accounts.router)"
+      },
+      {
+        "file": "src/api/main.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(accounts.callback_router)  # OAuth redirect target (no bearer auth)"
+      },
+      {
+        "file": "src/api/main.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(users.router)"
+      },
+      {
+        "file": "src/api/main.py",
+        "line": 64,
+        "token": "include_router",
+        "text": "app.include_router(billing.router)"
+      },
+      {
+        "file": "src/api/main.py",
+        "line": 65,
+        "token": "include_router",
+        "text": "app.include_router(settings.router)"
+      },
+      {
+        "file": "src/api/main.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(webhooks.router)"
+      },
+      {
+        "file": "src/api/main.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(media.router)"
+      },
+      {
+        "file": "src/api/routes/accounts.py",
+        "line": 23,
+        "token": "get_provider",
+        "text": "get_provider,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

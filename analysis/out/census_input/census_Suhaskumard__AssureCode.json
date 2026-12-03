@@ -1,0 +1,319 @@
+{
+  "full_name": "Suhaskumard/AssureCode",
+  "commit_sha": "0d73aa1f67ab757419a5a18b5fd61f8d5511d1a9",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 18,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 18,
+  "coverage": {
+    "files_total": 74,
+    "files_production": 48,
+    "files_test": 26,
+    "pct_production": 0.6486
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 74,
+    "py_loc": 13124,
+    "import_table": {
+      "app": 130,
+      "__future__": 65,
+      "os": 24,
+      "pathlib": 18,
+      "sys": 16,
+      "pytest": 16,
+      "fastapi": 14,
+      "numpy": 13,
+      "dataclasses": 13,
+      "support": 12,
+      "pydantic": 9,
+      "psycopg": 9,
+      "json": 9,
+      "typing": 8,
+      "time": 7,
+      "collections": 7,
+      "re": 6,
+      "argparse": 6,
+      "functools": 5,
+      "datetime": 4,
+      "logging": 3,
+      "botocore": 3,
+      "hashlib": 3,
+      "neo4j": 3,
+      "ml_dsa": 3,
+      "math": 3,
+      "the": 3,
+      "contextlib": 2,
+      "psycopg2": 2,
+      "httpx": 2,
+      "secrets": 2,
+      "starlette": 2,
+      "base64": 2,
+      "dilithium_py": 2,
+      "uuid": 2,
+      "pydantic_settings": 1,
+      "boto3": 1,
+      "sentence_transformers": 1,
+      "email": 1,
+      "prometheus_client": 1,
+      "telemetry": 1,
+      "being": 1,
+      "unittest": 1,
+      "textwrap": 1,
+      "yaml": 1,
+      "itertools": 1,
+      "importlib": 1,
+      "csv": 1,
+      "random": 1
+    },
+    "hits": [
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Dependency factory: build the right adapter for each port based on settings."
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "from app.settings import Settings, get_settings"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 31,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 32,
+        "token": "settings",
+        "text": "if settings.embed_provider == \"fake\":"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 33,
+        "token": "settings",
+        "text": "return FakeEmbedder(dim=settings.embed_dim)"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 35,
+        "token": "settings",
+        "text": "model_name=settings.embed_model_name, dim=settings.embed_dim"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 62,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 65,
+        "token": "settings",
+        "text": "if settings.environment == \"test\" or not settings.database_url:"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 68,
+        "token": "settings",
+        "text": "if settings.graph_backend == \"neo4j\":"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 70,
+        "token": "settings",
+        "text": "uri=settings.neo4j_uri,"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 71,
+        "token": "settings",
+        "text": "user=settings.neo4j_user,"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 72,
+        "token": "settings",
+        "text": "password=settings.neo4j_password,"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 75,
+        "token": "settings",
+        "text": "return PostgresGraphRepo(database_url=settings.database_url)"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 80,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 84,
+        "token": "settings",
+        "text": "w_skill=settings.match_weight_skill,"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 85,
+        "token": "settings",
+        "text": "w_trust=settings.match_weight_trust,"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 86,
+        "token": "settings",
+        "text": "w_history=settings.match_weight_history,"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 92,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 93,
+        "token": "settings",
+        "text": "if settings.environment == \"test\" or settings.embed_provider == \"fake\":"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 95,
+        "token": "settings",
+        "text": "return PostgresRagStore(database_url=settings.database_url, dim=settings.embed_dim)"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 107,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 108,
+        "token": "settings",
+        "text": "if settings.environment == \"test\" or settings.llm_provider == \"fake\":"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 110,
+        "token": "settings",
+        "text": "if settings.llm_provider != \"cloudflare\":"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 112,
+        "token": "settings",
+        "text": "f\"Unknown LLM_PROVIDER {settings.llm_provider!r}. \""
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 116,
+        "token": "settings",
+        "text": "account_id=settings.cloudflare_account_id,"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 117,
+        "token": "settings",
+        "text": "api_token=settings.cloudflare_api_token,"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 123,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 124,
+        "token": "settings",
+        "text": "if settings.environment == \"test\" or settings.embed_provider == \"fake\":"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 127,
+        "token": "settings",
+        "text": "endpoint_url=settings.s3_endpoint,"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 128,
+        "token": "settings",
+        "text": "bucket=settings.s3_bucket,"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 129,
+        "token": "settings",
+        "text": "region=settings.aws_region,"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 130,
+        "token": "settings",
+        "text": "access_key=settings.aws_access_key_id,"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 131,
+        "token": "settings",
+        "text": "secret_key=settings.aws_secret_access_key,"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 132,
+        "token": "settings",
+        "text": "fallback_dir=settings.s3_fallback_dir,"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 133,
+        "token": "settings",
+        "text": "max_retries=settings.s3_max_retries,"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 137,
+        "token": "settings",
+        "text": "allow_local_fallback=settings.allow_local_artifact_fallback,"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 144,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 145,
+        "token": "settings",
+        "text": "if settings.environment == \"test\" or not settings.database_url:"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 147,
+        "token": "settings",
+        "text": "return PostgresScopeLog(database_url=settings.database_url)"
+      },
+      {
+        "file": "apps/ai-service/app/deps.py",
+        "line": 151,
+        "token": "settings",
+        "text": "\"\"\"Clear the lru_caches — used by tests that swap settings/adapters.\"\"\""
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

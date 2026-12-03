@@ -1,0 +1,317 @@
+{
+  "full_name": "wh0ami-init/Sikkim_Tourism_Department--AI_ChatBot",
+  "commit_sha": "a5764c455b34e13c0a63c5d9d87d5ac5613cb7d3",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 28,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 28,
+  "coverage": {
+    "files_total": 36,
+    "files_production": 25,
+    "files_test": 11,
+    "pct_production": 0.6944
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 36,
+    "py_loc": 10516,
+    "import_table": {
+      "app": 112,
+      "__future__": 18,
+      "fastapi": 10,
+      "logging": 9,
+      "pytest": 9,
+      "langchain_core": 7,
+      "base64": 7,
+      "re": 7,
+      "datetime": 7,
+      "urllib": 6,
+      "hashlib": 6,
+      "selenium": 6,
+      "asyncio": 5,
+      "pydantic": 5,
+      "json": 5,
+      "typing": 4,
+      "uuid": 4,
+      "qdrant_client": 4,
+      "slowapi": 3,
+      "pathlib": 3,
+      "hmac": 3,
+      "functools": 3,
+      "time": 3,
+      "mysql": 3,
+      "httpx": 3,
+      "langchain_google_genai": 3,
+      "unicodedata": 2,
+      "secrets": 2,
+      "difflib": 2,
+      "os": 2,
+      "dataclasses": 2,
+      "sys": 2,
+      "main": 2,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "starlette": 1,
+      "apscheduler": 1,
+      "pydantic_settings": 1,
+      "abc": 1,
+      "html": 1,
+      "the": 1,
+      "fitz": 1,
+      "bs4": 1,
+      "collections": 1,
+      "langchain_groq": 1,
+      "langchain_qdrant": 1,
+      "argparse": 1
+    },
+    "hits": [
+      {
+        "file": "backend/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "secure=settings.environment == \"production\","
+      },
+      {
+        "file": "backend/main.py",
+        "line": 69,
+        "token": "settings",
+        "text": "return settings.max_admin_upload_request_bytes"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 71,
+        "token": "settings",
+        "text": "return settings.max_chat_request_bytes"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 139,
+        "token": "settings",
+        "text": "if settings.groq_api_key:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 140,
+        "token": "settings",
+        "text": "for model_name in {settings.groq_model, settings.prompt_guard_model}:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 155,
+        "token": "settings",
+        "text": "if settings.enable_circular_scraper:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 191,
+        "token": "settings",
+        "text": "minutes=settings.circulars_sync_interval_minutes,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 201,
+        "token": "settings",
+        "text": "settings.circulars_sync_interval_minutes,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 245,
+        "token": "settings",
+        "text": "if settings.environment == \"production\":"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 290,
+        "token": "settings",
+        "text": "docs_url = \"/api/docs\" if settings.environment != \"production\" else None,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 291,
+        "token": "settings",
+        "text": "redoc_url = \"/api/redoc\" if settings.environment != \"production\" else None,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 292,
+        "token": "settings",
+        "text": "openapi_url = \"/api/openapi.json\" if settings.environment != \"production\" else None,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 295,
+        "token": "settings",
+        "text": "origins = settings.origins_list"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 296,
+        "token": "settings",
+        "text": "methods = settings.methods_list"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 297,
+        "token": "settings",
+        "text": "headers = settings.headers_list"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 300,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestSizeLimitMiddleware)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 301,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 303,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/main.py",
+        "line": 311,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 312,
+        "token": "include_router",
+        "text": "app.include_router(destinations.router, prefix = \"/api/destinations\", tags = [\"Destinations\"])"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 313,
+        "token": "include_router",
+        "text": "app.include_router(chat.router, prefix = \"/api/conversations\", tags = [\"Chat\"])"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 325,
+        "token": "settings",
+        "text": "if settings.environment == \"production\":"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 346,
+        "token": "settings",
+        "text": "if settings.environment == \"production\":"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 351,
+        "token": "settings",
+        "text": "\"db_mode\": settings.db_mode,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 352,
+        "token": "settings",
+        "text": "\"qdrant_mode\": settings.qdrant_mode,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 353,
+        "token": "settings",
+        "text": "\"qdrant_collection\": settings.qdrant_collection,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 354,
+        "token": "settings",
+        "text": "\"embeddings_configured\": bool(settings.gemini_api_key),"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 355,
+        "token": "settings",
+        "text": "\"chat_llm_configured\": bool(settings.groq_api_key),"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 436,
+        "token": "settings",
+        "text": "response.delete_cookie(key=SESSION_COOKIE_NAME, path=\"/api/admin\", httponly=True, secure=settings.environment == \"production\", samesite=\"strict\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 503,
+        "token": "settings",
+        "text": "if not settings.enable_circular_scraper:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 543,
+        "token": "settings",
+        "text": "\"db_mode\": settings.db_mode,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 544,
+        "token": "settings",
+        "text": "\"qdrant_mode\": settings.qdrant_mode,"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 683,
+        "token": "settings",
+        "text": "max_upload_bytes = settings.circulars_max_pdf_bytes"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 717,
+        "token": "include_router",
+        "text": "app.include_router(admin_router)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 718,
+        "token": "include_router",
+        "text": "app.include_router(admin_auth_router)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings loaded from environment variables and ``.env``.\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "\"\"\"Runtime settings with production safety checks.\"\"\""
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 134,
+        "token": "settings",
+        "text": "\"\"\"Reject unsafe browser-access and official-scraper settings.\"\"\""
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

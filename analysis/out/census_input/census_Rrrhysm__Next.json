@@ -1,0 +1,308 @@
+{
+  "full_name": "Rrrhysm/Next",
+  "commit_sha": "1981003cb41d1de24200234041f7e9268fb30c29",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 144,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 144,
+  "coverage": {
+    "files_total": 90,
+    "files_production": 75,
+    "files_test": 15,
+    "pct_production": 0.8333
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 90,
+    "py_loc": 17485,
+    "import_table": {
+      "app": 220,
+      "sqlmodel": 53,
+      "datetime": 40,
+      "fastapi": 38,
+      "sqlalchemy": 31,
+      "logging": 23,
+      "json": 21,
+      "uuid": 20,
+      "typing": 18,
+      "alembic": 14,
+      "pytest": 11,
+      "enum": 10,
+      "pydantic": 9,
+      "os": 8,
+      "pathlib": 7,
+      "jose": 7,
+      "decimal": 6,
+      "time": 5,
+      "sys": 5,
+      "bcrypt": 4,
+      "argparse": 4,
+      "re": 3,
+      "httpx": 3,
+      "aiosmtplib": 3,
+      "base64": 2,
+      "botocore": 2,
+      "requests": 2,
+      "pydantic_settings": 1,
+      "collections": 1,
+      "secrets": 1,
+      "dataclasses": 1,
+      "boto3": 1,
+      "email": 1,
+      "platform": 1,
+      "unittest": 1,
+      "io": 1,
+      "playwright": 1,
+      "signal": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 11,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.DATABASE_URL.replace(\"%\", \"%%\"))"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 53,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 9,
+        "token": "settings",
+        "text": "settings.DATABASE_URL,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.ENABLE_DOCS else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "redoc_url=None if not settings.ENABLE_DOCS else \"/redoc\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 134,
+        "token": "settings",
+        "text": "_cors_origins = [o.strip() for o in settings.CORS_ORIGINS.split(\",\") if o.strip()]"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 135,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 143,
+        "token": "include_router",
+        "text": "app.include_router(v1_router)"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 21,
+        "token": "settings",
+        "text": "expire = now + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 26,
+        "token": "settings",
+        "text": "\"iss\": settings.JWT_ISSUER,"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 28,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.SECRET_KEY, algorithm=ALGORITHM)"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 39,
+        "token": "settings",
+        "text": "settings.SECRET_KEY,"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 42,
+        "token": "settings",
+        "text": "issuer=settings.JWT_ISSUER,"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 76,
+        "token": "settings",
+        "text": "if not settings.INTEGRATION_ENABLED:"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 81,
+        "token": "settings",
+        "text": "expected = f\"Bearer {settings.HERO_CLAIM_ZH_INBOUND_TOKEN}\""
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "line": 82,
+        "token": "settings",
+        "text": "if not settings.HERO_CLAIM_ZH_INBOUND_TOKEN or not secrets.compare_digest(authorization, expected):"
+      },
+      {
+        "file": "backend/app/api/v1/purchase_ledgers.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/api/v1/purchase_ledgers.py",
+        "line": 56,
+        "token": "settings",
+        "text": "# File upload settings"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "router.include_router(auth_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "router.include_router(return_requests_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "router.include_router(dealer_mappings_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "router.include_router(users_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "router.include_router(purchase_ledgers_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "router.include_router(inventory_locations_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 23,
+        "token": "include_router",
+        "text": "router.include_router(inventory_items_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "router.include_router(equipment_borrows_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "router.include_router(faulty_parts_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "router.include_router(expected_return_parts_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "router.include_router(parts_inventory_router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "router.include_router(ocr_router)"
+      },
+      {
+        "file": "backend/app/services/email.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/services/email.py",
+        "line": 59,
+        "token": "settings",
+        "text": "credentials_file = Path(settings.AWS_CREDENTIALS_FILE)"
+      },
+      {
+        "file": "backend/app/services/email.py",
+        "line": 137,
+        "token": "settings",
+        "text": "region_name=settings.AWS_SECRETS_MANAGER_REGION,"
+      },
+      {
+        "file": "backend/app/services/email.py",
+        "line": 146,
+        "token": "settings",
+        "text": "region_name=settings.AWS_SECRETS_MANAGER_REGION,"
+      },
+      {
+        "file": "backend/app/services/email.py",
+        "line": 150,
+        "token": "settings",
+        "text": "SecretId=settings.SES_SMTP_SECRET_NAME"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

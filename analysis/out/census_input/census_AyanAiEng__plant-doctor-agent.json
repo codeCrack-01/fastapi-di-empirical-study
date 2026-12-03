@@ -1,0 +1,294 @@
+{
+  "full_name": "AyanAiEng/plant-doctor-agent",
+  "commit_sha": "b56a188dd7087709348861ec7371551f3e45aecb",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 18,
+    "files_production": 16,
+    "files_test": 2,
+    "pct_production": 0.8889
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 18,
+    "py_loc": 3524,
+    "import_table": {
+      "app": 33,
+      "logging": 6,
+      "fastapi": 5,
+      "json": 4,
+      "typing": 4,
+      "os": 3,
+      "torch": 3,
+      "httpx": 2,
+      "io": 2,
+      "pathlib": 2,
+      "dotenv": 2,
+      "langgraph": 2,
+      "the": 2,
+      "langchain_core": 2,
+      "base64": 2,
+      "torchvision": 2,
+      "streamlit": 1,
+      "requests": 1,
+      "uvicorn": 1,
+      "typing_extensions": 1,
+      "sse_starlette": 1,
+      "asyncio": 1,
+      "langchain_huggingface": 1,
+      "PIL": 1
+    },
+    "hits": [
+      {
+        "file": "app/__init__.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/__init__.py",
+        "line": 19,
+        "token": "settings",
+        "text": "__all__ = [\"settings\"]"
+      },
+      {
+        "file": "app/config.py",
+        "line": 48,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 38,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(predict.router, prefix=\"/api\", tags=[\"Predict\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "app.include_router(chat.router, prefix=\"/api\", tags=[\"Chat\"])"
+      },
+      {
+        "file": "app/main.py",
+        "line": 83,
+        "token": "settings",
+        "text": "\"llm_configured\": bool(settings.LLM_API_KEY.strip()),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 84,
+        "token": "settings",
+        "text": "\"llm_model\": settings.LLM_MODEL_NAME,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 85,
+        "token": "settings",
+        "text": "\"llm_base_url\": settings.LLM_BASE_URL,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 86,
+        "token": "settings",
+        "text": "\"model_path\": settings.MODEL_PATH,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 87,
+        "token": "settings",
+        "text": "\"model_path_exists\": os.path.exists(settings.MODEL_PATH),"
+      },
+      {
+        "file": "app/main.py",
+        "line": 88,
+        "token": "settings",
+        "text": "\"cors_origins\": settings.CORS_ORIGINS,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 101,
+        "token": "settings",
+        "text": "host=settings.HOST,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 102,
+        "token": "settings",
+        "text": "port=settings.PORT,"
+      },
+      {
+        "file": "app/agent/graph.py",
+        "line": 48,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/agent/graph.py",
+        "line": 361,
+        "token": "settings",
+        "text": "elif confidence < settings.CONFIDENCE_THRESHOLD:"
+      },
+      {
+        "file": "app/api/chat.py",
+        "line": 36,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/api/chat.py",
+        "line": 180,
+        "token": "settings",
+        "text": "if image.content_type not in settings.ALLOWED_IMAGE_TYPES:"
+      },
+      {
+        "file": "app/api/chat.py",
+        "line": 188,
+        "token": "settings",
+        "text": "max_bytes = settings.MAX_IMAGE_SIZE_MB * 1024 * 1024"
+      },
+      {
+        "file": "app/api/chat.py",
+        "line": 192,
+        "token": "settings",
+        "text": "detail=f\"Image too large. Maximum: {settings.MAX_IMAGE_SIZE_MB}MB.\","
+      },
+      {
+        "file": "app/api/predict.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/api/predict.py",
+        "line": 52,
+        "token": "settings",
+        "text": "if image.content_type not in settings.ALLOWED_IMAGE_TYPES:"
+      },
+      {
+        "file": "app/api/predict.py",
+        "line": 57,
+        "token": "settings",
+        "text": "f\"Allowed: {', '.join(settings.ALLOWED_IMAGE_TYPES)}\""
+      },
+      {
+        "file": "app/api/predict.py",
+        "line": 63,
+        "token": "settings",
+        "text": "max_bytes = settings.MAX_IMAGE_SIZE_MB * 1024 * 1024"
+      },
+      {
+        "file": "app/api/predict.py",
+        "line": 68,
+        "token": "settings",
+        "text": "f\"Maximum: {settings.MAX_IMAGE_SIZE_MB}MB.\","
+      },
+      {
+        "file": "app/services/llm_service.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/services/llm_service.py",
+        "line": 49,
+        "token": "settings",
+        "text": "if not settings.LLM_API_KEY:"
+      },
+      {
+        "file": "app/services/llm_service.py",
+        "line": 63,
+        "token": "settings",
+        "text": "self._api_key = settings.LLM_API_KEY"
+      },
+      {
+        "file": "app/services/llm_service.py",
+        "line": 64,
+        "token": "settings",
+        "text": "self._base_url = settings.LLM_BASE_URL.rstrip(\"/\")"
+      },
+      {
+        "file": "app/services/llm_service.py",
+        "line": 65,
+        "token": "settings",
+        "text": "self._model = settings.LLM_MODEL_NAME"
+      },
+      {
+        "file": "app/vision/model.py",
+        "line": 31,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/vision/model.py",
+        "line": 89,
+        "token": "settings",
+        "text": "self.model = PlantDiseaseClassifier(num_classes=settings.NUM_CLASSES)"
+      },
+      {
+        "file": "app/vision/model.py",
+        "line": 94,
+        "token": "settings",
+        "text": "f\"Weights will be loaded from: {settings.MODEL_PATH}\""
+      },
+      {
+        "file": "app/vision/model.py",
+        "line": 103,
+        "token": "settings",
+        "text": "path: Path to weights file. Defaults to settings.MODEL_PATH."
+      },
+      {
+        "file": "app/vision/model.py",
+        "line": 107,
+        "token": "settings",
+        "text": "weight_path = path or settings.MODEL_PATH"
+      },
+      {
+        "file": "app/vision/preprocess.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/vision/preprocess.py",
+        "line": 28,
+        "token": "settings",
+        "text": "transforms.Resize((settings.IMAGE_SIZE, settings.IMAGE_SIZE)),"
+      },
+      {
+        "file": "app/vision/preprocess.py",
+        "line": 29,
+        "token": "settings",
+        "text": "transforms.CenterCrop((settings.IMAGE_SIZE, settings.IMAGE_SIZE)),"
+      },
+      {
+        "file": "app/vision/preprocess.py",
+        "line": 32,
+        "token": "settings",
+        "text": "mean=list(settings.IMAGENET_MEAN),"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

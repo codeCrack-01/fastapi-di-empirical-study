@@ -1,0 +1,298 @@
+{
+  "full_name": "fsola99/ioc-hunter",
+  "commit_sha": "24e4f7dbb0773243ddd58c2406321a5ddbfa6bdb",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 8,
+    "yield_dep_total": 0
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 29,
+    "files_production": 22,
+    "files_test": 7,
+    "pct_production": 0.7586
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 29,
+    "py_loc": 3686,
+    "import_table": {
+      "app": 18,
+      "__future__": 16,
+      "fastapi": 12,
+      "typing": 6,
+      "datetime": 6,
+      "logging": 4,
+      "httpx": 4,
+      "pytest": 4,
+      "urllib": 3,
+      "pathlib": 3,
+      "asyncio": 3,
+      "functools": 2,
+      "pydantic": 2,
+      "re": 2,
+      "enum": 2,
+      "csv": 2,
+      "io": 2,
+      "json": 2,
+      "collections": 2,
+      "pydantic_settings": 1,
+      "uuid": 1,
+      "ipaddress": 1,
+      "dataclasses": 1,
+      "base64": 1,
+      "time": 1,
+      "respx": 1,
+      "argparse": 1,
+      "sys": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 54,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 55,
+        "token": "settings",
+        "text": "\"\"\"Return the process-wide settings instance.\"\"\""
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from .config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "def get_service(settings: Annotated[Settings, Depends(get_settings)]) -> IntelService:"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 28,
+        "token": "settings",
+        "text": "_service = IntelService(settings)"
+      },
+      {
+        "file": "backend/app/dependencies.py",
+        "line": 40,
+        "token": "request.state",
+        "text": "minted = request.state.session_id = uuid.uuid4().hex"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(lookup.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 45,
+        "token": "include_router",
+        "text": "app.include_router(attack.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 52,
+        "token": "request.state",
+        "text": "minted = getattr(request.state, \"session_id\", None)"
+      },
+      {
+        "file": "backend/app/routers/health.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from ..config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/routers/health.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "def health(settings: Annotated[Settings, Depends(get_settings)]) -> ServiceStatus:"
+      },
+      {
+        "file": "backend/app/routers/health.py",
+        "line": 20,
+        "token": "settings",
+        "text": "status=\"ok\" if settings.virustotal_configured else \"degraded\","
+      },
+      {
+        "file": "backend/app/routers/health.py",
+        "line": 25,
+        "token": "settings",
+        "text": "configured=settings.virustotal_configured,"
+      },
+      {
+        "file": "backend/app/routers/health.py",
+        "line": 28,
+        "token": "settings",
+        "text": "if settings.virustotal_configured"
+      },
+      {
+        "file": "backend/app/routers/health.py",
+        "line": 34,
+        "token": "settings",
+        "text": "configured=settings.abuseipdb_configured,"
+      },
+      {
+        "file": "backend/app/routers/health.py",
+        "line": 37,
+        "token": "settings",
+        "text": "if settings.abuseipdb_configured"
+      },
+      {
+        "file": "backend/app/services/intel.py",
+        "line": 33,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/app/services/intel.py",
+        "line": 34,
+        "token": "settings",
+        "text": "\"\"\"Create a service reading credentials and cache lifetime from `settings`.\"\"\""
+      },
+      {
+        "file": "backend/app/services/intel.py",
+        "line": 35,
+        "token": "settings",
+        "text": "self._settings = settings"
+      },
+      {
+        "file": "backend/app/services/intel.py",
+        "line": 36,
+        "token": "settings",
+        "text": "self._objects = TTLCache(settings.cache_ttl_seconds)"
+      },
+      {
+        "file": "backend/app/services/intel.py",
+        "line": 37,
+        "token": "settings",
+        "text": "self._behaviour = TTLCache(settings.cache_ttl_seconds)"
+      },
+      {
+        "file": "backend/app/services/intel.py",
+        "line": 38,
+        "token": "settings",
+        "text": "self._relations = TTLCache(settings.cache_ttl_seconds)"
+      },
+      {
+        "file": "backend/app/services/intel.py",
+        "line": 42,
+        "token": "settings",
+        "text": "self._settings.virustotal_api_key, self._settings.request_timeout_seconds"
+      },
+      {
+        "file": "backend/app/services/intel.py",
+        "line": 71,
+        "token": "settings",
+        "text": "if ioc.family == \"ip\" and self._settings.abuseipdb_configured:"
+      },
+      {
+        "file": "backend/app/services/intel.py",
+        "line": 73,
+        "token": "settings",
+        "text": "self._settings.abuseipdb_api_key, self._settings.request_timeout_seconds"
+      },
+      {
+        "file": "backend/tests/test_api.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/tests/test_api.py",
+        "line": 18,
+        "token": "settings",
+        "text": "def make_settings(**overrides: object) -> Settings:"
+      },
+      {
+        "file": "backend/tests/test_api.py",
+        "line": 19,
+        "token": "settings",
+        "text": "\"\"\"Build settings that ignore any local `.env`, so tests read the same anywhere.\"\"\""
+      },
+      {
+        "file": "backend/tests/test_api.py",
+        "line": 26,
+        "token": "settings",
+        "text": "def settings() -> Settings:"
+      },
+      {
+        "file": "backend/tests/test_api.py",
+        "line": 28,
+        "token": "settings",
+        "text": "return make_settings(VT_API_KEY=\"test-key\", cache_ttl_seconds=300)"
+      },
+      {
+        "file": "backend/tests/test_api.py",
+        "line": 32,
+        "token": "settings",
+        "text": "def client(settings) -> TestClient:"
+      },
+      {
+        "file": "backend/tests/test_api.py",
+        "line": 34,
+        "token": "settings",
+        "text": "service = IntelService(settings)"
+      },
+      {
+        "file": "backend/tests/test_api.py",
+        "line": 36,
+        "token": "get_settings",
+        "text": "app.dependency_overrides[get_settings] = lambda: settings"
+      },
+      {
+        "file": "backend/tests/test_api.py",
+        "line": 63,
+        "token": "get_settings",
+        "text": "app.dependency_overrides[get_settings] = lambda: make_settings()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

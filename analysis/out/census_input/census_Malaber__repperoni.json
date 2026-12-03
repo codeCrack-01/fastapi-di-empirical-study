@@ -1,0 +1,309 @@
+{
+  "full_name": "Malaber/repperoni",
+  "commit_sha": "1631d30ec9d14dac64e5676a7a9fe8af8c56dfe6",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 35,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 35,
+  "coverage": {
+    "files_total": 41,
+    "files_production": 32,
+    "files_test": 9,
+    "pct_production": 0.7805
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 43,
+    "py_loc": 4394,
+    "import_table": {
+      "app": 65,
+      "sqlalchemy": 42,
+      "uuid": 15,
+      "datetime": 15,
+      "fastapi": 14,
+      "alembic": 11,
+      "pathlib": 7,
+      "starlette": 7,
+      "asyncio": 4,
+      "collections": 4,
+      "pydantic": 4,
+      "re": 3,
+      "urllib": 3,
+      "fastpasskey": 3,
+      "decimal": 3,
+      "jwt": 3,
+      "pytest": 3,
+      "os": 2,
+      "sys": 2,
+      "logging": 2,
+      "contextlib": 2,
+      "typing": 2,
+      "hashlib": 2,
+      "shlex": 1,
+      "signal": 1,
+      "subprocess": 1,
+      "time": 1,
+      "importlib": 1,
+      "invoke": 1,
+      "pydantic_settings": 1,
+      "dataclasses": 1,
+      "secrets": 1,
+      "unicodedata": 1,
+      "functools": 1,
+      "tempfile": 1,
+      "tests": 1,
+      "types": 1,
+      "sqlite3": 1,
+      "tasks": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 18,
+        "token": "settings",
+        "text": "settings.database_url.replace(\"sqlite+aiosqlite\", \"sqlite\", 1)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "if settings.auto_migrate:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 38,
+        "token": "settings",
+        "text": "docs_url=None if settings.deployed else \"/docs\","
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "redoc_url=None if settings.deployed else \"/redoc\","
+      },
+      {
+        "file": "app/main.py",
+        "line": 41,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 43,
+        "token": "settings",
+        "text": "secret_key=settings.secret_key_value,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "session_cookie=settings.session_cookie_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "https_only=settings.secure_cookies,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "max_age=settings.session_max_age_seconds,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "if settings.cors_origins:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 50,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 57,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 59,
+        "token": "settings",
+        "text": "max_bytes=settings.max_request_body_bytes,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 61,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 63,
+        "token": "settings",
+        "text": "trusted_origins=settings.trusted_origins,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 65,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 67,
+        "token": "settings",
+        "text": "allowed_hosts=settings.trusted_hosts,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 70,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SecurityHeadersMiddleware, settings=settings)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 71,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 72,
+        "token": "include_router",
+        "text": "app.include_router(web_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 83,
+        "token": "settings",
+        "text": "\"version\": settings.app_version,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 84,
+        "token": "settings",
+        "text": "\"revision\": settings.app_revision,"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 6,
+        "token": "include_router",
+        "text": "router.include_router(auth.router)"
+      },
+      {
+        "file": "app/api/v1/router.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "router.include_router(workouts.router)"
+      },
+      {
+        "file": "app/api/v1/routes/auth.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/api/v1/routes/auth.py",
+        "line": 13,
+        "token": "settings",
+        "text": "rp_name=settings.app_name,"
+      },
+      {
+        "file": "app/api/v1/routes/auth.py",
+        "line": 14,
+        "token": "settings",
+        "text": "rp_id=settings.webauthn_rp_id,"
+      },
+      {
+        "file": "app/api/v1/routes/auth.py",
+        "line": 15,
+        "token": "settings",
+        "text": "origin=settings.app_base_url,"
+      },
+      {
+        "file": "app/api/v1/routes/auth.py",
+        "line": 16,
+        "token": "settings",
+        "text": "flow_ttl=timedelta(seconds=settings.auth_flow_expire_seconds),"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 179,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/core/database.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/database.py",
+        "line": 14,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, future=True)"
+      },
+      {
+        "file": "app/core/database.py",
+        "line": 17,
+        "token": "settings",
+        "text": "if settings.database_url.startswith(\"sqlite\"):"
+      },
+      {
+        "file": "app/core/middleware.py",
+        "line": 130,
+        "token": "settings",
+        "text": "def __init__(self, app: ASGIApp, settings: Settings) -> None:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

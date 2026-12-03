@@ -1,0 +1,308 @@
+{
+  "full_name": "rohullahr914-pixel/Aether-AI",
+  "commit_sha": "41db549b8d260f5078c3095523ffd0efae578b9e",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 38,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 38,
+  "coverage": {
+    "files_total": 38,
+    "files_production": 37,
+    "files_test": 1,
+    "pct_production": 0.9737
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 38,
+    "py_loc": 3674,
+    "import_table": {
+      "aether": 109,
+      "__future__": 37,
+      "fastapi": 18,
+      "pathlib": 16,
+      "typing": 15,
+      "hashlib": 5,
+      "os": 3,
+      "shutil": 3,
+      "subprocess": 3,
+      "time": 3,
+      "json": 3,
+      "dataclasses": 3,
+      "numpy": 3,
+      "threading": 2,
+      "pydantic": 2,
+      "functools": 2,
+      "logging": 2,
+      "re": 2,
+      "pandas": 2,
+      "argparse": 1,
+      "signal": 1,
+      "sys": 1,
+      "venv": 1,
+      "sqlite3": 1,
+      "uvicorn": 1,
+      "pydantic_settings": 1,
+      "importlib": 1,
+      "platform": 1,
+      "types": 1,
+      "smtplib": 1,
+      "uuid": 1,
+      "email": 1,
+      "ast": 1,
+      "csv": 1,
+      "collections": 1,
+      "math": 1,
+      "array": 1,
+      "joblib": 1
+    },
+    "hits": [
+      {
+        "file": "backend/aether/main.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "from aether.core.config import get_settings"
+      },
+      {
+        "file": "backend/aether/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/aether/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "configure_logging(settings)"
+      },
+      {
+        "file": "backend/aether/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "db = Database(settings.database_path)"
+      },
+      {
+        "file": "backend/aether/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "services = build_services(settings, db)"
+      },
+      {
+        "file": "backend/aether/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "backend/aether/main.py",
+        "line": 25,
+        "token": "app.state",
+        "text": "app.state.services = services"
+      },
+      {
+        "file": "backend/aether/main.py",
+        "line": 26,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/aether/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "allow_origins=settings.origins,"
+      },
+      {
+        "file": "backend/aether/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/aether/main.py",
+        "line": 44,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/aether/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "uvicorn.run(\"aether.main:create_app\", factory=True, host=settings.host, port=settings.port)"
+      },
+      {
+        "file": "backend/aether/api/deps.py",
+        "line": 9,
+        "token": "app.state",
+        "text": "return request.app.state.services"
+      },
+      {
+        "file": "backend/aether/api/router.py",
+        "line": 23,
+        "token": "include_router",
+        "text": "api_router.include_router(system.router, tags=[\"system\"])"
+      },
+      {
+        "file": "backend/aether/api/router.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "api_router.include_router(models.router, prefix=\"/models\", tags=[\"models\"])"
+      },
+      {
+        "file": "backend/aether/api/router.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "api_router.include_router(llm.router, prefix=\"/llm\", tags=[\"llm\"])"
+      },
+      {
+        "file": "backend/aether/api/router.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "api_router.include_router(memory.router, prefix=\"/memory\", tags=[\"memory\"])"
+      },
+      {
+        "file": "backend/aether/api/router.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "api_router.include_router(documents.router, prefix=\"/documents\", tags=[\"documents\"])"
+      },
+      {
+        "file": "backend/aether/api/router.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "api_router.include_router(ml.router, prefix=\"/ml\", tags=[\"machine-learning\"])"
+      },
+      {
+        "file": "backend/aether/api/router.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "api_router.include_router(deep_learning.router, prefix=\"/deep-learning\", tags=[\"deep-learning\"])"
+      },
+      {
+        "file": "backend/aether/api/router.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "api_router.include_router(vision.router, prefix=\"/vision\", tags=[\"vision\"])"
+      },
+      {
+        "file": "backend/aether/api/router.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "api_router.include_router(voice.router, prefix=\"/voice\", tags=[\"voice\"])"
+      },
+      {
+        "file": "backend/aether/api/router.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "api_router.include_router(search.router, prefix=\"/search\", tags=[\"search\"])"
+      },
+      {
+        "file": "backend/aether/api/router.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "api_router.include_router(automation.router, prefix=\"/automation\", tags=[\"automation\"])"
+      },
+      {
+        "file": "backend/aether/api/router.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "api_router.include_router(coding.router, prefix=\"/coding\", tags=[\"coding\"])"
+      },
+      {
+        "file": "backend/aether/api/router.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "api_router.include_router(agents.router, prefix=\"/agents\", tags=[\"agents\"])"
+      },
+      {
+        "file": "backend/aether/api/routes/documents.py",
+        "line": 31,
+        "token": "settings",
+        "text": "target = container.settings.upload_dir / Path(file.filename or \"upload\").name"
+      },
+      {
+        "file": "backend/aether/api/routes/system.py",
+        "line": 17,
+        "token": "settings",
+        "text": "\"app\": container.settings.app_name,"
+      },
+      {
+        "file": "backend/aether/api/routes/system.py",
+        "line": 18,
+        "token": "settings",
+        "text": "\"database\": str(container.settings.database_path),"
+      },
+      {
+        "file": "backend/aether/api/routes/system.py",
+        "line": 26,
+        "token": "settings",
+        "text": "snapshot[\"model_dir\"] = str(container.settings.models_path)"
+      },
+      {
+        "file": "backend/aether/core/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/aether/core/config.py",
+        "line": 82,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/aether/core/config.py",
+        "line": 89,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/aether/core/config.py",
+        "line": 90,
+        "token": "settings",
+        "text": "settings.ensure_directories()"
+      },
+      {
+        "file": "backend/aether/core/config.py",
+        "line": 91,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "backend/aether/core/logging.py",
+        "line": 9,
+        "token": "settings",
+        "text": "def configure_logging(settings: Settings) -> None:"
+      },
+      {
+        "file": "backend/aether/core/logging.py",
+        "line": 10,
+        "token": "settings",
+        "text": "settings.log_dir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "backend/aether/core/logging.py",
+        "line": 21,
+        "token": "settings",
+        "text": "settings.log_dir / \"aether.log\","
+      },
+      {
+        "file": "backend/aether/services/automation.py",
+        "line": 20,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, db: Database):"
+      },
+      {
+        "file": "backend/aether/services/automation.py",
+        "line": 21,
+        "token": "settings",
+        "text": "self.settings = settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

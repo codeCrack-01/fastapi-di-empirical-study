@@ -1,0 +1,304 @@
+{
+  "full_name": "luckyhegde6/gardenify",
+  "commit_sha": "896537be2667b14400994d60934d1044f0fc8d1f",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 10,
+    "yield_dep_total": 0
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 44,
+    "files_production": 34,
+    "files_test": 10,
+    "pct_production": 0.7727
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 44,
+    "py_loc": 6815,
+    "import_table": {
+      "api": 83,
+      "logging": 23,
+      "sys": 20,
+      "os": 17,
+      "pathlib": 13,
+      "fastapi": 13,
+      "json": 13,
+      "io": 11,
+      "supabase": 9,
+      "PIL": 9,
+      "pytest": 8,
+      "zipfile": 6,
+      "time": 5,
+      "uuid": 4,
+      "dotenv": 4,
+      "argparse": 4,
+      "numpy": 4,
+      "base64": 3,
+      "pydantic": 2,
+      "csv": 2,
+      "typing": 2,
+      "tempfile": 2,
+      "urllib": 2,
+      "re": 2,
+      "builtins": 2,
+      "pydantic_settings": 1,
+      "starlette": 1,
+      "requests": 1,
+      "asyncio": 1,
+      "threading": 1,
+      "hashlib": 1,
+      "cv2": 1,
+      "math": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "api/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "api/config.py",
+        "line": 66,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "api/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "api/main.py",
+        "line": 43,
+        "token": "settings",
+        "text": "log_level = logging.DEBUG if settings.debug else logging.INFO"
+      },
+      {
+        "file": "api/main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "api/main.py",
+        "line": 94,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "api/main.py",
+        "line": 96,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "api/main.py",
+        "line": 107,
+        "token": "request.state",
+        "text": "request.state.correlation_id = cid"
+      },
+      {
+        "file": "api/main.py",
+        "line": 128,
+        "token": "request.state",
+        "text": "cid = getattr(request.state, \"correlation_id\", \"?\")"
+      },
+      {
+        "file": "api/main.py",
+        "line": 129,
+        "token": "settings",
+        "text": "logger.error(\"Unhandled error [%s]: %s\", cid, exc, exc_info=settings.debug)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 136,
+        "token": "include_router",
+        "text": "app.include_router(health_router, prefix=\"/api\", tags=[\"Health\"])"
+      },
+      {
+        "file": "api/main.py",
+        "line": 137,
+        "token": "include_router",
+        "text": "app.include_router(auth_router, prefix=\"/api\", tags=[\"Auth\"])"
+      },
+      {
+        "file": "api/main.py",
+        "line": 139,
+        "token": "include_router",
+        "text": "app.include_router(identify_router, prefix=\"/api\", tags=[\"Identification\"])"
+      },
+      {
+        "file": "api/main.py",
+        "line": 141,
+        "token": "include_router",
+        "text": "app.include_router(history_router, prefix=\"/api\", tags=[\"History\"])"
+      },
+      {
+        "file": "api/main.py",
+        "line": 142,
+        "token": "include_router",
+        "text": "app.include_router(species_router, prefix=\"/api\", tags=[\"Species\"])"
+      },
+      {
+        "file": "api/main.py",
+        "line": 143,
+        "token": "include_router",
+        "text": "app.include_router(admin_router, prefix=\"/api\", tags=[\"Admin\"])"
+      },
+      {
+        "file": "api/main.py",
+        "line": 208,
+        "token": "settings",
+        "text": "logger.info(\"Gardenify API started (debug=%s)\", settings.debug)"
+      },
+      {
+        "file": "api/onboarding_page.py",
+        "line": 158,
+        "token": "settings",
+        "text": "<p>PostgreSQL database with Row Level Security. Stores users, identifications, favorites, settings, and species data. Also provides Auth (email/password) and St"
+      },
+      {
+        "file": "api/models/schemas.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "api/models/schemas.py",
+        "line": 8,
+        "token": "settings",
+        "text": "version: str = settings.app_version"
+      },
+      {
+        "file": "api/routes/admin.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "api/routes/admin.py",
+        "line": 132,
+        "token": "settings",
+        "text": "client.auth.admin.update_user_by_id(user_id, {\"password\": settings.default_password})"
+      },
+      {
+        "file": "api/routes/auth.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "api/routes/auth.py",
+        "line": 54,
+        "token": "settings",
+        "text": "f\"Too many failed attempts. Account locked. Try again in {settings.login_lockout_seconds // 60} minutes.\","
+      },
+      {
+        "file": "api/routes/auth.py",
+        "line": 97,
+        "token": "settings",
+        "text": "client.auth.reset_password_for_email(email, {\"redirect_to\": settings.reset_redirect_url})"
+      },
+      {
+        "file": "api/routes/deps.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "api/routes/deps.py",
+        "line": 15,
+        "token": "settings",
+        "text": "if not settings.supabase_url or not settings.supabase_service_role_key:"
+      },
+      {
+        "file": "api/routes/deps.py",
+        "line": 17,
+        "token": "settings",
+        "text": "return create_client(settings.supabase_url, settings.supabase_service_role_key)"
+      },
+      {
+        "file": "api/routes/health.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "api/routes/health.py",
+        "line": 23,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"version\": settings.app_version}"
+      },
+      {
+        "file": "api/routes/health.py",
+        "line": 36,
+        "token": "settings",
+        "text": "\"version\": settings.app_version,"
+      },
+      {
+        "file": "api/routes/health.py",
+        "line": 41,
+        "token": "settings",
+        "text": "\"debug\": settings.debug,"
+      },
+      {
+        "file": "api/routes/health.py",
+        "line": 42,
+        "token": "settings",
+        "text": "\"environment\": settings.environment,"
+      },
+      {
+        "file": "api/routes/health.py",
+        "line": 43,
+        "token": "settings",
+        "text": "\"use_remote\": settings.use_remote,"
+      },
+      {
+        "file": "api/routes/health.py",
+        "line": 44,
+        "token": "settings",
+        "text": "\"plantnet_configured\": bool(settings.plantnet_api_key),"
+      },
+      {
+        "file": "api/routes/health.py",
+        "line": 45,
+        "token": "settings",
+        "text": "\"supabase_configured\": bool(settings.supabase_url and settings.supabase_anon_key),"
+      },
+      {
+        "file": "api/routes/health.py",
+        "line": 46,
+        "token": "settings",
+        "text": "\"max_images\": settings.max_images,"
+      },
+      {
+        "file": "api/routes/health.py",
+        "line": 47,
+        "token": "settings",
+        "text": "\"max_image_size_mb\": settings.max_image_size_mb,"
+      },
+      {
+        "file": "api/routes/history.py",
+        "line": 29,
+        "token": "settings",
+        "text": "from api.config import settings"
+      },
+      {
+        "file": "api/routes/history.py",
+        "line": 33,
+        "token": "settings",
+        "text": "if not settings.supabase_url or not settings.supabase_anon_key:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

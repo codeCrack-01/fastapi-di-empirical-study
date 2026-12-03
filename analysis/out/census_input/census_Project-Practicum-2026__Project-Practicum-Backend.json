@@ -1,0 +1,267 @@
+{
+  "full_name": "Project-Practicum-2026/Project-Practicum-Backend",
+  "commit_sha": "85c439d8e777906ea2d82f40f94183d67e27e8b8",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 12,
+    "security_total": 0,
+    "annotated_depends_total": 12,
+    "yield_dep_total": 1
+  },
+  "depends_total": 12,
+  "coverage": {
+    "files_total": 75,
+    "files_production": 60,
+    "files_test": 15,
+    "pct_production": 0.8
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 75,
+    "py_loc": 3986,
+    "import_table": {
+      "app": 127,
+      "sqlalchemy": 63,
+      "uuid": 29,
+      "typing": 15,
+      "datetime": 13,
+      "fastapi": 11,
+      "pydantic": 8,
+      "asyncio": 8,
+      "alembic": 8,
+      "os": 5,
+      "sys": 5,
+      "celery": 4,
+      "enum": 4,
+      "httpx": 2,
+      "pydantic_settings": 1,
+      "jwt": 1,
+      "pwdlib": 1,
+      "math": 1,
+      "starlette": 1,
+      "logging": 1,
+      "random": 1
+    },
+    "hits": [
+      {
+        "file": "app/celery_worker.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/celery_worker.py",
+        "line": 8,
+        "token": "settings",
+        "text": "broker=settings.REDIS_URL,"
+      },
+      {
+        "file": "app/celery_worker.py",
+        "line": 9,
+        "token": "settings",
+        "text": "backend=settings.REDIS_URL,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 16,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "allow_origins=settings.CORS_ORIGINS,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "app.include_router(auth_router, prefix=\"/api/auth\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "app.include_router(drivers_router, prefix=\"/api/drivers\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "app.include_router(warehouses_router, prefix=\"/api/warehouses\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "app.include_router(fleet_router, prefix=\"/api/fleet\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "app.include_router(cargo_router, prefix=\"/api/cargo\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(routes_router, prefix=\"/api/routes\")"
+      },
+      {
+        "file": "app/main.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "app.include_router(trips_router, prefix=\"/api/trips\")"
+      },
+      {
+        "file": "app/auth/service.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/auth/service.py",
+        "line": 54,
+        "token": "settings",
+        "text": "expires_at=datetime.now(UTC) + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)"
+      },
+      {
+        "file": "app/cargo/tasks.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/cargo/tasks.py",
+        "line": 16,
+        "token": "settings",
+        "text": "response = await client.get(settings.EXTERNAL_API_URL)"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 28,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/core/database.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/database.py",
+        "line": 7,
+        "token": "settings",
+        "text": "settings.DATABASE_URL,"
+      },
+      {
+        "file": "app/core/database.py",
+        "line": 28,
+        "token": "settings",
+        "text": "str(settings.DATABASE_URL),"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 26,
+        "token": "settings",
+        "text": "settings.SECRET_KEY.get_secret_value(),"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 27,
+        "token": "settings",
+        "text": "algorithm=settings.ALGORITHM"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 35,
+        "token": "settings",
+        "text": "settings.SECRET_KEY.get_secret_value(),"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 36,
+        "token": "settings",
+        "text": "algorithms=[settings.ALGORITHM],"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 51,
+        "token": "settings",
+        "text": "days=settings.REFRESH_TOKEN_EXPIRE_DAYS"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 56,
+        "token": "settings",
+        "text": "settings.SECRET_KEY.get_secret_value(),"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 57,
+        "token": "settings",
+        "text": "algorithm=settings.ALGORITHM"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 66,
+        "token": "settings",
+        "text": "settings.SECRET_KEY.get_secret_value(),"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 67,
+        "token": "settings",
+        "text": "algorithms=[settings.ALGORITHM]"
+      },
+      {
+        "file": "app/routes/tasks.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "app/routes/tasks.py",
+        "line": 179,
+        "token": "settings",
+        "text": "\"Authorization\": settings.ORS_API_KEY,"
+      },
+      {
+        "file": "migrations/env.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "migrations/env.py",
+        "line": 14,
+        "token": "settings",
+        "text": "config.set_main_option('sqlalchemy.url', settings.DATABASE_URL)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 36
+}

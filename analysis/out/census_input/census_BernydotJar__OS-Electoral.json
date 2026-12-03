@@ -1,0 +1,333 @@
+{
+  "full_name": "BernydotJar/OS-Electoral",
+  "commit_sha": "57f0c4649cb5525647850ccc2c75b84240460e0c",
+  "catalog_baseline": "C1; C2; C3",
+  "aggregate": {
+    "depends_total": 17,
+    "security_total": 1,
+    "annotated_depends_total": 16,
+    "yield_dep_total": 0
+  },
+  "depends_total": 17,
+  "coverage": {
+    "files_total": 245,
+    "files_production": 153,
+    "files_test": 92,
+    "pct_production": 0.6245
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 254,
+    "py_loc": 70461,
+    "import_table": {
+      "campaignos": 544,
+      "__future__": 226,
+      "sqlalchemy": 153,
+      "uuid": 108,
+      "typing": 94,
+      "datetime": 85,
+      "pathlib": 83,
+      "pytest": 69,
+      "json": 57,
+      "pydantic": 50,
+      "re": 47,
+      "fastapi": 43,
+      "alembic": 42,
+      "collections": 42,
+      "core": 32,
+      "os": 29,
+      "copy": 29,
+      "dataclasses": 27,
+      "sys": 24,
+      "argparse": 22,
+      "subprocess": 22,
+      "hashlib": 15,
+      "threading": 13,
+      "unittest": 12,
+      "concurrent": 11,
+      "shutil": 9,
+      "urllib": 8,
+      "time": 8,
+      "types": 7,
+      "csv": 6,
+      "enum": 5,
+      "scripts": 5,
+      "socket": 4,
+      "contextlib": 4,
+      "importlib": 4,
+      "playwright": 4,
+      "logging": 3,
+      "secrets": 3,
+      "jwt": 3,
+      "psycopg": 3,
+      "platform": 3,
+      "tempfile": 2,
+      "tomllib": 2,
+      "abc": 2,
+      "fitz": 2,
+      "yaml": 2,
+      "asyncio": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "signal": 1,
+      "hmac": 1,
+      "ast": 1,
+      "multiprocessing": 1,
+      "cryptography": 1,
+      "inspect": 1,
+      "stat": 1,
+      "starlette": 1,
+      "unicodedata": 1,
+      "jsonschema": 1,
+      "fnmatch": 1,
+      "openpyxl": 1,
+      "pdfplumber": 1,
+      "PIL": 1
+    },
+    "hits": [
+      {
+        "file": "backend/migrations/env.py",
+        "line": 17,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/migrations/env.py",
+        "line": 18,
+        "token": "settings",
+        "text": "if not settings.database_url:"
+      },
+      {
+        "file": "backend/migrations/env.py",
+        "line": 20,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url.replace(\"%\", \"%%\"))"
+      },
+      {
+        "file": "backend/src/campaignos/config.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/src/campaignos/config.py",
+        "line": 33,
+        "token": "settings",
+        "text": "environment. Staging and production fail during settings validation when"
+      },
+      {
+        "file": "backend/src/campaignos/config.py",
+        "line": 240,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/src/campaignos/observability.py",
+        "line": 87,
+        "token": "settings",
+        "text": "def configure_json_logger(settings: Settings, logger_name: str) -> logging.Logger:"
+      },
+      {
+        "file": "backend/src/campaignos/observability.py",
+        "line": 91,
+        "token": "settings",
+        "text": "logger.setLevel(settings.log_level.upper())"
+      },
+      {
+        "file": "backend/src/campaignos/observability.py",
+        "line": 97,
+        "token": "settings",
+        "text": "service=settings.service_name,"
+      },
+      {
+        "file": "backend/src/campaignos/observability.py",
+        "line": 98,
+        "token": "settings",
+        "text": "version=settings.service_version,"
+      },
+      {
+        "file": "backend/src/campaignos/observability.py",
+        "line": 99,
+        "token": "settings",
+        "text": "environment=settings.environment.value,"
+      },
+      {
+        "file": "backend/src/campaignos/observability.py",
+        "line": 107,
+        "token": "settings",
+        "text": "service=settings.service_name,"
+      },
+      {
+        "file": "backend/src/campaignos/observability.py",
+        "line": 108,
+        "token": "settings",
+        "text": "version=settings.service_version,"
+      },
+      {
+        "file": "backend/src/campaignos/observability.py",
+        "line": 109,
+        "token": "settings",
+        "text": "environment=settings.environment.value,"
+      },
+      {
+        "file": "backend/src/campaignos/worker_main.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "from campaignos.config import get_settings"
+      },
+      {
+        "file": "backend/src/campaignos/worker_main.py",
+        "line": 50,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/src/campaignos/worker_main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "if not settings.database_url:"
+      },
+      {
+        "file": "backend/src/campaignos/worker_main.py",
+        "line": 53,
+        "token": "settings",
+        "text": "logger = configure_json_logger(settings, \"campaignos.worker\")"
+      },
+      {
+        "file": "backend/src/campaignos/worker_main.py",
+        "line": 55,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "backend/src/campaignos/worker_main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "pool_size=settings.database_pool_size,"
+      },
+      {
+        "file": "backend/src/campaignos/worker_main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "max_overflow=settings.database_max_overflow,"
+      },
+      {
+        "file": "backend/src/campaignos/worker_main.py",
+        "line": 58,
+        "token": "settings",
+        "text": "pool_timeout_seconds=settings.database_pool_timeout_seconds,"
+      },
+      {
+        "file": "backend/src/campaignos/api/app.py",
+        "line": 58,
+        "token": "get_settings",
+        "text": "from campaignos.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/src/campaignos/api/app.py",
+        "line": 92,
+        "token": "settings",
+        "text": "policy_catalog_from_settings,"
+      },
+      {
+        "file": "backend/src/campaignos/api/app.py",
+        "line": 117,
+        "token": "settings",
+        "text": "settings: Settings | None = None,"
+      },
+      {
+        "file": "backend/src/campaignos/api/app.py",
+        "line": 139,
+        "token": "get_settings",
+        "text": "runtime_settings = settings or get_settings()"
+      },
+      {
+        "file": "backend/src/campaignos/api/app.py",
+        "line": 140,
+        "token": "settings",
+        "text": "logger = configure_json_logger(runtime_settings, runtime_settings.service_name)"
+      },
+      {
+        "file": "backend/src/campaignos/api/app.py",
+        "line": 143,
+        "token": "settings",
+        "text": "if verifier is None and runtime_settings.oidc_configured:"
+      },
+      {
+        "file": "backend/src/campaignos/api/app.py",
+        "line": 144,
+        "token": "settings",
+        "text": "verifier = OidcTokenVerifier(runtime_settings)"
+      },
+      {
+        "file": "backend/src/campaignos/api/app.py",
+        "line": 145,
+        "token": "settings",
+        "text": "if verifier is None and runtime_settings.development_identity_configured:"
+      },
+      {
+        "file": "backend/src/campaignos/api/app.py",
+        "line": 146,
+        "token": "settings",
+        "text": "verifier = DevelopmentTokenVerifier(runtime_settings)"
+      },
+      {
+        "file": "backend/src/campaignos/api/app.py",
+        "line": 149,
+        "token": "settings",
+        "text": "if database_runtime is None and runtime_settings.database_url:"
+      },
+      {
+        "file": "backend/src/campaignos/api/app.py",
+        "line": 151,
+        "token": "settings",
+        "text": "runtime_settings.database_url,"
+      },
+      {
+        "file": "backend/src/campaignos/api/app.py",
+        "line": 152,
+        "token": "settings",
+        "text": "pool_size=runtime_settings.database_pool_size,"
+      },
+      {
+        "file": "backend/src/campaignos/api/app.py",
+        "line": 153,
+        "token": "settings",
+        "text": "max_overflow=runtime_settings.database_max_overflow,"
+      },
+      {
+        "file": "backend/src/campaignos/api/app.py",
+        "line": 154,
+        "token": "settings",
+        "text": "pool_timeout_seconds=runtime_settings.database_pool_timeout_seconds,"
+      },
+      {
+        "file": "backend/src/campaignos/api/app.py",
+        "line": 157,
+        "token": "settings",
+        "text": "rate_limit_catalog = policy_catalog_from_settings(runtime_settings)"
+      },
+      {
+        "file": "backend/src/campaignos/api/app.py",
+        "line": 159,
+        "token": "settings",
+        "text": "if rate_limit_boundary is None and runtime_settings.rate_limits_enabled:"
+      },
+      {
+        "file": "backend/src/campaignos/api/app.py",
+        "line": 237,
+        "token": "settings",
+        "text": "extra={\"environment\": runtime_settings.environment.value},"
+      },
+      {
+        "file": "backend/src/campaignos/api/app.py",
+        "line": 243,
+        "token": "settings",
+        "text": "docs_url = \"/docs\" if runtime_settings.expose_api_docs else None"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

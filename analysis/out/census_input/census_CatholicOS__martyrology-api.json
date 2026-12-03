@@ -1,0 +1,310 @@
+{
+  "full_name": "CatholicOS/martyrology-api",
+  "commit_sha": "88eb5b5639564ad0b23fc7d29c5e71e1e3697b1b",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 24,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 24,
+  "coverage": {
+    "files_total": 60,
+    "files_production": 33,
+    "files_test": 27,
+    "pct_production": 0.55
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 60,
+    "py_loc": 10970,
+    "import_table": {
+      "martyrology_api": 41,
+      "pathlib": 23,
+      "json": 20,
+      "pytest": 20,
+      "fastapi": 16,
+      "re": 12,
+      "subprocess": 7,
+      "sys": 6,
+      "dataclasses": 6,
+      "httpx2": 6,
+      "logging": 5,
+      "collections": 5,
+      "starlette": 5,
+      "os": 4,
+      "alembic": 3,
+      "unicodedata": 3,
+      "difflib": 3,
+      "hashlib": 3,
+      "tarfile": 3,
+      "typing": 3,
+      "tempfile": 2,
+      "time": 2,
+      "pydantic": 2,
+      "base64": 2,
+      "sqlalchemy": 1,
+      "pypdf": 1,
+      "its": 1,
+      "fitz": 1,
+      "argparse": 1,
+      "pydantic_settings": 1,
+      "importlib": 1,
+      "contextlib": 1,
+      "grp": 1,
+      "io": 1,
+      "signal": 1,
+      "threading": 1,
+      "http": 1,
+      "the": 1,
+      "deploy": 1,
+      "openapi_spec_validator": 1
+    },
+    "hits": [
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 22,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 23,
+        "token": "settings",
+        "text": "settings = settings or Settings()"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 25,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CacheHeadersMiddleware)"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 27,
+        "token": "settings",
+        "text": "registry = Registry.load(settings.crmedr_path, settings.clbdr_path)"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 28,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 29,
+        "token": "app.state",
+        "text": "app.state.registry = registry"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 30,
+        "token": "app.state",
+        "text": "app.state.store = Store(settings.data_path_list, registry)"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 31,
+        "token": "app.state",
+        "text": "app.state.authenticator = Authenticator("
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 32,
+        "token": "settings",
+        "text": "settings.zitadel_issuer,"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 33,
+        "token": "settings",
+        "text": "settings.zitadel_client_id,"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 34,
+        "token": "settings",
+        "text": "settings.zitadel_client_secret,"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 35,
+        "token": "settings",
+        "text": "settings.zitadel_project_id,"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 36,
+        "token": "settings",
+        "text": "settings.zitadel_internal_url,"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 38,
+        "token": "app.state",
+        "text": "app.state.authz = Authz("
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 39,
+        "token": "settings",
+        "text": "settings.openfga_api_url,"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 40,
+        "token": "settings",
+        "text": "settings.openfga_store_id,"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 41,
+        "token": "settings",
+        "text": "settings.openfga_model_id,"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 42,
+        "token": "settings",
+        "text": "settings.openfga_api_token,"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 49,
+        "token": "settings",
+        "text": "\"MARTYROLOGY_OPENFGA_API_URL\": settings.openfga_api_url,"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 50,
+        "token": "settings",
+        "text": "\"MARTYROLOGY_OPENFGA_STORE_ID\": settings.openfga_store_id,"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 51,
+        "token": "settings",
+        "text": "\"MARTYROLOGY_OPENFGA_API_TOKEN\": settings.openfga_api_token,"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 60,
+        "token": "settings",
+        "text": "if settings.zitadel_issuer and not settings.zitadel_project_id:"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 66,
+        "token": "settings",
+        "text": "if settings.local_git_root:"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 67,
+        "token": "settings",
+        "text": "backend = LocalGitBackend(_Path(settings.local_git_root))"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 68,
+        "token": "settings",
+        "text": "elif settings.github_token:"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 69,
+        "token": "settings",
+        "text": "backend = GitHubBackend(settings.github_token)"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 72,
+        "token": "app.state",
+        "text": "app.state.curation = ("
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 73,
+        "token": "settings",
+        "text": "CurationService(backend, registry, settings) if backend is not None else None"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(discovery.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "app.include_router(curation.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 77,
+        "token": "include_router",
+        "text": "app.include_router(read.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 78,
+        "token": "include_router",
+        "text": "app.include_router(admin.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 98,
+        "token": "settings",
+        "text": "manifest = load_manifest(settings.manifest_file)"
+      },
+      {
+        "file": "src/martyrology_api/app.py",
+        "line": 107,
+        "token": "app.state",
+        "text": "editions=sorted(app.state.store.available()),"
+      },
+      {
+        "file": "src/martyrology_api/auth.py",
+        "line": 129,
+        "token": "app.state",
+        "text": "ident = await request.app.state.authenticator.identity(token.strip())"
+      },
+      {
+        "file": "src/martyrology_api/caching.py",
+        "line": 15,
+        "token": "request.state",
+        "text": "setting `request.state.cache_private = True`, which always wins."
+      },
+      {
+        "file": "src/martyrology_api/caching.py",
+        "line": 17,
+        "token": "request.state",
+        "text": "request.state.cache_public = True"
+      },
+      {
+        "file": "src/martyrology_api/caching.py",
+        "line": 37,
+        "token": "request.state",
+        "text": "if getattr(request.state, \"cache_private\", False) or not getattr("
+      },
+      {
+        "file": "src/martyrology_api/caching.py",
+        "line": 38,
+        "token": "request.state",
+        "text": "request.state, \"cache_public\", False"
+      },
+      {
+        "file": "src/martyrology_api/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

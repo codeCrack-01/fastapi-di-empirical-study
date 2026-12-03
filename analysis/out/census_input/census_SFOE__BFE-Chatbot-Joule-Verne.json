@@ -1,0 +1,303 @@
+{
+  "full_name": "SFOE/BFE-Chatbot-Joule-Verne",
+  "commit_sha": "795745530ccdb533c8816699187e3074bd8cff45",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 9,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 9,
+  "coverage": {
+    "files_total": 38,
+    "files_production": 26,
+    "files_test": 12,
+    "pct_production": 0.6842
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 38,
+    "py_loc": 3884,
+    "import_table": {
+      "fastapi": 17,
+      "json": 12,
+      "logging": 11,
+      "pytest": 10,
+      "unittest": 9,
+      "jouleverne": 6,
+      "pydantic": 5,
+      "base64": 5,
+      "re": 4,
+      "typing": 3,
+      "os": 3,
+      "urllib": 3,
+      "slowapi": 3,
+      "pathlib": 2,
+      "boto3": 2,
+      "io": 2,
+      "datetime": 2,
+      "uvicorn": 1,
+      "pydantic_settings": 1,
+      "sse_starlette": 1,
+      "asyncio": 1,
+      "collections": 1,
+      "codecs": 1,
+      "botocore": 1,
+      "csv": 1,
+      "zipfile": 1,
+      "pypdf": 1,
+      "docx": 1,
+      "openpyxl": 1,
+      "functools": 1,
+      "traceback": 1,
+      "uuid": 1,
+      "httpx": 1
+    },
+    "hits": [
+      {
+        "file": "backend/src/jouleverne/app.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "backend/src/jouleverne/app.py",
+        "line": 17,
+        "token": "settings",
+        "text": "LOG_LEVEL = logging.DEBUG if settings.ENVIRONMENT.upper() == \"DEV\" else logging.INFO"
+      },
+      {
+        "file": "backend/src/jouleverne/app.py",
+        "line": 32,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/src/jouleverne/app.py",
+        "line": 34,
+        "token": "settings",
+        "text": "allow_origins=settings.ALLOWED_ORIGINS,"
+      },
+      {
+        "file": "backend/src/jouleverne/app.py",
+        "line": 41,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "backend/src/jouleverne/app.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "app.include_router(chat.router)"
+      },
+      {
+        "file": "backend/src/jouleverne/app.py",
+        "line": 61,
+        "token": "include_router",
+        "text": "app.include_router(feedback.router)"
+      },
+      {
+        "file": "backend/src/jouleverne/app.py",
+        "line": 62,
+        "token": "include_router",
+        "text": "app.include_router(documents.router)"
+      },
+      {
+        "file": "backend/src/jouleverne/app.py",
+        "line": 63,
+        "token": "include_router",
+        "text": "app.include_router(sources.router)"
+      },
+      {
+        "file": "backend/src/jouleverne/app.py",
+        "line": 64,
+        "token": "include_router",
+        "text": "app.include_router(releases.router)"
+      },
+      {
+        "file": "backend/src/jouleverne/app.py",
+        "line": 65,
+        "token": "include_router",
+        "text": "app.include_router(links.router)"
+      },
+      {
+        "file": "backend/src/jouleverne/app.py",
+        "line": 66,
+        "token": "include_router",
+        "text": "app.include_router(kbs.router)"
+      },
+      {
+        "file": "backend/src/jouleverne/app.py",
+        "line": 67,
+        "token": "include_router",
+        "text": "app.include_router(kb_upload.router)"
+      },
+      {
+        "file": "backend/src/jouleverne/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/src/jouleverne/config.py",
+        "line": 58,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/chat.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/chat.py",
+        "line": 38,
+        "token": "settings",
+        "text": "@limiter.limit(settings.RATE_LIMIT)"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/documents.py",
+        "line": 22,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/documents.py",
+        "line": 29,
+        "token": "settings",
+        "text": "@limiter.limit(settings.RATE_LIMIT)"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/feedback.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/feedback.py",
+        "line": 14,
+        "token": "settings",
+        "text": "@limiter.limit(settings.RATE_LIMIT)"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/kb_upload.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/kb_upload.py",
+        "line": 52,
+        "token": "settings",
+        "text": "@limiter.limit(settings.RATE_LIMIT)"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/kb_upload.py",
+        "line": 59,
+        "token": "settings",
+        "text": "if not settings.SPECIFIC_KBS_BUCKET:"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/kb_upload.py",
+        "line": 100,
+        "token": "settings",
+        "text": "\"Bucket\": settings.SPECIFIC_KBS_BUCKET,"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/kb_upload.py",
+        "line": 104,
+        "token": "settings",
+        "text": "ExpiresIn=settings.UPLOAD_URL_EXPIRATION,"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/kb_upload.py",
+        "line": 114,
+        "token": "settings",
+        "text": "\"expires_in\": settings.UPLOAD_URL_EXPIRATION,"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/kb_upload.py",
+        "line": 119,
+        "token": "settings",
+        "text": "@limiter.limit(settings.RATE_LIMIT)"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/kb_upload.py",
+        "line": 126,
+        "token": "settings",
+        "text": "if not settings.SPECIFIC_KBS_BUCKET:"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/kb_upload.py",
+        "line": 142,
+        "token": "settings",
+        "text": "Bucket=settings.SPECIFIC_KBS_BUCKET,"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/kb_upload.py",
+        "line": 167,
+        "token": "settings",
+        "text": "@limiter.limit(settings.RATE_LIMIT)"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/kb_upload.py",
+        "line": 175,
+        "token": "settings",
+        "text": "if not settings.SPECIFIC_KBS_BUCKET:"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/kb_upload.py",
+        "line": 188,
+        "token": "settings",
+        "text": "Bucket=settings.SPECIFIC_KBS_BUCKET,"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/kb_upload.py",
+        "line": 203,
+        "token": "settings",
+        "text": "@limiter.limit(settings.RATE_LIMIT)"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/kb_upload.py",
+        "line": 211,
+        "token": "settings",
+        "text": "if not settings.SPECIFIC_KBS_BUCKET:"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/kb_upload.py",
+        "line": 226,
+        "token": "settings",
+        "text": "\"Bucket\": settings.SPECIFIC_KBS_BUCKET,"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/kb_upload.py",
+        "line": 229,
+        "token": "settings",
+        "text": "ExpiresIn=settings.UPLOAD_URL_EXPIRATION,"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/kbs.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from ..config import settings"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/kbs.py",
+        "line": 16,
+        "token": "settings",
+        "text": "for entry in settings.SPECIFIC_KB_DISPLAY_NAMES.split(\",\"):"
+      },
+      {
+        "file": "backend/src/jouleverne/routes/sources.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from ..config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

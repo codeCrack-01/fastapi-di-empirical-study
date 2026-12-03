@@ -1,0 +1,323 @@
+{
+  "full_name": "karilaa-dev/tt-scrap",
+  "commit_sha": "2429756d5da44896d966ddc2a739f8cdef7c3a9a",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 4,
+    "security_total": 0,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 0
+  },
+  "depends_total": 4,
+  "coverage": {
+    "files_total": 59,
+    "files_production": 39,
+    "files_test": 20,
+    "pct_production": 0.661
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 59,
+    "py_loc": 12939,
+    "import_table": {
+      "tt_scrap": 68,
+      "__future__": 49,
+      "asyncio": 24,
+      "typing": 21,
+      "pytest": 18,
+      "logging": 16,
+      "time": 15,
+      "httpx": 14,
+      "fastapi": 12,
+      "io": 11,
+      "collections": 11,
+      "json": 10,
+      "dataclasses": 10,
+      "pathlib": 9,
+      "contextlib": 8,
+      "datetime": 7,
+      "pydantic": 7,
+      "argparse": 6,
+      "hashlib": 5,
+      "starlette": 5,
+      "os": 4,
+      "PIL": 4,
+      "threading": 4,
+      "yt_dlp": 4,
+      "respx": 4,
+      "pillow_heif": 3,
+      "secrets": 3,
+      "tempfile": 3,
+      "uuid": 3,
+      "functools": 3,
+      "urllib": 3,
+      "curl_cffi": 3,
+      "concurrent": 3,
+      "re": 3,
+      "unittest": 3,
+      "statistics": 2,
+      "subprocess": 2,
+      "httpcore": 2,
+      "contextvars": 2,
+      "random": 2,
+      "math": 2,
+      "aiohttp": 2,
+      "shutil": 1,
+      "dotenv": 1,
+      "ssl": 1,
+      "pydantic_settings": 1,
+      "uvicorn": 1,
+      "heapq": 1,
+      "itertools": 1,
+      "multiprocessing": 1,
+      "signal": 1,
+      "importlib": 1,
+      "sys": 1
+    },
+    "hits": [
+      {
+        "file": "scripts/diagnostics/repro_tiktok_proxy_pool.py",
+        "line": 114,
+        "token": "settings",
+        "text": "settings = Settings("
+      },
+      {
+        "file": "scripts/diagnostics/repro_tiktok_proxy_pool.py",
+        "line": 123,
+        "token": "settings",
+        "text": "adapter = TikTokAdapter(settings, manager)"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "from .config import Settings, get_settings"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 145,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 146,
+        "token": "get_settings",
+        "text": "configured_settings = settings or get_settings()"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 150,
+        "token": "settings",
+        "text": "configure_logging(configured_settings.log_level, configured_settings.log_format)"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 155,
+        "token": "settings",
+        "text": "configured_settings.cache_ttl_seconds,"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 156,
+        "token": "settings",
+        "text": "configured_settings.cache_max_entries,"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 159,
+        "token": "settings",
+        "text": "configured_settings.proxy_file,"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 160,
+        "token": "settings",
+        "text": "include_host=configured_settings.proxy_include_host,"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 162,
+        "token": "app.state",
+        "text": "app.state.settings = configured_settings"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 163,
+        "token": "app.state",
+        "text": "app.state.cache = cache"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 164,
+        "token": "app.state",
+        "text": "app.state.proxy_manager = proxy_manager"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 165,
+        "token": "app.state",
+        "text": "app.state.asset_downloader = AssetDownloader(configured_settings, proxy_manager)"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 166,
+        "token": "app.state",
+        "text": "app.state.image_preparation = ImagePreparationService(configured_settings)"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 167,
+        "token": "app.state",
+        "text": "app.state.tiktok = TikTokService(configured_settings, cache, proxy_manager)"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 168,
+        "token": "app.state",
+        "text": "app.state.instagram = InstagramService(configured_settings, cache)"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 169,
+        "token": "app.state",
+        "text": "app.state.telegram_client = TelegramClient(configured_settings)"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 170,
+        "token": "app.state",
+        "text": "app.state.telegram_delivery = TelegramDeliveryService("
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 171,
+        "token": "settings",
+        "text": "configured_settings,"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 173,
+        "token": "app.state",
+        "text": "app.state.tiktok,"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 174,
+        "token": "app.state",
+        "text": "app.state.asset_downloader,"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 175,
+        "token": "app.state",
+        "text": "app.state.image_preparation,"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 176,
+        "token": "app.state",
+        "text": "app.state.telegram_client,"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 177,
+        "token": "app.state",
+        "text": "instagram=app.state.instagram,"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 179,
+        "token": "app.state",
+        "text": "image_warm_task = asyncio.create_task(app.state.image_preparation.warm())"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 187,
+        "token": "app.state",
+        "text": "await app.state.telegram_client.close()"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 188,
+        "token": "app.state",
+        "text": "await app.state.image_preparation.close()"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 189,
+        "token": "app.state",
+        "text": "await app.state.instagram.close()"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 190,
+        "token": "app.state",
+        "text": "await app.state.tiktok.close()"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 191,
+        "token": "app.state",
+        "text": "await app.state.asset_downloader.close()"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 198,
+        "token": "settings",
+        "text": "version=configured_settings.app_version,"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 209,
+        "token": "request.state",
+        "text": "request.state.request_id = request_id"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 212,
+        "token": "request.state",
+        "text": "request.state.log_context = context"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 280,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", \"-\")"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 281,
+        "token": "request.state",
+        "text": "request.state.log_context.update("
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 291,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", \"-\")"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 292,
+        "token": "request.state",
+        "text": "request.state.log_context.update("
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 300,
+        "token": "request.state",
+        "text": "request_id = getattr(request.state, \"request_id\", \"-\")"
+      },
+      {
+        "file": "src/tt_scrap/app.py",
+        "line": 316,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

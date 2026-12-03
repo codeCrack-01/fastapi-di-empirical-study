@@ -1,0 +1,192 @@
+{
+  "full_name": "Kirov-Dynamics-Technology/kirov-security-core",
+  "commit_sha": "0eb6ff4a060d8f71b4a5abae261c7bcbeabe216e",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 17,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 17,
+  "coverage": {
+    "files_total": 29,
+    "files_production": 27,
+    "files_test": 2,
+    "pct_production": 0.931
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 29,
+    "py_loc": 1224,
+    "import_table": {
+      "sqlalchemy": 15,
+      "core": 14,
+      "fastapi": 13,
+      "typing": 11,
+      "models": 9,
+      "services": 8,
+      "datetime": 5,
+      "pydantic": 4,
+      "time": 3,
+      "logging": 3,
+      "os": 3,
+      "json": 2,
+      "httpx": 2,
+      "re": 2,
+      "contextlib": 1,
+      "api": 1,
+      "middleware": 1,
+      "pydantic_settings": 1,
+      "jose": 1,
+      "passlib": 1,
+      "starlette": 1,
+      "collections": 1,
+      "pytest": 1,
+      "tempfile": 1
+    },
+    "hits": [
+      {
+        "file": "server/main.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from core.config import settings"
+      },
+      {
+        "file": "server/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name, version=settings.app_version, lifespan=lifespan)"
+      },
+      {
+        "file": "server/main.py",
+        "line": 15,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True, allow_methods=[\"*\"], allow_headers=[\"*\"])"
+      },
+      {
+        "file": "server/main.py",
+        "line": 16,
+        "token": "add_middleware",
+        "text": "app.add_middleware(LoggingMiddleware)"
+      },
+      {
+        "file": "server/main.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "server/api/v1/router.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "api_router.include_router(auth_router)"
+      },
+      {
+        "file": "server/api/v1/router.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "api_router.include_router(scans_router)"
+      },
+      {
+        "file": "server/api/v1/router.py",
+        "line": 11,
+        "token": "include_router",
+        "text": "api_router.include_router(alerts_router)"
+      },
+      {
+        "file": "server/api/v1/router.py",
+        "line": 12,
+        "token": "include_router",
+        "text": "api_router.include_router(dashboard_router)"
+      },
+      {
+        "file": "server/api/v1/router.py",
+        "line": 13,
+        "token": "include_router",
+        "text": "api_router.include_router(assistant_router)"
+      },
+      {
+        "file": "server/core/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "server/core/config.py",
+        "line": 41,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "server/core/database.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "server/core/database.py",
+        "line": 5,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, echo=settings.debug)"
+      },
+      {
+        "file": "server/core/security.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from .config import settings"
+      },
+      {
+        "file": "server/core/security.py",
+        "line": 20,
+        "token": "settings",
+        "text": "expire = datetime.now(timezone.utc) + (expires_delta or timedelta(minutes=settings.access_token_expire_minutes))"
+      },
+      {
+        "file": "server/core/security.py",
+        "line": 22,
+        "token": "settings",
+        "text": "return jwt.encode(to_encode, settings.jwt_secret, algorithm=settings.jwt_algorithm)"
+      },
+      {
+        "file": "server/core/security.py",
+        "line": 26,
+        "token": "settings",
+        "text": "return jwt.decode(token, settings.jwt_secret, algorithms=[settings.jwt_algorithm])"
+      },
+      {
+        "file": "server/middleware/logging.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from core.config import settings"
+      },
+      {
+        "file": "server/middleware/logging.py",
+        "line": 8,
+        "token": "settings",
+        "text": "level=getattr(logging, settings.log_level.upper(), logging.INFO),"
+      },
+      {
+        "file": "server/services/assistant.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from core.config import settings"
+      },
+      {
+        "file": "server/services/assistant.py",
+        "line": 71,
+        "token": "settings",
+        "text": "if settings.openai_api_key:"
+      },
+      {
+        "file": "server/services/assistant.py",
+        "line": 75,
+        "token": "settings",
+        "text": "\"Authorization\": f\"Bearer {settings.openai_api_key}\","
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 23
+}

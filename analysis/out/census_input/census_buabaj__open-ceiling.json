@@ -1,0 +1,301 @@
+{
+  "full_name": "buabaj/open-ceiling",
+  "commit_sha": "2a81e48a8d158606c0e89ceb006ec685d4702c77",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 23,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 23,
+  "coverage": {
+    "files_total": 24,
+    "files_production": 18,
+    "files_test": 6,
+    "pct_production": 0.75
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 24,
+    "py_loc": 2365,
+    "import_table": {
+      "app": 30,
+      "sqlalchemy": 9,
+      "datetime": 6,
+      "typing": 6,
+      "httpx": 5,
+      "logging": 4,
+      "asyncio": 3,
+      "alembic": 3,
+      "uuid": 3,
+      "fastapi": 3,
+      "pydantic": 2,
+      "collections": 2,
+      "math": 2,
+      "astral": 2,
+      "json": 2,
+      "time": 2,
+      "contextlib": 1,
+      "ipaddress": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "re": 1,
+      "sys": 1,
+      "pythonjsonlogger": 1,
+      "zoneinfo": 1,
+      "dataclasses": 1,
+      "redis": 1,
+      "hashlib": 1,
+      "secrets": 1,
+      "itsdangerous": 1,
+      "pytest": 1,
+      "unittest": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 28,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 53,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 54,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 68,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 70,
+        "token": "settings",
+        "text": "allow_origins=[\"*\"] if settings.environment == \"development\" else settings.cors_allowed_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 71,
+        "token": "settings",
+        "text": "allow_credentials=settings.environment != \"development\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 172,
+        "token": "settings",
+        "text": "persisted_settings = preference_dict(display, preference)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 181,
+        "token": "settings",
+        "text": "snapshot.update(persisted_settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 197,
+        "token": "settings",
+        "text": "\"settings\": persisted_settings,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 315,
+        "token": "settings",
+        "text": "persisted_settings = preference_dict(display, preference)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 316,
+        "token": "settings",
+        "text": "await hub.push_settings(payload[\"sessionId\"], persisted_settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 317,
+        "token": "settings",
+        "text": "return persisted_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 528,
+        "token": "settings",
+        "text": "if settings.environment != \"development\" and origin not in settings.websocket_allowed_origins:"
+      },
+      {
+        "file": "backend/app/adapters/aircraft.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/adapters/aircraft.py",
+        "line": 75,
+        "token": "get_settings",
+        "text": "self.settings = get_settings()"
+      },
+      {
+        "file": "backend/app/adapters/aircraft.py",
+        "line": 80,
+        "token": "settings",
+        "text": "return bool(self.settings.opensky_client_id and self.settings.opensky_client_secret)"
+      },
+      {
+        "file": "backend/app/adapters/aircraft.py",
+        "line": 89,
+        "token": "settings",
+        "text": "\"client_id\": self.settings.opensky_client_id,"
+      },
+      {
+        "file": "backend/app/adapters/aircraft.py",
+        "line": 90,
+        "token": "settings",
+        "text": "\"client_secret\": self.settings.opensky_client_secret,"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 48,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "engine = create_async_engine(get_settings().database_url, pool_pre_ping=True)"
+      },
+      {
+        "file": "backend/app/realtime/hub.py",
+        "line": 90,
+        "token": "settings",
+        "text": "async def push_settings(self, session_id: str, settings: dict) -> None:"
+      },
+      {
+        "file": "backend/app/realtime/hub.py",
+        "line": 91,
+        "token": "settings",
+        "text": "\"\"\"Deliver a persisted settings snapshot when the controller socket misses a command.\"\"\""
+      },
+      {
+        "file": "backend/app/realtime/hub.py",
+        "line": 92,
+        "token": "settings",
+        "text": "command = {\"type\": \"SET_SETTINGS\", \"settings\": settings}"
+      },
+      {
+        "file": "backend/app/realtime/hub.py",
+        "line": 200,
+        "token": "settings",
+        "text": "snapshot.update(command.get(\"settings\", {}))"
+      },
+      {
+        "file": "backend/app/services/cache.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/services/cache.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "self.redis = Redis.from_url(get_settings().redis_url, decode_responses=True)"
+      },
+      {
+        "file": "backend/app/services/security.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/services/security.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "serializer = URLSafeTimedSerializer(get_settings().session_secret, salt=\"open-ceiling-role\")"
+      },
+      {
+        "file": "backend/app/services/security.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "serializer = URLSafeTimedSerializer(get_settings().session_secret, salt=\"open-ceiling-role\")"
+      },
+      {
+        "file": "backend/app/services/security.py",
+        "line": 42,
+        "token": "get_settings",
+        "text": "serializer = URLSafeTimedSerializer(get_settings().session_secret, salt=\"open-ceiling-role\")"
+      },
+      {
+        "file": "backend/tests/test_aircraft.py",
+        "line": 15,
+        "token": "settings",
+        "text": "settings = Settings("
+      },
+      {
+        "file": "backend/tests/test_aircraft.py",
+        "line": 20,
+        "token": "settings",
+        "text": "assert settings.opensky_client_id == \"client-id\""
+      },
+      {
+        "file": "backend/tests/test_aircraft.py",
+        "line": 21,
+        "token": "settings",
+        "text": "assert settings.opensky_client_secret == \"client-secret\""
+      },
+      {
+        "file": "backend/tests/test_realtime.py",
+        "line": 15,
+        "token": "settings",
+        "text": "async def test_persisted_settings_are_pushed_to_the_display(monkeypatch) -> None:"
+      },
+      {
+        "file": "backend/tests/test_realtime.py",
+        "line": 23,
+        "token": "settings",
+        "text": "await session_hub.push_settings(\"session-1\", {\"scene\": \"sunset\", \"brightness\": 0.8})"
+      },
+      {
+        "file": "backend/tests/test_realtime.py",
+        "line": 28,
+        "token": "settings",
+        "text": "\"settings\": {\"scene\": \"sunset\", \"brightness\": 0.8},"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

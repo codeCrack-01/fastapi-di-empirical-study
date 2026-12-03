@@ -1,0 +1,304 @@
+{
+  "full_name": "thealirazadev/ticket-triage",
+  "commit_sha": "1bcf31eaeaaa87c49ed6a92428574c6c163291b7",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 26,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 26,
+  "coverage": {
+    "files_total": 54,
+    "files_production": 40,
+    "files_test": 14,
+    "pct_production": 0.7407
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 54,
+    "py_loc": 5891,
+    "import_table": {
+      "app": 121,
+      "sqlalchemy": 39,
+      "fastapi": 16,
+      "logging": 12,
+      "json": 10,
+      "uuid": 9,
+      "httpx": 9,
+      "datetime": 8,
+      "pydantic": 8,
+      "alembic": 8,
+      "pytest": 6,
+      "collections": 5,
+      "os": 4,
+      "time": 4,
+      "tests": 4,
+      "sys": 3,
+      "dataclasses": 3,
+      "typing": 2,
+      "__future__": 2,
+      "evals": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "hmac": 1,
+      "starlette": 1,
+      "contextvars": 1,
+      "contextlib": 1,
+      "random": 1,
+      "math": 1,
+      "threading": 1,
+      "platform": 1,
+      "tempfile": 1,
+      "statistics": 1,
+      "argparse": 1,
+      "hashlib": 1
+    },
+    "hits": [
+      {
+        "file": "app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings, read once from the environment at startup.\"\"\""
+      },
+      {
+        "file": "app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 45,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/config.py",
+        "line": 46,
+        "token": "settings",
+        "text": "\"\"\"Return the process-wide settings, constructed once and cached.\"\"\""
+      },
+      {
+        "file": "app/deps.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"FastAPI dependencies: settings, per-request DB session, optional API key.\"\"\""
+      },
+      {
+        "file": "app/deps.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "app/deps.py",
+        "line": 13,
+        "token": "settings",
+        "text": "def settings_dep() -> Settings:"
+      },
+      {
+        "file": "app/deps.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "return get_settings()"
+      },
+      {
+        "file": "app/deps.py",
+        "line": 19,
+        "token": "app.state",
+        "text": "factory = request.app.state.session_factory"
+      },
+      {
+        "file": "app/deps.py",
+        "line": 27,
+        "token": "settings",
+        "text": "def require_api_key(request: Request, settings: Settings = Depends(settings_dep)) -> None:"
+      },
+      {
+        "file": "app/deps.py",
+        "line": 29,
+        "token": "settings",
+        "text": "expected = settings.api_key"
+      },
+      {
+        "file": "app/main.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 23,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "if settings.worker_enabled:"
+      },
+      {
+        "file": "app/main.py",
+        "line": 26,
+        "token": "app.state",
+        "text": "worker = Worker(settings, app.state.session_factory)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 29,
+        "token": "app.state",
+        "text": "app.state.worker = worker"
+      },
+      {
+        "file": "app/main.py",
+        "line": 38,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "configure_logging(settings.log_level)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "engine = make_engine(settings.database_url)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 45,
+        "token": "app.state",
+        "text": "app.state.engine = engine"
+      },
+      {
+        "file": "app/main.py",
+        "line": 46,
+        "token": "app.state",
+        "text": "app.state.session_factory = session_factory"
+      },
+      {
+        "file": "app/main.py",
+        "line": 72,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 73,
+        "token": "include_router",
+        "text": "app.include_router(tickets.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 74,
+        "token": "include_router",
+        "text": "app.include_router(webhooks.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(reviews.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "app.include_router(reply.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 77,
+        "token": "include_router",
+        "text": "app.include_router(rules.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 78,
+        "token": "include_router",
+        "text": "app.include_router(stats.router)"
+      },
+      {
+        "file": "app/routers/health.py",
+        "line": 25,
+        "token": "app.state",
+        "text": "worker = getattr(request.app.state, \"worker\", None)"
+      },
+      {
+        "file": "app/routers/reviews.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.deps import get_db, require_api_key, settings_dep"
+      },
+      {
+        "file": "app/routers/reviews.py",
+        "line": 76,
+        "token": "settings",
+        "text": "settings: Settings = Depends(settings_dep),"
+      },
+      {
+        "file": "app/routers/reviews.py",
+        "line": 99,
+        "token": "settings",
+        "text": "default_queue=settings.default_queue,"
+      },
+      {
+        "file": "app/routers/rules.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.deps import get_db, require_api_key, settings_dep"
+      },
+      {
+        "file": "app/routers/rules.py",
+        "line": 18,
+        "token": "settings",
+        "text": "def _rules_out(db: Session, settings: Settings) -> RulesOut:"
+      },
+      {
+        "file": "app/routers/rules.py",
+        "line": 30,
+        "token": "settings",
+        "text": "return RulesOut(rules=rules, default_queue=settings.default_queue)"
+      },
+      {
+        "file": "app/routers/rules.py",
+        "line": 36,
+        "token": "settings",
+        "text": "settings: Settings = Depends(settings_dep),"
+      },
+      {
+        "file": "app/routers/rules.py",
+        "line": 38,
+        "token": "settings",
+        "text": "return _rules_out(db, settings)"
+      },
+      {
+        "file": "app/routers/rules.py",
+        "line": 45,
+        "token": "settings",
+        "text": "settings: Settings = Depends(settings_dep),"
+      },
+      {
+        "file": "app/routers/rules.py",
+        "line": 50,
+        "token": "settings",
+        "text": "return _rules_out(db, settings)"
+      },
+      {
+        "file": "app/services/llm_client.py",
+        "line": 97,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, transport: httpx.BaseTransport | None = None):"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

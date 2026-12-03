@@ -1,0 +1,173 @@
+{
+  "full_name": "madsab/PingPong-tournament",
+  "commit_sha": "ac80ef1b3740debaa3d3e8b536e827a4f10b16c7",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 42,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 42,
+  "coverage": {
+    "files_total": 40,
+    "files_production": 24,
+    "files_test": 16,
+    "pct_production": 0.6
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 40,
+    "py_loc": 5072,
+    "import_table": {
+      "app": 57,
+      "sqlalchemy": 27,
+      "__future__": 12,
+      "fastapi": 7,
+      "datetime": 7,
+      "alembic": 5,
+      "typing": 4,
+      "os": 4,
+      "types": 4,
+      "sys": 2,
+      "dataclasses": 2,
+      "logging": 1,
+      "the": 1,
+      "hashlib": 1,
+      "hmac": 1,
+      "starlette": 1,
+      "enum": 1,
+      "collections": 1,
+      "itertools": 1,
+      "pydantic": 1,
+      "pytest": 1,
+      "subprocess": 1,
+      "pathlib": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/versions/20260723_0003_economy.py",
+        "line": 7,
+        "token": "settings",
+        "text": "- ``settings`` — one key/value row (the booster price)."
+      },
+      {
+        "file": "backend/alembic/versions/20260723_0003_economy.py",
+        "line": 95,
+        "token": "settings",
+        "text": "if \"settings\" not in tables:"
+      },
+      {
+        "file": "backend/alembic/versions/20260723_0003_economy.py",
+        "line": 97,
+        "token": "settings",
+        "text": "\"settings\","
+      },
+      {
+        "file": "backend/alembic/versions/20260723_0003_economy.py",
+        "line": 132,
+        "token": "settings",
+        "text": "op.drop_table(\"settings\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 22,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(public.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(fantasy.router)"
+      },
+      {
+        "file": "backend/app/models.py",
+        "line": 206,
+        "token": "settings",
+        "text": "__tablename__ = \"settings\""
+      },
+      {
+        "file": "backend/app/settings_store.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Read/write the handful of tunable globals kept in the ``settings`` table."
+      },
+      {
+        "file": "backend/app/routers/admin.py",
+        "line": 40,
+        "token": "settings",
+        "text": "from app.settings_store import get_booster_price, set_booster_price"
+      },
+      {
+        "file": "backend/app/routers/admin.py",
+        "line": 406,
+        "token": "settings",
+        "text": "@_guarded.get(\"/settings/booster-price\", response_model=BoosterPriceOut)"
+      },
+      {
+        "file": "backend/app/routers/admin.py",
+        "line": 411,
+        "token": "settings",
+        "text": "@_guarded.put(\"/settings/booster-price\", response_model=BoosterPriceOut)"
+      },
+      {
+        "file": "backend/app/routers/admin.py",
+        "line": 418,
+        "token": "include_router",
+        "text": "router.include_router(_guarded)"
+      },
+      {
+        "file": "backend/app/routers/fantasy.py",
+        "line": 39,
+        "token": "settings",
+        "text": "from app.settings_store import get_booster_price"
+      },
+      {
+        "file": "backend/tests/test_admin_pricing.py",
+        "line": 60,
+        "token": "settings",
+        "text": "resp = admin_client.get(\"/api/admin/settings/booster-price\")"
+      },
+      {
+        "file": "backend/tests/test_admin_pricing.py",
+        "line": 67,
+        "token": "settings",
+        "text": "\"/api/admin/settings/booster-price\", json={\"booster_price\": 2_000_000}"
+      },
+      {
+        "file": "backend/tests/test_admin_pricing.py",
+        "line": 71,
+        "token": "settings",
+        "text": "admin_client.get(\"/api/admin/settings/booster-price\").json()[\"booster_price\"]"
+      },
+      {
+        "file": "backend/tests/test_admin_pricing.py",
+        "line": 78,
+        "token": "settings",
+        "text": "\"/api/admin/settings/booster-price\", json={\"booster_price\": -1}"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 20
+}

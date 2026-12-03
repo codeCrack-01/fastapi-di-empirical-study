@@ -1,0 +1,203 @@
+{
+  "full_name": "kuldeep27396/nucleus-search-engine",
+  "commit_sha": "9e8886b2000becabfaacab475c6b841869f94ce9",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 9,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 9,
+  "coverage": {
+    "files_total": 30,
+    "files_production": 26,
+    "files_test": 4,
+    "pct_production": 0.8667
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 30,
+    "py_loc": 1742,
+    "import_table": {
+      "data_plane": 45,
+      "sqlalchemy": 17,
+      "typing": 7,
+      "pydantic": 6,
+      "fastapi": 6,
+      "datetime": 4,
+      "control_plane": 3,
+      "pydantic_settings": 2,
+      "jwt": 2,
+      "cryptography": 2,
+      "uvicorn": 2,
+      "os": 2,
+      "uuid": 2,
+      "time": 1,
+      "abc": 1,
+      "glob": 1,
+      "numpy": 1,
+      "sentence_transformers": 1,
+      "openai": 1,
+      "json": 1,
+      "redis": 1,
+      "httpx": 1,
+      "pgvector": 1
+    },
+    "hits": [
+      {
+        "file": "config/settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "config/settings.py",
+        "line": 13,
+        "token": "settings",
+        "text": "# Other settings can be added as needed"
+      },
+      {
+        "file": "control_plane/main.py",
+        "line": 14,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "data_plane/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "data_plane/config.py",
+        "line": 34,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "data_plane/database.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from data_plane.config import settings"
+      },
+      {
+        "file": "data_plane/database.py",
+        "line": 10,
+        "token": "settings",
+        "text": "settings.DATABASE_URL, echo=settings.DEBUG, future=True, pool_size=20, max_overflow=10"
+      },
+      {
+        "file": "data_plane/main.py",
+        "line": 29,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "data_plane/ingestion/embedder.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from data_plane.config import settings"
+      },
+      {
+        "file": "data_plane/ingestion/embedder.py",
+        "line": 14,
+        "token": "settings",
+        "text": "self.provider = settings.EMBEDDING_PROVIDER.lower()"
+      },
+      {
+        "file": "data_plane/ingestion/embedder.py",
+        "line": 15,
+        "token": "settings",
+        "text": "self.dimension = settings.EMBEDDING_DIMENSION"
+      },
+      {
+        "file": "data_plane/ingestion/embedder.py",
+        "line": 22,
+        "token": "settings",
+        "text": "self.st_model = SentenceTransformer(settings.EMBEDDING_MODEL_NAME)"
+      },
+      {
+        "file": "data_plane/ingestion/embedder.py",
+        "line": 64,
+        "token": "settings",
+        "text": "client = openai.OpenAI(base_url=settings.LLM_BASE_URL, api_key=settings.LLM_API_KEY)"
+      },
+      {
+        "file": "data_plane/ingestion/queue.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from data_plane.config import settings"
+      },
+      {
+        "file": "data_plane/ingestion/queue.py",
+        "line": 15,
+        "token": "settings",
+        "text": "self.redis_url = settings.REDIS_URL"
+      },
+      {
+        "file": "data_plane/ingestion/queue.py",
+        "line": 16,
+        "token": "settings",
+        "text": "self.stream_name = settings.REDIS_STREAM_NAME"
+      },
+      {
+        "file": "data_plane/llm/router.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from data_plane.config import settings"
+      },
+      {
+        "file": "data_plane/llm/router.py",
+        "line": 18,
+        "token": "settings",
+        "text": "self.base_url = settings.LLM_BASE_URL.rstrip(\"/\")"
+      },
+      {
+        "file": "data_plane/llm/router.py",
+        "line": 19,
+        "token": "settings",
+        "text": "self.api_key = settings.LLM_API_KEY"
+      },
+      {
+        "file": "data_plane/llm/router.py",
+        "line": 20,
+        "token": "settings",
+        "text": "self.model = settings.LLM_MODEL"
+      },
+      {
+        "file": "data_plane/llm/router.py",
+        "line": 21,
+        "token": "settings",
+        "text": "self.temperature = settings.LLM_TEMPERATURE"
+      },
+      {
+        "file": "data_plane/models/document.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from data_plane.config import settings"
+      },
+      {
+        "file": "data_plane/models/document.py",
+        "line": 44,
+        "token": "settings",
+        "text": "embedding = Column(Vector(settings.EMBEDDING_DIMENSION))"
+      },
+      {
+        "file": "data_plane/security/license_gate.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from data_plane.config import settings"
+      },
+      {
+        "file": "data_plane/security/license_gate.py",
+        "line": 16,
+        "token": "settings",
+        "text": "self.public_key_pem = public_key_pem or settings.ED25519_PUBLIC_KEY_PEM"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 25
+}

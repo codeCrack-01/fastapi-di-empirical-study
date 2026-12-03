@@ -1,0 +1,309 @@
+{
+  "full_name": "loryanstrant/M365Copilot-Usage-Reporter",
+  "commit_sha": "a5c4a92eceec731b467faf4e6a67c39486d29851",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 42,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 42,
+  "coverage": {
+    "files_total": 47,
+    "files_production": 33,
+    "files_test": 14,
+    "pct_production": 0.7021
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 47,
+    "py_loc": 6092,
+    "import_table": {
+      "shared": 64,
+      "__future__": 43,
+      "sqlalchemy": 34,
+      "api": 18,
+      "datetime": 17,
+      "worker": 15,
+      "pytest": 11,
+      "logging": 10,
+      "fastapi": 10,
+      "collections": 9,
+      "typing": 8,
+      "alembic": 7,
+      "asyncio": 7,
+      "dataclasses": 5,
+      "httpx": 5,
+      "pydantic": 3,
+      "base64": 3,
+      "os": 3,
+      "cryptography": 3,
+      "asgi_lifespan": 3,
+      "json": 2,
+      "time": 2,
+      "apscheduler": 2,
+      "jose": 1,
+      "binascii": 1,
+      "contextlib": 1,
+      "getpass": 1,
+      "sys": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "it": 1,
+      "hashlib": 1,
+      "bcrypt": 1,
+      "tempfile": 1,
+      "pytest_asyncio": 1,
+      "starlette": 1,
+      "math": 1,
+      "random": 1,
+      "msal": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from shared.config import settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 21,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 31,
+        "token": "settings",
+        "text": "url=settings.database_url,"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from shared.config import settings"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 36,
+        "token": "settings",
+        "text": "minutes=settings.access_token_expire_minutes"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 39,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.secret_key, algorithm=_ALGORITHM)"
+      },
+      {
+        "file": "api/auth.py",
+        "line": 66,
+        "token": "settings",
+        "text": "creds.credentials, settings.secret_key, algorithms=[_ALGORITHM]"
+      },
+      {
+        "file": "api/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from shared.config import settings"
+      },
+      {
+        "file": "api/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "logging.basicConfig(level=settings.log_level)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "if not (settings.admin_username and settings.admin_password):"
+      },
+      {
+        "file": "api/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "username=settings.admin_username,"
+      },
+      {
+        "file": "api/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "password_hash=hash_password(settings.admin_password),"
+      },
+      {
+        "file": "api/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "logger.info(\"Seeded initial admin user '%s'.\", settings.admin_username)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 93,
+        "token": "settings",
+        "text": "\"environment\": settings.app_env,"
+      },
+      {
+        "file": "api/main.py",
+        "line": 103,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 104,
+        "token": "include_router",
+        "text": "app.include_router(admin.router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 105,
+        "token": "include_router",
+        "text": "app.include_router(metrics.router)"
+      },
+      {
+        "file": "api/main.py",
+        "line": 115,
+        "token": "settings",
+        "text": "``index.html`` so the client-side router handles deep links (e.g. /settings)."
+      },
+      {
+        "file": "api/main.py",
+        "line": 118,
+        "token": "settings",
+        "text": "dist = settings.frontend_dist"
+      },
+      {
+        "file": "api/routers/admin.py",
+        "line": 72,
+        "token": "get_config",
+        "text": "async def _get_config(session: AsyncSession) -> AppConfig | None:"
+      },
+      {
+        "file": "api/routers/admin.py",
+        "line": 77,
+        "token": "get_config",
+        "text": "async def get_config(session: AsyncSession = Depends(get_session)) -> AppConfigOut:"
+      },
+      {
+        "file": "api/routers/admin.py",
+        "line": 78,
+        "token": "get_config",
+        "text": "return _to_out(await _get_config(session))"
+      },
+      {
+        "file": "api/routers/admin.py",
+        "line": 87,
+        "token": "get_config",
+        "text": "cfg = await _get_config(session)"
+      },
+      {
+        "file": "api/routers/admin.py",
+        "line": 120,
+        "token": "get_config",
+        "text": "cfg = await _get_config(session)"
+      },
+      {
+        "file": "api/routers/admin.py",
+        "line": 274,
+        "token": "get_config",
+        "text": "cfg = await _get_config(session)"
+      },
+      {
+        "file": "shared/config.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "shared/config.py",
+        "line": 73,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "shared/config.py",
+        "line": 77,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "shared/crypto.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from shared.config import settings"
+      },
+      {
+        "file": "shared/crypto.py",
+        "line": 44,
+        "token": "settings",
+        "text": "if not settings.fernet_key:"
+      },
+      {
+        "file": "shared/crypto.py",
+        "line": 50,
+        "token": "settings",
+        "text": "return Fernet(coerce_fernet_key(settings.fernet_key))"
+      },
+      {
+        "file": "shared/db.py",
+        "line": 14,
+        "token": "settings",
+        "text": "from shared.config import settings"
+      },
+      {
+        "file": "shared/db.py",
+        "line": 22,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "shared/models.py",
+        "line": 121,
+        "token": "settings",
+        "text": "\"\"\"Single-row admin settings. Client secret stored Fernet-encrypted.\"\"\""
+      },
+      {
+        "file": "shared/translations.py",
+        "line": 22,
+        "token": "settings",
+        "text": "from shared.config import settings"
+      },
+      {
+        "file": "shared/translations.py",
+        "line": 104,
+        "token": "settings",
+        "text": "resolved_url = url if url is not None else settings.translations_url"
+      },
+      {
+        "file": "shared/translations.py",
+        "line": 108,
+        "token": "settings",
+        "text": "else settings.translations_refresh_hours * 3600"
+      },
+      {
+        "file": "tests/test_crypto.py",
+        "line": 33,
+        "token": "settings",
+        "text": "monkeypatch.setattr(crypto.settings, \"fernet_key\", \"not-a-real-fernet-key\")"
+      },
+      {
+        "file": "worker/backfill.py",
+        "line": 25,
+        "token": "settings",
+        "text": "from shared.config import settings"
+      },
+      {
+        "file": "worker/backfill.py",
+        "line": 165,
+        "token": "settings",
+        "text": "concurrency = adaptive_concurrency(len(user_ids), settings.ingest_concurrency)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

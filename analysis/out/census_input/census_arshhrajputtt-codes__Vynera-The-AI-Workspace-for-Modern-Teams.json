@@ -1,0 +1,290 @@
+{
+  "full_name": "arshhrajputtt-codes/Vynera-The-AI-Workspace-for-Modern-Teams",
+  "commit_sha": "2081847e9f7b02952afccf41ae032f670e141768",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 67,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 2
+  },
+  "depends_total": 67,
+  "coverage": {
+    "files_total": 83,
+    "files_production": 83,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 83,
+    "py_loc": 3199,
+    "import_table": {
+      "app": 166,
+      "sqlalchemy": 59,
+      "fastapi": 18,
+      "datetime": 10,
+      "pydantic": 8,
+      "enum": 5,
+      "collections": 4,
+      "httpx": 3,
+      "json": 2,
+      "functools": 2,
+      "pydantic_settings": 2,
+      "jose": 2,
+      "dataclasses": 1,
+      "pgvector": 1,
+      "sentence_transformers": 1,
+      "io": 1,
+      "docx": 1,
+      "pypdf": 1,
+      "pwdlib": 1,
+      "slugify": 1
+    },
+    "hits": [
+      {
+        "file": "core-service/app/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "core-service/app/main.py",
+        "line": 26,
+        "token": "settings",
+        "text": "title=settings.APP_NAME,"
+      },
+      {
+        "file": "core-service/app/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "version=settings.APP_VERSION,"
+      },
+      {
+        "file": "core-service/app/main.py",
+        "line": 31,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "core-service/app/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "allow_origins=settings.ALLOWED_ORIGINS,"
+      },
+      {
+        "file": "core-service/app/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "return {\"message\": \"Welcome to Nexora\", \"service\": \"Core Service\", \"version\": settings.APP_VERSION}"
+      },
+      {
+        "file": "core-service/app/main.py",
+        "line": 50,
+        "token": "include_router",
+        "text": "app.include_router(employees_router)"
+      },
+      {
+        "file": "core-service/app/main.py",
+        "line": 51,
+        "token": "include_router",
+        "text": "app.include_router(documents_router)"
+      },
+      {
+        "file": "core-service/app/main.py",
+        "line": 52,
+        "token": "include_router",
+        "text": "app.include_router(chat_router)"
+      },
+      {
+        "file": "core-service/app/main.py",
+        "line": 53,
+        "token": "include_router",
+        "text": "app.include_router(approvals_router)"
+      },
+      {
+        "file": "core-service/app/main.py",
+        "line": 54,
+        "token": "include_router",
+        "text": "app.include_router(analytics_router)"
+      },
+      {
+        "file": "core-service/app/core/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "core-service/app/core/config.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "core-service/app/core/config.py",
+        "line": 47,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "core-service/app/core/identity_client.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "core-service/app/core/identity_client.py",
+        "line": 19,
+        "token": "settings",
+        "text": "self.base_url = base_url or settings.IDENTITY_SERVICE_URL"
+      },
+      {
+        "file": "core-service/app/core/jwt.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "core-service/app/core/jwt.py",
+        "line": 9,
+        "token": "settings",
+        "text": "return jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])"
+      },
+      {
+        "file": "core-service/app/db/database.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "core-service/app/db/database.py",
+        "line": 6,
+        "token": "settings",
+        "text": "engine = create_engine(settings.DATABASE_URL)"
+      },
+      {
+        "file": "core-service/app/models/chunk.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "core-service/app/models/chunk.py",
+        "line": 22,
+        "token": "settings",
+        "text": "embedding = Column(Vector(settings.EMBEDDING_DIMENSIONS), nullable=False)"
+      },
+      {
+        "file": "core-service/app/services/embedding_service.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "core-service/app/services/embedding_service.py",
+        "line": 16,
+        "token": "settings",
+        "text": "_local_model = SentenceTransformer(settings.LOCAL_EMBEDDING_MODEL)"
+      },
+      {
+        "file": "core-service/app/services/embedding_service.py",
+        "line": 22,
+        "token": "settings",
+        "text": "self.api_key = api_key or settings.OPENAI_API_KEY"
+      },
+      {
+        "file": "core-service/app/services/embedding_service.py",
+        "line": 23,
+        "token": "settings",
+        "text": "self.model = model or settings.OPENAI_EMBEDDING_MODEL"
+      },
+      {
+        "file": "core-service/app/services/embedding_service.py",
+        "line": 24,
+        "token": "settings",
+        "text": "self.provider = provider or settings.EMBEDDING_PROVIDER"
+      },
+      {
+        "file": "core-service/app/services/embedding_service.py",
+        "line": 42,
+        "token": "settings",
+        "text": "f\"{settings.OLLAMA_BASE_URL}/api/embeddings\","
+      },
+      {
+        "file": "core-service/app/services/embedding_service.py",
+        "line": 43,
+        "token": "settings",
+        "text": "json={\"model\": settings.OLLAMA_EMBEDDING_MODEL, \"prompt\": text},"
+      },
+      {
+        "file": "core-service/app/services/embedding_service.py",
+        "line": 50,
+        "token": "settings",
+        "text": "f\"{exc.response.text} (have you run: ollama pull {settings.OLLAMA_EMBEDDING_MODEL})\","
+      },
+      {
+        "file": "core-service/app/services/ingestion_service.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "core-service/app/services/ingestion_service.py",
+        "line": 50,
+        "token": "settings",
+        "text": "chunk_size = chunk_size_tokens or settings.CHUNK_SIZE_TOKENS"
+      },
+      {
+        "file": "core-service/app/services/ingestion_service.py",
+        "line": 51,
+        "token": "settings",
+        "text": "overlap = overlap_tokens or settings.CHUNK_OVERLAP_TOKENS"
+      },
+      {
+        "file": "core-service/app/services/llm_service.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "core-service/app/services/llm_service.py",
+        "line": 15,
+        "token": "settings",
+        "text": "self.api_key = api_key or settings.ANTHROPIC_API_KEY"
+      },
+      {
+        "file": "core-service/app/services/llm_service.py",
+        "line": 16,
+        "token": "settings",
+        "text": "self.provider = provider or settings.LLM_PROVIDER"
+      },
+      {
+        "file": "core-service/app/services/llm_service.py",
+        "line": 71,
+        "token": "settings",
+        "text": "ollama_model = model if model and not model.startswith(\"claude\") else settings.OLLAMA_MODEL"
+      },
+      {
+        "file": "core-service/app/services/llm_service.py",
+        "line": 85,
+        "token": "settings",
+        "text": "\"POST\", f\"{settings.OLLAMA_BASE_URL}/api/chat\", json=payload, timeout=120.0"
+      },
+      {
+        "file": "core-service/app/services/vector_search_service.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "core-service/app/services/vector_search_service.py",
+        "line": 21,
+        "token": "settings",
+        "text": "db, employee_id, query_embedding, top_k or settings.TOP_K_CHUNKS"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

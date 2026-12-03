@@ -1,0 +1,242 @@
+{
+  "full_name": "GiuBlockchainDEV/greenhouse-os-5.0",
+  "commit_sha": "3dd90ca68076d143727eb8eaf2787796d074e6a5",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 39,
+    "files_production": 39,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 39,
+    "py_loc": 3966,
+    "import_table": {
+      "app": 71,
+      "datetime": 7,
+      "fastapi": 6,
+      "pydantic": 6,
+      "math": 6,
+      "enum": 4,
+      "uuid": 4,
+      "httpx": 3,
+      "dataclasses": 2,
+      "time": 2,
+      "json": 2,
+      "abc": 1,
+      "pydantic_settings": 1,
+      "typing": 1,
+      "__future__": 1,
+      "logging": 1,
+      "argparse": 1,
+      "asyncio": 1,
+      "statistics": 1,
+      "websockets": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 16,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 20,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 23,
+        "token": "settings",
+        "text": "allow_origin_regex=settings.cors_origin_regex,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(ai_router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(export_router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(data_router, prefix=settings.api_prefix)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "return {\"status\": \"healthy\", \"version\": settings.app_version}"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "@app.post(f\"{settings.api_prefix}/simulation/run\", response_model=SimulationResponse)"
+      },
+      {
+        "file": "backend/app/ai/providers/gemini_provider.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/ai/providers/gemini_provider.py",
+        "line": 15,
+        "token": "settings",
+        "text": "return settings.gemini_model"
+      },
+      {
+        "file": "backend/app/ai/providers/gemini_provider.py",
+        "line": 18,
+        "token": "settings",
+        "text": "return bool(settings.gemini_api_key)"
+      },
+      {
+        "file": "backend/app/ai/providers/gemini_provider.py",
+        "line": 25,
+        "token": "settings",
+        "text": "if not settings.gemini_api_key:"
+      },
+      {
+        "file": "backend/app/ai/providers/gemini_provider.py",
+        "line": 38,
+        "token": "settings",
+        "text": "f\"{settings.gemini_base_url}/v1beta/models/\""
+      },
+      {
+        "file": "backend/app/ai/providers/gemini_provider.py",
+        "line": 39,
+        "token": "settings",
+        "text": "f\"{used_model}:generateContent?key={settings.gemini_api_key}\""
+      },
+      {
+        "file": "backend/app/core/__init__.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/core/__init__.py",
+        "line": 5,
+        "token": "settings",
+        "text": "__all__ = [\"settings\"]"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "\"\"\"Runtime settings loaded from environment or .env file.\"\"\""
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 35,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/data/greenhouse_service.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/data/greenhouse_service.py",
+        "line": 29,
+        "token": "settings",
+        "text": "return \"supabase\" if settings.supabase_configured else \"in_memory\""
+      },
+      {
+        "file": "backend/app/data/greenhouse_service.py",
+        "line": 32,
+        "token": "settings",
+        "text": "key = user_token or settings.supabase_service_role_key or settings.supabase_anon_key"
+      },
+      {
+        "file": "backend/app/data/greenhouse_service.py",
+        "line": 34,
+        "token": "settings",
+        "text": "\"apikey\": settings.supabase_anon_key,"
+      },
+      {
+        "file": "backend/app/data/greenhouse_service.py",
+        "line": 41,
+        "token": "settings",
+        "text": "if not settings.supabase_configured:"
+      },
+      {
+        "file": "backend/app/data/greenhouse_service.py",
+        "line": 49,
+        "token": "settings",
+        "text": "url = f\"{settings.supabase_url}/rest/v1/greenhouses?user_id=eq.{user_id}&order=updated_at.desc\""
+      },
+      {
+        "file": "backend/app/data/greenhouse_service.py",
+        "line": 76,
+        "token": "settings",
+        "text": "if not settings.supabase_configured:"
+      },
+      {
+        "file": "backend/app/data/greenhouse_service.py",
+        "line": 84,
+        "token": "settings",
+        "text": "url = f\"{settings.supabase_url}/rest/v1/greenhouses\""
+      },
+      {
+        "file": "backend/app/data/greenhouse_service.py",
+        "line": 93,
+        "token": "settings",
+        "text": "if not settings.supabase_configured:"
+      },
+      {
+        "file": "backend/app/data/greenhouse_service.py",
+        "line": 102,
+        "token": "settings",
+        "text": "f\"{settings.supabase_url}/rest/v1/greenhouses\""
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 32
+}

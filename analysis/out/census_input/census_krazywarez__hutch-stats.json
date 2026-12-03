@@ -1,0 +1,293 @@
+{
+  "full_name": "krazywarez/hutch-stats",
+  "commit_sha": "e59328fc7aad5869b2c3f0fc23dd1d8f39dad15c",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 20,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 20,
+  "coverage": {
+    "files_total": 45,
+    "files_production": 35,
+    "files_test": 10,
+    "pct_production": 0.7778
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 45,
+    "py_loc": 5408,
+    "import_table": {
+      "srht_contrib": 93,
+      "sqlalchemy": 46,
+      "__future__": 30,
+      "datetime": 15,
+      "fastapi": 12,
+      "alembic": 10,
+      "logging": 7,
+      "copy": 5,
+      "typing": 4,
+      "dataclasses": 4,
+      "collections": 3,
+      "pathlib": 3,
+      "pydantic": 2,
+      "httpx": 2,
+      "pytest": 2,
+      "os": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "apscheduler": 1,
+      "argparse": 1,
+      "re": 1,
+      "time": 1
+    },
+    "hits": [
+      {
+        "file": "src/srht_contrib/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/srht_contrib/config.py",
+        "line": 66,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/srht_contrib/db.py",
+        "line": 15,
+        "token": "settings",
+        "text": "def make_engine(settings: Settings) -> Engine:"
+      },
+      {
+        "file": "src/srht_contrib/db.py",
+        "line": 17,
+        "token": "settings",
+        "text": "if settings.database_url.startswith(\"sqlite\"):"
+      },
+      {
+        "file": "src/srht_contrib/db.py",
+        "line": 20,
+        "token": "settings",
+        "text": "\"timeout\": settings.sqlite_busy_timeout_seconds,"
+      },
+      {
+        "file": "src/srht_contrib/db.py",
+        "line": 23,
+        "token": "settings",
+        "text": "if settings.database_url in {\"sqlite://\", \"sqlite:///:memory:\"}:"
+      },
+      {
+        "file": "src/srht_contrib/db.py",
+        "line": 25,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url, **engine_kwargs)"
+      },
+      {
+        "file": "src/srht_contrib/db.py",
+        "line": 27,
+        "token": "settings",
+        "text": "if settings.database_url.startswith(\"sqlite\"):"
+      },
+      {
+        "file": "src/srht_contrib/db.py",
+        "line": 31,
+        "token": "settings",
+        "text": "cursor.execute(f\"PRAGMA busy_timeout = {int(settings.sqlite_busy_timeout_seconds * 1000)}\")"
+      },
+      {
+        "file": "src/srht_contrib/db.py",
+        "line": 32,
+        "token": "settings",
+        "text": "if settings.database_url not in {\"sqlite://\", \"sqlite:///:memory:\"}:"
+      },
+      {
+        "file": "src/srht_contrib/db.py",
+        "line": 40,
+        "token": "settings",
+        "text": "def make_session_factory(settings: Settings) -> sessionmaker[Session]:"
+      },
+      {
+        "file": "src/srht_contrib/db.py",
+        "line": 41,
+        "token": "settings",
+        "text": "engine = make_engine(settings)"
+      },
+      {
+        "file": "src/srht_contrib/db.py",
+        "line": 55,
+        "token": "app.state",
+        "text": "session_factory = getattr(request.app.state, \"session_factory\", None)"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from srht_contrib.config import Settings, get_settings"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 28,
+        "token": "settings",
+        "text": "def build_poller(settings: Settings) -> PollerService:"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 29,
+        "token": "settings",
+        "text": "todo_client = SourceHutGraphQLClient(settings.todo_srht_endpoint, settings.srht_token, request_delay=settings.srht_request_delay_seconds)"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 30,
+        "token": "settings",
+        "text": "git_client = SourceHutGraphQLClient(settings.git_srht_endpoint, settings.srht_token, request_delay=settings.srht_request_delay_seconds)"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "todo_service = TodoIngestionService(todo_client, settings)"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "git_service = GitIngestionService(git_client, settings)"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "return PollerService(todo_service=todo_service, git_service=git_service, settings=settings)"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "settings: Settings | None = None,"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "app_settings = settings or get_settings()"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "app_engine = engine or make_engine(app_settings)"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 52,
+        "token": "settings",
+        "text": "actor_identity_resolver = ActorIdentityResolver(app_settings.actor_aliases_json)"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "app_poller = poller or build_poller(app_settings)"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 58,
+        "token": "app.state",
+        "text": "app.state.poller = app_poller"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 59,
+        "token": "app.state",
+        "text": "app.state.settings = app_settings"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 60,
+        "token": "app.state",
+        "text": "app.state.engine = app_engine"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 61,
+        "token": "app.state",
+        "text": "app.state.session_factory = app_session_factory"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 62,
+        "token": "app.state",
+        "text": "app.state.actor_identity_resolver = actor_identity_resolver"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 64,
+        "token": "settings",
+        "text": "if app_settings.enable_scheduler:"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 69,
+        "token": "settings",
+        "text": "seconds=app_settings.poll_interval_seconds,"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 76,
+        "token": "app.state",
+        "text": "app.state.scheduler = scheduler"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 85,
+        "token": "settings",
+        "text": "app = FastAPI(title=app_settings.app_name, lifespan=lifespan)"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 87,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 88,
+        "token": "include_router",
+        "text": "app.include_router(contributions_router)"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 89,
+        "token": "include_router",
+        "text": "app.include_router(repositories_router)"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 94,
+        "token": "app.state",
+        "text": "settings: Settings = app.state.settings"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 95,
+        "token": "app.state",
+        "text": "poller: PollerService = app.state.poller"
+      },
+      {
+        "file": "src/srht_contrib/main.py",
+        "line": 96,
+        "token": "app.state",
+        "text": "session_factory: sessionmaker[Session] = app.state.session_factory"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

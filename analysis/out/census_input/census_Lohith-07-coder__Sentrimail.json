@@ -1,0 +1,302 @@
+{
+  "full_name": "Lohith-07-coder/Sentrimail",
+  "commit_sha": "6da7bf5faeb51b5a8f10923f3d67cdaad2fc619a",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 6,
+    "security_total": 0,
+    "annotated_depends_total": 12,
+    "yield_dep_total": 0
+  },
+  "depends_total": 6,
+  "coverage": {
+    "files_total": 29,
+    "files_production": 28,
+    "files_test": 1,
+    "pct_production": 0.9655
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 29,
+    "py_loc": 2502,
+    "import_table": {
+      "app": 48,
+      "fastapi": 19,
+      "typing": 14,
+      "pathlib": 8,
+      "os": 7,
+      "datetime": 5,
+      "sys": 4,
+      "pydantic": 4,
+      "json": 4,
+      "logging": 3,
+      "deep_translator": 3,
+      "uvicorn": 2,
+      "jwt": 2,
+      "csv": 2,
+      "math": 2,
+      "re": 2,
+      "apscheduler": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "types": 1,
+      "pymongo": 1,
+      "uuid": 1,
+      "io": 1,
+      "transformers": 1,
+      "hashlib": 1,
+      "langdetect": 1,
+      "smtplib": 1,
+      "email": 1,
+      "tempfile": 1,
+      "whisper": 1,
+      "__future__": 1,
+      "collections": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 4,
+        "token": "settings",
+        "text": "Assembles settings, logging, database initialization, background scheduler,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 24,
+        "token": "get_settings",
+        "text": "configure_logging(get_settings())"
+      },
+      {
+        "file": "app/main.py",
+        "line": 30,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 45,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "app.include_router(user_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "app.include_router(admin_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 57,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/core/config.py",
+        "line": 58,
+        "token": "settings",
+        "text": "\"\"\"Return the process-wide immutable settings instance.\"\"\""
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 36,
+        "token": "settings",
+        "text": "def configure_logging(settings: Settings) -> None:"
+      },
+      {
+        "file": "app/core/logging.py",
+        "line": 48,
+        "token": "settings",
+        "text": "root_logger.setLevel(logging.DEBUG if settings.debug else logging.INFO)"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 16,
+        "token": "settings",
+        "text": "def _signing_key(settings: Settings) -> str:"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 18,
+        "token": "settings",
+        "text": "key = settings.jwt_secret_key or settings.secret_key"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 28,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 38,
+        "token": "settings",
+        "text": "return jwt.encode(payload, _signing_key(settings), algorithm=settings.jwt_algorithm)"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 47,
+        "token": "settings",
+        "text": "expires_delta=timedelta(minutes=settings.access_token_expire_minutes),"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 53,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 57,
+        "token": "settings",
+        "text": "expires_delta=timedelta(days=settings.refresh_token_expire_days),"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 63,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/core/security.py",
+        "line": 65,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, _signing_key(settings), algorithms=[settings.jwt_algorithm])"
+      },
+      {
+        "file": "app/services/auth_service.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/services/auth_service.py",
+        "line": 97,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/services/auth_service.py",
+        "line": 99,
+        "token": "settings",
+        "text": "key=settings.session_cookie_name,"
+      },
+      {
+        "file": "app/services/auth_service.py",
+        "line": 102,
+        "token": "settings",
+        "text": "secure=settings.secure_cookies,"
+      },
+      {
+        "file": "app/services/auth_service.py",
+        "line": 103,
+        "token": "settings",
+        "text": "max_age=settings.access_token_expire_minutes * 60,"
+      },
+      {
+        "file": "app/services/auth_service.py",
+        "line": 104,
+        "token": "settings",
+        "text": "samesite=settings.cookie_samesite,"
+      },
+      {
+        "file": "app/services/auth_service.py",
+        "line": 107,
+        "token": "settings",
+        "text": "key=settings.refresh_cookie_name,"
+      },
+      {
+        "file": "app/services/auth_service.py",
+        "line": 110,
+        "token": "settings",
+        "text": "secure=settings.secure_cookies,"
+      },
+      {
+        "file": "app/services/auth_service.py",
+        "line": 111,
+        "token": "settings",
+        "text": "max_age=settings.refresh_token_expire_days * 86_400,"
+      },
+      {
+        "file": "app/services/auth_service.py",
+        "line": 112,
+        "token": "settings",
+        "text": "samesite=settings.cookie_samesite,"
+      },
+      {
+        "file": "app/services/auth_service.py",
+        "line": 117,
+        "token": "get_settings",
+        "text": "token = request.cookies.get(get_settings().session_cookie_name)"
+      },
+      {
+        "file": "app/services/auth_service.py",
+        "line": 132,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/services/auth_service.py",
+        "line": 133,
+        "token": "settings",
+        "text": "token = request.cookies.get(settings.refresh_cookie_name)"
+      },
+      {
+        "file": "app/services/auth_service.py",
+        "line": 152,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/services/auth_service.py",
+        "line": 153,
+        "token": "settings",
+        "text": "response.delete_cookie(settings.session_cookie_name, samesite=settings.cookie_samesite)"
+      },
+      {
+        "file": "app/services/auth_service.py",
+        "line": 154,
+        "token": "settings",
+        "text": "response.delete_cookie(settings.refresh_cookie_name, samesite=settings.cookie_samesite)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

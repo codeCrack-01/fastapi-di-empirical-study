@@ -1,0 +1,299 @@
+{
+  "full_name": "breim/TAlib-altcoins-api",
+  "commit_sha": "ad12f93079856f9d36c91effea4161a6d371e6ba",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 0
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 24,
+    "files_production": 15,
+    "files_test": 9,
+    "pct_production": 0.625
+  },
+  "stars_gh": 24,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 24,
+    "py_loc": 1173,
+    "import_table": {
+      "talib_altcoins_api": 31,
+      "__future__": 16,
+      "fastapi": 8,
+      "pytest": 6,
+      "slowapi": 4,
+      "typing": 4,
+      "functools": 3,
+      "structlog": 3,
+      "asgi_correlation_id": 2,
+      "pydantic": 2,
+      "threading": 2,
+      "ccxt": 2,
+      "math": 2,
+      "collections": 2,
+      "numpy": 2,
+      "uvicorn": 1,
+      "prometheus_fastapi_instrumentator": 1,
+      "re": 1,
+      "anyio": 1,
+      "cachetools": 1,
+      "pydantic_settings": 1,
+      "tenacity": 1,
+      "logging": 1,
+      "sys": 1,
+      "sentry_sdk": 1,
+      "pandas": 1,
+      "talib": 1,
+      "os": 1,
+      "concurrent": 1
+    },
+    "hits": [
+      {
+        "file": "src/talib_altcoins_api/__main__.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from talib_altcoins_api.core.config import get_settings"
+      },
+      {
+        "file": "src/talib_altcoins_api/__main__.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/talib_altcoins_api/__main__.py",
+        "line": 12,
+        "token": "settings",
+        "text": "host=settings.host,"
+      },
+      {
+        "file": "src/talib_altcoins_api/__main__.py",
+        "line": 13,
+        "token": "settings",
+        "text": "port=settings.port,"
+      },
+      {
+        "file": "src/talib_altcoins_api/__main__.py",
+        "line": 14,
+        "token": "settings",
+        "text": "reload=settings.reload,"
+      },
+      {
+        "file": "src/talib_altcoins_api/__main__.py",
+        "line": 15,
+        "token": "settings",
+        "text": "workers=1 if settings.reload else settings.workers,"
+      },
+      {
+        "file": "src/talib_altcoins_api/__main__.py",
+        "line": 18,
+        "token": "settings",
+        "text": "forwarded_allow_ips=settings.forwarded_allow_ips,"
+      },
+      {
+        "file": "src/talib_altcoins_api/main.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from talib_altcoins_api.core.config import get_settings"
+      },
+      {
+        "file": "src/talib_altcoins_api/main.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/talib_altcoins_api/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "configure_logging(settings)"
+      },
+      {
+        "file": "src/talib_altcoins_api/main.py",
+        "line": 22,
+        "token": "settings",
+        "text": "configure_sentry(settings)"
+      },
+      {
+        "file": "src/talib_altcoins_api/main.py",
+        "line": 30,
+        "token": "app.state",
+        "text": "app.state.limiter = indicators_limiter"
+      },
+      {
+        "file": "src/talib_altcoins_api/main.py",
+        "line": 32,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SlowAPIMiddleware)"
+      },
+      {
+        "file": "src/talib_altcoins_api/main.py",
+        "line": 34,
+        "token": "add_middleware",
+        "text": "app.add_middleware(CorrelationIdMiddleware)"
+      },
+      {
+        "file": "src/talib_altcoins_api/main.py",
+        "line": 35,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/talib_altcoins_api/main.py",
+        "line": 37,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_allow_origins,"
+      },
+      {
+        "file": "src/talib_altcoins_api/main.py",
+        "line": 43,
+        "token": "include_router",
+        "text": "app.include_router(health_router)"
+      },
+      {
+        "file": "src/talib_altcoins_api/main.py",
+        "line": 44,
+        "token": "include_router",
+        "text": "app.include_router(indicators_router)"
+      },
+      {
+        "file": "src/talib_altcoins_api/main.py",
+        "line": 46,
+        "token": "settings",
+        "text": "if settings.metrics_enabled:"
+      },
+      {
+        "file": "src/talib_altcoins_api/api/indicators.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from talib_altcoins_api.core.config import Settings, get_settings"
+      },
+      {
+        "file": "src/talib_altcoins_api/api/indicators.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "return TTLCache(maxsize=512, ttl=get_settings().cache_ttl_seconds)"
+      },
+      {
+        "file": "src/talib_altcoins_api/api/indicators.py",
+        "line": 50,
+        "token": "settings",
+        "text": "def _settings_rate_limit_key() -> str:"
+      },
+      {
+        "file": "src/talib_altcoins_api/api/indicators.py",
+        "line": 51,
+        "token": "get_settings",
+        "text": "return get_settings().rate_limit"
+      },
+      {
+        "file": "src/talib_altcoins_api/api/indicators.py",
+        "line": 57,
+        "token": "get_settings",
+        "text": "storage_uri=get_settings().rate_limit_storage_uri,"
+      },
+      {
+        "file": "src/talib_altcoins_api/api/indicators.py",
+        "line": 65,
+        "token": "settings",
+        "text": "def _params_from_settings(settings: Settings) -> IndicatorParams:"
+      },
+      {
+        "file": "src/talib_altcoins_api/api/indicators.py",
+        "line": 67,
+        "token": "settings",
+        "text": "adx_period=settings.adx_period,"
+      },
+      {
+        "file": "src/talib_altcoins_api/api/indicators.py",
+        "line": 68,
+        "token": "settings",
+        "text": "rsi_period=settings.rsi_period,"
+      },
+      {
+        "file": "src/talib_altcoins_api/api/indicators.py",
+        "line": 69,
+        "token": "settings",
+        "text": "sma_short_period=settings.sma_short_period,"
+      },
+      {
+        "file": "src/talib_altcoins_api/api/indicators.py",
+        "line": 70,
+        "token": "settings",
+        "text": "sma_mid_period=settings.sma_mid_period,"
+      },
+      {
+        "file": "src/talib_altcoins_api/api/indicators.py",
+        "line": 71,
+        "token": "settings",
+        "text": "sma_long_period=settings.sma_long_period,"
+      },
+      {
+        "file": "src/talib_altcoins_api/api/indicators.py",
+        "line": 72,
+        "token": "settings",
+        "text": "ma_50_period=settings.ma_50_period,"
+      },
+      {
+        "file": "src/talib_altcoins_api/api/indicators.py",
+        "line": 73,
+        "token": "settings",
+        "text": "ma_100_period=settings.ma_100_period,"
+      },
+      {
+        "file": "src/talib_altcoins_api/api/indicators.py",
+        "line": 74,
+        "token": "settings",
+        "text": "macd_fast=settings.macd_fast,"
+      },
+      {
+        "file": "src/talib_altcoins_api/api/indicators.py",
+        "line": 75,
+        "token": "settings",
+        "text": "macd_slow=settings.macd_slow,"
+      },
+      {
+        "file": "src/talib_altcoins_api/api/indicators.py",
+        "line": 76,
+        "token": "settings",
+        "text": "macd_signal=settings.macd_signal,"
+      },
+      {
+        "file": "src/talib_altcoins_api/api/indicators.py",
+        "line": 77,
+        "token": "settings",
+        "text": "linear_reg_period=settings.linear_reg_period,"
+      },
+      {
+        "file": "src/talib_altcoins_api/api/indicators.py",
+        "line": 94,
+        "token": "settings",
+        "text": "@limiter.limit(_settings_rate_limit_key)"
+      },
+      {
+        "file": "src/talib_altcoins_api/api/indicators.py",
+        "line": 99,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "src/talib_altcoins_api/api/indicators.py",
+        "line": 120,
+        "token": "settings",
+        "text": "params = _params_from_settings(settings)"
+      },
+      {
+        "file": "src/talib_altcoins_api/core/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

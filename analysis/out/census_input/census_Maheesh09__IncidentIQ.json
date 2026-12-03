@@ -1,0 +1,312 @@
+{
+  "full_name": "Maheesh09/IncidentIQ",
+  "commit_sha": "b8e7525bd39b9e0078cebd3463d79d2299d83d11",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 10,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 10,
+  "coverage": {
+    "files_total": 56,
+    "files_production": 53,
+    "files_test": 3,
+    "pct_production": 0.9464
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 56,
+    "py_loc": 6489,
+    "import_table": {
+      "__future__": 34,
+      "sqlalchemy": 34,
+      "logging": 26,
+      "datetime": 18,
+      "typing": 15,
+      "tools": 13,
+      "config": 12,
+      "pipeline": 12,
+      "alembic": 11,
+      "utils": 11,
+      "database": 8,
+      "json": 8,
+      "models": 8,
+      "fastapi": 7,
+      "asyncio": 6,
+      "httpx": 6,
+      "langchain_google_genai": 5,
+      "langchain_core": 5,
+      "agents": 5,
+      "uuid": 4,
+      "google.cloud": 3,
+      "routers": 2,
+      "re": 2,
+      "pydantic": 2,
+      "ipaddress": 2,
+      "hashlib": 2,
+      "hmac": 2,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "prometheus_fastapi_instrumentator": 1,
+      "middleware": 1,
+      "starlette": 1,
+      "langgraph": 1,
+      "triage": 1,
+      "boto3": 1,
+      "abc": 1,
+      "google.oauth2": 1,
+      "secrets": 1,
+      "string": 1,
+      "google.api_core": 1,
+      "socket": 1,
+      "urllib": 1
+    },
+    "hits": [
+      {
+        "file": "config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "config.py",
+        "line": 10,
+        "token": "settings",
+        "text": "All values are read from a .env file at startup via pydantic-settings."
+      },
+      {
+        "file": "config.py",
+        "line": 52,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "database.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "database.py",
+        "line": 18,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "database.py",
+        "line": 31,
+        "token": "settings",
+        "text": "connect_args={\"ssl\": \"require\"} if \"neon.tech\" in settings.database_url else {},"
+      },
+      {
+        "file": "main.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "if not settings.cors_allowed_origins:"
+      },
+      {
+        "file": "main.py",
+        "line": 44,
+        "token": "settings",
+        "text": "if \"*\" in settings.cors_allowed_origins:"
+      },
+      {
+        "file": "main.py",
+        "line": 64,
+        "token": "add_middleware",
+        "text": "app.add_middleware(APIKeyMiddleware)"
+      },
+      {
+        "file": "main.py",
+        "line": 65,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "main.py",
+        "line": 67,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_allowed_origins,"
+      },
+      {
+        "file": "main.py",
+        "line": 73,
+        "token": "include_router",
+        "text": "app.include_router(incidents.router)"
+      },
+      {
+        "file": "main.py",
+        "line": 74,
+        "token": "include_router",
+        "text": "app.include_router(reports.router)"
+      },
+      {
+        "file": "main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(management.router)"
+      },
+      {
+        "file": "agents/deploy_correlation.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "agents/deploy_correlation.py",
+        "line": 27,
+        "token": "settings",
+        "text": "google_api_key=settings.gemini_api_key,"
+      },
+      {
+        "file": "agents/log_analysis.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "agents/log_analysis.py",
+        "line": 24,
+        "token": "settings",
+        "text": "google_api_key=settings.gemini_api_key,"
+      },
+      {
+        "file": "agents/report.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "agents/report.py",
+        "line": 18,
+        "token": "settings",
+        "text": "google_api_key=settings.gemini_api_key,"
+      },
+      {
+        "file": "agents/synthesis.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "agents/synthesis.py",
+        "line": 22,
+        "token": "settings",
+        "text": "google_api_key=settings.gemini_api_key,"
+      },
+      {
+        "file": "agents/triage.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "agents/triage.py",
+        "line": 16,
+        "token": "settings",
+        "text": "LOOKBACK_MINUTES = settings.default_lookback_minutes"
+      },
+      {
+        "file": "agents/triage.py",
+        "line": 28,
+        "token": "settings",
+        "text": "google_api_key=settings.gemini_api_key,"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 18,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 57,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "middleware/auth.py",
+        "line": 157,
+        "token": "request.state",
+        "text": "request.state.organisation_id = str(organisation.id)"
+      },
+      {
+        "file": "middleware/auth.py",
+        "line": 158,
+        "token": "request.state",
+        "text": "request.state.organisation_name = organisation.name"
+      },
+      {
+        "file": "middleware/auth.py",
+        "line": 159,
+        "token": "request.state",
+        "text": "request.state.api_key_id = str(api_key.id)"
+      },
+      {
+        "file": "routers/incidents.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from config import settings"
+      },
+      {
+        "file": "routers/incidents.py",
+        "line": 45,
+        "token": "request.state",
+        "text": "organisation_id_str: str | None = getattr(http_request.state, \"organisation_id\", None)"
+      },
+      {
+        "file": "routers/incidents.py",
+        "line": 149,
+        "token": "settings",
+        "text": "if log_size_bytes > settings.max_log_size_bytes:"
+      },
+      {
+        "file": "routers/incidents.py",
+        "line": 152,
+        "token": "settings",
+        "text": "detail=f\"Log file exceeds maximum size of {settings.max_log_size_bytes // (1024 * 1024)}MB\""
+      },
+      {
+        "file": "routers/management.py",
+        "line": 120,
+        "token": "request.state",
+        "text": "organisation_id = request.state.organisation_id"
+      },
+      {
+        "file": "routers/management.py",
+        "line": 222,
+        "token": "request.state",
+        "text": "organisation_id = request.state.organisation_id"
+      },
+      {
+        "file": "routers/management.py",
+        "line": 279,
+        "token": "request.state",
+        "text": "organisation_id = request.state.organisation_id"
+      },
+      {
+        "file": "routers/management.py",
+        "line": 350,
+        "token": "request.state",
+        "text": "organisation_id = request.state.organisation_id"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

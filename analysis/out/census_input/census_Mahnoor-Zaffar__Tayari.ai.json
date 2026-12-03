@@ -1,0 +1,325 @@
+{
+  "full_name": "Mahnoor-Zaffar/Tayari.ai",
+  "commit_sha": "f76834b262f6b6daac6a2c060710ffbebda80611",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 122,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 2
+  },
+  "depends_total": 122,
+  "coverage": {
+    "files_total": 254,
+    "files_production": 188,
+    "files_test": 66,
+    "pct_production": 0.7402
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 254,
+    "py_loc": 25441,
+    "import_table": {
+      "features": 249,
+      "__future__": 141,
+      "core": 113,
+      "sqlalchemy": 88,
+      "ai": 83,
+      "uuid": 66,
+      "datetime": 49,
+      "pytest": 49,
+      "fastapi": 42,
+      "evaluation": 37,
+      "typing": 35,
+      "logging": 33,
+      "judge": 33,
+      "collections": 31,
+      "main": 21,
+      "unittest": 19,
+      "pydantic": 18,
+      "time": 16,
+      "dataclasses": 16,
+      "pathlib": 15,
+      "alembic": 14,
+      "asyncio": 13,
+      "httpx": 13,
+      "workers": 11,
+      "json": 11,
+      "re": 7,
+      "pytest_asyncio": 7,
+      "abc": 4,
+      "redis": 4,
+      "jose": 4,
+      "contextlib": 3,
+      "websockets": 3,
+      "io": 3,
+      "enum": 3,
+      "types": 3,
+      "apscheduler": 3,
+      "sentry_sdk": 2,
+      "openai": 2,
+      "urllib": 2,
+      "wave": 2,
+      "contextvars": 2,
+      "hashlib": 2,
+      "sys": 2,
+      "bcrypt": 2,
+      "subprocess": 2,
+      "tempfile": 2,
+      "random": 1,
+      "threading": 1,
+      "pydantic_settings": 1,
+      "boto3": 1,
+      "secrets": 1,
+      "passlib": 1,
+      "resend": 1,
+      "os": 1,
+      "shlex": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/main.py",
+        "line": 15,
+        "token": "settings",
+        "text": "from core.config import settings"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from core.secrets import validate_prod_settings"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "if settings.SENTRY_DSN:"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "dsn=settings.SENTRY_DSN,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 40,
+        "token": "settings",
+        "text": "environment=settings.ENVIRONMENT,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 41,
+        "token": "settings",
+        "text": "release=f\"tayari-api@{settings.VERSION}\","
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 42,
+        "token": "settings",
+        "text": "traces_sample_rate=0.1 if settings.ENVIRONMENT == \"production\" else 1.0,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 43,
+        "token": "settings",
+        "text": "profiles_sample_rate=0.1 if settings.ENVIRONMENT == \"production\" else 0.0,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 45,
+        "token": "settings",
+        "text": "log.info(\"Sentry initialized for environment=%s\", settings.ENVIRONMENT)"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 47,
+        "token": "settings",
+        "text": "validate_prod_settings()"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 51,
+        "token": "settings",
+        "text": "if settings.is_development:"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 93,
+        "token": "settings",
+        "text": "title=settings.PROJECT_NAME,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 94,
+        "token": "settings",
+        "text": "version=settings.VERSION,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 104,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 106,
+        "token": "settings",
+        "text": "allow_origins=settings.CORS_ORIGINS,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 288,
+        "token": "include_router",
+        "text": "app.include_router(analytics_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 289,
+        "token": "include_router",
+        "text": "app.include_router(ai_usage_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 290,
+        "token": "include_router",
+        "text": "app.include_router(auth_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 291,
+        "token": "include_router",
+        "text": "app.include_router(dashboard_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 292,
+        "token": "include_router",
+        "text": "app.include_router(health_router, prefix=\"\")"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 293,
+        "token": "include_router",
+        "text": "app.include_router(interview_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 294,
+        "token": "include_router",
+        "text": "app.include_router(users_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 295,
+        "token": "include_router",
+        "text": "app.include_router(voice_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 296,
+        "token": "include_router",
+        "text": "app.include_router(sessions_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 297,
+        "token": "include_router",
+        "text": "app.include_router(code_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 298,
+        "token": "include_router",
+        "text": "app.include_router(evaluations_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 308,
+        "token": "settings",
+        "text": "title=f\"{settings.PROJECT_NAME} - Swagger UI\","
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 323,
+        "token": "settings",
+        "text": "title=f\"{settings.PROJECT_NAME} - ReDoc\","
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 336,
+        "token": "settings",
+        "text": "<title>{settings.PROJECT_NAME} API</title>"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 344,
+        "token": "settings",
+        "text": "<h1>{settings.PROJECT_NAME}</h1>"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 345,
+        "token": "settings",
+        "text": "<p class=\"tag\">API v{settings.VERSION} · running</p>"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 354,
+        "token": "settings",
+        "text": "\"name\": settings.PROJECT_NAME,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 355,
+        "token": "settings",
+        "text": "\"version\": settings.VERSION,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 364,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"version\": settings.VERSION}"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 370,
+        "token": "settings",
+        "text": "\"name\": settings.PROJECT_NAME,"
+      },
+      {
+        "file": "apps/api/main.py",
+        "line": 371,
+        "token": "settings",
+        "text": "\"version\": settings.VERSION,"
+      },
+      {
+        "file": "apps/api/ai/gateway.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from core.config import settings"
+      },
+      {
+        "file": "apps/api/ai/gateway.py",
+        "line": 58,
+        "token": "settings",
+        "text": "if settings.OPENAI_API_KEY:"
+      },
+      {
+        "file": "apps/api/ai/gateway.py",
+        "line": 67,
+        "token": "settings",
+        "text": "return BACKEND_OPENAI if settings.OPENAI_API_KEY else BACKEND_MOCK"
+      },
+      {
+        "file": "apps/api/ai/gateway.py",
+        "line": 72,
+        "token": "settings",
+        "text": "return settings.MODEL_GATEWAY_CHAT_MODEL or settings.AI_INTERVIEWER_MODEL"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

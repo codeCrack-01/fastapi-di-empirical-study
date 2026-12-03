@@ -1,0 +1,336 @@
+{
+  "full_name": "EzraCerpac/solotrace",
+  "commit_sha": "11baef8bdfb133a0485120a076bb57475630cced",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 55,
+    "files_production": 36,
+    "files_test": 19,
+    "pct_production": 0.6545
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 55,
+    "py_loc": 13482,
+    "import_table": {
+      "solotrace": 61,
+      "__future__": 53,
+      "pathlib": 31,
+      "json": 26,
+      "numpy": 15,
+      "soundfile": 12,
+      "fastapi": 12,
+      "time": 11,
+      "pytest": 11,
+      "argparse": 10,
+      "os": 9,
+      "typing": 9,
+      "io": 9,
+      "sys": 8,
+      "math": 8,
+      "shutil": 8,
+      "zipfile": 8,
+      "subprocess": 7,
+      "librosa": 7,
+      "uuid": 7,
+      "dataclasses": 7,
+      "collections": 6,
+      "threading": 6,
+      "scipy": 5,
+      "tempfile": 5,
+      "logging": 5,
+      "importlib": 4,
+      "re": 4,
+      "contextlib": 4,
+      "basic_pitch": 4,
+      "amt_tools": 4,
+      "urllib": 4,
+      "pydantic": 4,
+      "onnxruntime": 3,
+      "httpx": 3,
+      "webview": 3,
+      "xml": 3,
+      "hashlib": 2,
+      "secrets": 2,
+      "unicodedata": 2,
+      "starlette": 2,
+      "keyring": 2,
+      "wave": 2,
+      "uvicorn": 2,
+      "AppKit": 2,
+      "mido": 2,
+      "stat": 2,
+      "datetime": 2,
+      "sqlite3": 2,
+      "statistics": 1,
+      "mir_eval": 1,
+      "mlx_audio": 1,
+      "tomllib": 1,
+      "torch": 1,
+      "hmac": 1,
+      "functools": 1,
+      "platformdirs": 1,
+      "fcntl": 1,
+      "html": 1,
+      "socket": 1,
+      "types": 1,
+      "Foundation": 1,
+      "platform": 1,
+      "fractions": 1,
+      "enum": 1,
+      "concurrent": 1
+    },
+    "hits": [
+      {
+        "file": "server/solotrace/api.py",
+        "line": 86,
+        "token": "settings",
+        "text": "settings = Settings.load()"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 87,
+        "token": "settings",
+        "text": "configure_logging(settings)"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 88,
+        "token": "settings",
+        "text": "store = ProjectStore(settings.data_dir)"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 90,
+        "token": "settings",
+        "text": "pipeline = Pipeline(store, settings)"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 91,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 92,
+        "token": "app.state",
+        "text": "app.state.store = store"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 93,
+        "token": "app.state",
+        "text": "app.state.pipeline = pipeline"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 94,
+        "token": "app.state",
+        "text": "app.state.launch_secret = os.environ.get(\"SOLOTRACE_LAUNCH_SECRET\")"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 95,
+        "token": "app.state",
+        "text": "app.state.session_secret = ("
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 97,
+        "token": "app.state",
+        "text": "if app.state.launch_secret"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 116,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 141,
+        "token": "app.state",
+        "text": "session_secret = getattr(request.app.state, \"session_secret\", None)"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 164,
+        "token": "app.state",
+        "text": "settings = getattr(request.app.state, \"settings\", None)"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 173,
+        "token": "settings",
+        "text": "settings is not None"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 175,
+        "token": "settings",
+        "text": "and (upload_size > settings.max_upload_bytes + 1024 * 1024)"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 186,
+        "token": "app.state",
+        "text": "launch_secret = getattr(request.app.state, \"launch_secret\", None)"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 189,
+        "token": "app.state",
+        "text": "request.app.state.launch_secret = None"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 190,
+        "token": "app.state",
+        "text": "session_secret = request.app.state.session_secret"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 204,
+        "token": "app.state",
+        "text": "return request.app.state.store"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 207,
+        "token": "settings",
+        "text": "def _settings(request: Request) -> Settings:"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 208,
+        "token": "app.state",
+        "text": "return request.app.state.settings"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 307,
+        "token": "settings",
+        "text": "cloud = _settings(request).cloud_pipeline_available"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 318,
+        "token": "settings",
+        "text": "settings = _settings(request)"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 319,
+        "token": "settings",
+        "text": "cloud = settings.cloud_pipeline_available"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 323,
+        "token": "settings",
+        "text": "\"packaged\": settings.packaged,"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 326,
+        "token": "settings",
+        "text": "\"maxUploadMb\": settings.max_upload_bytes // 1024 // 1024,"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 346,
+        "token": "settings",
+        "text": "\"basicPitch\": settings.basic_pitch_available,"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 352,
+        "token": "settings",
+        "text": "\"configured\": bool(settings.mvsep_api_token),"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 362,
+        "token": "settings",
+        "text": "@app.put(\"/api/settings/mvsep-key\")"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 368,
+        "token": "settings",
+        "text": "settings = Settings.load()"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 369,
+        "token": "app.state",
+        "text": "request.app.state.settings = settings"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 370,
+        "token": "app.state",
+        "text": "request.app.state.pipeline.settings = settings"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 373,
+        "token": "settings",
+        "text": "\"cloudReady\": settings.cloud_pipeline_available,"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 377,
+        "token": "settings",
+        "text": "@app.delete(\"/api/settings/mvsep-key\", status_code=204)"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 383,
+        "token": "settings",
+        "text": "settings = Settings.load()"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 384,
+        "token": "app.state",
+        "text": "request.app.state.settings = settings"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 385,
+        "token": "app.state",
+        "text": "request.app.state.pipeline.settings = settings"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 424,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 434,
+        "token": "settings",
+        "text": "_ensure_decode_space(source_path, settings.data_dir)"
+      },
+      {
+        "file": "server/solotrace/api.py",
+        "line": 490,
+        "token": "settings",
+        "text": "settings = _settings(request)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

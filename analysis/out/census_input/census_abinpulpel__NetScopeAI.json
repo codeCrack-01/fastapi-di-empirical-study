@@ -1,0 +1,109 @@
+{
+  "full_name": "abinpulpel/NetScopeAI",
+  "commit_sha": "a2c9cd3a9d4b195dac7c807dbf262c58177f5c4a",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 11,
+    "files_production": 10,
+    "files_test": 1,
+    "pct_production": 0.9091
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 11,
+    "py_loc": 391,
+    "import_table": {
+      "sqlalchemy": 7,
+      "app": 6,
+      "logging": 2,
+      "fastapi": 2,
+      "redis": 2,
+      "asyncio": 1,
+      "alembic": 1,
+      "dataclasses": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "sys": 1,
+      "unittest": 1,
+      "httpx": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "(`app.core.config.get_settings().database_url`) instead of alembic.ini's"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 33,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 41,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "app.include_router(health.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "backend/app/api/v1/health.py",
+        "line": 35,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/api/v1/health.py",
+        "line": 48,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/v1/health.py",
+        "line": 49,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, pool_pre_ping=True)"
+      },
+      {
+        "file": "backend/app/api/v1/health.py",
+        "line": 67,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/v1/health.py",
+        "line": 68,
+        "token": "settings",
+        "text": "client = Redis.from_url(settings.redis_url)"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 56,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 11
+}

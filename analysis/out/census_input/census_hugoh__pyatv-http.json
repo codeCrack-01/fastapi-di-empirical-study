@@ -1,0 +1,161 @@
+{
+  "full_name": "hugoh/pyatv-http",
+  "commit_sha": "b0d0d54c27c5849cc5e52b76f7251b2ed21078f6",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 2,
+    "security_total": 0,
+    "annotated_depends_total": 2,
+    "yield_dep_total": 0
+  },
+  "depends_total": 2,
+  "coverage": {
+    "files_total": 15,
+    "files_production": 9,
+    "files_test": 6,
+    "pct_production": 0.6
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 15,
+    "py_loc": 1894,
+    "import_table": {
+      "pyatv_http": 25,
+      "pyatv": 11,
+      "__future__": 7,
+      "asyncio": 5,
+      "pathlib": 5,
+      "starlette": 4,
+      "pytest": 4,
+      "fastapi": 3,
+      "unittest": 3,
+      "json": 2,
+      "sys": 2,
+      "collections": 2,
+      "typing": 2,
+      "logging": 2,
+      "dataclasses": 2,
+      "importlib": 1,
+      "pydantic": 1,
+      "argparse": 1,
+      "os": 1,
+      "uvicorn": 1,
+      "tomllib": 1,
+      "datetime": 1,
+      "httpx": 1
+    },
+    "hits": [
+      {
+        "file": "src/pyatv_http/app.py",
+        "line": 169,
+        "token": "include_router",
+        "text": "app.include_router(public_router)"
+      },
+      {
+        "file": "src/pyatv_http/app.py",
+        "line": 170,
+        "token": "include_router",
+        "text": "app.include_router(protected_router)"
+      },
+      {
+        "file": "src/pyatv_http/atv.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from pyatv.settings import ("
+      },
+      {
+        "file": "src/pyatv_http/atv.py",
+        "line": 29,
+        "token": "settings",
+        "text": "def _protocol_settings(device: DeviceConfig) -> ProtocolSettings:"
+      },
+      {
+        "file": "src/pyatv_http/atv.py",
+        "line": 57,
+        "token": "settings",
+        "text": "settings = Settings(protocols=_protocol_settings(device))"
+      },
+      {
+        "file": "src/pyatv_http/atv.py",
+        "line": 59,
+        "token": "settings",
+        "text": "storage.storage_model = StorageModel(version=MODEL_VERSION, devices=[settings])"
+      },
+      {
+        "file": "src/pyatv_http/gen_config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pyatv.settings import Settings"
+      },
+      {
+        "file": "src/pyatv_http/gen_config.py",
+        "line": 24,
+        "token": "settings",
+        "text": "def _settings_identifiers(settings: Settings) -> set[str]:"
+      },
+      {
+        "file": "src/pyatv_http/gen_config.py",
+        "line": 27,
+        "token": "settings",
+        "text": "proto_identifier = getattr(settings.protocols, proto_name).identifier"
+      },
+      {
+        "file": "src/pyatv_http/gen_config.py",
+        "line": 33,
+        "token": "settings",
+        "text": "def _find_settings(devices: list[Settings], identifier: str) -> Settings | None:"
+      },
+      {
+        "file": "src/pyatv_http/gen_config.py",
+        "line": 34,
+        "token": "settings",
+        "text": "for settings in devices:"
+      },
+      {
+        "file": "src/pyatv_http/gen_config.py",
+        "line": 35,
+        "token": "settings",
+        "text": "if identifier in _settings_identifiers(settings):"
+      },
+      {
+        "file": "src/pyatv_http/gen_config.py",
+        "line": 36,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "src/pyatv_http/gen_config.py",
+        "line": 84,
+        "token": "settings",
+        "text": "devices = list(storage.settings)"
+      },
+      {
+        "file": "src/pyatv_http/gen_config.py",
+        "line": 85,
+        "token": "settings",
+        "text": "settings = _find_settings(devices, identifier)"
+      },
+      {
+        "file": "src/pyatv_http/gen_config.py",
+        "line": 86,
+        "token": "settings",
+        "text": "if settings is None:"
+      },
+      {
+        "file": "src/pyatv_http/gen_config.py",
+        "line": 88,
+        "token": "settings",
+        "text": "{i for device in devices for i in _settings_identifiers(device)}"
+      },
+      {
+        "file": "src/pyatv_http/gen_config.py",
+        "line": 96,
+        "token": "settings",
+        "text": "proto_name: dict(getattr(settings.protocols, proto_name))"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 18
+}

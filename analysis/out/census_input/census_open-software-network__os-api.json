@@ -1,0 +1,315 @@
+{
+  "full_name": "open-software-network/os-api",
+  "commit_sha": "bb82c7abe56371b6c121f3675b1042c1787a83d5",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 36,
+    "files_production": 20,
+    "files_test": 16,
+    "pct_production": 0.5556
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 36,
+    "py_loc": 10392,
+    "import_table": {
+      "__future__": 35,
+      "sovereign_gateway": 25,
+      "fastapi": 15,
+      "json": 14,
+      "typing": 14,
+      "pathlib": 13,
+      "httpx": 13,
+      "os": 13,
+      "dataclasses": 11,
+      "pytest": 11,
+      "hashlib": 10,
+      "asyncio": 10,
+      "collections": 8,
+      "base64": 6,
+      "time": 6,
+      "secrets": 4,
+      "datetime": 4,
+      "anyio": 4,
+      "re": 3,
+      "urllib": 3,
+      "google.cloud": 3,
+      "stat": 3,
+      "types": 3,
+      "uuid": 2,
+      "argparse": 2,
+      "sys": 2,
+      "math": 2,
+      "logging": 2,
+      "socket": 2,
+      "pydantic": 2,
+      "redis": 2,
+      "starlette": 2,
+      "hmac": 2,
+      "csv": 2,
+      "io": 2,
+      "threading": 1,
+      "http": 1,
+      "binascii": 1,
+      "ipaddress": 1,
+      "contextlib": 1,
+      "yaml": 1,
+      "decimal": 1,
+      "jinja2": 1,
+      "gzip": 1,
+      "tempfile": 1
+    },
+    "hits": [
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 293,
+        "token": "settings",
+        "text": "def _settings() -> tuple["
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 327,
+        "token": "settings",
+        "text": "config, keys, managed_keys, limiter, redis = _settings()"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 328,
+        "token": "app.state",
+        "text": "app.state.config = config"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 329,
+        "token": "app.state",
+        "text": "app.state.keys = keys"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 330,
+        "token": "app.state",
+        "text": "app.state.managed_keys = managed_keys"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 331,
+        "token": "app.state",
+        "text": "app.state.limiter = limiter"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 332,
+        "token": "app.state",
+        "text": "app.state.redis = redis"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 336,
+        "token": "app.state",
+        "text": "app.state.concurrency = concurrency"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 342,
+        "token": "app.state",
+        "text": "app.state.limiter_fallback = LocalFixedWindowLimiter(limiter.limit * 2)"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 343,
+        "token": "app.state",
+        "text": "app.state.concurrency_fallback = LocalConcurrencyLimiter()"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 344,
+        "token": "app.state",
+        "text": "app.state.video_queue_semaphore = asyncio.Semaphore("
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 347,
+        "token": "app.state",
+        "text": "app.state.http = httpx.AsyncClient("
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 351,
+        "token": "app.state",
+        "text": "app.state.provider_catalog = ProviderCatalog("
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 353,
+        "token": "app.state",
+        "text": "app.state.http,"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 358,
+        "token": "app.state",
+        "text": "await app.state.provider_catalog.refresh(force=True)"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 370,
+        "token": "app.state",
+        "text": "app.state.accounts = AccountsClient(app.state.http)"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 371,
+        "token": "app.state",
+        "text": "app.state.endpoint_health = EndpointHealth("
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 375,
+        "token": "app.state",
+        "text": "app.state.health_monitor = HealthMonitor()"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 376,
+        "token": "app.state",
+        "text": "app.state.privacy_receipts = build_receipt_repository()"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 378,
+        "token": "app.state",
+        "text": "await app.state.http.aclose()"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 417,
+        "token": "request.state",
+        "text": "request.state.request_id = request_id"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 467,
+        "token": "request.state",
+        "text": "if hasattr(request.state, \"rate_limit_remaining\"):"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 468,
+        "token": "app.state",
+        "text": "response.headers[\"x-ratelimit-limit-requests\"] = str(request.app.state.limiter.limit)"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 470,
+        "token": "request.state",
+        "text": "request.state.rate_limit_remaining"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 472,
+        "token": "request.state",
+        "text": "response.headers[\"x-ratelimit-reset-requests\"] = str(request.state.rate_limit_reset)"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 474,
+        "token": "app.state",
+        "text": "request.app.state.health_monitor.record("
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 516,
+        "token": "app.state",
+        "text": "config: GatewayConfig = request.app.state.config"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 519,
+        "token": "app.state",
+        "text": "await request.app.state.provider_catalog.refresh()"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 642,
+        "token": "app.state",
+        "text": "config: GatewayConfig = request.app.state.config"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 670,
+        "token": "app.state",
+        "text": "config: GatewayConfig = request.app.state.config"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 677,
+        "token": "app.state",
+        "text": "_endpoint_public(endpoint, request.app.state.endpoint_health)"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 688,
+        "token": "request.state",
+        "text": "principal: Principal = request.state.principal"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 689,
+        "token": "app.state",
+        "text": "receipt = await request.app.state.privacy_receipts.get(principal.tenant_id, generation_id)"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 702,
+        "token": "request.state",
+        "text": "principal: Principal = request.state.principal"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 703,
+        "token": "app.state",
+        "text": "record = await request.app.state.privacy_receipts.get(principal.tenant_id, generation_id)"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 732,
+        "token": "app.state",
+        "text": "config: GatewayConfig = request.app.state.config"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 753,
+        "token": "app.state",
+        "text": "upstream = await request.app.state.http.post("
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 767,
+        "token": "request.state",
+        "text": "\"request_id\": request.state.request_id,"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 827,
+        "token": "request.state",
+        "text": "\"request_id\": request.state.request_id,"
+      },
+      {
+        "file": "src/sovereign_gateway/app.py",
+        "line": 877,
+        "token": "app.state",
+        "text": "provider = request.app.state.config.providers.get(\"venice\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

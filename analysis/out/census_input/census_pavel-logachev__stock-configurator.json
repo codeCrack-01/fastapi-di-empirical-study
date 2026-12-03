@@ -1,0 +1,318 @@
+{
+  "full_name": "pavel-logachev/stock-configurator",
+  "commit_sha": "a325da9460e5fb0e7afdb14e15f1c78bb8a6a659",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 4,
+    "security_total": 0,
+    "annotated_depends_total": 6,
+    "yield_dep_total": 1
+  },
+  "depends_total": 4,
+  "coverage": {
+    "files_total": 172,
+    "files_production": 133,
+    "files_test": 39,
+    "pct_production": 0.7733
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 172,
+    "py_loc": 144750,
+    "import_table": {
+      "app": 479,
+      "__future__": 138,
+      "collections": 97,
+      "typing": 93,
+      "sqlalchemy": 66,
+      "json": 56,
+      "asyncio": 52,
+      "dataclasses": 35,
+      "datetime": 33,
+      "decimal": 33,
+      "pathlib": 32,
+      "re": 30,
+      "argparse": 27,
+      "pytest": 23,
+      "sys": 19,
+      "pydantic": 17,
+      "httpx": 16,
+      "logging": 14,
+      "openpyxl": 13,
+      "fastapi": 10,
+      "urllib": 10,
+      "hashlib": 10,
+      "time": 9,
+      "io": 8,
+      "types": 7,
+      "os": 6,
+      "alembic": 6,
+      "telegram": 4,
+      "functools": 3,
+      "tempfile": 3,
+      "html": 3,
+      "uuid": 3,
+      "math": 3,
+      "threading": 3,
+      "copy": 3,
+      "contextlib": 2,
+      "xml": 2,
+      "the": 2,
+      "queue": 2,
+      "inspect": 2,
+      "uvicorn": 1,
+      "pydantic_settings": 1,
+      "abc": 1,
+      "shutil": 1,
+      "secrets": 1,
+      "enum": 1,
+      "each": 1,
+      "importlib": 1
+    },
+    "hits": [
+      {
+        "file": "app/api/main.py",
+        "line": 4,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "app/api/main.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/api/main.py",
+        "line": 10,
+        "token": "settings",
+        "text": "setup_logging(settings.log_level)"
+      },
+      {
+        "file": "app/api/main.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "app.include_router(health.router)"
+      },
+      {
+        "file": "app/api/main.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "app.include_router(match.router)"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 32,
+        "token": "get_settings",
+        "text": "async def healthcheck(settings: Annotated[Settings, Depends(get_settings)]) -> HealthResponse:"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 35,
+        "token": "settings",
+        "text": "service=settings.service_name,"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 36,
+        "token": "settings",
+        "text": "environment=settings.environment,"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 56,
+        "token": "settings",
+        "text": "service=settings.service_name,"
+      },
+      {
+        "file": "app/api/routes/health.py",
+        "line": 57,
+        "token": "settings",
+        "text": "environment=settings.environment,"
+      },
+      {
+        "file": "app/cli/compose_full_category_quote.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.core.config import get_llm_settings"
+      },
+      {
+        "file": "app/cli/compose_full_category_quote.py",
+        "line": 18,
+        "token": "settings",
+        "text": "settings = get_llm_settings()"
+      },
+      {
+        "file": "app/cli/compose_full_category_quote.py",
+        "line": 35,
+        "token": "settings",
+        "text": "default=settings.llm_configurator_max_package_chars,"
+      },
+      {
+        "file": "app/cli/compose_full_category_quote.py",
+        "line": 40,
+        "token": "settings",
+        "text": "default=settings.llm_model,"
+      },
+      {
+        "file": "app/cli/compose_full_category_quote.py",
+        "line": 61,
+        "token": "settings",
+        "text": "settings = get_llm_settings().model_copy("
+      },
+      {
+        "file": "app/cli/compose_full_category_quote.py",
+        "line": 82,
+        "token": "settings",
+        "text": "max_package_chars=settings.llm_configurator_max_package_chars,"
+      },
+      {
+        "file": "app/cli/compose_full_category_quote.py",
+        "line": 83,
+        "token": "settings",
+        "text": "model=settings.llm_model,"
+      },
+      {
+        "file": "app/cli/compose_full_category_quote.py",
+        "line": 100,
+        "token": "settings",
+        "text": "\"max_package_chars\": settings.llm_configurator_max_package_chars,"
+      },
+      {
+        "file": "app/cli/compose_full_category_quote.py",
+        "line": 101,
+        "token": "settings",
+        "text": "\"model\": settings.llm_model,"
+      },
+      {
+        "file": "app/cli/compose_full_category_quote.py",
+        "line": 106,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "app/cli/compose_full_category_quote.py",
+        "line": 107,
+        "token": "settings",
+        "text": "read_timeout_seconds=settings.llm_configurator_read_timeout_seconds,"
+      },
+      {
+        "file": "app/cli/compose_full_category_quote.py",
+        "line": 108,
+        "token": "settings",
+        "text": "max_output_tokens=settings.llm_configurator_max_output_tokens,"
+      },
+      {
+        "file": "app/cli/compose_full_category_quote.py",
+        "line": 115,
+        "token": "settings",
+        "text": "settings=settings,"
+      },
+      {
+        "file": "app/cli/dump_full_category_matrix.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from app.core.config import get_llm_settings"
+      },
+      {
+        "file": "app/cli/dump_full_category_matrix.py",
+        "line": 20,
+        "token": "settings",
+        "text": "settings = get_llm_settings()"
+      },
+      {
+        "file": "app/cli/dump_full_category_matrix.py",
+        "line": 34,
+        "token": "settings",
+        "text": "default=settings.llm_configurator_max_package_chars,"
+      },
+      {
+        "file": "app/cli/dump_full_category_matrix.py",
+        "line": 39,
+        "token": "settings",
+        "text": "default=settings.llm_model,"
+      },
+      {
+        "file": "app/cli/preview_llm_configurator_package.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.core.config import LlmSettings, get_llm_settings, get_web_evidence_settings"
+      },
+      {
+        "file": "app/cli/preview_llm_configurator_package.py",
+        "line": 120,
+        "token": "settings",
+        "text": "llm_settings = _preview_llm_settings(deterministic_only=args.deterministic_only)"
+      },
+      {
+        "file": "app/cli/preview_llm_configurator_package.py",
+        "line": 122,
+        "token": "settings",
+        "text": "preview = _semantic_only_preview(args.text, llm_settings=llm_settings)"
+      },
+      {
+        "file": "app/cli/preview_llm_configurator_package.py",
+        "line": 135,
+        "token": "settings",
+        "text": "llm_settings=llm_settings,"
+      },
+      {
+        "file": "app/cli/preview_llm_configurator_package.py",
+        "line": 179,
+        "token": "settings",
+        "text": "llm_settings: LlmSettings | None = None,"
+      },
+      {
+        "file": "app/cli/preview_llm_configurator_package.py",
+        "line": 187,
+        "token": "settings",
+        "text": "llm_settings=llm_settings,"
+      },
+      {
+        "file": "app/cli/preview_llm_configurator_package.py",
+        "line": 193,
+        "token": "settings",
+        "text": "def _preview_llm_settings(*, deterministic_only: bool) -> LlmSettings:"
+      },
+      {
+        "file": "app/cli/preview_llm_configurator_package.py",
+        "line": 200,
+        "token": "settings",
+        "text": "settings = get_llm_settings()"
+      },
+      {
+        "file": "app/cli/preview_llm_configurator_package.py",
+        "line": 201,
+        "token": "settings",
+        "text": "return settings.model_copy("
+      },
+      {
+        "file": "app/cli/preview_llm_configurator_package.py",
+        "line": 277,
+        "token": "settings",
+        "text": "llm_settings: LlmSettings,"
+      },
+      {
+        "file": "app/cli/preview_llm_configurator_package.py",
+        "line": 279,
+        "token": "settings",
+        "text": "plan = plan_semantic_matrix_for_text(text, llm_settings=llm_settings)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

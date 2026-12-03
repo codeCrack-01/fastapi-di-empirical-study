@@ -1,0 +1,316 @@
+{
+  "full_name": "sywung/local-jarvis-macos",
+  "commit_sha": "b38d6c431f5799650c05ffb6f7e112f50ff98712",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 44,
+    "files_production": 29,
+    "files_test": 15,
+    "pct_production": 0.6591
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 44,
+    "py_loc": 9425,
+    "import_table": {
+      "jarvis_backend": 47,
+      "__future__": 22,
+      "json": 15,
+      "collections": 13,
+      "datetime": 13,
+      "typing": 11,
+      "asyncio": 11,
+      "dataclasses": 10,
+      "fastapi": 7,
+      "os": 7,
+      "pathlib": 7,
+      "urllib": 7,
+      "pytest": 7,
+      "ctypes": 5,
+      "uuid": 5,
+      "base64": 5,
+      "contextlib": 4,
+      "enum": 4,
+      "re": 4,
+      "tempfile": 4,
+      "logging": 4,
+      "time": 3,
+      "threading": 2,
+      "pydantic": 2,
+      "shutil": 2,
+      "zlib": 2,
+      "uvicorn": 1,
+      "argparse": 1,
+      "hashlib": 1,
+      "huggingface_hub": 1,
+      "tqdm": 1,
+      "tomllib": 1,
+      "functools": 1,
+      "opencc": 1,
+      "mimetypes": 1,
+      "math": 1,
+      "abc": 1,
+      "itertools": 1,
+      "msvcrt": 1,
+      "subprocess": 1,
+      "struct": 1,
+      "binascii": 1,
+      "random": 1,
+      "difflib": 1,
+      "io": 1,
+      "traceback": 1
+    },
+    "hits": [
+      {
+        "file": "src/jarvis_backend/app.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from jarvis_backend.settings import Settings, get_settings"
+      },
+      {
+        "file": "src/jarvis_backend/app.py",
+        "line": 32,
+        "token": "settings",
+        "text": "settings: Settings | None = None,"
+      },
+      {
+        "file": "src/jarvis_backend/app.py",
+        "line": 35,
+        "token": "get_settings",
+        "text": "config = settings or get_settings()"
+      },
+      {
+        "file": "src/jarvis_backend/app.py",
+        "line": 41,
+        "token": "app.state",
+        "text": "app.state.orchestrator = orchestrator"
+      },
+      {
+        "file": "src/jarvis_backend/app.py",
+        "line": 59,
+        "token": "include_router",
+        "text": "application.include_router(api_router)"
+      },
+      {
+        "file": "src/jarvis_backend/app.py",
+        "line": 60,
+        "token": "include_router",
+        "text": "application.include_router(websocket_router)"
+      },
+      {
+        "file": "src/jarvis_backend/app.py",
+        "line": 68,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "src/jarvis_backend/app.py",
+        "line": 69,
+        "token": "settings",
+        "text": "uvicorn.run(\"jarvis_backend.app:app\", host=settings.server.host, port=settings.server.port)"
+      },
+      {
+        "file": "src/jarvis_backend/settings.py",
+        "line": 121,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/jarvis_backend/api/routes.py",
+        "line": 39,
+        "token": "app.state",
+        "text": "expected = request.app.state.orchestrator.settings.server.bearer_token"
+      },
+      {
+        "file": "src/jarvis_backend/api/routes.py",
+        "line": 48,
+        "token": "app.state",
+        "text": "return request.app.state.orchestrator"
+      },
+      {
+        "file": "src/jarvis_backend/api/ws.py",
+        "line": 12,
+        "token": "app.state",
+        "text": "expected = websocket.app.state.orchestrator.settings.server.bearer_token"
+      },
+      {
+        "file": "src/jarvis_backend/api/ws.py",
+        "line": 21,
+        "token": "app.state",
+        "text": "subscription = await websocket.app.state.orchestrator.events.subscribe(*topics)"
+      },
+      {
+        "file": "src/jarvis_backend/native/mac_client.py",
+        "line": 303,
+        "token": "settings",
+        "text": "if method == \"get_model_settings\":"
+      },
+      {
+        "file": "src/jarvis_backend/native/mac_client.py",
+        "line": 304,
+        "token": "settings",
+        "text": "return {\"ok\": True, \"settings\": self.model_settings()}"
+      },
+      {
+        "file": "src/jarvis_backend/native/mac_client.py",
+        "line": 305,
+        "token": "settings",
+        "text": "if method == \"set_model_settings\":"
+      },
+      {
+        "file": "src/jarvis_backend/native/mac_client.py",
+        "line": 306,
+        "token": "settings",
+        "text": "return {\"ok\": True, \"settings\": self._apply_model_settings(payload)}"
+      },
+      {
+        "file": "src/jarvis_backend/native/mac_client.py",
+        "line": 311,
+        "token": "settings",
+        "text": "# -- model settings ------------------------------------------------------"
+      },
+      {
+        "file": "src/jarvis_backend/native/mac_client.py",
+        "line": 312,
+        "token": "settings",
+        "text": "def model_settings(self) -> dict[str, Any]:"
+      },
+      {
+        "file": "src/jarvis_backend/native/mac_client.py",
+        "line": 333,
+        "token": "settings",
+        "text": "def _apply_model_settings(self, payload: dict[str, Any]) -> dict[str, Any]:"
+      },
+      {
+        "file": "src/jarvis_backend/native/mac_client.py",
+        "line": 363,
+        "token": "settings",
+        "text": "settings = self.model_settings()"
+      },
+      {
+        "file": "src/jarvis_backend/native/mac_client.py",
+        "line": 365,
+        "token": "settings",
+        "text": "\"model settings updated: vision=%s chat=%s duplex=%s dev_lane=%s stt=%s \""
+      },
+      {
+        "file": "src/jarvis_backend/native/mac_client.py",
+        "line": 367,
+        "token": "settings",
+        "text": "settings[\"vision_model\"],"
+      },
+      {
+        "file": "src/jarvis_backend/native/mac_client.py",
+        "line": 368,
+        "token": "settings",
+        "text": "settings[\"chat_model\"],"
+      },
+      {
+        "file": "src/jarvis_backend/native/mac_client.py",
+        "line": 369,
+        "token": "settings",
+        "text": "settings[\"duplex_model\"],"
+      },
+      {
+        "file": "src/jarvis_backend/native/mac_client.py",
+        "line": 370,
+        "token": "settings",
+        "text": "settings[\"dev_perception_model\"] or \"<disabled>\","
+      },
+      {
+        "file": "src/jarvis_backend/native/mac_client.py",
+        "line": 371,
+        "token": "settings",
+        "text": "settings[\"stt_model\"],"
+      },
+      {
+        "file": "src/jarvis_backend/native/mac_client.py",
+        "line": 372,
+        "token": "settings",
+        "text": "settings[\"interval_seconds\"],"
+      },
+      {
+        "file": "src/jarvis_backend/native/mac_client.py",
+        "line": 373,
+        "token": "settings",
+        "text": "settings[\"dev_interval_seconds\"],"
+      },
+      {
+        "file": "src/jarvis_backend/native/mac_client.py",
+        "line": 374,
+        "token": "settings",
+        "text": "settings[\"perception_model\"],"
+      },
+      {
+        "file": "src/jarvis_backend/native/mac_client.py",
+        "line": 375,
+        "token": "settings",
+        "text": "settings[\"perception_interval\"],"
+      },
+      {
+        "file": "src/jarvis_backend/native/mac_client.py",
+        "line": 377,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "src/jarvis_backend/orchestrator/service.py",
+        "line": 39,
+        "token": "settings",
+        "text": "from jarvis_backend.settings import Settings"
+      },
+      {
+        "file": "src/jarvis_backend/orchestrator/service.py",
+        "line": 165,
+        "token": "settings",
+        "text": "settings: Settings,"
+      },
+      {
+        "file": "src/jarvis_backend/orchestrator/service.py",
+        "line": 169,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "src/jarvis_backend/orchestrator/service.py",
+        "line": 174,
+        "token": "settings",
+        "text": "settings.scene.enter_threshold,"
+      },
+      {
+        "file": "src/jarvis_backend/orchestrator/service.py",
+        "line": 175,
+        "token": "settings",
+        "text": "settings.scene.exit_threshold,"
+      },
+      {
+        "file": "src/jarvis_backend/orchestrator/service.py",
+        "line": 176,
+        "token": "settings",
+        "text": "settings.scene.enter_samples,"
+      },
+      {
+        "file": "src/jarvis_backend/orchestrator/service.py",
+        "line": 177,
+        "token": "settings",
+        "text": "settings.scene.exit_samples,"
+      },
+      {
+        "file": "src/jarvis_backend/orchestrator/service.py",
+        "line": 180,
+        "token": "settings",
+        "text": "settings.barrage.max_age_seconds, settings.barrage.max_queue_size"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

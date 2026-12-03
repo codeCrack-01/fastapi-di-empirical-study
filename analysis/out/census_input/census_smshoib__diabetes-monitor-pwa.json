@@ -1,0 +1,298 @@
+{
+  "full_name": "smshoib/diabetes-monitor-pwa",
+  "commit_sha": "d44da53bb623e62989aabc8b43eeeff55757d718",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 86,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 86,
+  "coverage": {
+    "files_total": 29,
+    "files_production": 26,
+    "files_test": 3,
+    "pct_production": 0.8966
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 29,
+    "py_loc": 2877,
+    "import_table": {
+      "app": 64,
+      "sqlalchemy": 24,
+      "fastapi": 12,
+      "datetime": 12,
+      "decimal": 5,
+      "collections": 3,
+      "json": 3,
+      "logging": 2,
+      "alembic": 2,
+      "time": 2,
+      "uuid": 2,
+      "zoneinfo": 2,
+      "hmac": 2,
+      "pathlib": 2,
+      "pydantic": 2,
+      "argon2": 2,
+      "statistics": 1,
+      "csv": 1,
+      "io": 1,
+      "dataclasses": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "hashlib": 1,
+      "secrets": 1,
+      "enum": 1,
+      "typing": 1,
+      "os": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/alembic/env.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/alembic/env.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 17,
+        "token": "settings",
+        "text": "if settings.app_env == \"production\":"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "if len(settings.secret_key) < 32 or settings.secret_key.startswith(\"development-\"):"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "if settings.bootstrap_secret == \"development-bootstrap-secret\":"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 25,
+        "token": "settings",
+        "text": "docs_url=None if settings.app_env == \"production\" else \"/docs\","
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 27,
+        "token": "settings",
+        "text": "openapi_url=None if settings.app_env == \"production\" else \"/openapi.json\","
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 30,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "allow_origins=[settings.web_origin],"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 42,
+        "token": "request.state",
+        "text": "request.state.request_id = request_id"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 72,
+        "token": "request.state",
+        "text": "\"request_id\": request.state.request_id,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 112,
+        "token": "request.state",
+        "text": "\"Unhandled request error request_id=%s path=%s\", request.state.request_id, request.url.path"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 124,
+        "token": "settings",
+        "text": "\"production_ready\": settings.production_ready,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 125,
+        "token": "settings",
+        "text": "\"safety_copy_approved\": settings.safety_copy_approved,"
+      },
+      {
+        "file": "apps/api/app/main.py",
+        "line": 136,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/api/app/api/analytics_reports.py",
+        "line": 20,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/app/api/analytics_reports.py",
+        "line": 39,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/api/analytics_reports.py",
+        "line": 45,
+        "token": "settings",
+        "text": "if (date_to - date_from).days + 1 > settings.max_report_days:"
+      },
+      {
+        "file": "apps/api/app/api/analytics_reports.py",
+        "line": 47,
+        "token": "settings",
+        "text": "status_code=422, detail=f\"Date range cannot exceed {settings.max_report_days} days\""
+      },
+      {
+        "file": "apps/api/app/api/auth.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "apps/api/app/api/auth.py",
+        "line": 27,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "apps/api/app/api/auth.py",
+        "line": 39,
+        "token": "settings",
+        "text": "expires_at=utcnow() + timedelta(hours=settings.session_hours),"
+      },
+      {
+        "file": "apps/api/app/api/auth.py",
+        "line": 47,
+        "token": "settings",
+        "text": "secure=settings.cookie_secure,"
+      },
+      {
+        "file": "apps/api/app/api/auth.py",
+        "line": 49,
+        "token": "settings",
+        "text": "max_age=settings.session_hours * 3600,"
+      },
+      {
+        "file": "apps/api/app/api/auth.py",
+        "line": 56,
+        "token": "settings",
+        "text": "secure=settings.cookie_secure,"
+      },
+      {
+        "file": "apps/api/app/api/auth.py",
+        "line": 58,
+        "token": "settings",
+        "text": "max_age=settings.session_hours * 3600,"
+      },
+      {
+        "file": "apps/api/app/api/auth.py",
+        "line": 93,
+        "token": "settings",
+        "text": "if not bootstrap_secret or not hmac.compare_digest(bootstrap_secret, settings.bootstrap_secret):"
+      },
+      {
+        "file": "apps/api/app/api/deps.py",
+        "line": 46,
+        "token": "request.state",
+        "text": "request.state.user_id = user.id"
+      },
+      {
+        "file": "apps/api/app/api/monitoring.py",
+        "line": 290,
+        "token": "request.state",
+        "text": "request.state.request_id,"
+      },
+      {
+        "file": "apps/api/app/api/monitoring.py",
+        "line": 360,
+        "token": "request.state",
+        "text": "request.state.request_id,"
+      },
+      {
+        "file": "apps/api/app/api/monitoring.py",
+        "line": 389,
+        "token": "request.state",
+        "text": "audit(db, auth.user.id, \"DELETE\", \"glucose_reading\", reading.id, request.state.request_id)"
+      },
+      {
+        "file": "apps/api/app/api/records.py",
+        "line": 125,
+        "token": "request.state",
+        "text": "audit(db, auth.user.id, \"CREATE\", \"medication\", item.id, request.state.request_id)"
+      },
+      {
+        "file": "apps/api/app/api/records.py",
+        "line": 157,
+        "token": "request.state",
+        "text": "request.state.request_id,"
+      },
+      {
+        "file": "apps/api/app/api/records.py",
+        "line": 179,
+        "token": "request.state",
+        "text": "audit(db, auth.user.id, \"DELETE\", \"medication\", item.id, request.state.request_id)"
+      },
+      {
+        "file": "apps/api/app/api/records.py",
+        "line": 207,
+        "token": "request.state",
+        "text": "audit(db, auth.user.id, \"CREATE\", \"medication_event\", item.id, request.state.request_id)"
+      },
+      {
+        "file": "apps/api/app/api/records.py",
+        "line": 238,
+        "token": "request.state",
+        "text": "request.state.request_id,"
+      },
+      {
+        "file": "apps/api/app/api/records.py",
+        "line": 259,
+        "token": "request.state",
+        "text": "audit(db, auth.user.id, \"DELETE\", \"medication_event\", item.id, request.state.request_id)"
+      },
+      {
+        "file": "apps/api/app/api/records.py",
+        "line": 288,
+        "token": "request.state",
+        "text": "audit(db, auth.user.id, \"CREATE\", \"insulin_event\", item.id, request.state.request_id)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

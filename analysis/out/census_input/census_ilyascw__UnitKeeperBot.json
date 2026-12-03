@@ -1,0 +1,311 @@
+{
+  "full_name": "ilyascw/UnitKeeperBot",
+  "commit_sha": "b8ee6f7f8c3fdd7f019e90c6240aebe85ba188e1",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 43,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 43,
+  "coverage": {
+    "files_total": 122,
+    "files_production": 97,
+    "files_test": 25,
+    "pct_production": 0.7951
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 122,
+    "py_loc": 12194,
+    "import_table": {
+      "unitkeeper_backend": 200,
+      "__future__": 84,
+      "db": 48,
+      "sqlalchemy": 41,
+      "datetime": 29,
+      "decimal": 26,
+      "unitkeeper_bot": 21,
+      "fastapi": 17,
+      "pytest": 14,
+      "typing": 13,
+      "uuid": 12,
+      "aiogram": 12,
+      "collections": 11,
+      "dataclasses": 11,
+      "dishka": 9,
+      "logging": 8,
+      "pydantic": 7,
+      "tests": 7,
+      "alembic": 7,
+      "json": 5,
+      "zoneinfo": 5,
+      "urllib": 5,
+      "asyncio": 4,
+      "hashlib": 4,
+      "hmac": 4,
+      "pathlib": 3,
+      "pydantic_settings": 3,
+      "apscheduler": 2,
+      "contextlib": 2,
+      "httpx": 2,
+      "enum": 2,
+      "argparse": 1,
+      "csv": 1,
+      "base64": 1,
+      "html": 1,
+      "os": 1,
+      "subprocess": 1,
+      "sys": 1,
+      "time": 1
+    },
+    "hits": [
+      {
+        "file": "backend/scripts/import_legacy_csv.py",
+        "line": 27,
+        "token": "settings",
+        "text": "from unitkeeper_backend.config import settings"
+      },
+      {
+        "file": "backend/scripts/import_legacy_csv.py",
+        "line": 429,
+        "token": "settings",
+        "text": "secret=settings.session_secret,"
+      },
+      {
+        "file": "backend/scripts/import_legacy_csv.py",
+        "line": 430,
+        "token": "settings",
+        "text": "ttl_seconds=settings.session_ttl_seconds,"
+      },
+      {
+        "file": "backend/scripts/import_legacy_csv.py",
+        "line": 444,
+        "token": "settings",
+        "text": "parser.add_argument(\"--database-url\", default=settings.database_url)"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/config.py",
+        "line": 29,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/di.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from unitkeeper_backend.config import Settings, settings"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/di.py",
+        "line": 28,
+        "token": "settings",
+        "text": "def provide_settings(self) -> Settings:"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/di.py",
+        "line": 29,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/di.py",
+        "line": 32,
+        "token": "settings",
+        "text": "def provide_engine(self, settings: Settings) -> AsyncEngine:"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/di.py",
+        "line": 33,
+        "token": "settings",
+        "text": "return build_engine(settings)"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/di.py",
+        "line": 47,
+        "token": "settings",
+        "text": "def provide_telegram_verifier(self, settings: Settings) -> TelegramWebAppVerifier:"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/di.py",
+        "line": 49,
+        "token": "settings",
+        "text": "bot_token=settings.telegram_bot_token,"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/di.py",
+        "line": 50,
+        "token": "settings",
+        "text": "max_age_seconds=settings.telegram_auth_max_age_seconds,"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/di.py",
+        "line": 54,
+        "token": "settings",
+        "text": "def provide_session_manager(self, settings: Settings) -> HmacSessionTokenManager:"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/di.py",
+        "line": 56,
+        "token": "settings",
+        "text": "secret=settings.session_secret,"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/di.py",
+        "line": 57,
+        "token": "settings",
+        "text": "ttl_seconds=settings.session_ttl_seconds,"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/di.py",
+        "line": 146,
+        "token": "app.state",
+        "text": "app.state.dishka_container = container"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/main.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from unitkeeper_backend.config import settings"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/main.py",
+        "line": 13,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name)"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/main.py",
+        "line": 14,
+        "token": "include_router",
+        "text": "app.include_router(build_api_router())"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/api/router.py",
+        "line": 16,
+        "token": "include_router",
+        "text": "router.include_router(health_router)"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/api/router.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "router.include_router(auth_router)"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/api/router.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "router.include_router(balances_router)"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/api/router.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "router.include_router(groups_router)"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/api/router.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "router.include_router(tasks_router)"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/api/router.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "router.include_router(sprints_router)"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/api/router.py",
+        "line": 22,
+        "token": "include_router",
+        "text": "router.include_router(internal_bot_router)"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/api/dependencies/internal.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from unitkeeper_backend.config import settings"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/api/dependencies/internal.py",
+        "line": 14,
+        "token": "settings",
+        "text": "expected = settings.internal_bot_secret"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/api/routers/groups.py",
+        "line": 54,
+        "token": "settings",
+        "text": "@router.patch(\"/current/settings\", response_model=GroupResponse)"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/api/routers/groups.py",
+        "line": 55,
+        "token": "settings",
+        "text": "async def update_current_group_settings("
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/api/routers/groups.py",
+        "line": 63,
+        "token": "settings",
+        "text": "group = await group_service.update_current_group_settings("
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/application/ports.py",
+        "line": 101,
+        "token": "settings",
+        "text": "async def update_settings("
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/application/groups/service.py",
+        "line": 197,
+        "token": "settings",
+        "text": "async def update_current_group_settings("
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/application/groups/service.py",
+        "line": 212,
+        "token": "settings",
+        "text": "return await self._uow.groups.update_settings("
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/entrypoints/scheduler.py",
+        "line": 35,
+        "token": "settings",
+        "text": "from unitkeeper_backend.config import Settings, settings"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/entrypoints/scheduler.py",
+        "line": 111,
+        "token": "settings",
+        "text": "def build_scheduler(app_settings: Settings, engine: AsyncEngine) -> AsyncIOScheduler:"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/entrypoints/scheduler.py",
+        "line": 128,
+        "token": "settings",
+        "text": "engine = build_engine(settings)"
+      },
+      {
+        "file": "backend/src/unitkeeper_backend/entrypoints/scheduler.py",
+        "line": 129,
+        "token": "settings",
+        "text": "scheduler = build_scheduler(settings, engine)"
+      }
+    ]
+  },
+  "di_lib_hits": [
+    "dishka"
+  ],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,335 @@
+{
+  "full_name": "tuannguyen8531/novel-ai-trans",
+  "commit_sha": "98d9399771858b43fe9126c470ead0c9390d75c2",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 3,
+    "security_total": 0,
+    "annotated_depends_total": 3,
+    "yield_dep_total": 0
+  },
+  "depends_total": 3,
+  "coverage": {
+    "files_total": 273,
+    "files_production": 167,
+    "files_test": 106,
+    "pct_production": 0.6117
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 292,
+    "py_loc": 39410,
+    "import_table": {
+      "src": 913,
+      "__future__": 168,
+      "pathlib": 121,
+      "json": 63,
+      "typing": 62,
+      "unittest": 48,
+      "pytest": 45,
+      "dataclasses": 42,
+      "collections": 40,
+      "threading": 38,
+      "time": 33,
+      "re": 31,
+      "datetime": 31,
+      "contextlib": 29,
+      "os": 27,
+      "logging": 22,
+      "fastapi": 21,
+      "tempfile": 19,
+      "urllib": 17,
+      "asyncio": 14,
+      "sys": 13,
+      "bs4": 12,
+      "argparse": 12,
+      "zipfile": 9,
+      "starlette": 8,
+      "contextvars": 6,
+      "hashlib": 6,
+      "uuid": 6,
+      "httpx2": 6,
+      "shutil": 6,
+      "io": 5,
+      "html": 5,
+      "subprocess": 4,
+      "unicodedata": 3,
+      "playwright": 3,
+      "PIL": 3,
+      "types": 3,
+      "queue": 2,
+      "signal": 2,
+      "langgraph": 2,
+      "concurrent": 2,
+      "posixpath": 2,
+      "xml": 2,
+      "stat": 2,
+      "dotenv": 1,
+      "redirecting": 1,
+      "uvicorn": 1,
+      "hmac": 1,
+      "pydantic": 1,
+      "enum": 1,
+      "sse_starlette": 1,
+      "multiprocessing": 1,
+      "copy": 1,
+      "warnings": 1,
+      "ssl": 1,
+      "email": 1,
+      "http": 1,
+      "traceback": 1,
+      "secrets": 1,
+      "abc": 1,
+      "fcntl": 1,
+      "msvcrt": 1,
+      "ast": 1,
+      "textwrap": 1,
+      "importlib": 1
+    },
+    "hits": [
+      {
+        "file": "src/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "Loads settings from settings.json and .env file. Merges:"
+      },
+      {
+        "file": "src/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "- Crawler settings: translated_dir"
+      },
+      {
+        "file": "src/config.py",
+        "line": 6,
+        "token": "settings",
+        "text": "- Translator settings: target_language, chunk_size, review_threshold, etc."
+      },
+      {
+        "file": "src/config.py",
+        "line": 7,
+        "token": "settings",
+        "text": "- LLM provider settings: ollama, gemini, openrouter (+ optional fallback)"
+      },
+      {
+        "file": "src/config.py",
+        "line": 74,
+        "token": "settings",
+        "text": "# Application settings now live in runtime/settings.json. Keep dotenv loading"
+      },
+      {
+        "file": "src/config.py",
+        "line": 75,
+        "token": "settings",
+        "text": "# for secrets and deployment variables, but remove legacy non-secret settings"
+      },
+      {
+        "file": "src/config.py",
+        "line": 84,
+        "token": "settings",
+        "text": "def _read_settings(path: Path, allowed_fields: set[str]) -> dict[str, Any]:"
+      },
+      {
+        "file": "src/config.py",
+        "line": 85,
+        "token": "settings",
+        "text": "\"\"\"Read non-secret settings from *path*, returning defaults for missing files.\"\"\""
+      },
+      {
+        "file": "src/config.py",
+        "line": 91,
+        "token": "settings",
+        "text": "raise ValueError(f\"Unable to read settings file {path}: {error}\") from error"
+      },
+      {
+        "file": "src/config.py",
+        "line": 117,
+        "token": "settings",
+        "text": "# --- Provider settings ---"
+      },
+      {
+        "file": "src/config.py",
+        "line": 125,
+        "token": "settings",
+        "text": "# --- Translator settings ---"
+      },
+      {
+        "file": "src/config.py",
+        "line": 175,
+        "token": "settings",
+        "text": "def ensure_settings_file(cls, settings_path: Path | None = None) -> Path:"
+      },
+      {
+        "file": "src/config.py",
+        "line": 176,
+        "token": "settings",
+        "text": "\"\"\"Create the runtime settings file from code defaults when missing.\"\"\""
+      },
+      {
+        "file": "src/config.py",
+        "line": 177,
+        "token": "settings",
+        "text": "path = settings_path or paths.SETTINGS_PATH"
+      },
+      {
+        "file": "src/config.py",
+        "line": 187,
+        "token": "settings",
+        "text": "def from_env(cls, settings_path: Path | None = None) -> Config:"
+      },
+      {
+        "file": "src/config.py",
+        "line": 188,
+        "token": "settings",
+        "text": "\"\"\"Load JSON settings and apply environment overrides."
+      },
+      {
+        "file": "src/config.py",
+        "line": 190,
+        "token": "settings",
+        "text": "JSON is the normal home for application settings. Environment values"
+      },
+      {
+        "file": "src/config.py",
+        "line": 194,
+        "token": "settings",
+        "text": "settings_path = cls.ensure_settings_file(settings_path)"
+      },
+      {
+        "file": "src/config.py",
+        "line": 197,
+        "token": "settings",
+        "text": "values.update(_read_settings(settings_path, set(values) - SECRET_FIELDS))"
+      },
+      {
+        "file": "src/paths.py",
+        "line": 35,
+        "token": "settings",
+        "text": "SETTINGS_PATH = RUNTIME_DIR / \"settings.json\""
+      },
+      {
+        "file": "src/api/__main__.py",
+        "line": 13,
+        "token": "settings",
+        "text": "Config.ensure_settings_file()"
+      },
+      {
+        "file": "src/api/dependencies.py",
+        "line": 26,
+        "token": "app.state",
+        "text": "return request.app.state.app_state  # type: ignore[no-any-return]"
+      },
+      {
+        "file": "src/api/dependencies.py",
+        "line": 29,
+        "token": "app.state",
+        "text": "return _current_app.state.app_state  # type: ignore[no-any-return]"
+      },
+      {
+        "file": "src/api/factory.py",
+        "line": 30,
+        "token": "app.state",
+        "text": "state: AppState = app.state.app_state"
+      },
+      {
+        "file": "src/api/factory.py",
+        "line": 98,
+        "token": "app.state",
+        "text": "app.state.app_state = state"
+      },
+      {
+        "file": "src/api/factory.py",
+        "line": 100,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/api/schemas.py",
+        "line": 11,
+        "token": "settings",
+        "text": "# System and settings"
+      },
+      {
+        "file": "src/api/routes/__init__.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "app.include_router(router, prefix=\"/api\")"
+      },
+      {
+        "file": "src/api/routes/configs.py",
+        "line": 31,
+        "token": "get_config",
+        "text": "return identity.resolve_root(app_config.get_config().translated_dir)"
+      },
+      {
+        "file": "src/api/routes/configs.py",
+        "line": 35,
+        "token": "get_config",
+        "text": "def get_configs(_: AuthenticatedPrincipal) -> list[ConfigSummary]:"
+      },
+      {
+        "file": "src/api/routes/configs.py",
+        "line": 40,
+        "token": "get_config",
+        "text": "def get_config_file("
+      },
+      {
+        "file": "src/api/routes/configs.py",
+        "line": 71,
+        "token": "get_config",
+        "text": "snapshot = app_config.get_config().clone()"
+      },
+      {
+        "file": "src/api/routes/configs.py",
+        "line": 118,
+        "token": "get_config",
+        "text": "snapshot = app_config.get_config().clone()"
+      },
+      {
+        "file": "src/api/routes/crawl.py",
+        "line": 30,
+        "token": "get_config",
+        "text": "snapshot = app_config.get_config().clone()"
+      },
+      {
+        "file": "src/api/routes/crawl.py",
+        "line": 104,
+        "token": "get_config",
+        "text": "snapshot = app_config.get_config().clone()"
+      },
+      {
+        "file": "src/api/routes/glossary.py",
+        "line": 34,
+        "token": "get_config",
+        "text": "config = app_config.get_config()"
+      },
+      {
+        "file": "src/api/routes/glossary.py",
+        "line": 195,
+        "token": "get_config",
+        "text": "snapshot = app_config.get_config().clone()"
+      },
+      {
+        "file": "src/api/routes/glossary.py",
+        "line": 221,
+        "token": "get_config",
+        "text": "snapshot = app_config.get_config().clone(target_language=target)"
+      },
+      {
+        "file": "src/api/routes/novels.py",
+        "line": 65,
+        "token": "get_config",
+        "text": "root = identity.resolve_root(app_config.get_config().translated_dir)"
+      },
+      {
+        "file": "src/api/routes/novels.py",
+        "line": 89,
+        "token": "get_config",
+        "text": "config = app_config.get_config()"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

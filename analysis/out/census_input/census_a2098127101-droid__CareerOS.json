@@ -1,0 +1,335 @@
+{
+  "full_name": "a2098127101-droid/CareerOS",
+  "commit_sha": "d383720b1a11bc722cc8a8a55308d511c1ccb47d",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 216,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 216,
+  "coverage": {
+    "files_total": 217,
+    "files_production": 170,
+    "files_test": 47,
+    "pct_production": 0.7834
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 217,
+    "py_loc": 36626,
+    "import_table": {
+      "app": 248,
+      "__future__": 183,
+      "pathlib": 105,
+      "json": 79,
+      "sqlalchemy": 74,
+      "typing": 64,
+      "fastapi": 55,
+      "sys": 43,
+      "uuid": 40,
+      "dataclasses": 36,
+      "hashlib": 30,
+      "os": 29,
+      "datetime": 29,
+      "sqlite3": 28,
+      "subprocess": 26,
+      "argparse": 25,
+      "re": 22,
+      "scripts": 20,
+      "time": 19,
+      "threading": 18,
+      "alembic": 13,
+      "pydantic": 10,
+      "httpx": 9,
+      "importlib": 8,
+      "collections": 8,
+      "math": 7,
+      "asyncio": 7,
+      "pytest": 7,
+      "base64": 6,
+      "secrets": 5,
+      "hmac": 5,
+      "tempfile": 5,
+      "urllib": 5,
+      "argon2": 4,
+      "logging": 3,
+      "redis": 3,
+      "csv": 3,
+      "io": 3,
+      "zipfile": 3,
+      "shutil": 3,
+      "types": 3,
+      "copy": 2,
+      "difflib": 2,
+      "mimetypes": 2,
+      "cryptography": 2,
+      "enum": 2,
+      "ast": 2,
+      "traceback": 1,
+      "concurrent": 1,
+      "dotenv": 1,
+      "smtplib": 1,
+      "ssl": 1,
+      "email": 1,
+      "docx": 1,
+      "pypdf": 1,
+      "pptx": 1,
+      "openpyxl": 1,
+      "shlex": 1,
+      "ipaddress": 1,
+      "socket": 1,
+      "sentry_sdk": 1,
+      "boto3": 1,
+      "contextvars": 1,
+      "getpass": 1,
+      "statistics": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 16,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 17,
+        "token": "settings",
+        "text": "configured_url = os.getenv(\"ALEMBIC_DATABASE_URL\") or settings.database_url"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 18,
+        "token": "settings",
+        "text": "url = normalize_database_url(configured_url, settings.db_path)"
+      },
+      {
+        "file": "app/agent_service.py",
+        "line": 32,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings, model_store: ModelConfigStore, knowledge_store: KnowledgeStore, job_store: JobStore | None = None, commercial_store: Comm"
+      },
+      {
+        "file": "app/agent_service.py",
+        "line": 33,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "app/agent_service.py",
+        "line": 41,
+        "token": "settings",
+        "text": "retry_attempts=settings.llm_retry_attempts,"
+      },
+      {
+        "file": "app/agent_service.py",
+        "line": 42,
+        "token": "settings",
+        "text": "retry_backoff_seconds=settings.llm_retry_backoff_seconds,"
+      },
+      {
+        "file": "app/agent_service.py",
+        "line": 43,
+        "token": "settings",
+        "text": "circuit_failure_threshold=settings.llm_circuit_failure_threshold,"
+      },
+      {
+        "file": "app/agent_service.py",
+        "line": 44,
+        "token": "settings",
+        "text": "circuit_cooldown_seconds=settings.llm_circuit_cooldown_seconds,"
+      },
+      {
+        "file": "app/agent_service.py",
+        "line": 45,
+        "token": "settings",
+        "text": "pii_redaction_enabled=settings.pii_redaction_enabled,"
+      },
+      {
+        "file": "app/agent_service.py",
+        "line": 50,
+        "token": "settings",
+        "text": "return (not self.settings.demo_mode) and self.gateway.enabled"
+      },
+      {
+        "file": "app/agent_service.py",
+        "line": 53,
+        "token": "settings",
+        "text": "if self.settings.demo_mode:"
+      },
+      {
+        "file": "app/agent_service.py",
+        "line": 60,
+        "token": "get_provider",
+        "text": "provider = self.model_store.get_provider(route.provider_id)"
+      },
+      {
+        "file": "app/agent_service.py",
+        "line": 67,
+        "token": "get_provider",
+        "text": "provider = self.model_store.get_provider(route.provider_id) if route and route.provider_id != \"auto\" else None"
+      },
+      {
+        "file": "app/agent_service.py",
+        "line": 69,
+        "token": "settings",
+        "text": "enabled = bool((not self.settings.demo_mode) and route and ((provider and provider.enabled and provider.api_key) or auto_candidates))"
+      },
+      {
+        "file": "app/agent_service.py",
+        "line": 86,
+        "token": "settings",
+        "text": "top_k=self.settings.rag_top_k,"
+      },
+      {
+        "file": "app/agent_service.py",
+        "line": 87,
+        "token": "settings",
+        "text": "max_chars=self.settings.rag_max_chars,"
+      },
+      {
+        "file": "app/agent_service.py",
+        "line": 137,
+        "token": "settings",
+        "text": "return (self.settings.product_preset or \"career_development\") == \"career_competition\""
+      },
+      {
+        "file": "app/auth_store.py",
+        "line": 123,
+        "token": "settings",
+        "text": "if \"settings_json\" in data:"
+      },
+      {
+        "file": "app/auth_store.py",
+        "line": 124,
+        "token": "settings",
+        "text": "data[\"settings\"] = json.loads(data.pop(\"settings_json\") or \"{}\")"
+      },
+      {
+        "file": "app/auth_store.py",
+        "line": 134,
+        "token": "settings",
+        "text": "if \"settings_json\" in data:"
+      },
+      {
+        "file": "app/auth_store.py",
+        "line": 135,
+        "token": "settings",
+        "text": "data[\"settings\"] = json.loads(data.pop(\"settings_json\") or \"{}\")"
+      },
+      {
+        "file": "app/auth_store.py",
+        "line": 150,
+        "token": "settings",
+        "text": "def update_tenant_product_config(self, tenant_id: str, *, tenant_type: str | None = None, product_preset: str | None = None, settings: dict | None = None) -> di"
+      },
+      {
+        "file": "app/auth_store.py",
+        "line": 157,
+        "token": "settings",
+        "text": "if settings is not None:"
+      },
+      {
+        "file": "app/auth_store.py",
+        "line": 158,
+        "token": "settings",
+        "text": "fields.append(\"settings_json=?\"); values.append(json.dumps(settings, ensure_ascii=False))"
+      },
+      {
+        "file": "app/bootstrap.py",
+        "line": 12,
+        "token": "settings",
+        "text": "def bootstrap_model_config(store: ModelConfigStore, settings: Settings) -> None:"
+      },
+      {
+        "file": "app/bootstrap.py",
+        "line": 17,
+        "token": "settings",
+        "text": "if settings.openai_api_key and \"openai\" not in existing_ids:"
+      },
+      {
+        "file": "app/bootstrap.py",
+        "line": 23,
+        "token": "settings",
+        "text": "api_key=settings.openai_api_key,"
+      },
+      {
+        "file": "app/bootstrap.py",
+        "line": 24,
+        "token": "settings",
+        "text": "default_model=settings.openai_model,"
+      },
+      {
+        "file": "app/business_certification.py",
+        "line": 49,
+        "token": "settings",
+        "text": "def load_business_certification(path: str | Path, *, settings) -> dict[str, Any]:"
+      },
+      {
+        "file": "app/business_certification.py",
+        "line": 60,
+        "token": "settings",
+        "text": "if data.get(\"environment_fingerprint\") != runtime_environment_fingerprint(settings):"
+      },
+      {
+        "file": "app/business_certification.py",
+        "line": 63,
+        "token": "settings",
+        "text": "expected = hmac.new(settings.app_secret_key.encode(\"utf-8\"), _signature_payload(data), hashlib.sha256).hexdigest()"
+      },
+      {
+        "file": "app/business_certification.py",
+        "line": 73,
+        "token": "settings",
+        "text": "if age_hours > max(1, int(settings.business_certification_max_age_hours)):"
+      },
+      {
+        "file": "app/business_certification.py",
+        "line": 88,
+        "token": "settings",
+        "text": "def __init__(self, *, settings, repositories, base_url: str):"
+      },
+      {
+        "file": "app/business_certification.py",
+        "line": 89,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "app/business_certification.py",
+        "line": 101,
+        "token": "settings",
+        "text": "return self.settings.allowed_origins[0] if self.settings.allowed_origins else self.base_url"
+      },
+      {
+        "file": "app/business_certification.py",
+        "line": 139,
+        "token": "settings",
+        "text": "timeout=max(60.0, float(self.settings.embedding_timeout_seconds) + 30.0),"
+      },
+      {
+        "file": "app/business_certification.py",
+        "line": 192,
+        "token": "settings",
+        "text": "if not self.settings.embedding_provider or self.settings.embedding_provider == \"local_hash\":"
+      },
+      {
+        "file": "app/business_certification.py",
+        "line": 383,
+        "token": "settings",
+        "text": "\"environment\": self.settings.app_env,"
+      },
+      {
+        "file": "app/business_certification.py",
+        "line": 384,
+        "token": "settings",
+        "text": "\"environment_fingerprint\": runtime_environment_fingerprint(self.settings),"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

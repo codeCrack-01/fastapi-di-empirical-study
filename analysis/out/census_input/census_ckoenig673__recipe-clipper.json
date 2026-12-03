@@ -1,0 +1,315 @@
+{
+  "full_name": "ckoenig673/recipe-clipper",
+  "commit_sha": "96d5f515b64df89ad73deb4fcd259ba377ed035e",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 52,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 52,
+  "coverage": {
+    "files_total": 31,
+    "files_production": 12,
+    "files_test": 19,
+    "pct_production": 0.3871
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 31,
+    "py_loc": 20896,
+    "import_table": {
+      "backend": 28,
+      "pathlib": 16,
+      "fastapi": 14,
+      "requests": 10,
+      "unittest": 10,
+      "json": 9,
+      "time": 9,
+      "__future__": 8,
+      "logging": 7,
+      "html": 6,
+      "importlib": 6,
+      "re": 6,
+      "selenium": 6,
+      "urllib3": 6,
+      "pytest": 6,
+      "urllib": 5,
+      "tempfile": 5,
+      "sys": 5,
+      "os": 4,
+      "pydantic": 3,
+      "types": 3,
+      "bs4": 3,
+      "dataclasses": 3,
+      "yt_dlp": 3,
+      "asyncio": 2,
+      "argon2": 2,
+      "typing": 2,
+      "playwright": 2,
+      "faster_whisper": 2,
+      "socket": 2,
+      "io": 2,
+      "ast": 1,
+      "datetime": 1,
+      "sqlite3": 1,
+      "secrets": 1,
+      "base64": 1,
+      "hashlib": 1,
+      "subprocess": 1,
+      "ipaddress": 1,
+      "starlette": 1,
+      "PIL": 1,
+      "numpy": 1,
+      "easyocr": 1,
+      "argparse": 1,
+      "uuid": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/main.py",
+        "line": 73,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 85,
+        "token": "request.state",
+        "text": "request.state.correlation_id = incoming[:128] if incoming else _new_correlation_id()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 87,
+        "token": "request.state",
+        "text": "response.headers.setdefault(\"X-Correlation-ID\", request.state.correlation_id)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 122,
+        "token": "request.state",
+        "text": "existing = getattr(request.state, \"correlation_id\", \"\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 125,
+        "token": "request.state",
+        "text": "request.state.correlation_id = _new_correlation_id()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 126,
+        "token": "request.state",
+        "text": "return request.state.correlation_id"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 380,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS app_settings ("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 390,
+        "token": "settings",
+        "text": "INSERT OR IGNORE INTO app_settings (key, value, updated_at)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 412,
+        "token": "settings",
+        "text": "CREATE TABLE IF NOT EXISTS user_import_settings ("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8217,
+        "token": "settings",
+        "text": "def _settings_bool(value: str | None, default: bool) -> bool:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8223,
+        "token": "settings",
+        "text": "def _settings_int(value: str | None, default: int) -> int:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8232,
+        "token": "settings",
+        "text": "def _get_auth_lockout_settings(cur: sqlite3.Cursor) -> dict:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8236,
+        "token": "settings",
+        "text": "FROM app_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8242,
+        "token": "settings",
+        "text": "enabled = _settings_bool(values.get(AUTH_LOCKOUT_ENABLED_KEY), True)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8243,
+        "token": "settings",
+        "text": "max_failed_attempts = max(1, _settings_int(values.get(AUTH_MAX_FAILED_ATTEMPTS_KEY), 5))"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8244,
+        "token": "settings",
+        "text": "lockout_minutes = max(0, _settings_int(values.get(AUTH_LOCKOUT_MINUTES_KEY), 15))"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8272,
+        "token": "get_settings",
+        "text": "def _get_settings_key_bytes() -> bytes:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8280,
+        "token": "get_settings",
+        "text": "key_bytes = _get_settings_key_bytes()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8304,
+        "token": "get_settings",
+        "text": "key_bytes = _get_settings_key_bytes()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8314,
+        "token": "settings",
+        "text": "\"SELECT facebook_cookie_encrypted FROM user_import_settings WHERE user_id = ? LIMIT 1\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8438,
+        "token": "settings",
+        "text": "lockout_settings = _get_auth_lockout_settings(cur)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8453,
+        "token": "settings",
+        "text": "if lockout_settings[\"auth_lockout_enabled\"] and locked_until and locked_until > now:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8468,
+        "token": "settings",
+        "text": "lockout_settings[\"auth_lockout_enabled\"]"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8469,
+        "token": "settings",
+        "text": "and next_failed_attempts >= int(lockout_settings[\"auth_max_failed_attempts\"])"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8471,
+        "token": "settings",
+        "text": "if int(lockout_settings[\"auth_lockout_minutes\"]) > 0:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8472,
+        "token": "settings",
+        "text": "next_locked_until = (now + timedelta(minutes=int(lockout_settings[\"auth_lockout_minutes\"]))).isoformat()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8611,
+        "token": "settings",
+        "text": "@app.get(\"/settings/import\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8612,
+        "token": "settings",
+        "text": "def get_import_settings(current_user: dict = Depends(require_user)):"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8617,
+        "token": "settings",
+        "text": "FROM user_import_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8680,
+        "token": "settings",
+        "text": "@app.put(\"/settings/import/facebook-cookie\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8702,
+        "token": "settings",
+        "text": "INSERT INTO user_import_settings (user_id, facebook_cookie_encrypted, facebook_cookie_updated_at, updated_at)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8716,
+        "token": "settings",
+        "text": "@app.delete(\"/settings/import/facebook-cookie\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8722,
+        "token": "settings",
+        "text": "INSERT INTO user_import_settings (user_id, facebook_cookie_encrypted, facebook_cookie_updated_at, updated_at)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8736,
+        "token": "settings",
+        "text": "@app.post(\"/settings/import/facebook-cookie/test\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8768,
+        "token": "settings",
+        "text": "@app.get(\"/admin/security-settings\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8769,
+        "token": "settings",
+        "text": "def admin_get_security_settings(_: dict = Depends(require_admin)):"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8772,
+        "token": "settings",
+        "text": "settings = _get_auth_lockout_settings(cur)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8774,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8777,
+        "token": "settings",
+        "text": "@app.put(\"/admin/security-settings\")"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8778,
+        "token": "settings",
+        "text": "def admin_update_security_settings("
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

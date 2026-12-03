@@ -1,0 +1,296 @@
+{
+  "full_name": "Prop-Match/PropMatch_Legal_Support",
+  "commit_sha": "3b0775ae85b42044b25a462d0fb7c80750784e24",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 5,
+    "security_total": 0,
+    "annotated_depends_total": 9,
+    "yield_dep_total": 0
+  },
+  "depends_total": 5,
+  "coverage": {
+    "files_total": 25,
+    "files_production": 16,
+    "files_test": 9,
+    "pct_production": 0.64
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 25,
+    "py_loc": 2424,
+    "import_table": {
+      "app": 54,
+      "typing": 10,
+      "fastapi": 10,
+      "json": 7,
+      "pytest": 7,
+      "dataclasses": 6,
+      "httpx": 5,
+      "uuid": 5,
+      "functools": 4,
+      "langchain_core": 4,
+      "re": 3,
+      "pathlib": 3,
+      "asyncio": 3,
+      "pydantic": 2,
+      "logging": 2,
+      "collections": 2,
+      "secrets": 1,
+      "jwt": 1,
+      "hashlib": 1,
+      "pydantic_settings": 1,
+      "time": 1,
+      "argparse": 1,
+      "sys": 1,
+      "chromadb": 1,
+      "langchain_chroma": 1,
+      "__future__": 1
+    },
+    "hits": [
+      {
+        "file": "app/auth.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "settings: Annotated[Settings, Depends(get_settings)],"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 26,
+        "token": "settings",
+        "text": "if not settings.auth_required:"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 29,
+        "token": "settings",
+        "text": "if settings.internal_service_api_key:"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 31,
+        "token": "settings",
+        "text": "x_internal_service_key, settings.internal_service_api_key"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 41,
+        "token": "settings",
+        "text": "if not settings.jwt_secret:"
+      },
+      {
+        "file": "app/auth.py",
+        "line": 47,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.jwt_secret, algorithms=[settings.jwt_algorithm])"
+      },
+      {
+        "file": "app/config.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 108,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/config.py",
+        "line": 109,
+        "token": "settings",
+        "text": "\"\"\"Return one cached settings object for FastAPI dependency injection.\"\"\""
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 33,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 34,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 52,
+        "token": "settings",
+        "text": "with httpx.Client(timeout=self.settings.embedding_timeout_seconds) as client:"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 53,
+        "token": "settings",
+        "text": "for batch in _batches(texts, self.settings.embedding_batch_size):"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 55,
+        "token": "settings",
+        "text": "self.settings.embedding_api_url,"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 66,
+        "token": "settings",
+        "text": "async with httpx.AsyncClient(timeout=self.settings.embedding_timeout_seconds) as client:"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 67,
+        "token": "settings",
+        "text": "for batch in _batches(texts, self.settings.embedding_batch_size):"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 69,
+        "token": "settings",
+        "text": "self.settings.embedding_api_url,"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 77,
+        "token": "settings",
+        "text": "api_key = self.settings.resolved_embedding_api_key"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 84,
+        "token": "settings",
+        "text": "\"model_id\": self.settings.embedding_model_id,"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 95,
+        "token": "settings",
+        "text": "def __init__(self, settings: Settings) -> None:"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 96,
+        "token": "settings",
+        "text": "self.settings = settings"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 114,
+        "token": "settings",
+        "text": "with httpx.Client(timeout=self.settings.embedding_timeout_seconds) as client:"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 115,
+        "token": "settings",
+        "text": "for batch in _batches(texts, min(self.settings.embedding_batch_size, 96)):"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 124,
+        "token": "settings",
+        "text": "async with httpx.AsyncClient(timeout=self.settings.embedding_timeout_seconds) as client:"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 125,
+        "token": "settings",
+        "text": "for batch in _batches(texts, min(self.settings.embedding_batch_size, 96)):"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 136,
+        "token": "settings",
+        "text": "for attempt in range(self.settings.cohere_max_retries + 1):"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 138,
+        "token": "settings",
+        "text": "self.settings.cohere_api_url,"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 142,
+        "token": "settings",
+        "text": "if response.status_code != 429 or attempt == self.settings.cohere_max_retries:"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 144,
+        "token": "settings",
+        "text": "delay = _retry_after_seconds(response, self.settings.cohere_retry_wait_seconds)"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 149,
+        "token": "settings",
+        "text": "self.settings.cohere_max_retries,"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 160,
+        "token": "settings",
+        "text": "for attempt in range(self.settings.cohere_max_retries + 1):"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 162,
+        "token": "settings",
+        "text": "self.settings.cohere_api_url,"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 166,
+        "token": "settings",
+        "text": "if response.status_code != 429 or attempt == self.settings.cohere_max_retries:"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 168,
+        "token": "settings",
+        "text": "delay = _retry_after_seconds(response, self.settings.cohere_retry_wait_seconds)"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 173,
+        "token": "settings",
+        "text": "self.settings.cohere_max_retries,"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 179,
+        "token": "settings",
+        "text": "if not self.settings.cohere_api_key:"
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 182,
+        "token": "settings",
+        "text": "\"Authorization\": f\"Bearer {self.settings.cohere_api_key}\","
+      },
+      {
+        "file": "app/embeddings.py",
+        "line": 189,
+        "token": "settings",
+        "text": "\"model\": self.settings.cohere_model_id,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

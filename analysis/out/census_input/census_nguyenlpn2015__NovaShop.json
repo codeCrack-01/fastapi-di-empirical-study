@@ -1,0 +1,302 @@
+{
+  "full_name": "nguyenlpn2015/NovaShop",
+  "commit_sha": "83627bf4cb4b3e51d79e2a105e4aced2e610db7f",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 10,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 10,
+  "coverage": {
+    "files_total": 37,
+    "files_production": 32,
+    "files_test": 5,
+    "pct_production": 0.8649
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 37,
+    "py_loc": 3832,
+    "import_table": {
+      "app": 70,
+      "__future__": 22,
+      "sqlalchemy": 14,
+      "fastapi": 13,
+      "logging": 9,
+      "opentelemetry": 9,
+      "collections": 8,
+      "asyncio": 5,
+      "alembic": 5,
+      "time": 4,
+      "pydantic": 4,
+      "json": 4,
+      "sys": 4,
+      "typing": 3,
+      "datetime": 3,
+      "pytest": 3,
+      "the": 2,
+      "a": 1,
+      "contextlib": 1,
+      "uuid": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "dataclasses": 1,
+      "asyncpg": 1,
+      "redis": 1,
+      "contextvars": 1,
+      "random": 1,
+      "prometheus_client": 1,
+      "os": 1,
+      "subprocess": 1,
+      "importlib": 1,
+      "pathlib": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 33,
+        "token": "settings",
+        "text": "url=async_dsn(str(settings.database_url)),"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 55,
+        "token": "settings",
+        "text": "# with its own lifetime, and pool settings tuned for request handling are"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 58,
+        "token": "settings",
+        "text": "async_dsn(str(settings.database_url)), pool_pre_ping=True"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 14,
+        "token": "settings",
+        "text": "structured_logging.configure(settings.log_level)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.environment != \"production\" else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 56,
+        "token": "settings",
+        "text": "@app.get(settings.metrics_path, include_in_schema=False)"
+      },
+      {
+        "file": "backend/app/api/middleware.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/middleware.py",
+        "line": 67,
+        "token": "settings",
+        "text": "if request.url.path != settings.metrics_path:"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "api_router.include_router(health_router)"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "api_router.include_router(catalogue_router)"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 10,
+        "token": "include_router",
+        "text": "api_router.include_router(shop_router)"
+      },
+      {
+        "file": "backend/app/api/routes/health.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/routes/health.py",
+        "line": 24,
+        "token": "settings",
+        "text": "service=settings.app_name,"
+      },
+      {
+        "file": "backend/app/api/routes/health.py",
+        "line": 25,
+        "token": "settings",
+        "text": "version=settings.app_version,"
+      },
+      {
+        "file": "backend/app/api/routes/shop.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/routes/shop.py",
+        "line": 120,
+        "token": "settings",
+        "text": "if settings.environment != \"production\":"
+      },
+      {
+        "file": "backend/app/api/routes/shop.py",
+        "line": 130,
+        "token": "settings",
+        "text": "extra={\"seconds\": payload.seconds, \"environment\": settings.environment},"
+      },
+      {
+        "file": "backend/app/api/routes/shop.py",
+        "line": 169,
+        "token": "settings",
+        "text": "return settings.environment != \"production\" and _fault.active()"
+      },
+      {
+        "file": "backend/app/core/cache.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/core/cache.py",
+        "line": 35,
+        "token": "settings",
+        "text": "return \":\".join([\"novashop\", settings.environment, *(str(p) for p in parts)])"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 47,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/core/datastores.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/core/datastores.py",
+        "line": 46,
+        "token": "settings",
+        "text": "dsn=str(settings.database_url),"
+      },
+      {
+        "file": "backend/app/core/datastores.py",
+        "line": 48,
+        "token": "settings",
+        "text": "max_size=settings.database_pool_max_size,"
+      },
+      {
+        "file": "backend/app/core/datastores.py",
+        "line": 53,
+        "token": "settings",
+        "text": "str(settings.redis_url),"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 21,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 50,
+        "token": "settings",
+        "text": "async_dsn(str(settings.database_url)),"
+      },
+      {
+        "file": "backend/app/db/session.py",
+        "line": 54,
+        "token": "settings",
+        "text": "pool_size=settings.database_pool_max_size,"
+      },
+      {
+        "file": "backend/app/observability/metrics.py",
+        "line": 29,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/observability/metrics.py",
+        "line": 147,
+        "token": "settings",
+        "text": "if request.url.path == settings.metrics_path:"
+      },
+      {
+        "file": "backend/app/observability/metrics.py",
+        "line": 181,
+        "token": "settings",
+        "text": "BUILD_INFO.labels(settings.app_version, settings.environment).set(1)"
+      },
+      {
+        "file": "backend/app/observability/tracing.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/observability/tracing.py",
+        "line": 25,
+        "token": "settings",
+        "text": "return bool(settings.otel_exporter_otlp_endpoint)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

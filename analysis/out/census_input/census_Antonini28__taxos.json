@@ -1,0 +1,254 @@
+{
+  "full_name": "Antonini28/taxos",
+  "commit_sha": "5627f72b39b3ac68a4e88313570104369b7c0cef",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 19,
+    "security_total": 0,
+    "annotated_depends_total": 20,
+    "yield_dep_total": 1
+  },
+  "depends_total": 19,
+  "coverage": {
+    "files_total": 110,
+    "files_production": 89,
+    "files_test": 21,
+    "pct_production": 0.8091
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 111,
+    "py_loc": 12205,
+    "import_table": {
+      "taxos_core": 240,
+      "sqlalchemy": 106,
+      "uuid": 39,
+      "decimal": 29,
+      "taxos_api": 26,
+      "datetime": 26,
+      "dataclasses": 22,
+      "typing": 18,
+      "collections": 16,
+      "pytest": 16,
+      "fastapi": 14,
+      "pydantic": 11,
+      "alembic": 11,
+      "tests": 10,
+      "hashlib": 7,
+      "taxos_contracts": 6,
+      "httpx": 5,
+      "asyncio": 4,
+      "__future__": 4,
+      "numpy": 4,
+      "sklearn": 4,
+      "sys": 4,
+      "pathlib": 3,
+      "statistics": 3,
+      "math": 2,
+      "hypothesis": 2,
+      "logging": 1,
+      "time": 1,
+      "json": 1,
+      "ast": 1,
+      "yaml": 1,
+      "csv": 1,
+      "io": 1,
+      "re": 1,
+      "itertools": 1,
+      "html": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "os": 1,
+      "pytest_asyncio": 1,
+      "importlib": 1,
+      "the": 1,
+      "playwright": 1,
+      "seed": 1
+    },
+    "hits": [
+      {
+        "file": "apps/api/taxos_api/deps.py",
+        "line": 31,
+        "token": "app.state",
+        "text": "settings: Settings = request.app.state.settings"
+      },
+      {
+        "file": "apps/api/taxos_api/deps.py",
+        "line": 32,
+        "token": "settings",
+        "text": "if settings.env == \"prod\":  # pragma: no cover - guarded by config validation too"
+      },
+      {
+        "file": "apps/api/taxos_api/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "apps/api/taxos_api/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "settings = settings or Settings()"
+      },
+      {
+        "file": "apps/api/taxos_api/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "version=settings.release,"
+      },
+      {
+        "file": "apps/api/taxos_api/main.py",
+        "line": 36,
+        "token": "settings",
+        "text": "openapi_url=\"/api/v1/openapi.json\" if settings.expose_openapi else None,"
+      },
+      {
+        "file": "apps/api/taxos_api/main.py",
+        "line": 38,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "apps/api/taxos_api/main.py",
+        "line": 44,
+        "token": "request.state",
+        "text": "request.state.request_id = request.headers.get(\"X-Request-ID\", str(uuid.uuid4()))"
+      },
+      {
+        "file": "apps/api/taxos_api/main.py",
+        "line": 46,
+        "token": "request.state",
+        "text": "response.headers[\"X-Request-ID\"] = request.state.request_id"
+      },
+      {
+        "file": "apps/api/taxos_api/main.py",
+        "line": 60,
+        "token": "request.state",
+        "text": "trace_id=getattr(request.state, \"request_id\", None),"
+      },
+      {
+        "file": "apps/api/taxos_api/main.py",
+        "line": 80,
+        "token": "request.state",
+        "text": "trace_id=getattr(request.state, \"request_id\", None),"
+      },
+      {
+        "file": "apps/api/taxos_api/main.py",
+        "line": 92,
+        "token": "include_router",
+        "text": "app.include_router(batches.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/api/taxos_api/main.py",
+        "line": 93,
+        "token": "include_router",
+        "text": "app.include_router(computations.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/api/taxos_api/main.py",
+        "line": 94,
+        "token": "include_router",
+        "text": "app.include_router(work_items.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/api/taxos_api/main.py",
+        "line": 95,
+        "token": "include_router",
+        "text": "app.include_router(agent_runs.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/api/taxos_api/main.py",
+        "line": 96,
+        "token": "include_router",
+        "text": "app.include_router(dashboards.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/api/taxos_api/main.py",
+        "line": 97,
+        "token": "include_router",
+        "text": "app.include_router(audit.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/api/taxos_api/main.py",
+        "line": 98,
+        "token": "include_router",
+        "text": "app.include_router(risk.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/api/taxos_api/main.py",
+        "line": 99,
+        "token": "include_router",
+        "text": "app.include_router(knowledge.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/api/taxos_api/main.py",
+        "line": 100,
+        "token": "include_router",
+        "text": "app.include_router(calendar.router, prefix=\"/api/v1\")"
+      },
+      {
+        "file": "apps/api/taxos_api/main.py",
+        "line": 105,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"release\": settings.release}"
+      },
+      {
+        "file": "apps/api/taxos_api/main.py",
+        "line": 110,
+        "token": "settings",
+        "text": "return {\"status\": \"ok\", \"env\": settings.env}"
+      },
+      {
+        "file": "src/taxos_core/taxos_core/shared/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Typed settings — the only place environment is read (Phase 6 doc 02 §3)."
+      },
+      {
+        "file": "src/taxos_core/taxos_core/shared/config.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/taxos_core/taxos_core/shared/persistence/session.py",
+        "line": 19,
+        "token": "settings",
+        "text": "def get_engine(settings: Settings | None = None) -> AsyncEngine:"
+      },
+      {
+        "file": "src/taxos_core/taxos_core/shared/persistence/session.py",
+        "line": 22,
+        "token": "settings",
+        "text": "s = settings or Settings()"
+      },
+      {
+        "file": "src/taxos_core/taxos_core/shared/persistence/session.py",
+        "line": 28,
+        "token": "settings",
+        "text": "\"server_settings\": {\"statement_timeout\": str(s.database.statement_timeout_ms)}"
+      },
+      {
+        "file": "tests/test_engine.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from hypothesis import given, settings"
+      },
+      {
+        "file": "tests/test_engine.py",
+        "line": 150,
+        "token": "settings",
+        "text": "@settings(max_examples=150, deadline=None)"
+      },
+      {
+        "file": "tests/test_engine.py",
+        "line": 184,
+        "token": "settings",
+        "text": "@settings(max_examples=100, deadline=None)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 30
+}

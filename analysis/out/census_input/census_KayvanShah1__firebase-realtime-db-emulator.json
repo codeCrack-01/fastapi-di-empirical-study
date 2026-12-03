@@ -1,0 +1,293 @@
+{
+  "full_name": "KayvanShah1/firebase-realtime-db-emulator",
+  "commit_sha": "af7b0e86a03fac632acc57635f4bfc8a4a5ef3ee",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 4,
+    "security_total": 0,
+    "annotated_depends_total": 8,
+    "yield_dep_total": 0
+  },
+  "depends_total": 4,
+  "coverage": {
+    "files_total": 51,
+    "files_production": 40,
+    "files_test": 11,
+    "pct_production": 0.7843
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 51,
+    "py_loc": 2324,
+    "import_table": {
+      "app": 52,
+      "typing": 18,
+      "fastapi": 17,
+      "pytest": 11,
+      "pydantic": 8,
+      "collections": 3,
+      "pymongo": 3,
+      "uuid": 3,
+      "pathlib": 2,
+      "dataclasses": 2,
+      "json": 2,
+      "contextlib": 1,
+      "datetime": 1,
+      "jose": 1,
+      "passlib": 1,
+      "secrets": 1,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "rich": 1,
+      "motor": 1,
+      "bson": 1,
+      "copy": 1,
+      "mongomock_motor": 1
+    },
+    "hits": [
+      {
+        "file": "app/main.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.core.settings import settings"
+      },
+      {
+        "file": "app/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "mongodb_uri = settings.mongodb_uri.get_secret_value() if settings.mongodb_uri else None"
+      },
+      {
+        "file": "app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "connect_database(mongodb_uri, settings.database_name)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "title=settings.project_name,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 37,
+        "token": "add_middleware",
+        "text": "application.add_middleware("
+      },
+      {
+        "file": "app/main.py",
+        "line": 39,
+        "token": "settings",
+        "text": "allow_origins=settings.backend_cors_origins,"
+      },
+      {
+        "file": "app/main.py",
+        "line": 45,
+        "token": "include_router",
+        "text": "application.include_router(health.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 46,
+        "token": "include_router",
+        "text": "application.include_router(templates.router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 47,
+        "token": "include_router",
+        "text": "application.include_router(api_v1_router, prefix=settings.api_v1_prefix, deprecated=True)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 48,
+        "token": "include_router",
+        "text": "application.include_router(api_v2_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "application.mount(\"/static\", StaticFiles(directory=settings.static_root), name=\"static\")"
+      },
+      {
+        "file": "app/api/templates.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.core.settings import settings"
+      },
+      {
+        "file": "app/api/templates.py",
+        "line": 7,
+        "token": "settings",
+        "text": "templates = Jinja2Templates(directory=settings.templates_dir)"
+      },
+      {
+        "file": "app/api/v1/api.py",
+        "line": 6,
+        "token": "include_router",
+        "text": "api_router.include_router(save_data.router, tags=[\"Save Data\"])"
+      },
+      {
+        "file": "app/api/v1/api.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "api_router.include_router(retrieve_data.router, tags=[\"Retrieve Data\"])"
+      },
+      {
+        "file": "app/api/v1/api.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "# api_router.include_router(login.router, tags=[\"Authentication\"])"
+      },
+      {
+        "file": "app/api/v2/api.py",
+        "line": 6,
+        "token": "include_router",
+        "text": "api_router.include_router(save_data.router, tags=[\"Save Data v2\"])"
+      },
+      {
+        "file": "app/api/v2/api.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "api_router.include_router(retrieve_data.router, tags=[\"Retrieve Data v2\"])"
+      },
+      {
+        "file": "app/api/v2/api.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "api_router.include_router(set_index.router, tags=[\"Set Index\"])"
+      },
+      {
+        "file": "app/api/v2/api.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "# api_router.include_router(login.router, tags=[\"Authentication\"])"
+      },
+      {
+        "file": "app/core/jwt.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.settings import settings"
+      },
+      {
+        "file": "app/core/jwt.py",
+        "line": 21,
+        "token": "settings",
+        "text": "def create_access_token(payload: dict, expires_delta=settings.access_token_expire_minutes):"
+      },
+      {
+        "file": "app/core/jwt.py",
+        "line": 27,
+        "token": "settings",
+        "text": "settings.secret_key.get_secret_value(),"
+      },
+      {
+        "file": "app/core/jwt.py",
+        "line": 28,
+        "token": "settings",
+        "text": "algorithm=settings.algorithm,"
+      },
+      {
+        "file": "app/core/jwt.py",
+        "line": 37,
+        "token": "settings",
+        "text": "settings.secret_key.get_secret_value(),"
+      },
+      {
+        "file": "app/core/jwt.py",
+        "line": 38,
+        "token": "settings",
+        "text": "algorithms=[settings.algorithm],"
+      },
+      {
+        "file": "app/core/settings.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/core/settings.py",
+        "line": 113,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app/core/settings.py",
+        "line": 117,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app/core/settings.py",
+        "line": 122,
+        "token": "settings",
+        "text": "pprint(settings.model_dump())"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from app.core.settings import settings"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 53,
+        "token": "settings",
+        "text": "if settings.mongodb_uri is None:"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 57,
+        "token": "settings",
+        "text": "mongodb_uri = settings.mongodb_uri.get_secret_value()"
+      },
+      {
+        "file": "tests/conftest.py",
+        "line": 58,
+        "token": "settings",
+        "text": "monkeypatch.setattr(settings, \"database_name\", database_name)"
+      },
+      {
+        "file": "tests/unit/test_settings.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.core.settings import PROJECT_ROOT, Settings"
+      },
+      {
+        "file": "tests/unit/test_settings.py",
+        "line": 9,
+        "token": "settings",
+        "text": "def test_settings_are_loaded_from_environment(monkeypatch):"
+      },
+      {
+        "file": "tests/unit/test_settings.py",
+        "line": 15,
+        "token": "settings",
+        "text": "settings = Settings(_env_file=None)"
+      },
+      {
+        "file": "tests/unit/test_settings.py",
+        "line": 17,
+        "token": "settings",
+        "text": "assert settings.project_name == \"Injected project\""
+      },
+      {
+        "file": "tests/unit/test_settings.py",
+        "line": 18,
+        "token": "settings",
+        "text": "assert settings.backend_cors_origins == [\"https://example.com\"]"
+      },
+      {
+        "file": "tests/unit/test_settings.py",
+        "line": 19,
+        "token": "settings",
+        "text": "assert settings.smtp_tls is False"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

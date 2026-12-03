@@ -1,0 +1,324 @@
+{
+  "full_name": "Jonnathan-Landi/Agender",
+  "commit_sha": "7dd916e69aa1c2f75f8916673e7bd5d446a355ab",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 63,
+    "files_production": 40,
+    "files_test": 23,
+    "pct_production": 0.6349
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 63,
+    "py_loc": 11850,
+    "import_table": {
+      "__future__": 42,
+      "backend": 41,
+      "pathlib": 37,
+      "unittest": 35,
+      "typing": 25,
+      "datetime": 18,
+      "json": 16,
+      "tempfile": 15,
+      "urllib": 11,
+      "threading": 10,
+      "os": 9,
+      "openpyxl": 8,
+      "re": 8,
+      "shutil": 8,
+      "io": 8,
+      "hashlib": 7,
+      "fastapi": 7,
+      "html": 6,
+      "csv": 6,
+      "collections": 5,
+      "playwright": 5,
+      "uuid": 5,
+      "base64": 5,
+      "PIL": 5,
+      "cryptography": 5,
+      "contextlib": 4,
+      "math": 4,
+      "copy": 4,
+      "tkinter": 4,
+      "subprocess": 4,
+      "argparse": 3,
+      "unicodedata": 3,
+      "polars": 3,
+      "secrets": 3,
+      "time": 3,
+      "sys": 3,
+      "argon2": 3,
+      "concurrent": 2,
+      "calendar": 2,
+      "dataclasses": 2,
+      "pydantic": 2,
+      "pytest": 2,
+      "xml": 2,
+      "types": 2,
+      "starlette": 2,
+      "ctypes": 1,
+      "itertools": 1,
+      "importlib": 1,
+      "webbrowser": 1,
+      "anyio": 1,
+      "sqlite3": 1,
+      "socket": 1,
+      "uvicorn": 1,
+      "duckdb": 1
+    },
+    "hits": [
+      {
+        "file": "backend/config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "SETTINGS_FILE = APP_DATA_DIR / \"settings.json\""
+      },
+      {
+        "file": "backend/config.py",
+        "line": 26,
+        "token": "settings",
+        "text": "def user_settings_file(username: str | None = None, is_admin: bool = False) -> Path:"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 30,
+        "token": "settings",
+        "text": "return APP_DATA_DIR / \"users\" / identity / \"settings.json\""
+      },
+      {
+        "file": "backend/config.py",
+        "line": 33,
+        "token": "settings",
+        "text": "def read_settings(username: str | None = None, is_admin: bool = False) -> dict[str, Any]:"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 34,
+        "token": "settings",
+        "text": "path = user_settings_file(username, is_admin)"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 39,
+        "token": "settings",
+        "text": "return validate_settings(values)"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 42,
+        "token": "settings",
+        "text": "def write_settings(values: dict[str, Any], username: str | None = None, is_admin: bool = False) -> dict[str, Any]:"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 43,
+        "token": "settings",
+        "text": "settings = validate_settings(values)"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 44,
+        "token": "settings",
+        "text": "_write_json_atomic(user_settings_file(username, is_admin), settings)"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 45,
+        "token": "settings",
+        "text": "return settings"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 48,
+        "token": "settings",
+        "text": "def validate_settings(values: Any) -> dict[str, Any]:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 30,
+        "token": "settings",
+        "text": "from .config import read_settings, write_settings"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 102,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestSizeLimitMiddleware, max_bytes=MAX_REQUEST_BYTES)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 135,
+        "token": "settings",
+        "text": "elif path.startswith(\"/api/settings\") or path.startswith(\"/api/select-directory\"):"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 136,
+        "token": "settings",
+        "text": "required = \"settings\""
+      },
+      {
+        "file": "backend/main.py",
+        "line": 525,
+        "token": "settings",
+        "text": "@app.get(\"/api/settings/paths\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 528,
+        "token": "settings",
+        "text": "return read_settings(user[\"username\"], user[\"role\"] == \"admin\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 531,
+        "token": "settings",
+        "text": "@app.put(\"/api/settings/paths\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 532,
+        "token": "settings",
+        "text": "def put_paths(settings: PathSettings, request: Request) -> dict[str, object]:"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 535,
+        "token": "settings",
+        "text": "saved = write_settings(settings.model_dump(), user[\"username\"], user[\"role\"] == \"admin\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 560,
+        "token": "settings",
+        "text": "settings = read_settings(user[\"username\"], user[\"role\"] == \"admin\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 561,
+        "token": "settings",
+        "text": "recursive = settings[\"rawIncludeSubfolders\" if source == \"raw\" else \"qualityIncludeSubfolders\"]"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 563,
+        "token": "settings",
+        "text": "root, remote_sync = await run_in_threadpool(materialize_source, user, settings, source)"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 583,
+        "token": "settings",
+        "text": "settings = read_settings(user[\"username\"], user[\"role\"] == \"admin\")"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 584,
+        "token": "settings",
+        "text": "recursive = settings[\"qualityIncludeSubfolders\"]"
+      },
+      {
+        "file": "backend/main.py",
+        "line": 586,
+        "token": "settings",
+        "text": "root, _remote_sync = await run_in_threadpool(materialize_source, user, settings, \"quality\")"
+      },
+      {
+        "file": "backend/onedrive_folders.py",
+        "line": 20,
+        "token": "settings",
+        "text": "def materialize_source(user: dict[str, Any], settings: dict[str, Any], source: str) -> tuple[str, dict[str, Any]]:"
+      },
+      {
+        "file": "backend/onedrive_folders.py",
+        "line": 21,
+        "token": "settings",
+        "text": "mode = settings[f\"{source}DataSource\"]"
+      },
+      {
+        "file": "backend/onedrive_folders.py",
+        "line": 23,
+        "token": "settings",
+        "text": "return settings[f\"{source}DataPath\"], {\"mode\": \"local\"}"
+      },
+      {
+        "file": "backend/onedrive_folders.py",
+        "line": 25,
+        "token": "settings",
+        "text": "shared_url = settings[f\"{source}OneDriveUrl\"]"
+      },
+      {
+        "file": "backend/portable_profile.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from .config import read_settings, write_settings"
+      },
+      {
+        "file": "backend/portable_profile.py",
+        "line": 13,
+        "token": "settings",
+        "text": "def portable_onedrive_sources(settings: dict[str, Any], current: Any = None) -> dict[str, Any]:"
+      },
+      {
+        "file": "backend/portable_profile.py",
+        "line": 17,
+        "token": "settings",
+        "text": "if settings.get(f\"{source}DataSource\") != \"onedrive\":"
+      },
+      {
+        "file": "backend/portable_profile.py",
+        "line": 19,
+        "token": "settings",
+        "text": "url = str(settings.get(f\"{source}OneDriveUrl\") or \"\").strip()"
+      },
+      {
+        "file": "backend/portable_profile.py",
+        "line": 24,
+        "token": "settings",
+        "text": "\"subfolders\": bool(settings.get(f\"{source}IncludeSubfolders\", True)),"
+      },
+      {
+        "file": "backend/portable_profile.py",
+        "line": 33,
+        "token": "settings",
+        "text": "settings = read_settings(user[\"username\"], user.get(\"role\") == \"admin\")"
+      },
+      {
+        "file": "backend/portable_profile.py",
+        "line": 43,
+        "token": "settings",
+        "text": "if settings.get(f\"{source}DataSource\") == \"local\" and settings.get(f\"{source}DataPath\"):"
+      },
+      {
+        "file": "backend/portable_profile.py",
+        "line": 51,
+        "token": "settings",
+        "text": "if settings.get(key) != item:"
+      },
+      {
+        "file": "backend/portable_profile.py",
+        "line": 52,
+        "token": "settings",
+        "text": "settings[key] = item"
+      },
+      {
+        "file": "backend/portable_profile.py",
+        "line": 55,
+        "token": "settings",
+        "text": "write_settings(settings, user[\"username\"], user.get(\"role\") == \"admin\")"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

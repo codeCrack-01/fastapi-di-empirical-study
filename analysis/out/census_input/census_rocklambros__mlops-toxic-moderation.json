@@ -1,0 +1,357 @@
+{
+  "full_name": "rocklambros/mlops-toxic-moderation",
+  "commit_sha": "cc61a26cc1304896479e6727214b8eebd08e860c",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 220,
+    "files_production": 74,
+    "files_test": 146,
+    "pct_production": 0.3364
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 225,
+    "py_loc": 46204,
+    "import_table": {
+      "model": 206,
+      "pathlib": 145,
+      "backend": 103,
+      "pytest": 96,
+      "re": 58,
+      "sqlalchemy": 52,
+      "json": 51,
+      "sys": 46,
+      "os": 44,
+      "dataclasses": 43,
+      "datetime": 41,
+      "numpy": 36,
+      "monitoring": 35,
+      "tests": 34,
+      "__future__": 33,
+      "subprocess": 33,
+      "sklearn": 31,
+      "pandas": 28,
+      "infra": 27,
+      "hashlib": 20,
+      "argparse": 18,
+      "ast": 17,
+      "frontend": 14,
+      "typing": 14,
+      "transformers": 14,
+      "time": 13,
+      "fastapi": 13,
+      "streamlit": 13,
+      "shutil": 13,
+      "yaml": 13,
+      "inspect": 11,
+      "scripts": 10,
+      "skops": 9,
+      "collections": 9,
+      "run_phase1": 9,
+      "torch": 8,
+      "hmac": 7,
+      "pydantic": 7,
+      "wandb": 6,
+      "urllib": 6,
+      "rescorer": 6,
+      "random": 5,
+      "httpx": 5,
+      "altair": 5,
+      "shlex": 5,
+      "datasketch": 5,
+      "types": 5,
+      "uuid": 4,
+      "the": 4,
+      "tempfile": 4,
+      "math": 4,
+      "functools": 4,
+      "importlib": 4,
+      "stat": 4,
+      "logging": 3,
+      "contextlib": 3,
+      "a": 3,
+      "optimum": 3,
+      "zipfile": 3,
+      "tarfile": 3,
+      "pickle": 2,
+      "ipaddress": 2,
+      "secrets": 2,
+      "threading": 2,
+      "onnxruntime": 2,
+      "tomllib": 2,
+      "warnings": 2,
+      "resource": 1,
+      "it": 1,
+      "database": 1,
+      "atexit": 1,
+      "socket": 1,
+      "base64": 1,
+      "platform": 1,
+      "unicodedata": 1,
+      "iterstrat": 1,
+      "scipy": 1,
+      "tokenizers": 1,
+      "bisect": 1,
+      "csv": 1,
+      "http": 1,
+      "testcontainers": 1,
+      "statistics": 1,
+      "textwrap": 1,
+      "string": 1,
+      "configparser": 1,
+      "conftest": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app.py",
+        "line": 46,
+        "token": "settings",
+        "text": "from backend.config import Settings, load_settings"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 49,
+        "token": "settings",
+        "text": "from backend.model_loader import load_from_settings"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 160,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None) -> FastAPI:"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 161,
+        "token": "settings",
+        "text": "settings = settings or load_settings()"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 170,
+        "token": "app.state",
+        "text": "app.state.engine = make_engine(settings)"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 171,
+        "token": "app.state",
+        "text": "app.state.session_factory = sessionmaker(bind=app.state.engine, expire_on_commit=False)"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 172,
+        "token": "app.state",
+        "text": "init_db(app.state.engine)"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 179,
+        "token": "app.state",
+        "text": "apply_phase3_schema(app.state.engine)"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 182,
+        "token": "app.state",
+        "text": "app.state.model = load_from_settings(settings)"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 183,
+        "token": "app.state",
+        "text": "app.state.thresholds = load_thresholds(settings.thresholds_path)"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 184,
+        "token": "app.state",
+        "text": "app.state.spool = Spool(settings.spool_path, settings.spool_max_rows)"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 185,
+        "token": "app.state",
+        "text": "app.state.limiter = RateLimiter(settings.rate_limit_per_minute, settings.rate_limit_burst)"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 186,
+        "token": "app.state",
+        "text": "app.state.peer_limiter = RateLimiter("
+      },
+      {
+        "file": "backend/app.py",
+        "line": 187,
+        "token": "settings",
+        "text": "settings.rate_limit_per_minute * PEER_CEILING_MULTIPLIER,"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 188,
+        "token": "settings",
+        "text": "settings.rate_limit_burst * PEER_CEILING_MULTIPLIER,"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 192,
+        "token": "app.state",
+        "text": "app.state.rng = random.SystemRandom()"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 193,
+        "token": "app.state",
+        "text": "app.state.rejected = {\"unauthenticated\": 0, \"rate_limited\": 0, \"oversize\": 0}"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 198,
+        "token": "settings",
+        "text": "if settings.submitter_fp_key:"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 199,
+        "token": "app.state",
+        "text": "app.state.submitter_fp_key = settings.submitter_fp_key.encode(\"utf-8\")"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 201,
+        "token": "app.state",
+        "text": "app.state.submitter_fp_key = secrets.token_bytes(32)"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 213,
+        "token": "app.state",
+        "text": "app.state.engine.dispose()"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 216,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 219,
+        "token": "include_router",
+        "text": "app.include_router(review_router)"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 222,
+        "token": "app.state",
+        "text": "app.state.rejected[kind] += 1"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 251,
+        "token": "settings",
+        "text": "if not raw_length.isdigit() or int(raw_length) > settings.max_body_bytes:"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 254,
+        "token": "settings",
+        "text": "api_key_ok = check_api_key(presented, settings.demo_api_key)"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 260,
+        "token": "app.state",
+        "text": "key = app.state.submitter_fp_key"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 277,
+        "token": "app.state",
+        "text": "if path not in unmetered and not app.state.limiter.allow(source_fp):"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 279,
+        "token": "app.state",
+        "text": "if not app.state.peer_limiter.allow(peer_fp):"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 282,
+        "token": "request.state",
+        "text": "request.state.client_fp = client_fingerprint(presented)"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 283,
+        "token": "request.state",
+        "text": "request.state.submitter_fp = source_fp"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 289,
+        "token": "app.state",
+        "text": "state = request.app.state"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 291,
+        "token": "request.state",
+        "text": "client_fp = getattr(request.state, \"client_fp\", None)"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 292,
+        "token": "request.state",
+        "text": "source_fp = getattr(request.state, \"submitter_fp\", None)"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 333,
+        "token": "settings",
+        "text": "elif should_random_audit(state.settings.random_audit_rate, state.rng):"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 337,
+        "token": "settings",
+        "text": "sample_rate=state.settings.random_audit_rate,"
+      },
+      {
+        "file": "backend/app.py",
+        "line": 371,
+        "token": "app.state",
+        "text": "state = request.app.state"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Environment-driven settings for the serving backend."
+      },
+      {
+        "file": "backend/config.py",
+        "line": 19,
+        "token": "settings",
+        "text": "__all__ = [\"MAX_INPUT_CHARS\", \"REQUIRED\", \"Settings\", \"load_settings\"]"
+      },
+      {
+        "file": "backend/config.py",
+        "line": 62,
+        "token": "settings",
+        "text": "def load_settings(env: Mapping[str, str] | None = None) -> Settings:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

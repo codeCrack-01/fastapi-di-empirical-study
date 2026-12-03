@@ -1,0 +1,318 @@
+{
+  "full_name": "Coding-Temple-Tech-Residency/MedBridge-B",
+  "commit_sha": "2d70a85fce879589ad33bf938ee224a5edd8f2dc",
+  "catalog_baseline": "C1",
+  "aggregate": {
+    "depends_total": 51,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 51,
+  "coverage": {
+    "files_total": 62,
+    "files_production": 37,
+    "files_test": 25,
+    "pct_production": 0.5968
+  },
+  "stars_gh": 2,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 71,
+    "py_loc": 9880,
+    "import_table": {
+      "app": 118,
+      "fastapi": 25,
+      "typing": 23,
+      "logging": 17,
+      "pydantic": 16,
+      "datetime": 13,
+      "pytest": 13,
+      "httpx": 11,
+      "uuid": 9,
+      "dataclasses": 7,
+      "io": 7,
+      "PIL": 7,
+      "tests": 7,
+      "groq": 6,
+      "json": 6,
+      "os": 5,
+      "psycopg2": 5,
+      "tenacity": 5,
+      "dotenv": 5,
+      "sys": 4,
+      "argparse": 4,
+      "pathlib": 4,
+      "time": 3,
+      "re": 3,
+      "slowapi": 3,
+      "unittest": 3,
+      "functools": 2,
+      "starlette": 2,
+      "supabase_auth": 2,
+      "tiktoken": 2,
+      "base64": 2,
+      "fitz": 2,
+      "numpy": 2,
+      "__future__": 2,
+      "collections": 2,
+      "selenium": 2,
+      "pydantic_settings": 1,
+      "supabase": 1,
+      "postgrest": 1,
+      "enum": 1,
+      "threading": 1,
+      "pdfplumber": 1,
+      "easyocr": 1,
+      "textstat": 1,
+      "nltk": 1,
+      "fhir_mapper": 1,
+      "contextlib": 1,
+      "webdriver_manager": 1
+    },
+    "hits": [
+      {
+        "file": "app-backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "﻿from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "app-backend/app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "app-backend/app/config.py",
+        "line": 37,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "app-backend/app/database.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app-backend/app/database.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app-backend/app/database.py",
+        "line": 16,
+        "token": "settings",
+        "text": "return create_client(settings.supabase_url, settings.supabase_service_role_key)"
+      },
+      {
+        "file": "app-backend/app/database.py",
+        "line": 25,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app-backend/app/database.py",
+        "line": 26,
+        "token": "settings",
+        "text": "return create_client(settings.supabase_url, settings.supabase_anon_key)"
+      },
+      {
+        "file": "app-backend/app/main.py",
+        "line": 16,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "app-backend/app/main.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.routers import auth, documents, features, user_settings, app_router, analytics, patient_profile, medications"
+      },
+      {
+        "file": "app-backend/app/main.py",
+        "line": 26,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "app-backend/app/main.py",
+        "line": 31,
+        "token": "settings",
+        "text": "print(\"Allowed Origins:\", settings.origins_list)"
+      },
+      {
+        "file": "app-backend/app/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "print(\"Supabase URL loaded:\", f\"'{settings.supabase_url}'\")"
+      },
+      {
+        "file": "app-backend/app/main.py",
+        "line": 47,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "app-backend/app/main.py",
+        "line": 49,
+        "token": "settings",
+        "text": "allow_origins=settings.origins_list,"
+      },
+      {
+        "file": "app-backend/app/main.py",
+        "line": 70,
+        "token": "add_middleware",
+        "text": "app.add_middleware(PayloadAuditMiddleware)"
+      },
+      {
+        "file": "app-backend/app/main.py",
+        "line": 72,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "app-backend/app/main.py",
+        "line": 73,
+        "token": "include_router",
+        "text": "app.include_router(patient_profile.router)"
+      },
+      {
+        "file": "app-backend/app/main.py",
+        "line": 74,
+        "token": "include_router",
+        "text": "app.include_router(medications.router)"
+      },
+      {
+        "file": "app-backend/app/main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(documents.router)"
+      },
+      {
+        "file": "app-backend/app/main.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "app.include_router(features.router)"
+      },
+      {
+        "file": "app-backend/app/main.py",
+        "line": 77,
+        "token": "include_router",
+        "text": "app.include_router(user_settings.router)"
+      },
+      {
+        "file": "app-backend/app/main.py",
+        "line": 78,
+        "token": "include_router",
+        "text": "app.include_router(app_router.router)"
+      },
+      {
+        "file": "app-backend/app/main.py",
+        "line": 79,
+        "token": "include_router",
+        "text": "app.include_router(analytics.router)"
+      },
+      {
+        "file": "app-backend/app/routers/analytics.py",
+        "line": 140,
+        "token": "settings",
+        "text": "@router.get(\"/settings\")"
+      },
+      {
+        "file": "app-backend/app/routers/analytics.py",
+        "line": 141,
+        "token": "settings",
+        "text": "async def get_user_settings("
+      },
+      {
+        "file": "app-backend/app/routers/analytics.py",
+        "line": 144,
+        "token": "settings",
+        "text": "\"\"\"Get current user settings.\"\"\""
+      },
+      {
+        "file": "app-backend/app/routers/analytics.py",
+        "line": 150,
+        "token": "settings",
+        "text": "\"SELECT * FROM user_settings WHERE user_id = %s LIMIT 1\","
+      },
+      {
+        "file": "app-backend/app/routers/analytics.py",
+        "line": 158,
+        "token": "settings",
+        "text": "return {\"user_id\": user_id, \"settings\": {}}"
+      },
+      {
+        "file": "app-backend/app/routers/analytics.py",
+        "line": 164,
+        "token": "settings",
+        "text": "@router.patch(\"/settings\")"
+      },
+      {
+        "file": "app-backend/app/routers/analytics.py",
+        "line": 165,
+        "token": "settings",
+        "text": "async def update_user_settings("
+      },
+      {
+        "file": "app-backend/app/routers/analytics.py",
+        "line": 169,
+        "token": "settings",
+        "text": "\"\"\"Update user settings. Creates record if none exists.\"\"\""
+      },
+      {
+        "file": "app-backend/app/routers/analytics.py",
+        "line": 181,
+        "token": "settings",
+        "text": "INSERT INTO user_settings (user_id, {', '.join(updates.keys())})"
+      },
+      {
+        "file": "app-backend/app/routers/app_router.py",
+        "line": 2,
+        "token": "get_settings",
+        "text": "from app.config import Settings, get_settings"
+      },
+      {
+        "file": "app-backend/app/routers/app_router.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "def get_app_config(settings: Settings = Depends(get_settings)):"
+      },
+      {
+        "file": "app-backend/app/routers/app_router.py",
+        "line": 12,
+        "token": "settings",
+        "text": "\"environment\": settings.app_env,"
+      },
+      {
+        "file": "app-backend/app/routers/app_router.py",
+        "line": 15,
+        "token": "settings",
+        "text": "\"max_upload_mb\": settings.max_file_size_mb,"
+      },
+      {
+        "file": "app-backend/app/routers/app_router.py",
+        "line": 31,
+        "token": "settings",
+        "text": "\"model\": settings.groq_model,"
+      },
+      {
+        "file": "app-backend/app/routers/app_router.py",
+        "line": 33,
+        "token": "settings",
+        "text": "\"max_chat_tokens\": settings.max_context_tokens,"
+      },
+      {
+        "file": "app-backend/app/routers/auth.py",
+        "line": 82,
+        "token": "settings",
+        "text": "\"confirmation in Supabase Auth settings, then log in.\""
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

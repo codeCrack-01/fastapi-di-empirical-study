@@ -1,0 +1,321 @@
+{
+  "full_name": "samitmeem/Agent1",
+  "commit_sha": "3b453e03891cdde59af9d744423d0c2ed397ff32",
+  "catalog_baseline": "C1; C3",
+  "aggregate": {
+    "depends_total": 1,
+    "security_total": 0,
+    "annotated_depends_total": 1,
+    "yield_dep_total": 0
+  },
+  "depends_total": 1,
+  "coverage": {
+    "files_total": 56,
+    "files_production": 44,
+    "files_test": 12,
+    "pct_production": 0.7857
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 56,
+    "py_loc": 14175,
+    "import_table": {
+      "worker": 61,
+      "__future__": 47,
+      "gateway": 40,
+      "typing": 37,
+      "uuid": 29,
+      "contracts": 26,
+      "logging": 21,
+      "observability": 19,
+      "asyncio": 18,
+      "json": 13,
+      "os": 11,
+      "datetime": 11,
+      "pytest": 10,
+      "redis": 9,
+      "time": 9,
+      "sqlalchemy": 8,
+      "fastapi": 8,
+      "asyncpg": 7,
+      "voice": 7,
+      "httpx": 6,
+      "prometheus_client": 5,
+      "pydantic": 4,
+      "opentelemetry": 4,
+      "sys": 3,
+      "alembic": 3,
+      "dataclasses": 3,
+      "arq": 3,
+      "base64": 3,
+      "jose": 2,
+      "contextlib": 2,
+      "starlette": 2,
+      "llm": 2,
+      "structlog": 2,
+      "numpy": 2,
+      "struct": 2,
+      "websockets": 1,
+      "enum": 1,
+      "collections": 1,
+      "litellm": 1,
+      "contextvars": 1,
+      "audioop": 1,
+      "webrtcvad": 1,
+      "faster_whisper": 1,
+      "re": 1,
+      "kokoro": 1,
+      "langgraph": 1,
+      "the": 1,
+      "unittest": 1,
+      "builtins": 1,
+      "abc": 1,
+      "threading": 1
+    },
+    "hits": [
+      {
+        "file": "conftest.py",
+        "line": 12,
+        "token": "settings",
+        "text": "# config module validates at import time (module-level ``settings``) to"
+      },
+      {
+        "file": "gateway/app/auth.py",
+        "line": 6,
+        "token": "request.state",
+        "text": "`request.state.user_id`."
+      },
+      {
+        "file": "gateway/app/auth.py",
+        "line": 17,
+        "token": "settings",
+        "text": "from gateway.app.config import settings"
+      },
+      {
+        "file": "gateway/app/auth.py",
+        "line": 51,
+        "token": "settings",
+        "text": "\"exp\": now + timedelta(minutes=settings.jwt_expires_minutes),"
+      },
+      {
+        "file": "gateway/app/auth.py",
+        "line": 53,
+        "token": "settings",
+        "text": "return jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)"
+      },
+      {
+        "file": "gateway/app/auth.py",
+        "line": 60,
+        "token": "request.state",
+        "text": "\"\"\"Validate the JWT and populate `request.state.user_id`."
+      },
+      {
+        "file": "gateway/app/auth.py",
+        "line": 76,
+        "token": "settings",
+        "text": "settings.jwt_secret,"
+      },
+      {
+        "file": "gateway/app/auth.py",
+        "line": 77,
+        "token": "settings",
+        "text": "algorithms=[settings.jwt_algorithm],"
+      },
+      {
+        "file": "gateway/app/auth.py",
+        "line": 93,
+        "token": "request.state",
+        "text": "request.state.user_id = user_id"
+      },
+      {
+        "file": "gateway/app/config.py",
+        "line": 95,
+        "token": "settings",
+        "text": "settings = Settings.from_env()"
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from gateway.app.config import settings"
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 68,
+        "token": "app.state",
+        "text": "app.state.pg = await asyncpg.create_pool("
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 69,
+        "token": "settings",
+        "text": "dsn=settings.database_dsn,"
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 70,
+        "token": "settings",
+        "text": "min_size=settings.pg_min_size,"
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 71,
+        "token": "settings",
+        "text": "max_size=settings.pg_max_size,"
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 72,
+        "token": "settings",
+        "text": "command_timeout=settings.pg_command_timeout,"
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 74,
+        "token": "app.state",
+        "text": "app.state.redis = Redis.from_url("
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 75,
+        "token": "settings",
+        "text": "settings.redis_url,"
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 78,
+        "token": "app.state",
+        "text": "app.state.connections = TicketConnections()"
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 84,
+        "token": "app.state",
+        "text": "app.state.arq_pool = await create_pool("
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 85,
+        "token": "settings",
+        "text": "RedisSettings.from_dsn(settings.arq_redis_url)"
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 91,
+        "token": "app.state",
+        "text": "app.state.stream_subscriber = StreamSubscriber("
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 92,
+        "token": "app.state",
+        "text": "app.state.redis, app.state.connections"
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 109,
+        "token": "app.state",
+        "text": "app.state.tracer = build_tracer(service_name=\"gateway\")"
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 110,
+        "token": "app.state",
+        "text": "app.state.metrics = build_metrics()"
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 111,
+        "token": "app.state",
+        "text": "app.state.slo_tracker = SLOTracker(metrics=app.state.metrics)"
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 120,
+        "token": "app.state",
+        "text": "app.state.stt_service = STTService(slo_tracker=app.state.slo_tracker)"
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 127,
+        "token": "app.state",
+        "text": "app.state.tts_service = TTSService(slo_tracker=app.state.slo_tracker)"
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 131,
+        "token": "app.state",
+        "text": "await app.state.stream_subscriber.stop_all()"
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 132,
+        "token": "app.state",
+        "text": "await app.state.arq_pool.aclose()"
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 133,
+        "token": "app.state",
+        "text": "await app.state.redis.aclose()"
+      },
+      {
+        "file": "gateway/app/lifespan.py",
+        "line": 134,
+        "token": "app.state",
+        "text": "await app.state.pg.close()"
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 37,
+        "token": "request.state",
+        "text": "request.state.request_id = request_id"
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 38,
+        "token": "request.state",
+        "text": "request.state.correlation_id = correlation_id"
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 65,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 72,
+        "token": "add_middleware",
+        "text": "app.add_middleware(RequestIdMiddleware)"
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(tickets_router)"
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "app.include_router(oauth_router)"
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 77,
+        "token": "include_router",
+        "text": "app.include_router(websocket_router)"
+      },
+      {
+        "file": "gateway/app/main.py",
+        "line": 92,
+        "token": "app.state",
+        "text": "pool = request.app.state.pg"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,205 @@
+{
+  "full_name": "MettaSurendhar/agent-template-conversational-data-poc",
+  "commit_sha": "e9a90caaf07d1608f2f2a5a81a0215b21ad34882",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 27,
+    "files_production": 24,
+    "files_test": 3,
+    "pct_production": 0.8889
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 27,
+    "py_loc": 991,
+    "import_table": {
+      "api": 26,
+      "fastapi": 10,
+      "sqlalchemy": 8,
+      "app": 4,
+      "os": 2,
+      "contextlib": 1,
+      "uvicorn": 1,
+      "dotenv": 1,
+      "json": 1,
+      "re": 1,
+      "requests": 1,
+      "openai": 1,
+      "enum": 1,
+      "pydantic": 1,
+      "random": 1,
+      "datetime": 1,
+      "tempfile": 1,
+      "unittest": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "src/app.py",
+        "line": 23,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "src/app.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(query.router)"
+      },
+      {
+        "file": "src/app.py",
+        "line": 45,
+        "token": "settings",
+        "text": "from api import settings"
+      },
+      {
+        "file": "src/app.py",
+        "line": 47,
+        "token": "settings",
+        "text": "uvicorn.run(\"app:app\", host=settings.app_host, port=settings.app_port, reload=True)"
+      },
+      {
+        "file": "src/api/__init__.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings, loaded from environment variables.\"\"\""
+      },
+      {
+        "file": "src/api/__init__.py",
+        "line": 36,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "src/api/__init__.py",
+        "line": 38,
+        "token": "settings",
+        "text": "__all__ = [\"settings\"]"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from api import settings"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 51,
+        "token": "settings",
+        "text": "if settings.llm_provider == \"groq\":"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 53,
+        "token": "settings",
+        "text": "elif settings.llm_provider == \"ollama\":"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 56,
+        "token": "settings",
+        "text": "raise ValueError(f\"Unknown LLM_PROVIDER: {settings.llm_provider}\")"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 69,
+        "token": "settings",
+        "text": "if not settings.groq_api_key:"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 79,
+        "token": "settings",
+        "text": "client = OpenAI(api_key=settings.groq_api_key, base_url=settings.groq_base_url)"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 81,
+        "token": "settings",
+        "text": "model=settings.groq_model,"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 83,
+        "token": "settings",
+        "text": "temperature=settings.llm_temperature,"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 91,
+        "token": "settings",
+        "text": "f\"{settings.ollama_base_url}/api/chat\","
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 93,
+        "token": "settings",
+        "text": "\"model\": settings.ollama_model,"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 97,
+        "token": "settings",
+        "text": "\"options\": {\"temperature\": settings.llm_temperature},"
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 107,
+        "token": "settings",
+        "text": "details=f\"Is Ollama running at {settings.ollama_base_url}? Start it with `ollama serve`, \""
+      },
+      {
+        "file": "src/api/client/llm_client.py",
+        "line": 108,
+        "token": "settings",
+        "text": "f\"and make sure you've pulled the model: `ollama pull {settings.ollama_model}`. ({e})\","
+      },
+      {
+        "file": "src/api/middleware/auth_middleware.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from api import settings"
+      },
+      {
+        "file": "src/api/middleware/auth_middleware.py",
+        "line": 19,
+        "token": "settings",
+        "text": "if not settings.api_key:"
+      },
+      {
+        "file": "src/api/middleware/auth_middleware.py",
+        "line": 27,
+        "token": "settings",
+        "text": "if provided_key != settings.api_key:"
+      },
+      {
+        "file": "src/api/utils/db.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from api import settings"
+      },
+      {
+        "file": "src/api/utils/db.py",
+        "line": 22,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url, echo=False)"
+      },
+      {
+        "file": "src/api/utils/db.py",
+        "line": 51,
+        "token": "settings",
+        "text": "if settings.seed_sample_data:"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 26
+}

@@ -1,0 +1,295 @@
+{
+  "full_name": "mbvgua/fastapi-primer",
+  "commit_sha": "93a31cd498b655369541a40049029df72669f8ac",
+  "catalog_baseline": "C1; C3; C4",
+  "aggregate": {
+    "depends_total": 31,
+    "security_total": 0,
+    "annotated_depends_total": 62,
+    "yield_dep_total": 1
+  },
+  "depends_total": 31,
+  "coverage": {
+    "files_total": 23,
+    "files_production": 23,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 24,
+    "py_loc": 3015,
+    "import_table": {
+      "app": 61,
+      "sqlalchemy": 27,
+      "fastapi": 16,
+      "typing": 8,
+      "datetime": 5,
+      "starlette": 4,
+      "alembic": 3,
+      "pydantic": 3,
+      "asyncio": 2,
+      "secrets": 2,
+      "PIL": 2,
+      "botocore": 2,
+      "io": 2,
+      "logging": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "email": 1,
+      "aiosmtplib": 1,
+      "uuid": 1,
+      "boto3": 1,
+      "pwdlib": 1,
+      "hashlib": 1,
+      "jwt": 1,
+      "pathlib": 1,
+      "httpx": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 12,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 17,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url)"
+      },
+      {
+        "file": "app/config.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "app/config.py",
+        "line": 63,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "app/main.py",
+        "line": 72,
+        "token": "include_router",
+        "text": "app.include_router(home_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 73,
+        "token": "include_router",
+        "text": "app.include_router(users_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 74,
+        "token": "include_router",
+        "text": "app.include_router(posts_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 75,
+        "token": "include_router",
+        "text": "app.include_router(auth_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 76,
+        "token": "include_router",
+        "text": "app.include_router(users_api_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 77,
+        "token": "include_router",
+        "text": "app.include_router(posts_api_router)"
+      },
+      {
+        "file": "app/main.py",
+        "line": 78,
+        "token": "include_router",
+        "text": "app.include_router(auth_api_router)"
+      },
+      {
+        "file": "app/database/config.py",
+        "line": 24,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/database/config.py",
+        "line": 26,
+        "token": "settings",
+        "text": "engine = create_async_engine(settings.database_url)"
+      },
+      {
+        "file": "app/database/models.py",
+        "line": 18,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/database/models.py",
+        "line": 80,
+        "token": "settings",
+        "text": "return f\"https://{settings.s3_bucket_name}.s3.{settings.s3_region}.amazonaws.com/profile_pics/{self.image_file}\""
+      },
+      {
+        "file": "app/routes/api_v1/auth.py",
+        "line": 39,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/routes/api_v1/auth.py",
+        "line": 144,
+        "token": "settings",
+        "text": "minutes=settings.reset_expiration_minutes"
+      },
+      {
+        "file": "app/routes/api_v1/posts.py",
+        "line": 29,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/routes/api_v1/posts.py",
+        "line": 74,
+        "token": "settings",
+        "text": "limit: Annotated[int, Query(ge=1, le=100)] = settings.posts_per_page,"
+      },
+      {
+        "file": "app/routes/api_v1/users.py",
+        "line": 46,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/routes/api_v1/users.py",
+        "line": 125,
+        "token": "settings",
+        "text": "limit: Annotated[int, Query(ge=1, le=100)] = settings.posts_per_page,"
+      },
+      {
+        "file": "app/routes/api_v1/users.py",
+        "line": 308,
+        "token": "settings",
+        "text": "if len(content) > settings.max_upload_size_bytes:"
+      },
+      {
+        "file": "app/routes/api_v1/users.py",
+        "line": 311,
+        "token": "settings",
+        "text": "detail=f\"File is too large. Max size is {settings.max_upload_size_bytes // (1024*1024)} MB\","
+      },
+      {
+        "file": "app/routes/pages/posts.py",
+        "line": 29,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/routes/pages/posts.py",
+        "line": 71,
+        "token": "settings",
+        "text": ".limit(settings.posts_per_page)"
+      },
+      {
+        "file": "app/routes/pages/posts.py",
+        "line": 85,
+        "token": "settings",
+        "text": "\"limit\": settings.posts_per_page,"
+      },
+      {
+        "file": "app/routes/pages/users.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/routes/pages/users.py",
+        "line": 74,
+        "token": "settings",
+        "text": ".limit(settings.posts_per_page)"
+      },
+      {
+        "file": "app/routes/pages/users.py",
+        "line": 86,
+        "token": "settings",
+        "text": "\"limit\": settings.posts_per_page,"
+      },
+      {
+        "file": "app/utils/emails.py",
+        "line": 16,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/utils/emails.py",
+        "line": 40,
+        "token": "settings",
+        "text": "message[\"From\"] = settings.mail_from"
+      },
+      {
+        "file": "app/utils/emails.py",
+        "line": 53,
+        "token": "settings",
+        "text": "hostname=settings.mail_server,"
+      },
+      {
+        "file": "app/utils/emails.py",
+        "line": 54,
+        "token": "settings",
+        "text": "port=settings.mail_port,"
+      },
+      {
+        "file": "app/utils/emails.py",
+        "line": 55,
+        "token": "settings",
+        "text": "username=settings.mail_username if settings.mail_username else None,"
+      },
+      {
+        "file": "app/utils/emails.py",
+        "line": 56,
+        "token": "settings",
+        "text": "password=settings.mail_password.get_secret_value() or None,"
+      },
+      {
+        "file": "app/utils/emails.py",
+        "line": 57,
+        "token": "settings",
+        "text": "start_tls=settings.mail_use_tls,"
+      },
+      {
+        "file": "app/utils/emails.py",
+        "line": 83,
+        "token": "settings",
+        "text": "reset_url = f\"{settings.frontend_url}/auth/reset-password?token={token}\""
+      },
+      {
+        "file": "app/utils/emails.py",
+        "line": 96,
+        "token": "settings",
+        "text": "This link will expire in {settings.reset_expiration_minutes} minutes."
+      },
+      {
+        "file": "app/utils/images.py",
+        "line": 29,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "app/utils/images.py",
+        "line": 73,
+        "token": "settings",
+        "text": "region_name=settings.s3_region,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

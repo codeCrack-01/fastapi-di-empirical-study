@@ -1,0 +1,330 @@
+{
+  "full_name": "commercialbrainz/CommercialBrainz",
+  "commit_sha": "8ff0446224991c01eac470558351ecfaccb1f0fc",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 278,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 278,
+  "coverage": {
+    "files_total": 170,
+    "files_production": 132,
+    "files_test": 38,
+    "pct_production": 0.7765
+  },
+  "stars_gh": 1,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 170,
+    "py_loc": 28728,
+    "import_table": {
+      "app": 558,
+      "sqlalchemy": 177,
+      "uuid": 69,
+      "__future__": 59,
+      "typing": 42,
+      "datetime": 41,
+      "alembic": 40,
+      "logging": 29,
+      "fastapi": 26,
+      "pathlib": 20,
+      "pytest": 20,
+      "json": 15,
+      "unittest": 15,
+      "arq": 13,
+      "types": 12,
+      "re": 10,
+      "hashlib": 7,
+      "subprocess": 7,
+      "asyncio": 6,
+      "urllib": 6,
+      "os": 5,
+      "dataclasses": 5,
+      "shutil": 5,
+      "smtplib": 5,
+      "io": 5,
+      "PIL": 5,
+      "secrets": 4,
+      "httpx": 4,
+      "sys": 3,
+      "pydantic": 3,
+      "cryptography": 3,
+      "decimal": 3,
+      "gate": 3,
+      "functools": 2,
+      "collections": 2,
+      "jwt": 2,
+      "redis": 2,
+      "hmac": 2,
+      "email": 2,
+      "math": 2,
+      "time": 2,
+      "random": 2,
+      "argparse": 1,
+      "getpass": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "slugify": 1,
+      "gzip": 1,
+      "contextvars": 1,
+      "bcrypt": 1,
+      "enum": 1,
+      "internetarchive": 1,
+      "base64": 1,
+      "ssl": 1,
+      "imagehash": 1,
+      "tempfile": 1,
+      "imghdr": 1,
+      "importlib": 1,
+      "threading": 1,
+      "http": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 12,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.database_url_sync)"
+      },
+      {
+        "file": "backend/alembic/versions/017_registration_invites.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Add site settings and registration invite codes"
+      },
+      {
+        "file": "backend/alembic/versions/017_registration_invites.py",
+        "line": 22,
+        "token": "settings",
+        "text": "\"site_settings\","
+      },
+      {
+        "file": "backend/alembic/versions/017_registration_invites.py",
+        "line": 56,
+        "token": "settings",
+        "text": "op.drop_table(\"site_settings\")"
+      },
+      {
+        "file": "backend/alembic/versions/038_donation_funds.py",
+        "line": 92,
+        "token": "settings",
+        "text": "INSERT INTO site_settings (key, value, updated_at)"
+      },
+      {
+        "file": "backend/alembic/versions/038_donation_funds.py",
+        "line": 111,
+        "token": "settings",
+        "text": "op.execute(sa.text(\"DELETE FROM site_settings WHERE key = 'donate_funds'\"))"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 149,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 6,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 8,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 11,
+        "token": "settings",
+        "text": "settings.database_url,"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 12,
+        "token": "settings",
+        "text": "echo=settings.app_env == \"development\","
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 13,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "title=settings.app_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 30,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 48,
+        "token": "settings",
+        "text": "\"app\": settings.app_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 57,
+        "token": "settings",
+        "text": "if \"@\" in settings.database_url:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 58,
+        "token": "settings",
+        "text": "db_host = settings.database_url.split(\"@\")[-1].split(\"/\")[0]"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 24,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 25,
+        "token": "include_router",
+        "text": "api_router.include_router(site_status.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 26,
+        "token": "include_router",
+        "text": "api_router.include_router(public.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 27,
+        "token": "include_router",
+        "text": "api_router.include_router(hashes.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 28,
+        "token": "include_router",
+        "text": "api_router.include_router(bulk_submit.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "api_router.include_router(media.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "api_router.include_router(advertiser_logos.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "api_router.include_router(catalog.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "api_router.include_router(commercial_videos.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "api_router.include_router(edits.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "api_router.include_router(duplicates.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "api_router.include_router(dmca.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 36,
+        "token": "include_router",
+        "text": "api_router.include_router(donate.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 37,
+        "token": "include_router",
+        "text": "api_router.include_router(reports.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 38,
+        "token": "include_router",
+        "text": "api_router.include_router(admin.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "api_router.include_router(mod_panel.router)"
+      },
+      {
+        "file": "backend/app/api/v1/__init__.py",
+        "line": 40,
+        "token": "include_router",
+        "text": "api_router.include_router(dumps.router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

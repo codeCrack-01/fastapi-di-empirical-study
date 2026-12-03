@@ -1,0 +1,349 @@
+{
+  "full_name": "IHW-TS/pixfacture-open-source",
+  "commit_sha": "739ce8dda29038d4acfcab9c7333ffb5b17a4c15",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 1103,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 1103,
+  "coverage": {
+    "files_total": 389,
+    "files_production": 389,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 389,
+    "py_loc": 126847,
+    "import_table": {
+      "sqlalchemy": 307,
+      "__future__": 199,
+      "typing": 135,
+      "alembic": 121,
+      "datetime": 120,
+      "fastapi": 102,
+      "app": 78,
+      "logging": 77,
+      "json": 56,
+      "decimal": 53,
+      "re": 46,
+      "hashlib": 46,
+      "uuid": 32,
+      "pydantic": 31,
+      "dataclasses": 25,
+      "time": 25,
+      "urllib": 23,
+      "httpx": 19,
+      "secrets": 18,
+      "asyncio": 16,
+      "os": 15,
+      "io": 15,
+      "argparse": 13,
+      "redis": 12,
+      "pathlib": 12,
+      "csv": 12,
+      "copy": 12,
+      "sys": 10,
+      "lxml": 9,
+      "rq": 9,
+      "stripe": 8,
+      "base64": 8,
+      "unicodedata": 6,
+      "jwt": 6,
+      "ipaddress": 6,
+      "sentry_sdk": 6,
+      "shutil": 6,
+      "collections": 6,
+      "math": 6,
+      "calendar": 6,
+      "facturx": 5,
+      "starlette": 5,
+      "threading": 5,
+      "tempfile": 5,
+      "zipfile": 5,
+      "hmac": 4,
+      "pikepdf": 4,
+      "importlib": 3,
+      "email": 3,
+      "weasyprint": 3,
+      "abc": 3,
+      "contextlib": 2,
+      "email_validator": 2,
+      "enum": 2,
+      "saxonche": 2,
+      "smtplib": 2,
+      "ssl": 2,
+      "xml": 2,
+      "types": 2,
+      "concurrent": 2,
+      "cryptography": 2,
+      "jinja2": 2,
+      "botocore": 2,
+      "random": 2,
+      "socket": 2,
+      "pyotp": 1,
+      "google.auth": 1,
+      "google.oauth2": 1,
+      "pydantic_settings": 1,
+      "mimetypes": 1,
+      "getpass": 1,
+      "codecs": 1,
+      "binascii": 1,
+      "subprocess": 1,
+      "fontTools": 1,
+      "pydyf": 1,
+      "boto3": 1,
+      "passlib": 1,
+      "contextvars": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/versions/20260118_16_tenant_settings.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Add tenant settings"
+      },
+      {
+        "file": "backend/alembic/versions/20260118_16_tenant_settings.py",
+        "line": 20,
+        "token": "settings",
+        "text": "\"tenant_settings\","
+      },
+      {
+        "file": "backend/alembic/versions/20260118_16_tenant_settings.py",
+        "line": 34,
+        "token": "settings",
+        "text": "op.drop_table(\"tenant_settings\")"
+      },
+      {
+        "file": "backend/alembic/versions/20260806_00_harden_portal_defaults.py",
+        "line": 39,
+        "token": "settings",
+        "text": "if \"tenant_settings\" not in inspector.get_table_names():"
+      },
+      {
+        "file": "backend/alembic/versions/20260806_00_harden_portal_defaults.py",
+        "line": 42,
+        "token": "settings",
+        "text": "rows = conn.execute(sa.text(\"SELECT tenant_id, features FROM tenant_settings\")).mappings().all()"
+      },
+      {
+        "file": "backend/alembic/versions/20260806_00_harden_portal_defaults.py",
+        "line": 44,
+        "token": "settings",
+        "text": "\"UPDATE tenant_settings SET features = :features WHERE tenant_id = :tenant_id\""
+      },
+      {
+        "file": "backend/alembic/versions/20260806_00_harden_portal_defaults.py",
+        "line": 66,
+        "token": "settings",
+        "text": "# Non-destructive downgrade: keep hardened public portal settings in place."
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 23,
+        "token": "settings",
+        "text": "from .config import settings, _is_secure_cookie_env, auth_bearer_mode_enabled, auth_cookie_mode_enabled"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 222,
+        "token": "settings",
+        "text": "env = (settings.APP_ENV or \"\").strip().lower()"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 343,
+        "token": "settings",
+        "text": "tenant_settings = db.get(TenantSettings, user.tenant_id)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 344,
+        "token": "settings",
+        "text": "features = tenant_settings.features if tenant_settings and isinstance(tenant_settings.features, dict) else {}"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 440,
+        "token": "settings",
+        "text": "daily_ip_limit = max(int(getattr(settings, \"REGISTER_DAILY_MAX_PER_IP\", 0) or 0), 0)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 441,
+        "token": "settings",
+        "text": "daily_global_limit = max(int(getattr(settings, \"REGISTER_DAILY_GLOBAL_MAX\", 0) or 0), 0)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 443,
+        "token": "settings",
+        "text": "int(getattr(settings, \"REGISTER_DAILY_WINDOW_SECONDS\", REGISTER_DAILY_WINDOW_SECONDS) or 0),"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 525,
+        "token": "settings",
+        "text": "settings.SECRET_KEY,"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 531,
+        "token": "settings",
+        "text": "frontend_base = (settings.FRONTEND_BASE_URL or \"\").strip()"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 534,
+        "token": "settings",
+        "text": "public_base = (settings.PUBLIC_BASE_URL or \"\").strip() or \"https://example.com\""
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 539,
+        "token": "settings",
+        "text": "base = (settings.FRONTEND_BASE_URL or settings.PUBLIC_BASE_URL or \"\").strip().rstrip(\"/\")"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 616,
+        "token": "settings",
+        "text": "access_minutes = settings.ACCESS_TOKEN_EXPIRE_MINUTES or 60"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 617,
+        "token": "settings",
+        "text": "refresh_minutes = (settings.REFRESH_TOKEN_EXPIRE_DAYS or 7) * 24 * 60"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 735,
+        "token": "settings",
+        "text": "if settings.COOKIE_SECURE is not None:"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 736,
+        "token": "settings",
+        "text": "secure = bool(settings.COOKIE_SECURE)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 739,
+        "token": "settings",
+        "text": "raw_samesite = (samesite or settings.COOKIE_SAMESITE or \"lax\").strip().lower()"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 746,
+        "token": "settings",
+        "text": "domain = (settings.COOKIE_DOMAIN or \"\").strip() or None"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 777,
+        "token": "settings",
+        "text": "access_max_age = int((settings.ACCESS_TOKEN_EXPIRE_MINUTES or 60) * 60)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 778,
+        "token": "settings",
+        "text": "refresh_max_age = int((settings.REFRESH_TOKEN_EXPIRE_DAYS or 7) * 24 * 60 * 60)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 893,
+        "token": "settings",
+        "text": "settings_row = db.get(TenantSettings, tenant_id)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 894,
+        "token": "settings",
+        "text": "if not settings_row:"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 896,
+        "token": "settings",
+        "text": "features = dict(settings_row.features or {})"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 901,
+        "token": "settings",
+        "text": "return settings_row, preset"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 907,
+        "token": "settings",
+        "text": "The request lives in tenant settings so an unverified signup remains cheap and"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 915,
+        "token": "settings",
+        "text": "settings_row, preset = pending"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 928,
+        "token": "settings",
+        "text": "features = dict(settings_row.features or {})"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 930,
+        "token": "settings",
+        "text": "settings_row.features = features"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 931,
+        "token": "settings",
+        "text": "db.add(settings_row)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 1036,
+        "token": "settings",
+        "text": "require_verification = bool(getattr(settings, \"REQUIRE_EMAIL_VERIFICATION\", False))"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 1118,
+        "token": "settings",
+        "text": "payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[\"HS256\"])"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 1344,
+        "token": "request.state",
+        "text": "if getattr(request.state, \"auth_purpose\", None) == \"mfa_setup\":"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 1405,
+        "token": "settings",
+        "text": "base = settings.FRONTEND_BASE_URL or settings.PUBLIC_BASE_URL or \"https://example.com\""
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 1407,
+        "token": "settings",
+        "text": "if getattr(settings, \"PASSWORD_RESET_LOG_LINK\", False):"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

@@ -1,0 +1,356 @@
+{
+  "full_name": "ankitkumarsingh1702/pocketfm-hackathon",
+  "commit_sha": "ede86ebb1c0fd93fa2296d7c76b3740df298f6d0",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 122,
+    "files_production": 105,
+    "files_test": 17,
+    "pct_production": 0.8607
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 122,
+    "py_loc": 29194,
+    "import_table": {
+      "app": 333,
+      "__future__": 93,
+      "typing": 56,
+      "pathlib": 36,
+      "json": 33,
+      "re": 26,
+      "dataclasses": 25,
+      "time": 24,
+      "pydantic": 23,
+      "os": 20,
+      "collections": 19,
+      "argparse": 18,
+      "logging": 17,
+      "asyncio": 16,
+      "schemas": 16,
+      "mood_config": 13,
+      "sys": 12,
+      "hashlib": 12,
+      "store": 12,
+      "fastapi": 11,
+      "random": 11,
+      "numpy": 11,
+      "models": 11,
+      "llm": 11,
+      "uuid": 8,
+      "anthropic": 7,
+      "math": 6,
+      "extract": 6,
+      "genre_pack": 6,
+      "delivery": 6,
+      "urllib": 5,
+      "google.": 5,
+      "google.genai": 5,
+      "concurrent": 5,
+      "transform": 5,
+      "embeddings": 5,
+      "catalog_ingest": 5,
+      "llm_client": 5,
+      "functools": 4,
+      "cache": 4,
+      "verify": 4,
+      "parser": 4,
+      "itertools": 3,
+      "google.cloud": 3,
+      "neo4j": 3,
+      "base64": 3,
+      "statistics": 3,
+      "bible": 3,
+      "tempfile": 3,
+      "pytest": 3,
+      "rerank": 3,
+      "search": 3,
+      "seed_catalog": 3,
+      "contraindications": 3,
+      "mcp": 2,
+      "sentence_transformers": 2,
+      "shelf": 2,
+      "html": 2,
+      "lancedb": 2,
+      "threading": 2,
+      "casting": 2,
+      "google.auth": 2,
+      "baseline": 2,
+      "persona": 2,
+      "evaluate": 2,
+      "entrypoint": 2,
+      "retrieval": 2,
+      "yt_dlp": 1,
+      "pydantic_settings": 1,
+      "contextlib": 1,
+      "starlette": 1,
+      "Gemini": 1,
+      "io": 1,
+      "wave": 1,
+      "google.api_core": 1,
+      "the": 1,
+      "yaml": 1,
+      "longform": 1,
+      "pipeline": 1,
+      "several": 1,
+      "segment": 1,
+      "that": 1,
+      "shutil": 1,
+      "an": 1,
+      "episodes": 1,
+      "mock_api": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Application settings and repo paths."
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 11,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 223,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "settings",
+        "text": "from app.config import BACKEND_DIR, settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 108,
+        "token": "settings",
+        "text": "# Bounded gate on expensive agent runs: allow up to settings.max_concurrent_runs"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 112,
+        "token": "settings",
+        "text": "_expensive_job_lock = asyncio.Semaphore(settings.max_concurrent_runs)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 120,
+        "token": "settings",
+        "text": "f\"{settings.max_concurrent_runs} large agent runs are already in \""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 127,
+        "token": "settings",
+        "text": "# Appended after settings so an env override of CORS_ORIGINS never drops them."
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 128,
+        "token": "settings",
+        "text": "_cors_origins = list(settings.cors_origin_list)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 133,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 168,
+        "token": "add_middleware",
+        "text": "app.add_middleware(_MCPPathNormalizer)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 175,
+        "token": "settings",
+        "text": "settings.vertex_location"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 176,
+        "token": "settings",
+        "text": "if settings.llm_provider == \"gemini\""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 177,
+        "token": "settings",
+        "text": "else settings.claude_location"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 181,
+        "token": "settings",
+        "text": "\"provider\": settings.llm_provider,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 182,
+        "token": "settings",
+        "text": "\"project\": settings.google_cloud_project,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 184,
+        "token": "settings",
+        "text": "\"firestore\": settings.use_firestore,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 186,
+        "token": "settings",
+        "text": "\"configured\": settings.graph_configured,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 281,
+        "token": "settings",
+        "text": "\"configured\": settings.graph_configured,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 283,
+        "token": "settings",
+        "text": "\"browser_url\": settings.graph_browser_url,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 300,
+        "token": "settings",
+        "text": "model=settings.model_for(\"audience\"),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 392,
+        "token": "settings",
+        "text": "cache = Cache(settings.cache_dir)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 399,
+        "token": "settings",
+        "text": "panel_size=req.panel_size or settings.planner_panel_default,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 400,
+        "token": "settings",
+        "text": "scout_size=req.scout_size or settings.planner_scout_default,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 401,
+        "token": "settings",
+        "text": "finalist_count=req.finalist_count or settings.planner_finalists_default,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 441,
+        "token": "settings",
+        "text": "cache = Cache(settings.cache_dir)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 717,
+        "token": "include_router",
+        "text": "app.include_router(mood_router, prefix=\"/api/mood\", tags=[\"mood\"])"
+      },
+      {
+        "file": "backend/app/db/activity.py",
+        "line": 32,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/db/activity.py",
+        "line": 36,
+        "token": "settings",
+        "text": "# Module-level ring buffer, sized from settings at import time. maxlen bounds"
+      },
+      {
+        "file": "backend/app/db/activity.py",
+        "line": 38,
+        "token": "settings",
+        "text": "_events: deque[dict] = deque(maxlen=max(1, settings.activity_log_max))"
+      },
+      {
+        "file": "backend/app/db/activity.py",
+        "line": 61,
+        "token": "settings",
+        "text": "if not settings.use_activity_log:"
+      },
+      {
+        "file": "backend/app/db/activity.py",
+        "line": 103,
+        "token": "settings",
+        "text": "async with driver.session(database=settings.neo4j_database) as session:"
+      },
+      {
+        "file": "backend/app/db/activity.py",
+        "line": 158,
+        "token": "settings",
+        "text": "async with driver.session(database=settings.neo4j_database) as session:"
+      },
+      {
+        "file": "backend/app/db/firestore.py",
+        "line": 13,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/db/firestore.py",
+        "line": 25,
+        "token": "settings",
+        "text": "if not settings.use_firestore:"
+      },
+      {
+        "file": "backend/app/db/firestore.py",
+        "line": 32,
+        "token": "settings",
+        "text": "project=settings.google_cloud_project,"
+      },
+      {
+        "file": "backend/app/db/firestore.py",
+        "line": 33,
+        "token": "settings",
+        "text": "database=settings.firestore_database,"
+      },
+      {
+        "file": "backend/app/db/firestore.py",
+        "line": 42,
+        "token": "settings",
+        "text": "_, ref = client.collection(settings.firestore_collection).add(doc)"
+      },
+      {
+        "file": "backend/app/engine/audience_agent.py",
+        "line": 14,
+        "token": "settings",
+        "text": "Fans out across ``settings.sim_concurrency`` agents with retry + jitter on"
+      },
+      {
+        "file": "backend/app/engine/audience_agent.py",
+        "line": 27,
+        "token": "settings",
+        "text": "from app.config import settings"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

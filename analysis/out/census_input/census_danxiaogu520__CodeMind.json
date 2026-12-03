@@ -1,0 +1,314 @@
+{
+  "full_name": "danxiaogu520/CodeMind",
+  "commit_sha": "e5a34c61218e863c512f962ce38c90d154e40e5f",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 98,
+    "files_production": 73,
+    "files_test": 25,
+    "pct_production": 0.7449
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 98,
+    "py_loc": 9991,
+    "import_table": {
+      "codemind": 157,
+      "__future__": 59,
+      "sqlalchemy": 33,
+      "collections": 33,
+      "typing": 22,
+      "pathlib": 15,
+      "fastapi": 13,
+      "asyncio": 12,
+      "urllib": 12,
+      "hashlib": 12,
+      "structlog": 10,
+      "dataclasses": 8,
+      "pydantic": 7,
+      "datetime": 7,
+      "json": 7,
+      "uuid": 7,
+      "re": 7,
+      "alembic": 6,
+      "pytest": 6,
+      "time": 5,
+      "math": 5,
+      "sys": 4,
+      "qdrant_client": 4,
+      "langgraph": 4,
+      "sqlite3": 4,
+      "contextlib": 4,
+      "multiprocessing": 4,
+      "httpx": 4,
+      "argparse": 3,
+      "logging": 2,
+      "statistics": 2,
+      "starlette": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "enum": 1,
+      "os": 1,
+      "pathspec": 1,
+      "ipaddress": 1,
+      "shutil": 1,
+      "socket": 1,
+      "uvicorn": 1,
+      "importlib": 1,
+      "tree_sitter": 1,
+      "tree_sitter_language_pack": 1
+    },
+    "hits": [
+      {
+        "file": "alembic/env.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from codemind.config import get_settings"
+      },
+      {
+        "file": "alembic/env.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().database_url)"
+      },
+      {
+        "file": "src/codemind/config.py",
+        "line": 10,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "src/codemind/config.py",
+        "line": 14,
+        "token": "settings",
+        "text": "\"\"\"CodeMind settings loaded from environment variables and an optional `.env`.\"\"\""
+      },
+      {
+        "file": "src/codemind/config.py",
+        "line": 77,
+        "token": "get_settings",
+        "text": "def get_settings() -> Settings:"
+      },
+      {
+        "file": "src/codemind/config.py",
+        "line": 78,
+        "token": "settings",
+        "text": "\"\"\"Return the process-wide validated settings instance.\"\"\""
+      },
+      {
+        "file": "src/codemind/logging.py",
+        "line": 14,
+        "token": "settings",
+        "text": "def configure_logging(settings: Settings) -> None:"
+      },
+      {
+        "file": "src/codemind/logging.py",
+        "line": 26,
+        "token": "settings",
+        "text": "if settings.log_format == \"console\":"
+      },
+      {
+        "file": "src/codemind/logging.py",
+        "line": 34,
+        "token": "settings",
+        "text": "level=settings.log_level,"
+      },
+      {
+        "file": "src/codemind/logging.py",
+        "line": 44,
+        "token": "settings",
+        "text": "logging.getLevelNamesMapping()[settings.log_level]"
+      },
+      {
+        "file": "src/codemind/infrastructure/models/factory.py",
+        "line": 1,
+        "token": "settings",
+        "text": "\"\"\"Provider composition selected by validated application settings.\"\"\""
+      },
+      {
+        "file": "src/codemind/infrastructure/models/factory.py",
+        "line": 16,
+        "token": "settings",
+        "text": "def build_embedding_provider(settings: Settings) -> EmbeddingProvider:"
+      },
+      {
+        "file": "src/codemind/infrastructure/models/factory.py",
+        "line": 17,
+        "token": "settings",
+        "text": "if settings.embedding_provider == \"ollama\":"
+      },
+      {
+        "file": "src/codemind/infrastructure/models/factory.py",
+        "line": 19,
+        "token": "settings",
+        "text": "base_url=settings.embedding_base_url,"
+      },
+      {
+        "file": "src/codemind/infrastructure/models/factory.py",
+        "line": 20,
+        "token": "settings",
+        "text": "model=settings.embedding_model,"
+      },
+      {
+        "file": "src/codemind/infrastructure/models/factory.py",
+        "line": 21,
+        "token": "settings",
+        "text": "dimensions=settings.embedding_dimensions,"
+      },
+      {
+        "file": "src/codemind/infrastructure/models/factory.py",
+        "line": 22,
+        "token": "settings",
+        "text": "timeout_seconds=settings.embedding_timeout_seconds,"
+      },
+      {
+        "file": "src/codemind/infrastructure/models/factory.py",
+        "line": 23,
+        "token": "settings",
+        "text": "query_instruction=settings.embedding_query_instruction,"
+      },
+      {
+        "file": "src/codemind/infrastructure/models/factory.py",
+        "line": 25,
+        "token": "settings",
+        "text": "return HashEmbeddingProvider(settings.embedding_dimensions)"
+      },
+      {
+        "file": "src/codemind/infrastructure/models/factory.py",
+        "line": 28,
+        "token": "settings",
+        "text": "def build_llm_provider(settings: Settings) -> LLMProvider:"
+      },
+      {
+        "file": "src/codemind/infrastructure/models/factory.py",
+        "line": 29,
+        "token": "settings",
+        "text": "if settings.llm_provider == \"ollama\":"
+      },
+      {
+        "file": "src/codemind/infrastructure/models/factory.py",
+        "line": 31,
+        "token": "settings",
+        "text": "base_url=settings.llm_base_url,"
+      },
+      {
+        "file": "src/codemind/infrastructure/models/factory.py",
+        "line": 32,
+        "token": "settings",
+        "text": "model=settings.llm_model,"
+      },
+      {
+        "file": "src/codemind/infrastructure/models/factory.py",
+        "line": 33,
+        "token": "settings",
+        "text": "timeout_seconds=settings.llm_timeout_seconds,"
+      },
+      {
+        "file": "src/codemind/infrastructure/models/factory.py",
+        "line": 34,
+        "token": "settings",
+        "text": "context_window=settings.llm_context_window,"
+      },
+      {
+        "file": "src/codemind/infrastructure/models/factory.py",
+        "line": 35,
+        "token": "settings",
+        "text": "max_output_tokens=settings.llm_max_output_tokens,"
+      },
+      {
+        "file": "src/codemind/infrastructure/models/factory.py",
+        "line": 37,
+        "token": "settings",
+        "text": "if settings.llm_fallback_to_template:"
+      },
+      {
+        "file": "src/codemind/interfaces/worker.py",
+        "line": 14,
+        "token": "get_settings",
+        "text": "from codemind.config import Settings, get_settings"
+      },
+      {
+        "file": "src/codemind/interfaces/worker.py",
+        "line": 31,
+        "token": "settings",
+        "text": "async def build_service(settings: Settings) -> AsyncGenerator[IndexingService]:"
+      },
+      {
+        "file": "src/codemind/interfaces/worker.py",
+        "line": 32,
+        "token": "settings",
+        "text": "engine = create_engine(settings.database_url)"
+      },
+      {
+        "file": "src/codemind/interfaces/worker.py",
+        "line": 33,
+        "token": "settings",
+        "text": "qdrant = AsyncQdrantClient(url=settings.qdrant_url, check_compatibility=False)"
+      },
+      {
+        "file": "src/codemind/interfaces/worker.py",
+        "line": 34,
+        "token": "settings",
+        "text": "embedding = build_embedding_provider(settings)"
+      },
+      {
+        "file": "src/codemind/interfaces/worker.py",
+        "line": 37,
+        "token": "settings",
+        "text": "parser = IsolatedCodeParser(timeout_seconds=settings.parser_timeout_seconds)"
+      },
+      {
+        "file": "src/codemind/interfaces/worker.py",
+        "line": 41,
+        "token": "settings",
+        "text": "settings.repository_work_dir,"
+      },
+      {
+        "file": "src/codemind/interfaces/worker.py",
+        "line": 42,
+        "token": "settings",
+        "text": "settings.allowed_repository_roots,"
+      },
+      {
+        "file": "src/codemind/interfaces/worker.py",
+        "line": 43,
+        "token": "settings",
+        "text": "git_timeout_seconds=settings.git_timeout_seconds,"
+      },
+      {
+        "file": "src/codemind/interfaces/worker.py",
+        "line": 44,
+        "token": "settings",
+        "text": "git_allowed_hosts=settings.git_allowed_hosts,"
+      },
+      {
+        "file": "src/codemind/interfaces/worker.py",
+        "line": 46,
+        "token": "settings",
+        "text": "discoverer=SourceDiscoverer(max_file_bytes=settings.repository_max_file_bytes),"
+      },
+      {
+        "file": "src/codemind/interfaces/worker.py",
+        "line": 53,
+        "token": "settings",
+        "text": "collection_name=settings.vector_collection_name,"
+      },
+      {
+        "file": "src/codemind/interfaces/worker.py",
+        "line": 55,
+        "token": "settings",
+        "text": "lexical_index=SqliteBm25Index(settings.lexical_index_dir),"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

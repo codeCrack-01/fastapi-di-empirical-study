@@ -1,0 +1,20 @@
+
+========================================================================
+1/5 generate benchmark DB | 2026-11-23T16:55:30+00:00
+$ /home/liveuser/Downloads/kit_fix/.venv/bin/python /run/media/liveuser/DATA/bench_run_20261123T165524Z-7209/kits/bp_kit/bp_experiment/make_benchmark_db.py --out /run/media/liveuser/DATA/bench_run_20261123T165524Z-7209/bp/reviewgate_ro.db
+========================================================================
+Created /run/media/liveuser/DATA/bench_run_20261123T165524Z-7209/bp/reviewgate_ro.db (1000 reviews, 2000 comments, 20 users)
+
+========================================================================
+2/5 find S1 knee | 2026-11-23T16:55:31+00:00
+$ /home/liveuser/Downloads/kit_fix/.venv/bin/python /run/media/liveuser/DATA/bench_run_20261123T165524Z-7209/kits/bp_kit/bp_experiment/find_knee.py --app s1_sync_app:app --port 8799 --start 1000 --step 500 --max 10000 --out /run/media/liveuser/DATA/bench_run_20261123T165524Z-7209/bp/s1_knee.json
+========================================================================
+Finding knee for s1_sync_app:app on port 8799
+Start=1000, step=500, max=10000
+Fidelity floor: 0.8
+Server started (pid=7219)
+  Testing 1000 req/s... fid=0.3998 p99=1794 achieved=400 req/s
+  -> Fidelity dropped below 0.8 at 1000 req/s
+
+Knee for s1_sync_app:app: None req/s
+Results written to /run/media/liveuser/DATA/bench_run_20261123T165524Z-7209/bp/s1_knee.json

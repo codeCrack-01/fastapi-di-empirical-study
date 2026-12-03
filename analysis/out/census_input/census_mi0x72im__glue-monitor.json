@@ -1,0 +1,309 @@
+{
+  "full_name": "mi0x72im/glue-monitor",
+  "commit_sha": "24b68e66e206f06d6fc9b316ddb3effb0acf4d5f",
+  "catalog_baseline": "ZERO-DI-or-framework-only",
+  "aggregate": {
+    "depends_total": 0,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 0
+  },
+  "depends_total": 0,
+  "coverage": {
+    "files_total": 63,
+    "files_production": 37,
+    "files_test": 26,
+    "pct_production": 0.5873
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 64,
+    "py_loc": 15686,
+    "import_table": {
+      "app": 200,
+      "datetime": 30,
+      "sqlalchemy": 24,
+      "collections": 23,
+      "pytest": 22,
+      "logging": 20,
+      "typing": 18,
+      "fastapi": 17,
+      "dataclasses": 12,
+      "tests": 12,
+      "asyncio": 11,
+      "pathlib": 10,
+      "zoneinfo": 9,
+      "pydantic": 7,
+      "random": 7,
+      "starlette": 4,
+      "re": 4,
+      "time": 4,
+      "contextlib": 3,
+      "threading": 3,
+      "json": 3,
+      "argparse": 2,
+      "itertools": 2,
+      "uvicorn": 1,
+      "tomllib": 1,
+      "functools": 1,
+      "the": 1,
+      "yaml": 1,
+      "pydantic_settings": 1,
+      "enum": 1,
+      "polling": 1,
+      "pyodbc": 1,
+      "types": 1,
+      "inside": 1,
+      "statistics": 1,
+      "a": 1,
+      "__future__": 1,
+      "sys": 1,
+      "urllib": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/__main__.py",
+        "line": 26,
+        "token": "settings",
+        "text": "* Logging is configured *before the settings are even read*, so the file is already open when"
+      },
+      {
+        "file": "backend/app/__main__.py",
+        "line": 32,
+        "token": "settings",
+        "text": "reading the two logging keys on their own first (`logging_settings`, which cannot raise),"
+      },
+      {
+        "file": "backend/app/__main__.py",
+        "line": 49,
+        "token": "settings",
+        "text": "from app.config.settings import Settings, logging_settings"
+      },
+      {
+        "file": "backend/app/__main__.py",
+        "line": 79,
+        "token": "settings",
+        "text": "\"\"\"Read the settings, then hand uvicorn the address they name."
+      },
+      {
+        "file": "backend/app/__main__.py",
+        "line": 102,
+        "token": "settings",
+        "text": "# Open the log file before anything else can fail — including the settings themselves (see"
+      },
+      {
+        "file": "backend/app/__main__.py",
+        "line": 110,
+        "token": "settings",
+        "text": "configure_logging(logging_settings())"
+      },
+      {
+        "file": "backend/app/__main__.py",
+        "line": 114,
+        "token": "settings",
+        "text": "# pydantic-settings' real one, which allows a no-arg call sourced from .env."
+      },
+      {
+        "file": "backend/app/__main__.py",
+        "line": 115,
+        "token": "settings",
+        "text": "settings = Settings()  # pyright: ignore[reportCallIssue]"
+      },
+      {
+        "file": "backend/app/__main__.py",
+        "line": 140,
+        "token": "settings",
+        "text": "host=settings.server_host,"
+      },
+      {
+        "file": "backend/app/__main__.py",
+        "line": 141,
+        "token": "settings",
+        "text": "port=settings.server_port,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "from app.config.settings import Settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 83,
+        "token": "settings",
+        "text": "def create_app(settings: Settings | None = None, app_config: AppConfig | None = None) -> FastAPI:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 88,
+        "token": "add_middleware",
+        "text": "route table before startup, so a later `add_middleware` would raise."
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 92,
+        "token": "settings",
+        "text": "Tests inject `settings`/`app_config` for the same reason."
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 95,
+        "token": "settings",
+        "text": "# pydantic-settings' real one (which allows a no-arg call sourced from .env)."
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 96,
+        "token": "settings",
+        "text": "settings = settings or Settings()  # pyright: ignore[reportCallIssue]"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 97,
+        "token": "settings",
+        "text": "configure_logging(settings)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 98,
+        "token": "settings",
+        "text": "app_config = app_config or load_app_config(settings.dashboard_config_path)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 102,
+        "token": "settings",
+        "text": "settings.data_source_mode,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 103,
+        "token": "settings",
+        "text": "settings.dashboard_config_path,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 106,
+        "token": "settings",
+        "text": "if settings.data_source_mode == \"real\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 113,
+        "token": "settings",
+        "text": "loggable_connection_string(settings),"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 114,
+        "token": "settings",
+        "text": "settings.db_connect_timeout_seconds,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 115,
+        "token": "settings",
+        "text": "settings.db_query_timeout_seconds,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 120,
+        "token": "settings",
+        "text": "for line in driver_advice(settings.db_driver, installed_odbc_drivers()):"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 129,
+        "token": "settings",
+        "text": "settings.db_timezone,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 130,
+        "token": "settings",
+        "text": "settings.lot_order,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 131,
+        "token": "settings",
+        "text": "settings.null_remaining_doses,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 142,
+        "token": "settings",
+        "text": "settings.dashboard_config_path,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 146,
+        "token": "settings",
+        "text": "title=settings.project_name,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 151,
+        "token": "settings",
+        "text": "docs_url=\"/docs\" if settings.enable_docs else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 152,
+        "token": "settings",
+        "text": "redoc_url=\"/redoc\" if settings.enable_docs else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 153,
+        "token": "settings",
+        "text": "openapi_url=\"/openapi.json\" if settings.enable_docs else None,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 155,
+        "token": "app.state",
+        "text": "app.state.settings = settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 156,
+        "token": "app.state",
+        "text": "app.state.app_config = app_config"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 158,
+        "token": "app.state",
+        "text": "app.state.shutdown_filter = _shutdown_noise_filter()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 163,
+        "token": "settings",
+        "text": "if settings.cors_origins:"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 164,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 166,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origins,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 171,
+        "token": "include_router",
+        "text": "app.include_router(glue_monitor_router, prefix=settings.api_prefix)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

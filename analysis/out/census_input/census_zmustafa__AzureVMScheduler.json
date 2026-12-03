@@ -1,0 +1,326 @@
+{
+  "full_name": "zmustafa/AzureVMScheduler",
+  "commit_sha": "1985bf08f821ab06135ff46240c5be28cdf3d1bb",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 210,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 210,
+  "coverage": {
+    "files_total": 76,
+    "files_production": 55,
+    "files_test": 21,
+    "pct_production": 0.7237
+  },
+  "stars_gh": 4,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 76,
+    "py_loc": 20096,
+    "import_table": {
+      "app": 114,
+      "sqlalchemy": 71,
+      "__future__": 58,
+      "datetime": 32,
+      "typing": 29,
+      "collections": 20,
+      "pytest": 20,
+      "httpx": 16,
+      "alembic": 14,
+      "json": 12,
+      "asyncio": 9,
+      "fastapi": 9,
+      "test_runs": 8,
+      "re": 7,
+      "logging": 6,
+      "hashlib": 6,
+      "secrets": 6,
+      "contextlib": 6,
+      "cryptography": 6,
+      "dataclasses": 6,
+      "uuid": 5,
+      "base64": 5,
+      "zoneinfo": 5,
+      "urllib": 4,
+      "pathlib": 4,
+      "pydantic": 4,
+      "os": 4,
+      "hmac": 3,
+      "csv": 3,
+      "io": 3,
+      "unittest": 3,
+      "test_access_control": 3,
+      "argon2": 2,
+      "functools": 2,
+      "tempfile": 2,
+      "random": 2,
+      "ipaddress": 2,
+      "socket": 2,
+      "time": 2,
+      "statistics": 2,
+      "zlib": 2,
+      "email": 2,
+      "pytest_asyncio": 2,
+      "types": 2,
+      "test_identity": 2,
+      "azure.identity": 1,
+      "pydantic_settings": 1,
+      "jwt": 1,
+      "the": 1,
+      "lxml": 1,
+      "signxml": 1,
+      "html": 1,
+      "smtplib": 1,
+      "argparse": 1,
+      "test_listing_sort": 1,
+      "test_hierarchy": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 10,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 18,
+        "token": "get_settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", get_settings().resolved_database_url)"
+      },
+      {
+        "file": "backend/alembic/versions/20260724_0001_initial_schema.py",
+        "line": 21,
+        "token": "settings",
+        "text": "\"identity_provider_settings\","
+      },
+      {
+        "file": "backend/alembic/versions/20260724_0001_initial_schema.py",
+        "line": 158,
+        "token": "settings",
+        "text": "op.drop_table(\"identity_provider_settings\")"
+      },
+      {
+        "file": "backend/app/access_routes.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/app/access_routes.py",
+        "line": 487,
+        "token": "get_settings",
+        "text": "\"kill_switch\": get_settings().ip_allowlist_disabled,"
+      },
+      {
+        "file": "backend/app/access_routes.py",
+        "line": 565,
+        "token": "get_settings",
+        "text": "return {\"ip\": client_ip(request), \"trust_forwarded_headers\": get_settings().trust_forwarded_headers, \"forwarded_hops\": get_settings().forwarded_hops}"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 17,
+        "token": "get_settings",
+        "text": "from .config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 61,
+        "token": "settings",
+        "text": "\"\"\"True when the stored hash used weaker parameters than the current Argon2 settings."
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 74,
+        "token": "settings",
+        "text": "def validate_password(password: str, settings: Settings | SecurityPolicy | None = None) -> list[str]:"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 75,
+        "token": "get_settings",
+        "text": "settings = settings or get_settings()"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 77,
+        "token": "settings",
+        "text": "if len(password) < settings.password_min_length:"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 78,
+        "token": "settings",
+        "text": "errors.append(f\"Use at least {settings.password_min_length} characters\")"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 80,
+        "token": "settings",
+        "text": "(settings.password_require_upper, r\"[A-Z]\", \"Add an uppercase letter\"),"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 81,
+        "token": "settings",
+        "text": "(settings.password_require_lower, r\"[a-z]\", \"Add a lowercase letter\"),"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 82,
+        "token": "settings",
+        "text": "(settings.password_require_number, r\"\\d\", \"Add a number\"),"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 83,
+        "token": "settings",
+        "text": "(settings.password_require_symbol, r\"[^A-Za-z0-9]\", \"Add a symbol\"),"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 94,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 98,
+        "token": "settings",
+        "text": "db.add(SecurityPolicy(id=1, session_absolute_hours=settings.session_hours, password_min_length=settings.password_min_length, password_require_upper=settings.pas"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 101,
+        "token": "settings",
+        "text": "existing = await db.scalar(select(User).where(User.username == settings.bootstrap_admin_username))"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 103,
+        "token": "settings",
+        "text": "db.add(User(username=settings.bootstrap_admin_username, password_hash=hash_password(settings.bootstrap_admin_password), role=\"admin\", must_change_password=True,"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 126,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 127,
+        "token": "settings",
+        "text": "policy = SecurityPolicy(id=1, session_absolute_hours=settings.session_hours)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 149,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 150,
+        "token": "settings",
+        "text": "if settings.environment.lower() == \"production\":"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 156,
+        "token": "settings",
+        "text": "if settings.trust_forwarded_headers:"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 306,
+        "token": "get_settings",
+        "text": "allowed = set(get_settings().return_origins)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 307,
+        "token": "get_settings",
+        "text": "allowed.add(get_settings().base_url)"
+      },
+      {
+        "file": "backend/app/azure.py",
+        "line": 11,
+        "token": "get_settings",
+        "text": "from .config import get_settings"
+      },
+      {
+        "file": "backend/app/azure.py",
+        "line": 174,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/azure.py",
+        "line": 175,
+        "token": "settings",
+        "text": "deadline = asyncio.get_running_loop().time() + settings.vm_monitor_timeout_seconds"
+      },
+      {
+        "file": "backend/app/azure.py",
+        "line": 188,
+        "token": "settings",
+        "text": "await asyncio.sleep(settings.vm_monitor_interval_seconds)"
+      },
+      {
+        "file": "backend/app/azure.py",
+        "line": 200,
+        "token": "get_settings",
+        "text": "limit = max_results or get_settings().azure_discovery_max_results"
+      },
+      {
+        "file": "backend/app/azure.py",
+        "line": 352,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/azure.py",
+        "line": 353,
+        "token": "settings",
+        "text": "server_enabled = settings.enable_real_azure_stops if action == \"stop\" else settings.enable_real_azure_starts"
+      },
+      {
+        "file": "backend/app/backup.py",
+        "line": 30,
+        "token": "settings",
+        "text": "FORMAT = \"azure-vm-scheduler.settings\""
+      },
+      {
+        "file": "backend/app/backup.py",
+        "line": 32,
+        "token": "settings",
+        "text": "LEGACY_FORMATS = frozenset({\"azureops.settings\"})"
+      },
+      {
+        "file": "backend/app/backup.py",
+        "line": 167,
+        "token": "settings",
+        "text": "\"\"\"Assemble the portable settings document. `connections`/`connectors` are the *public* views.\"\"\""
+      },
+      {
+        "file": "backend/app/backup.py",
+        "line": 282,
+        "token": "settings",
+        "text": "raise BackupDocumentError(\"The settings document must be a JSON object\")"
+      },
+      {
+        "file": "backend/app/backup.py",
+        "line": 288,
+        "token": "settings",
+        "text": "raise BackupDocumentError(\"The settings document is missing a numeric version\") from exc"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

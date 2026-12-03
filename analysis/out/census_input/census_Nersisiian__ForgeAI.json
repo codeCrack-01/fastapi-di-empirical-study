@@ -1,0 +1,291 @@
+{
+  "full_name": "Nersisiian/ForgeAI",
+  "commit_sha": "d74573cd6b89b25a1760848aafc1ba6baa722bd1",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 16,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 2
+  },
+  "depends_total": 16,
+  "coverage": {
+    "files_total": 60,
+    "files_production": 56,
+    "files_test": 4,
+    "pct_production": 0.9333
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 77,
+    "py_loc": 2259,
+    "import_table": {
+      "app": 133,
+      "sqlalchemy": 48,
+      "uuid": 17,
+      "fastapi": 14,
+      "structlog": 12,
+      "datetime": 6,
+      "typing": 5,
+      "pydantic": 5,
+      "asyncio": 3,
+      "alembic": 2,
+      "re": 2,
+      "os": 2,
+      "httpx": 2,
+      "logging": 1,
+      "abc": 1,
+      "pydantic_settings": 1,
+      "sys": 1,
+      "redis": 1,
+      "jose": 1,
+      "passlib": 1,
+      "openai": 1,
+      "subprocess": 1,
+      "tempfile": 1,
+      "celery": 1,
+      "pytest_asyncio": 1,
+      "factory": 1,
+      "pytest": 1
+    },
+    "hits": [
+      {
+        "file": "backend/alembic/env.py",
+        "line": 9,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/alembic/env.py",
+        "line": 16,
+        "token": "settings",
+        "text": "config.set_main_option(\"sqlalchemy.url\", settings.DATABASE_URL)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 8,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "allow_origins=settings.CORS_ORIGINS,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 39,
+        "token": "include_router",
+        "text": "app.include_router(api_router, prefix=\"/api\")"
+      },
+      {
+        "file": "backend/app/agents/django_generator.py",
+        "line": 31,
+        "token": "settings",
+        "text": "- Project layout with manage.py, settings.py (split for dev/prod), urls.py, wsgi.py, asgi.py"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 9,
+        "token": "settings",
+        "text": "settings,"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 14,
+        "token": "include_router",
+        "text": "api_router.include_router(auth.router, prefix=\"/v1\")"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 15,
+        "token": "include_router",
+        "text": "api_router.include_router(projects.router, prefix=\"/v1\")"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 16,
+        "token": "include_router",
+        "text": "api_router.include_router(tasks.router, prefix=\"/v1\")"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 17,
+        "token": "include_router",
+        "text": "api_router.include_router(agents.router, prefix=\"/v1\")"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 18,
+        "token": "include_router",
+        "text": "api_router.include_router(artifacts.router, prefix=\"/v1\")"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 19,
+        "token": "include_router",
+        "text": "api_router.include_router(users.router, prefix=\"/v1\")"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 20,
+        "token": "include_router",
+        "text": "api_router.include_router(settings.router, prefix=\"/v1\")"
+      },
+      {
+        "file": "backend/app/api/router.py",
+        "line": 21,
+        "token": "include_router",
+        "text": "api_router.include_router(websocket.router, prefix=\"/v1\")"
+      },
+      {
+        "file": "backend/app/api/v1/settings.py",
+        "line": 3,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/api/v1/settings.py",
+        "line": 5,
+        "token": "settings",
+        "text": "router = APIRouter(prefix=\"/settings\", tags=[\"settings\"])"
+      },
+      {
+        "file": "backend/app/api/v1/settings.py",
+        "line": 9,
+        "token": "settings",
+        "text": "async def get_public_settings(current_user=Depends(get_current_active_user)):"
+      },
+      {
+        "file": "backend/app/api/v1/settings.py",
+        "line": 11,
+        "token": "settings",
+        "text": "\"app_name\": settings.APP_NAME,"
+      },
+      {
+        "file": "backend/app/api/v1/settings.py",
+        "line": 12,
+        "token": "settings",
+        "text": "\"llm_model\": settings.LLM_MODEL,"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings"
+      },
+      {
+        "file": "backend/app/core/config.py",
+        "line": 30,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/core/database.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/core/database.py",
+        "line": 5,
+        "token": "settings",
+        "text": "str(settings.DATABASE_URL),"
+      },
+      {
+        "file": "backend/app/core/redis.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/core/redis.py",
+        "line": 4,
+        "token": "settings",
+        "text": "redis_client = redis.from_url(str(settings.REDIS_URL), decode_responses=True)"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 6,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 22,
+        "token": "settings",
+        "text": "expires_delta or timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 25,
+        "token": "settings",
+        "text": "return jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 31,
+        "token": "settings",
+        "text": "days=settings.REFRESH_TOKEN_EXPIRE_DAYS"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 34,
+        "token": "settings",
+        "text": "return jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)"
+      },
+      {
+        "file": "backend/app/core/security.py",
+        "line": 40,
+        "token": "settings",
+        "text": "token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM]"
+      },
+      {
+        "file": "backend/app/services/llm_service.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/services/llm_service.py",
+        "line": 7,
+        "token": "settings",
+        "text": "client = AsyncOpenAI(api_key=settings.OPENAI_API_KEY)"
+      },
+      {
+        "file": "backend/app/services/llm_service.py",
+        "line": 19,
+        "token": "settings",
+        "text": "model=settings.LLM_MODEL,"
+      },
+      {
+        "file": "backend/app/services/llm_service.py",
+        "line": 21,
+        "token": "settings",
+        "text": "temperature=settings.LLM_TEMPERATURE,"
+      },
+      {
+        "file": "backend/app/tasks/celery_app.py",
+        "line": 2,
+        "token": "settings",
+        "text": "from app.core.config import settings"
+      },
+      {
+        "file": "backend/app/tasks/celery_app.py",
+        "line": 6,
+        "token": "settings",
+        "text": "broker=settings.CELERY_BROKER_URL,"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 39
+}

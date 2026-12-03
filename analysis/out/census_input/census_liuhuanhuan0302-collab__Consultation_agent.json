@@ -1,0 +1,331 @@
+{
+  "full_name": "liuhuanhuan0302-collab/Consultation_agent",
+  "commit_sha": "fb2769635a05380a6dcf9b89a8c57aca01bc3b6e",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 93,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 93,
+  "coverage": {
+    "files_total": 128,
+    "files_production": 102,
+    "files_test": 26,
+    "pct_production": 0.7969
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 128,
+    "py_loc": 19254,
+    "import_table": {
+      "app": 389,
+      "sqlalchemy": 106,
+      "datetime": 41,
+      "fastapi": 31,
+      "docx": 22,
+      "json": 19,
+      "asyncio": 16,
+      "pydantic": 14,
+      "pytest": 14,
+      "typing": 13,
+      "pathlib": 12,
+      "logging": 11,
+      "alembic": 11,
+      "re": 10,
+      "reportlab": 10,
+      "__future__": 9,
+      "io": 9,
+      "dataclasses": 8,
+      "sys": 8,
+      "types": 8,
+      "slowapi": 7,
+      "urllib": 6,
+      "html": 5,
+      "httpx": 4,
+      "argparse": 4,
+      "enum": 3,
+      "subprocess": 3,
+      "time": 2,
+      "jose": 2,
+      "collections": 2,
+      "uuid": 2,
+      "email": 2,
+      "math": 2,
+      "csv": 2,
+      "starlette": 2,
+      "qrcode": 2,
+      "os": 2,
+      "inspect": 2,
+      "functools": 1,
+      "pydantic_settings": 1,
+      "passlib": 1,
+      "base64": 1,
+      "hashlib": 1,
+      "ipaddress": 1,
+      "socket": 1,
+      "cryptography": 1,
+      "smtplib": 1,
+      "PIL": 1,
+      "shutil": 1,
+      "tempfile": 1,
+      "pypdf": 1,
+      "decimal": 1,
+      "each": 1,
+      "openpyxl": 1,
+      "random": 1,
+      "statistics": 1,
+      "string": 1,
+      "http": 1,
+      "threading": 1,
+      "zipfile": 1,
+      "sqlite3": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/config.py",
+        "line": 3,
+        "token": "get_settings",
+        "text": "from app.core.config import Settings, get_settings"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 5,
+        "token": "get_settings",
+        "text": "__all__ = [\"Settings\", \"get_settings\"]"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 12,
+        "token": "get_settings",
+        "text": "from app.core.config import get_settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 19,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 20,
+        "token": "settings",
+        "text": "app = FastAPI(title=settings.app_name)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 22,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 24,
+        "token": "settings",
+        "text": "allow_origins=settings.cors_origin_list,"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "settings",
+        "text": "if not settings.secret_key or settings.secret_key == \"change-me-before-production\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "settings",
+        "text": "if settings.environment == \"production\" and settings.database_url.startswith(\"sqlite\"):"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 43,
+        "token": "settings",
+        "text": "if settings.environment == \"development\":"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 49,
+        "token": "app.state",
+        "text": "app.state.report_worker_task = loop.create_task(run_report_delivery_worker())"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 50,
+        "token": "settings",
+        "text": "logging.getLogger(__name__).info(\"应用启动完成，环境: %s\", settings.environment)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 55,
+        "token": "app.state",
+        "text": "task = getattr(app.state, \"report_worker_task\", None)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 61,
+        "token": "app.state",
+        "text": "app.state.limiter = Limiter(key_func=get_remote_address)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 62,
+        "token": "add_middleware",
+        "text": "app.add_middleware(SlowAPIMiddleware)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 64,
+        "token": "include_router",
+        "text": "app.include_router(api_router)"
+      },
+      {
+        "file": "backend/app/seed.py",
+        "line": 7,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/seed.py",
+        "line": 43,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/seed.py",
+        "line": 45,
+        "token": "settings",
+        "text": "protected_environment = settings.environment.lower() in {\"production\", \"staging\"}"
+      },
+      {
+        "file": "backend/app/seed.py",
+        "line": 47,
+        "token": "settings",
+        "text": "if not settings.initial_admin_email or not settings.initial_admin_password:"
+      },
+      {
+        "file": "backend/app/seed.py",
+        "line": 52,
+        "token": "settings",
+        "text": "admin_email = settings.initial_admin_email"
+      },
+      {
+        "file": "backend/app/seed.py",
+        "line": 53,
+        "token": "settings",
+        "text": "admin_password = settings.initial_admin_password"
+      },
+      {
+        "file": "backend/app/seed.py",
+        "line": 68,
+        "token": "settings",
+        "text": "logger.info(\"已使用 INITIAL_ADMIN_EMAIL 创建首个 %s 管理员账号\", settings.environment)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 7,
+        "token": "include_router",
+        "text": "api_router.include_router(health.router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 8,
+        "token": "include_router",
+        "text": "api_router.include_router(public.router)"
+      },
+      {
+        "file": "backend/app/api/v1/router.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "api_router.include_router(admin.router)"
+      },
+      {
+        "file": "backend/app/api/v1/endpoints/health.py",
+        "line": 9,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/api/v1/endpoints/health.py",
+        "line": 29,
+        "token": "get_settings",
+        "text": "\"environment\": get_settings().environment,"
+      },
+      {
+        "file": "backend/app/api/v1/endpoints/public.py",
+        "line": 22,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/api/v1/endpoints/public.py",
+        "line": 57,
+        "token": "get_settings",
+        "text": "settings = get_settings()"
+      },
+      {
+        "file": "backend/app/api/v1/endpoints/public.py",
+        "line": 87,
+        "token": "settings",
+        "text": "if (query.scalar() or 0) >= settings.max_leads_per_email_per_hour:"
+      },
+      {
+        "file": "backend/app/api/v1/endpoints/public.py",
+        "line": 115,
+        "token": "settings",
+        "text": "return settings.environment == \"development\" and bool(request.client and request.client.host in {\"127.0.0.1\", \"::1\"})"
+      },
+      {
+        "file": "backend/app/api/v1/endpoints/public.py",
+        "line": 339,
+        "token": "settings",
+        "text": "max_pending_jobs=settings.max_pending_report_jobs,"
+      },
+      {
+        "file": "backend/app/api/v1/endpoints/public.py",
+        "line": 490,
+        "token": "settings",
+        "text": "url = f\"{settings.public_web_base_url}/?source={code}\""
+      },
+      {
+        "file": "backend/app/api/v1/endpoints/admin/__init__.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from app.api.v1.endpoints.admin import analytics, api_gateway, auth, cases, channels, leads, questions, reports, system_settings, users"
+      },
+      {
+        "file": "backend/app/api/v1/endpoints/admin/__init__.py",
+        "line": 8,
+        "token": "settings",
+        "text": "for submodule in (auth, users, leads, reports, questions, cases, channels, analytics, api_gateway, system_settings):"
+      },
+      {
+        "file": "backend/app/api/v1/endpoints/admin/__init__.py",
+        "line": 9,
+        "token": "include_router",
+        "text": "router.include_router(submodule.router)"
+      },
+      {
+        "file": "backend/app/api/v1/endpoints/admin/api_gateway.py",
+        "line": 15,
+        "token": "get_settings",
+        "text": "from app.config import get_settings"
+      },
+      {
+        "file": "backend/app/api/v1/endpoints/admin/api_gateway.py",
+        "line": 96,
+        "token": "get_settings",
+        "text": "env_deepseek_key = get_settings().deepseek_api_key"
+      },
+      {
+        "file": "backend/app/api/v1/endpoints/admin/api_gateway.py",
+        "line": 164,
+        "token": "get_settings",
+        "text": "env_deepseek_key = get_settings().deepseek_api_key or \"\""
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}

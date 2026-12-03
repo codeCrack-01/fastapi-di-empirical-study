@@ -1,0 +1,295 @@
+{
+  "full_name": "Aynekulu-Dev/digital-menu-platform",
+  "commit_sha": "fdecf122e6dd0f7ff89150497d75c9e15adbc5dc",
+  "catalog_baseline": "C1; C4",
+  "aggregate": {
+    "depends_total": 43,
+    "security_total": 0,
+    "annotated_depends_total": 0,
+    "yield_dep_total": 1
+  },
+  "depends_total": 43,
+  "coverage": {
+    "files_total": 24,
+    "files_production": 24,
+    "files_test": 0,
+    "pct_production": 1.0
+  },
+  "stars_gh": 0,
+  "tutorial_flag": false,
+  "census_payload": {
+    "py_files": 24,
+    "py_loc": 1944,
+    "import_table": {
+      "app": 63,
+      "sqlalchemy": 16,
+      "fastapi": 14,
+      "uuid": 5,
+      "datetime": 3,
+      "typing": 2,
+      "json": 2,
+      "decimal": 2,
+      "logging": 2,
+      "urllib": 2,
+      "jose": 1,
+      "passlib": 1,
+      "redis": 1,
+      "pydantic_settings": 1,
+      "smtplib": 1,
+      "email": 1,
+      "enum": 1,
+      "pydantic": 1,
+      "hashlib": 1,
+      "secrets": 1,
+      "boto3": 1,
+      "botocore": 1,
+      "io": 1,
+      "qrcode": 1,
+      "argparse": 1
+    },
+    "hits": [
+      {
+        "file": "backend/app/auth.py",
+        "line": 7,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 29,
+        "token": "settings",
+        "text": "expire = datetime.datetime.utcnow() + datetime.timedelta(minutes=settings.jwt_expire_minutes)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 31,
+        "token": "settings",
+        "text": "return jwt.encode(to_encode, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)"
+      },
+      {
+        "file": "backend/app/auth.py",
+        "line": 36,
+        "token": "settings",
+        "text": "return jwt.decode(token, settings.jwt_secret_key, algorithms=[settings.jwt_algorithm])"
+      },
+      {
+        "file": "backend/app/cache.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/cache.py",
+        "line": 35,
+        "token": "settings",
+        "text": "if not settings.redis_url:"
+      },
+      {
+        "file": "backend/app/cache.py",
+        "line": 40,
+        "token": "settings",
+        "text": "client = redis.from_url(settings.redis_url, decode_responses=True, socket_connect_timeout=2)"
+      },
+      {
+        "file": "backend/app/cache.py",
+        "line": 82,
+        "token": "settings",
+        "text": "client.setex(_menu_key(restaurant_slug), settings.menu_cache_ttl_seconds, json.dumps(payload, cls=_DecimalEncoder))"
+      },
+      {
+        "file": "backend/app/cache.py",
+        "line": 113,
+        "token": "settings",
+        "text": "was_new = client.set(key, \"1\", nx=True, ex=settings.scan_dedupe_window_seconds)"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 5,
+        "token": "settings",
+        "text": "from pydantic_settings import BaseSettings, SettingsConfigDict"
+      },
+      {
+        "file": "backend/app/config.py",
+        "line": 55,
+        "token": "settings",
+        "text": "settings = Settings()"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/database.py",
+        "line": 8,
+        "token": "settings",
+        "text": "_raw_url = settings.database_url"
+      },
+      {
+        "file": "backend/app/email_service.py",
+        "line": 19,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/email_service.py",
+        "line": 30,
+        "token": "settings",
+        "text": "\"from\": f\"{settings.smtp_from_name} <{settings.smtp_from_email}>\","
+      },
+      {
+        "file": "backend/app/email_service.py",
+        "line": 42,
+        "token": "settings",
+        "text": "\"Authorization\": f\"Bearer {settings.resend_api_key}\","
+      },
+      {
+        "file": "backend/app/email_service.py",
+        "line": 60,
+        "token": "settings",
+        "text": "\"sender\": {\"name\": settings.smtp_from_name, \"email\": settings.smtp_from_email},"
+      },
+      {
+        "file": "backend/app/email_service.py",
+        "line": 72,
+        "token": "settings",
+        "text": "\"api-key\": settings.brevo_api_key,"
+      },
+      {
+        "file": "backend/app/email_service.py",
+        "line": 91,
+        "token": "settings",
+        "text": "message[\"From\"] = f\"{settings.smtp_from_name} <{settings.smtp_from_email}>\""
+      },
+      {
+        "file": "backend/app/email_service.py",
+        "line": 99,
+        "token": "settings",
+        "text": "with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=10) as server:"
+      },
+      {
+        "file": "backend/app/email_service.py",
+        "line": 100,
+        "token": "settings",
+        "text": "if settings.smtp_use_tls:"
+      },
+      {
+        "file": "backend/app/email_service.py",
+        "line": 102,
+        "token": "settings",
+        "text": "if settings.smtp_username and settings.smtp_password:"
+      },
+      {
+        "file": "backend/app/email_service.py",
+        "line": 103,
+        "token": "settings",
+        "text": "server.login(settings.smtp_username, settings.smtp_password)"
+      },
+      {
+        "file": "backend/app/email_service.py",
+        "line": 110,
+        "token": "settings",
+        "text": "if settings.resend_api_key:"
+      },
+      {
+        "file": "backend/app/email_service.py",
+        "line": 114,
+        "token": "settings",
+        "text": "if settings.brevo_api_key:"
+      },
+      {
+        "file": "backend/app/email_service.py",
+        "line": 118,
+        "token": "settings",
+        "text": "if settings.smtp_host:"
+      },
+      {
+        "file": "backend/app/email_service.py",
+        "line": 135,
+        "token": "settings",
+        "text": "f\"This link expires in {settings.invite_token_expire_hours} hours.\""
+      },
+      {
+        "file": "backend/app/email_service.py",
+        "line": 141,
+        "token": "settings",
+        "text": "f\"{settings.invite_token_expire_hours} hours.</p>\""
+      },
+      {
+        "file": "backend/app/email_service.py",
+        "line": 151,
+        "token": "settings",
+        "text": "f\"This link expires in {settings.reset_token_expire_hours} hours. \""
+      },
+      {
+        "file": "backend/app/email_service.py",
+        "line": 158,
+        "token": "settings",
+        "text": "f\"{settings.reset_token_expire_hours} hours. If you didn't request this, \""
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 4,
+        "token": "settings",
+        "text": "from app.config import settings"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 19,
+        "token": "settings",
+        "text": "origins = [\"*\"] if settings.cors_origins.strip() == \"*\" else [o.strip() for o in settings.cors_origins.split(\",\")]"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 21,
+        "token": "add_middleware",
+        "text": "app.add_middleware("
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 29,
+        "token": "include_router",
+        "text": "app.include_router(auth.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 30,
+        "token": "include_router",
+        "text": "app.include_router(super_admin.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 31,
+        "token": "include_router",
+        "text": "app.include_router(categories.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 32,
+        "token": "include_router",
+        "text": "app.include_router(menu_items.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 33,
+        "token": "include_router",
+        "text": "app.include_router(public.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 34,
+        "token": "include_router",
+        "text": "app.include_router(media.router)"
+      },
+      {
+        "file": "backend/app/main.py",
+        "line": 35,
+        "token": "include_router",
+        "text": "app.include_router(qr.router)"
+      }
+    ]
+  },
+  "di_lib_hits": [],
+  "n_manual_hits": 40
+}
