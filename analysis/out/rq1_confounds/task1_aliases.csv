@@ -1,0 +1,16 @@
+construct,detected_definitions,detected_uses,handlers_affected,baseline_supported,after_supported,note,zero_share_before,zero_share_after,async_sync_share_before,async_sync_share_after,sync_edge_share_before,sync_edge_share_after
+"type alias X = Annotated[T, Depends(f)] used as p: X",1715,21314,11226,no,yes,Annotated-assignment alias definition and alias-type use in handler signatures.,58.9718,46.812,2.3787,8.7414,61.1712,59.0039
+aliased import of Depends,2,2,2,"yes in call detection, yes in collaborator count",yes,Import alias only; uses are Depends(...) calls resolved through that import alias.,58.9718,46.812,2.3787,8.7414,61.1712,59.0039
+aliased import of Security,0,0,0,no for collaborator count,yes,Only Security(...) calls reached through an import alias are counted here. Direct Security(...) uses are a separate construct.,58.9718,46.812,2.3787,8.7414,61.1712,59.0039
+aliased import of Annotated,3,0,0,no (alias-form Annotated[...] not recognized as DI construct),yes,"Only Annotated[...] written through an import alias is counted here. Direct Annotated[...] uses are a separate construct: they account for the previously reported 6,012 handlers and are already present in the baseline.",58.9718,46.812,2.3787,8.7414,61.1712,59.0039
+no-argument Depends(),237,237,223,"counted as <empty>, target not expanded",annotation target expanded one level,Uses annotation target when Depends() has no explicit callable argument.,58.9718,46.812,2.3787,8.7414,61.1712,59.0039
+top_alias_name:CurrentUser,85,3087,3087,n/a,n/a,Top alias name by handler uses across type/import aliases.,58.9718,46.812,2.3787,8.7414,61.1712,59.0039
+top_alias_name:DbSession,51,1704,1704,n/a,n/a,Top alias name by handler uses across type/import aliases.,58.9718,46.812,2.3787,8.7414,61.1712,59.0039
+top_alias_name:SessionDep,66,1642,1642,n/a,n/a,Top alias name by handler uses across type/import aliases.,58.9718,46.812,2.3787,8.7414,61.1712,59.0039
+top_alias_name:DB,12,1007,1007,n/a,n/a,Top alias name by handler uses across type/import aliases.,58.9718,46.812,2.3787,8.7414,61.1712,59.0039
+top_alias_name:DbDep,18,638,638,n/a,n/a,Top alias name by handler uses across type/import aliases.,58.9718,46.812,2.3787,8.7414,61.1712,59.0039
+top_alias_name:CurrentUserDep,20,381,381,n/a,n/a,Top alias name by handler uses across type/import aliases.,58.9718,46.812,2.3787,8.7414,61.1712,59.0039
+top_alias_name:DatabaseSession,21,361,361,n/a,n/a,Top alias name by handler uses across type/import aliases.,58.9718,46.812,2.3787,8.7414,61.1712,59.0039
+top_alias_name:Database,17,351,351,n/a,n/a,Top alias name by handler uses across type/import aliases.,58.9718,46.812,2.3787,8.7414,61.1712,59.0039
+top_alias_name:Db,6,345,345,n/a,n/a,Top alias name by handler uses across type/import aliases.,58.9718,46.812,2.3787,8.7414,61.1712,59.0039
+top_alias_name:RedisDep,5,320,320,n/a,n/a,Top alias name by handler uses across type/import aliases.,58.9718,46.812,2.3787,8.7414,61.1712,59.0039

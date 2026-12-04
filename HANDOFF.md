@@ -1,9 +1,9 @@
 # Handoff: current state and exact next steps
 
-Last updated: 3 Dec 2026, after the lab results arrived in `scoped_results/`.
+Last updated: 4 Dec 2026, after the RQ1 confound pass completed and passed its
+baseline gate.
 This file is the authoritative resume point. `scoped_plan/00_READ_ME.md` is the
-locked design record, but its "what to run now" section is outdated: the
-benchmark now exists and pattern 2 has been measured.
+locked design record, but its "what to run now" section is outdated.
 
 ## 1. Objective
 
@@ -30,9 +30,13 @@ The three candidate patterns, and only these three:
   tests.
 - Phase 0 freeze, transition matrix, 25-repo audit, reachability traversal,
   100-target sample and codebook.
-- Static extraction over 2,179 repos, 125,833 handlers: 59.7% with zero
-  collaborators, 24.3% with a sync collaborator, 9.9% with an async handler and
-  sync dependency.
+- Static extraction over 2,179 repos, 125,833 production handlers: 58.9718%
+  with zero collaborators, 3.1677% with any sync collaborator, 2.3787% async
+  handlers with a sync collaborator. The archived edge baseline reproduces
+  exactly: 55,582 / 90,863 sync edges = 61.1712%, 76,622 collaborator sites.
+  The earlier 59.7 / 24.3 / 9.9 line was not reproducible from the v0.4/v0.5
+  artifacts: 59.7378% is the test-inclusive zero share, and 24.3 / 9.9 match no
+  archived denominator. Do not quote the old line.
 - E1 ReviewGate-R rerun: 1,302 rows, 960 design cells, 5 drift references,
   337 retry rows.
 - Chain depth result: 60/60 cells `ok`; sync depths 1,2,5,7 give 2,3,6,8 calls;
@@ -53,96 +57,126 @@ The three candidate patterns, and only these three:
   90 rows, 0 errors, 0 dropped cells below 40 rps. See
   `scoped_results/README.md` for the table.
 
-## 3. What just arrived, and what it means
+### RQ1 confound pass (validated 4 Dec 2026)
 
-The user copied lab results into `scoped_results/` with these provenance values
-in every `.meta.json`:
+Run: `python3 analysis/rq1_confound_pass.py`, schema `rq1-confounds-1.0`,
+seed 42. Outputs in `analysis/out/rq1_confounds/`. Report:
+`analysis/out/rq1_confounds/README.md`.
 
-- host `localhost-live`, server cores `2,4`, k6 core `6`
-- Python 3.15.0, endpoint `/work`, delay 50 ms
-- window 20,000 ms, warmup 5,000 ms, cooldown 5,000 ms
-- model 104,857,728 bytes, sha256
-  `64d8bf6e68b576273294d96463bd0d7b9fdeee520524ed0bcf7d2931a683aea5`
+- **Baseline gate passed.** `baseline_regression.json` and
+  `baseline_regression_headline.json` both report `ok: true`. Lenient and strict
+  resolution each resolve 100% of the 90,863 baseline edges. Reported baseline:
+  125,833 handlers, 76,622 collaborator sites, 58.9718% zero collaborators,
+  2.3787% async handlers with a sync collaborator, 61.1712% sync edges
+  (55,582 / 90,863).
+- **Prompt values that do not reconcile.** The requested 59.7% zero share is
+  59.7378% only if test handlers are included; production-only is 58.9718%.
+  The requested 16.0% async-handler figure is not reproducible: v0.4 aggregates
+  and raw handler records give 2.3787% (1,861 / 78,237). A graph-edge reading
+  gives 45.9% of async handlers that have any resolved edge (15,790 / 34,378) or
+  20.2% of all async handlers. Do not quote 16.0% until the source definition is
+  found.
+- **Task 1 alias audit.** Type alias `X = Annotated[T, Depends(f)]`: 1,715
+  definitions, 21,314 uses, 11,226 handlers. Aliased imports: `Depends` 2
+  definitions / 2 uses / 2 handlers, `Security` 0 / 0 / 0, `Annotated` 3 / 0 /
+  0. The old 6,012-affected / 0-detected mismatch was direct `Annotated[...]`
+  uses already present in the baseline, not aliased imports. Alias-added
+  dependency sites: 29,620 of 105,846 (27.98%); handlers with an
+  alias-declared dependency: 11,635 (9.25%). Top alias names: `CurrentUser`
+  3,087, `DbSession` 1,704, `SessionDep` 1,642, `DB` 1,007, `DbDep` 638.
+  Blind sheet: `task1_blind_20_handlers.csv`, 20 handlers.
+- **Task 2.** `calls_scanned` and `dependency_sites` are now separate:
+  `APIRouter` 17,100 / 885, `include_router` 16,075 / 187, `FastAPI` 3,501 / 27,
+  route decorators 3,826 / 4,009. `calls_scanned` is not a count of calls that
+  carry dependencies.
+- **Task 4.** `last_commit_year_median` uses `git log -1 --format=%cs` in
+  `study_repos/corpus/<stem>`, not `manifest.pushed_at`. Median 2026 for both
+  groups; 0 missing commits. Blind sheet covers 40 repos.
+- **Task 6.** Baseline lenient and strict disagree on sync/async for only 28 of
+  90,863 edges. The requested 50/50 hand sheet cannot be built without padding;
+  `task6_edge_check_100.csv` contains all 28 disagreements plus 72 agreements
+  (seed 42, blind), and the key is separate. `task6_baseline_disagreements.csv`
+  lists all 28. Do not describe the sheet as 50 disagreements.
+- Human hand checking is still outstanding. The outputs are run-complete and
+  result-validated, but reported precision still requires two independent raters
+  and a third adjudicator.
 
-Note the model is 100 MiB, not the 50 MB that was discussed earlier. Report the
-actual bytes and hash from the metadata. Do not write "50 MB" in the paper.
+## 3. Measured results
 
-### Pattern 2 result, usable
+### Pattern 2: clean and usable
 
-`p2_block` degrades as the blocking call occupies the event loop. `p2_thread`
-and `p2_async` stay flat near the 50 ms delay. Full medians and ranges are in
-`scoped_results/README.md`. This is a real effect on this host.
+`scoped_results/p2.tsv`: 90 rows, 0 errors, host `localhost-live`, cores `2,4`
+/ `6`, 20 s window, 50 ms delay, 100 MiB model (see metadata). `p2_block`
+degrades at 20 r/s and saturates at 40 r/s. `p2_thread` and `p2_async` stay
+flat near the 50 ms delay. Full table in `scoped_results/README.md`.
 
-### Pattern 3 pilot, saturated and unusable as a knee
+`p3_results/p2.tsv` is a separate run with a 50 MiB model and the same P2
+shape. Do not mix it with `scoped_results/p2.tsv`.
 
-`p3_pilot.tsv` has 20 rows: 4 reps each at 200, 400, 600, 900, 1200 rps. Every
-cell is overloaded. p99 sits at about 10,001 ms, which is the k6 10-second
-timeout in `scoped_plan/bench/harness.js`, not a latency measurement. Achieved
-rates are far below offered and `dropped_iterations` is large. At 1200 rps the
-summary reports p99 = 0 because no requests completed inside the window. Do not
-interpret any of these numbers as evidence of cost or as a knee.
+### Pattern 3: inconclusive, parked
 
-Cause: `apps.py` loads a 100 MiB array on every request in `p3_per_request`.
-The pilot started far above the capacity of two pinned server cores.
+Files in `p3_results/`: `p3_pilot_low.tsv` (7 rows) and `p3_full.tsv` (60 rows,
+0 errors). Same host/cores/window/delay as above, but a different model:
+52,428,928 bytes, sha256
+`1d16a6e85bc8ab01fe373def49ad86249bf2aab35713d7edce5fac4e2217c9a7`. Do not mix
+`p3_results/` with `scoped_results/`.
 
-### `p3.tsv`, corrupt, discard
+| version | rate | p99 median [min, max] ms | achieved median | max dropped |
+|---|---:|---:|---:|---:|
+| `p3_per_request` | 80 | 9.1 [9.0, 9.3] | 80.05 | 0 |
+| `p3_per_request` | 160 | 38.5 [16.8, 72.4] | 160.05 | 0 |
+| `p3_per_request` | 320 | 10,001.0 [10,001.0, 10,001.1] (timeout) | 190.72 | 2,594 |
+| `p3_startup` | 80 | 9.0 [8.8, 9.1] | 80.05 | 0 |
+| `p3_startup` | 160 | 52.6 [13.4, 92.5] | 160.05 | 0 |
+| `p3_startup` | 320 | 10,001.0 [10,001.0, 10,001.1] (timeout) | 190.68 | 2,606 |
 
-`scoped_results/p3.tsv` has 186 lines but no valid measurements. 93 rows are
-k6 errors saying "the iteration rate must be more than 0", caused by an unset
-`KNEE` placeholder in the runbook reaching `--rate 0`. The other 93 lines are
-malformed because the error text contains a tab, which split each row into a
-second line starting with `2,4	6	20000...`. Do not repair this file. Run into a
-fresh file named `p3_full.tsv`.
+Decision: **park P3**. Do not report the 160 r/s medians as a difference; the
+ranges overlap heavily. Do not report 320 r/s as latency; it is k6 timeout
+saturation. The two versions look like the same app at low load (9.1 vs 9.0 ms)
+and at saturation (190.72 vs 190.68 r/s), so the manipulation may not have
+worked. The handler also does no computation and no delay: it loads
+`np.load(..., mmap_mode=None)` and returns `model.shape[0]`. `P2_DELAY_MS` is
+not used in pattern 3. The 9 ms low-load p99 and 160 r/s saturation point do
+not fit a 50 ms-delay story.
 
-## 4. Immediate next step: low-rate pattern 3 pilot
+This is inconclusive, not negative. No redesign, no cache-disable run, no CPU
+probe unless the user asks. P3 moves to next steps. Suggested paper sentence:
 
-A human must run this on the same lab PC, with nothing else on the pinned cores.
-Do not run it on this laptop.
+> A pilot benchmark of per-request object construction showed no measurable
+> difference from startup construction in our setup (one host, one object
+> size). We did not isolate the construction cost, so we do not draw a
+> conclusion.
 
-```bash
-cd bench   # the lab PC copy
-export PYTHON="$PWD/.venv/bin/python"
-export SERVER_CORES=2,4 K6_CORES=6 K6_PATH=/usr/bin/k6
-export BENCH_WARMUP_MS=5000 BENCH_WINDOW_MS=20000 BENCH_COOLDOWN_MS=5000
-export P3_MODEL_PATH="$PWD/model.npy"
+Discard `p3_results/p3.tsv` and `p3_results/p3_pilot.tsv` (old broken runs).
+Keep `p3_pilot_low.tsv`, `p3_full.tsv`, and their `.meta.json` files.
 
-for r in 5 10 20 40 80 120 160; do
-  echo "pilot $r"
-  "$PYTHON" run.py --version p3_per_request --rate "$r" --reps 1 \
-    --drift-every 0 --out results/p3_pilot_low.tsv
-done
-```
+## 4. Immediate next steps
 
-If 5 rps also times out, stop and check the model load time and the host. Do not
-raise the rate.
+P3 is parked. Do not run more P3 cells unless the user explicitly asks for a
+redesign. The active path is:
 
-Knee rule: the lowest rate where p99 crosses 50 ms, or where achieved rate falls
-more than 2% below offered. Send `results/p3_pilot_low.tsv` back, then compute
-the knee and give the user three literal integers.
+0. **RQ1 confound hand checks.** Use
+   `analysis/out/rq1_confounds/task1_blind_20_handlers.csv` and
+   `analysis/out/rq1_confounds/task6_edge_check_100.csv`. The task 6 sheet has
+   all 28 genuine disagreements plus 72 agreements, not the requested 50
+   disagreements; do not pad it.
+1. **Professor sign-off.** Get answers to the four questions in
+   `scoped_plan/04_professor_message.md`. Send the one-line P3 status: parked as
+   inconclusive, not negative.
+2. **Generate P2 and P3 hand-check sheets** from `analysis/out/p2_matches.csv`
+   and `analysis/out/p3_matches.csv` (30 blinded rows each, with READMEs).
+   Pattern 1 sheet already exists.
+3. **Run human hand checks.** Two independent raters, written rules first, third
+   adjudicates disagreements only. `UNCLEAR` counts against precision.
+4. **Decide Overleaf target.** New project has no Git on a free account; old
+   clone stays archive.
+5. **Collect six practitioner sources** with real URL, date, status, and exact
+   sentence. Keep in motivation, not methodology.
 
-## 5. After the knee: full pattern 3 run
-
-Use literal numbers. Never leave `KNEE` as a shell variable.
-
-```bash
-for v in p3_per_request p3_startup; do
-  for r in <BELOW> <AT> <ABOVE>; do
-    "$PYTHON" run.py --version "$v" --rate "$r" --reps 10 \
-      --drift-every 10 --out results/p3_full.tsv
-  done
-done
-```
-
-Guard any reused runbook block with this before arithmetic:
-
-```bash
-set -u
-case "${KNEE:-}" in ''|*[!0-9]*) echo "set KNEE to an integer from the pilot"; exit 1 ;; esac
-```
-
-Both versions are `async def` routes with `def` dependencies, so the thread hop
-is held constant and only construction frequency changes. That is the pattern 3
-comparison in the paper.
+If a future agent is asked to revisit P3, first read `scoped_plan/bench/apps.py`.
+The handler does only `np.load` and returns `size`; there is no sleep, no
+computation, and `P2_DELAY_MS` is unused. That explains the 9 ms baseline and
+the identical saturation ceiling.
 
 ## 6. Human work still outstanding
 
@@ -150,10 +184,11 @@ comparison in the paper.
 |---|---|---|
 | Professor | Answer the four questions in `scoped_plan/04_professor_message.md`: blocking list, heavy-object rule, rates, E1 caveat | These are definitions, not results. Measure after sign-off. |
 | Two raters | Label 30 matches per pattern independently with `MATCH`, `NO MATCH`, `UNCLEAR`, one sentence, and the deciding line | Reported precision must come from humans. |
+| Two raters | Check the RQ1 alias and resolution sheets (`task1_blind_20_handlers.csv`, `task6_edge_check_100.csv`) | The RQ1 outputs are validated mechanically; the sheets still need human review. |
 | Third person | Adjudicate only disagreements after both sheets finish | Keeps final labels consistent without contaminating first passes. |
 | Premium account owner | Enable Git on Overleaf project `6b1050e63eea6020fc51757c`, or move it into a premium account | The wrapper pushes through Git, which a free account refuses. |
 | Source collector | Six practitioner sources, each with real URL, access date, status, and one exact sentence | Motivation needs evidence; never invent a quote. |
-| Lab PC operator | Run the low pilot, then the full run after the knee | p99 needs a quiet host with pinned cores. |
+| Lab PC operator | No P3 rerun unless user asks. Keep lab access for any professor-requested follow-up. | P3 is parked; P2 is done. |
 | Maintainer-facing engineer | Pick 10 to 15 high-severity rows from `analysis/out/p2_matches.csv`, file issues with file, line, and suggested fix, track replies | This is the path to impact outside the project. |
 
 Pattern 2 and 3 blinded 30-row sheets still need generating from the full match
@@ -241,9 +276,12 @@ Do not assume this is decided. Ask the user before spending time on it.
 - `analysis/out/p2_matches.csv`, `analysis/out/p3_matches.csv`: full match
   tables for the missing blinded sheets.
 - `scoped_plan/bench/`: standalone apps, runner, model prep, host check,
-  `LAB_RUNBOOK.md`. Note the runbook still contains the high-rate pilot and
-  the unguarded `KNEE` block. Use section 4 and 5 of this file instead.
-- `scoped_results/`: lab data plus `README.md` inventory.
+  `LAB_RUNBOOK.md`, and `run_p3.sh` (safe driver; refuses empty/non-numeric
+  rates). P3 is parked, so the driver is for future use only.
+- `scoped_results/`: first lab run (P2 usable, old P3 bad), plus `README.md`.
+- `p3_results/`: second lab run with 50 MiB model. `p3_full.tsv` and
+  `p3_pilot_low.tsv` are clean but P3 is inconclusive and parked. Do not mix
+  with `scoped_results/`.
 - `glr/source_sheet.csv`, `glr/claim_sheet.csv`: still empty templates.
 - `rerun_kit/chain_depth_kit/chain_depth/run_chain_depth.py`: patched runner.
 - `chain_results/results_chain_depth_v2.tsv`: completed 65-cell run.
