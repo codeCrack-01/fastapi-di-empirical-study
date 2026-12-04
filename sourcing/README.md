@@ -8,7 +8,8 @@ not prepared until the pilot is coded.
 Protocol v1.0 frozen: **2026-12-03T18:26:20Z**. Amendments 1–5 dated
 **2026-12-04**; the full text is in `AMENDMENTS.md`.
 Redrawn sample (ID list) frozen: **2026-12-03T20:08:35Z**.
-Seed: **42**. Raters: Zain Ahmed Khan, Yahya Ahmed (Rater A, Rater B).
+Seed: **42**. Raters: two people other than the author who prepared this kit
+(Rater A, Rater B). Names: to be filled in.
 
 Times are UTC unless a clock is named. Pakistan time is UTC+5.
 
