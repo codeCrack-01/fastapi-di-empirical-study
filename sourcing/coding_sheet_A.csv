@@ -1,24 +1,24 @@
 thread_id,round,title,related,primary_theme,secondary_themes,performance_related,sync_async_related,lifecycle_related,testing_related,ast_expressible,notes
-ghd:12782,0,Foreign key validation,,,,,,,,,
-so:79863756,0,Why is this cookie not being passed to Depends function in FastAPI websockets,,,,,,,,,
-ghd:10537,0,single examples not showing up in latest Swagger UI,,,,,,,,,
-so:69004503,0,"FastAPI, Pytest TypeError: object dict can&#39;t be used in &#39;await&#39; expression",,,,,,,,,
-ghd:6616,0,FastAPI DB Context for service layer,,,,,,,,,
-so:64294294,0,FastAPI w/ TortoiseORM: Error: Unprocessable Entity,,,,,,,,,
-ghd:6289,0,How to get the link of images in json,,,,,,,,,
-so:74224972,0,How to use AWS Cognito with FastAPI authentication,,,,,,,,,
-ghd:6050,0,Fastapi download video with StreamingResponse cause high cpu usage,,,,,,,,,
-so:73563804,0,What is the recommended way to instantiate and pass around a redis client with FastAPI,,,,,,,,,
-ghd:13539,0,Support nested models with Query,,,,,,,,,
-so:73076517,0,How to send RedirectResponse from a POST to a GET route in FastAPI?,,,,,,,,,
-ghd:12259,0,Dependency injection at user session level,,,,,,,,,
-so:70316086,0,Fastapi pydantic validation: return items grouped by day,,,,,,,,,
-ghd:11937,0,What's the lifetime of dependencies?,,,,,,,,,
-so:68724076,0,ReactJS Signup Form Submission FastAPI 422 Unprocessable Entity,,,,,,,,,
-ghd:8705,0,Structure Multiple API's servers with single Authentication system,,,,,,,,,
-so:78506915,0,Python + sqlalchemy + for loop + psql* in fastapi =? Detached session,,,,,,,,,
-ghd:10662,0,`Annotated` dependencies are interpreted incorrectly when using `PEP 695`-style type alias.,,,,,,,,,
-so:68236612,0,FastAPI: where to set exclude_unset=True?,,,,,,,,,
+ghd:12782,0,Foreign key validation,1,composition,,,,,,0,Where FK-existence validation belongs; a dependency/validator is proposed as the DRY route.
+so:79863756,0,Why is this cookie not being passed to Depends function in FastAPI websockets,1,injection,,,,,,1,Cookie() parameter is not populated inside a dependency used by a WebSocket route.
+ghd:10537,0,single examples not showing up in latest Swagger UI,0,,,,,,,,
+so:69004503,0,"FastAPI, Pytest TypeError: object dict can&#39;t be used in &#39;await&#39; expression",0,,,,,,,,
+ghd:6616,0,FastAPI DB Context for service layer,1,composition,,,,,,1,"Depends() called inside a service-layer function, not a route signature; Depends() is not resolved there."
+so:64294294,0,FastAPI w/ TortoiseORM: Error: Unprocessable Entity,0,,,,,,,,
+ghd:6289,0,How to get the link of images in json,0,,,,,,,,
+so:74224972,0,How to use AWS Cognito with FastAPI authentication,1,security,injection,,,,,0,"OAuth2 token dependency gives ""undefined""; refresh-token delivery."
+ghd:6050,0,Fastapi download video with StreamingResponse cause high cpu usage,0,,,,,,,,
+so:73563804,0,What is the recommended way to instantiate and pass around a redis client with FastAPI,1,scope,performance,1,,1,,0,"Module-level singleton vs per-request Depends(get_redis); pool/lifespan is the lifetime fix, per-request connection churn is the performance cost."
+ghd:13539,0,Support nested models with Query,1,injection,,,,,,1,"Nested Pydantic model as query params via Annotated[Model, Depends()]."
+so:73076517,0,How to send RedirectResponse from a POST to a GET route in FastAPI?,0,,,,,,,,
+ghd:12259,0,Dependency injection at user session level,1,scope,,,,1,,0,Wants per-user state carried across requests; asks for session-scoped injection.
+so:70316086,0,Fastapi pydantic validation: return items grouped by day,0,,,,,,,,
+ghd:11937,0,What's the lifetime of dependencies?,1,scope,,,,1,,1,yield-dependency cleanup runs before the response is sent.
+so:68724076,0,ReactJS Signup Form Submission FastAPI 422 Unprocessable Entity,0,,,,,,,,
+ghd:8705,0,Structure Multiple API's servers with single Authentication system,1,security,composition,,,,,0,One token-verifying dependency shared across several FastAPI apps.
+so:78506915,0,Python + sqlalchemy + for loop + psql* in fastapi =? Detached session,1,scope,,,,1,,1,Single shared Session() reused via Depends across requests/threads; detached-session is a lifetime/sharing failure.
+ghd:10662,0,`Annotated` dependencies are interpreted incorrectly when using `PEP 695`-style type alias.,1,injection,,,,,,1,PEP 695 `type` alias holding Annotated+Depends is parsed as a query parameter.
+so:68236612,0,FastAPI: where to set exclude_unset=True?,0,,,,,,,,
 ghd:10652,1,Persistent 422 Error with FastApi with an endpoint that accepts parameters and a file upload,,,,,,,,,
 so:79055404,1,"API route raises `fastapi.HTTPException`, test is executed successfully, codecov says &quot;no, it&#39;s not covered&quot;",,,,,,,,,
 ghd:12090,1,Show only allowed scopes under each Auth Flow in the generated Swagger UI,,,,,,,,,

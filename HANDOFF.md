@@ -56,6 +56,11 @@ The three candidate patterns, and only these three:
 - **Pattern 2 lab run is complete and clean**: `scoped_results/p2.tsv`,
   90 rows, 0 errors, 0 dropped cells below 40 rps. See
   `scoped_results/README.md` for the table.
+- **RQ2 sourcing pilot is complete**: 60 threads (20 Round 0, 40 Round 1),
+  two raters. Round 1 primary-theme kappa is 0.955 [0.850, 1.000]; the gate
+  kappa is 0.946; related-only kappa is 1.000. Frame precision is 25/60 =
+  41.7% (Rater A). The full 300-thread sample is not coded. See
+  `sourcing/round1/RQ2_SUMMARY.md`.
 
 ### RQ1 confound pass (validated 4 Dec 2026)
 
@@ -78,7 +83,7 @@ seed 42. Outputs in `analysis/out/rq1_confounds/`. Report:
   but not exact. The old 24.3% is the all-handler lenient share,
   31,190 / 125,833 = 24.7868%. The archived figure is **direct, not
   transitive**: direct strict exposure is 2.3787%, transitive chain exposure is
-  6.6708% of async handlers at baseline and 9.8521% after router/app expansion.
+  8.5906% of async handlers at baseline and 17.4636% after router/app expansion.
 - **Task 1 alias audit.** Type alias `X = Annotated[T, Depends(f)]`: 1,715
   definitions, 21,314 uses, 11,226 handlers. Aliased imports: `Depends` 2
   definitions / 2 uses / 2 handlers, `Security` 0 / 0 / 0, `Annotated` 3 / 0 /
@@ -118,11 +123,39 @@ seed 42. Outputs in `analysis/out/rq1_confounds/`. Report:
   Key baseline to after-router values: zero collaborators 58.9718% to 45.3323%;
   async direct sync 2.3787% to 10.2368%; sync dependency edges 61.1712% to
   59.0087%; async lenient name sync 16.1739% to 23.7369%; async transitive
-  chain 6.6708% to 9.8521%; graph edges 90,863 to 110,665; collaborator sites
+  chain 8.5906% to 17.4636%; graph edges 90,863 to 110,665; collaborator sites
   76,622 to 110,175.
 - Human hand checking is still outstanding. The outputs are run-complete and
   result-validated, but reported precision still requires two independent raters
   and a third adjudicator.
+
+### RQ2 thread pilot (sourcing, validated 4 Dec 2026)
+
+The sourcing kit labels the practitioner-thread study RQ2. The three candidate
+patterns remain the mechanism study feeding RQ3. Full report:
+`sourcing/round1/RQ2_SUMMARY.md`.
+
+- **Reliability (Round 1, n=40).** Primary theme, 7 categories with
+  `unrelated`: **κ = 0.955**, 95% bootstrap CI [0.850, 1.000], observed
+  agreement 39/40. Gate `related` 0/1: **κ = 0.946** [0.827, 1.000]. Both-related
+  sensitivity (n=14): **κ = 1.000**. The only disagreement is `ghd:12090`
+  (A `unrelated`, B `security`). Flag kappas: performance 0.655, sync/async
+  1.000, lifecycle 0.844, testing 1.000, AST 0.867.
+- **Frame precision.** 25 of 60 pilot threads are related (41.7%, Wilson
+  [30.1, 54.3]); the Rater B sensitivity is 26/60 (43.3%). Most sampled threads
+  are not about FastAPI dependency supply. Report this separately; theme shares
+  use related threads only.
+- **Theme coverage over 25 related threads (Rater A).** Composition 11/25
+  (44.0%), scope/lifecycle 7/25 (28.0%), injection 7/25 (28.0%), security 4/25
+  (16.0%), sync/async 3/25 (12.0%), performance 3/25 (12.0%), testing 1/25
+  (4.0%).
+- **5% rule.** The pilot is provisional and cannot decide the rule. Performance
+  and sync/async are each 12% here, above 5%, so the branch that moves P1/P2 to
+  an exploratory appendix is not triggered by the pilot. The full 300-thread
+  sample decides it.
+- **Outstanding.** The full 300-thread sample is drawn and frozen but not
+  fetched or coded. Round 0 was codebook formation, not an independent
+  reliability round.
 
 ## 3. Measured results
 
@@ -178,22 +211,25 @@ Keep `p3_pilot_low.tsv`, `p3_full.tsv`, and their `.meta.json` files.
 P3 is parked. Do not run more P3 cells unless the user explicitly asks for a
 redesign. The active path is:
 
-0. **RQ1 confound hand checks.** Use
+0. **RQ2 full-sample coding.** The pilot is complete. Fetch and code the
+   remaining 240 threads (300 total), then decide the 5% rule. Do not treat the
+   pilot as final prevalence.
+1. **RQ1 confound hand checks.** Use
    `analysis/out/rq1_confounds/task1_blind_20_handlers.csv` and
    `analysis/out/rq1_confounds/task6_edge_check_100.csv`. The task 6 sheet has
    all 28 genuine disagreements plus 72 agreements, not the requested 50
    disagreements; do not pad it.
-1. **Professor sign-off.** Get answers to the four questions in
+2. **Professor sign-off.** Get answers to the four questions in
    `scoped_plan/04_professor_message.md`. Send the one-line P3 status: parked as
    inconclusive, not negative.
-2. **Generate P2 and P3 hand-check sheets** from `analysis/out/p2_matches.csv`
+3. **Generate P2 and P3 hand-check sheets** from `analysis/out/p2_matches.csv`
    and `analysis/out/p3_matches.csv` (30 blinded rows each, with READMEs).
    Pattern 1 sheet already exists.
-3. **Run human hand checks.** Two independent raters, written rules first, third
+4. **Run human hand checks.** Two independent raters, written rules first, third
    adjudicates disagreements only. `UNCLEAR` counts against precision.
-4. **Decide Overleaf target.** New project has no Git on a free account; old
+5. **Decide Overleaf target.** New project has no Git on a free account; old
    clone stays archive.
-5. **Collect six practitioner sources** with real URL, date, status, and exact
+6. **Collect six practitioner sources** with real URL, date, status, and exact
    sentence. Keep in motivation, not methodology.
 
 If a future agent is asked to revisit P3, first read `scoped_plan/bench/apps.py`.
@@ -207,6 +243,7 @@ the identical saturation ceiling.
 |---|---|---|
 | Professor | Answer the four questions in `scoped_plan/04_professor_message.md`: blocking list, heavy-object rule, rates, E1 caveat | These are definitions, not results. Measure after sign-off. |
 | Two raters | Label 30 matches per pattern independently with `MATCH`, `NO MATCH`, `UNCLEAR`, one sentence, and the deciding line | Reported precision must come from humans. |
+| Two raters | Code the full 300-thread RQ2 sample after the pilot; report kappa and Wilson intervals | The 60-thread pilot is not final prevalence. |
 | Two raters | Check the RQ1 alias and resolution sheets (`task1_blind_20_handlers.csv`, `task6_edge_check_100.csv`) | The RQ1 outputs are validated mechanically; the sheets still need human review. |
 | Third person | Adjudicate only disagreements after both sheets finish | Keeps final labels consistent without contaminating first passes. |
 | Premium account owner | Enable Git on Overleaf project `6b1050e63eea6020fc51757c`, or move it into a premium account | The wrapper pushes through Git, which a free account refuses. |

@@ -1,6 +1,6 @@
 # RQ1 confound pass
 
-One final run: schema `rq1-confounds-1.0`, date `2026-12-04`, commit `9c58106+dirty`.
+One final run: schema `rq1-confounds-1.0`, date `2026-12-04`, commit `2aa222d+dirty`.
 
 ## Baseline regression gate
 

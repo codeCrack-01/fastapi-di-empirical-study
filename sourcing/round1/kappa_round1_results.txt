@@ -1,0 +1,47 @@
+n=40
+validation: ok
+
+== primary_theme (7-category, pre-registered) ==
+kappa=0.955  po=0.975  pe=0.439  95% bootstrap CI=[0.850,1.000]
+             composi   scope sync_as injecti securit perform unrelat
+composition        6       0       0       0       0       0       0
+      scope        0       3       0       0       0       0       0
+ sync_async        0       0       1       0       0       0       0
+  injection        0       0       0       2       0       0       0
+   security        0       0       0       0       1       0       0
+performance        0       0       0       0       0       1       0
+  unrelated        0       0       0       0       1       0      25
+disagreements: 1/40
+  ghd:12090: A=unrelated B=security
+
+== gate (related 0/1) ==
+kappa=0.946  po=0.975  pe=0.537  95% bootstrap CI=[0.827,1.000]
+         0       1
+0       25       1
+1        0      14
+
+== primary_theme, both-related only (sensitivity, n=14) ==
+kappa=1.000  po=1.000  pe=0.265  95% bootstrap CI=[1.000,1.000]
+             composi   scope sync_as injecti securit perform
+composition        6       0       0       0       0       0
+      scope        0       3       0       0       0       0
+ sync_async        0       0       1       0       0       0
+  injection        0       0       0       2       0       0
+   security        0       0       0       0       1       0
+performance        0       0       0       0       0       1
+
+== flags ==
+performance_related      kappa= 0.655  agree=39/40 (97.5%)
+sync_async_related       kappa= 1.000  agree=40/40 (100.0%)
+lifecycle_related        kappa= 0.844  agree=39/40 (97.5%)
+testing_related          kappa= 1.000  agree=40/40 (100.0%)
+ast_expressible          kappa= 0.867  agree=38/40 (95.0%)
+
+== prevalence (A / B, related rows only) ==
+composition   6 /  6
+scope         3 /  3
+sync_async    1 /  1
+injection     2 /  2
+security      1 /  2
+performance   1 /  1
+unrelated    26 / 25

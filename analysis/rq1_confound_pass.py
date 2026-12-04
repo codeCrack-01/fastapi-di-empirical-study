@@ -947,6 +947,7 @@ def exposure_bundle(
                 if is_async:
                     lenient_async += 1
 
+            direct_hit = any(h["deps"].get(t) is False for t in names)
             ck = (stem, tuple(names))
             hit = closure_cache.get(ck)
             if hit is None:
@@ -964,6 +965,7 @@ def exposure_bundle(
                         if depth < 12 and target not in seen:
                             q.append((depth + 1, target))
                 closure_cache[ck] = hit
+            hit = bool(hit) or direct_hit
             if hit:
                 trans_all += 1
                 if is_async:
