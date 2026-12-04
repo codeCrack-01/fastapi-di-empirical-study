@@ -897,6 +897,7 @@ def exposure_bundle(
     edges: dict[str, list[dict[str, Any]]],
     scans: dict[str, dict[str, Any]],
     by_name: dict[str, dict[str, list[dict[str, Any]]]],
+    collect_hits: bool = False,
 ) -> dict[str, Any]:
     """Direct and transitive sync-dependency exposure.
 
@@ -928,6 +929,8 @@ def exposure_bundle(
     lenient_all = lenient_async = 0
     trans_all = trans_async = 0
     closure_cache: dict[tuple[str, tuple[str, ...]], bool] = {}
+    hits: dict[tuple[str, str], bool] = {}
+    closure_hits: dict[tuple[str, str], bool] = {}
 
     for stem, hs in handlers.items():
         for h in hs:
@@ -965,7 +968,11 @@ def exposure_bundle(
                         if depth < 12 and target not in seen:
                             q.append((depth + 1, target))
                 closure_cache[ck] = hit
-            hit = bool(hit) or direct_hit
+            closure_hit = bool(hit)
+            hit = closure_hit or direct_hit
+            if collect_hits:
+                hits[(stem, h["key"])] = hit
+                closure_hits[(stem, h["key"])] = closure_hit
             if hit:
                 trans_all += 1
                 if is_async:
@@ -985,6 +992,187 @@ def exposure_bundle(
         "transitive_sync_async": trans_async,
         "transitive_sync_all_share": pct(trans_all, total),
         "transitive_sync_async_share": pct(trans_async, async_total),
+        **({"hits": hits, "closure_hits": closure_hits} if collect_hits else {}),
+    }
+
+
+def build_edge_adjacency(
+    edges: dict[str, list[dict[str, Any]]],
+    scans: dict[str, dict[str, Any]],
+    by_name: dict[str, dict[str, list[dict[str, Any]]]],
+) -> dict[tuple[str, str], list[dict[str, Any]]]:
+    adj: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for stem, es in edges.items():
+        scan = scans.get(stem, {})
+        for e in es:
+            c = classify_target(
+                scan, by_name[stem], e.get("target", ""),
+                e.get("source_file", ""), e.get("target_file", ""),
+                exact_file_only=True,
+            )
+            d = c.get("def") or {}
+            adj[(stem, e.get("source", ""))].append({
+                "target": e.get("target", ""),
+                "target_file": e.get("target_file", ""),
+                "file": d.get("file", ""),
+                "line": d.get("line", 0),
+                "kind": d.get("kind"),
+                "is_async": c.get("is_async"),
+            })
+    return adj
+
+
+_SOURCE_LINE_CACHE: dict[tuple[str, str], list[str]] = {}
+
+
+def source_lines(stem: str, rel: str) -> list[str]:
+    key = (stem, rel)
+    if key not in _SOURCE_LINE_CACHE:
+        try:
+            _SOURCE_LINE_CACHE[key] = (SOURCE_ROOT / stem / rel).read_text(
+                encoding="utf-8", errors="replace"
+            ).splitlines()
+        except OSError:
+            _SOURCE_LINE_CACHE[key] = []
+    return _SOURCE_LINE_CACHE[key]
+
+
+def trace_chain(
+    stem: str,
+    handler: dict[str, Any],
+    adj: dict[tuple[str, str], list[dict[str, Any]]],
+) -> dict[str, Any]:
+    names = sorted(t for t in handler["deps"] if t not in {"<empty>", "..."})
+    if not names:
+        return {"hit": False, "chain": f"{handler['name']} -> (no dependencies)", "nodes": []}
+    parent: dict[str, str] = {n: handler["name"] for n in names}
+    parent_rec: dict[str, dict[str, Any]] = {}
+    for n in names:
+        rec = next((r for r in adj.get((stem, handler["name"]), []) if r["target"] == n), None)
+        if rec:
+            parent_rec[n] = rec
+    seen: set[str] = set()
+    q = deque((0, n) for n in names)
+    hit_node: str | None = None
+    explored: list[dict[str, Any]] = []
+    while q:
+        depth, node = q.popleft()
+        if node in seen:
+            continue
+        seen.add(node)
+        for rec in adj.get((stem, node), []):
+            if len(explored) < 8:
+                explored.append(rec)
+            if rec.get("kind") != "class" and rec.get("is_async") is False:
+                hit_node = rec["target"]
+                parent.setdefault(rec["target"], node)
+                parent_rec.setdefault(rec["target"], rec)
+                break
+            if depth < 12 and rec["target"] not in seen:
+                parent.setdefault(rec["target"], node)
+                parent_rec.setdefault(rec["target"], rec)
+                q.append((depth + 1, rec["target"]))
+        if hit_node:
+            break
+    if hit_node:
+        path = [hit_node]
+        while path[-1] != handler["name"] and path[-1] in parent:
+            nxt = parent[path[-1]]
+            if nxt in path:
+                break
+            path.append(nxt)
+        path.reverse()
+        if not path or path[0] != handler["name"]:
+            path = [handler["name"]] + path
+        nodes = []
+        for name in path[1:]:
+            rec = parent_rec.get(name)
+            if rec:
+                lines = source_lines(stem, rec["file"]) if rec.get("file") else []
+                src = lines[rec["line"] - 1].strip() if 0 < rec["line"] <= len(lines) else ""
+                nodes.append({**rec, "name": name, "source_line": src})
+        return {
+            "hit": True,
+            "chain": " -> ".join(path),
+            "nodes": nodes,
+        }
+    # no sync reachable: show the direct dependency surface that was explored
+    direct_names = names[:6]
+    parts = [handler["name"]]
+    for n in direct_names:
+        recs = adj.get((stem, n), [])
+        parts.append(n + (f" ({recs[0]['file']}:{recs[0]['line']})" if recs and recs[0].get("file") else ""))
+    return {
+        "hit": False,
+        "chain": " -> ".join(parts) + " (no sync target within depth 12)",
+        "nodes": explored[:6],
+    }
+
+
+def strict_unresolved_bundle(
+    handlers: dict[str, list[dict[str, Any]]],
+    edges: dict[str, list[dict[str, Any]]],
+    scans: dict[str, dict[str, Any]],
+    by_name: dict[str, dict[str, list[dict[str, Any]]]],
+) -> dict[str, Any]:
+    name_index: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for stem, es in edges.items():
+        scan = scans.get(stem, {})
+        for e in es:
+            c = classify_target(
+                scan, by_name[stem], e.get("target", ""),
+                e.get("source_file", ""), e.get("target_file", ""),
+                exact_file_only=True,
+            )
+            d = c.get("def") or {}
+            if d.get("kind") == "class":
+                continue
+            if c.get("is_async") is False:
+                name_index[(stem, e.get("target", ""))].add("sync")
+            elif c.get("is_async") is True:
+                name_index[(stem, e.get("target", ""))].add("async")
+
+    async_handlers = async_with_deps = 0
+    async_unresolved_handlers = 0
+    unresolved_sites = resolved_sites = 0
+    strict_sync = lenient_sync = 0
+    gap = gap_unresolved = gap_resolved = 0
+    for stem, hs in handlers.items():
+        for h in hs:
+            if not h["is_async"]:
+                continue
+            async_handlers += 1
+            names = [t for t in h["deps"] if t not in {"<empty>", "..."}]
+            if not names:
+                continue
+            async_with_deps += 1
+            unresolved = [t for t in names if h["deps"].get(t) is None]
+            unresolved_sites += len(unresolved)
+            resolved_sites += len(names) - len(unresolved)
+            if unresolved:
+                async_unresolved_handlers += 1
+            s_sync = any(h["deps"].get(t) is False for t in names)
+            l_sync = any("sync" in name_index.get((stem, t), set()) for t in names)
+            strict_sync += int(s_sync)
+            lenient_sync += int(l_sync)
+            if l_sync and not s_sync:
+                gap += 1
+                if unresolved:
+                    gap_unresolved += 1
+                else:
+                    gap_resolved += 1
+    return {
+        "async_handlers": async_handlers,
+        "async_with_dependencies": async_with_deps,
+        "async_with_unresolved_target": async_unresolved_handlers,
+        "unresolved_target_sites": unresolved_sites,
+        "resolved_target_sites": resolved_sites,
+        "strict_sync_async": strict_sync,
+        "lenient_sync_async": lenient_sync,
+        "gap": gap,
+        "gap_with_unresolved": gap_unresolved,
+        "gap_without_unresolved": gap_resolved,
+        "gap_unresolved_share": pct(gap_unresolved, gap),
     }
 
 
@@ -1670,7 +1858,9 @@ def main() -> int:
     router_m = metric_bundle(router_handlers, router_edges, scans, by_name)
     base_x = exposure_bundle(base_handlers, base_edges, scans, by_name)
     alias_x = exposure_bundle(alias_handlers, alias_edges, scans, by_name)
-    router_x = exposure_bundle(router_handlers, router_edges, scans, by_name)
+    router_x = exposure_bundle(router_handlers, router_edges, scans, by_name, collect_hits=True)
+    router_adj = build_edge_adjacency(router_edges, scans, by_name)
+    unresolved_x = strict_unresolved_bundle(router_handlers, router_edges, scans, by_name)
 
     # The reported baseline must equal the archived baseline the gate checked.
     headline_checks = [
@@ -2163,6 +2353,125 @@ def main() -> int:
 
     dedup_x = exposure_bundle(kept_handlers, kept_edges, kept_scans, kept_bn)
 
+    # ---- expanded exposure side by side
+    exposure_rows = []
+    for resolution, async_key, all_key in [
+        ("direct lenient", "lenient_sync_async", "lenient_sync_all"),
+        ("direct strict", "direct_sync_async", "direct_sync_all"),
+        ("transitive strict", "transitive_sync_async", "transitive_sync_all"),
+    ]:
+        exposure_rows.append({
+            "resolution": resolution,
+            "denominator": "async handlers",
+            "numerator": router_x[async_key],
+            "denominator_count": router_m["async_handlers"],
+            "share_pct": pct(router_x[async_key], router_m["async_handlers"]),
+        })
+        exposure_rows.append({
+            "resolution": resolution,
+            "denominator": "all handlers",
+            "numerator": router_x[all_key],
+            "denominator_count": router_m["handlers"],
+            "share_pct": pct(router_x[all_key], router_m["handlers"]),
+        })
+    write_csv(out_dir / "exposure_expanded.csv", exposure_rows)
+
+    # ---- direct-strict unresolved targets among async handlers
+    write_csv(out_dir / "strict_unresolved.csv", [{
+        **unresolved_x,
+        "note": ("A target is unresolved when the handler record or expansion has no sync/async "
+                 "resolution for it. The lenient figure can turn those into sync by name lookup."),
+    }])
+
+    # ---- blind 30-handler transitive chain sheet (20 flagged + 10 unflagged)
+    flagged: list[tuple[str, dict[str, Any]]] = []
+    unflagged: list[tuple[str, dict[str, Any]]] = []
+    for stem, hs in router_handlers.items():
+        for h in hs:
+            if not h["is_async"]:
+                continue
+            if not any(t not in {"<empty>", "..."} for t in h["deps"]):
+                continue
+            hit = router_x["closure_hits"].get((stem, h["key"]), False)
+            (flagged if hit else unflagged).append((stem, h))
+    flagged.sort(key=lambda x: (x[0], x[1]["file"], x[1]["line"], x[1]["name"]))
+    unflagged.sort(key=lambda x: (x[0], x[1]["file"], x[1]["line"], x[1]["name"]))
+    rng_t = random.Random(SEED)
+    rng_t.shuffle(flagged)
+    rng_t.shuffle(unflagged)
+    picked_t = flagged[:20] + unflagged[:10]
+    if len(picked_t) < 30:
+        picked_t += unflagged[10:30 - len(picked_t)]
+    blind_rows = []
+    key_rows = []
+    for i, (stem, h) in enumerate(picked_t, start=1):
+        trace = trace_chain(stem, h, router_adj)
+        if not trace["nodes"]:
+            direct = [t for t in h["deps"] if t not in {"<empty>", "..."}]
+            fallback_nodes = []
+            for name in direct[:6]:
+                choices = by_name.get(stem, {}).get(name, [])
+                if not choices:
+                    continue
+                c = choices[0]
+                lines = source_lines(stem, c["file"]) if c.get("file") else []
+                src = lines[c["line"] - 1].strip() if 0 < c["line"] <= len(lines) else ""
+                fallback_nodes.append({
+                    "name": name, "file": c.get("file", ""), "line": c.get("line", 0),
+                    "target": name, "target_file": c.get("file", ""),
+                    "kind": c.get("kind"), "is_async": c.get("is_async"),
+                    "source_line": src,
+                })
+            trace = {**trace, "nodes": fallback_nodes}
+        lines = source_lines(stem, h["file"])
+        snippet = " | ".join(
+            line.strip() for line in lines[h["line"] - 1:h["line"] + 10] if line.strip()
+        )[:1200]
+        blind_nodes = [
+            {k: n.get(k, "") for k in ("name", "file", "line", "source_line")}
+            for n in trace["nodes"]
+        ]
+        blind_rows.append({
+            "sample_id": i,
+            "repo": stem,
+            "file": h["file"],
+            "line": h["line"],
+            "handler": h["name"],
+            "handler_source": snippet,
+            "direct_dependencies": json.dumps(sorted(t for t in h["deps"] if t not in {"<empty>", "..."})),
+            "chain": trace["chain"].replace(" (no sync target within depth 12)", ""),
+            "chain_nodes": json.dumps(blind_nodes, ensure_ascii=False),
+            "selection_seed": SEED,
+            "label_hidden": "yes",
+        })
+        key_rows.append({
+            "sample_id": i,
+            "repo": stem,
+            "file": h["file"],
+            "line": h["line"],
+            "handler": h["name"],
+            "transitive_strict_flagged": trace["hit"],
+            "chain": trace["chain"],
+            "chain_nodes": trace["nodes"],
+        })
+    write_csv(out_dir / "transitive_blind_30.csv", blind_rows)
+    write_json(out_dir / "transitive_blind_30_key.json", key_rows)
+
+    headline_defs = {
+        "handlers": "Count of production route handlers in the v0.4 extraction.",
+        "route_collaborator_total": "Count of direct dependency entries recorded on production route handlers.",
+        "handlers_with_zero_collaborators_pct": "Share of production handlers whose dependency list has no entries.",
+        "async_handlers_with_direct_sync_collaborator_pct": "Share of async handlers with at least one direct dependency flagged sync.",
+        "sync_dependency_edges_pct": "Share of dependency-graph edges whose target resolves to a synchronous function.",
+        "graph_edges": "Count of dependency-graph edges after the current expansion.",
+        "get_db_edges": "Count of graph edges whose target is named get_db.",
+        "handlers_with_direct_sync_collaborator_pct": "Share of all handlers with at least one direct dependency flagged sync.",
+        "handlers_with_lenient_name_sync_collaborator_pct": "Share of all handlers with at least one dependency name that has a sync definition anywhere in the repo.",
+        "handlers_with_transitive_sync_chain_pct": "Share of all handlers with at least one sync function reachable through the dependency graph, depth at most 12.",
+        "async_handlers_with_lenient_name_sync_collaborator_pct": "Share of async handlers with at least one dependency name that has a sync definition anywhere in the repo.",
+        "async_lenient_sync_numerator_over_all_handlers_pct": "Async handlers with a lenient sync dependency divided by all handlers, the archived 9.9% denominator.",
+        "async_handlers_with_transitive_sync_chain_pct": "Share of async handlers with at least one sync function reachable through the dependency graph, depth at most 12.",
+    }
     headline_rows = []
     for name, key, better_high in [
         ("handlers", "handlers", True),
@@ -2180,6 +2489,7 @@ def main() -> int:
             "after_router_app": router_m.get(key, ""),
             "after_dedup": dedup_m.get(key, ""),
             "preferred_direction": "higher" if better_high else "lower",
+            "definition": headline_defs.get(name, ""),
         })
     for name, key in [
         ("handlers_with_direct_sync_collaborator_pct", "direct_sync_all_share"),
@@ -2196,6 +2506,7 @@ def main() -> int:
             "after_router_app": router_x.get(key, ""),
             "after_dedup": dedup_x.get(key, ""),
             "preferred_direction": "lower",
+            "definition": headline_defs.get(name, ""),
         })
     write_csv(out_dir / "headline_before_after.csv", headline_rows)
 
@@ -2243,6 +2554,10 @@ def main() -> int:
         "|---|---|",
         "| `baseline_regression.json` | Regression gate: lenient/strict >=99% baseline resolution and archived baseline checks |",
         "| `baseline_reconciliation.csv` | Archived 59.7/9.9/16.0 reconciliation vs production, direct, lenient-name, and transitive measures |",
+        "| `exposure_expanded.csv` | Direct lenient, direct strict, and transitive strict exposure after alias and router/app expansion, with counts |",
+        "| `strict_unresolved.csv` | Unresolved direct-strict targets among async handlers and how much of the lenient gap they explain |",
+        "| `transitive_blind_30.csv` | Blind 20 transitive-flagged + 10 not-flagged async handlers, seed 42, with source lines and chains |",
+        "| `transitive_blind_30_key.json` | Unblinded key for the 30-handler chain sheet |",
         "| `task1_aliases.csv` | 1. aliases and no-argument Depends (separate alias-defined Annotated vs aliased imports) |",
         "| `task1_alias_summary.csv` | 1. share of handlers and dependency sites with alias-declared dependencies |",
         "| `task1_alias_handler_breakdown.csv` | 1. handler counts by alias construct; reconciles type-alias-only vs all alias-declared |",

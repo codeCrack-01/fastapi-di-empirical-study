@@ -1,6 +1,6 @@
 # RQ1 confound pass
 
-One final run: schema `rq1-confounds-1.0`, date `2026-12-04`, commit `2aa222d+dirty`.
+One final run: schema `rq1-confounds-1.0`, date `2026-12-04`, commit `0bce5c2+dirty`.
 
 ## Baseline regression gate
 
@@ -11,6 +11,10 @@ See `baseline_regression.json` for all checks and causes.
 |---|---|
 | `baseline_regression.json` | Regression gate: lenient/strict >=99% baseline resolution and archived baseline checks |
 | `baseline_reconciliation.csv` | Archived 59.7/9.9/16.0 reconciliation vs production, direct, lenient-name, and transitive measures |
+| `exposure_expanded.csv` | Direct lenient, direct strict, and transitive strict exposure after alias and router/app expansion, with counts |
+| `strict_unresolved.csv` | Unresolved direct-strict targets among async handlers and how much of the lenient gap they explain |
+| `transitive_blind_30.csv` | Blind 20 transitive-flagged + 10 not-flagged async handlers, seed 42, with source lines and chains |
+| `transitive_blind_30_key.json` | Unblinded key for the 30-handler chain sheet |
 | `task1_aliases.csv` | 1. aliases and no-argument Depends (separate alias-defined Annotated vs aliased imports) |
 | `task1_alias_summary.csv` | 1. share of handlers and dependency sites with alias-declared dependencies |
 | `task1_alias_handler_breakdown.csv` | 1. handler counts by alias construct; reconciles type-alias-only vs all alias-declared |

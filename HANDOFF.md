@@ -125,6 +125,28 @@ seed 42. Outputs in `analysis/out/rq1_confounds/`. Report:
   59.0087%; async lenient name sync 16.1739% to 23.7369%; async transitive
   chain 8.5906% to 17.4636%; graph edges 90,863 to 110,665; collaborator sites
   76,622 to 110,175.
+- **Expanded exposure (after alias and router/app).**
+
+| Resolution | Async numerator / denominator | Share | All numerator / denominator | Share |
+|---|---:|---:|---:|---:|
+| Direct lenient name | 18,571 / 78,237 | 23.74% | 42,775 / 125,833 | 33.99% |
+| Direct strict | 8,009 / 78,237 | 10.24% | 16,456 / 125,833 | 13.08% |
+| Transitive strict | 13,663 / 78,237 | 17.46% | 29,049 / 125,833 | 23.09% |
+
+  Direct strict is the handler-record or expansion flag. Direct lenient turns a
+  dependency into sync if any repo definition with that name is sync. Transitive
+  strict follows the dependency graph by target file, depth at most 12, and
+  includes the direct step.
+- **Why strict and lenient differ.** Of 42,588 async handlers with
+  dependencies, 30,221 have at least one unresolved direct target; there are
+  43,566 unresolved target sites versus 24,739 resolved. The strict-to-lenient
+  gap is 10,629 handlers, and 10,617 (99.89%) of them have an unresolved target.
+  Repo-wide name resolution, not a different definition of sync, explains the
+  gap.
+- **Blind chain sheet.** `transitive_blind_30.csv` has 20 async handlers
+  flagged by transitive strict and 10 not flagged, seed 42, with handler source
+  and extracted chain nodes; the key is `transitive_blind_30_key.json`. The
+  final headline table has a one-sentence `definition` column per row.
 - Human hand checking is still outstanding. The outputs are run-complete and
   result-validated, but reported precision still requires two independent raters
   and a third adjudicator.

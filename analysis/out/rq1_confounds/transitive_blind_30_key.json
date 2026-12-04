@@ -1,0 +1,870 @@
+[
+  {
+    "chain": "hard_delete_post -> get_db",
+    "chain_nodes": [
+      {
+        "file": "backend/dependencies/database.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 6,
+        "name": "get_db",
+        "source_line": "def get_db():",
+        "target": "get_db",
+        "target_file": "backend/dependencies/database.py"
+      }
+    ],
+    "file": "backend/routers/post.py",
+    "handler": "hard_delete_post",
+    "line": 228,
+    "repo": "BlackIQ__jornal.amirhossein.info",
+    "sample_id": 1,
+    "transitive_strict_flagged": true
+  },
+  {
+    "chain": "execute_batch_upload -> red_access -> get_current_user -> get_settings",
+    "chain_nodes": [
+      {
+        "file": "app/core/security.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 1351,
+        "name": "red_access",
+        "source_line": "async def red_access(",
+        "target": "red_access",
+        "target_file": "app/core/security.py"
+      },
+      {
+        "file": "app/core/security.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 1055,
+        "name": "get_current_user",
+        "source_line": "async def get_current_user(",
+        "target": "get_current_user",
+        "target_file": "app/core/security.py"
+      },
+      {
+        "file": "app/core/config.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 176,
+        "name": "get_settings",
+        "source_line": "def get_settings(cls):",
+        "target": "get_settings",
+        "target_file": "app/core/config.py"
+      }
+    ],
+    "file": "app/modules/batch/router.py",
+    "handler": "execute_batch_upload",
+    "line": 379,
+    "repo": "1semptify-arch__Semptify",
+    "sample_id": 2,
+    "transitive_strict_flagged": true
+  },
+  {
+    "chain": "create_folder -> get_current_user -> get_user_repository",
+    "chain_nodes": [
+      {
+        "file": "backend/app/api/deps.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 97,
+        "name": "get_current_user",
+        "source_line": "async def get_current_user(",
+        "target": "get_current_user",
+        "target_file": "backend/app/api/deps.py"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 28,
+        "name": "get_user_repository",
+        "source_line": "def get_user_repository(db: AsyncIOMotorDatabase = Depends(get_db)) -> UserRepository:",
+        "target": "get_user_repository",
+        "target_file": "backend/app/api/deps.py"
+      }
+    ],
+    "file": "backend/app/api/endpoints/files.py",
+    "handler": "create_folder",
+    "line": 291,
+    "repo": "ankushkhakale__Nimbus",
+    "sample_id": 3,
+    "transitive_strict_flagged": true
+  },
+  {
+    "chain": "list_slow_movers -> get_inventory_service -> get_inventory_repo",
+    "chain_nodes": [
+      {
+        "file": "services/core/src/core/api/deps.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 1157,
+        "name": "get_inventory_service",
+        "source_line": "def get_inventory_service(",
+        "target": "get_inventory_service",
+        "target_file": "services/core/src/core/api/deps.py"
+      },
+      {
+        "file": "services/core/src/core/api/deps.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 1153,
+        "name": "get_inventory_repo",
+        "source_line": "def get_inventory_repo(db: AsyncSession = Depends(get_db)) -> InventoryRepository:",
+        "target": "get_inventory_repo",
+        "target_file": "services/core/src/core/api/deps.py"
+      }
+    ],
+    "file": "services/core/src/core/features/inventory/router.py",
+    "handler": "list_slow_movers",
+    "line": 675,
+    "repo": "nkswalih__skyrict",
+    "sample_id": 4,
+    "transitive_strict_flagged": true
+  },
+  {
+    "chain": "create_law_library_entry -> require_admin -> get_settings",
+    "chain_nodes": [
+      {
+        "file": "app/core/security.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 1450,
+        "name": "require_admin",
+        "source_line": "async def require_admin(",
+        "target": "require_admin",
+        "target_file": "app/core/security.py"
+      },
+      {
+        "file": "app/core/config.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 176,
+        "name": "get_settings",
+        "source_line": "def get_settings(cls):",
+        "target": "get_settings",
+        "target_file": "app/core/config.py"
+      }
+    ],
+    "file": "app/modules/admin_console/router.py",
+    "handler": "create_law_library_entry",
+    "line": 1150,
+    "repo": "1semptify-arch__Semptify",
+    "sample_id": 5,
+    "transitive_strict_flagged": true
+  },
+  {
+    "chain": "get_checkin_history -> get_database",
+    "chain_nodes": [
+      {
+        "file": "backend/app/db/database.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 61,
+        "name": "get_database",
+        "source_line": "def get_database():",
+        "target": "get_database",
+        "target_file": "backend/app/db/database.py"
+      }
+    ],
+    "file": "backend/app/api/checkins.py",
+    "handler": "get_checkin_history",
+    "line": 293,
+    "repo": "mozeyada__Heka",
+    "sample_id": 6,
+    "transitive_strict_flagged": true
+  },
+  {
+    "chain": "all_messages -> get_db",
+    "chain_nodes": [
+      {
+        "file": "backend/dependencies/database.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 6,
+        "name": "get_db",
+        "source_line": "def get_db():",
+        "target": "get_db",
+        "target_file": "backend/dependencies/database.py"
+      }
+    ],
+    "file": "backend/routers/message.py",
+    "handler": "all_messages",
+    "line": 24,
+    "repo": "BlackIQ__amirhossein.info",
+    "sample_id": 7,
+    "transitive_strict_flagged": true
+  },
+  {
+    "chain": "get_campaign_status -> yellow_access -> get_current_user -> get_settings",
+    "chain_nodes": [
+      {
+        "file": "app/core/security.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 1324,
+        "name": "yellow_access",
+        "source_line": "async def yellow_access(",
+        "target": "yellow_access",
+        "target_file": "app/core/security.py"
+      },
+      {
+        "file": "app/core/security.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 1055,
+        "name": "get_current_user",
+        "source_line": "async def get_current_user(",
+        "target": "get_current_user",
+        "target_file": "app/core/security.py"
+      },
+      {
+        "file": "app/core/config.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 176,
+        "name": "get_settings",
+        "source_line": "def get_settings(cls):",
+        "target": "get_settings",
+        "target_file": "app/core/config.py"
+      }
+    ],
+    "file": "app/modules/campaign/router.py",
+    "handler": "get_campaign_status",
+    "line": 245,
+    "repo": "1semptify-arch__Semptify",
+    "sample_id": 8,
+    "transitive_strict_flagged": true
+  },
+  {
+    "chain": "sales_order_create -> get_db",
+    "chain_nodes": [
+      {
+        "file": "app/database.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 91,
+        "name": "get_db",
+        "source_line": "def get_db():",
+        "target": "get_db",
+        "target_file": "app/database.py"
+      }
+    ],
+    "file": "app/routers/htmx/buy_plans.py",
+    "handler": "sales_order_create",
+    "line": 258,
+    "repo": "TRIOSCS__Avail-AI-Test",
+    "sample_id": 9,
+    "transitive_strict_flagged": true
+  },
+  {
+    "chain": "account_sites -> get_session -> database_from_request",
+    "chain_nodes": [
+      {
+        "file": "apps/api/app/api/sites.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 24,
+        "name": "get_session",
+        "source_line": "async def get_session(",
+        "target": "get_session",
+        "target_file": "apps/api/app/api/sites.py"
+      },
+      {
+        "file": "apps/api/app/api/deps.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 11,
+        "name": "database_from_request",
+        "source_line": "def database_from_request(request: Request) -> Database:",
+        "target": "database_from_request",
+        "target_file": "apps/api/app/api/deps.py"
+      }
+    ],
+    "file": "apps/api/app/api/account.py",
+    "handler": "account_sites",
+    "line": 95,
+    "repo": "kevincai100__TeamNav",
+    "sample_id": 10,
+    "transitive_strict_flagged": true
+  },
+  {
+    "chain": "publish_skill -> get_current_user -> get_user_repo",
+    "chain_nodes": [
+      {
+        "file": "apps/server/agentcore/api/dependencies.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 351,
+        "name": "get_current_user",
+        "source_line": "async def get_current_user(",
+        "target": "get_current_user",
+        "target_file": "/home/zain_khan/Documents/Fall'26/research_fastapi/study_repos/corpus/Lawofall__AgentCore/apps/server/agentcore/api/dependencies.py"
+      },
+      {
+        "file": "apps/server/agentcore/api/dependencies.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 142,
+        "name": "get_user_repo",
+        "source_line": "def get_user_repo(session: AsyncSession = Depends(get_db)) -> UserRepository:",
+        "target": "get_user_repo",
+        "target_file": "apps/server/agentcore/api/dependencies.py"
+      }
+    ],
+    "file": "apps/server/agentcore/api/routes/skill_store.py",
+    "handler": "publish_skill",
+    "line": 312,
+    "repo": "Lawofall__AgentCore",
+    "sample_id": 11,
+    "transitive_strict_flagged": true
+  },
+  {
+    "chain": "run_strategy -> get_current_active_user -> get_current_user -> get_settings",
+    "chain_nodes": [
+      {
+        "file": "src/titan_x/api/dependencies.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 151,
+        "name": "get_current_active_user",
+        "source_line": "async def get_current_active_user(",
+        "target": "get_current_active_user",
+        "target_file": "src/titan_x/api/dependencies.py"
+      },
+      {
+        "file": "src/titan_x/api/dependencies.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 109,
+        "name": "get_current_user",
+        "source_line": "async def get_current_user(",
+        "target": "get_current_user",
+        "target_file": "src/titan_x/api/dependencies.py"
+      },
+      {
+        "file": "src/titan_x/core/config.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 138,
+        "name": "get_settings",
+        "source_line": "def get_settings() -> Settings:",
+        "target": "get_settings",
+        "target_file": "src/titan_x/core/config.py"
+      }
+    ],
+    "file": "src/titan_x/api/v1/strategy.py",
+    "handler": "run_strategy",
+    "line": 330,
+    "repo": "Hitesh709__titan-x",
+    "sample_id": 12,
+    "transitive_strict_flagged": true
+  },
+  {
+    "chain": "restore_session -> get_session -> database_from_request",
+    "chain_nodes": [
+      {
+        "file": "apps/api/app/api/sites.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 24,
+        "name": "get_session",
+        "source_line": "async def get_session(",
+        "target": "get_session",
+        "target_file": "apps/api/app/api/sites.py"
+      },
+      {
+        "file": "apps/api/app/api/deps.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 11,
+        "name": "database_from_request",
+        "source_line": "def database_from_request(request: Request) -> Database:",
+        "target": "database_from_request",
+        "target_file": "apps/api/app/api/deps.py"
+      }
+    ],
+    "file": "apps/api/app/api/account.py",
+    "handler": "restore_session",
+    "line": 62,
+    "repo": "kevincai100__TeamNav",
+    "sample_id": 13,
+    "transitive_strict_flagged": true
+  },
+  {
+    "chain": "test_model_settings -> get_write_context -> get_auth_context",
+    "chain_nodes": [
+      {
+        "file": "src/ashare_ai/api/dependencies.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 25,
+        "name": "get_write_context",
+        "source_line": "def get_write_context(",
+        "target": "get_write_context",
+        "target_file": "/home/zain_khan/Documents/Fall'26/research_fastapi/study_repos/corpus/dengrb1__ashare-ai-research/src/ashare_ai/api/dependencies.py"
+      },
+      {
+        "file": "src/ashare_ai/api/dependencies.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 21,
+        "name": "get_auth_context",
+        "source_line": "def get_auth_context(request: Request, db: Annotated[Session, Depends(get_db)]) -> AuthContext:",
+        "target": "get_auth_context",
+        "target_file": "src/ashare_ai/api/dependencies.py"
+      }
+    ],
+    "file": "src/ashare_ai/api/app.py",
+    "handler": "test_model_settings",
+    "line": 2958,
+    "repo": "dengrb1__ashare-ai-research",
+    "sample_id": 14,
+    "transitive_strict_flagged": true
+  },
+  {
+    "chain": "resolve_entry -> get_current_user -> get_db",
+    "chain_nodes": [
+      {
+        "file": "backend/app/api/deps.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 24,
+        "name": "get_current_user",
+        "source_line": "async def get_current_user(",
+        "target": "get_current_user",
+        "target_file": "backend/app/api/deps.py"
+      },
+      {
+        "file": "backend/app/core/jarvis_pipeline/jarvis_db.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 3090,
+        "name": "get_db",
+        "source_line": "def get_db() -> StorageBackend:",
+        "target": "get_db",
+        "target_file": "backend/app/core/jarvis_pipeline/jarvis_db.py"
+      }
+    ],
+    "file": "backend/app/api/dlq.py",
+    "handler": "resolve_entry",
+    "line": 366,
+    "repo": "abhaythakur754-0__parwa",
+    "sample_id": 15,
+    "transitive_strict_flagged": true
+  },
+  {
+    "chain": "add_motion -> yellow_access -> get_current_user -> get_settings",
+    "chain_nodes": [
+      {
+        "file": "app/core/security.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 1324,
+        "name": "yellow_access",
+        "source_line": "async def yellow_access(",
+        "target": "yellow_access",
+        "target_file": "app/core/security.py"
+      },
+      {
+        "file": "app/core/security.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 1055,
+        "name": "get_current_user",
+        "source_line": "async def get_current_user(",
+        "target": "get_current_user",
+        "target_file": "app/core/security.py"
+      },
+      {
+        "file": "app/core/config.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 176,
+        "name": "get_settings",
+        "source_line": "def get_settings(cls):",
+        "target": "get_settings",
+        "target_file": "app/core/config.py"
+      }
+    ],
+    "file": "app/modules/case_builder/router.py",
+    "handler": "add_motion",
+    "line": 1586,
+    "repo": "1semptify-arch__Semptify",
+    "sample_id": 16,
+    "transitive_strict_flagged": true
+  },
+  {
+    "chain": "cancel_request -> get_auth_context -> settings_from_request",
+    "chain_nodes": [
+      {
+        "file": "server/pluris_server/dependencies.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 29,
+        "name": "get_auth_context",
+        "source_line": "async def get_auth_context(",
+        "target": "get_auth_context",
+        "target_file": "/home/zain_khan/Documents/Fall'26/research_fastapi/study_repos/corpus/EndofTimeWorks__pluris-haven/server/pluris_server/dependencies.py"
+      },
+      {
+        "file": "server/pluris_server/dependencies.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 25,
+        "name": "settings_from_request",
+        "source_line": "def settings_from_request(request: Request) -> Settings:",
+        "target": "settings_from_request",
+        "target_file": "server/pluris_server/dependencies.py"
+      }
+    ],
+    "file": "server/pluris_server/routers/friends.py",
+    "handler": "cancel_request",
+    "line": 310,
+    "repo": "EndofTimeWorks__pluris-haven",
+    "sample_id": 17,
+    "transitive_strict_flagged": true
+  },
+  {
+    "chain": "get_funding_statistics -> green_access -> get_current_user -> get_settings",
+    "chain_nodes": [
+      {
+        "file": "app/core/security.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 1309,
+        "name": "green_access",
+        "source_line": "def green_access(",
+        "target": "green_access",
+        "target_file": "app/core/security.py"
+      },
+      {
+        "file": "app/core/security.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 1055,
+        "name": "get_current_user",
+        "source_line": "async def get_current_user(",
+        "target": "get_current_user",
+        "target_file": "app/core/security.py"
+      },
+      {
+        "file": "app/core/config.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 176,
+        "name": "get_settings",
+        "source_line": "def get_settings(cls):",
+        "target": "get_settings",
+        "target_file": "app/core/config.py"
+      }
+    ],
+    "file": "app/modules/funding_search/router.py",
+    "handler": "get_funding_statistics",
+    "line": 686,
+    "repo": "1semptify-arch__Semptify",
+    "sample_id": 18,
+    "transitive_strict_flagged": true
+  },
+  {
+    "chain": "test_imap_settings -> require_admin -> require_role",
+    "chain_nodes": [
+      {
+        "file": "backend/app/api/deps.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 244,
+        "name": "require_admin",
+        "source_line": "def require_admin(user: Annotated[User, Depends(require_role(\"admin\"))]) -> User:",
+        "target": "require_admin",
+        "target_file": "/home/zain_khan/Documents/Fall'26/research_fastapi/study_repos/corpus/VeryShuu__portal/backend/app/api/deps.py"
+      },
+      {
+        "file": "backend/app/api/deps.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 228,
+        "name": "require_role",
+        "source_line": "def require_role(*roles: str) -> Callable[..., Awaitable[User]]:",
+        "target": "require_role",
+        "target_file": "backend/app/api/deps.py"
+      }
+    ],
+    "file": "backend/app/api/branding.py",
+    "handler": "test_imap_settings",
+    "line": 475,
+    "repo": "VeryShuu__portal",
+    "sample_id": 19,
+    "transitive_strict_flagged": true
+  },
+  {
+    "chain": "put_autonomy -> get_user_repo",
+    "chain_nodes": [
+      {
+        "file": "apps/server/agentcore/api/dependencies.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 142,
+        "name": "get_user_repo",
+        "source_line": "def get_user_repo(session: AsyncSession = Depends(get_db)) -> UserRepository:",
+        "target": "get_user_repo",
+        "target_file": "apps/server/agentcore/api/dependencies.py"
+      }
+    ],
+    "file": "apps/server/agentcore/api/routes/autonomy.py",
+    "handler": "put_autonomy",
+    "line": 39,
+    "repo": "Lawofall__AgentCore",
+    "sample_id": 20,
+    "transitive_strict_flagged": true
+  },
+  {
+    "chain": "get_sessions -> optional_user_or_guest (no sync target within depth 12)",
+    "chain_nodes": [
+      {
+        "file": "app/dependencies.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 85,
+        "name": "optional_user_or_guest",
+        "source_line": "async def optional_user_or_guest(",
+        "target": "optional_user_or_guest",
+        "target_file": "app/dependencies.py"
+      }
+    ],
+    "file": "app/main.py",
+    "handler": "get_sessions",
+    "line": 1058,
+    "repo": "MATZ-Solution__Info_Senior_Care_Backend",
+    "sample_id": 21,
+    "transitive_strict_flagged": false
+  },
+  {
+    "chain": "card_html -> rate_limit (no sync target within depth 12)",
+    "chain_nodes": [
+      {
+        "file": "app/api/ratelimit.py",
+        "is_async": false,
+        "kind": "function",
+        "line": 42,
+        "name": "rate_limit",
+        "source_line": "def rate_limit(prefix: str, max_requests: int = 30, window_seconds: int = 60):",
+        "target": "rate_limit",
+        "target_file": "app/api/ratelimit.py"
+      }
+    ],
+    "file": "app/api/brandassets.py",
+    "handler": "card_html",
+    "line": 101,
+    "repo": "sumitrevolt__leadgenrationaivoiceagent",
+    "sample_id": 22,
+    "transitive_strict_flagged": false
+  },
+  {
+    "chain": "import_google_contacts -> get_current_user (no sync target within depth 12)",
+    "chain_nodes": [
+      {
+        "file": "scheduler/backend/app/core/dependencies.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 9,
+        "name": "get_current_user",
+        "source_line": "async def get_current_user(",
+        "target": "get_current_user",
+        "target_file": "scheduler/backend/app/core/dependencies.py"
+      }
+    ],
+    "file": "scheduler/backend/app/routers/contacts.py",
+    "handler": "import_google_contacts",
+    "line": 123,
+    "repo": "kibretmulugeta__sync-",
+    "sample_id": 23,
+    "transitive_strict_flagged": false
+  },
+  {
+    "chain": "assign_title -> get_current_staff (backend/core/auth.py:301) -> get_db (no sync target within depth 12)",
+    "chain_nodes": [
+      {
+        "file": "backend/core/auth.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 301,
+        "target": "get_current_user",
+        "target_file": "backend/core/auth.py"
+      },
+      {
+        "file": "backend/core/database.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 176,
+        "target": "get_db",
+        "target_file": "backend/core/database.py"
+      },
+      {
+        "file": "backend/core/database.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 176,
+        "target": "get_db",
+        "target_file": "backend/core/database.py"
+      }
+    ],
+    "file": "backend/api/title.py",
+    "handler": "assign_title",
+    "line": 266,
+    "repo": "ChuyuChoyeon__Rosetta",
+    "sample_id": 24,
+    "transitive_strict_flagged": false
+  },
+  {
+    "chain": "get_document -> get_db_session -> require_owner (no sync target within depth 12)",
+    "chain_nodes": [
+      {
+        "file": "apps/api/src/loomi_api/db/session.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 30,
+        "name": "get_db_session",
+        "source_line": "async def get_db_session(request: Request) -> AsyncIterator[AsyncSession]:",
+        "target": "get_db_session",
+        "target_file": "apps/api/src/loomi_api/db/session.py"
+      },
+      {
+        "file": "apps/api/src/loomi_api/api/dependencies.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 19,
+        "name": "require_owner",
+        "source_line": "async def require_owner(",
+        "target": "require_owner",
+        "target_file": "apps/api/src/loomi_api/api/dependencies.py"
+      }
+    ],
+    "file": "apps/api/src/loomi_api/api/documents.py",
+    "handler": "get_document",
+    "line": 259,
+    "repo": "GregB712__Loomi-Brain",
+    "sample_id": 25,
+    "transitive_strict_flagged": false
+  },
+  {
+    "chain": "get_printer_status -> get_current_user (no sync target within depth 12)",
+    "chain_nodes": [
+      {
+        "file": "core/security.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 71,
+        "name": "get_current_user",
+        "source_line": "async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security_scheme)):",
+        "target": "get_current_user",
+        "target_file": "core/security.py"
+      }
+    ],
+    "file": "routers/printers.py",
+    "handler": "get_printer_status",
+    "line": 58,
+    "repo": "Abstract-Spaghetti-Syndicate__backend",
+    "sample_id": 26,
+    "transitive_strict_flagged": false
+  },
+  {
+    "chain": "record_governor_review_endpoint -> get_async_db (no sync target within depth 12)",
+    "chain_nodes": [
+      {
+        "file": "app/models/base.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 178,
+        "name": "get_async_db",
+        "source_line": "async def get_async_db() -> AsyncGenerator:",
+        "target": "get_async_db",
+        "target_file": "app/models/base.py"
+      }
+    ],
+    "file": "app/api/dev_tasks.py",
+    "handler": "record_governor_review_endpoint",
+    "line": 436,
+    "repo": "sumitrevolt__leadgenrationaivoiceagent",
+    "sample_id": 27,
+    "transitive_strict_flagged": false
+  },
+  {
+    "chain": "list_contacts -> get_current_user (no sync target within depth 12)",
+    "chain_nodes": [
+      {
+        "file": "scheduler/backend/app/core/dependencies.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 9,
+        "name": "get_current_user",
+        "source_line": "async def get_current_user(",
+        "target": "get_current_user",
+        "target_file": "scheduler/backend/app/core/dependencies.py"
+      }
+    ],
+    "file": "scheduler/backend/app/routers/contacts.py",
+    "handler": "list_contacts",
+    "line": 13,
+    "repo": "kibretmulugeta__appointment-",
+    "sample_id": 28,
+    "transitive_strict_flagged": false
+  },
+  {
+    "chain": "update_security_review_finding_state -> _require_review_access (backend/app/database.py:41) -> get_db (no sync target within depth 12)",
+    "chain_nodes": [
+      {
+        "file": "backend/app/database.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 41,
+        "target": "get_db",
+        "target_file": "backend/app/database.py"
+      },
+      {
+        "file": "backend/app/services/auth.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 62,
+        "target": "get_current_user",
+        "target_file": "backend/app/services/auth.py"
+      },
+      {
+        "file": "backend/app/database.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 41,
+        "target": "get_db",
+        "target_file": "backend/app/database.py"
+      }
+    ],
+    "file": "backend/app/api/threats.py",
+    "handler": "update_security_review_finding_state",
+    "line": 1388,
+    "repo": "ibrolord__threatgenix-v1",
+    "sample_id": 29,
+    "transitive_strict_flagged": false
+  },
+  {
+    "chain": "get_alerts -> get_current_user (no sync target within depth 12)",
+    "chain_nodes": [
+      {
+        "file": "symbiose-noa/backend/auth/dependencies.py",
+        "is_async": true,
+        "kind": "function",
+        "line": 12,
+        "name": "get_current_user",
+        "source_line": "async def get_current_user(",
+        "target": "get_current_user",
+        "target_file": "symbiose-noa/backend/auth/dependencies.py"
+      }
+    ],
+    "file": "symbiose-noa/backend/routers/dashboard.py",
+    "handler": "get_alerts",
+    "line": 558,
+    "repo": "Pluton-Consulting__SYMBIOSE",
+    "sample_id": 30,
+    "transitive_strict_flagged": false
+  }
+]

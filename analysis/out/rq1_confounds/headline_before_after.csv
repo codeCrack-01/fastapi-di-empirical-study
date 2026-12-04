@@ -1,14 +1,14 @@
-headline,baseline,after_aliases,after_router_app,after_dedup,preferred_direction
-handlers,125833,125833,125833,125162,higher
-route_collaborator_total,76622,106225,110175,110022,higher
-handlers_with_zero_collaborators_pct,58.9718,46.812,45.3323,45.1407,lower
-async_handlers_with_direct_sync_collaborator_pct,2.3787,8.7414,10.2368,10.2192,lower
-sync_dependency_edges_pct,61.1712,59.0039,59.0087,58.9904,lower
-graph_edges,90863,110652,110665,110518,higher
-get_db_edges,24014,27860,27860,27840,higher
-handlers_with_direct_sync_collaborator_pct,3.1677,11.3269,13.0777,13.091,lower
-handlers_with_lenient_name_sync_collaborator_pct,24.7868,32.6186,33.9935,34.1118,lower
-handlers_with_transitive_sync_chain_pct,12.7288,21.5087,23.0854,23.1332,lower
-async_handlers_with_lenient_name_sync_collaborator_pct,16.1739,22.35,23.7369,23.7519,lower
-async_lenient_sync_numerator_over_all_handlers_pct,10.0562,13.8962,14.7584,14.7984,lower
-async_handlers_with_transitive_sync_chain_pct,8.5906,16.0269,17.4636,17.4389,lower
+headline,baseline,after_aliases,after_router_app,after_dedup,preferred_direction,definition
+handlers,125833,125833,125833,125162,higher,Count of production route handlers in the v0.4 extraction.
+route_collaborator_total,76622,106225,110175,110022,higher,Count of direct dependency entries recorded on production route handlers.
+handlers_with_zero_collaborators_pct,58.9718,46.812,45.3323,45.1407,lower,Share of production handlers whose dependency list has no entries.
+async_handlers_with_direct_sync_collaborator_pct,2.3787,8.7414,10.2368,10.2192,lower,Share of async handlers with at least one direct dependency flagged sync.
+sync_dependency_edges_pct,61.1712,59.0039,59.0087,58.9904,lower,Share of dependency-graph edges whose target resolves to a synchronous function.
+graph_edges,90863,110652,110665,110518,higher,Count of dependency-graph edges after the current expansion.
+get_db_edges,24014,27860,27860,27840,higher,Count of graph edges whose target is named get_db.
+handlers_with_direct_sync_collaborator_pct,3.1677,11.3269,13.0777,13.091,lower,Share of all handlers with at least one direct dependency flagged sync.
+handlers_with_lenient_name_sync_collaborator_pct,24.7868,32.6186,33.9935,34.1118,lower,Share of all handlers with at least one dependency name that has a sync definition anywhere in the repo.
+handlers_with_transitive_sync_chain_pct,12.7288,21.5087,23.0854,23.1332,lower,"Share of all handlers with at least one sync function reachable through the dependency graph, depth at most 12."
+async_handlers_with_lenient_name_sync_collaborator_pct,16.1739,22.35,23.7369,23.7519,lower,Share of async handlers with at least one dependency name that has a sync definition anywhere in the repo.
+async_lenient_sync_numerator_over_all_handlers_pct,10.0562,13.8962,14.7584,14.7984,lower,"Async handlers with a lenient sync dependency divided by all handlers, the archived 9.9% denominator."
+async_handlers_with_transitive_sync_chain_pct,8.5906,16.0269,17.4636,17.4389,lower,"Share of async handlers with at least one sync function reachable through the dependency graph, depth at most 12."
