@@ -69,34 +69,57 @@ seed 42. Outputs in `analysis/out/rq1_confounds/`. Report:
   125,833 handlers, 76,622 collaborator sites, 58.9718% zero collaborators,
   2.3787% async handlers with a sync collaborator, 61.1712% sync edges
   (55,582 / 90,863).
-- **Prompt values that do not reconcile.** The requested 59.7% zero share is
-  59.7378% only if test handlers are included; production-only is 58.9718%.
-  The requested 16.0% async-handler figure is not reproducible: v0.4 aggregates
-  and raw handler records give 2.3787% (1,861 / 78,237). A graph-edge reading
-  gives 45.9% of async handlers that have any resolved edge (15,790 / 34,378) or
-  20.2% of all async handlers. Do not quote 16.0% until the source definition is
-  found.
+- **Archived v0.4 reconciliation.** The 59.7% zero share is
+  76,910 / 128,746 = 59.7378% when test handlers are included; production-only
+  is 58.9718% (74,206 / 125,833). The 16.0% async figure is direct lenient name
+  resolution: 12,654 / 78,237 = 16.1739%, where a dependency counts as sync if
+  any repo definition with that name is a sync function. The 9.9% figure is the
+  same async numerator over all handlers, 12,654 / 125,833 = 10.0562%, close
+  but not exact. The old 24.3% is the all-handler lenient share,
+  31,190 / 125,833 = 24.7868%. The archived figure is **direct, not
+  transitive**: direct strict exposure is 2.3787%, transitive chain exposure is
+  6.6708% of async handlers at baseline and 9.8521% after router/app expansion.
 - **Task 1 alias audit.** Type alias `X = Annotated[T, Depends(f)]`: 1,715
   definitions, 21,314 uses, 11,226 handlers. Aliased imports: `Depends` 2
   definitions / 2 uses / 2 handlers, `Security` 0 / 0 / 0, `Annotated` 3 / 0 /
   0. The old 6,012-affected / 0-detected mismatch was direct `Annotated[...]`
   uses already present in the baseline, not aliased imports. Alias-added
-  dependency sites: 29,620 of 105,846 (27.98%); handlers with an
-  alias-declared dependency: 11,635 (9.25%). Top alias names: `CurrentUser`
-  3,087, `DbSession` 1,704, `SessionDep` 1,642, `DB` 1,007, `DbDep` 638.
-  Blind sheet: `task1_blind_20_handlers.csv`, 20 handlers.
+  dependency sites: 29,620 of 105,846 (27.98%); true alias-declared handlers:
+  11,432 (9.09%). The 11,226 vs 11,635 difference is reconciled in
+  `task1_alias_reconciliation.md`: 11,226 type-alias + 206 other-alias-only +
+  203 direct `Annotated`/`Security`-only = 11,635 old summary. The corrected
+  alias-declared union is 11,432. Top alias names: `CurrentUser` 3,087,
+  `DbSession` 1,704, `SessionDep` 1,642, `DB` 1,007, `DbDep` 638. Blind sheet:
+  `task1_blind_20_handlers.csv`, 20 handlers.
 - **Task 2.** `calls_scanned` and `dependency_sites` are now separate:
   `APIRouter` 17,100 / 885, `include_router` 16,075 / 187, `FastAPI` 3,501 / 27,
   route decorators 3,826 / 4,009. `calls_scanned` is not a count of calls that
   carry dependencies.
 - **Task 4.** `last_commit_year_median` uses `git log -1 --format=%cs` in
-  `study_repos/corpus/<stem>`, not `manifest.pushed_at`. Median 2026 for both
-  groups; 0 missing commits. Blind sheet covers 40 repos.
+  `study_repos/corpus/<stem>`, not `manifest.pushed_at`. Both groups have median
+  commit year 2026 and 0 missing commits.
+
+| group | repos | handlers median [IQR] | prod files median [IQR] | tests | inline session/client | module singleton | app.state |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| S1+S3 no native DI | 804 | 11 [24] | 30 [55] | 73.01% | 13.81% | 24.88% | 14.68% |
+| S2 native DI | 1,368 | 32 [60] | 57 [101] | 86.40% | 25.15% | 49.56% | 20.18% |
+
+  Stars median is 0 [1] in both groups. The 40-repo blind sheet has 81 evidence
+  rows: 10 repos per production-file quartile, seed 42, signals
+  `module_singleton` 48, `fallback_keyword` 25, `inline_constructor` 8. Full
+  report: `task4_report.md`.
 - **Task 6.** Baseline lenient and strict disagree on sync/async for only 28 of
   90,863 edges. The requested 50/50 hand sheet cannot be built without padding;
   `task6_edge_check_100.csv` contains all 28 disagreements plus 72 agreements
   (seed 42, blind), and the key is separate. `task6_baseline_disagreements.csv`
   lists all 28. Do not describe the sheet as 50 disagreements.
+- **Final headline table.** `headline_before_after.csv` has one row per number
+  with baseline, after aliases, after router/app, and after duplicate removal.
+  Key baseline to after-router values: zero collaborators 58.9718% to 45.3323%;
+  async direct sync 2.3787% to 10.2368%; sync dependency edges 61.1712% to
+  59.0087%; async lenient name sync 16.1739% to 23.7369%; async transitive
+  chain 6.6708% to 9.8521%; graph edges 90,863 to 110,665; collaborator sites
+  76,622 to 110,175.
 - Human hand checking is still outstanding. The outputs are run-complete and
   result-validated, but reported precision still requires two independent raters
   and a third adjudicator.

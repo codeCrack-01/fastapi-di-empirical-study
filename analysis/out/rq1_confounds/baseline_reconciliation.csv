@@ -1,0 +1,9 @@
+metric,value_pct,numerator,denominator,archived_claim,status,explanation
+zero_collaborators_production,58.9718,74206,125833,,baseline,Production route handlers only; <empty> placeholders still count as a dependency_names entry.
+zero_collaborators_test_inclusive,59.7378,76910,128746,59.7,reproduced,Adding test route handlers gives the archived 59.7% figure. Production-only is the script baseline.
+async_handlers_direct_strict_sync_pct,2.3787,1861,78237,,direct-only,"collaborator_is_async is False on the handler record, with target_file resolution for expansion."
+async_handlers_direct_lenient_name_sync_pct,16.1739,12654,78237,16.0,reproduced,"Any repo definition with the dependency name is a sync function. This is direct name-based resolution, not transitive closure."
+all_handlers_direct_lenient_name_sync_pct,24.7868,31190,125833,24.3,reproduced_old_handoff,"All handlers with a lenient sync dependency; this is the old 24.3% figure, not the 9.9% figure."
+async_lenient_numerator_over_all_handlers_pct,10.0562,12654,125833,9.9,close,"The archived 9.9% is the async lenient numerator divided by all handlers, not the all-handler exposure share. It is 10.06% here."
+async_handlers_transitive_sync_chain_pct,6.6708,5219,78237,,transitive,"Sync function reachable through the dependency graph, depth <= 12. This is not the archived 16.0% definition."
+all_handlers_transitive_sync_chain_pct,10.3367,13007,125833,,transitive,"Sync function reachable through the dependency graph, depth <= 12."

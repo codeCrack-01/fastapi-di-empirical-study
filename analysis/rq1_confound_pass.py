@@ -73,7 +73,14 @@ def git_commit() -> str:
             ["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"],
             capture_output=True, text=True, timeout=15,
         )
-        return p.stdout.strip() if p.returncode == 0 else "unknown"
+        if p.returncode != 0:
+            return "unknown"
+        short = p.stdout.strip()
+        d = subprocess.run(
+            ["git", "-C", str(ROOT), "status", "--porcelain"],
+            capture_output=True, text=True, timeout=15,
+        )
+        return short + ("+dirty" if d.stdout.strip() else "")
     except (OSError, subprocess.SubprocessError):
         return "unknown"
 
@@ -885,6 +892,100 @@ def metric_bundle(
     }
 
 
+def exposure_bundle(
+    handlers: dict[str, list[dict[str, Any]]],
+    edges: dict[str, list[dict[str, Any]]],
+    scans: dict[str, dict[str, Any]],
+    by_name: dict[str, dict[str, list[dict[str, Any]]]],
+) -> dict[str, Any]:
+    """Direct and transitive sync-dependency exposure.
+
+    direct   = dependency target flagged sync in the handler record / expansion
+    lenient  = any repo definition with the dependency name is a sync function
+    transitive = a sync function is reachable through the dependency graph
+    """
+    adj: dict[tuple[str, str], list[tuple[str, str | None, bool | None]]] = defaultdict(list)
+    name_index: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for stem, es in edges.items():
+        scan = scans.get(stem, {})
+        for e in es:
+            c = classify_target(
+                scan, by_name[stem], e.get("target", ""),
+                e.get("source_file", ""), e.get("target_file", ""),
+                exact_file_only=True,
+            )
+            d = c.get("def") or {}
+            kind = d.get("kind")
+            adj[(stem, e.get("source", ""))].append((e.get("target", ""), kind, c.get("is_async")))
+            if kind != "class":
+                if c.get("is_async") is False:
+                    name_index[(stem, e.get("target", ""))].add("sync")
+                elif c.get("is_async") is True:
+                    name_index[(stem, e.get("target", ""))].add("async")
+
+    total = async_total = 0
+    direct_all = direct_async = 0
+    lenient_all = lenient_async = 0
+    trans_all = trans_async = 0
+    closure_cache: dict[tuple[str, tuple[str, ...]], bool] = {}
+
+    for stem, hs in handlers.items():
+        for h in hs:
+            total += 1
+            is_async = bool(h["is_async"])
+            if is_async:
+                async_total += 1
+            names = sorted(t for t in h["deps"] if t not in {"<empty>", "..."})
+            if not names:
+                continue
+            if any(h["deps"].get(t) is False for t in names):
+                direct_all += 1
+                if is_async:
+                    direct_async += 1
+            if any("sync" in name_index.get((stem, t), set()) for t in names):
+                lenient_all += 1
+                if is_async:
+                    lenient_async += 1
+
+            ck = (stem, tuple(names))
+            hit = closure_cache.get(ck)
+            if hit is None:
+                seen: set[str] = set()
+                q = [(0, t) for t in names]
+                hit = False
+                while q:
+                    depth, node = q.pop(0)
+                    if node in seen:
+                        continue
+                    seen.add(node)
+                    for target, kind, flag in adj.get((stem, node), []):
+                        if kind != "class" and flag is False:
+                            hit = True
+                        if depth < 12 and target not in seen:
+                            q.append((depth + 1, target))
+                closure_cache[ck] = hit
+            if hit:
+                trans_all += 1
+                if is_async:
+                    trans_async += 1
+
+    return {
+        "direct_sync_all": direct_all,
+        "direct_sync_async": direct_async,
+        "direct_sync_all_share": pct(direct_all, total),
+        "direct_sync_async_share": pct(direct_async, async_total),
+        "lenient_sync_all": lenient_all,
+        "lenient_sync_async": lenient_async,
+        "lenient_sync_all_share": pct(lenient_all, total),
+        "lenient_sync_async_share": pct(lenient_async, async_total),
+        "lenient_sync_async_over_all_share": pct(lenient_async, total),
+        "transitive_sync_all": trans_all,
+        "transitive_sync_async": trans_async,
+        "transitive_sync_all_share": pct(trans_all, total),
+        "transitive_sync_async_share": pct(trans_async, async_total),
+    }
+
+
 def baseline_handler_metrics(v4: dict[str, dict[str, Any]]) -> dict[str, Any]:
     total = 0
     any_dep = 0
@@ -1365,8 +1466,42 @@ def task4_blind_sheet(
             seen.add(k)
             clean.append(e)
         if not clean:
-            clean = [{"file": "(no source line found)", "line": 0,
-                      "source_line": "NO_EVIDENCE_LINE", "signal": "none"}]
+            # Fallback: show a reviewable production line instead of an empty row.
+            keywords = (
+                "Depends(", "Security(", "APIRouter", "FastAPI(", "include_router",
+                "app.state", "sessionmaker", "create_engine", "MongoClient", "Client(",
+            )
+            candidates = []
+            for fr in v4.get(stem, {}).get("files", []):
+                if fr["is_test"]:
+                    continue
+                p = SOURCE_ROOT / stem / fr["rel"]
+                try:
+                    lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
+                except OSError:
+                    continue
+                for i, line in enumerate(lines, start=1):
+                    s = line.strip()
+                    if s and any(k in s for k in keywords):
+                        clean = [{"file": fr["rel"], "line": i, "source_line": s,
+                                  "signal": "fallback_keyword"}]
+                        break
+                if clean:
+                    break
+                candidates.append((len(lines), fr["rel"], lines))
+            if not clean:
+                candidates.sort(reverse=True)
+                for _, rel, lines in candidates:
+                    for i, line in enumerate(lines, start=1):
+                        if line.strip():
+                            clean = [{"file": rel, "line": i, "source_line": line.strip(),
+                                      "signal": "fallback_first_line"}]
+                            break
+                    if clean:
+                        break
+            if not clean:
+                clean = [{"file": "(no source line found)", "line": 0,
+                          "source_line": "NO_EVIDENCE_LINE", "signal": "none"}]
         for e in clean[:MAX_EVIDENCE_PER_REPO]:
             sid += 1
             rows.append({
@@ -1531,6 +1666,9 @@ def main() -> int:
     base_m = metric_bundle(base_handlers, base_edges, scans, by_name)
     alias_m = metric_bundle(alias_handlers, alias_edges, scans, by_name)
     router_m = metric_bundle(router_handlers, router_edges, scans, by_name)
+    base_x = exposure_bundle(base_handlers, base_edges, scans, by_name)
+    alias_x = exposure_bundle(alias_handlers, alias_edges, scans, by_name)
+    router_x = exposure_bundle(router_handlers, router_edges, scans, by_name)
 
     # The reported baseline must equal the archived baseline the gate checked.
     headline_checks = [
@@ -1576,13 +1714,70 @@ def main() -> int:
         alias_handlers, scans, base_m, alias_m, alias_name_defs, alias_name_uses, top_alias_rows))
 
     # alias share / top names summary
+    alias_kinds = {"type_alias", "aliased_depends", "aliased_security", "aliased_annotated", "noarg_depends"}
+    per_kind: dict[str, set[str]] = defaultdict(set)
+    handler_kind_sets: dict[str, set[str]] = {}
+    alias_union: set[str] = set()
     total_handlers = sum(len(v) for v in alias_handlers.values())
-    handlers_with_alias_dep = 0
     for stem, hs in alias_handlers.items():
         scan = scans.get(stem, {})
         for h in hs:
-            if any(a.get("kind") in {"type_alias","annotated_alias","security_signature","noarg_depends"} for a in scan.get("handler_aug", {}).get(h["key"], [])):
-                handlers_with_alias_dep += 1
+            hk = f"{stem}:{h['key']}"
+            kinds = {
+                a.get("kind") for a in scan.get("handler_aug", {}).get(h["key"], [])
+                if a.get("kind") in alias_kinds
+            }
+            if kinds:
+                handler_kind_sets[hk] = kinds
+                alias_union.add(hk)
+            for k in kinds:
+                per_kind[k].add(hk)
+    handlers_with_alias_dep = len(alias_union)
+    type_alias_only = sum(1 for ks in handler_kind_sets.values() if ks == {"type_alias"})
+    other_alias_only = sum(1 for ks in handler_kind_sets.values() if "type_alias" not in ks)
+    type_alias_with_other = sum(1 for ks in handler_kind_sets.values() if "type_alias" in ks and len(ks) > 1)
+    breakdown_rows = []
+    for k in sorted(alias_kinds):
+        breakdown_rows.append({
+            "group": k,
+            "handlers": len(per_kind.get(k, set())),
+            "definition": "Handlers with at least one dependency added by this construct.",
+        })
+    breakdown_rows += [
+        {"group": "type_alias_only", "handlers": type_alias_only,
+         "definition": "Handlers whose only alias-declared dependency comes from a type alias."},
+        {"group": "type_alias_with_other", "handlers": type_alias_with_other,
+         "definition": "Handlers with a type alias plus at least one other alias construct."},
+        {"group": "other_alias_only", "handlers": other_alias_only,
+         "definition": "Handlers with an alias-declared dependency but no type-alias dependency."},
+        {"group": "any_alias_declared", "handlers": len(alias_union),
+         "definition": "Union of all true alias/type-alias/no-arg constructs."},
+        {"group": "legacy_summary_including_direct_annotated_security",
+         "handlers": sum(1 for stem, hs in alias_handlers.items() for h in hs if any(
+             a.get("kind") in {"type_alias", "annotated_alias", "security_signature", "noarg_depends"}
+             for a in scans.get(stem, {}).get("handler_aug", {}).get(h["key"], []))),
+         "definition": "Old summary definition; also counted direct Annotated and Security handlers, not only aliases."},
+    ]
+    write_csv(out_dir / "task1_alias_handler_breakdown.csv", breakdown_rows)
+    bd = {r["group"]: r["handlers"] for r in breakdown_rows}
+    type_n = bd.get("type_alias", 0)
+    other_n = bd.get("other_alias_only", 0)
+    any_n = bd.get("any_alias_declared", 0)
+    legacy_n = bd.get("legacy_summary_including_direct_annotated_security", 0)
+    direct_only_n = legacy_n - any_n
+    alias_recon = [
+        "# Task 1 - alias-declared handler reconciliation",
+        "",
+        f"- Handlers with a type-alias dependency: **{type_n:,}**.",
+        f"- Handlers whose only alias-declared dependency is another alias construct: **{other_n:,}**.",
+        f"- True alias-declared union (type alias or other alias construct): **{any_n:,}**.",
+        f"- Old summary also counted direct `Annotated[...]`/`Security(...)` handlers with no alias construct: **{direct_only_n:,}**.",
+        f"- Old summary total: **{legacy_n:,}** = {type_n:,} + {other_n:,} + {direct_only_n:,}.",
+        "",
+        "So 11,226 is the type-alias subset, not the whole alias-declared set. The corrected alias-declared count is "
+        f"{any_n:,}; the old 11,635 figure mixed in direct Annotated/Security handlers.",
+    ]
+    (out_dir / "task1_alias_reconciliation.md").write_text("\n".join(alias_recon) + "\n", encoding="utf-8")
     total_sites = 0
     alias_sites = 0
     for stem, hs in base_handlers.items():
@@ -1602,7 +1797,7 @@ def main() -> int:
         "baseline_dependency_sites": total_sites,
         "alias_added_dependency_sites": alias_sites,
         "dependency_sites_share_pct": pct(alias_sites, total_sites + alias_sites),
-        "note": "Alias-declared = type alias, aliased import of Annotated, aliased Security signature, or no-arg Depends expanded to an annotation target. Import aliases of Depends are already counted in the baseline. baseline_dependency_sites excludes <empty> placeholders.",
+        "note": "Alias-declared means type alias, aliased import of Annotated, aliased Security signature, or no-arg Depends expanded to an annotation target. An alias-added site is a distinct (handler, dependency target) pair present after alias expansion but absent from that handler's baseline dependency list; each target is counted once per handler. baseline_dependency_sites excludes <empty> placeholders.",
     }])
     write_csv(out_dir / "task1_top_alias_names.csv", top_alias_rows or [{"alias_name":"","definitions":"","uses":0,"handlers_affected":0}])
 
@@ -1652,7 +1847,41 @@ def main() -> int:
         {"no_fastapi_native_di_S1_S3": no_native, "fastapi_native_di_S2": native},
         v4, scans, meta, labels)
     write_csv(out_dir / "task4_804_vs_1368.csv", task4_rows)
-    write_csv(out_dir / "task4_blind_40.csv", task4_blind_sheet(no_native, v4, scans, meta))
+    blind4 = task4_blind_sheet(no_native, v4, scans, meta)
+    write_csv(out_dir / "task4_blind_40.csv", blind4)
+
+    sig_counts = Counter()
+    for r in blind4:
+        sig_counts[r["signal"]] += 1
+    report4 = [
+        "# Task 4 - no-native vs FastAPI-native DI",
+        "",
+        "Groups follow the v0.5 labels: `S1`+`S3` (no native DI) vs `S2` (native DI).",
+        "",
+        "| group | repos | handlers median [IQR] | prod files median [IQR] | stars median [IQR] | last commit year | tests present | inline session/client | module singleton | app.state |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for r in task4_rows:
+        report4.append(
+            f"| {r['group']} | {r['repos']} | {r['handler_median']:.1f} [{r['handler_iqr']:.1f}] | "
+            f"{r['prod_files_median']:.1f} [{r['prod_files_iqr']:.1f}] | {r['stars_median']:.1f} [{r['stars_iqr']:.1f}] | "
+            f"{r['last_commit_year_median']:.0f} | {r['tests_present_pct']:.2f}% | {r['inline_session_client_pct']:.2f}% | "
+            f"{r['module_singleton_pct']:.2f}% | {r['app_state_pct']:.2f}% |"
+        )
+    report4 += [
+        "",
+        "Commit year is the last commit date from `git log -1 --format=%cs` in the pinned clone, not `manifest.pushed_at`.",
+        "",
+        "## 40-repo blind sheet",
+        "",
+        f"- Rows: {len(blind4)} evidence lines across {len({r['repo'] for r in blind4})} repositories.",
+        "- Selection: 10 repositories from each production-file quartile of the no-native group (S1+S3), seed 42.",
+        "- Each row has one source line, its file/line, and a signal tag; no group label or expected answer is shown.",
+        "- Signals: " + ", ".join(f"`{k}` {v}" for k, v in sorted(sig_counts.items())) + ".",
+        "",
+        "The sheet is `task4_blind_40.csv`; it is for hand review of whether the S1/S3 split is visible in source.",
+    ]
+    (out_dir / "task4_report.md").write_text("\n".join(report4) + "\n", encoding="utf-8")
 
     # ---- task 5
     pf_values = [int(meta.get(s, {}).get("prod_files") or 0) for s in stems]
@@ -1840,12 +2069,104 @@ def main() -> int:
     ]
     write_csv(out_dir / "task7_reconcile.csv", reconcile_rows)
 
+    # ---- baseline reconciliation: archived v0.4 figures vs direct/lenient/transitive
+    prod_total = prod_zero = test_total = test_zero = 0
+    for rep in v4.values():
+        for fr in rep["files"]:
+            for h in fr["route_handlers"]:
+                if fr["is_test"]:
+                    test_total += 1
+                    if not h.get("dependency_names"):
+                        test_zero += 1
+                else:
+                    prod_total += 1
+                    if not h.get("dependency_names"):
+                        prod_zero += 1
+    production_async = base_m["async_handlers"]
+    reconciliation = [
+        {
+            "metric": "zero_collaborators_production",
+            "value_pct": pct(prod_zero, prod_total),
+            "numerator": prod_zero,
+            "denominator": prod_total,
+            "archived_claim": "",
+            "status": "baseline",
+            "explanation": "Production route handlers only; <empty> placeholders still count as a dependency_names entry.",
+        },
+        {
+            "metric": "zero_collaborators_test_inclusive",
+            "value_pct": pct(prod_zero + test_zero, prod_total + test_total),
+            "numerator": prod_zero + test_zero,
+            "denominator": prod_total + test_total,
+            "archived_claim": "59.7",
+            "status": "reproduced",
+            "explanation": "Adding test route handlers gives the archived 59.7% figure. Production-only is the script baseline.",
+        },
+        {
+            "metric": "async_handlers_direct_strict_sync_pct",
+            "value_pct": round(base_m["async_sync_share"], 4),
+            "numerator": base_m["async_sync"],
+            "denominator": production_async,
+            "archived_claim": "",
+            "status": "direct-only",
+            "explanation": "collaborator_is_async is False on the handler record, with target_file resolution for expansion.",
+        },
+        {
+            "metric": "async_handlers_direct_lenient_name_sync_pct",
+            "value_pct": round(base_x["lenient_sync_async_share"], 4),
+            "numerator": base_x["lenient_sync_async"],
+            "denominator": production_async,
+            "archived_claim": "16.0",
+            "status": "reproduced",
+            "explanation": "Any repo definition with the dependency name is a sync function. This is direct name-based resolution, not transitive closure.",
+        },
+        {
+            "metric": "all_handlers_direct_lenient_name_sync_pct",
+            "value_pct": round(base_x["lenient_sync_all_share"], 4),
+            "numerator": base_x["lenient_sync_all"],
+            "denominator": base_m["handlers"],
+            "archived_claim": "24.3",
+            "status": "reproduced_old_handoff",
+            "explanation": "All handlers with a lenient sync dependency; this is the old 24.3% figure, not the 9.9% figure.",
+        },
+        {
+            "metric": "async_lenient_numerator_over_all_handlers_pct",
+            "value_pct": round(base_x["lenient_sync_async_over_all_share"], 4),
+            "numerator": base_x["lenient_sync_async"],
+            "denominator": base_m["handlers"],
+            "archived_claim": "9.9",
+            "status": "close",
+            "explanation": "The archived 9.9% is the async lenient numerator divided by all handlers, not the all-handler exposure share. It is 10.06% here.",
+        },
+        {
+            "metric": "async_handlers_transitive_sync_chain_pct",
+            "value_pct": round(base_x["transitive_sync_async_share"], 4),
+            "numerator": base_x["transitive_sync_async"],
+            "denominator": production_async,
+            "archived_claim": "",
+            "status": "transitive",
+            "explanation": "Sync function reachable through the dependency graph, depth <= 12. This is not the archived 16.0% definition.",
+        },
+        {
+            "metric": "all_handlers_transitive_sync_chain_pct",
+            "value_pct": round(base_x["transitive_sync_all_share"], 4),
+            "numerator": base_x["transitive_sync_all"],
+            "denominator": base_m["handlers"],
+            "archived_claim": "",
+            "status": "transitive",
+            "explanation": "Sync function reachable through the dependency graph, depth <= 12.",
+        },
+    ]
+    write_csv(out_dir / "baseline_reconciliation.csv", reconciliation)
+
+    dedup_x = exposure_bundle(kept_handlers, kept_edges, kept_scans, kept_bn)
+
     headline_rows = []
     for name, key, better_high in [
         ("handlers", "handlers", True),
         ("route_collaborator_total", "collaborators", True),
         ("handlers_with_zero_collaborators_pct", "zero_share", False),
-        ("async_handlers_with_sync_collaborator_pct", "async_sync_share", False),
+        ("async_handlers_with_direct_sync_collaborator_pct", "async_sync_share", False),
         ("sync_dependency_edges_pct", "sync_edge_share", False),
         ("graph_edges", "edges", True),
         ("get_db_edges", "get_db_edges", True),
@@ -1857,6 +2178,22 @@ def main() -> int:
             "after_router_app": router_m.get(key, ""),
             "after_dedup": dedup_m.get(key, ""),
             "preferred_direction": "higher" if better_high else "lower",
+        })
+    for name, key in [
+        ("handlers_with_direct_sync_collaborator_pct", "direct_sync_all_share"),
+        ("handlers_with_lenient_name_sync_collaborator_pct", "lenient_sync_all_share"),
+        ("handlers_with_transitive_sync_chain_pct", "transitive_sync_all_share"),
+        ("async_handlers_with_lenient_name_sync_collaborator_pct", "lenient_sync_async_share"),
+        ("async_lenient_sync_numerator_over_all_handlers_pct", "lenient_sync_async_over_all_share"),
+        ("async_handlers_with_transitive_sync_chain_pct", "transitive_sync_async_share"),
+    ]:
+        headline_rows.append({
+            "headline": name,
+            "baseline": base_x.get(key, ""),
+            "after_aliases": alias_x.get(key, ""),
+            "after_router_app": router_x.get(key, ""),
+            "after_dedup": dedup_x.get(key, ""),
+            "preferred_direction": "lower",
         })
     write_csv(out_dir / "headline_before_after.csv", headline_rows)
 
@@ -1903,14 +2240,18 @@ def main() -> int:
         "| File | Task |",
         "|---|---|",
         "| `baseline_regression.json` | Regression gate: lenient/strict >=99% baseline resolution and archived baseline checks |",
+        "| `baseline_reconciliation.csv` | Archived 59.7/9.9/16.0 reconciliation vs production, direct, lenient-name, and transitive measures |",
         "| `task1_aliases.csv` | 1. aliases and no-argument Depends (separate alias-defined Annotated vs aliased imports) |",
-        "| `task1_alias_summary.csv` | 1. share of handlers with alias-declared dependencies |",
+        "| `task1_alias_summary.csv` | 1. share of handlers and dependency sites with alias-declared dependencies |",
+        "| `task1_alias_handler_breakdown.csv` | 1. handler counts by alias construct; reconciles type-alias-only vs all alias-declared |",
+        "| `task1_alias_reconciliation.md` | 1. arithmetic for 11,226 vs 11,635 alias-declared handlers |",
         "| `task1_top_alias_names.csv` | 1. top alias names by handler uses |",
         "| `task1_blind_20_handlers.csv` | 1. blind 20-handler source line + extracted collaborators |",
         "| `task2_router_app.csv` | 2. router/app level dependencies (`calls_scanned`, `dependency_sites`) |",
         "| `task3_weighting.csv` | 3. pooled, repo-level, bootstrap, top-10 removed |",
         "| `task4_804_vs_1368.csv` | 4. no-native vs native group comparison (commit year from git log) |",
         "| `task4_blind_40.csv` | 4. blind 40-repo source-line sheet |",
+        "| `task4_report.md` | 4. group comparison and blind-sheet composition |",
         "| `task5_strata.csv` | 5. shares by size quartile |",
         "| `task5_duplicates.csv` | 5. near-duplicate clusters |",
         "| `task6_resolution.csv` | 6. edge origin × resolution mode × outcome |",
