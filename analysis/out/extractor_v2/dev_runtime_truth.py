@@ -15,7 +15,19 @@ def rec(fn):
  try: f=inspect.getsourcefile(fn) or ''
  except Exception: f=''
  return {'name':getattr(fn,'__name__',''),'qualified':f'{getattr(fn,"__module__","")}.{getattr(fn,"__qualname__","")}','kind':'function','file':f,'line':getattr(getattr(fn,'__code__',None),'co_firstlineno',0)}
-def deps_decl(ds): return [rec(getattr(d,'dependency',None)) for d in ds if getattr(d,'dependency',None)]
+def deps_decl(ds):
+ from fastapi.dependencies.utils import get_dependant
+ out=[]; seen=set()
+ def add(fn):
+  if fn is None: return
+  key=(getattr(fn,'__module__',''),getattr(fn,'__qualname__',getattr(fn,'__name__','')))
+  if key in seen: return
+  seen.add(key); out.append(rec(fn))
+  try: dd=get_dependant(path="",call=fn)
+  except Exception: return
+  for sub in dd.dependencies: add(getattr(sub,'call',None))
+ for d in ds: add(getattr(d,'dependency',None))
+ return out
 def deps_tree(ds):
  out=[]; stack=list(ds); seen=set()
  while stack:

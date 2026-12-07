@@ -22,12 +22,20 @@ def unwrap(d):
     return getattr(d,'dependency',d)
 
 def dep_records(deps):
-    "Record FastAPI Depends/Security declarations (objects with .dependency)."
-    out=[]
+    "Record FastAPI Depends/Security declarations and their sub-dependencies."
+    from fastapi.dependencies.utils import get_dependant
+    out=[]; seen=set()
+    def add(fn):
+        if fn is None: return
+        key=(getattr(fn,'__module__',''),getattr(fn,'__qualname__',getattr(fn,'__name__','')))
+        if key in seen: return
+        seen.add(key); out.append(rec(fn))
+        try: dd=get_dependant(path="",call=fn)
+        except Exception: return
+        for sub in dd.dependencies:
+            add(getattr(sub,'call',None))
     for d in deps:
-        fn=getattr(d,'dependency',None)
-        if fn is None: continue
-        out.append(rec(fn))
+        add(getattr(d,'dependency',None))
     return out
 
 def dependant_records(deps):
