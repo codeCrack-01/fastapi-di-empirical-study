@@ -1,0 +1,52 @@
+cores: server=[0, 2, 4] k6=[6] sampler=[6] offline=[1, 3, 5, 7]
+physical cores: server=[0, 2, 4] k6=[6]
+run  tag=main  ladder=200-1200 step100  graded_reps=12
+    study_cells=768 total=773 bands={'flat': 192, 'graded': 384, 'saturated': 192}
+out  /root/study/results/main
+resume: 24 successful cells already recorded, 0 permanently failed after 3 attempts
+  [1/773] s1_direct/sync@200 p99=1.530425ms fid=1 elapsed=0.9m eta=677m
+  [20/773] s2_depends/async@200 p99=1.424024ms fid=1 elapsed=17.5m eta=660m
+  [40/773] s4_container/sync@300 p99=1.965732ms fid=1 elapsed=35.1m eta=643m
+  [60/773] s2_depends/sync@300 p99=2.673898ms fid=1 elapsed=52.6m eta=625m
+  [80/773] s4_container/sync@400 p99=2.757373ms fid=0.9999166666666667 elapsed=70.2m eta=608m
+  [100/773] s2_depends/sync@400 p99=5.148189ms fid=1 elapsed=87.7m eta=590m
+  [120/773] s4_container/sync@400 p99=2.992434ms fid=0.9999166666666667 elapsed=105.2m eta=573m
+  [131/773] DRIFT-REF #1 after_cell=153 p99=1.459686ms fid=0.9998333333333334 elapsed=114.9m
+  [140/773] s1_direct/async@500 p99=4.566448ms fid=0.9998666666666667 elapsed=122.8m eta=555m
+  [160/773] s3_middleware/async@500 p99=9.015357ms fid=0.9998666666666667 elapsed=140.3m eta=538m
+  [180/773] s1_direct/async@600 p99=7.607609ms fid=0.9999444444444444 elapsed=157.8m eta=520m
+  [200/773] s3_middleware/async@600 p99=13.044365ms fid=0.9998888888888889 elapsed=175.4m eta=502m
+  [220/773] s1_direct/async@600 p99=7.728688ms fid=0.9998333333333334 elapsed=192.9m eta=485m
+  [240/773] s3_middleware/async@600 p99=14.099216ms fid=0.9997777777777778 elapsed=210.5m eta=467m
+  [260/773] s1_direct/async@600 p99=6.854717ms fid=0.9999444444444444 elapsed=228.0m eta=450m
+  [280/773] s3_middleware/async@700 p99=10.38245ms fid=0.9999047619047619 elapsed=245.5m eta=432m
+  [285/773] DRIFT-REF #2 after_cell=306 p99=1.450326ms fid=1 elapsed=249.9m
+  [300/773] s1_direct/sync@700 p99=7.97779ms fid=0.9999047619047619 elapsed=263.1m eta=415m
+  [320/773] s3_middleware/sync@700 p99=17.664913ms fid=0.9999047619047619 elapsed=280.6m eta=397m
+  [340/773] s1_direct/sync@700 p99=9.041674ms fid=0.9999523809523809 elapsed=298.2m eta=380m
+  [360/773] s3_middleware/sync@700 p99=20.882554ms fid=0.9999523809523809 elapsed=315.7m eta=362m
+  [380/773] s1_direct/sync@800 p99=10.078359ms fid=0.9997916666666666 elapsed=333.2m eta=345m
+  [400/773] s3_middleware/sync@800 p99=29.659042ms fid=0.9999583333333333 elapsed=350.8m eta=327m
+  [420/773] s1_direct/sync@800 p99=10.202958ms fid=0.9999166666666667 elapsed=368.3m eta=310m
+  [439/773] DRIFT-REF #3 after_cell=459 p99=1.490146ms fid=1 elapsed=385.0m
+  [440/773] s2_depends/async@800 p99=10.81923ms fid=0.9998333333333334 elapsed=385.9m eta=292m
+  [460/773] s4_container/async@800 p99=9.167274ms fid=0.9998333333333334 elapsed=403.4m eta=274m
+  [480/773] s2_depends/async@900 p99=23.05288ms fid=0.9999259259259259 elapsed=421.0m eta=257m
+  [500/773] s4_container/async@900 p99=13.719253ms fid=0.9999259259259259 elapsed=438.5m eta=239m
+  [520/773] s2_depends/async@900 p99=14.460463ms fid=0.9997037037037036 elapsed=456.1m eta=222m
+  [540/773] s4_container/async@900 p99=15.833075ms fid=0.9998518518518519 elapsed=473.7m eta=204m
+  [560/773] s2_depends/async@1000 p99=46.117962ms fid=1.0002 elapsed=491.3m eta=187m
+  [580/773] s4_container/async@1000 p99=29.136348589999976ms fid=0.9999 elapsed=508.9m eta=169m
+  [600/773] s2_depends/async@1000 p99=125.906712ms fid=0.9969 elapsed=526.5m eta=152m
+  [620/773] s4_container/async@1000 p99=26.703648ms fid=0.9998666666666667 elapsed=544.1m eta=134m
+  [640/773] s2_depends/async@1100 p99=2355.66665843ms fid=0.9722121212121212 elapsed=561.7m eta=117m
+  [660/773] s4_container/async@1100 p99=226.147615ms fid=1.001787878787879 elapsed=579.3m eta=99m
+  [680/773] s2_depends/async@1100 p99=1663.9174670100008ms fid=0.9656666666666667 elapsed=596.9m eta=82m
+  [700/773] s4_container/async@1200 p99=192.33652741999998ms fid=1.0001111111111112 elapsed=614.6m eta=64m
+  [720/773] s2_depends/async@1200 p99=2582.0962940499994ms fid=0.8888611111111111 elapsed=632.2m eta=47m
+  [740/773] s4_container/async@1200 p99=1670.6791035200017ms fid=0.9598333333333333 elapsed=649.9m eta=29m
+  [749/773] DRIFT-REF #4 after_cell=768 p99=1.636527ms fid=1 elapsed=657.8m
+
+done  ran=749 ok=749 failed=0 skipped_already_done=24 in 10.96h
+db    ec432e8211b9767a -> ec432e8211b9767a unchanged=True
+csv   /root/study/results/main/cells.csv

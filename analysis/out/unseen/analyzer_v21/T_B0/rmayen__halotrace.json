@@ -1,0 +1,249 @@
+{
+  "routes": [
+    {
+      "path": "/api/alerts",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "list_alerts",
+      "file": "app/api/alerts.py",
+      "line": 15,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.dependencies.get_db",
+          "file": "<external>",
+          "line": 0,
+          "kind": "external",
+          "is_async": null,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/api/alerts/{alert_id}",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "get_alert",
+      "file": "app/api/alerts.py",
+      "line": 43,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.dependencies.get_db",
+          "file": "<external>",
+          "line": 0,
+          "kind": "external",
+          "is_async": null,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/api/health",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "health_check",
+      "file": "app/api/health.py",
+      "line": 7,
+      "is_async": false,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/api/incidents",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "list_incidents",
+      "file": "app/api/incidents.py",
+      "line": 36,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.dependencies.get_db",
+          "file": "<external>",
+          "line": 0,
+          "kind": "external",
+          "is_async": null,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/api/incidents/{incident_id}",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "read_incident",
+      "file": "app/api/incidents.py",
+      "line": 73,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.dependencies.get_db",
+          "file": "<external>",
+          "line": 0,
+          "kind": "external",
+          "is_async": null,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/api/incidents/{incident_id}/status",
+      "methods": [
+        "PATCH"
+      ],
+      "endpoint": "patch_status",
+      "file": "app/api/incidents.py",
+      "line": 81,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.dependencies.get_db",
+          "file": "<external>",
+          "line": 0,
+          "kind": "external",
+          "is_async": null,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/api/incidents/{incident_id}/notes",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "post_note",
+      "file": "app/api/incidents.py",
+      "line": 97,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.dependencies.get_db",
+          "file": "<external>",
+          "line": 0,
+          "kind": "external",
+          "is_async": null,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/api/ingest/text",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "ingest_text",
+      "file": "app/api/ingestion.py",
+      "line": 31,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.dependencies.get_db",
+          "file": "<external>",
+          "line": 0,
+          "kind": "external",
+          "is_async": null,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.config.get_settings",
+          "file": "app/config.py",
+          "line": 28,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.dependencies.rate_limit_ingestion",
+          "file": "app/dependencies.py",
+          "line": 14,
+          "kind": "function",
+          "is_async": false,
+          "attached": "route_decorator",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/api/ingest/upload",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "upload_log",
+      "file": "app/api/ingestion.py",
+      "line": 42,
+      "is_async": true,
+      "providers": [
+        {
+          "qualified": "app.dependencies.get_db",
+          "file": "<external>",
+          "line": 0,
+          "kind": "external",
+          "is_async": null,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.config.get_settings",
+          "file": "app/config.py",
+          "line": 28,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.dependencies.rate_limit_ingestion",
+          "file": "app/dependencies.py",
+          "line": 14,
+          "kind": "function",
+          "is_async": false,
+          "attached": "route_decorator",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    }
+  ]
+}

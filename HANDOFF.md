@@ -367,3 +367,36 @@ Do not assume this is decided. Ask the user before spending time on it.
 - `glr/source_sheet.csv`, `glr/claim_sheet.csv`: still empty templates.
 - `rerun_kit/chain_depth_kit/chain_depth/run_chain_depth.py`: patched runner.
 - `chain_results/results_chain_depth_v2.tsv`: completed 65-cell run.
+
+## 12. Revision audit outputs (14 Dec 2026)
+
+Four provenance questions were answered without touching recorded outputs,
+frozen files, or the classifier. Read this directory first if a claim about the
+analyzer's misses or the v0.5 numbers comes up.
+
+- `analysis/out/revision_audit/T1_provider_bodies.md`: the 302 L5 strict false
+  negatives, one row per pair in `t1_missed_pairs.csv`, built from 13 distinct
+  provider definitions read from their bodies. 259 of 302 (85.8%) are
+  authentication or authorization checks; 95 remain and 79 of those are auth
+  once Secure-Sleuths is removed. Reproducer: `t1_provider_bodies.py`.
+- `analysis/out/revision_audit/T2_verify_jwt.md`: `verify_jwt` is
+  `src/api/auth.py:211` in Secure-Sleuths. 60 routes reach it through a
+  factory-returned closure. The analyzer stops at `provider_from_expr`, the
+  `ast.Call` branch of `analysis/out/extractor_v2/v2_1_extract.py` (lines
+  123-130): a local function callee is neither `class` nor `external`, so it
+  falls to `dotted(expr)` and records an empty-name provider.
+- `analysis/out/revision_audit/T3_manual_di_rule.md`: the seven conditions a
+  line must meet to count as a manual wiring site, in code order, plus the only
+  four sites that exist in `study_repos/corpus` (3 repos). A fifth does not
+  exist. The `local_di_alias` kind is effectively unreachable, and cross-file
+  classes are invisible because there is no import resolution.
+- `analysis/out/revision_audit/T4_provenance.md`: which commit produced each
+  v0.5 number. Two traps: `corpus/reports_v0.4/` is really a schema 0.2 /
+  extractor 0.2.1 pass, and `extractor/config.py` still declares 0.2.1 while all
+  v0.5 outputs declare 0.5.0. Also: the 2,179 input reports and the 3,584
+  cloned repositories are untracked, so `corpus_labels_v0.5.csv` cannot be
+  regenerated from a fresh clone.
+- Numbers that are cited as the S2 figure but differ: 1371 (`summary.md`, repos
+  with `Depends`), 1374 (`strategy_distribution.md`, branch a) and 1368 (the S2
+  label). Only 1368 is the classifier output.
+

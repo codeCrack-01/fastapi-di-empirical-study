@@ -37,12 +37,13 @@ sudo cpupower frequency-set -g performance
 ## 1. Build the pattern-3 object
 
 ```bash
-"$PYTHON" prepare.py --mb 50
+"$PYTHON" prepare.py --mb 100
 ```
 
-Record the printed size, SHA-256, and median load time. If the median load is
-below about 10 ms, rerun with `--mb 100` and record that instead. The number you
-choose is what the paper reports, so it has to be the one you actually used.
+Use 100 MB to match the completed runs: 104,857,728 bytes, sha256
+`64d8bf6e68b576273294d96463bd0d7b9fdeee520524ed0bcf7d2931a683aea5`.
+Record the printed size, hash, and median load time. The number you use is what
+the paper reports, so it has to be the one in the results.
 
 ## 2. Smoke test (about 2 minutes)
 
@@ -75,33 +76,30 @@ done
 
 ## 4. Pattern 3, pilot first (about 5 minutes)
 
-The rate has to be found on this machine, so run one repetition per rate and
-stop.
+The 200 to 1200 rps pilot was far above capacity and only produced k6 timeouts.
+Start low. The driver uses literal rates, so no variable can be empty:
 
 ```bash
-for r in 200 400 600 900 1200; do
-  "$PYTHON" run.py --version p3_per_request --rate "$r" --reps 1 \
-    --drift-every 0 --out results/p3_pilot.tsv
-done
+bash run_p3.sh pilot
+bash run_p3.sh knee
 ```
 
-Find the lowest rate where p99 crosses 50 ms or the achieved rate falls below
-the offered rate by more than 2%. That is the knee. Report it before continuing,
-because the full run uses half / at / double that value.
+The knee is the lowest rate where the achieved rate falls below 98% of the
+offered rate, or where p99 rises well above its below-capacity baseline. Do not
+compare p99 to 50 ms directly: the 50 ms delay is part of every baseline
+measurement. Send the pilot file back before the full run.
 
 ## 5. Pattern 3, full design (about 40 minutes)
 
-Replace `KNEE` with the number from the pilot.
+Pass three literal integers from the pilot:
 
 ```bash
-BELOW=$((KNEE / 2)); AT=$KNEE; ABOVE=$((KNEE * 2))
-for v in p3_per_request p3_startup; do
-  for r in "$BELOW" "$AT" "$ABOVE"; do
-    "$PYTHON" run.py --version "$v" --rate "$r" --reps 10 \
-      --drift-every 10 --out results/p3.tsv
-  done
-done
+bash run_p3.sh full BELOW AT ABOVE
 ```
+
+Replace `BELOW`, `AT`, and `ABOVE` with the three rates. If you forget, the
+driver stops with `must be a positive integer` before it starts any cell. It
+also enforces `BELOW < AT < ABOVE`. Do not use the old `KNEE` arithmetic block.
 
 ## Rules while running
 
@@ -110,11 +108,12 @@ done
 - A cell that should be below capacity but reports an achieved rate more than 2%
   under the offered rate, or any error, is a failed cell. Rerun it, and note it.
 - Do not edit the apps between cells. If you must change one, rerun the whole set.
-- Keep the whole `results/` folder, including `p3_pilot.tsv` and the
-  `.meta.json` files. They carry the host, core pinning, versions, model hash,
-  and delay.
+- Keep the whole `results/` folder, including `p3_pilot_low.tsv`,
+  `p3_full.tsv`, and the `.meta.json` files. They carry the host, core pinning,
+  versions, model hash, and delay.
 
 ## What to send back
 
-`results/p2.tsv`, `results/p3.tsv`, `results/p3_pilot.tsv`, the `.meta.json`
-files, and the output of `host_check.sh`. Nothing else.
+`results/p2.tsv`, `results/p3_pilot_low.tsv`, `results/p3_full.tsv`, the
+`.meta.json` files, and the output of `host_check.sh`. Do not send the old
+`p3.tsv`; it is corrupt.

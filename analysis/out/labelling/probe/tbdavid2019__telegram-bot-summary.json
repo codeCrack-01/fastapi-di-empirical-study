@@ -1,0 +1,140 @@
+{
+ "entry": "api:app",
+ "selection": "fallback:all FastAPI app objects",
+ "selection_source": "fallback:all FastAPI app objects",
+ "targets_tried": [],
+ "routes": [
+  {
+   "path": "/health",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "endpoint": {
+    "name": "health_check",
+    "qualname": "health_check",
+    "module": "api",
+    "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/repo/app/api.py",
+    "line": 66,
+    "status": "ok",
+    "error": null,
+    "code_name": "health_check",
+    "code_file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/repo/app/api.py",
+    "code_firstlineno": 66,
+    "has_wrapped": false,
+    "wrapped_name": null,
+    "wrapped_file": null,
+    "wrapped_line": null,
+    "wrapped_error": null
+   },
+   "providers": []
+  },
+  {
+   "path": "/api/v1/summarize",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "endpoint": {
+    "name": "api_summarize",
+    "qualname": "api_summarize",
+    "module": "api",
+    "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/repo/app/api.py",
+    "line": 70,
+    "status": "ok",
+    "error": null,
+    "code_name": "api_summarize",
+    "code_file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/repo/app/api.py",
+    "code_firstlineno": 70,
+    "has_wrapped": false,
+    "wrapped_name": null,
+    "wrapped_file": null,
+    "wrapped_line": null,
+    "wrapped_error": null
+   },
+   "providers": [
+    {
+     "qualified": "api.verify_token",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/repo/app/api.py",
+     "line": 45,
+     "detail_key": "api.verify_token|/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/repo/app/api.py|45|None"
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7f50187462a0>",
+     "file": null,
+     "line": null,
+     "detail_key": "<fastapi.security.http.HTTPBearer object at 0x7f50187462a0>|/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/venv/lib/python3.12/site-packages/fastapi/security/http.py|224|__call__"
+    }
+   ]
+  }
+ ],
+ "provider_details": {
+  "api.verify_token|/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/repo/app/api.py|45|None": {
+   "detail_key": "api.verify_token|/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/repo/app/api.py|45|None",
+   "qualified": "api.verify_token",
+   "provider_name": "verify_token",
+   "provider_kind": "function",
+   "raw_file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/repo/app/api.py",
+   "raw_line": 45,
+   "raw_error": null,
+   "definition_file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/repo/app/api.py",
+   "definition_line": 45,
+   "definition_error": null,
+   "called_method": null,
+   "method_file": null,
+   "method_line": null,
+   "body_source": "def verify_token(credentials: HTTPAuthorizationCredentials = Depends(security)):\n    token = credentials.credentials\n    if not token or not any(secrets.compare_digest(token, valid_t) for valid_t in valid_tokens):\n        logger.warning(\"Unauthorized API access attempt with invalid token.\")\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=\"Invalid or missing API token.\"\n        )\n    return token\n"
+  },
+  "<fastapi.security.http.HTTPBearer object at 0x7f50187462a0>|/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/venv/lib/python3.12/site-packages/fastapi/security/http.py|224|__call__": {
+   "detail_key": "<fastapi.security.http.HTTPBearer object at 0x7f50187462a0>|/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/venv/lib/python3.12/site-packages/fastapi/security/http.py|224|__call__",
+   "qualified": "<fastapi.security.http.HTTPBearer object at 0x7f50187462a0>",
+   "provider_name": "HTTPBearer object at 0x7f50187462a0>",
+   "provider_kind": "callable_object",
+   "raw_file": null,
+   "raw_line": null,
+   "raw_error": "file: TypeError: module, class, method, function, traceback, frame, or code object was expected, got HTTPBearer; line: TypeError: module, class, method, function, traceback, frame, or code object was expected, got HTTPBearer",
+   "definition_file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/venv/lib/python3.12/site-packages/fastapi/security/http.py",
+   "definition_line": 224,
+   "definition_error": null,
+   "called_method": "__call__",
+   "method_file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/venv/lib/python3.12/site-packages/fastapi/security/http.py",
+   "method_line": 305,
+   "body_source": "    async def __call__(\n        self, request: HTTPConnection\n    ) -> HTTPAuthorizationCredentials | None:\n        authorization = request.headers.get(\"Authorization\")\n        scheme, credentials = get_authorization_scheme_param(authorization)\n        if not (authorization and scheme and credentials):\n            if self.auto_error:\n                raise self.make_not_authenticated_error()\n            else:\n                return None\n        if scheme.lower() != \"bearer\":\n            if self.auto_error:\n                raise self.make_not_authenticated_error()\n            else:\n                return None\n        return HTTPAuthorizationCredentials(scheme=scheme, credentials=credentials)\n"
+  },
+  "app.api.verify_token|/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/repo/app/api.py|45|None": {
+   "detail_key": "app.api.verify_token|/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/repo/app/api.py|45|None",
+   "qualified": "app.api.verify_token",
+   "provider_name": "verify_token",
+   "provider_kind": "function",
+   "raw_file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/repo/app/api.py",
+   "raw_line": 45,
+   "raw_error": null,
+   "definition_file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/repo/app/api.py",
+   "definition_line": 45,
+   "definition_error": null,
+   "called_method": null,
+   "method_file": null,
+   "method_line": null,
+   "body_source": "def verify_token(credentials: HTTPAuthorizationCredentials = Depends(security)):\n    token = credentials.credentials\n    if not token or not any(secrets.compare_digest(token, valid_t) for valid_t in valid_tokens):\n        logger.warning(\"Unauthorized API access attempt with invalid token.\")\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail=\"Invalid or missing API token.\"\n        )\n    return token\n"
+  },
+  "<fastapi.security.http.HTTPBearer object at 0x7f5018746c30>|/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/venv/lib/python3.12/site-packages/fastapi/security/http.py|224|__call__": {
+   "detail_key": "<fastapi.security.http.HTTPBearer object at 0x7f5018746c30>|/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/venv/lib/python3.12/site-packages/fastapi/security/http.py|224|__call__",
+   "qualified": "<fastapi.security.http.HTTPBearer object at 0x7f5018746c30>",
+   "provider_name": "HTTPBearer object at 0x7f5018746c30>",
+   "provider_kind": "callable_object",
+   "raw_file": null,
+   "raw_line": null,
+   "raw_error": "file: TypeError: module, class, method, function, traceback, frame, or code object was expected, got HTTPBearer; line: TypeError: module, class, method, function, traceback, frame, or code object was expected, got HTTPBearer",
+   "definition_file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/venv/lib/python3.12/site-packages/fastapi/security/http.py",
+   "definition_line": 224,
+   "definition_error": null,
+   "called_method": "__call__",
+   "method_file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/tbdavid2019__telegram-bot-summary/venv/lib/python3.12/site-packages/fastapi/security/http.py",
+   "method_line": 305,
+   "body_source": "    async def __call__(\n        self, request: HTTPConnection\n    ) -> HTTPAuthorizationCredentials | None:\n        authorization = request.headers.get(\"Authorization\")\n        scheme, credentials = get_authorization_scheme_param(authorization)\n        if not (authorization and scheme and credentials):\n            if self.auto_error:\n                raise self.make_not_authenticated_error()\n            else:\n                return None\n        if scheme.lower() != \"bearer\":\n            if self.auto_error:\n                raise self.make_not_authenticated_error()\n            else:\n                return None\n        return HTTPAuthorizationCredentials(scheme=scheme, credentials=credentials)\n"
+  }
+ },
+ "errors": []
+}

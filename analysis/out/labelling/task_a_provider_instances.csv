@@ -1,0 +1,260 @@
+instance_id,definition_id,application,provider_name,provider_kind,definition_file,definition_line,instance_repr,runtime_object_id,constructor_arguments,constructor_arguments_source,init_signature,auto_error,instance_state,endpoint_count,pair_count,endpoint_ids,endpoints,same_definition_instance_count,rejection_difference_within_definition,split_reason,body,is_authorization
+I001,D006,Garrettc123__APEX-AI-ENGINE,HTTPBearer,callable_object,venv/lib/python3.12/site-packages/fastapi/security/http.py,220,<fastapi.security.http.HTTPBearer object at 0x7ffbc02fe420>,140719237882912,"{""auto_error"": false, ""model"": ""HTTPBearer(type_=<SecuritySchemeType.http: 'http'>, description=None, scheme='bearer', bearerFormat=None)"", ""scheme_name"": ""HTTPBearer""}",runtime instance __dict__,"(*, bearerFormat: Annotated[Optional[str], Doc('Bearer token format.')] = None, scheme_name: Annotated[Optional[str], Doc('\n                Security scheme name.\n\n                It will be included in the generated OpenAPI (e.g. visible at `/docs`).\n                ')] = None, description: Annotated[Optional[str], Doc('\n                Security scheme description.\n\n                It will be included in the generated OpenAPI (e.g. visible at `/docs`).\n                ')] = None, auto_error: Annotated[bool, Doc('\n                By default, if the HTTP Bearer token not provided (in an\n                `Authorization` header), `HTTPBearer` will automatically cancel the\n                request and send the client an error.\n\n                If `auto_error` is set to `False`, when the HTTP Bearer token\n                is not available, instead of erroring out, the dependency result will\n                be `None`.\n\n                This is useful when you want to have optional authentication.\n\n                It is also useful when you want to have authentication that can be\n                provided in one of multiple optional ways (for example, in an HTTP\n                Bearer token or in a cookie).\n                ')] = True)",False,"{""auto_error"": false, ""model"": ""HTTPBearer(type_=<SecuritySchemeType.http: 'http'>, description=None, scheme='bearer', bearerFormat=None)"", ""scheme_name"": ""HTTPBearer""}",1,1,E0203,POST /api/v1/agents/trigger,2,yes,"auto_error differs across instances (False, True); HTTPBearer.__call__ raises HTTP 403 when auto_error=True and returns None when auto_error=False (Garrett installed FastAPI: venv/lib/python3.12/site-packages/fastapi/security/http.py:307-320).","    async def __call__(
+        self, request: Request
+    ) -> Optional[HTTPAuthorizationCredentials]:
+        authorization = request.headers.get(""Authorization"")
+        scheme, credentials = get_authorization_scheme_param(authorization)
+        if not (authorization and scheme and credentials):
+            if self.auto_error:
+                raise HTTPException(
+                    status_code=HTTP_403_FORBIDDEN, detail=""Not authenticated""
+                )
+            else:
+                return None
+        if scheme.lower() != ""bearer"":
+            if self.auto_error:
+                raise HTTPException(
+                    status_code=HTTP_403_FORBIDDEN,
+                    detail=""Invalid authentication credentials"",
+                )
+            else:
+                return None
+        return HTTPAuthorizationCredentials(scheme=scheme, credentials=credentials)
+",
+I002,D006,Garrettc123__APEX-AI-ENGINE,HTTPBearer,callable_object,venv/lib/python3.12/site-packages/fastapi/security/http.py,220,<fastapi.security.http.HTTPBearer object at 0x7ffbbf309700>,140719221151488,"{""auto_error"": true, ""model"": ""HTTPBearer(type_=<SecuritySchemeType.http: 'http'>, description=None, scheme='bearer', bearerFormat=None)"", ""scheme_name"": ""HTTPBearer""}",runtime instance __dict__,"(*, bearerFormat: Annotated[Optional[str], Doc('Bearer token format.')] = None, scheme_name: Annotated[Optional[str], Doc('\n                Security scheme name.\n\n                It will be included in the generated OpenAPI (e.g. visible at `/docs`).\n                ')] = None, description: Annotated[Optional[str], Doc('\n                Security scheme description.\n\n                It will be included in the generated OpenAPI (e.g. visible at `/docs`).\n                ')] = None, auto_error: Annotated[bool, Doc('\n                By default, if the HTTP Bearer token not provided (in an\n                `Authorization` header), `HTTPBearer` will automatically cancel the\n                request and send the client an error.\n\n                If `auto_error` is set to `False`, when the HTTP Bearer token\n                is not available, instead of erroring out, the dependency result will\n                be `None`.\n\n                This is useful when you want to have optional authentication.\n\n                It is also useful when you want to have authentication that can be\n                provided in one of multiple optional ways (for example, in an HTTP\n                Bearer token or in a cookie).\n                ')] = True)",True,"{""auto_error"": true, ""model"": ""HTTPBearer(type_=<SecuritySchemeType.http: 'http'>, description=None, scheme='bearer', bearerFormat=None)"", ""scheme_name"": ""HTTPBearer""}",1,1,E0201,GET /api/v1/auth/me,2,yes,"auto_error differs across instances (False, True); HTTPBearer.__call__ raises HTTP 403 when auto_error=True and returns None when auto_error=False (Garrett installed FastAPI: venv/lib/python3.12/site-packages/fastapi/security/http.py:307-320).","    async def __call__(
+        self, request: Request
+    ) -> Optional[HTTPAuthorizationCredentials]:
+        authorization = request.headers.get(""Authorization"")
+        scheme, credentials = get_authorization_scheme_param(authorization)
+        if not (authorization and scheme and credentials):
+            if self.auto_error:
+                raise HTTPException(
+                    status_code=HTTP_403_FORBIDDEN, detail=""Not authenticated""
+                )
+            else:
+                return None
+        if scheme.lower() != ""bearer"":
+            if self.auto_error:
+                raise HTTPException(
+                    status_code=HTTP_403_FORBIDDEN,
+                    detail=""Invalid authentication credentials"",
+                )
+            else:
+                return None
+        return HTTPAuthorizationCredentials(scheme=scheme, credentials=credentials)
+",
+I003,D019,Secure-Sleuths__DHRUVA,HTTPBearer,callable_object,venv/lib/python3.12/site-packages/fastapi/security/http.py,222,<fastapi.security.http.HTTPBearer object at 0x7f5c54080500>,140034523530496,"{""auto_error"": true, ""model"": ""HTTPBearer(type_=<SecuritySchemeType.http: 'http'>, description=None, scheme='bearer', bearerFormat=None)"", ""scheme_name"": ""HTTPBearer""}",runtime instance __dict__,"(*, bearerFormat: Annotated[str | None, Doc('Bearer token format.')] = None, scheme_name: Annotated[str | None, Doc('\n                Security scheme name.\n\n                It will be included in the generated OpenAPI (e.g. visible at `/docs`).\n                ')] = None, description: Annotated[str | None, Doc('\n                Security scheme description.\n\n                It will be included in the generated OpenAPI (e.g. visible at `/docs`).\n                ')] = None, auto_error: Annotated[bool, Doc('\n                By default, if the HTTP Bearer token is not provided (in an\n                `Authorization` header), `HTTPBearer` will automatically cancel the\n                request and send the client an error.\n\n                If `auto_error` is set to `False`, when the HTTP Bearer token\n                is not available, instead of erroring out, the dependency result will\n                be `None`.\n\n                This is useful when you want to have optional authentication.\n\n                It is also useful when you want to have authentication that can be\n                provided in one of multiple optional ways (for example, in an HTTP\n                Bearer token or in a cookie).\n                ')] = True)",True,"{""auto_error"": true, ""model"": ""HTTPBearer(type_=<SecuritySchemeType.http: 'http'>, description=None, scheme='bearer', bearerFormat=None)"", ""scheme_name"": ""HTTPBearer""}",1,1,E0289,POST /api/auth/logout,3,no,no rejection-behaviour difference detected; 3 distinct instances have the same auto_error=True and state.,"    async def __call__(self, request: Request) -> HTTPAuthorizationCredentials | None:
+        authorization = request.headers.get(""Authorization"")
+        scheme, credentials = get_authorization_scheme_param(authorization)
+        if not (authorization and scheme and credentials):
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        if scheme.lower() != ""bearer"":
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        return HTTPAuthorizationCredentials(scheme=scheme, credentials=credentials)
+",
+I004,D019,Secure-Sleuths__DHRUVA,HTTPBearer,callable_object,venv/lib/python3.12/site-packages/fastapi/security/http.py,222,<fastapi.security.http.HTTPBearer object at 0x7f5c568cf470>,140034565796976,"{""auto_error"": true, ""model"": ""HTTPBearer(type_=<SecuritySchemeType.http: 'http'>, description=None, scheme='bearer', bearerFormat=None)"", ""scheme_name"": ""HTTPBearer""}",runtime instance __dict__,"(*, bearerFormat: Annotated[str | None, Doc('Bearer token format.')] = None, scheme_name: Annotated[str | None, Doc('\n                Security scheme name.\n\n                It will be included in the generated OpenAPI (e.g. visible at `/docs`).\n                ')] = None, description: Annotated[str | None, Doc('\n                Security scheme description.\n\n                It will be included in the generated OpenAPI (e.g. visible at `/docs`).\n                ')] = None, auto_error: Annotated[bool, Doc('\n                By default, if the HTTP Bearer token is not provided (in an\n                `Authorization` header), `HTTPBearer` will automatically cancel the\n                request and send the client an error.\n\n                If `auto_error` is set to `False`, when the HTTP Bearer token\n                is not available, instead of erroring out, the dependency result will\n                be `None`.\n\n                This is useful when you want to have optional authentication.\n\n                It is also useful when you want to have authentication that can be\n                provided in one of multiple optional ways (for example, in an HTTP\n                Bearer token or in a cookie).\n                ')] = True)",True,"{""auto_error"": true, ""model"": ""HTTPBearer(type_=<SecuritySchemeType.http: 'http'>, description=None, scheme='bearer', bearerFormat=None)"", ""scheme_name"": ""HTTPBearer""}",107,107,E0289;E0290;E0291;E0292;E0293;E0294;E0295;E0296;E0297;E0298;E0299;E0300;E0301;E0302;E0303;E0304;E0305;E0306;E0307;E0308;E0309;E0310;E0311;E0312;E0313;E0314;E0315;E0316;E0317;E0318;E0319;E0320;E0321;E0322;E0323;E0324;E0325;E0326;E0327;E0328;E0329;E0330;E0331;E0332;E0333;E0334;E0335;E0336;E0337;E0338;E0339;E0340;E0341;E0342;E0343;E0344;E0345;E0346;E0347;E0348;E0349;E0350;E0351;E0352;E0353;E0354;E0355;E0356;E0357;E0358;E0359;E0360;E0361;E0362;E0363;E0364;E0365;E0366;E0367;E0368;E0369;E0370;E0371;E0372;E0373;E0374;E0375;E0376;E0377;E0378;E0379;E0380;E0381;E0382;E0383;E0384;E0385;E0386;E0388;E0389;E0390;E0391;E0392;E0393;E0394;E0395;E0396,POST /api/auth/logout;GET /api/dashboard/stats;GET /api/dashboard/metrics/{metric_name};GET /api/triage/decisions;GET /api/triage/decisions/{decision_id};GET /api/triage/pending-review;POST /api/triage/review;GET /api/triage/decisions/{decision_id}/audit-trail;GET /api/triage/decisions/{decision_id}/reviews;POST /api/triage/decisions/{decision_id}/claim;POST /api/triage/decisions/{decision_id}/unclaim;GET /api/triage/rule-stats/{rule_id};GET /api/triage/decisions/{decision_id}/raw-alert;GET /api/triage/decisions/{decision_id}/playbook;GET /api/incidents;GET /api/incidents/sla-at-risk;GET /api/incidents/interesting;GET /api/incidents/{incident_id};POST /api/incidents/{incident_id}/assign;POST /api/incidents/{incident_id}/status;POST /api/incidents/{incident_id}/propagate-verdict;POST /api/incidents/{incident_id}/note;POST /api/incidents/{incident_id}/plain-summary;POST /api/incidents/{incident_id}/help-request;POST /api/incidents/batch-plain-summary;POST /api/incidents/merge;POST /api/incidents/{incident_id}/escalate;POST /api/incidents/{incident_id}/evidence;GET /api/incidents/{incident_id}/sla;POST /api/incidents/{incident_id}/review;GET /api/incidents/{incident_id}/review;POST /api/incidents/{incident_id}/flag-interesting;GET /api/campaigns;GET /api/campaigns/{attack_chain_id};GET /api/overview/summary;GET /api/admin/users;POST /api/admin/users;POST /api/admin/users/{user_id};GET /api/admin/audit-log;GET /api/my/audit-log;POST /api/my/password;GET /api/my/workspace;GET /api/admin/config;GET /api/admin/anon-mappings;GET /api/admin/anon-mappings/lookup;GET /api/license/status;GET /api/license/tier-info;GET /api/admin/tenants;GET /api/admin/tenants/{tenant_id};POST /api/admin/tenants;PUT /api/admin/tenants/{tenant_id};GET /api/admin/tenants/{tenant_id}/agents;POST /api/admin/tenants/{tenant_id}/agents;DELETE /api/admin/tenants/{tenant_id}/agents/{agent_id};GET /api/admin/governance/charter;GET /api/admin/governance/data-access;GET /api/admin/settings/assets;POST /api/admin/settings/assets/discover;POST /api/admin/settings/assets;PUT /api/admin/settings/assets/{asset_id};DELETE /api/admin/settings/assets/{asset_id};GET /api/admin/decision-cache;PATCH /api/admin/decision-cache/{cache_id};DELETE /api/admin/decision-cache/{cache_id};POST /api/admin/decision-cache/purge;GET /api/admin/settings/identities;POST /api/admin/settings/identities;PUT /api/admin/settings/identities/{identity_id};DELETE /api/admin/settings/identities/{identity_id};GET /api/admin/settings/local-iocs;POST /api/admin/settings/local-iocs;DELETE /api/admin/settings/local-iocs/{ioc_id};POST /api/admin/settings/reload-enrichers;GET /api/admin/diagnostics/triage-failures;POST /api/admin/diagnostics/triage-failures/clear;GET /api/agents;GET /api/agents/{agent_id};GET /api/agents/{agent_id}/processes;GET /api/agents/{agent_id}/ports;GET /api/agents/{agent_id}/packages;GET /api/agents/{agent_id}/sca;GET /api/agents/{agent_id}/sca/{policy_id};GET /api/agents/{agent_id}/syscheck;GET /api/agents/{agent_id}/rootcheck;GET /api/agents/{agent_id}/registry;GET /api/groups;GET /api/mitre/coverage;GET /api/mitre/gaps;GET /api/mitre/summary;GET /api/mitre/incident/{incident_id};GET /api/mitre/technique/{technique_id};GET /api/kb/search;GET /api/kb/documents;GET /api/kb/stats;GET /api/kb/documents/{doc_id};POST /api/kb/documents;PUT /api/kb/documents/{doc_id};DELETE /api/kb/documents/{doc_id};GET /api/health/pipeline;GET /api/health/llm;GET /api/health/log-sources;POST /api/guidance/reload;GET /api/threat-intel/stats;GET /api/threat-intel/feeds;POST /api/threat-intel/collect;GET /api/threat-intel/ioc/{ioc_value:path};GET /api/threat-intel/cve,3,no,no rejection-behaviour difference detected; 3 distinct instances have the same auto_error=True and state.,"    async def __call__(self, request: Request) -> HTTPAuthorizationCredentials | None:
+        authorization = request.headers.get(""Authorization"")
+        scheme, credentials = get_authorization_scheme_param(authorization)
+        if not (authorization and scheme and credentials):
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        if scheme.lower() != ""bearer"":
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        return HTTPAuthorizationCredentials(scheme=scheme, credentials=credentials)
+",
+I005,D019,Secure-Sleuths__DHRUVA,HTTPBearer,callable_object,venv/lib/python3.12/site-packages/fastapi/security/http.py,222,<fastapi.security.http.HTTPBearer object at 0x7f5c4f726630>,140034446616112,"{""auto_error"": true, ""model"": ""HTTPBearer(type_=<SecuritySchemeType.http: 'http'>, description=None, scheme='bearer', bearerFormat=None)"", ""scheme_name"": ""HTTPBearer""}",runtime instance __dict__,"(*, bearerFormat: Annotated[str | None, Doc('Bearer token format.')] = None, scheme_name: Annotated[str | None, Doc('\n                Security scheme name.\n\n                It will be included in the generated OpenAPI (e.g. visible at `/docs`).\n                ')] = None, description: Annotated[str | None, Doc('\n                Security scheme description.\n\n                It will be included in the generated OpenAPI (e.g. visible at `/docs`).\n                ')] = None, auto_error: Annotated[bool, Doc('\n                By default, if the HTTP Bearer token is not provided (in an\n                `Authorization` header), `HTTPBearer` will automatically cancel the\n                request and send the client an error.\n\n                If `auto_error` is set to `False`, when the HTTP Bearer token\n                is not available, instead of erroring out, the dependency result will\n                be `None`.\n\n                This is useful when you want to have optional authentication.\n\n                It is also useful when you want to have authentication that can be\n                provided in one of multiple optional ways (for example, in an HTTP\n                Bearer token or in a cookie).\n                ')] = True)",True,"{""auto_error"": true, ""model"": ""HTTPBearer(type_=<SecuritySchemeType.http: 'http'>, description=None, scheme='bearer', bearerFormat=None)"", ""scheme_name"": ""HTTPBearer""}",1,1,E0329,POST /api/my/password,3,no,no rejection-behaviour difference detected; 3 distinct instances have the same auto_error=True and state.,"    async def __call__(self, request: Request) -> HTTPAuthorizationCredentials | None:
+        authorization = request.headers.get(""Authorization"")
+        scheme, credentials = get_authorization_scheme_param(authorization)
+        if not (authorization and scheme and credentials):
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        if scheme.lower() != ""bearer"":
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        return HTTPAuthorizationCredentials(scheme=scheme, credentials=credentials)
+",
+I006,D025,Tanush-Jain__kelan,HTTPBearer,callable_object,venv/lib/python3.12/site-packages/fastapi/security/http.py,222,<fastapi.security.http.HTTPBearer object at 0x7f98cbde73b0>,140294232110000,"{""auto_error"": false, ""model"": ""HTTPBearer(type_=<SecuritySchemeType.http: 'http'>, description=None, scheme='bearer', bearerFormat=None)"", ""scheme_name"": ""HTTPBearer""}",runtime instance __dict__,"(*, bearerFormat: Annotated[str | None, Doc('Bearer token format.')] = None, scheme_name: Annotated[str | None, Doc('\n                Security scheme name.\n\n                It will be included in the generated OpenAPI (e.g. visible at `/docs`).\n                ')] = None, description: Annotated[str | None, Doc('\n                Security scheme description.\n\n                It will be included in the generated OpenAPI (e.g. visible at `/docs`).\n                ')] = None, auto_error: Annotated[bool, Doc('\n                By default, if the HTTP Bearer token is not provided (in an\n                `Authorization` header), `HTTPBearer` will automatically cancel the\n                request and send the client an error.\n\n                If `auto_error` is set to `False`, when the HTTP Bearer token\n                is not available, instead of erroring out, the dependency result will\n                be `None`.\n\n                This is useful when you want to have optional authentication.\n\n                It is also useful when you want to have authentication that can be\n                provided in one of multiple optional ways (for example, in an HTTP\n                Bearer token or in a cookie).\n                ')] = True)",False,"{""auto_error"": false, ""model"": ""HTTPBearer(type_=<SecuritySchemeType.http: 'http'>, description=None, scheme='bearer', bearerFormat=None)"", ""scheme_name"": ""HTTPBearer""}",10,10,E0579;E0580;E0581;E0582;E0583;E0584;E0585;E0586;E0587;E0588,GET /api/auth/me;GET /api/entities;POST /api/entities;GET /api/entities/{id};DELETE /api/entities/{id};PUT /api/entities/{id}/quarantine;PUT /api/entities/{id}/release;POST /api/entities/{id}/test-session;GET /api/sessions;POST /api/config/verify-key,1,no,,"    async def __call__(self, request: Request) -> HTTPAuthorizationCredentials | None:
+        authorization = request.headers.get(""Authorization"")
+        scheme, credentials = get_authorization_scheme_param(authorization)
+        if not (authorization and scheme and credentials):
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        if scheme.lower() != ""bearer"":
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        return HTTPAuthorizationCredentials(scheme=scheme, credentials=credentials)
+",
+I007,D026,Thepizzapie__BuildersGate,Page,class,bgate_ui/api.py,227,<class 'bgate_ui.api.Page'>,904331056,"{""init_signature"": ""(limit: 'int' = Query(100), offset: 'int' = Query(0)) -> 'None'"", ""note"": ""class provider; no preconstructed instance at app startup; FastAPI constructs it per request""}",class signature; no startup instance,"(limit: 'int' = Query(100), offset: 'int' = Query(0)) -> 'None'",,{},13,13,E0670;E0672;E0701;E0743;E0752;E0764;E0882;E0892;E0895;E0911;E0914;E0918;E0929,GET /api/decisions;GET /api/not-building;GET /api/jobs;GET /api/orchestrator/overview;GET /api/playtest/qa-queue;GET /api/qa-bots/runs;GET /api/lore;GET /api/activity;GET /api/queue;GET /api/agents;GET /api/artifacts;GET /api/assets/workspace;GET /api/playtest/{session_id},1,no,,"    def __init__(self, limit: int = Query(DEFAULT_LIMIT, ge=1, le=MAX_LIMIT),
+                 offset: int = Query(0, ge=0)) -> None:
+        self.limit = min(int(limit), MAX_LIMIT)
+        self.offset = max(0, int(offset))
+",
+I008,D037,ejupi-djenis30__careeros-local,APIKeyHeader,callable_object,venv/lib/python3.12/site-packages/fastapi/security/api_key.py,147,<fastapi.security.api_key.APIKeyHeader object at 0x7fcbbdc549b0>,140513038911920,"{""auto_error"": false, ""model"": ""APIKey(type_=<SecuritySchemeType.apiKey: 'apiKey'>, description='Per-launch native-shell secret. The middleware enforces it in desktop mode; explicit browser development disables that boundary.', in_=<APIKeyIn.header: 'header'>, name='X-CareerOS-Session')"", ""scheme_name"": ""desktopSession""}",runtime instance __dict__,"(*, name: Annotated[str, Doc('Header name.')], scheme_name: Annotated[str | None, Doc('\n                Security scheme name.\n\n                It will be included in the generated OpenAPI (e.g. visible at `/docs`).\n                ')] = None, description: Annotated[str | None, Doc('\n                Security scheme description.\n\n                It will be included in the generated OpenAPI (e.g. visible at `/docs`).\n                ')] = None, auto_error: Annotated[bool, Doc('\n                By default, if the header is not provided, `APIKeyHeader` will\n                automatically cancel the request and send the client an error.\n\n                If `auto_error` is set to `False`, when the header is not available,\n                instead of erroring out, the dependency result will be `None`.\n\n                This is useful when you want to have optional authentication.\n\n                It is also useful when you want to have authentication that can be\n                provided in one of multiple optional ways (for example, in a header or\n                in an HTTP Bearer token).\n                ')] = True)",False,"{""auto_error"": false, ""model"": ""APIKey(type_=<SecuritySchemeType.apiKey: 'apiKey'>, description='Per-launch native-shell secret. The middleware enforces it in desktop mode; explicit browser development disables that boundary.', in_=<APIKeyIn.header: 'header'>, name='X-CareerOS-Session')"", ""scheme_name"": ""desktopSession""}",3,3,E0965;E0966;E0967,GET /api/v1/automation/grants;POST /api/v1/automation/grants;POST /api/v1/automation/grants/{grant_id}/revoke,1,no,,"    async def __call__(self, request: Request) -> str | None:
+        api_key = request.headers.get(self.model.name)
+        return self.check_api_key(api_key)
+",
+I009,D038,ejupi-djenis30__careeros-local,OAuth2PasswordRequestForm,class,venv/lib/python3.12/site-packages/fastapi/security/oauth2.py,14,<class 'fastapi.security.oauth2.OAuth2PasswordRequestForm'>,199340960,"{""init_signature"": ""(*, grant_type: Annotated[str | None, Form(PydanticUndefined), Doc('\\n                The OAuth2 spec says it is required and MUST be the fixed string\\n                \""password\"". Nevertheless, this dependency class is permissive and\\n                allows not passing it. If you want to enforce it, use instead the\\n                `OAuth2PasswordRequestFormStrict` dependency.\\n\\n                Read more about it in the\\n                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).\\n                ')] = None, username: Annotated[str, Form(PydanticUndefined), Doc('\\n                `username` string. The OAuth2 spec requires the exact field name\\n                `username`.\\n\\n                Read more about it in the\\n                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).\\n                ')], password: Annotated[str, Form(PydanticUndefined), Doc('\\n                `password` string. The OAuth2 spec requires the exact field name\\n                `password`.\\n\\n                Read more about it in the\\n                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).\\n                ')], scope: Annotated[str, Form(PydanticUndefined), Doc('\\n                A single string with actually several scopes separated by spaces. Each\\n                scope is also a string.\\n\\n                For example, a single string with:\\n\\n                ```python\\n                \""items:read items:write users:read profile openid\""\\n                ````\\n\\n                would represent the scopes:\\n\\n                * `items:read`\\n                * `items:write`\\n                * `users:read`\\n                * `profile`\\n                * `openid`\\n\\n                Read more about it in the\\n                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).\\n                ')] = '', client_id: Annotated[str | None, Form(PydanticUndefined), Doc(\""\\n                If there's a `client_id`, it can be sent as part of the form fields.\\n                But the OAuth2 specification recommends sending the `client_id` and\\n                `client_secret` (if any) using HTTP Basic auth.\\n                \"")] = None, client_secret: Annotated[str | None, Form(PydanticUndefined), Doc(\""\\n                If there's a `client_secret` (and a `client_id`), they can be sent\\n                as part of the form fields. But the OAuth2 specification recommends\\n                sending the `client_id` and `client_secret` (if any) using HTTP Basic\\n                auth.\\n                \"")] = None)"", ""note"": ""class provider; no preconstructed instance at app startup; FastAPI constructs it per request""}",class signature; no startup instance,"(*, grant_type: Annotated[str | None, Form(PydanticUndefined), Doc('\n                The OAuth2 spec says it is required and MUST be the fixed string\n                ""password"". Nevertheless, this dependency class is permissive and\n                allows not passing it. If you want to enforce it, use instead the\n                `OAuth2PasswordRequestFormStrict` dependency.\n\n                Read more about it in the\n                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).\n                ')] = None, username: Annotated[str, Form(PydanticUndefined), Doc('\n                `username` string. The OAuth2 spec requires the exact field name\n                `username`.\n\n                Read more about it in the\n                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).\n                ')], password: Annotated[str, Form(PydanticUndefined), Doc('\n                `password` string. The OAuth2 spec requires the exact field name\n                `password`.\n\n                Read more about it in the\n                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).\n                ')], scope: Annotated[str, Form(PydanticUndefined), Doc('\n                A single string with actually several scopes separated by spaces. Each\n                scope is also a string.\n\n                For example, a single string with:\n\n                ```python\n                ""items:read items:write users:read profile openid""\n                ````\n\n                would represent the scopes:\n\n                * `items:read`\n                * `items:write`\n                * `users:read`\n                * `profile`\n                * `openid`\n\n                Read more about it in the\n                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).\n                ')] = '', client_id: Annotated[str | None, Form(PydanticUndefined), Doc(""\n                If there's a `client_id`, it can be sent as part of the form fields.\n                But the OAuth2 specification recommends sending the `client_id` and\n                `client_secret` (if any) using HTTP Basic auth.\n                "")] = None, client_secret: Annotated[str | None, Form(PydanticUndefined), Doc(""\n                If there's a `client_secret` (and a `client_id`), they can be sent\n                as part of the form fields. But the OAuth2 specification recommends\n                sending the `client_id` and `client_secret` (if any) using HTTP Basic\n                auth.\n                "")] = None)",,{},1,1,E0969,POST /api/v1/auth/login,1,no,,"    def __init__(
+        self,
+        *,
+        grant_type: Annotated[
+            str | None,
+            Form(pattern=""^password$""),
+            Doc(
+                """"""
+                The OAuth2 spec says it is required and MUST be the fixed string
+                ""password"". Nevertheless, this dependency class is permissive and
+                allows not passing it. If you want to enforce it, use instead the
+                `OAuth2PasswordRequestFormStrict` dependency.
+
+                Read more about it in the
+                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+                """"""
+            ),
+        ] = None,
+        username: Annotated[
+            str,
+            Form(),
+            Doc(
+                """"""
+                `username` string. The OAuth2 spec requires the exact field name
+                `username`.
+
+                Read more about it in the
+                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+                """"""
+            ),
+        ],
+        password: Annotated[
+            str,
+            Form(json_schema_extra={""format"": ""password""}),
+            Doc(
+                """"""
+                `password` string. The OAuth2 spec requires the exact field name
+                `password`.
+
+                Read more about it in the
+                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+                """"""
+            ),
+        ],
+        scope: Annotated[
+            str,
+            Form(),
+            Doc(
+                """"""
+                A single string with actually several scopes separated by spaces. Each
+                scope is also a string.
+
+                For example, a single string with:
+
+                ```python
+                ""items:read items:write users:read profile openid""
+                ````
+
+                would represent the scopes:
+
+                * `items:read`
+                * `items:write`
+                * `users:read`
+                * `profile`
+                * `openid`
+
+                Read more about it in the
+                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+                """"""
+            ),
+        ] = """",
+        client_id: Annotated[
+            str | None,
+            Form(),
+            Doc(
+                """"""
+                If there's a `client_id`, it can be sent as part of the form fields.
+                But the OAuth2 specification recommends sending the `client_id` and
+                `client_secret` (if any) using HTTP Basic auth.
+                """"""
+            ),
+        ] = None,
+        client_secret: Annotated[
+            str | None,
+            Form(json_schema_extra={""format"": ""password""}),
+            Doc(
+                """"""
+                If there's a `client_secret` (and a `client_id`), they can be sent
+                as part of the form fields. But the OAuth2 specification recommends
+                sending the `client_id` and `client_secret` (if any) using HTTP Basic
+                auth.
+                """"""
+            ),
+        ] = None,
+    ):
+        self.grant_type = grant_type
+        self.username = username
+        self.password = password
+        self.scopes = scope.split()
+        self.client_id = client_id
+        self.client_secret = client_secret
+",
+I010,D039,ejupi-djenis30__careeros-local,OAuth2PasswordBearer,callable_object,venv/lib/python3.12/site-packages/fastapi/security/oauth2.py,433,<fastapi.security.oauth2.OAuth2PasswordBearer object at 0x7fcbbe8ee330>,140513052123952,"{""auto_error"": true, ""model"": ""OAuth2(type_=<SecuritySchemeType.oauth2: 'oauth2'>, description=None, flows=OAuthFlows(implicit=None, password=OAuthFlowPassword(refreshUrl=None, scopes={}, tokenUrl='/api/v1/auth/login'), clientCredentials=None, authorizationCode=None))"", ""scheme_name"": ""OAuth2PasswordBearer""}",runtime instance __dict__,"(tokenUrl: Annotated[str, Doc('\n                The URL to obtain the OAuth2 token. This would be the *path operation*\n                that has `OAuth2PasswordRequestForm` as a dependency.\n\n                Read more about it in the\n                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).\n                ')], scheme_name: Annotated[str | None, Doc('\n                Security scheme name.\n\n                It will be included in the generated OpenAPI (e.g. visible at `/docs`).\n                ')] = None, scopes: Annotated[dict[str, str] | None, Doc('\n                The OAuth2 scopes that would be required by the *path operations* that\n                use this dependency.\n\n                Read more about it in the\n                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).\n                ')] = None, description: Annotated[str | None, Doc('\n                Security scheme description.\n\n                It will be included in the generated OpenAPI (e.g. visible at `/docs`).\n                ')] = None, auto_error: Annotated[bool, Doc('\n                By default, if no HTTP Authorization header is provided, required for\n                OAuth2 authentication, it will automatically cancel the request and\n                send the client an error.\n\n                If `auto_error` is set to `False`, when the HTTP Authorization header\n                is not available, instead of erroring out, the dependency result will\n                be `None`.\n\n                This is useful when you want to have optional authentication.\n\n                It is also useful when you want to have authentication that can be\n                provided in one of multiple optional ways (for example, with OAuth2\n                or in a cookie).\n                ')] = True, refreshUrl: Annotated[str | None, Doc('\n                The URL to refresh the token and obtain a new one.\n                ')] = None)",True,"{""auto_error"": true, ""model"": ""OAuth2(type_=<SecuritySchemeType.oauth2: 'oauth2'>, description=None, flows=OAuthFlows(implicit=None, password=OAuthFlowPassword(refreshUrl=None, scopes={}, tokenUrl='/api/v1/auth/login'), clientCredentials=None, authorizationCode=None))"", ""scheme_name"": ""OAuth2PasswordBearer""}",83,83,E0963;E0964;E0965;E0966;E0967;E0973;E0974;E0975;E0976;E0977;E0978;E0979;E0980;E0981;E0982;E0983;E0984;E0985;E0986;E0987;E0988;E0989;E0990;E0991;E0992;E0993;E0994;E0995;E0996;E0997;E0998;E0999;E1000;E1001;E1002;E1003;E1004;E1005;E1006;E1007;E1008;E1011;E1012;E1013;E1014;E1015;E1016;E1017;E1018;E1019;E1020;E1021;E1022;E1023;E1024;E1025;E1026;E1027;E1028;E1029;E1030;E1031;E1032;E1033;E1034;E1035;E1036;E1037;E1038;E1039;E1040;E1041;E1042;E1043;E1044;E1045;E1046;E1047;E1048;E1049;E1050;E1051;E1052,GET /api/v1/ai-evaluations;POST /api/v1/ai-evaluations/run;GET /api/v1/automation/grants;POST /api/v1/automation/grants;POST /api/v1/automation/grants/{grant_id}/revoke;GET /api/v1/applications;GET /api/v1/applications/agenda;POST /api/v1/applications;GET /api/v1/applications/{application_id};GET /api/v1/applications/{application_id}/readiness;GET /api/v1/applications/{application_id}/readiness/export;PATCH /api/v1/applications/{application_id}/preparation;POST /api/v1/applications/{application_id}/events;POST /api/v1/applications/{application_id}/tasks;PATCH /api/v1/applications/{application_id}/tasks/{task_id};GET /api/v1/applications/{application_id}/tasks/calendar.ics;GET /api/v1/applications/{application_id}/dossier-draft;PUT /api/v1/applications/{application_id}/dossier-draft;DELETE /api/v1/applications/{application_id}/dossier-draft;POST /api/v1/applications/{application_id}/dossiers;GET /api/v1/applications/{application_id}/dossiers/{dossier_id}/download;GET /api/v1/jobs/;POST /api/v1/jobs/;PATCH /api/v1/jobs/{job_id};DELETE /api/v1/jobs/{job_id};POST /api/v1/jobs/{job_id}/view;POST /api/v1/jobs/{job_id}/dismiss;GET /api/v1/search/sources;POST /api/v1/search/upload-cv;POST /api/v1/search/start;POST /api/v1/search/stop/{profile_id};GET /api/v1/search/status/all;GET /api/v1/search/status/{profile_id};GET /api/v1/profiles/;GET /api/v1/profiles/overview;POST /api/v1/profiles/;PATCH /api/v1/profiles/{profile_id}/schedule;PATCH /api/v1/profiles/{profile_id};DELETE /api/v1/profiles/{profile_id};GET /api/v1/schedules/status;GET /api/v1/schedules/;POST /api/v1/local-model/readiness;POST /api/v1/local-model/install;POST /api/v1/local-model/replace;POST /api/v1/local-model/cancel;POST /api/v1/local-model/pause;POST /api/v1/local-model/resume;DELETE /api/v1/local-model;POST /api/v1/local-model/restart;GET /api/v1/portability/export;POST /api/v1/portability/restore;POST /api/v1/portability/inspect;DELETE /api/v1/portability/erase;GET /api/v1/career-profile;GET /api/v1/career-profile/summary;PUT /api/v1/career-profile;DELETE /api/v1/career-profile;POST /api/v1/career-profile/sources;GET /api/v1/career-coach/conversations;GET /api/v1/career-coach/conversations/{conversation_id};DELETE /api/v1/career-coach/conversations/{conversation_id};POST /api/v1/career-coach/messages;POST /api/v1/career-profile/photo;GET /api/v1/career-profile/photo/{asset_id};GET /api/v1/resumes;POST /api/v1/resumes;POST /api/v1/resumes/generate;GET /api/v1/resumes/versions;GET /api/v1/resumes/versions/compare;GET /api/v1/resumes/{resume_id};PUT /api/v1/resumes/{resume_id};POST /api/v1/resumes/{resume_id}/duplicate;POST /api/v1/resumes/{resume_id}/claims/promote;POST /api/v1/resumes/{resume_id}/sync;POST /api/v1/resumes/{resume_id}/publish;POST /api/v1/resumes/{resume_id}/versions/{version_id}/restore;DELETE /api/v1/resumes/{resume_id};GET /api/v1/resume-artifacts/{artifact_id};GET /api/v1/workflows;POST /api/v1/workflows;GET /api/v1/workflows/{run_id};POST /api/v1/workflows/{run_id}/cancel;POST /api/v1/workflows/{run_id}/retry,1,no,,"    async def __call__(self, request: Request) -> str | None:
+        authorization = request.headers.get(""Authorization"")
+        scheme, param = get_authorization_scheme_param(authorization)
+        if not authorization or scheme.lower() != ""bearer"":
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        return param
+",
+I011,D043,mrwogu__factory-droid-openai,HTTPBearer,callable_object,venv/lib/python3.12/site-packages/fastapi/security/http.py,224,<fastapi.security.http.HTTPBearer object at 0x7fb563c6b5c0>,140417039775168,"{""auto_error"": false, ""model"": ""HTTPBearer(type_=<SecuritySchemeType.http: 'http'>, description=None, scheme='bearer', bearerFormat=None)"", ""scheme_name"": ""HTTPBearer""}",runtime instance __dict__,"(*, bearerFormat: Annotated[str | None, Doc('Bearer token format.')] = None, scheme_name: Annotated[str | None, Doc('\n                Security scheme name.\n\n                It will be included in the generated OpenAPI (e.g. visible at `/docs`).\n                ')] = None, description: Annotated[str | None, Doc('\n                Security scheme description.\n\n                It will be included in the generated OpenAPI (e.g. visible at `/docs`).\n                ')] = None, auto_error: Annotated[bool, Doc('\n                By default, if the HTTP Bearer token is not provided (in an\n                `Authorization` header), `HTTPBearer` will automatically cancel the\n                request and send the client an error.\n\n                If `auto_error` is set to `False`, when the HTTP Bearer token\n                is not available, instead of erroring out, the dependency result will\n                be `None`.\n\n                This is useful when you want to have optional authentication.\n\n                It is also useful when you want to have authentication that can be\n                provided in one of multiple optional ways (for example, in an HTTP\n                Bearer token or in a cookie).\n                ')] = True)",False,"{""auto_error"": false, ""model"": ""HTTPBearer(type_=<SecuritySchemeType.http: 'http'>, description=None, scheme='bearer', bearerFormat=None)"", ""scheme_name"": ""HTTPBearer""}",8,8,E1075;E1076;E1077;E1078;E1079;E1080;E1081;E1082,GET /v1/models;GET /v1/models/{model_id};GET /v1/factory/sessions/{session_id}/context;POST /v1/factory/sessions/{session_id}/compact;POST /v1/factory/sessions/{session_id}/fork;PATCH /v1/factory/sessions/{session_id};DELETE /v1/factory/sessions/{session_id};POST /v1/chat/completions,1,no,,"    async def __call__(
+        self, request: HTTPConnection
+    ) -> HTTPAuthorizationCredentials | None:
+        authorization = request.headers.get(""Authorization"")
+        scheme, credentials = get_authorization_scheme_param(authorization)
+        if not (authorization and scheme and credentials):
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        if scheme.lower() != ""bearer"":
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        return HTTPAuthorizationCredentials(scheme=scheme, credentials=credentials)
+",
+I012,D063,tbdavid2019__telegram-bot-summary,HTTPBearer,callable_object,venv/lib/python3.12/site-packages/fastapi/security/http.py,224,<fastapi.security.http.HTTPBearer object at 0x7fcab57649b0>,140508604549552,"{""auto_error"": true, ""model"": ""HTTPBearer(type_=<SecuritySchemeType.http: 'http'>, description=None, scheme='bearer', bearerFormat=None)"", ""scheme_name"": ""HTTPBearer""}",runtime instance __dict__,"(*, bearerFormat: Annotated[str | None, Doc('Bearer token format.')] = None, scheme_name: Annotated[str | None, Doc('\n                Security scheme name.\n\n                It will be included in the generated OpenAPI (e.g. visible at `/docs`).\n                ')] = None, description: Annotated[str | None, Doc('\n                Security scheme description.\n\n                It will be included in the generated OpenAPI (e.g. visible at `/docs`).\n                ')] = None, auto_error: Annotated[bool, Doc('\n                By default, if the HTTP Bearer token is not provided (in an\n                `Authorization` header), `HTTPBearer` will automatically cancel the\n                request and send the client an error.\n\n                If `auto_error` is set to `False`, when the HTTP Bearer token\n                is not available, instead of erroring out, the dependency result will\n                be `None`.\n\n                This is useful when you want to have optional authentication.\n\n                It is also useful when you want to have authentication that can be\n                provided in one of multiple optional ways (for example, in an HTTP\n                Bearer token or in a cookie).\n                ')] = True)",True,"{""auto_error"": true, ""model"": ""HTTPBearer(type_=<SecuritySchemeType.http: 'http'>, description=None, scheme='bearer', bearerFormat=None)"", ""scheme_name"": ""HTTPBearer""}",1,1,E1838,POST /api/v1/summarize,1,no,,"    async def __call__(
+        self, request: HTTPConnection
+    ) -> HTTPAuthorizationCredentials | None:
+        authorization = request.headers.get(""Authorization"")
+        scheme, credentials = get_authorization_scheme_param(authorization)
+        if not (authorization and scheme and credentials):
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        if scheme.lower() != ""bearer"":
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        return HTTPAuthorizationCredentials(scheme=scheme, credentials=credentials)
+",

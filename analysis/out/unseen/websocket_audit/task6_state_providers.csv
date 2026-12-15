@@ -1,0 +1,9 @@
+app,provider,relation,pairs,matched_route_pairs,exact,note
+moy-boy__agenticdb-registry,app.state.get_app_state,returns request.app.state.app_state,7,7,7,Direct ambient application-state provider; all seven routes matched.
+mypaios__mypaios,src.auth_helpers.get_current_user,returns request.state.current_user,14,1,1,Direct request-state provider; 13 of 14 routes were not matched by the analyzer.
+Mmodarre__Lakehouse_Plumber,lhp.webapp.dependencies.get_inspection,returns inspection facade cached on request.app.state.facades,17,0,0,Indirect application-state return through get_facade; none of its routes matched.
+Mmodarre__Lakehouse_Plumber,lhp.webapp.dependencies.get_dependency,returns dependency facade cached on request.app.state.facades,11,0,0,Indirect application-state return through get_facade; none of its routes matched.
+Mmodarre__Lakehouse_Plumber,lhp.webapp.dependencies.get_sandbox,returns sandbox facade cached on request.app.state.facades,1,0,0,Indirect application-state return through get_facade; its route did not match.
+SquidSec__SquidC5,squidc5.mcp.server._auth,reads request.app.state.app_state; returns AuthContext,4,0,0,Reads application state but does not return the state object; none of its routes matched.
+mypaios__mypaios,core.middleware.require_admin,reads request.app.state.auth_manager; returns None,59,4,4,Reads application state but does not return it.
+mypaios__mypaios,src.auth_helpers.require_user,reads request.app.state.auth_manager; returns str,27,1,1,Reads application state but does not return it.

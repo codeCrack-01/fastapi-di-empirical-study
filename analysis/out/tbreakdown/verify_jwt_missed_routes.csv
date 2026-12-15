@@ -1,0 +1,61 @@
+route,method,file,line,endpoint,mechanism
+/api/triage/review,POST,src/api/routes/triage.py,177,submit_human_review,"require_role('admin', 'senior_analyst', 'analyst')"
+/api/triage/decisions/{decision_id}/claim,POST,src/api/routes/triage.py,317,claim_decision,"require_role('admin', 'senior_analyst', 'analyst')"
+/api/triage/decisions/{decision_id}/unclaim,POST,src/api/routes/triage.py,359,unclaim_decision,"require_role('admin', 'senior_analyst', 'analyst')"
+/api/incidents/{incident_id}/assign,POST,src/api/routes/incidents.py,251,assign_incident,"require_role('admin', 'senior_analyst', 'analyst')"
+/api/incidents/{incident_id}/status,POST,src/api/routes/incidents.py,317,change_incident_status,"require_role('admin', 'senior_analyst', 'analyst')"
+/api/incidents/{incident_id}/propagate-verdict,POST,src/api/routes/incidents.py,391,propagate_incident_verdict,"require_role('admin', 'senior_analyst', 'analyst')"
+/api/incidents/{incident_id}/note,POST,src/api/routes/incidents.py,469,add_incident_note,"require_role('admin', 'senior_analyst', 'analyst')"
+/api/incidents/{incident_id}/plain-summary,POST,src/api/routes/incidents.py,487,get_plain_summary,"require_role('admin', 'senior_analyst', 'analyst')"
+/api/incidents/{incident_id}/help-request,POST,src/api/routes/incidents.py,546,request_help,"require_role('admin', 'senior_analyst', 'analyst')"
+/api/incidents/batch-plain-summary,POST,src/api/routes/incidents.py,571,batch_plain_summary,"require_role('admin', 'senior_analyst')"
+/api/incidents/merge,POST,src/api/routes/incidents.py,636,merge_incidents,"require_role('admin', 'senior_analyst'); require_license_feature('incidents_merge')"
+/api/incidents/{incident_id}/escalate,POST,src/api/routes/incidents.py,662,escalate_incident_tier,"require_role('admin', 'senior_analyst', 'analyst')"
+/api/incidents/{incident_id}/evidence,POST,src/api/routes/incidents.py,713,add_evidence,"require_role('admin', 'senior_analyst', 'analyst')"
+/api/incidents/{incident_id}/review,POST,src/api/routes/incidents.py,788,create_or_update_review,"require_role('admin', 'senior_analyst')"
+/api/incidents/{incident_id}/flag-interesting,POST,src/api/routes/incidents.py,907,flag_interesting,"require_role('admin', 'senior_analyst', 'analyst')"
+/api/admin/users,GET,src/api/routes/admin.py,91,list_users,require_role('admin')
+/api/admin/users,POST,src/api/routes/admin.py,184,create_user,require_role('admin'); require_user_quota()
+/api/admin/users/{user_id},POST,src/api/routes/admin.py,215,update_user,require_role('admin')
+/api/admin/audit-log,GET,src/api/routes/admin.py,258,get_full_audit_log,require_role('admin')
+/api/admin/config,GET,src/api/routes/admin.py,397,get_system_config,require_role('admin')
+/api/admin/anon-mappings,GET,src/api/routes/admin.py,418,list_anon_mappings,require_role('admin')
+/api/admin/anon-mappings/lookup,GET,src/api/routes/admin.py,432,lookup_anon_mapping,require_role('admin')
+/api/admin/tenants,GET,src/api/routes/admin.py,476,list_tenants,require_role('mssp_admin')
+/api/admin/tenants/{tenant_id},GET,src/api/routes/admin.py,525,get_tenant,require_role('mssp_admin')
+/api/admin/tenants,POST,src/api/routes/admin.py,555,create_tenant,require_role('mssp_admin'); require_multi_tenant
+/api/admin/tenants/{tenant_id},PUT,src/api/routes/admin.py,611,update_tenant,require_role('mssp_admin')
+/api/admin/tenants/{tenant_id}/agents,GET,src/api/routes/admin.py,689,list_tenant_agents,require_role('mssp_admin')
+/api/admin/tenants/{tenant_id}/agents,POST,src/api/routes/admin.py,701,assign_tenant_agents,require_role('mssp_admin')
+/api/admin/tenants/{tenant_id}/agents/{agent_id},DELETE,src/api/routes/admin.py,756,remove_tenant_agent,require_role('mssp_admin')
+/api/admin/governance/data-access,GET,src/api/routes/admin.py,796,get_data_access_policy,"require_role('admin', 'senior_analyst')"
+/api/admin/settings/assets,GET,src/api/routes/admin.py,818,list_assets,require_role('admin')
+/api/admin/settings/assets/discover,POST,src/api/routes/admin.py,826,discover_assets,require_role('admin')
+/api/admin/settings/assets,POST,src/api/routes/admin.py,885,create_asset,require_role('admin')
+/api/admin/settings/assets/{asset_id},PUT,src/api/routes/admin.py,900,update_asset,require_role('admin')
+/api/admin/settings/assets/{asset_id},DELETE,src/api/routes/admin.py,919,delete_asset,require_role('admin')
+/api/admin/decision-cache,GET,src/api/routes/admin.py,939,list_decision_cache,"require_role('senior_analyst', 'admin')"
+/api/admin/decision-cache/{cache_id},PATCH,src/api/routes/admin.py,955,update_decision_cache,"require_role('senior_analyst', 'admin')"
+/api/admin/decision-cache/{cache_id},DELETE,src/api/routes/admin.py,977,delete_decision_cache,"require_role('senior_analyst', 'admin')"
+/api/admin/decision-cache/purge,POST,src/api/routes/admin.py,992,purge_decision_cache,"require_role('senior_analyst', 'admin')"
+/api/admin/settings/identities,GET,src/api/routes/admin.py,1012,list_identities,require_role('admin')
+/api/admin/settings/identities,POST,src/api/routes/admin.py,1020,create_identity,require_role('admin')
+/api/admin/settings/identities/{identity_id},PUT,src/api/routes/admin.py,1035,update_identity,require_role('admin')
+/api/admin/settings/identities/{identity_id},DELETE,src/api/routes/admin.py,1054,delete_identity,require_role('admin')
+/api/admin/settings/local-iocs,GET,src/api/routes/admin.py,1070,list_local_iocs,require_role('admin')
+/api/admin/settings/local-iocs,POST,src/api/routes/admin.py,1082,create_local_ioc,require_role('admin')
+/api/admin/settings/local-iocs/{ioc_id},DELETE,src/api/routes/admin.py,1097,delete_local_ioc,require_role('admin')
+/api/admin/settings/reload-enrichers,POST,src/api/routes/admin.py,1113,reload_enrichers,require_role('admin')
+/api/admin/diagnostics/triage-failures,GET,src/api/routes/admin.py,1156,count_triage_failures,require_cross_tenant_authority()
+/api/admin/diagnostics/triage-failures/clear,POST,src/api/routes/admin.py,1207,clear_triage_failures,require_cross_tenant_authority()
+/api/agents/{agent_id}/syscheck,GET,src/api/routes/agents.py,226,get_agent_syscheck,"require_role('analyst', 'senior_analyst', 'admin'); require_license_feature('host_integrity')"
+/api/agents/{agent_id}/rootcheck,GET,src/api/routes/agents.py,240,get_agent_rootcheck,"require_role('analyst', 'senior_analyst', 'admin'); require_license_feature('host_integrity')"
+/api/agents/{agent_id}/registry,GET,src/api/routes/agents.py,254,get_agent_registry,"require_role('analyst', 'senior_analyst', 'admin'); require_license_feature('host_integrity')"
+/api/groups,GET,src/api/routes/agents.py,268,get_agent_groups,require_role('mssp_admin'); require_license_feature('host_integrity')
+/api/kb/documents,POST,src/api/routes/knowledge_base.py,77,create_document,"require_role('admin', 'senior_analyst', 'analyst', 'mssp_admin')"
+/api/kb/documents/{doc_id},PUT,src/api/routes/knowledge_base.py,114,update_document,"require_role('admin', 'senior_analyst', 'mssp_admin')"
+/api/kb/documents/{doc_id},DELETE,src/api/routes/knowledge_base.py,150,delete_document,"require_role('admin', 'senior_analyst', 'mssp_admin')"
+/api/health/pipeline,GET,src/api/routes/health.py,205,get_pipeline_health,require_role('mssp_admin'); require_license_feature('pipeline_health')
+/api/health/llm,GET,src/api/routes/health.py,235,get_llm_health,require_role('analyst')
+/api/health/log-sources,GET,src/api/routes/health.py,286,get_log_sources,require_role('mssp_admin'); require_license_feature('pipeline_health')
+/api/threat-intel/collect,POST,src/api/routes/threat_intel.py,39,trigger_ti_collection,"require_role('admin', 'senior_analyst'); require_license_feature('ti_feeds_tier1')"

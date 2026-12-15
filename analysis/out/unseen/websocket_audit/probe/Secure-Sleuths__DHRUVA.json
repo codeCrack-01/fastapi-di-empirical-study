@@ -1,0 +1,2663 @@
+{
+ "entry": "api.app:app",
+ "selection": "fallback:all FastAPI app objects",
+ "selection_source": "fallback:all FastAPI app objects",
+ "targets_tried": [],
+ "routes": [
+  {
+   "path": "/",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/static/logo.png",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/static/js/app.js",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/static/css/app.css",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/login",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/logout",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab18027ce0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/dashboard/stats",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/dashboard/metrics/{metric_name}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/triage/decisions",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/triage/decisions/{decision_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/triage/pending-review",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/triage/review",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/triage/decisions/{decision_id}/audit-trail",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/triage/decisions/{decision_id}/reviews",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/triage/decisions/{decision_id}/claim",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/triage/decisions/{decision_id}/unclaim",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/triage/rule-stats/{rule_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/triage/decisions/{decision_id}/raw-alert",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/triage/decisions/{decision_id}/playbook",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/incidents",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/incidents/sla-at-risk",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/incidents/interesting",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/incidents/{incident_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/incidents/{incident_id}/assign",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/incidents/{incident_id}/status",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/incidents/{incident_id}/propagate-verdict",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/incidents/{incident_id}/note",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/incidents/{incident_id}/plain-summary",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/incidents/{incident_id}/help-request",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/incidents/batch-plain-summary",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/incidents/merge",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/incidents/{incident_id}/escalate",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/incidents/{incident_id}/evidence",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/incidents/{incident_id}/sla",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/incidents/{incident_id}/review",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/incidents/{incident_id}/review",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/incidents/{incident_id}/flag-interesting",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/campaigns",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/campaigns/{attack_chain_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/overview/summary",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/users",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/users",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_user_quota.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 210
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/users/{user_id}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/audit-log",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/my/audit-log",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/my/password",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab13705640>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/my/workspace",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/config",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/anon-mappings",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/anon-mappings/lookup",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/license/status",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 223
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/license/tier-info",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/tenants",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/tenants/{tenant_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/tenants",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_multi_tenant",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 273
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/tenants/{tenant_id}",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/tenants/{tenant_id}/agents",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/tenants/{tenant_id}/agents",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/tenants/{tenant_id}/agents/{agent_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/governance/charter",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/governance/data-access",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/settings/assets",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/settings/assets/discover",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/settings/assets",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/settings/assets/{asset_id}",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/settings/assets/{asset_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/decision-cache",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/decision-cache/{cache_id}",
+   "methods": [
+    "PATCH"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/decision-cache/{cache_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/decision-cache/purge",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/settings/identities",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/settings/identities",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/settings/identities/{identity_id}",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/settings/identities/{identity_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/settings/local-iocs",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/settings/local-iocs",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/settings/local-iocs/{ioc_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/settings/reload-enrichers",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/diagnostics/triage-failures",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_cross_tenant_authority.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 379
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/admin/diagnostics/triage-failures/clear",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_cross_tenant_authority.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 379
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/agents",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/agents/{agent_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/agents/{agent_id}/processes",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/agents/{agent_id}/ports",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/agents/{agent_id}/packages",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/agents/{agent_id}/sca",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/agents/{agent_id}/sca/{policy_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/agents/{agent_id}/syscheck",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/agents/{agent_id}/rootcheck",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/agents/{agent_id}/registry",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/groups",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/mitre/coverage",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/mitre/gaps",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/mitre/summary",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/mitre/incident/{incident_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/mitre/technique/{technique_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/kb/search",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/kb/documents",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/kb/stats",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/kb/documents/{doc_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/kb/documents",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/kb/documents/{doc_id}",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/kb/documents/{doc_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/health",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/health/pipeline",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/health/llm",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/health/log-sources",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/guidance/reload",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 223
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    }
+   ]
+  },
+  {
+   "path": "/api/threat-intel/stats",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/threat-intel/feeds",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/threat-intel/collect",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.require_role.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 286
+    },
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/threat-intel/ioc/{ioc_value:path}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  },
+  {
+   "path": "/api/threat-intel/cve",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.api.auth.verify_jwt",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/auth.py",
+     "line": 211
+    },
+    {
+     "qualified": "<fastapi.security.http.HTTPBearer object at 0x7fab1aa679b0>",
+     "file": null,
+     "line": null
+    },
+    {
+     "qualified": "src.api.feature_gates.require_license_feature.<locals>._check",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Secure-Sleuths__DHRUVA/repo/src/api/feature_gates.py",
+     "line": 45
+    }
+   ]
+  }
+ ],
+ "errors": []
+}

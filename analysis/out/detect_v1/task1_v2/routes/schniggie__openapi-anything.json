@@ -1,0 +1,548 @@
+{
+  "app": "schniggie__openapi-anything",
+  "used": {
+    "kind": "factory",
+    "module": "src.openapi_anything.gateway.main",
+    "name": "create_app",
+    "file": "src/openapi_anything/gateway/main.py"
+  },
+  "routes": [
+    {
+      "path": "/api/generate",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "generate_wrapper_api",
+      "endpoint_qualified": "src.openapi_anything.gateway.main.create_app.<locals>.generate_wrapper_api",
+      "file": "src/openapi_anything/gateway/main.py",
+      "line": 90,
+      "dependencies": [
+        {
+          "name": "get_job_store",
+          "qualified": "src.openapi_anything.gateway.jobs.get_job_store",
+          "module": "src.openapi_anything.gateway.jobs",
+          "class": "function"
+        },
+        {
+          "name": "get_registry",
+          "qualified": "src.openapi_anything.gateway.registry.get_registry",
+          "module": "src.openapi_anything.gateway.registry",
+          "class": "function"
+        },
+        {
+          "name": "require_auth",
+          "qualified": "src.openapi_anything.gateway.auth.require_auth",
+          "module": "src.openapi_anything.gateway.auth",
+          "class": "function"
+        },
+        {
+          "name": "",
+          "qualified": "fastapi.security.http.",
+          "module": "fastapi.security.http",
+          "class": "HTTPBasic"
+        }
+      ]
+    },
+    {
+      "path": "/jobs",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "list_jobs",
+      "endpoint_qualified": "src.openapi_anything.gateway.main.create_app.<locals>.list_jobs",
+      "file": "src/openapi_anything/gateway/main.py",
+      "line": 114,
+      "dependencies": [
+        {
+          "name": "get_job_store",
+          "qualified": "src.openapi_anything.gateway.jobs.get_job_store",
+          "module": "src.openapi_anything.gateway.jobs",
+          "class": "function"
+        },
+        {
+          "name": "require_auth",
+          "qualified": "src.openapi_anything.gateway.auth.require_auth",
+          "module": "src.openapi_anything.gateway.auth",
+          "class": "function"
+        },
+        {
+          "name": "",
+          "qualified": "fastapi.security.http.",
+          "module": "fastapi.security.http",
+          "class": "HTTPBasic"
+        }
+      ]
+    },
+    {
+      "path": "/jobs/{job_id}",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "get_job",
+      "endpoint_qualified": "src.openapi_anything.gateway.main.create_app.<locals>.get_job",
+      "file": "src/openapi_anything/gateway/main.py",
+      "line": 118,
+      "dependencies": [
+        {
+          "name": "get_job_store",
+          "qualified": "src.openapi_anything.gateway.jobs.get_job_store",
+          "module": "src.openapi_anything.gateway.jobs",
+          "class": "function"
+        },
+        {
+          "name": "require_auth",
+          "qualified": "src.openapi_anything.gateway.auth.require_auth",
+          "module": "src.openapi_anything.gateway.auth",
+          "class": "function"
+        },
+        {
+          "name": "",
+          "qualified": "fastapi.security.http.",
+          "module": "fastapi.security.http",
+          "class": "HTTPBasic"
+        }
+      ]
+    },
+    {
+      "path": "/jobs/{job_id}/cancel",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "cancel_job",
+      "endpoint_qualified": "src.openapi_anything.gateway.main.create_app.<locals>.cancel_job",
+      "file": "src/openapi_anything/gateway/main.py",
+      "line": 139,
+      "dependencies": [
+        {
+          "name": "get_registry",
+          "qualified": "src.openapi_anything.gateway.registry.get_registry",
+          "module": "src.openapi_anything.gateway.registry",
+          "class": "function"
+        },
+        {
+          "name": "get_job_store",
+          "qualified": "src.openapi_anything.gateway.jobs.get_job_store",
+          "module": "src.openapi_anything.gateway.jobs",
+          "class": "function"
+        },
+        {
+          "name": "require_auth",
+          "qualified": "src.openapi_anything.gateway.auth.require_auth",
+          "module": "src.openapi_anything.gateway.auth",
+          "class": "function"
+        },
+        {
+          "name": "",
+          "qualified": "fastapi.security.http.",
+          "module": "fastapi.security.http",
+          "class": "HTTPBasic"
+        }
+      ]
+    },
+    {
+      "path": "/jobs/{job_id}/cancel/form",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "cancel_job_form",
+      "endpoint_qualified": "src.openapi_anything.gateway.main.create_app.<locals>.cancel_job_form",
+      "file": "src/openapi_anything/gateway/main.py",
+      "line": 148,
+      "dependencies": [
+        {
+          "name": "get_registry",
+          "qualified": "src.openapi_anything.gateway.registry.get_registry",
+          "module": "src.openapi_anything.gateway.registry",
+          "class": "function"
+        },
+        {
+          "name": "get_job_store",
+          "qualified": "src.openapi_anything.gateway.jobs.get_job_store",
+          "module": "src.openapi_anything.gateway.jobs",
+          "class": "function"
+        },
+        {
+          "name": "require_auth",
+          "qualified": "src.openapi_anything.gateway.auth.require_auth",
+          "module": "src.openapi_anything.gateway.auth",
+          "class": "function"
+        },
+        {
+          "name": "",
+          "qualified": "fastapi.security.http.",
+          "module": "fastapi.security.http",
+          "class": "HTTPBasic"
+        }
+      ]
+    },
+    {
+      "path": "/services/{wrapper_id}/",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "wrapper_index",
+      "endpoint_qualified": "src.openapi_anything.gateway.main.create_app.<locals>.wrapper_index",
+      "file": "src/openapi_anything/gateway/main.py",
+      "line": 158,
+      "dependencies": [
+        {
+          "name": "get_registry",
+          "qualified": "src.openapi_anything.gateway.registry.get_registry",
+          "module": "src.openapi_anything.gateway.registry",
+          "class": "function"
+        },
+        {
+          "name": "require_auth",
+          "qualified": "src.openapi_anything.gateway.auth.require_auth",
+          "module": "src.openapi_anything.gateway.auth",
+          "class": "function"
+        },
+        {
+          "name": "",
+          "qualified": "fastapi.security.http.",
+          "module": "fastapi.security.http",
+          "class": "HTTPBasic"
+        }
+      ]
+    },
+    {
+      "path": "/services/{wrapper_id}",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "wrapper_index",
+      "endpoint_qualified": "src.openapi_anything.gateway.main.create_app.<locals>.wrapper_index",
+      "file": "src/openapi_anything/gateway/main.py",
+      "line": 158,
+      "dependencies": [
+        {
+          "name": "get_registry",
+          "qualified": "src.openapi_anything.gateway.registry.get_registry",
+          "module": "src.openapi_anything.gateway.registry",
+          "class": "function"
+        },
+        {
+          "name": "require_auth",
+          "qualified": "src.openapi_anything.gateway.auth.require_auth",
+          "module": "src.openapi_anything.gateway.auth",
+          "class": "function"
+        },
+        {
+          "name": "",
+          "qualified": "fastapi.security.http.",
+          "module": "fastapi.security.http",
+          "class": "HTTPBasic"
+        }
+      ]
+    },
+    {
+      "path": "/services/{wrapper_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "endpoint": "delete_wrapper",
+      "endpoint_qualified": "src.openapi_anything.gateway.main.create_app.<locals>.delete_wrapper",
+      "file": "src/openapi_anything/gateway/main.py",
+      "line": 179,
+      "dependencies": [
+        {
+          "name": "get_registry",
+          "qualified": "src.openapi_anything.gateway.registry.get_registry",
+          "module": "src.openapi_anything.gateway.registry",
+          "class": "function"
+        },
+        {
+          "name": "require_auth",
+          "qualified": "src.openapi_anything.gateway.auth.require_auth",
+          "module": "src.openapi_anything.gateway.auth",
+          "class": "function"
+        },
+        {
+          "name": "",
+          "qualified": "fastapi.security.http.",
+          "module": "fastapi.security.http",
+          "class": "HTTPBasic"
+        }
+      ]
+    },
+    {
+      "path": "/services/{wrapper_id}/delete",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "delete_wrapper_form",
+      "endpoint_qualified": "src.openapi_anything.gateway.main.create_app.<locals>.delete_wrapper_form",
+      "file": "src/openapi_anything/gateway/main.py",
+      "line": 190,
+      "dependencies": [
+        {
+          "name": "get_registry",
+          "qualified": "src.openapi_anything.gateway.registry.get_registry",
+          "module": "src.openapi_anything.gateway.registry",
+          "class": "function"
+        },
+        {
+          "name": "require_auth",
+          "qualified": "src.openapi_anything.gateway.auth.require_auth",
+          "module": "src.openapi_anything.gateway.auth",
+          "class": "function"
+        },
+        {
+          "name": "",
+          "qualified": "fastapi.security.http.",
+          "module": "fastapi.security.http",
+          "class": "HTTPBasic"
+        }
+      ]
+    },
+    {
+      "path": "/services/{wrapper_id}/_regenerate",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "regenerate_wrapper",
+      "endpoint_qualified": "src.openapi_anything.gateway.main.create_app.<locals>.regenerate_wrapper",
+      "file": "src/openapi_anything/gateway/main.py",
+      "line": 233,
+      "dependencies": [
+        {
+          "name": "get_job_store",
+          "qualified": "src.openapi_anything.gateway.jobs.get_job_store",
+          "module": "src.openapi_anything.gateway.jobs",
+          "class": "function"
+        },
+        {
+          "name": "get_registry",
+          "qualified": "src.openapi_anything.gateway.registry.get_registry",
+          "module": "src.openapi_anything.gateway.registry",
+          "class": "function"
+        },
+        {
+          "name": "require_auth",
+          "qualified": "src.openapi_anything.gateway.auth.require_auth",
+          "module": "src.openapi_anything.gateway.auth",
+          "class": "function"
+        },
+        {
+          "name": "",
+          "qualified": "fastapi.security.http.",
+          "module": "fastapi.security.http",
+          "class": "HTTPBasic"
+        }
+      ]
+    },
+    {
+      "path": "/services/{wrapper_id}/_regenerate/form",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "regenerate_wrapper_form",
+      "endpoint_qualified": "src.openapi_anything.gateway.main.create_app.<locals>.regenerate_wrapper_form",
+      "file": "src/openapi_anything/gateway/main.py",
+      "line": 258,
+      "dependencies": [
+        {
+          "name": "get_job_store",
+          "qualified": "src.openapi_anything.gateway.jobs.get_job_store",
+          "module": "src.openapi_anything.gateway.jobs",
+          "class": "function"
+        },
+        {
+          "name": "get_registry",
+          "qualified": "src.openapi_anything.gateway.registry.get_registry",
+          "module": "src.openapi_anything.gateway.registry",
+          "class": "function"
+        },
+        {
+          "name": "require_auth",
+          "qualified": "src.openapi_anything.gateway.auth.require_auth",
+          "module": "src.openapi_anything.gateway.auth",
+          "class": "function"
+        },
+        {
+          "name": "",
+          "qualified": "fastapi.security.http.",
+          "module": "fastapi.security.http",
+          "class": "HTTPBasic"
+        }
+      ]
+    },
+    {
+      "path": "/mcp",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "mcp_gateway",
+      "endpoint_qualified": "src.openapi_anything.gateway.main.create_app.<locals>.mcp_gateway",
+      "file": "src/openapi_anything/gateway/main.py",
+      "line": 283,
+      "dependencies": [
+        {
+          "name": "require_auth",
+          "qualified": "src.openapi_anything.gateway.auth.require_auth",
+          "module": "src.openapi_anything.gateway.auth",
+          "class": "function"
+        },
+        {
+          "name": "",
+          "qualified": "fastapi.security.http.",
+          "module": "fastapi.security.http",
+          "class": "HTTPBasic"
+        }
+      ]
+    },
+    {
+      "path": "/services/{wrapper_id}/mcp",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "mcp_wrapper",
+      "endpoint_qualified": "src.openapi_anything.gateway.main.create_app.<locals>.mcp_wrapper",
+      "file": "src/openapi_anything/gateway/main.py",
+      "line": 289,
+      "dependencies": []
+    },
+    {
+      "path": "/services/{wrapper_id}/_logs",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "wrapper_logs",
+      "endpoint_qualified": "src.openapi_anything.gateway.main.create_app.<locals>.wrapper_logs",
+      "file": "src/openapi_anything/gateway/main.py",
+      "line": 299,
+      "dependencies": [
+        {
+          "name": "get_registry",
+          "qualified": "src.openapi_anything.gateway.registry.get_registry",
+          "module": "src.openapi_anything.gateway.registry",
+          "class": "function"
+        },
+        {
+          "name": "require_auth",
+          "qualified": "src.openapi_anything.gateway.auth.require_auth",
+          "module": "src.openapi_anything.gateway.auth",
+          "class": "function"
+        },
+        {
+          "name": "",
+          "qualified": "fastapi.security.http.",
+          "module": "fastapi.security.http",
+          "class": "HTTPBasic"
+        }
+      ]
+    },
+    {
+      "path": "/services/{wrapper_id}/_source",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "wrapper_source",
+      "endpoint_qualified": "src.openapi_anything.gateway.main.create_app.<locals>.wrapper_source",
+      "file": "src/openapi_anything/gateway/main.py",
+      "line": 316,
+      "dependencies": [
+        {
+          "name": "get_registry",
+          "qualified": "src.openapi_anything.gateway.registry.get_registry",
+          "module": "src.openapi_anything.gateway.registry",
+          "class": "function"
+        },
+        {
+          "name": "require_auth",
+          "qualified": "src.openapi_anything.gateway.auth.require_auth",
+          "module": "src.openapi_anything.gateway.auth",
+          "class": "function"
+        },
+        {
+          "name": "",
+          "qualified": "fastapi.security.http.",
+          "module": "fastapi.security.http",
+          "class": "HTTPBasic"
+        }
+      ]
+    },
+    {
+      "path": "/services/{wrapper_id}/{path:path}",
+      "methods": [
+        "DELETE",
+        "GET",
+        "HEAD",
+        "OPTIONS",
+        "PATCH",
+        "POST",
+        "PUT"
+      ],
+      "endpoint": "proxy_to_wrapper",
+      "endpoint_qualified": "src.openapi_anything.gateway.main.create_app.<locals>.proxy_to_wrapper",
+      "file": "src/openapi_anything/gateway/main.py",
+      "line": 335,
+      "dependencies": []
+    },
+    {
+      "path": "/metrics",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "metrics",
+      "endpoint_qualified": "src.openapi_anything.gateway.main.create_app.<locals>.metrics",
+      "file": "src/openapi_anything/gateway/main.py",
+      "line": 360,
+      "dependencies": [
+        {
+          "name": "require_auth",
+          "qualified": "src.openapi_anything.gateway.auth.require_auth",
+          "module": "src.openapi_anything.gateway.auth",
+          "class": "function"
+        },
+        {
+          "name": "",
+          "qualified": "fastapi.security.http.",
+          "module": "fastapi.security.http",
+          "class": "HTTPBasic"
+        }
+      ]
+    },
+    {
+      "path": "/health",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "health",
+      "endpoint_qualified": "src.openapi_anything.gateway.main.create_app.<locals>.health",
+      "file": "src/openapi_anything/gateway/main.py",
+      "line": 364,
+      "dependencies": []
+    },
+    {
+      "path": "/registry",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "list_registry",
+      "endpoint_qualified": "src.openapi_anything.gateway.main.create_app.<locals>.list_registry",
+      "file": "src/openapi_anything/gateway/main.py",
+      "line": 369,
+      "dependencies": [
+        {
+          "name": "get_registry",
+          "qualified": "src.openapi_anything.gateway.registry.get_registry",
+          "module": "src.openapi_anything.gateway.registry",
+          "class": "function"
+        },
+        {
+          "name": "require_auth",
+          "qualified": "src.openapi_anything.gateway.auth.require_auth",
+          "module": "src.openapi_anything.gateway.auth",
+          "class": "function"
+        },
+        {
+          "name": "",
+          "qualified": "fastapi.security.http.",
+          "module": "fastapi.security.http",
+          "class": "HTTPBasic"
+        }
+      ]
+    }
+  ]
+}

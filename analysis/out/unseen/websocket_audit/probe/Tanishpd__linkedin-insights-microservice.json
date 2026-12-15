@@ -1,0 +1,104 @@
+{
+ "entry": "app.main:app",
+ "selection": "project target",
+ "selection_source": "run.sh:49",
+ "targets_tried": [
+  [
+   "app.main:app",
+   8,
+   "run.sh:49"
+  ],
+  [
+   "app.main:app",
+   8,
+   "setup.sh:38"
+  ]
+ ],
+ "routes": [
+  {
+   "path": "/api/v1/pages",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/v1/pages/{page_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "app.api.routes.get_scraper",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Tanishpd__linkedin-insights-microservice/repo/app/api/routes.py",
+     "line": 19
+    }
+   ]
+  },
+  {
+   "path": "/api/v1/pages/{page_id}/posts",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/v1/pages/{page_id}/employees",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/v1/pages/{page_id}/summary",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/v1/scrape/{page_id}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "app.api.routes.get_scraper",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/Tanishpd__linkedin-insights-microservice/repo/app/api/routes.py",
+     "line": 19
+    }
+   ]
+  },
+  {
+   "path": "/api/v1/health",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  }
+ ],
+ "errors": []
+}

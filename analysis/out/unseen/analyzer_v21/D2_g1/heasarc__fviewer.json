@@ -1,0 +1,117 @@
+{
+  "routes": [
+    {
+      "path": "/ws/{client_id}",
+      "methods": [
+        "WEBSOCKET"
+      ],
+      "endpoint": "websocket_endpoint",
+      "file": "fviewer/server.py",
+      "line": 168,
+      "is_async": true,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/api/command",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "receive_command",
+      "file": "fviewer/server.py",
+      "line": 223,
+      "is_async": true,
+      "providers": [
+        {
+          "qualified": "fviewer.server.verify_token",
+          "file": "fviewer/server.py",
+          "line": 69,
+          "kind": "function",
+          "is_async": false,
+          "attached": "route_decorator",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/api/clients",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "get_clients",
+      "file": "fviewer/server.py",
+      "line": 238,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "fviewer.server.verify_token",
+          "file": "fviewer/server.py",
+          "line": 69,
+          "kind": "function",
+          "is_async": false,
+          "attached": "route_decorator",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/api/health",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "health_check",
+      "file": "fviewer/server.py",
+      "line": 244,
+      "is_async": false,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/api/file",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "serve_local_file",
+      "file": "fviewer/server_plugins/file_system.py",
+      "line": 43,
+      "is_async": true,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/api/fs/list",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "list_directory",
+      "file": "fviewer/server_plugins/file_system.py",
+      "line": 54,
+      "is_async": false,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/api/tap-proxy",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "proxy_tap_query",
+      "file": "fviewer/server_plugins/tap_proxy.py",
+      "line": 18,
+      "is_async": false,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    }
+  ]
+}

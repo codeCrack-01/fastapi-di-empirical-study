@@ -1,7 +1,8 @@
 # Lab results inventory
 
-These files came from the lab PC, host `localhost-live`. Read this before using
-any number here. The root `HANDOFF.md` has the next commands.
+These files in `scoped_results/` came from the lab PC, host `localhost-live`.
+A second run lives in `p3_results/` with a different model size and hash; do not
+mix the two folders. Read the root `HANDOFF.md` before using any number here.
 
 ## Shared provenance
 
@@ -45,35 +46,33 @@ iterations. Report them as overload, not as a normal latency. At 20 r/s the
 blocking version is already about six times slower than either fix, with no
 dropped work, so that is the cleanest cell for the paper.
 
-## `p3_pilot.tsv`: saturated, not a knee
+## `p3_pilot.tsv` and `p3.tsv` in this folder: discard
 
-20 rows, 4 reps each at 200, 400, 600, 900 and 1,200 r/s, all
-`p3_per_request`.
+Both are bad runs from the first attempt. `p3_pilot.tsv` is saturated far above
+the knee. `p3.tsv` has rate-0 errors and malformed rows from an empty `KNEE`.
+Do not cite either file.
 
-| offered (r/s) | p99 median ms | achieved median | dropped median |
-|---:|---:|---:|---:|
-| 200 | about 10,000.6 | about 119 | about 1,620 |
-| 400 | about 10,001.1 | 160 | 4,801 |
-| 600 | about 10,001.1 | 240 | 7,201 |
-| 900 | about 10,000.9 | 360 | 10,801 |
-| 1,200 | 0 | 480 | 14,401 |
+## `p3_results/` (separate folder): inconclusive, parked
 
-`p99` near 10,001 ms is the k6 request timeout from `harness.js`, not a
-measurement of service latency. The 0 at 1,200 r/s means no request completed
-inside the window. These rates are far past capacity, so this pilot cannot
-locate the knee. Keep it as a record of the failed rate choice.
+`p3_results/` contains a later clean run on the same host/cores/window, but with
+a 50 MiB model (`52428928` bytes, sha256
+`1d16a6e85bc8ab01fe373def49ad86249bf2aab35713d7edce5fac4e2217c9a7`). Do not mix
+with the 100 MiB `scoped_results/` run.
 
-## `p3.tsv`: corrupt, discard
+| version | rate (r/s) | p99 median [min, max] ms | achieved median | max dropped |
+|---|---:|---:|---:|---:|
+| `p3_per_request` | 80 | 9.1 [9.0, 9.3] | 80.05 | 0 |
+| `p3_per_request` | 160 | 38.5 [16.8, 72.4] | 160.05 | 0 |
+| `p3_per_request` | 320 | 10,001.0 [10,001.0, 10,001.1] (timeout) | 190.72 | 2,594 |
+| `p3_startup` | 80 | 9.0 [8.8, 9.1] | 80.05 | 0 |
+| `p3_startup` | 160 | 52.6 [13.4, 92.5] | 160.05 | 0 |
+| `p3_startup` | 320 | 10,001.0 [10,001.0, 10,001.1] (timeout) | 190.68 | 2,606 |
 
-186 lines, but no valid measurements:
-
-- 93 rows carry a k6 error, "the iteration rate must be more than 0", because
-  the runbook's `KNEE` placeholder reached `--rate 0`.
-- The other 93 lines are broken TSV. The error text contains a tab, so each
-  error line split into a second line starting with `2,4	6	20000...`.
-
-Do not parse, repair, or cite this file. Rerun into `p3_full.tsv` after a low
-pilot finds the knee.
+P3 is parked as inconclusive. The 160 r/s ranges overlap heavily; 320 r/s is
+k6-timeout saturation, not latency. Low-load and saturation ceilings are nearly
+identical, and the handler only does `np.load(..., mmap_mode=None)` plus
+`model.shape[0]` with no delay or computation. Do not redesign or rerun unless
+the user asks. Keep `p3_pilot_low.tsv`, `p3_full.tsv`, and their `.meta.json`.
 
 ## `smoke.tsv`, `smoke.meta.json`
 

@@ -1,0 +1,1011 @@
+definition_id,application,provider_name,provider_qualified_name,definition_file,definition_line,inspection_start_line,definition_scope,endpoint_count,pair_count,provider_kind,called_method,called_method_file,called_method_line,body_file,body_line,body,is_authorization
+D001,AmitabhainArunachala__dharma_swarm,_verify_api_key,dharma_swarm.a2a.node_gateway._verify_api_key,dharma_swarm/a2a/node_gateway.py,144,144,project,10,10,function,,,,dharma_swarm/a2a/node_gateway.py,144,"def _verify_api_key(request: Request) -> None:
+    """"""Validate X-A2A-Key header against allowed keys.
+
+    If no keys file exists, all remote requests are rejected (safe default).
+    Local requests bypass auth ONLY when A2A_ALLOW_LOCAL_NOAUTH=1 is set.
+    This prevents accidental auth bypass behind reverse proxies where
+    request.client.host resolves to the proxy's local address.
+    """"""
+    client_host = request.client.host if request.client else """"
+    if client_host in (""127.0.0.1"", ""::1"", ""localhost""):
+        if os.environ.get(""A2A_ALLOW_LOCAL_NOAUTH"") == ""1"":
+            return
+
+    if not _allowed_keys:
+        raise HTTPException(
+            status_code=403,
+            detail=""No API keys configured. Remote access denied."",
+        )
+
+    key = request.headers.get(""X-A2A-Key"", """")
+    if key not in _allowed_keys:
+        raise HTTPException(status_code=401, detail=""Invalid or missing X-A2A-Key"")
+",
+D002,ChrysFu__hermes-feishu-a2a,require_internal,hermes_a2a.api.create_app.<locals>.require_internal,src/hermes_a2a/api.py,56,56,project,12,12,function,,,,src/hermes_a2a/api.py,56,"    def require_internal(token: str | None = Header(default=None, alias=""X-Hermes-Token"")) -> None:
+        expected = resolved.internal_api_token.get_secret_value()
+        if (
+            not resolved.has_valid_internal_api_token()
+            or token is None
+            or not hmac.compare_digest(expected, token)
+        ):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED, detail=""invalid internal token""
+            )
+",
+D003,Ciiceronee__Ciiceronee,get_simulator,ciicerone.api.main.get_simulator,ciicerone/api/main.py,119,119,project,2,2,function,,,,ciicerone/api/main.py,119,"def get_simulator() -> Simulator:
+    """"""Get the threat simulator instance.""""""
+    if simulator is None:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=""Threat simulator not initialized""
+        )
+    return simulator
+",
+D004,Ciiceronee__Ciiceronee,get_llm_manager,ciicerone.api.main.get_llm_manager,ciicerone/api/main.py,129,129,project,3,3,function,,,,ciicerone/api/main.py,129,"def get_llm_manager() -> LLMManager:
+    """"""Get the LLM manager instance.""""""
+    if llm_manager is None:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=""LLM manager not initialized""
+        )
+    return llm_manager
+",
+D005,Garrettc123__APEX-AI-ENGINE,get_current_user,apex.api.deps.get_current_user,apex/api/deps.py,10,10,project,1,1,function,,,,apex/api/deps.py,10,"async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
+    if not credentials:
+        raise HTTPException(401, ""Not authenticated"")
+    try:
+        payload = jwt.decode(credentials.credentials, settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM])
+        return payload
+    except JWTError:
+        raise HTTPException(401, ""Invalid token"")
+",
+D006,Garrettc123__APEX-AI-ENGINE,HTTPBearer,fastapi.security.http.HTTPBearer,venv/lib/python3.12/site-packages/fastapi/security/http.py,220,220,environment,2,2,callable_object,__call__,venv/lib/python3.12/site-packages/fastapi/security/http.py,301,venv/lib/python3.12/site-packages/fastapi/security/http.py,301,"    async def __call__(
+        self, request: Request
+    ) -> Optional[HTTPAuthorizationCredentials]:
+        authorization = request.headers.get(""Authorization"")
+        scheme, credentials = get_authorization_scheme_param(authorization)
+        if not (authorization and scheme and credentials):
+            if self.auto_error:
+                raise HTTPException(
+                    status_code=HTTP_403_FORBIDDEN, detail=""Not authenticated""
+                )
+            else:
+                return None
+        if scheme.lower() != ""bearer"":
+            if self.auto_error:
+                raise HTTPException(
+                    status_code=HTTP_403_FORBIDDEN,
+                    detail=""Invalid authentication credentials"",
+                )
+            else:
+                return None
+        return HTTPAuthorizationCredentials(scheme=scheme, credentials=credentials)
+",
+D007,Mmodarre__Lakehouse_Plumber,get_project_root,lhp.webapp.dependencies.get_project_root,src/lhp/webapp/dependencies.py,54,54,project,35,35,function,,,,src/lhp/webapp/dependencies.py,54,"def get_project_root() -> Path:
+    """"""Return the configured project root from settings.""""""
+    return get_settings().project_root
+",
+D008,Mmodarre__Lakehouse_Plumber,get_inspection,lhp.webapp.dependencies.get_inspection,src/lhp/webapp/dependencies.py,156,156,project,17,17,function,,,,src/lhp/webapp/dependencies.py,156,"def get_inspection(request: Request) -> InspectionFacade:
+    """"""Return the read-only inspection facade from the cached application facade.""""""
+    return get_facade(request).inspection
+",
+D009,Mmodarre__Lakehouse_Plumber,get_dependency,lhp.webapp.dependencies.get_dependency,src/lhp/webapp/dependencies.py,161,161,project,11,11,function,,,,src/lhp/webapp/dependencies.py,161,"def get_dependency(request: Request) -> DependencyFacade:
+    """"""Return the dependency-analysis facade from the cached application facade.""""""
+    return get_facade(request).dependency
+",
+D010,Mmodarre__Lakehouse_Plumber,get_sandbox,lhp.webapp.dependencies.get_sandbox,src/lhp/webapp/dependencies.py,166,166,project,1,1,function,,,,src/lhp/webapp/dependencies.py,166,"def get_sandbox(request: Request) -> SandboxFacade:
+    """"""Return the sandbox scope facade from the cached application facade.""""""
+    return get_facade(request).sandbox
+",
+D011,Mmodarre__Lakehouse_Plumber,get_file_io_service,lhp.webapp.routers.files.get_file_io_service,src/lhp/webapp/routers/files.py,84,84,project,4,4,function,,,,src/lhp/webapp/routers/files.py,84,"def get_file_io_service(
+    project_root: Path = Depends(get_project_root),
+) -> FileIOService:
+    """"""Build a :class:`FileIOService` bound to the configured project root.""""""
+    return FileIOService(project_root)
+",
+D012,Secure-Sleuths__DHRUVA,verify_jwt,src.api.auth.verify_jwt,src/api/auth.py,211,211,project,107,107,function,,,,src/api/auth.py,211,"async def verify_jwt(
+    credentials: HTTPAuthorizationCredentials = Depends(security),
+) -> dict:
+    """"""FastAPI dependency — verifies JWT and returns the decoded payload.
+    Use as: Depends(verify_jwt) on any protected route.
+    """"""
+    if not _auth_enabled:
+        return {""sub"": ""anonymous"", ""role"": ""read_only""}
+
+    return decode_token(credentials.credentials)
+",
+D013,Secure-Sleuths__DHRUVA,require_admin,src.api.auth.require_admin,src/api/auth.py,223,223,project,2,2,function,,,,src/api/auth.py,223,"async def require_admin(user: dict = Depends(verify_jwt)) -> dict:
+    """"""FastAPI dependency — requires admin or mssp_admin role.
+
+    When ``api.auth.enabled`` is ``false`` (lab/dev mode), the role check
+    is bypassed: verify_jwt returns an anonymous read_only user, and
+    forcing 403 here would make every action button in the dashboard
+    fail with a misleading 'Admin access required' message.
+    """"""
+    if not _auth_enabled:
+        return user
+    if user.get(""role"") not in (""admin"", ""mssp_admin""):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=""Admin access required"",
+        )
+    return user
+",
+D014,Secure-Sleuths__DHRUVA,_check,src.api.auth.require_role.<locals>._check,src/api/auth.py,286,286,project,58,58,function,,,,src/api/auth.py,286,"    async def _check(user: dict = Depends(verify_jwt)) -> dict:
+        if not _auth_enabled:
+            return user
+        # mssp_admin is a superuser role — passes all role checks
+        if user.get(""role"") == ""mssp_admin"":
+            logger.info(""mssp_admin_role_bypass"",
+                        actor=user.get(""sub""),
+                        required_roles=roles)
+            return user
+        if user.get(""role"") not in roles:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=f""Requires one of: {', '.join(roles)}"",
+            )
+        return user
+",
+D015,Secure-Sleuths__DHRUVA,_check,src.api.auth.require_cross_tenant_authority.<locals>._check,src/api/auth.py,379,379,project,2,2,function,,,,src/api/auth.py,379,"    async def _check(user: dict = Depends(verify_jwt)) -> dict:
+        if not _auth_enabled:
+            return user
+        if user.get(""role"") == ""mssp_admin"":
+            return user
+        try:
+            from src.database.store import is_multi_tenant
+            multi = is_multi_tenant()
+        except Exception:
+            multi = True  # fail closed → strictest (mssp_admin only)
+        allowed = (""mssp_admin"",) if multi else (""admin"", ""mssp_admin"")
+        if user.get(""role"") not in allowed:
+            logger.warning(""cross_tenant_authority_denied"",
+                           actor=user.get(""sub""), role=user.get(""role""),
+                           multi_tenant=multi)
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=f""Requires one of: {', '.join(allowed)}"",
+            )
+        return user
+",
+D016,Secure-Sleuths__DHRUVA,_check,src.api.feature_gates.require_license_feature.<locals>._check,src/api/feature_gates.py,45,45,project,26,26,function,,,,src/api/feature_gates.py,45,"    async def _check():
+        lic = get_license_info()
+        if lic is None:
+            raise HTTPException(503, ""License not loaded"")
+        if not lic.has_feature(feature):
+            display = label or feature.replace(""_"", "" "").title()
+            raise HTTPException(
+                403,
+                detail={
+                    ""error"": ""feature_not_available"",
+                    ""feature"": feature,
+                    ""tier"": lic.tier,
+                    ""message"": (
+                        f""{display} is not available on the ""
+                        f""{lic.tier.replace('_', ' ').title()} plan. ""
+                        f""Contact SecureSleuths to upgrade.""
+                    ),
+                    ""upgrade_url"": ""https://securesleuths.in/pricing"",
+                },
+            )
+",
+D017,Secure-Sleuths__DHRUVA,_check,src.api.feature_gates.require_user_quota.<locals>._check,src/api/feature_gates.py,210,210,project,1,1,function,,,,src/api/feature_gates.py,210,"    async def _check():
+        lic = get_license_info()
+        if lic is None:
+            raise HTTPException(503, ""License not loaded"")
+
+        if lic.max_users in (None, 0):
+            return  # unlimited (None treated as unset → unlimited)
+
+        db = get_db()
+        current = len(db.get_all_users(include_inactive=False))
+
+        if not lic.check_user_limit(current):
+            raise HTTPException(
+                403,
+                detail={
+                    ""error"": ""user_limit_exceeded"",
+                    ""tier"": lic.tier,
+                    ""limit"": lic.max_users,
+                    ""current"": current,
+                    ""message"": (
+                        f""User limit reached ({lic.max_users} users on ""
+                        f""{lic.tier.replace('_', ' ').title()} plan). ""
+                        f""Contact SecureSleuths to upgrade.""
+                    ),
+                },
+            )
+",
+D018,Secure-Sleuths__DHRUVA,require_multi_tenant,src.api.feature_gates.require_multi_tenant,src/api/feature_gates.py,273,273,project,1,1,function,,,,src/api/feature_gates.py,273,"async def require_multi_tenant():
+    """"""Dependency that blocks multi-tenant operations on non-MT licenses.""""""
+    lic = get_license_info()
+    if lic is None:
+        raise HTTPException(503, ""License not loaded"")
+
+    if not lic.multi_tenant:
+        raise HTTPException(
+            403,
+            detail={
+                ""error"": ""multi_tenant_not_available"",
+                ""tier"": lic.tier,
+                ""message"": (
+                    ""Multi-tenant operations require an Enterprise license.""
+                ),
+            },
+        )
+",
+D019,Secure-Sleuths__DHRUVA,HTTPBearer,fastapi.security.http.HTTPBearer,venv/lib/python3.12/site-packages/fastapi/security/http.py,222,222,environment,107,109,callable_object,__call__,venv/lib/python3.12/site-packages/fastapi/security/http.py,303,venv/lib/python3.12/site-packages/fastapi/security/http.py,303,"    async def __call__(self, request: Request) -> HTTPAuthorizationCredentials | None:
+        authorization = request.headers.get(""Authorization"")
+        scheme, credentials = get_authorization_scheme_param(authorization)
+        if not (authorization and scheme and credentials):
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        if scheme.lower() != ""bearer"":
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        return HTTPAuthorizationCredentials(scheme=scheme, credentials=credentials)
+",
+D020,SquidSec__SquidC5,get_auth,squidc5.api.deps.get_auth,src/squidc5/api/deps.py,17,17,project,3,3,function,,,,src/squidc5/api/deps.py,17,"async def get_auth(
+    request: Request,
+    authorization: str | None = Header(default=None),
+    x_api_token: str | None = Header(default=None, alias=""X-API-Token""),
+) -> AuthContext:
+    state = get_state(request)
+    raw = None
+    if authorization and authorization.lower().startswith(""bearer ""):
+        raw = authorization[7:].strip()
+    elif x_api_token:
+        raw = x_api_token.strip()
+    if not raw:
+        raise HTTPException(status_code=401, detail=""Missing API token"")
+    ctx = await state.tokens.authenticate(raw)
+    if not ctx:
+        raise HTTPException(status_code=401, detail=""Invalid or revoked token"")
+    return ctx
+",
+D021,SquidSec__SquidC5,dependency,squidc5.api.deps.require_scope.<locals>.dependency,src/squidc5/api/deps.py,37,37,project,127,127,function,,,,src/squidc5/api/deps.py,37,"    async def dependency(
+        request: Request,
+        authorization: str | None = Header(default=None),
+        x_api_token: str | None = Header(default=None, alias=""X-API-Token""),
+    ) -> AuthContext:
+        auth = await get_auth(request, authorization, x_api_token)
+        if not any(auth.has_scope(s) for s in scopes) and not auth.has_scope(""admin""):
+            raise HTTPException(status_code=403, detail=f""Requires one of scopes: {scopes}"")
+        return auth
+",
+D022,SquidSec__SquidC5,_auth,squidc5.mcp.server._auth,src/squidc5/mcp/server.py,54,54,project,4,4,function,,,,src/squidc5/mcp/server.py,54,"async def _auth(
+    request: Request,
+    authorization: str | None = Header(default=None),
+    x_api_token: str | None = Header(default=None, alias=""X-API-Token""),
+) -> AuthContext:
+    state: AppState = request.app.state.app_state
+    if hasattr(state, ""features"") and not await state.features.enabled(""mcp_enabled""):
+        raise HTTPException(
+            403,
+            ""MCP disabled by feature flag (enable Admin → Features → mcp_enabled)"",
+        )
+    if not state.settings.mcp_enabled:
+        raise HTTPException(
+            403,
+            ""MCP disabled in server settings (set SQUIDC5_MCP_ENABLED=true and restart)"",
+        )
+    raw = None
+    if authorization and authorization.lower().startswith(""bearer ""):
+        raw = authorization[7:].strip()
+    elif x_api_token:
+        raw = x_api_token.strip()
+    if not raw:
+        raise HTTPException(401, ""Missing token"")
+    ctx = await state.tokens.authenticate(raw)
+    if not ctx:
+        raise HTTPException(401, ""Invalid token"")
+    if not ctx.has_scope(""mcp:connect"") and not ctx.has_scope(""admin""):
+        raise HTTPException(403, ""mcp:connect scope required"")
+    return ctx
+",
+D023,Tanishpd__linkedin-insights-microservice,get_scraper,app.api.routes.get_scraper,app/api/routes.py,19,19,project,2,2,function,,,,app/api/routes.py,19,"async def get_scraper() -> LinkedInScraper:
+    """"""Dependency to get LinkedIn scraper instance""""""
+    scraper = LinkedInScraper(
+        email=settings.linkedin_email,
+        password=settings.linkedin_password
+    )
+    try:
+        yield scraper
+    finally:
+        await scraper.close()
+",
+D024,Tanush-Jain__kelan,get_current_org,kelan.api.server.get_current_org,kelan/api/server.py,236,236,project,10,10,function,,,,kelan/api/server.py,236,"async def get_current_org(credentials: HTTPAuthorizationCredentials | None = Depends(security)):
+    if not credentials:
+        raise HTTPException(status_code=401, detail=""Missing authorization header"")
+    token = credentials.credentials
+    try:
+        claims = decode_jwt(token, cfg.jwt_secret)
+        return claims
+    except Exception as e:
+        raise HTTPException(status_code=401, detail=f""Invalid or expired token: {e}"")
+",
+D025,Tanush-Jain__kelan,HTTPBearer,fastapi.security.http.HTTPBearer,venv/lib/python3.12/site-packages/fastapi/security/http.py,222,222,environment,10,10,callable_object,__call__,venv/lib/python3.12/site-packages/fastapi/security/http.py,303,venv/lib/python3.12/site-packages/fastapi/security/http.py,303,"    async def __call__(self, request: Request) -> HTTPAuthorizationCredentials | None:
+        authorization = request.headers.get(""Authorization"")
+        scheme, credentials = get_authorization_scheme_param(authorization)
+        if not (authorization and scheme and credentials):
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        if scheme.lower() != ""bearer"":
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        return HTTPAuthorizationCredentials(scheme=scheme, credentials=credentials)
+",
+D026,Thepizzapie__BuildersGate,Page,bgate_ui.api.Page,bgate_ui/api.py,227,227,project,13,13,class,__init__,bgate_ui/api.py,235,bgate_ui/api.py,235,"    def __init__(self, limit: int = Query(DEFAULT_LIMIT, ge=1, le=MAX_LIMIT),
+                 offset: int = Query(0, ge=0)) -> None:
+        self.limit = min(int(limit), MAX_LIMIT)
+        self.offset = max(0, int(offset))
+",
+D027,amanjha7783__ai-crime-analytics-platform,get_current_user,app.core.security.get_current_user,backend/app/core/security.py,65,65,project,1,1,function,,,,backend/app/core/security.py,65,"def get_current_user(authorization: str | None = Header(None)) -> dict:
+    """"""FastAPI dependency – extract and verify the current user from the
+    ``Authorization: Bearer <token>`` header.
+
+    Returns the decoded JWT payload which includes ``sub``, ``role``, and
+    ``full_name``.
+    """"""
+    if not authorization:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=""Missing Authorization header"",
+        )
+    parts = authorization.split()
+    if len(parts) != 2 or parts[0].lower() != ""bearer"":
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=""Invalid Authorization header – expected 'Bearer <token>'"",
+        )
+    token = parts[1]
+    return verify_access_token(token)
+",
+D028,breim__TAlib-altcoins-api,get_settings,talib_altcoins_api.core.config.get_settings,src/talib_altcoins_api/core/config.py,66,65,project,1,1,lru_cache_wrapper,__call__,,,src/talib_altcoins_api/core/config.py,65,"@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    return Settings()
+",
+D029,edp5__kompagnon-algo,get_db,src.db.session.get_db,src/db/session.py,21,21,project,1,1,function,,,,src/db/session.py,21,"def get_db():  # pragma: no cover
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+",
+D030,ejupi-djenis30__careeros-local,get_current_user_id,backend.api.deps.get_current_user_id,backend/api/deps.py,45,45,project,80,80,function,,,,backend/api/deps.py,45,"def get_current_user_id(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)) -> int:
+    try:
+        payload = decode_access_token(token)
+    except PyJWTError:
+        raise HTTPException(status_code=401, detail=""Invalid token"")
+    except Exception as error:
+        diagnostic = diagnose_failure(error, FailureCode.AUTH_TOKEN_DECODE_FAILED)
+        log_failure(logger, diagnostic)
+        raise HTTPException(status_code=401, detail=""Invalid token"")
+
+    if payload is None:
+        raise HTTPException(status_code=401, detail=""Invalid token"")
+    username = payload.get(""sub"")
+    session_id = payload.get(""sid"")
+    if (
+        not isinstance(username, str)
+        or not isinstance(session_id, str)
+        or payload.get(""purpose"") != ACCESS_PURPOSE_SESSION
+    ):
+        raise HTTPException(status_code=401, detail=""Invalid token"")
+
+    # Access JWTs are intentionally not self-sufficient. One indexed joined lookup
+    # binds the signed subject and family id to live, non-revoked server-side state.
+    user_id = (
+        db.query(AuthSession.user_id)
+        .join(User, User.id == AuthSession.user_id)
+        .filter(
+            AuthSession.id == session_id,
+            User.username == username,
+            User.vault_lifecycle_state == VAULT_STATE_READY,
+            AuthSession.revoked_at.is_(None),
+            AuthSession.expires_at > datetime.now(timezone.utc),
+        )
+        .scalar()
+    )
+    if user_id is None:
+        raise HTTPException(status_code=401, detail=""Invalid token"")
+    return int(user_id)
+",
+D031,ejupi-djenis30__careeros-local,get_vault_maintenance_authority,backend.api.deps.get_vault_maintenance_authority,backend/api/deps.py,85,85,project,3,3,function,,,,backend/api/deps.py,85,"def get_vault_maintenance_authority(
+    token: str = Depends(oauth2_scheme),
+    db: Session = Depends(get_db),
+) -> AuthFamilyAuthority:
+    """"""Accept live access or the one durable single-purpose erasure retry family.""""""
+
+    payload = decode_access_token(token)
+    if payload is None:
+        raise HTTPException(status_code=401, detail=""Invalid token"")
+    username = payload.get(""sub"")
+    session_id = payload.get(""sid"")
+    if not isinstance(username, str) or not isinstance(session_id, str):
+        raise HTTPException(status_code=401, detail=""Invalid token"")
+
+    result = (
+        db.query(AuthSession, User.vault_lifecycle_state)
+        .join(User, User.id == AuthSession.user_id)
+        .filter(
+            AuthSession.id == session_id,
+            User.username == username,
+            AuthSession.expires_at > datetime.now(timezone.utc),
+        )
+        .one_or_none()
+    )
+    if result is None:
+        raise HTTPException(status_code=401, detail=""Invalid token"")
+    session, lifecycle_state = result
+    purpose = payload.get(""purpose"")
+    valid_authority = (
+        (
+            lifecycle_state == VAULT_STATE_READY
+            and purpose == ACCESS_PURPOSE_SESSION
+            and session.revoked_at is None
+        )
+        or (
+            lifecycle_state in {VAULT_STATE_RESET_PENDING, VAULT_STATE_RESTORE_PENDING}
+            and purpose == ACCESS_PURPOSE_VAULT_MAINTENANCE
+            and session.revoked_at is None
+        )
+        or (
+            lifecycle_state == VAULT_STATE_ERASURE_PENDING
+            and purpose == ACCESS_PURPOSE_VAULT_MAINTENANCE
+            and is_erasure_pending_session(session)
+        )
+    )
+    if not valid_authority:
+        raise HTTPException(status_code=401, detail=""Invalid token"")
+    return AuthFamilyAuthority(
+        user_id=int(session.user_id),
+        session_id=session.id,
+        lifecycle_state=str(lifecycle_state),
+        token_purpose=str(purpose),
+    )
+",
+D032,ejupi-djenis30__careeros-local,job_service_dep,backend.api.deps.job_service_dep,backend/api/deps.py,168,168,project,6,6,function,,,,backend/api/deps.py,168,"def job_service_dep(db: Session = Depends(get_db)):
+    from backend.services.job_service import get_job_service
+
+    return get_job_service(db)
+",
+D033,ejupi-djenis30__careeros-local,profile_service_dep,backend.api.deps.profile_service_dep,backend/api/deps.py,174,174,project,6,6,function,,,,backend/api/deps.py,174,"def profile_service_dep(db: Session = Depends(get_db)):
+    from backend.services.profile_service import get_profile_service
+
+    return get_profile_service(db)
+",
+D034,ejupi-djenis30__careeros-local,require_local_analysis_ready,backend.api.deps.require_local_analysis_ready,backend/api/deps.py,180,180,project,2,2,function,,,,backend/api/deps.py,180,"async def require_local_analysis_ready() -> None:
+    """"""Fail closed before a route starts work that promises local-model analysis.""""""
+    from backend.inference.service import check_local_model_readiness
+
+    readiness = await check_local_model_readiness()
+    if readiness.ready:
+        return
+    raise HTTPException(
+        status_code=428,
+        detail={
+            ""code"": ""local_model_required"",
+            ""message"": ""A ready local model is required for analysis"",
+            ""model_error_code"": readiness.error_code,
+        },
+    )
+",
+D035,ejupi-djenis30__careeros-local,_require_trusted_browser_origin,backend.api.routes.auth._require_trusted_browser_origin,backend/api/routes/auth.py,36,36,project,4,4,function,,,,backend/api/routes/auth.py,36,"def _require_trusted_browser_origin(request: Request) -> None:
+    """"""Reject browser-initiated cookie mutations outside the exact local UI origins.
+
+    Native and CLI callers normally omit ``Origin`` and remain supported. When
+    browsers send it, SameSite is not sufficient because ports share a site;
+    the origin must therefore match the credentialed CORS allowlist exactly.
+    """"""
+    origins = request.headers.getlist(""origin"")
+    if not origins:
+        fetch_sites = request.headers.getlist(""sec-fetch-site"")
+        if fetch_sites and (
+            len(fetch_sites) != 1 or fetch_sites[0].strip().casefold() != ""same-origin""
+        ):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=""Browser origin is not allowed"",
+            )
+        return
+    if len(origins) != 1 or origins[0] not in settings.cors_origins_list:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=""Browser origin is not allowed"",
+        )
+",
+D036,ejupi-djenis30__careeros-local,get_db,backend.db.base.get_db,backend/db/base.py,119,119,project,87,87,function,,,,backend/db/base.py,119,"def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+",
+D037,ejupi-djenis30__careeros-local,APIKeyHeader,fastapi.security.api_key.APIKeyHeader,venv/lib/python3.12/site-packages/fastapi/security/api_key.py,147,147,environment,3,3,callable_object,__call__,venv/lib/python3.12/site-packages/fastapi/security/api_key.py,230,venv/lib/python3.12/site-packages/fastapi/security/api_key.py,230,"    async def __call__(self, request: Request) -> str | None:
+        api_key = request.headers.get(self.model.name)
+        return self.check_api_key(api_key)
+",
+D038,ejupi-djenis30__careeros-local,OAuth2PasswordRequestForm,fastapi.security.oauth2.OAuth2PasswordRequestForm,venv/lib/python3.12/site-packages/fastapi/security/oauth2.py,14,14,environment,1,1,class,__init__,venv/lib/python3.12/site-packages/fastapi/security/oauth2.py,59,venv/lib/python3.12/site-packages/fastapi/security/oauth2.py,59,"    def __init__(
+        self,
+        *,
+        grant_type: Annotated[
+            str | None,
+            Form(pattern=""^password$""),
+            Doc(
+                """"""
+                The OAuth2 spec says it is required and MUST be the fixed string
+                ""password"". Nevertheless, this dependency class is permissive and
+                allows not passing it. If you want to enforce it, use instead the
+                `OAuth2PasswordRequestFormStrict` dependency.
+
+                Read more about it in the
+                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+                """"""
+            ),
+        ] = None,
+        username: Annotated[
+            str,
+            Form(),
+            Doc(
+                """"""
+                `username` string. The OAuth2 spec requires the exact field name
+                `username`.
+
+                Read more about it in the
+                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+                """"""
+            ),
+        ],
+        password: Annotated[
+            str,
+            Form(json_schema_extra={""format"": ""password""}),
+            Doc(
+                """"""
+                `password` string. The OAuth2 spec requires the exact field name
+                `password`.
+
+                Read more about it in the
+                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+                """"""
+            ),
+        ],
+        scope: Annotated[
+            str,
+            Form(),
+            Doc(
+                """"""
+                A single string with actually several scopes separated by spaces. Each
+                scope is also a string.
+
+                For example, a single string with:
+
+                ```python
+                ""items:read items:write users:read profile openid""
+                ````
+
+                would represent the scopes:
+
+                * `items:read`
+                * `items:write`
+                * `users:read`
+                * `profile`
+                * `openid`
+
+                Read more about it in the
+                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+                """"""
+            ),
+        ] = """",
+        client_id: Annotated[
+            str | None,
+            Form(),
+            Doc(
+                """"""
+                If there's a `client_id`, it can be sent as part of the form fields.
+                But the OAuth2 specification recommends sending the `client_id` and
+                `client_secret` (if any) using HTTP Basic auth.
+                """"""
+            ),
+        ] = None,
+        client_secret: Annotated[
+            str | None,
+            Form(json_schema_extra={""format"": ""password""}),
+            Doc(
+                """"""
+                If there's a `client_secret` (and a `client_id`), they can be sent
+                as part of the form fields. But the OAuth2 specification recommends
+                sending the `client_id` and `client_secret` (if any) using HTTP Basic
+                auth.
+                """"""
+            ),
+        ] = None,
+    ):
+        self.grant_type = grant_type
+        self.username = username
+        self.password = password
+        self.scopes = scope.split()
+        self.client_id = client_id
+        self.client_secret = client_secret
+",
+D039,ejupi-djenis30__careeros-local,OAuth2PasswordBearer,fastapi.security.oauth2.OAuth2PasswordBearer,venv/lib/python3.12/site-packages/fastapi/security/oauth2.py,433,433,environment,83,83,callable_object,__call__,venv/lib/python3.12/site-packages/fastapi/security/oauth2.py,536,venv/lib/python3.12/site-packages/fastapi/security/oauth2.py,536,"    async def __call__(self, request: Request) -> str | None:
+        authorization = request.headers.get(""Authorization"")
+        scheme, param = get_authorization_scheme_param(authorization)
+        if not authorization or scheme.lower() != ""bearer"":
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        return param
+",
+D040,gowrishacv__azure-ai-agent-poc,require_authorization,app.main.require_authorization,app/main.py,68,68,project,2,2,function,,,,app/main.py,68,"async def require_authorization(request: Request) -> Principal:
+    return await authorize(request, settings)
+",
+D041,moy-boy__agenticdb-registry,get_app_state,app.state.get_app_state,app/state.py,21,21,project,7,7,function,,,,app/state.py,21,"def get_app_state(request: Request) -> AppState:
+    return request.app.state.app_state
+",
+D042,mrwogu__factory-droid-openai,require_auth,factory_droid_openai.app.create_app.<locals>.require_auth,src/factory_droid_openai/app.py,1005,1005,project,8,8,function,,,,src/factory_droid_openai/app.py,1005,"    async def require_auth(credentials: BearerCredentials) -> None:
+        expected = resolved_settings.api_key
+        if expected is None:
+            return
+        if credentials is None or not secrets.compare_digest(
+            credentials.credentials,
+            expected,
+        ):
+            raise BridgeHTTPError(
+                ""Invalid API key."",
+                status_code=401,
+                error_type=""authentication_error"",
+            )
+",
+D043,mrwogu__factory-droid-openai,HTTPBearer,fastapi.security.http.HTTPBearer,venv/lib/python3.12/site-packages/fastapi/security/http.py,224,224,environment,8,8,callable_object,__call__,venv/lib/python3.12/site-packages/fastapi/security/http.py,305,venv/lib/python3.12/site-packages/fastapi/security/http.py,305,"    async def __call__(
+        self, request: HTTPConnection
+    ) -> HTTPAuthorizationCredentials | None:
+        authorization = request.headers.get(""Authorization"")
+        scheme, credentials = get_authorization_scheme_param(authorization)
+        if not (authorization and scheme and credentials):
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        if scheme.lower() != ""bearer"":
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        return HTTPAuthorizationCredentials(scheme=scheme, credentials=credentials)
+",
+D044,mypaios__mypaios,require_admin,core.middleware.require_admin,core/middleware.py,20,20,project,59,59,function,,,,core/middleware.py,20,"def require_admin(request: Request):
+    """"""Raise 403 if the current user isn't an admin.
+    Allows access when auth is explicitly disabled, or when the request carries
+    the in-process internal-tool token used by loopback agent tools.
+    """"""
+    # In-process bypass for tool-layer loopback calls. Two paths:
+    # (a) header-direct (caller set X-PAIOS-Internal-Token), or
+    # (b) the auth middleware already validated the token and stamped
+    #     request.state.current_user = ""internal-tool"".
+    try:
+        hdr = request.headers.get(INTERNAL_TOOL_HEADER)
+        if hdr and secrets.compare_digest(hdr, INTERNAL_TOOL_TOKEN):
+            return
+        if getattr(request.state, ""current_user"", None) == ""internal-tool"":
+            return
+    except Exception:
+        pass
+
+    auth_mgr = getattr(request.app.state, ""auth_manager"", None)
+    if os.getenv(""AUTH_ENABLED"", ""true"").lower() == ""false"":
+        return
+    if not auth_mgr or not auth_mgr.is_configured:
+        raise HTTPException(403, ""Admin only"")
+    user = getattr(request.state, ""current_user"", None)
+    if not user or not auth_mgr.is_admin(user):
+        raise HTTPException(403, ""Admin only"")
+",
+D045,mypaios__mypaios,require_owner,routes.email_helpers.require_owner,routes/email_helpers.py,164,164,project,32,32,function,,,,routes/email_helpers.py,164,"def require_owner(request: Request, account_id: str | None = Query(None)) -> str:
+    """"""FastAPI dependency: authenticate the caller and, if `account_id` is in
+    the query string, assert ownership. Returns the resolved owner ("""" in
+    unconfigured single-user mode). Routes whose `account_id` lives in the
+    request body or path must still call `_assert_owns_account(body_id, owner)`
+    explicitly. Use `require_user` (no Query read) for path-param routes.""""""
+    owner = _require_auth(request)
+    if account_id:
+        _assert_owns_account(account_id, owner)
+    return owner
+",
+D046,mypaios__mypaios,require_user,routes.email_helpers.require_user,routes/email_helpers.py,176,176,project,13,13,function,,,,routes/email_helpers.py,176,"def require_user(request: Request) -> str:
+    """"""Auth-only dependency for routes where `account_id` is a path param
+    or absent. Avoids `require_owner`'s Query collision with path params.""""""
+    return _require_auth(request)
+",
+D047,mypaios__mypaios,get_current_user,src.auth_helpers.get_current_user,src/auth_helpers.py,8,8,project,14,14,function,,,,src/auth_helpers.py,8,"def get_current_user(request: Request) -> Optional[str]:
+    """"""Get current username from request state (set by auth middleware).""""""
+    return getattr(request.state, 'current_user', None)
+",
+D048,mypaios__mypaios,require_user,src.auth_helpers.require_user,src/auth_helpers.py,44,44,project,27,27,function,,,,src/auth_helpers.py,44,"def require_user(request: Request) -> str:
+    """"""FastAPI dependency: reject unauthenticated callers when the upstream
+    auth middleware was bypassed unexpectedly (e.g. SSRF from a sibling
+    service). Returns the resolved username, or """" in single-user / anonymous
+    modes where no username is available.
+
+    The three """" cases are:
+      1. AUTH_ENABLED=false — the operator explicitly turned auth off.
+         The full /login flow is skipped (issue #622), so route-level
+         require_user must let the request through too instead of 401-ing
+         and forcing the browser to /login.
+      2. Unconfigured first-run + loopback caller — pre-setup access from
+         localhost so the operator can hit the SPA before creating the
+         first admin.
+      3. LOCALHOST_BYPASS=true + loopback caller — documented dev bypass.
+
+    Use this on routes that touch user data so middleware misconfig can't
+    open them up.
+    """"""
+    u = get_current_user(request)
+    if u:
+        return u
+    # Operator-disabled auth: honor it at the route layer too. Without this,
+    # routes that depend on require_user 401, the front-end fetch wrapper
+    # redirects to /login, and the user sees a login page despite
+    # AUTH_ENABLED=false (issue #622). Docker / reverse-proxy deployments
+    # hit this because requests arrive from a non-loopback client.host, so
+    # the loopback fall-through below never fires.
+    if _auth_disabled():
+        return """"
+    auth_mgr = getattr(request.app.state, ""auth_manager"", None)
+    client = getattr(request, ""client"", None)
+    host = (client.host if client else """") or """"
+    is_loopback = host in (""127.0.0.1"", ""::1"", ""localhost"")
+    # LOCALHOST_BYPASS=true is the dev-only ""I'm on loopback, skip auth""
+    # switch. Mirror the middleware so routes don't 401 the same caller
+    # the middleware just let through.
+    if is_loopback and os.getenv(""LOCALHOST_BYPASS"", ""false"").lower() == ""true"":
+        return """"
+    if auth_mgr is not None and getattr(auth_mgr, ""is_configured"", False):
+        raise HTTPException(401, ""Not authenticated"")
+    # Unconfigured / first-run mode: only allow loopback callers.
+    if is_loopback:
+        return """"
+    raise HTTPException(401, ""Not authenticated"")
+",
+D049,notarobot63__excerpta,get_current_user,app.auth.get_current_user,app/auth.py,12,12,project,53,53,function,,,,app/auth.py,12,"async def get_current_user(request: Request, session: Session = Depends(get_session)) -> User:
+    user_id = request.session.get(""user_id"")
+    if not user_id:
+        raise NotAuthenticated()
+    user = session.get(User, user_id)
+    # Un cookie qui désigne un compte disparu (espace de démo purgé) ou désactivé
+    # doit être vidé : sinon /demo croit le visiteur connecté, le renvoie sur /,
+    # qui échoue de nouveau ici, et le navigateur boucle sur les redirections.
+    if not user or not user.is_active:
+        request.session.clear()
+        raise NotAuthenticated()
+    if request.session.get(""session_version"") != user.session_version:
+        request.session.clear()
+        raise NotAuthenticated()
+    return user
+",
+D050,notarobot63__excerpta,get_admin_user,app.auth.get_admin_user,app/auth.py,29,29,project,7,7,function,,,,app/auth.py,29,"async def get_admin_user(user: User = Depends(get_current_user)) -> User:
+    if not user.is_admin:
+        raise HTTPException(status_code=403, detail=""Administrator access only"")
+    return user
+",
+D051,notarobot63__excerpta,get_session,app.database.get_session,app/database.py,232,232,project,69,69,function,,,,app/database.py,232,"def get_session():
+    with Session(engine) as session:
+        yield session
+",
+D052,notarobot63__excerpta,forbid_in_demo_dep,app.demo.forbid_in_demo_dep,app/demo.py,452,452,project,7,7,function,,,,app/demo.py,452,"async def forbid_in_demo_dep(user: User = Depends(get_current_user)) -> None:
+    """"""Version dépendance, posable sur une route ou un routeur entier.""""""
+    forbid_in_demo(user)
+",
+D053,notarobot63__excerpta,dependency,app.demo.demo_rate_limit.<locals>.dependency,app/demo.py,466,466,project,1,1,function,,,,app/demo.py,466,"    async def dependency(request: Request) -> None:
+        if demo_active():
+            await limiter(request)
+",
+D054,notarobot63__excerpta,dependency,app.ratelimit.rate_limit.<locals>.dependency,app/ratelimit.py,50,50,project,23,23,function,,,,app/ratelimit.py,50,"    async def dependency(request: Request) -> None:
+        global _cleanup_counter
+        client_ip = _client_ip(request)
+        key = f""{client_ip}:{request.url.path}""
+        now = time.monotonic()
+        do_cleanup = False
+        async with _lock:
+            previous = _calls.get(key)
+            window = [t for t in previous[1] if now - t < period_seconds] if previous else []
+            if len(window) >= calls:
+                raise HTTPException(
+                    status_code=429,
+                    detail=f""Trop de requêtes - réessayez dans {period_seconds // 60} min."",
+                    headers={""Retry-After"": str(period_seconds)},
+                )
+            window.append(now)
+            _calls[key] = (period_seconds, window)
+            _cleanup_counter += 1
+            if _cleanup_counter >= _CLEANUP_EVERY:
+                _cleanup_counter = 0
+                do_cleanup = True
+        if do_cleanup:
+            # Sans balayage actif, une entrée n'était libérée que si sa fenêtre
+            # était vide, ce qui n'arrive jamais : le dict croissait
+            # indéfiniment (une entrée par couple IP × endpoint). Chaque clé est
+            # évaluée avec SA propre période, pas celle du limiteur déclencheur.
+            async with _lock:
+                stale = [
+                    k for k, (kperiod, ts) in _calls.items()
+                    if not ts or now - max(ts) >= kperiod
+                ]
+                for k in stale:
+                    del _calls[k]
+",
+D055,notarobot63__excerpta,_get_api_user,app.routes.api._get_api_user,app/routes/api.py,21,21,project,10,10,function,,,,app/routes/api.py,21,"async def _get_api_user(
+    request: Request,
+    x_api_key: Optional[str] = Header(None, alias=""X-API-Key""),
+    session: Session = Depends(get_session),
+) -> User:
+    if not x_api_key:
+        raise HTTPException(status_code=401, detail=""Authentication required"")
+    await _api_rate_limit(request)
+    user = resolve_api_user(session, x_api_key)
+    if not user:
+        raise HTTPException(status_code=401, detail=""Invalid API key"")
+    return user
+",
+D056,notarobot63__excerpta,_get_api_user,app.routes.freshrss._get_api_user,app/routes/freshrss.py,306,306,project,1,1,function,,,,app/routes/freshrss.py,306,"async def _get_api_user(
+    request: Request,
+    session: Session = Depends(get_session),
+) -> User:
+    x_api_key = request.headers.get(""X-API-Key"")
+    if not x_api_key:
+        raise HTTPException(status_code=401, detail=""Authentication required"")
+    user = resolve_api_user(session, x_api_key)
+    if not user:
+        raise HTTPException(status_code=401, detail=""Invalid API key"")
+    return user
+",
+D057,oodaooda__watchTower,get_db,app.core.db.get_db,app/core/db.py,37,37,project,116,116,function,,,,app/core/db.py,37,"def get_db():
+    """"""FastAPI dependency that yields a DB session and ensures it's closed.""""""
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+",
+D058,oodaooda__watchTower,get_qa_db,app.core.db.get_qa_db,app/core/db.py,46,46,project,4,4,function,,,,app/core/db.py,46,"def get_qa_db():
+    """"""FastAPI dependency for read-only QA DB session.""""""
+    db = QASessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+",
+D059,rmayen__halotrace,get_settings,app.config.get_settings,app/config.py,28,27,project,2,2,lru_cache_wrapper,__call__,,,app/config.py,27,"@lru_cache
+def get_settings() -> Settings:
+    return Settings()
+",
+D060,rmayen__halotrace,get_db,app.database.get_db,app/database.py,34,34,project,8,8,function,,,,app/database.py,34,"def get_db() -> Generator[Session, None, None]:
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+",
+D061,rmayen__halotrace,rate_limit_ingestion,app.dependencies.rate_limit_ingestion,app/dependencies.py,14,14,project,2,2,function,,,,app/dependencies.py,14,"def rate_limit_ingestion(request: Request, settings: Settings = Depends(get_settings)) -> None:
+    client = request.client.host if request.client else ""unknown""
+    now = time.monotonic()
+    bucket = _ingest_requests[client]
+    while bucket and now - bucket[0] > 60:
+        bucket.popleft()
+    if len(bucket) >= settings.ingest_rate_limit:
+        raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail=""Ingestion rate limit exceeded."")
+    bucket.append(now)
+",
+D062,tbdavid2019__telegram-bot-summary,verify_token,api.verify_token,app/api.py,45,45,project,1,1,function,,,,app/api.py,45,"def verify_token(credentials: HTTPAuthorizationCredentials = Depends(security)):
+    token = credentials.credentials
+    if not token or not any(secrets.compare_digest(token, valid_t) for valid_t in valid_tokens):
+        logger.warning(""Unauthorized API access attempt with invalid token."")
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=""Invalid or missing API token.""
+        )
+    return token
+",
+D063,tbdavid2019__telegram-bot-summary,HTTPBearer,fastapi.security.http.HTTPBearer,venv/lib/python3.12/site-packages/fastapi/security/http.py,224,224,environment,1,1,callable_object,__call__,venv/lib/python3.12/site-packages/fastapi/security/http.py,305,venv/lib/python3.12/site-packages/fastapi/security/http.py,305,"    async def __call__(
+        self, request: HTTPConnection
+    ) -> HTTPAuthorizationCredentials | None:
+        authorization = request.headers.get(""Authorization"")
+        scheme, credentials = get_authorization_scheme_param(authorization)
+        if not (authorization and scheme and credentials):
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        if scheme.lower() != ""bearer"":
+            if self.auto_error:
+                raise self.make_not_authenticated_error()
+            else:
+                return None
+        return HTTPAuthorizationCredentials(scheme=scheme, credentials=credentials)
+",
+D064,theSamPadilla__montaj,get_project_dir,serve.common.get_project_dir,serve/common.py,135,135,project,29,29,function,,,,serve/common.py,135,"def get_project_dir(project_id: str) -> Path:
+    workspace = resolve_workspace()
+    project_dir = find_project_dir(workspace, project_id)
+    if project_dir is None:
+        raise HTTPException(404, detail={
+            ""error"": ""not_found"",
+            ""message"": f""Project '{project_id}' not found"",
+        })
+    return project_dir
+",
+D065,toineenzo__tprint,require_api_auth,app.auth.require_api_auth,app/auth.py,33,33,project,45,45,function,,,,app/auth.py,33,"def require_api_auth(request: Request) -> None:
+    """"""Dependency for /print/* and /snippets/* endpoints.
+
+    Accepts a logged-in browser session, or (if PRINT_API_TOKEN is set) a
+    matching bearer token for machine callers like n8n/Home Assistant. If
+    AUTH_ENABLED is off and no token is configured, access relies entirely
+    on network-level protection (Cloudflare Access, Twingate).
+    """"""
+    if has_valid_session(request):
+        return
+    if has_valid_token(request):
+        return
+    if not auth_enabled() and not config.PRINT_API_TOKEN:
+        return
+    raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=""authentication required"")
+",
+D066,toineenzo__tprint,require_session_auth,app.auth.require_session_auth,app/auth.py,50,50,project,6,6,function,,,,app/auth.py,50,"def require_session_auth(request: Request) -> None:
+    """"""Dependency for destructive actions only the web UI should be able to take.
+
+    Deliberately does *not* accept PRINT_API_TOKEN. That token exists so machine
+    callers (n8n, Home Assistant) can print; being able to print must not imply
+    being able to wipe the database. A token that leaks out of an automation
+    should cost you some paper, not your snippets and history.
+
+    When AUTH_ENABLED is off there is no login and therefore no session to hold,
+    so this falls back to the same network-level trust require_api_auth relies
+    on — otherwise the reset button would be permanently unusable for the
+    reverse-proxy-protected deployments the README documents.
+    """"""
+    if has_valid_session(request):
+        return
+    if not auth_enabled():
+        return
+    raise HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail=""this action requires a logged-in browser session"",
+    )
+",
+D067,toineenzo__tprint,queue_options_form,app.schemas.queue_options_form,app/schemas.py,261,261,project,4,4,function,,,,app/schemas.py,261,"def queue_options_form(
+    queue: bool = Form(False),
+    run_at: Optional[str] = Form(None),
+    recurrence: Optional[str] = Form(None),
+    recurrence_time: Optional[str] = Form(None),
+    recurrence_days: Optional[str] = Form(None),
+    ends_after: Optional[str] = Form(None),
+    ends_at: Optional[str] = Form(None),
+) -> QueueOptions:
+    """"""Dependency for the multipart print endpoints.""""""
+    return _build_queue_options(
+        queue, run_at, recurrence, recurrence_time, recurrence_days, ends_after, ends_at
+    )
+",
+D068,toineenzo__tprint,queue_options_query,app.schemas.queue_options_query,app/schemas.py,276,276,project,1,1,function,,,,app/schemas.py,276,"def queue_options_query(
+    queue: bool = False,
+    run_at: Optional[str] = None,
+    recurrence: Optional[str] = None,
+    recurrence_time: Optional[str] = None,
+    recurrence_days: Optional[str] = None,
+    ends_after: Optional[str] = None,
+    ends_at: Optional[str] = None,
+) -> QueueOptions:
+    """"""Dependency for POST /snippets/{id}/print, which takes query params.""""""
+    return _build_queue_options(
+        queue, run_at, recurrence, recurrence_time, recurrence_days, ends_after, ends_at
+    )
+",

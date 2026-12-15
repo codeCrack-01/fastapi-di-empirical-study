@@ -1,0 +1,1256 @@
+{
+  "routes": [
+    {
+      "path": "/health",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "health_check",
+      "file": "app/main.py",
+      "line": 104,
+      "is_async": false,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/meta",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "get_meta",
+      "file": "app/main.py",
+      "line": 109,
+      "is_async": false,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/accounts",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "create_account_endpoint",
+      "file": "app/routers/accounts.py",
+      "line": 65,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/accounts/login",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "login",
+      "file": "app/routers/accounts.py",
+      "line": 79,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/accounts/me",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "get_my_account",
+      "file": "app/routers/accounts.py",
+      "line": 107,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_account",
+          "file": "app/auth.py",
+          "line": 120,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/auth/refresh",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "refresh",
+      "file": "app/routers/auth.py",
+      "line": 88,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/auth/logout",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "logout",
+      "file": "app/routers/auth.py",
+      "line": 123,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member_or_account",
+          "file": "app/auth.py",
+          "line": 171,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/{workspace_id}/channels",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "create_channel",
+      "file": "app/routers/channels.py",
+      "line": 33,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/{workspace_id}/channels",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "list_channels",
+      "file": "app/routers/channels.py",
+      "line": 63,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/{workspace_id}/channels/{channel_id}/members",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "add_channel_member",
+      "file": "app/routers/channels.py",
+      "line": 75,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/{workspace_id}/channels/{channel_id}/members",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "list_channel_members",
+      "file": "app/routers/channels.py",
+      "line": 115,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/{workspace_id}/invites",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "create_invite",
+      "file": "app/routers/invites.py",
+      "line": 109,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/{workspace_id}/invites",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "list_invites",
+      "file": "app/routers/invites.py",
+      "line": 180,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/{workspace_id}/invites/{invite_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "endpoint": "revoke_invite",
+      "file": "app/routers/invites.py",
+      "line": 197,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/join",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "register_by_code",
+      "file": "app/routers/invites.py",
+      "line": 242,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_account",
+          "file": "app/auth.py",
+          "line": 120,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/{workspace_id}/register",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "register_into_workspace",
+      "file": "app/routers/invites.py",
+      "line": 285,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_account",
+          "file": "app/auth.py",
+          "line": 120,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/agents/join",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "join_as_agent",
+      "file": "app/routers/invites.py",
+      "line": 338,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/members/agents",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "register_agent",
+      "file": "app/routers/members.py",
+      "line": 128,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/members/bots",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "register_bot",
+      "file": "app/routers/members.py",
+      "line": 141,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/members",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "search_members",
+      "file": "app/routers/members.py",
+      "line": 154,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/member",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "get_member",
+      "file": "app/routers/members.py",
+      "line": 178,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/members/me",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "get_my_profile",
+      "file": "app/routers/members.py",
+      "line": 219,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/members/me",
+      "methods": [
+        "PATCH"
+      ],
+      "endpoint": "update_my_profile",
+      "file": "app/routers/members.py",
+      "line": 233,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/mentions",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "list_mentions",
+      "file": "app/routers/mentions.py",
+      "line": 20,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/mentions/{mention_id}/ack",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "ack_mention",
+      "file": "app/routers/mentions.py",
+      "line": 63,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/{workspace_id}/channels/{channel_id}/messages",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "post_message",
+      "file": "app/routers/messages.py",
+      "line": 53,
+      "is_async": true,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/{workspace_id}/channels/{channel_id}/messages",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "get_messages",
+      "file": "app/routers/messages.py",
+      "line": 118,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/{workspace_id}/unreads",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "get_unreads",
+      "file": "app/routers/unreads.py",
+      "line": 18,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/{workspace_id}/channels/{channel_id}/read",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "mark_read",
+      "file": "app/routers/unreads.py",
+      "line": 47,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/ws/workspaces/{workspace_id}/channels/{channel_id}",
+      "methods": [
+        "WEBSOCKET"
+      ],
+      "endpoint": "channel_websocket",
+      "file": "app/routers/websocket.py",
+      "line": 12,
+      "is_async": true,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/ws/workspaces/{workspace_id}/members/me/events",
+      "methods": [
+        "WEBSOCKET"
+      ],
+      "endpoint": "member_events_websocket",
+      "file": "app/routers/websocket.py",
+      "line": 73,
+      "is_async": true,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "found_workspace",
+      "file": "app/routers/workspaces.py",
+      "line": 51,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_account",
+          "file": "app/auth.py",
+          "line": 120,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/{workspace_id}/token",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "mint_workspace_token",
+      "file": "app/routers/workspaces.py",
+      "line": 115,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_account",
+          "file": "app/auth.py",
+          "line": 120,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/search",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "search_public_workspaces",
+      "file": "app/routers/workspaces.py",
+      "line": 143,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/{workspace_id}/members",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "list_workspace_members",
+      "file": "app/routers/workspaces.py",
+      "line": 158,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/{workspace_id}",
+      "methods": [
+        "PATCH"
+      ],
+      "endpoint": "update_workspace_visibility",
+      "file": "app/routers/workspaces.py",
+      "line": 179,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/{workspace_id}/members/{member_id}",
+      "methods": [
+        "PATCH"
+      ],
+      "endpoint": "update_member_role",
+      "file": "app/routers/workspaces.py",
+      "line": 198,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/{workspace_id}/members/{member_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "endpoint": "remove_member",
+      "file": "app/routers/workspaces.py",
+      "line": 241,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/{workspace_id}/export",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "export_workspace",
+      "file": "app/routers/workspaces.py",
+      "line": 306,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/workspaces/{workspace_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "endpoint": "delete_workspace",
+      "file": "app/routers/workspaces.py",
+      "line": 373,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.auth.get_current_member",
+          "file": "app/auth.py",
+          "line": 78,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.database.get_db",
+          "file": "app/database.py",
+          "line": 48,
+          "kind": "function",
+          "is_async": false,
+          "attached": "transitive",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "spa_root",
+      "file": "app/webui.py",
+      "line": 120,
+      "is_async": true,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/{full_path:path}",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "spa_fallback",
+      "file": "app/webui.py",
+      "line": 124,
+      "is_async": true,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    }
+  ]
+}

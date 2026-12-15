@@ -1,0 +1,97 @@
+app,injected_variable,harness_value,verdict,evidence,note
+rmayen__halotrace,DATABASE_URL,sqlite:///./probe.db,not_read,study_repos/corpus/rmayen__halotrace/app/config.py:20-24,"BaseSettings env_prefix=""HALOTRACE_""; namespaced field database_url reads HALOTRACE_DATABASE_URL, not DATABASE_URL."
+rmayen__halotrace,SECRET_KEY,probe,not_read,study_repos/corpus/rmayen__halotrace/app/config.py:20-24,No SECRET_KEY field; env_prefix HALOTRACE_ prevents match.
+rmayen__halotrace,ENVIRONMENT,test,not_read,"study_repos/corpus/rmayen__halotrace/app/config.py:9,20-24","Field env reads HALOTRACE_ENV, not ENVIRONMENT."
+rmayen__halotrace,DEBUG,true,not_read,study_repos/corpus/rmayen__halotrace/app/config.py:7-24,No debug field; env_prefix HALOTRACE_.
+toineenzo__tprint,DATABASE_URL,sqlite:///./probe.db,not_read,study_repos/corpus/toineenzo__tprint/app/config.py:11-19,"Config reads DATA_DIR and APP_PASSWORD/SESSION_SECRET, not DATABASE_URL."
+toineenzo__tprint,SECRET_KEY,probe,not_read,study_repos/corpus/toineenzo__tprint/app/config.py:18-19,"Reads APP_PASSWORD and SESSION_SECRET, not SECRET_KEY."
+toineenzo__tprint,ENVIRONMENT,test,not_read,study_repos/corpus/toineenzo__tprint/app/config.py:11-33,No ENVIRONMENT read in config; exact scan finds no ENVIRONMENT token.
+toineenzo__tprint,DEBUG,true,not_read,study_repos/corpus/toineenzo__tprint/app/config.py:4-33,No DEBUG read; config reads only named vars listed.
+Garrettc123__APEX-AI-ENGINE,DATABASE_URL,sqlite:///./probe.db,accepted,"study_repos/corpus/Garrettc123__APEX-AI-ENGINE/apex/config.py:7-24,68-70",BaseSettings field DATABASE_URL: str; no validator rejects sqlite URL.
+Garrettc123__APEX-AI-ENGINE,SECRET_KEY,probe,not_read,study_repos/corpus/Garrettc123__APEX-AI-ENGINE/apex/config.py:9-10,Fields are APP_SECRET_KEY and APP_ENV; no field named SECRET_KEY.
+Garrettc123__APEX-AI-ENGINE,ENVIRONMENT,test,not_read,study_repos/corpus/Garrettc123__APEX-AI-ENGINE/apex/config.py:9-10,"Field is APP_ENV, not ENVIRONMENT."
+Garrettc123__APEX-AI-ENGINE,DEBUG,true,accepted,study_repos/corpus/Garrettc123__APEX-AI-ENGINE/apex/config.py:13,"Pydantic bool field DEBUG parses ""true"" as True; no validator rejects."
+oodaooda__watchTower,DATABASE_URL,sqlite:///./probe.db,accepted,"study_repos/corpus/oodaooda__watchTower/app/core/config.py:9-11,28-30",BaseSettings requires database_url: str; harness supplies non-empty sqlite string; no validator.
+oodaooda__watchTower,SECRET_KEY,probe,not_read,study_repos/corpus/oodaooda__watchTower/app/core/config.py:9-45,No secret_key field in Settings.
+oodaooda__watchTower,ENVIRONMENT,test,not_read,study_repos/corpus/oodaooda__watchTower/app/core/config.py:9-45,No environment field in Settings.
+oodaooda__watchTower,DEBUG,true,not_read,study_repos/corpus/oodaooda__watchTower/app/core/config.py:9-45,No debug field in Settings.
+moy-boy__agenticdb-registry,DATABASE_URL,sqlite:///./probe.db,not_read,"study_repos/corpus/moy-boy__agenticdb-registry/app/server.py:30-47,63-64",No BaseSettings; env reads target OPENAI_API_KEY/AZURE_OPENAI_API_KEY.
+moy-boy__agenticdb-registry,SECRET_KEY,probe,not_read,"study_repos/corpus/moy-boy__agenticdb-registry/app/server.py:30-47,63-64",No env read of SECRET_KEY in production code scan.
+moy-boy__agenticdb-registry,ENVIRONMENT,test,not_read,study_repos/corpus/moy-boy__agenticdb-registry/app/server.py:30-47,No env read of ENVIRONMENT; exact scan hits only log messages/f-strings.
+moy-boy__agenticdb-registry,DEBUG,true,not_read,study_repos/corpus/moy-boy__agenticdb-registry/app/server.py:30-47,No env read of DEBUG in production code scan.
+gowrishacv__azure-ai-agent-poc,DATABASE_URL,sqlite:///./probe.db,not_read,study_repos/corpus/gowrishacv__azure-ai-agent-poc/app/config.py:7-29,"BaseSettings extra=""ignore""; no field for DATABASE_URL."
+gowrishacv__azure-ai-agent-poc,SECRET_KEY,probe,not_read,study_repos/corpus/gowrishacv__azure-ai-agent-poc/app/config.py:7-29,No secret_key field.
+gowrishacv__azure-ai-agent-poc,ENVIRONMENT,test,not_read,study_repos/corpus/gowrishacv__azure-ai-agent-poc/app/config.py:7-29,No environment field.
+gowrishacv__azure-ai-agent-poc,DEBUG,true,not_read,study_repos/corpus/gowrishacv__azure-ai-agent-poc/app/config.py:7-29,No debug field.
+ChrysFu__hermes-feishu-a2a,DATABASE_URL,sqlite:///./probe.db,not_read,study_repos/corpus/ChrysFu__hermes-feishu-a2a/src/hermes_a2a/config.py:14-23,"env_prefix=""HERMES_""; database_url reads HERMES_DATABASE_URL, not DATABASE_URL."
+ChrysFu__hermes-feishu-a2a,SECRET_KEY,probe,not_read,study_repos/corpus/ChrysFu__hermes-feishu-a2a/src/hermes_a2a/config.py:14-23,No SECRET_KEY field; internal_api_token reads HERMES_INTERNAL_API_TOKEN.
+ChrysFu__hermes-feishu-a2a,ENVIRONMENT,test,not_read,study_repos/corpus/ChrysFu__hermes-feishu-a2a/src/hermes_a2a/config.py:14-17,"Field env reads HERMES_ENV, not ENVIRONMENT."
+ChrysFu__hermes-feishu-a2a,DEBUG,true,not_read,study_repos/corpus/ChrysFu__hermes-feishu-a2a/src/hermes_a2a/config.py:14-29,No debug field.
+Tanush-Jain__kelan,DATABASE_URL,sqlite:///./probe.db,accepted_rewritten,"study_repos/corpus/Tanush-Jain__kelan/kelan/config.py:23-25,54-58",Field database_url alias DATABASE_URL accepts value; model validator rewrites any sqlite URL to sqlite+aiosqlite:///{DATA_DIR}/aitp.db.
+Tanush-Jain__kelan,SECRET_KEY,probe,not_read,study_repos/corpus/Tanush-Jain__kelan/kelan/config.py:35,"Field jwt_secret has alias KELAN_JWT_SECRET, not SECRET_KEY."
+Tanush-Jain__kelan,ENVIRONMENT,test,not_read,study_repos/corpus/Tanush-Jain__kelan/kelan/config.py:8-47,No environment field.
+Tanush-Jain__kelan,DEBUG,true,not_read,study_repos/corpus/Tanush-Jain__kelan/kelan/config.py:19,"Field debug has alias AITP_DEBUG, not DEBUG."
+tbdavid2019__telegram-bot-summary,DATABASE_URL,sqlite:///./probe.db,not_read,study_repos/corpus/tbdavid2019__telegram-bot-summary/app/config.py:20-36,"Settings.from_env reads TELEGRAM_TOKEN, MONGO_URI, LLM_* variables; no DATABASE_URL."
+tbdavid2019__telegram-bot-summary,SECRET_KEY,probe,not_read,study_repos/corpus/tbdavid2019__telegram-bot-summary/app/config.py:20-36,No SECRET_KEY read.
+tbdavid2019__telegram-bot-summary,ENVIRONMENT,test,not_read,study_repos/corpus/tbdavid2019__telegram-bot-summary/app/config.py:20-36,No ENVIRONMENT read.
+tbdavid2019__telegram-bot-summary,DEBUG,true,not_read,study_repos/corpus/tbdavid2019__telegram-bot-summary/app/config.py:20-36,No DEBUG env read; exact scan hits are print labels.
+Secure-Sleuths__DHRUVA,DATABASE_URL,sqlite:///./probe.db,rejected,study_repos/corpus/Secure-Sleuths__DHRUVA/src/database/store.py:1253-1267,SOCDatabase._resolve_dsn reads DATABASE_URL and raises RuntimeError for non-Postgres URI (harness sqlite URI rejected if DSN resolved).
+Secure-Sleuths__DHRUVA,SECRET_KEY,probe,not_read,study_repos/corpus/Secure-Sleuths__DHRUVA/src/api/routes/admin.py:1265-1271,No environment read of SECRET_KEY; scan hits are content redaction sets.
+Secure-Sleuths__DHRUVA,ENVIRONMENT,test,not_read,"study_repos/corpus/Secure-Sleuths__DHRUVA/src/api/models.py:790,827-829","ALLOWED_ENVIRONMENTS validates request-model field, not process env var; no os.environ ENVIRONMENT read found."
+Secure-Sleuths__DHRUVA,DEBUG,true,not_read,"study_repos/corpus/Secure-Sleuths__DHRUVA/main.py:775,2021","Uses DEV_MODE env var, not DEBUG; no DEBUG env read found."
+mrwogu__factory-droid-openai,DATABASE_URL,sqlite:///./probe.db,not_read,study_repos/corpus/mrwogu__factory-droid-openai/src/factory_droid_openai/config.py:188-236,from_env reads FACTORY_DROID_OPENAI_* vars only.
+mrwogu__factory-droid-openai,SECRET_KEY,probe,not_read,study_repos/corpus/mrwogu__factory-droid-openai/src/factory_droid_openai/config.py:188-236,No SECRET_KEY env read found.
+mrwogu__factory-droid-openai,ENVIRONMENT,test,not_read,study_repos/corpus/mrwogu__factory-droid-openai/src/factory_droid_openai/config.py:188-236,No ENVIRONMENT env read found.
+mrwogu__factory-droid-openai,DEBUG,true,not_read,study_repos/corpus/mrwogu__factory-droid-openai/src/factory_droid_openai/config.py:188-236,No DEBUG env read; logs.py:195 uses logging.DEBUG constant only.
+Thepizzapie__BuildersGate,DATABASE_URL,sqlite:///./probe.db,not_read,study_repos/corpus/Thepizzapie__BuildersGate/bgate_core/settings.py:828-853,Settings env reads only BGATE_* variables declared in setting registry; no DATABASE_URL setting.
+Thepizzapie__BuildersGate,SECRET_KEY,probe,not_read,study_repos/corpus/Thepizzapie__BuildersGate/bgate_core/settings.py:828-853,No SECRET_KEY env read found.
+Thepizzapie__BuildersGate,ENVIRONMENT,test,not_read,study_repos/corpus/Thepizzapie__BuildersGate/bgate_core/settings.py:828-853,No ENVIRONMENT env read found; scan hits are UI strings.
+Thepizzapie__BuildersGate,DEBUG,true,not_read,study_repos/corpus/Thepizzapie__BuildersGate/bgate_core/settings.py:828-853,No DEBUG env read found.
+Ciiceronee__Ciiceronee,DATABASE_URL,sqlite:///./probe.db,accepted,study_repos/corpus/Ciiceronee__Ciiceronee/ciicerone/core/postgres_event_store.py:160-164,"Reads os.getenv(""DATABASE_URL""); if present accepts string; no sqlite rejection in this read path."
+Ciiceronee__Ciiceronee,SECRET_KEY,probe,not_read,study_repos/corpus/Ciiceronee__Ciiceronee/ciicerone/config/loader.py:156-271,Not loaded by application config loader; validate_env.py:60-67 declares it for CLI environment validator only.
+Ciiceronee__Ciiceronee,ENVIRONMENT,test,not_read,"study_repos/corpus/Ciiceronee__Ciiceronee/ciicerone/config/validate_env.py:139,207,272",Read only by standalone validate_env CLI helpers; not by ciicerone.api.main construction.
+Ciiceronee__Ciiceronee,DEBUG,true,accepted,study_repos/corpus/Ciiceronee__Ciiceronee/ciicerone/config/loader.py:260-263,"Truthy parse: ""true"" -> True; no rejection."
+edp5__kompagnon-algo,DATABASE_URL,sqlite:///./probe.db,accepted,study_repos/corpus/edp5__kompagnon-algo/src/db/session.py:10-18,Required non-empty string; only rejects if None; create_engine accepts sqlite URL.
+edp5__kompagnon-algo,SECRET_KEY,probe,not_read,study_repos/corpus/edp5__kompagnon-algo/src/db/session.py:9-18,No SECRET_KEY read in production scan.
+edp5__kompagnon-algo,ENVIRONMENT,test,not_read,study_repos/corpus/edp5__kompagnon-algo/src/algorithm/config.py:16-37,No ENVIRONMENT read; scan hits docstring/log only.
+edp5__kompagnon-algo,DEBUG,true,not_read,study_repos/corpus/edp5__kompagnon-algo/src/algorithm/config.py:16-37,No DEBUG env read; scan hits logger.debug calls only.
+ejupi-djenis30__careeros-local,DATABASE_URL,sqlite:///./probe.db,accepted,"study_repos/corpus/ejupi-djenis30__careeros-local/backend/core/config.py:141-153,340-348","ENVIRONMENT Literal includes ""test""; sqlite URL accepted in non-production (production-only vault/path checks at 343-348)."
+ejupi-djenis30__careeros-local,SECRET_KEY,probe,accepted,"study_repos/corpus/ejupi-djenis30__careeros-local/backend/core/config.py:159,496-506","With ENVIRONMENT=test, production secret-length check at 496-506 not triggered; ""probe"" accepted."
+ejupi-djenis30__careeros-local,ENVIRONMENT,test,accepted,study_repos/corpus/ejupi-djenis30__careeros-local/backend/core/config.py:141,"Literal[""development"",""test"",""production""] includes ""test""."
+ejupi-djenis30__careeros-local,DEBUG,true,not_read,study_repos/corpus/ejupi-djenis30__careeros-local/backend/core/config.py:125-165,No DEBUG field/read in Settings; scan hit is logging.DEBUG call.
+AmitabhainArunachala__dharma_swarm,DATABASE_URL,sqlite:///./probe.db,not_read,study_repos/corpus/AmitabhainArunachala__dharma_swarm/dharma_swarm/config.py:106-139,Config reads DGC_* environment variables; no DATABASE_URL read found.
+AmitabhainArunachala__dharma_swarm,SECRET_KEY,probe,not_read,study_repos/corpus/AmitabhainArunachala__dharma_swarm/dharma_swarm/observability.py:272,Only LANGFUSE_SECRET_KEY read; no exact SECRET_KEY env read.
+AmitabhainArunachala__dharma_swarm,ENVIRONMENT,test,not_read,study_repos/corpus/AmitabhainArunachala__dharma_swarm/dharma_swarm/config.py:106-139,No ENVIRONMENT env read found; scan hit is comment.
+AmitabhainArunachala__dharma_swarm,DEBUG,true,not_read,study_repos/corpus/AmitabhainArunachala__dharma_swarm/dharma_swarm/config.py:106-139,No DEBUG env read found; scan hits are logging.DEBUG calls.
+Tanishpd__linkedin-insights-microservice,DATABASE_URL,sqlite:///./probe.db,not_read,study_repos/corpus/Tanishpd__linkedin-insights-microservice/app/config.py:5-34,Settings uses mongodb_url; no database_url field.
+Tanishpd__linkedin-insights-microservice,SECRET_KEY,probe,not_read,study_repos/corpus/Tanishpd__linkedin-insights-microservice/app/config.py:5-34,No secret_key field.
+Tanishpd__linkedin-insights-microservice,ENVIRONMENT,test,not_read,study_repos/corpus/Tanishpd__linkedin-insights-microservice/app/config.py:5-34,No environment field.
+Tanishpd__linkedin-insights-microservice,DEBUG,true,accepted,"study_repos/corpus/Tanishpd__linkedin-insights-microservice/app/config.py:24,32-34","Pydantic bool field debug; case_sensitive=False; ""true"" -> True; no validator rejects."
+amanjha7783__ai-crime-analytics-platform,DATABASE_URL,sqlite:///./probe.db,accepted,study_repos/corpus/amanjha7783__ai-crime-analytics-platform/backend/app/core/config.py:9-28,"os.getenv(""DATABASE_URL"", ...) string; no validation rejects sqlite."
+amanjha7783__ai-crime-analytics-platform,SECRET_KEY,probe,accepted,study_repos/corpus/amanjha7783__ai-crime-analytics-platform/backend/app/core/config.py:14,"os.getenv(""SECRET_KEY"", ...) string; no validation rejects ""probe""."
+amanjha7783__ai-crime-analytics-platform,ENVIRONMENT,test,not_read,study_repos/corpus/amanjha7783__ai-crime-analytics-platform/backend/app/core/config.py:9-13,"Reads APP_ENV, not ENVIRONMENT."
+amanjha7783__ai-crime-analytics-platform,DEBUG,true,not_read,study_repos/corpus/amanjha7783__ai-crime-analytics-platform/backend/app/core/config.py:9-38,No DEBUG read in Settings.
+notarobot63__excerpta,DATABASE_URL,sqlite:///./probe.db,accepted,"study_repos/corpus/notarobot63__excerpta/app/config.py:12-14,39",BaseSettings string field database_url accepts sqlite URL; no reject.
+notarobot63__excerpta,SECRET_KEY,probe,accepted_rewritten,study_repos/corpus/notarobot63__excerpta/app/config.py:41-54,Validator detects len<32/weak key and replaces it with secrets.token_hex(32); does not reject.
+notarobot63__excerpta,ENVIRONMENT,test,not_read,study_repos/corpus/notarobot63__excerpta/app/config.py:12-39,No environment field.
+notarobot63__excerpta,DEBUG,true,not_read,study_repos/corpus/notarobot63__excerpta/app/config.py:12-39,No debug field.
+SquidSec__SquidC5,DATABASE_URL,sqlite:///./probe.db,not_read,study_repos/corpus/SquidSec__SquidC5/src/squidc5/config.py:12-18,"env_prefix=""SQUIDC5_""; no database_url field."
+SquidSec__SquidC5,SECRET_KEY,probe,not_read,study_repos/corpus/SquidSec__SquidC5/src/squidc5/config.py:12-18,"env_prefix=""SQUIDC5_""; fields secrets_key/plugin_signing_secret not SECRET_KEY."
+SquidSec__SquidC5,ENVIRONMENT,test,not_read,study_repos/corpus/SquidSec__SquidC5/src/squidc5/config.py:12-18,No environment field; env_prefix SQUIDC5_.
+SquidSec__SquidC5,DEBUG,true,not_read,study_repos/corpus/SquidSec__SquidC5/src/squidc5/config.py:13-24,"Field debug reads SQUIDC5_DEBUG due env_prefix, not DEBUG."
+mypaios__mypaios,DATABASE_URL,sqlite:///./probe.db,accepted,study_repos/corpus/mypaios__mypaios/core/database.py:33-39,"os.getenv(""DATABASE_URL"", ...) accepted; create_engine sets sqlite check_same_thread when sqlite URL; no reject."
+mypaios__mypaios,SECRET_KEY,probe,not_read,study_repos/corpus/mypaios__mypaios/src/config.py:17-175,No BaseSettings field named secret_key; scan hits are scrubbing constants only.
+mypaios__mypaios,ENVIRONMENT,test,not_read,study_repos/corpus/mypaios__mypaios/src/config.py:17-175,No environment field/read found.
+mypaios__mypaios,DEBUG,true,accepted,"study_repos/corpus/mypaios__mypaios/src/config.py:120-130,172-175","AppConfig bool debug field; ""true"" parses True; no validator rejects."
+theSamPadilla__montaj,DATABASE_URL,sqlite:///./probe.db,not_read,"study_repos/corpus/theSamPadilla__montaj/serve/server.py:23,38",Server reads MONTAJ_SERVE_PORT and MONTAJ_HEADLESS; no DATABASE_URL.
+theSamPadilla__montaj,SECRET_KEY,probe,not_read,study_repos/corpus/theSamPadilla__montaj/serve/server.py:23-38,No SECRET_KEY env read; credentials store uses provider-specific keys.
+theSamPadilla__montaj,ENVIRONMENT,test,not_read,study_repos/corpus/theSamPadilla__montaj/serve/server.py:23-38,No ENVIRONMENT env read found.
+theSamPadilla__montaj,DEBUG,true,not_read,study_repos/corpus/theSamPadilla__montaj/serve/server.py:23-38,"Reads MONTAJ_DEBUG (serve/routes/projects.py:554), not DEBUG."
+Mmodarre__Lakehouse_Plumber,DATABASE_URL,sqlite:///./probe.db,not_read,"study_repos/corpus/Mmodarre__Lakehouse_Plumber/src/lhp/webapp/settings.py:23-27,60-93",Webapp reads LHP_WEBAPP_* variables only; no DATABASE_URL read in exact scan.
+Mmodarre__Lakehouse_Plumber,SECRET_KEY,probe,not_read,"study_repos/corpus/Mmodarre__Lakehouse_Plumber/src/lhp/webapp/settings.py:23-27,60-93","Webapp reads LHP_WEBAPP_TOKEN, not SECRET_KEY."
+Mmodarre__Lakehouse_Plumber,ENVIRONMENT,test,not_read,"study_repos/corpus/Mmodarre__Lakehouse_Plumber/src/lhp/webapp/settings.py:23-27,60-93",No process ENVIRONMENT read found.
+Mmodarre__Lakehouse_Plumber,DEBUG,true,not_read,study_repos/corpus/Mmodarre__Lakehouse_Plumber/src/lhp/cli/logging_config.py:20-37,No DEBUG env read; scan hits are logging.DEBUG constants/help text.
+breim__TAlib-altcoins-api,DATABASE_URL,sqlite:///./probe.db,not_read,study_repos/corpus/breim__TAlib-altcoins-api/src/talib_altcoins_api/core/config.py:12-33,No database_url field/read.
+breim__TAlib-altcoins-api,SECRET_KEY,probe,not_read,study_repos/corpus/breim__TAlib-altcoins-api/src/talib_altcoins_api/core/config.py:12-33,No secret_key field/read.
+breim__TAlib-altcoins-api,ENVIRONMENT,test,rejected,"study_repos/corpus/breim__TAlib-altcoins-api/src/talib_altcoins_api/core/config.py:9,20,68-71","Environment = Literal[""development"",""production""]; harness ""test"" raises pydantic ValidationError at Settings() via main.py:19-20."
+breim__TAlib-altcoins-api,DEBUG,true,not_read,study_repos/corpus/breim__TAlib-altcoins-api/src/talib_altcoins_api/core/config.py:12-33,No debug field/read.

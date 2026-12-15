@@ -1,0 +1,5749 @@
+2026-12-15 11:34:28,484 - core.auth - INFO - No auth config found — first-run setup required
+2026-12-15 11:34:28,484 - app - INFO - Auth middleware enabled (AUTH_ENABLED=true)
+2026-12-15 11:34:28,764 - services.youtube.youtube_handler - INFO - YouTube transcript API available
+2026-12-15 11:34:28,789 - src.embeddings - WARNING - HTTP embedding API unavailable ([Errno 111] Connection refused); using local FastEmbed for the rest of this process
+2026-12-15 11:34:29,470 - src.embeddings - INFO - FastEmbed loaded model=sentence-transformers/all-MiniLM-L6-v2
+2026-12-15 11:34:29,492 - src.embeddings - INFO - Embedding dimension: 384 (model=sentence-transformers/all-MiniLM-L6-v2)
+2026-12-15 11:34:29,492 - src.embeddings - INFO - Using local FastEmbed: model=sentence-transformers/all-MiniLM-L6-v2
+2026-12-15 11:34:29,492 - src.rag_vector - INFO - Embedding: local://fastembed model=sentence-transformers/all-MiniLM-L6-v2
+2026-12-15 11:34:30,038 - src.chroma_client - INFO - ChromaDB ready (embedded): /home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/data/chroma
+2026-12-15 11:34:30,042 - src.rag_vector - INFO - VectorRAG ready (0 docs)
+2026-12-15 11:34:30,043 - src.rag_singleton - INFO - Initialized VectorRAG with ChromaDB
+2026-12-15 11:34:30,043 - app - INFO - Vector document RAG initialized
+2026-12-15 11:34:30,080 - core.session_manager - INFO - Loaded 0 session(s) (metadata only)
+2026-12-15 11:34:30,081 - src.upload_handler - WARNING - python-magic not available, falling back to basic detection
+2026-12-15 11:34:30,081 - src.personal_docs - INFO - Refreshed index: 0 documents from 1 directories
+2026-12-15 11:34:30,084 - src.memory_vector - INFO - MemoryVectorStore ready (entries=0)
+2026-12-15 11:34:30,085 - src.app_initializer - INFO - MemoryVectorStore initialized
+2026-12-15 11:34:30,085 - src.research_handler - INFO - Legacy research_engine.py not found — DeepResearcher only
+2026-12-15 11:34:30,088 - app - INFO - TTS service initialized (provider managed via admin settings)
+2026-12-15 11:34:30,225 - app - INFO - STT service initialized (provider managed via settings)
+2026-12-15 11:34:30,320 - app - INFO - MCP routes initialized
+2026-12-15 11:34:30,322 - app - INFO - AI interaction tools initialized (session, memory, RAG, UI control)
+2026-12-15 11:34:30,332 - app - INFO - Webhook & API token routes initialized
+{
+ "entry": "app:app",
+ "selection": "project target",
+ "selection_source": "start-macos.sh:215",
+ "targets_tried": [
+  [
+   "app:app",
+   540,
+   "start-macos.sh:215"
+  ]
+ ],
+ "routes": [
+  {
+   "path": "/api/generated-image/{filename}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/setup",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/signup",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/login",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/logout",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/status",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/change-password",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/2fa/setup",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/2fa/confirm",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/2fa/disable",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/2fa/status",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/users",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/users",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/users/{username}/privileges",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/users/{username}/rename",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/signup-toggle",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/open-signup",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/users",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/features",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/features",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/settings",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/settings",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/integrations",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/integrations/presets",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/integrations",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/integrations/{integration_id}",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/integrations/{integration_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/auth/integrations/{integration_id}/test",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/upload",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/upload/cleanup",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/upload/stats",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/upload/videos",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/upload/{file_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/upload/{file_id}/vision",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/upload/{file_id}/vision",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/upload/{file_id}/analyze-video",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/upload/{file_id}/video-digest",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/emoji/{code}.svg",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/usage/summary",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/usage/sessions/top",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/usage/balance",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/cli/v1/models",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/cli/v1/chat/completions",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/workspace/browse",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/workspace/mkdir",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/workspace/exec",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/sessions",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session/{sid}",
+   "methods": [
+    "PATCH"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session/{sid}/inject_messages",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session/{sid}/delete",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/sessions/bulk-delete",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session/{sid}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/sessions/all",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session/{sid}/archive",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session/{sid}/unarchive",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/sessions/archived",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/history/{sid}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session/{sid}/export",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/sessions/save",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session/openai",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session/{session_id}/important",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session/{session_id}/compact",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/sessions/auto-sort",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session/{session_id}/context_info",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/admin/wipe/{kind}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/memory/debug",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/memory/add",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/memory",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/memory/search",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/memory/timeline",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/memory/by-session/{session_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/memory/extract",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/memory/audit",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/memory/import",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/memory/{memory_id}/pin",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/memory/{memory_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/memory/{memory_id}",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/memory/{memory_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/index",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/builtin",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/builtin/{name}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/builtin/{name}",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/builtin/{name}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/add",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/{skill_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/{skill_id}/files",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/{skill_id}/files",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/{skill_id}/files",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/{skill_id}/run-script",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/{skill_id}/export",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/import",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/{skill_id}/markdown",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/{skill_id}/test",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/{skill_id}/test-status",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/audit-all",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/audit-all/status",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/audit-all/cancel",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/{skill_id}/markdown",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/{skill_id}",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/{skill_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/skills/search",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/chat",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/chat_stream",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/chat/resume/{session_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/chat/stop/{session_id}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/chat/stream_status/{session_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/inject_context/{session_id}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/search",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/rewrite",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/research/active",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/research/status/{session_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/research/cancel/{session_id}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/research/result/{session_id}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/research/report/{session_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/research/{session_id}/hide-image",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/research/{session_id}/unhide-images",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/research/library",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/research/detail/{session_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/research/{session_id}/archive",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/research/{session_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/research/start",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/research/stream/{session_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/research/result-peek/{session_id}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/research/spinoff/{session_id}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/history/{session_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session/{session_id}/truncate",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session/{session_id}/message",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session/{session_id}/delete-messages",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session/{session_id}/edit-message",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session/{session_id}/mark-stopped",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session/{session_id}/update-last-meta",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session/{session_id}/merge-last-assistant",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session/{session_id}/fork",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/conversations/topics",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/session/{session_id}/compact",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/search/config",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/search",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/search/providers",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/search/query",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/presets",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/presets/custom",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/presets/templates",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/presets/templates",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/presets/templates/{template_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/presets/expand",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/presets/groups",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/presets/groups",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/db/stats",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/rag/stats",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/test/youtube",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/test-research",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/cleanup/preview",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/cleanup",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/personal",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    },
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/personal/reload",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    },
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/personal/add_directory",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    },
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/personal/remove_directory",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    },
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/personal/upload",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/personal/file",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    },
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/file-index",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    },
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/file-index/search",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    },
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/file-index/sync",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    },
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/file-index/roots",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    },
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/file-index/roots",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    },
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/file-index/roots",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    },
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/file-index/open",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    },
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/embeddings/models",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/embeddings/models/{model_name:path}/download",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/embeddings/models/{model_name:path}/status",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/embeddings/models/{model_name:path}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/embeddings/endpoint",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/embeddings/endpoint",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/embeddings/endpoint",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/models",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/model-endpoints/probe-local",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/ping",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/probe-selected",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/probe",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/providers",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/discover",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/model-endpoints",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/model-endpoints",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/model-endpoints/test",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/model-endpoints/{ep_id}/probe",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/model-endpoints/{ep_id}/models",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/model-endpoints/{ep_id}/models",
+   "methods": [
+    "PATCH"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/default-chat",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/model-endpoints/{ep_id}",
+   "methods": [
+    "PATCH"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/model-endpoints/{ep_id}/dependents",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/model-endpoints/{ep_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tools",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tools",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/copilot/device/start",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/copilot/device/poll",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/copilot/device/cancel",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tts/stats",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tts/synthesize",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tts/clear-cache",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/stt/stats",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/stt/transcribe",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/video/status",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/video/generate",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/video/library",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/video/file/{filename}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/local-ai/catalog",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    }
+   ]
+  },
+  {
+   "path": "/api/local-ai/system",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    }
+   ]
+  },
+  {
+   "path": "/api/local-ai/disk",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    }
+   ]
+  },
+  {
+   "path": "/api/local-ai/status",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    }
+   ]
+  },
+  {
+   "path": "/api/local-ai/install",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    },
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/local-ai/activate",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    },
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/local-ai/deactivate",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    },
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/local-ai/model",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    },
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/local-ai/search",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    }
+   ]
+  },
+  {
+   "path": "/api/local-ai/resolve",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    }
+   ]
+  },
+  {
+   "path": "/api/local-ai/installed",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    }
+   ]
+  },
+  {
+   "path": "/api/local-ai/pull",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    },
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/local-ai/coding-default",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    },
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/local-ai/pulled",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    },
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/document",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/documents/import-pdf",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/documents/library",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/documents/{session_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/document/{doc_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/document/{doc_id}/archive",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/document/{doc_id}/extract-pdf-text",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/documents/export-zip",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/document/{doc_id}",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/document/{doc_id}",
+   "methods": [
+    "PATCH"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/document/{doc_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/document/{doc_id}/versions",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/document/{doc_id}/version/{num}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/document/{doc_id}/restore/{num}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/documents/tidy",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/documents/ai-tidy",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/document/{doc_id}/export-pdf/preview",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/document/{doc_id}/render-pages",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/document/{doc_id}/page/{page_no}.png",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/document/{doc_id}/ai-fill-annotations",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/document/{doc_id}/render-pdf",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/document/{doc_id}/export-pdf",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/document/{doc_id}/prepare-signed-reply",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/signatures",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/signatures",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/signatures/{sig_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/upload",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/{image_id}/replace",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/{image_id}/rename",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/{image_id}/rotate",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/ai-upscale",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/style-transfer",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/tags",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/library",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/albums",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/albums",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/stats",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/ai-tag-batch",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/{image_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/{image_id}",
+   "methods": [
+    "PATCH"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/download-zip",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/clear-user-tags",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/clear-ai-tags",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/dedupe-tags",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/{image_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/image/inpaint",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/image/harmonize",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/image/sharpen",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/image/denoise",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/image/upscale-local",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/image/remove-bg",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/image/enhance-face",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/albums/{album_id}",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/albums/{album_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/albums/{album_id}/add",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/albums/{album_id}/remove",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/{image_id}/favorite",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/gallery/{image_id}/ai-tag",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/editor-drafts",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/editor-drafts/{draft_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/editor-drafts",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/editor-drafts/{draft_id}",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/editor-drafts/{draft_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks/onboarding",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks/onboarding",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks/notifications",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks/{task_id}/clear-cache",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks/{task_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks/{task_id}",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks/{task_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks/{task_id}/pause",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks/{task_id}/resume",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks/{task_id}/revert",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks/{task_id}/run",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks/{task_id}/stop",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks/runs/recent",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks/{task_id}/runs",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks/meta/output-targets",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks/meta/actions",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks/meta/events",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks/{task_id}/webhook/{token}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks/{task_id}/webhook-regenerate",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tasks/parse",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/assistant/session",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/assistant/settings",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/assistant/settings",
+   "methods": [
+    "PATCH"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/assistant/run/{task_id}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/assistant/run-status/{task_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/assistant/available-timezones",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/calendar/config",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/calendar/config",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/calendar/test",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/calendar/sync",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/calendar/calendars",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/calendar/events",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/calendar/events",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/calendar/events/{uid}",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/calendar/events/{uid}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/calendar/calendars",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/calendar/calendars/{cal_id}",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/calendar/calendars/{cal_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/calendar/import",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/calendar/export/{cal_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/calendar/quick-parse",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/shell/exec",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/shell/stream",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/cookbook/packages",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/cookbook/packages/install",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/cookbook/rebuild-engine",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/cookbook/ssh-key",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/cookbook/ssh-key",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/model/download",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/model/cached",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/model/serve",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/cookbook/setup",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/cookbook/gpus",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/cookbook/kill-pid",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/cookbook/state",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/cookbook/state",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/cookbook/hf-latest",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 44
+    }
+   ]
+  },
+  {
+   "path": "/api/cookbook/tasks/status",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/hwfit/system",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/hwfit/models",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/hwfit/profiles",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/hwfit/image-models",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/compare/start",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/compare/{comp_id}/vote",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/compare/record",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/compare/history",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/compare/{comp_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/prefs",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/prefs/{key}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/prefs/{key}",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/export",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/import",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/fonts/custom",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/mcp/servers",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/mcp/servers",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/mcp/servers/{server_id}/reconnect",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/mcp/servers/{server_id}",
+   "methods": [
+    "PATCH"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/mcp/servers/{server_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/mcp/tools",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/mcp/servers/{server_id}/tools",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/mcp/servers/{server_id}/tools",
+   "methods": [
+    "PATCH"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/mcp/oauth/authorize/{server_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/mcp/oauth/callback",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/mcp/oauth/exchange/{server_id}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/webhooks",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/webhooks",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/webhooks/{webhook_id}/test",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/webhooks/{webhook_id}",
+   "methods": [
+    "PATCH"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/webhooks/{webhook_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/v1/chat",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tokens",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tokens/profiles",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tokens",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tokens/{token_id}",
+   "methods": [
+    "PATCH"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/tokens/{token_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/notes",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/notes",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/notes/{note_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/notes/{note_id}",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/notes/{note_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/notes/{note_id}/pin",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/notes/{note_id}/archive",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/notes/{note_id}/items/{index}/toggle",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/notes/fire-reminder",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/notes/reorder",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/email/list",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/{uid}/unflag-spam",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/contacts",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/search",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/read/{uid}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/attachments/{uid}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/attachment/{uid}/{index}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/attachment-as-doc/{uid}/{index}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/attachment-path/{uid}/{index}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/mark-unread/{uid}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/mark-read/{uid}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/archive/{uid}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/delete/{uid}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/delete-permanent/{uid}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/paios/reminders",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/move/{uid}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/folders",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/mark-answered/{uid}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/clear-answered/{uid}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/compose-upload",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/compose-upload/{token}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/schedule",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/scheduled",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/scheduled/{sid}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/resolve-contact",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/send",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/draft",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/extract-style",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/summarize",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/ai-reply",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/style",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 176
+    }
+   ]
+  },
+  {
+   "path": "/api/email/style",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 176
+    }
+   ]
+  },
+  {
+   "path": "/api/email/config",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 176
+    }
+   ]
+  },
+  {
+   "path": "/api/email/config",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/urgency-state",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 176
+    }
+   ]
+  },
+  {
+   "path": "/api/email/accounts",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 176
+    }
+   ]
+  },
+  {
+   "path": "/api/email/accounts",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_owner",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 164
+    }
+   ]
+  },
+  {
+   "path": "/api/email/accounts/{account_id}",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 176
+    }
+   ]
+  },
+  {
+   "path": "/api/email/accounts/{account_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 176
+    }
+   ]
+  },
+  {
+   "path": "/api/email/accounts/test",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 176
+    }
+   ]
+  },
+  {
+   "path": "/api/email/accounts/{account_id}/set-default",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 176
+    }
+   ]
+  },
+  {
+   "path": "/api/codex/capabilities",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/plugin.zip",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/todos",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/todos",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/emails",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/emails/{uid}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/emails/draft",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/emails/send",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/memory",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/memory",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/calendar/events",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/calendar/events",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/documents",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/documents/{doc_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/memory/{memory_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/calendar/events/{uid}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/documents/{doc_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/documents",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/cookbook/tasks",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/cookbook/servers",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/cookbook/output/{session_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/cookbook/serve",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/cookbook/stop/{session_id}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/cookbook/cached",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/cookbook/presets",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/cookbook/preset/{name}",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/codex/cookbook/adopt",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/claude/plugin.zip",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/vault/config",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/vault/config",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/vault/login",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/vault/unlock",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/vault/lock",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/vault/logout",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/contacts/list",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/contacts/search",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/contacts/add",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/contacts/import",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/contacts/export",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/contacts/config",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/contacts/config",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/contacts/clear",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/contacts/{uid}",
+   "methods": [
+    "PUT"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/contacts/{uid}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/crew/status",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/crew/agents",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/crew/plan",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/crew/run",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/crew/runs",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/crew/run/{run_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/code/context",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.get_current_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 8
+    }
+   ]
+  },
+  {
+   "path": "/api/code/chat",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/code/chat/attach",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/code/job",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.get_current_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 8
+    }
+   ]
+  },
+  {
+   "path": "/api/code/job/stop",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/code/sessions",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.get_current_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 8
+    }
+   ]
+  },
+  {
+   "path": "/api/code/sessions/{sid}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.get_current_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 8
+    }
+   ]
+  },
+  {
+   "path": "/api/code/sessions",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/code/sessions/{sid}",
+   "methods": [
+    "PATCH"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/code/sessions/{sid}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/code/agents-md",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/code/pi-md",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/activity",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.get_current_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 8
+    }
+   ]
+  },
+  {
+   "path": "/api/activity/stop",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/user-activity/log",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.get_current_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 8
+    }
+   ]
+  },
+  {
+   "path": "/api/user-activity/logs",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.get_current_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 8
+    }
+   ]
+  },
+  {
+   "path": "/api/user-activity/clear",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.get_current_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 8
+    }
+   ]
+  },
+  {
+   "path": "/api/storage",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.get_current_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 8
+    }
+   ]
+  },
+  {
+   "path": "/api/agents",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.get_current_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 8
+    }
+   ]
+  },
+  {
+   "path": "/api/agents/templates",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.get_current_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 8
+    }
+   ]
+  },
+  {
+   "path": "/api/agents/templates/install",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/agents/{task_id}/last-run",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.get_current_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 8
+    }
+   ]
+  },
+  {
+   "path": "/api/agents/command",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/gateway/telegram/status",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.get_current_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 8
+    }
+   ]
+  },
+  {
+   "path": "/api/gateway/telegram/config",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/gateway/telegram/test",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/artifacts",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "src.auth_helpers.get_current_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/src/auth_helpers.py",
+     "line": 8
+    }
+   ]
+  },
+  {
+   "path": "/artifact/{art_id}",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/mailguard/status",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 176
+    }
+   ]
+  },
+  {
+   "path": "/api/mailguard/sweep",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/mailguard/rules",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 176
+    }
+   ]
+  },
+  {
+   "path": "/api/mailguard/rules",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/mailguard/rules/{rule_id}",
+   "methods": [
+    "DELETE"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/mailguard/decisions",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 176
+    }
+   ]
+  },
+  {
+   "path": "/api/mailguard/decisions/{decision_id}/restore",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "core.middleware.require_admin",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/core/middleware.py",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "path": "/api/mailguard/digest",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": [
+    {
+     "qualified": "routes.email_helpers.require_user",
+     "file": "/home/zain_khan/Documents/fastapi/restoration/full_reprobe/mypaios__mypaios/repo/routes/email_helpers.py",
+     "line": 176
+    }
+   ]
+  },
+  {
+   "path": "/api/companion/ping",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/companion/info",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/companion/models",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/companion/pair",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/companion/pair",
+   "methods": [
+    "POST"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/notes",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/calendar",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/cookbook",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/email",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/memory",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/gallery",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/tasks",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/library",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/backgrounds",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/login",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/help",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/help.pdf",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/version",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/pi-log",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/health",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/ready",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  },
+  {
+   "path": "/api/runtime",
+   "methods": [
+    "GET"
+   ],
+   "route_class": "APIRoute",
+   "kind": "http",
+   "providers": []
+  }
+ ],
+ "errors": []
+}

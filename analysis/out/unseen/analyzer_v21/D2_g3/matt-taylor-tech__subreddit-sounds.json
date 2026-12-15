@@ -1,0 +1,659 @@
+{
+  "routes": [
+    {
+      "path": "/healthz",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "healthz",
+      "file": "app/routes.py",
+      "line": 41,
+      "is_async": false,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/login",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "login_page",
+      "file": "app/routes.py",
+      "line": 46,
+      "is_async": false,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/login",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "login_submit",
+      "file": "app/routes.py",
+      "line": 51,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.csrf.verify_csrf",
+          "file": "app/csrf.py",
+          "line": 31,
+          "kind": "function",
+          "is_async": true,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/logout",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "logout",
+      "file": "app/routes.py",
+      "line": 76,
+      "is_async": false,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "root",
+      "file": "app/routes.py",
+      "line": 82,
+      "is_async": false,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/admin/dashboard",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "dashboard",
+      "file": "app/routes.py",
+      "line": 87,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.db.get_db",
+          "file": "app/db.py",
+          "line": 46,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/admin/runs",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "runs",
+      "file": "app/routes.py",
+      "line": 128,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.db.get_db",
+          "file": "app/db.py",
+          "line": 46,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/admin/run",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "run_now",
+      "file": "app/routes.py",
+      "line": 135,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.db.get_db",
+          "file": "app/db.py",
+          "line": 46,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.csrf.verify_csrf",
+          "file": "app/csrf.py",
+          "line": 31,
+          "kind": "function",
+          "is_async": true,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/spotify/authorize",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "spotify_authorize",
+      "file": "app/routes.py",
+      "line": 154,
+      "is_async": false,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/callback",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "spotify_callback",
+      "file": "app/routes.py",
+      "line": 169,
+      "is_async": false,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/admin/settings",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "settings_page",
+      "file": "app/routes.py",
+      "line": 217,
+      "is_async": false,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/admin/settings",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "settings_save",
+      "file": "app/routes.py",
+      "line": 227,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.csrf.verify_csrf",
+          "file": "app/csrf.py",
+          "line": 31,
+          "kind": "function",
+          "is_async": true,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/admin/settings/export",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "settings_export",
+      "file": "app/routes.py",
+      "line": 284,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.db.get_db",
+          "file": "app/db.py",
+          "line": 46,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.csrf.verify_csrf",
+          "file": "app/csrf.py",
+          "line": 31,
+          "kind": "function",
+          "is_async": true,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/admin/settings/import",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "settings_import",
+      "file": "app/routes.py",
+      "line": 301,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.db.get_db",
+          "file": "app/db.py",
+          "line": 46,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.csrf.verify_csrf",
+          "file": "app/csrf.py",
+          "line": 31,
+          "kind": "function",
+          "is_async": true,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/admin/targets",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "targets_list",
+      "file": "app/routes.py",
+      "line": 439,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.db.get_db",
+          "file": "app/db.py",
+          "line": 46,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/admin/targets/new",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "target_new",
+      "file": "app/routes.py",
+      "line": 448,
+      "is_async": false,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/admin/targets/{target_id}/edit",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "target_edit",
+      "file": "app/routes.py",
+      "line": 456,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.db.get_db",
+          "file": "app/db.py",
+          "line": 46,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/admin/targets/{target_id}/scan-genres",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "target_scan_genres",
+      "file": "app/routes.py",
+      "line": 478,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.db.get_db",
+          "file": "app/db.py",
+          "line": 46,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.csrf.verify_csrf",
+          "file": "app/csrf.py",
+          "line": 31,
+          "kind": "function",
+          "is_async": true,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/admin/targets",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "target_create",
+      "file": "app/routes.py",
+      "line": 537,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.db.get_db",
+          "file": "app/db.py",
+          "line": 46,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.csrf.verify_csrf",
+          "file": "app/csrf.py",
+          "line": 31,
+          "kind": "function",
+          "is_async": true,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.routes._form_params",
+          "file": "app/routes.py",
+          "line": 504,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/admin/targets/{target_id}",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "target_update",
+      "file": "app/routes.py",
+      "line": 558,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.db.get_db",
+          "file": "app/db.py",
+          "line": 46,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.csrf.verify_csrf",
+          "file": "app/csrf.py",
+          "line": 31,
+          "kind": "function",
+          "is_async": true,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.routes._form_params",
+          "file": "app/routes.py",
+          "line": 504,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/admin/targets/{target_id}/delete",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "target_delete",
+      "file": "app/routes.py",
+      "line": 589,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.db.get_db",
+          "file": "app/db.py",
+          "line": 46,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.csrf.verify_csrf",
+          "file": "app/csrf.py",
+          "line": 31,
+          "kind": "function",
+          "is_async": true,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/admin/targets/{target_id}/toggle",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "target_toggle",
+      "file": "app/routes.py",
+      "line": 597,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.db.get_db",
+          "file": "app/db.py",
+          "line": 46,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.csrf.verify_csrf",
+          "file": "app/csrf.py",
+          "line": 31,
+          "kind": "function",
+          "is_async": true,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/admin/targets/{target_id}/run",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "target_run",
+      "file": "app/routes.py",
+      "line": 607,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.db.get_db",
+          "file": "app/db.py",
+          "line": 46,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.csrf.verify_csrf",
+          "file": "app/csrf.py",
+          "line": 31,
+          "kind": "function",
+          "is_async": true,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/admin/targets/{target_id}/blocklist/remove",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "target_blocklist_remove",
+      "file": "app/routes.py",
+      "line": 625,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.db.get_db",
+          "file": "app/db.py",
+          "line": 46,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.csrf.verify_csrf",
+          "file": "app/csrf.py",
+          "line": 31,
+          "kind": "function",
+          "is_async": true,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/setup",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "setup_page",
+      "file": "app/setup_wizard.py",
+      "line": 22,
+      "is_async": false,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/setup",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "setup_submit",
+      "file": "app/setup_wizard.py",
+      "line": 29,
+      "is_async": false,
+      "providers": [
+        {
+          "qualified": "app.csrf.verify_csrf",
+          "file": "app/csrf.py",
+          "line": 31,
+          "kind": "function",
+          "is_async": true,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.db.get_db",
+          "file": "app/db.py",
+          "line": 46,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    }
+  ]
+}

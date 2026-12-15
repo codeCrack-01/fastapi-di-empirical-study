@@ -1,0 +1,169 @@
+{
+  "routes": [
+    {
+      "path": "/health/live",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "live",
+      "file": "app/main.py",
+      "line": 38,
+      "is_async": true,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/health/ready",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "ready",
+      "file": "app/main.py",
+      "line": 43,
+      "is_async": true,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/metrics",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "metrics",
+      "file": "app/main.py",
+      "line": 48,
+      "is_async": true,
+      "providers": [],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/v1/accelerators",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "list_accelerators",
+      "file": "app/main.py",
+      "line": 58,
+      "is_async": true,
+      "providers": [
+        {
+          "qualified": "app.security.verify_api_key",
+          "file": "app/security.py",
+          "line": 8,
+          "kind": "function",
+          "is_async": true,
+          "attached": "route_decorator",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/v1/accelerators/{name}/run",
+      "methods": [
+        "POST"
+      ],
+      "endpoint": "run_accelerator",
+      "file": "app/main.py",
+      "line": 71,
+      "is_async": true,
+      "providers": [
+        {
+          "qualified": "app.database.get_session",
+          "file": "app/database.py",
+          "line": 34,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.security.verify_api_key",
+          "file": "app/security.py",
+          "line": 8,
+          "kind": "function",
+          "is_async": true,
+          "attached": "route_decorator",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/v1/engagements/{engagement_id}/runs",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "list_engagement_runs",
+      "file": "app/main.py",
+      "line": 117,
+      "is_async": true,
+      "providers": [
+        {
+          "qualified": "app.database.get_session",
+          "file": "app/database.py",
+          "line": 34,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.security.verify_api_key",
+          "file": "app/security.py",
+          "line": 8,
+          "kind": "function",
+          "is_async": true,
+          "attached": "route_decorator",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    },
+    {
+      "path": "/v1/accelerators/runs/{request_id}",
+      "methods": [
+        "GET"
+      ],
+      "endpoint": "get_run",
+      "file": "app/main.py",
+      "line": 146,
+      "is_async": true,
+      "providers": [
+        {
+          "qualified": "app.database.get_session",
+          "file": "app/database.py",
+          "line": 34,
+          "kind": "function",
+          "is_async": false,
+          "attached": "default_param",
+          "unresolved": false,
+          "reason": ""
+        },
+        {
+          "qualified": "app.security.verify_api_key",
+          "file": "app/security.py",
+          "line": 8,
+          "kind": "function",
+          "is_async": true,
+          "attached": "route_decorator",
+          "unresolved": false,
+          "reason": ""
+        }
+      ],
+      "unresolved": false,
+      "reason": ""
+    }
+  ]
+}
