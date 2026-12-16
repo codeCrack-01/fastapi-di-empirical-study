@@ -1,0 +1,531 @@
+--- analysis/out/extractor_v2/v2_1_extract.py	2026-12-15 15:39:19.404487221 +0500
++++ analysis/out/extractor_v22/v2_2_extract.py	2026-12-16 22:56:08.768258400 +0500
+@@ -219,6 +219,520 @@
+         if tm: return parts[0],tm.rel
+     return (parts[0] if parts else ''),None
+ 
++
++# --- v2.2 path-prefix joining correction -----------------------------------
++# This block changes only route path propagation. Provider discovery and
++# resolution above are unchanged.
++
++def _join_router_prefix(prefix, path):
++    if not prefix:
++        return path
++    if not path:
++        return prefix
++    if path == '/':
++        return prefix.rstrip('/') + '/'
++    return prefix.rstrip('/') + '/' + path.lstrip('/')
++
++
++def _eval_const_string(expr, rel, mods, res, fields, seen=None):
++    seen = seen or set()
++    if expr is None:
++        return None
++    if isinstance(expr, ast.Constant):
++        return expr.value if isinstance(expr.value, str) else None
++    if isinstance(expr, ast.Name):
++        key = (rel, expr.id)
++        if key in seen:
++            return None
++        seen = seen | {key}
++        m = mods.get(rel)
++        if m is not None:
++            if expr.id in m.assigns:
++                return _eval_const_string(m.assigns[expr.id], rel, mods, res, fields, seen)
++            if expr.id in m.froms:
++                base, orig = m.froms[expr.id]
++                tm = res.find_mod(base) or res.find_mod(f'{base}.{orig}') if base else res.find_mod(orig)
++                if tm is not None and orig in tm.assigns:
++                    return _eval_const_string(tm.assigns[orig], tm.rel, mods, res, fields, seen)
++        if expr.id in fields:
++            return fields[expr.id]
++        return None
++    if isinstance(expr, ast.Attribute):
++        # settings.API_V1_STR / settings.api_prefix and similar field lookups
++        if expr.attr in fields:
++            return fields[expr.attr]
++        # module_alias.CONSTANT
++        if isinstance(expr.value, ast.Name):
++            m = mods.get(rel)
++            if m is not None:
++                tm = None
++                if expr.value.id in m.imports:
++                    tm = res.find_mod(m.imports[expr.value.id])
++                elif expr.value.id in m.froms:
++                    base, orig = m.froms[expr.value.id]
++                    tm = res.find_mod(f'{base}.{orig}') or res.find_mod(orig) or res.find_mod(base)
++                if tm is not None and expr.attr in tm.assigns:
++                    return _eval_const_string(tm.assigns[expr.attr], tm.rel, mods, res, fields, seen)
++        return None
++    if isinstance(expr, ast.Call):
++        fn = call_name(expr.func)
++        if fn.split('.')[-1] == 'getenv':
++            vals = list(expr.args)
++            if len(vals) >= 2:
++                return _eval_const_string(vals[1], rel, mods, res, fields, seen)
++            for k in expr.keywords:
++                if k.arg == 'default':
++                    return _eval_const_string(k.value, rel, mods, res, fields, seen)
++        return None
++    if isinstance(expr, ast.BinOp) and isinstance(expr.op, ast.Add):
++        a = _eval_const_string(expr.left, rel, mods, res, fields, seen)
++        b = _eval_const_string(expr.right, rel, mods, res, fields, seen)
++        if a is not None and b is not None:
++            return a + b
++        return None
++    if isinstance(expr, ast.JoinedStr):
++        out = []
++        for v in expr.values:
++            if isinstance(v, ast.Constant) and isinstance(v.value, str):
++                out.append(v.value)
++            else:
++                return None
++        return ''.join(out)
++    return None
++
++
++def _collect_field_defaults(mods, res):
++    fields = {}
++    for rel, m in mods.items():
++        for n in ast.walk(m.tree):
++            if not isinstance(n, ast.ClassDef):
++                continue
++            for stmt in n.body:
++                if isinstance(stmt, (ast.Assign, ast.AnnAssign)):
++                    targets = stmt.targets if isinstance(stmt, ast.Assign) else [stmt.target]
++                    val = stmt.value
++                    if val is None:
++                        continue
++                    v = _eval_const_string(val, rel, mods, res, fields, set())
++                    if v is not None:
++                        for t in targets:
++                            if isinstance(t, ast.Name):
++                                fields.setdefault(t.id, v)
++    return fields
++
++
++def _module_alias_mod(name, rel, mods, res):
++    m = mods.get(rel)
++    if m is None:
++        return None
++    if name in m.froms:
++        base, orig = m.froms[name]
++        return res.find_mod(f'{base}.{orig}') or res.find_mod(orig) or res.find_mod(base)
++    if name in m.imports:
++        return res.find_mod(m.imports[name])
++    return None
++
++
++def _find_path_node(name, rel, scope, nodes, mods, res, allow_any_same_file=False):
++    for i in range(len(scope), -1, -1):
++        key = (rel, scope[:i], name)
++        if key in nodes:
++            return key
++    m = mods.get(rel)
++    if m is not None:
++        if name in m.froms:
++            base, orig = m.froms[name]
++            tm = res.find_mod(base) or res.find_mod(f'{base}.{orig}') if base else res.find_mod(orig)
++            if tm is not None:
++                key = (tm.rel, (), orig)
++                if key in nodes:
++                    return key
++        if name in m.imports:
++            tm = res.find_mod(m.imports[name])
++            if tm is not None:
++                # imported module itself is not a router; only a same-named node
++                for k in nodes:
++                    if k[0] == tm.rel and k[2] == name:
++                        return k
++    if allow_any_same_file:
++        for k in nodes:
++            if k[0] == rel and k[2] == name:
++                return k
++    return None
++
++
++def _loop_iterable_values(for_node, rel, mods, res, fields, scope, nodes):
++    it = for_node.iter
++    if isinstance(it, (ast.List, ast.Tuple)):
++        elts = list(it.elts)
++        if all(isinstance(e, ast.Constant) and isinstance(e.value, str) for e in elts):
++            return 'strings', [e.value for e in elts]
++        return 'exprs', elts
++    if isinstance(it, ast.Name):
++        m = mods.get(rel)
++        expr = None
++        if m is not None:
++            if it.id in m.assigns:
++                expr = m.assigns[it.id]
++            elif it.id in m.froms:
++                base, orig = m.froms[it.id]
++                tm = res.find_mod(base) or res.find_mod(f'{base}.{orig}') if base else res.find_mod(orig)
++                if tm is not None and orig in tm.assigns:
++                    expr = tm.assigns[orig]
++        if isinstance(expr, (ast.List, ast.Tuple)):
++            elts = list(expr.elts)
++            if all(isinstance(e, ast.Constant) and isinstance(e.value, str) for e in elts):
++                return 'strings', [e.value for e in elts]
++            return 'exprs', elts
++    return None
++
++
++def _eval_import_module_name(expr, var_name, value):
++    if isinstance(expr, ast.Constant) and isinstance(expr.value, str):
++        return expr.value
++    if isinstance(expr, ast.JoinedStr):
++        out = []
++        for v in expr.values:
++            if isinstance(v, ast.Constant) and isinstance(v.value, str):
++                out.append(v.value)
++            elif isinstance(v, ast.FormattedValue) and isinstance(v.value, ast.Name) and v.value.id == var_name:
++                out.append(str(value))
++            else:
++                return None
++        return ''.join(out)
++    if isinstance(expr, ast.BinOp) and isinstance(expr.op, ast.Add):
++        a = _eval_import_module_name(expr.left, var_name, value)
++        b = _eval_import_module_name(expr.right, var_name, value)
++        return a + b if a is not None and b is not None else None
++    return None
++
++
++def _resolve_child_expr(child, rel, scope, mods, res, fields, nodes, loops, seen=None):
++    seen = seen or set()
++    if child is None:
++        return []
++    # Loop variable or module-import loop child.
++    if loops:
++        for_node = loops[-1]
++        if isinstance(for_node.target, ast.Name):
++            var = for_node.target.id
++            vals = _loop_iterable_values(for_node, rel, mods, res, fields, scope, nodes)
++            if vals is not None:
++                kind, items = vals
++                if isinstance(child, ast.Name) and child.id == var:
++                    out = []
++                    if kind == 'strings':
++                        # find importlib.import_module assignment in loop body
++                        imp_expr = None
++                        for n in ast.walk(for_node):
++                            if isinstance(n, ast.Assign):
++                                for t in n.targets:
++                                    if isinstance(t, ast.Name) and t.id == var:
++                                        if isinstance(n.value, ast.Call) and call_name(n.value.func).split('.')[-1] == 'import_module':
++                                            imp_expr = n.value.args[0] if n.value.args else None
++                        if imp_expr is not None:
++                            for val in items:
++                                modname = _eval_import_module_name(imp_expr, var, val)
++                                if not modname:
++                                    continue
++                                tm = res.find_mod(modname)
++                                if tm is not None:
++                                    for k in nodes:
++                                        if k[0] == tm.rel and k[1] == () and k[2] == 'router':
++                                            out.append(k)
++                        return out
++                    for expr in items:
++                        out.extend(_resolve_child_expr(expr, rel, scope, mods, res, fields, nodes, loops[:-1], seen))
++                    return out
++                if isinstance(child, ast.Attribute) and isinstance(child.value, ast.Name):
++                    # loop over module objects imported in the loop body:
++                    # either the loop variable itself or a variable assigned
++                    # import_module(...) inside the loop body.
++                    objvar = child.value.id
++                    imp_expr = None
++                    for n in ast.walk(for_node):
++                        if isinstance(n, ast.Assign):
++                            target_names = [t.id for t in n.targets if isinstance(t, ast.Name)]
++                        elif isinstance(n, ast.AnnAssign) and isinstance(n.target, ast.Name) and n.value is not None:
++                            target_names = [n.target.id]
++                        else:
++                            target_names = []
++                        if objvar in target_names and isinstance(n.value, ast.Call) and call_name(n.value.func).split('.')[-1] == 'import_module':
++                            imp_expr = n.value.args[0] if n.value.args else None
++                    if imp_expr is not None and kind == 'strings':
++                        out = []
++                        for val in items:
++                            modname = _eval_import_module_name(imp_expr, var, val)
++                            if not modname:
++                                continue
++                            tm = res.find_mod(modname)
++                            if tm is not None:
++                                key = (tm.rel, (), child.attr)
++                                if key in nodes:
++                                    out.append(key)
++                        if out:
++                            return out
++    if isinstance(child, ast.Name):
++        key = _find_path_node(child.id, rel, scope, nodes, mods, res, allow_any_same_file=False)
++        if key is not None:
++            return [key]
++        # local/module alias assigned from a router expression or returned by a setup call
++        m = mods.get(rel)
++        expr = None; target_idx = None
++        if m is not None:
++            for n in ast.walk(m.tree):
++                if isinstance(n, ast.Assign):
++                    tnames = [t.id for t in n.targets if isinstance(t, ast.Name)]
++                    if child.id in tnames:
++                        expr = n.value; target_idx = tnames.index(child.id)
++                        break
++                elif isinstance(n, ast.AnnAssign) and isinstance(n.target, ast.Name):
++                    if n.target.id == child.id:
++                        expr = n.value; target_idx = 0
++                        break
++        if expr is not None:
++            key = (rel, child.id)
++            if key not in seen:
++                return _resolve_child_expr(expr, rel, scope, mods, res, fields, nodes, [], seen | {key})
++        return []
++    if isinstance(child, ast.Attribute):
++        if isinstance(child.value, ast.Name):
++            tm = _module_alias_mod(child.value.id, rel, mods, res)
++            if tm is not None:
++                key = (tm.rel, (), child.attr)
++                if key in nodes:
++                    return [key]
++                for k in nodes:
++                    if k[0] == tm.rel and k[2] == child.attr:
++                        return [k]
++        return []
++    if isinstance(child, ast.Call):
++        fn = call_name(child.func)
++        # resolve local/imported function and its returned router node(s)
++        func_node = None; func_mod = None; func_scope = ()
++        if fn:
++            last = fn.split('.')[-1]
++            m = mods.get(rel)
++            if m is not None and last in m.funcs:
++                func_node = m.funcs[last]; func_mod = m; func_scope = ()
++            elif m is not None and last in m.froms:
++                base, orig = m.froms[last]
++                tm = res.find_mod(base) or res.find_mod(f'{base}.{orig}') if base else res.find_mod(orig)
++                if tm is not None and orig in tm.funcs:
++                    func_node = tm.funcs[orig]; func_mod = tm; func_scope = ()
++        if func_node is None:
++            r = res.resolve_name(fn.split('.')[-1] if fn else '', mods.get(rel))
++            if r.get('kind') == 'function' and r.get('node') is not None:
++                func_node = r['node']; func_mod = r['mod']; func_scope = ()
++        if func_node is not None and func_mod is not None:
++            new_scope = ((func_node.name, func_node.lineno),)
++            # identify returned router nodes from direct Return statements
++            ret_exprs = []
++            def collect_returns(node):
++                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node is not func_node:
++                    return
++                if isinstance(node, ast.Return) and node.value is not None:
++                    ret_exprs.append(node.value)
++                for c in ast.iter_child_nodes(node):
++                    collect_returns(c)
++            for stmt in func_node.body:
++                collect_returns(stmt)
++            out = []
++            for ret in ret_exprs:
++                exprs = list(ret.elts) if isinstance(ret, ast.Tuple) else [ret]
++                # target alias tuple index not available here; return all router nodes in return
++                for e in exprs:
++                    out.extend(_resolve_child_expr(e, func_mod.rel, new_scope, mods, res, fields, nodes, [], seen))
++            # dedup
++            uniq = []
++            for k in out:
++                if k not in uniq:
++                    uniq.append(k)
++            return uniq
++        return []
++    return []
++
++
++def _build_route_paths(mods, res, fields, nodes, route_defs, include_calls):
++    # Resolve nodes from assignments in lexical scope.
++    def visit(node, rel, scope, loops=()):
++        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
++            m = mods[rel]
++            # route decorators are evaluated in the enclosing scope
++            for dec in node.decorator_list:
++                if not isinstance(dec, ast.Call) or not isinstance(dec.func, ast.Attribute):
++                    continue
++                method = dec.func.attr
++                if method not in ROUTES:
++                    continue
++                pv = dec.args[0] if dec.args else kw(dec, 'path')
++                path = pv.value if isinstance(pv, ast.Constant) and isinstance(pv.value, str) else ''
++                mv = kw(dec, 'methods')
++                methods = [x.value for x in mv.elts if isinstance(x, ast.Constant)] if isinstance(mv, ast.List) else [method.upper()]
++                route_defs.append({'key': (rel, node.lineno, node.name, tuple(sorted(str(x).upper() for x in methods)), path),
++                                   'owner_expr': dec.func.value, 'scope': scope, 'path': path, 'file': rel, 'line': node.lineno,
++                                   'endpoint': node.name, 'methods': methods, 'kind': 'decorator'})
++            # traverse decorator/default expressions with current scope, then body with new scope
++            for dec in node.decorator_list:
++                visit(dec, rel, scope, loops)
++            for d in list(node.args.defaults) + [x for x in node.args.kw_defaults if x is not None]:
++                visit(d, rel, scope, loops)
++            new_scope = scope + ((node.name, node.lineno),)
++            for stmt in node.body:
++                visit(stmt, rel, new_scope, ())
++            return
++        if isinstance(node, ast.For):
++            visit(node.iter, rel, scope, loops)
++            visit(node.target, rel, scope, loops)
++            for stmt in node.body:
++                visit(stmt, rel, scope, loops + (node,))
++            for stmt in node.orelse:
++                visit(stmt, rel, scope, loops)
++            return
++        if isinstance(node, (ast.Assign, ast.AnnAssign)):
++            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
++            val = node.value
++            if isinstance(val, ast.Call):
++                fn_last = call_name(val.func).split('.')[-1]
++                if fn_last in {'FastAPI', 'APIRouter'}:
++                    pre = _eval_const_string(kw(val, 'prefix'), rel, mods, res, fields, set()) or ''
++                    for t in targets:
++                        if isinstance(t, ast.Name):
++                            nid = (rel, scope, t.id)
++                            nodes[nid] = {'rel': rel, 'scope': scope, 'name': t.id,
++                                          'kind': 'app' if fn_last == 'FastAPI' else 'router',
++                                          'prefix': pre, 'node': node}
++            # visit nested expression children for calls, etc.
++            for c in ast.iter_child_nodes(node):
++                visit(c, rel, scope, loops)
++            return
++        if isinstance(node, ast.Call):
++            fn_last = call_name(node.func).split('.')[-1]
++            if fn_last == 'include_router' and isinstance(node.func, ast.Attribute):
++                include_calls.append({'node': node, 'file': rel, 'scope': scope, 'loops': loops})
++                return
++            if fn_last == 'add_api_route' and isinstance(node.func, ast.Attribute):
++                pv = node.args[0] if node.args else kw(node, 'path')
++                path = pv.value if isinstance(pv, ast.Constant) and isinstance(pv.value, str) else ''
++                ev = node.args[1] if len(node.args) > 1 else kw(node, 'endpoint')
++                ep = ev.id if isinstance(ev, ast.Name) else ''
++                mv = kw(node, 'methods')
++                methods = [x.value for x in mv.elts if isinstance(x, ast.Constant)] if isinstance(mv, ast.List) else ['GET']
++                route_defs.append({'key': (rel, node.lineno, ep, tuple(sorted(str(x).upper() for x in methods)), path),
++                                   'owner_expr': node.func.value, 'scope': scope, 'path': path, 'file': rel, 'line': node.lineno,
++                                   'endpoint': ep, 'methods': methods, 'kind': 'add_api_route'})
++        for c in ast.iter_child_nodes(node):
++            visit(c, rel, scope, loops)
++
++    for rel, m in mods.items():
++        visit(m.tree, rel, (), ())
++
++    # Resolve include edges.
++    edges = defaultdict(list)
++    for inc in include_calls:
++        node = inc['node']; rel = inc['file']; scope = inc['scope']; mod = mods[rel]
++        parent_expr = node.func.value
++        # parent is usually a Name; allow same-file fallback for helper-function app args
++        parent_id = None
++        if isinstance(parent_expr, ast.Name):
++            parent_id = _find_path_node(parent_expr.id, rel, scope, nodes, mods, res, allow_any_same_file=True)
++        elif isinstance(parent_expr, ast.Attribute) and isinstance(parent_expr.value, ast.Name):
++            tm = _module_alias_mod(parent_expr.value.id, rel, mods, res)
++            if tm is not None:
++                key = (tm.rel, (), parent_expr.attr)
++                if key in nodes:
++                    parent_id = key
++        if parent_id is None:
++            continue
++        child_expr = node.args[0] if node.args else None
++        children = _resolve_child_expr(child_expr, rel, scope, mods, res, fields, nodes, inc['loops'])
++        pre = _eval_const_string(kw(node, 'prefix'), rel, mods, res, fields, set()) or ''
++        for cid in children:
++            edges[parent_id].append((cid, pre))
++
++    # Enumerate app-to-owner prefix paths.
++    app_ids = [k for k, v in nodes.items() if v['kind'] == 'app']
++    path_cache = {}
++    def paths_for_owner(owner_id):
++        if owner_id in path_cache:
++            return path_cache[owner_id]
++        results = []
++        for aid in app_ids:
++            stack = [(aid, '', {aid})]
++            while stack:
++                nid, prefix, seen_nodes = stack.pop()
++                p = prefix + nodes[nid]['prefix']
++                if nid == owner_id:
++                    results.append(p)
++                for cid, epre in edges.get(nid, []):
++                    if cid in seen_nodes:
++                        continue
++                    stack.append((cid, p + epre, seen_nodes | {cid}))
++        # dedup preserving order
++        uniq = []
++        for p in results:
++            if p not in uniq:
++                uniq.append(p)
++        path_cache[owner_id] = uniq
++        return uniq
++
++    out_defs = []
++    for rd in route_defs:
++        owner_id = _find_path_node(rd['owner_expr'].id, rd['file'], rd['scope'], nodes, mods, res, allow_any_same_file=False) if isinstance(rd['owner_expr'], ast.Name) else None
++        if owner_id is None and isinstance(rd['owner_expr'], ast.Attribute) and isinstance(rd['owner_expr'].value, ast.Name):
++            tm = _module_alias_mod(rd['owner_expr'].value.id, rd['file'], mods, res)
++            if tm is not None:
++                key = (tm.rel, (), rd['owner_expr'].attr)
++                if key in nodes:
++                    owner_id = key
++        paths = []
++        if owner_id is not None:
++            prefixes = paths_for_owner(owner_id)
++            if not prefixes:
++                prefixes = [nodes[owner_id]['prefix']]
++            for pre in prefixes:
++                jp = _join_router_prefix(pre, rd['path'])
++                if jp not in paths:
++                    paths.append(jp)
++        rd2 = dict(rd)
++        rd2['owner_id'] = owner_id
++        rd2['paths'] = paths
++        out_defs.append(rd2)
++    return out_defs
++
++
++def _apply_route_path_join(root, final, mods, res):
++    fields = _collect_field_defaults(mods, res)
++    nodes = {}
++    include_calls = []
++    route_defs = _build_route_paths(mods, res, fields, nodes, [], include_calls)
++    # Map route-definition keys to corrected path lists (preserve order).
++    by_key = defaultdict(list)
++    for rd in route_defs:
++        by_key[rd['key']].append(rd['paths'])
++    used_idx = defaultdict(int)
++    result = []
++    for r in final:
++        key = (r.get('file'), r.get('line'), r.get('endpoint', ''),
++               tuple(sorted(str(x).upper() for x in r.get('methods', []))), r.get('path', ''))
++        lists = by_key.get(key)
++        if not lists:
++            result.append(r)
++            continue
++        # if multiple identical decorator keys, use next path list
++        idx = used_idx[key]
++        used_idx[key] += 1
++        paths = lists[idx] if idx < len(lists) else lists[-1]
++        if not paths:
++            result.append(r)
++            continue
++        for pth in paths:
++            nr = dict(r)
++            nr['app_path'] = pth
++            result.append(nr)
++    return result
++
++
+ def extract(root):
+     mods=parse(root); res=Resolver(mods)
+     # collect app/router assignments and includes
+@@ -375,6 +889,7 @@
+         seen=set(); expanded=[]
+         for p in r['providers']: addprov(p,seen,expanded)
+         r['providers']=expanded
++    final = _apply_route_path_join(root, final, mods, res)
+     return final
+ 
+ def main():
