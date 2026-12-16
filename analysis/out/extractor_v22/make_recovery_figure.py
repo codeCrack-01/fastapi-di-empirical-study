@@ -59,7 +59,7 @@ c_exact = palette[0]      # blue
 c_name = palette[1]       # orange
 c_unres = palette[7]      # gray
 
-fig, ax = plt.subplots(figsize=(7.1, 5.4))
+fig, ax = plt.subplots(figsize=(5.325, 4.05))
 y = range(len(df))
 left = [0] * len(df)
 series = [
