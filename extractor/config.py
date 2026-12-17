@@ -1,7 +1,8 @@
 import pathlib
+from typing import Optional
 
-SCHEMA_VERSION = "0.2"
-EXTRACTOR_VERSION = "0.2.1"
+SCHEMA_VERSION = "0.5"
+EXTRACTOR_VERSION = "0.5.0"
 
 FILE_PATTERNS = ["*.py"]
 
@@ -51,20 +52,20 @@ FASTAPI_MODULES_PREFIX = "fastapi."
 def is_fastapi_module(module_name: str) -> bool:
     return module_name == "fastapi" or module_name.startswith("fastapi.")
 
-
-def is_local_module(module_name: str, local_modules=None) -> bool:
-    if not module_name:
-        return False
-    local_modules = local_modules or set()
-    top = module_name.split(".")[0]
-    if top in local_modules:
-        return True
-    return module_name in local_modules
-
 FASTAPI_DI_NAMES = {"Depends", "Security"}
 
 FASTAPI_APP_NAMES = {"FastAPI"}
 FASTAPI_ROUTER_NAMES = {"APIRouter", "APIRouter"}
+
+
+def is_local_module(module: str, local_modules: Optional[set[str]] = None) -> bool:
+    local_modules = local_modules or set()
+    if not module:
+        return False
+    top = module.split(".")[0]
+    if top in local_modules:
+        return True
+    return module in local_modules
 
 
 def is_test_file(path: pathlib.Path) -> bool:

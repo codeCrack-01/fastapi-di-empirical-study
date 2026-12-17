@@ -8,6 +8,7 @@ import sys
 from datetime import datetime
 
 import ast
+from typing import Optional
 
 from config import (
     EXTRACTOR_VERSION,
@@ -17,6 +18,13 @@ from config import (
     SCHEMA_VERSION,
     TEST_INDICATORS,
     is_test_file,
+)
+from manual_di import scan_imported_modules, scan_manual_di, scan_symbols_used
+from manual_di_forms import (
+    FormFacts,
+    link_constructor_injection,
+    link_setter_injection,
+    scan_fowler_forms,
 )
 from models import (
     FileReport,
@@ -57,7 +65,38 @@ def get_git_sha(repo_path: pathlib.Path) -> str:
     return ""
 
 
-def analyze_file(file_path: pathlib.Path) -> Optional[FileReport]:
+# Most-specific-first when two evidence kinds describe the same source location.
+_SITE_PRIORITY = {
+    "interface_injection": 0,
+    "constructor_injection": 1,
+    "setter_injection": 2,
+    "attribute_injection": 3,
+    "service_locator": 4,
+    "callable_class_dependency": 5,
+    "local_di_alias": 6,
+    "ambient_state_provider": 7,
+}
+
+
+def _dedup_sites(sites: list) -> list:
+    """Collapse sites sharing a source line/column, keeping the most specific."""
+    order: list[tuple[int, int]] = []
+    best: dict[tuple[int, int], object] = {}
+    for site in sites:
+        key = (site.line, site.col)
+        if key not in best:
+            order.append(key)
+            best[key] = site
+        elif _SITE_PRIORITY.get(site.kind, 99) < _SITE_PRIORITY.get(best[key].kind, 99):
+            best[key] = site
+    return [best[key] for key in order]
+
+
+def analyze_file(
+    file_path: pathlib.Path,
+    local_modules: Optional[set[str]] = None,
+    form_facts: Optional[list[FormFacts]] = None,
+) -> Optional[FileReport]:
     try:
         source = file_path.read_text(encoding="utf-8", errors="replace")
     except (OSError, UnicodeDecodeError):
@@ -73,6 +112,21 @@ def analyze_file(file_path: pathlib.Path) -> Optional[FileReport]:
     report.imports_fastapi = visitor._fastapi_imported
     report.is_test = is_test_file(file_path)
     report.non_fastapi_depends_sources = visitor.non_fastapi_depends_sources
+    sites, ambient_providers, called = scan_manual_di(tree, file_path, local_modules)
+    report.manual_di_sites = sites
+    report.ambient_state_providers = ambient_providers
+    report.called_names = called
+    report.imported_modules = scan_imported_modules(tree)
+    report.symbols_used = scan_symbols_used(tree)
+    # Fowler-form pass: setter/attribute/interface/service-locator sites are
+    # resolved within this file and appended now; constructor sites need the
+    # repository-wide supplier link and are emitted by analyze_repo. Facts are
+    # only handed upward when the caller asked for them, so the single-file
+    # callers (e.g. analysis/novelty/anchors.py) are unaffected.
+    facts = scan_fowler_forms(tree, file_path, local_modules)
+    report.manual_di_sites.extend(facts.sites)
+    if form_facts is not None:
+        form_facts.append(facts)
     return report
 
 
@@ -85,20 +139,58 @@ def analyze_repo(repo_path: pathlib.Path) -> RepoReport:
         repo_path.rglob("*.py"),
         key=lambda p: p.relative_to(repo_path).as_posix(),
     )
+    # Names that can legitimately appear as an intra-repo module in an import.
+    # Used only to tell a hand-rolled `Depends`/`Security` apart from a
+    # third-party one; it never affects construct counts.
+    local_modules = {p.stem for p in all_py_files if p.parent == repo_path} | {
+        p.name
+        for p in repo_path.iterdir()
+        if p.is_dir() and not p.name.startswith(".") and p.name not in IGNORED_DIRS
+    }
+    form_facts: list[FormFacts] = []
     for py_file in all_py_files:
-        rel = py_file.relative_to(repo_path)
-        parts = rel.parts
-        if any(part.startswith(".") for part in parts):
+        rel = py_file.relative_to(repo_path).as_posix()
+        if any(part.startswith(".") for part in rel.split("/")):
             continue
-        if any(part in IGNORED_DIRS for part in parts):
+        if any(part in IGNORED_DIRS for part in rel.split("/")):
             continue
         if py_file.name in IGNORED_FILES:
             continue
-        fr = analyze_file(py_file)
+        fr = analyze_file(py_file, local_modules, form_facts)
         if fr is not None:
             file_reports.append(fr)
     production_reports = [fr for fr in file_reports if not fr.is_test]
     test_reports = [fr for fr in file_reports if fr.is_test]
+    # Constructor injection is linked at repository scope: the consumer class and
+    # the composition root that supplies it usually live in different modules.
+    # Only production files contribute either half -- evidence from test code is
+    # excluded for the same reason the ambient-state gate excludes it.
+    production_paths = {fr.path for fr in production_reports}
+    by_path = {fr.path: fr for fr in file_reports}
+    prod_facts = [f for f in form_facts if f.path in production_paths]
+    for path, site in link_constructor_injection(prod_facts):
+        target = by_path.get(path)
+        if target is not None:
+            target.manual_di_sites.append(site)
+    for path, site in link_setter_injection(prod_facts):
+        target = by_path.get(path)
+        if target is not None:
+            target.manual_di_sites.append(site)
+    # One pattern must not be counted twice: interface injection emits a site at
+    # the same call a setter would, so collapse sites that share a source
+    # location, keeping the most specific form. Without this a single
+    # `obj.inject_dep(Dep())` would be both an interface and a setter site.
+    for fr in file_reports:
+        fr.manual_di_sites = _dedup_sites(fr.manual_di_sites)
+    # Liveness gate: an ambient-state helper only counts as dependency plumbing
+    # if production code actually calls it somewhere in the repo.
+    live_calls: set[str] = set()
+    for fr in production_reports:
+        live_calls |= fr.called_names
+    for fr in production_reports:
+        fr.ambient_state_providers = [
+            fn for fn in fr.ambient_state_providers if fn in live_calls
+        ]
     coverage = RepoCoverage(
         files_total=len(file_reports),
         files_production=len(production_reports),
@@ -186,23 +278,8 @@ def _compute_aggregate(
         agg.app_dep_total += len(fr.app_dep_calls)
         agg.override_total += len(fr.override_calls)
         agg.callable_class_dep_total += len(fr.callable_class_deps)
-        agg.route_handler_total += len(fr.route_handlers)
-        agg.route_handler_sync_total += sum(1 for rh in fr.route_handlers if not rh.is_async)
-        agg.route_handler_async_total += sum(1 for rh in fr.route_handlers if rh.is_async)
-        agg.route_collaborator_total += sum(rh.collaborator_count for rh in fr.route_handlers)
-        agg.cached_dependency_total += sum(1 for dc in fr.depends_calls if dc.is_cached)
-        _dep_names = [rh.dependency_names for rh in fr.route_handlers]
-        _all = [n for names in _dep_names for n in names]
-        agg.shared_dependency_total += len(set(n for n in _all if _all.count(n) > 1))
-        for rh in fr.route_handlers:
-            agg.handlers_with_any_dep += 1 if rh.collaborator_count > 0 else 0
-            has_sync = any(is_async is False for is_async in (rh.collaborator_is_async or []))
-            if has_sync:
-                agg.handlers_with_sync_dep += 1
-                if rh.is_async:
-                    agg.handlers_with_sync_dep_async_handler += 1
-                else:
-                    agg.handlers_with_sync_dep_sync_handler += 1
+        agg.manual_di_site_total += len(fr.manual_di_sites)
+        agg.ambient_state_provider_total += len(fr.ambient_state_providers)
     agg.files_importing_fastapi = fastapi_files
     return agg
 
