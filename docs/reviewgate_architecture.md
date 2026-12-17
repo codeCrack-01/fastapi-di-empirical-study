@@ -17,7 +17,7 @@ ReviewGate is a separate validation/variant experiment framework designed to tes
 5. **Transparency**: Track precedence rules explicitly (e.g., S4 > S2 > S3 > S1 vs S4 > S2 > S3 > S1) and their effects.
 
 ## Data Sources
-- **Corpus**: `corpus/reports_v0.4/*.json` (2179 accepted repos, schema 0.4)
+- **Corpus**: `corpus/reports_v0.4/*.json` (2179 accepted repos; directory label v0.4, internal labels schema 0.2 / extractor 0.2.1)
 - **Strategy classifier**: `extractor/verdict.py::classify` with configurable precedence
 - **Work equivalence**: Uses same gated counters as Tier-1 (checkouts, returns, SQL/rows, lookup_user, require_role, service_calls)
 

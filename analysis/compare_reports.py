@@ -3,7 +3,8 @@
 
 `reextract_corpus.py --out` produces a new report set but its built-in verify
 compares against the *frozen* 0.2 set. The S3 upgrade needs the previous
-*current* set (0.4) as the baseline, so this compares an arbitrary old/new pair
+*current* set (`corpus/reports_v0.4`, internally schema 0.2 / extractor 0.2.1)
+as the baseline, so this compares an arbitrary old/new pair
 over the accepted manifest and answers the questions the change has to justify:
 
   * did the S1/S2/S3/S4 distribution move, and which repositories moved where

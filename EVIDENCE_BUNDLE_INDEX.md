@@ -6,8 +6,8 @@
 |---|---|---|
 | Classifier source | `extractor/verdict.py`, `extractor/manual_di.py`, `extractor/manual_di_forms.py`, `extractor/models.py`, `extractor/config.py`, `extractor/di_vocab.py` | S1-S4 precedence: S4 > S2 > S3 > S1. 29 external DI libs. |
 | External lib vocabulary | `extractor/verdict.py` (EXTERNAL_DI_LIBS) | Fixed list; ambiguous names require strict tokens. |
-| v0.4 reports | `corpus/reports_v0.4/*.json` (2,179 files) | Authoritative corpus outputs. |
-| v0.5 reports | `corpus/reports_v0.5/*.json` (2,179 files) | Re-extraction; 4 ecological-group changes vs v0.4. |
+| v0.4 reports | `corpus/reports_v0.4/*.json` (2,179 files) | Historical directory label v0.4; internally schema 0.2 / extractor 0.2.1. |
+| v0.5 reports | `corpus/reports_v0.5/*.json` (2,179 files) | Current outputs, schema 0.5 / extractor 0.5.0; tag `corpus-extractor-v0.5`. |
 | Manifest | `corpus/manifest.json` | Accepted set, config, counts. |
 | Exclusion log | `corpus/exclusion_log.json` | First-failing rule per repo. |
 | Filter code | `corpus/filter.py`, `corpus/finder.py`, `corpus/settings.py` | E1-E4 rules. |

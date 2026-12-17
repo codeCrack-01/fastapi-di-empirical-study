@@ -7,7 +7,7 @@ structures it checks, how it binds names to decide "is this FastAPI's
 inclusion/exclusion rules that decide whether a repository is in the study at
 all.
 
-Scope: schema `0.4` / extractor `0.4.0` (`extractor/config.py:4-5`). All line
+Scope: schema `0.5` / extractor `0.5.0` (`extractor/config.py:4-5`). All line
 references are `file:line`.
 
 ---
@@ -337,7 +337,7 @@ any `container_wiring_sites` exist on production files → `wired`; else `api`.
 > Current-state note: no code path in the shipped extractor populates
 > `container_wiring_sites` (`grep` finds only the model field and the reader).
 > `CONTAINER_WIRING_TOKENS` (`verdict.py:57-60`) is defined but unused. Therefore
-> every detected container in the v0.4 corpus grades `api`. The `wired` branch is
+> every detected container in the v0.5 corpus grades `api`. The `wired` branch is
 > a reserved detector that is not yet wired in; this is a documented gap, not a
 > silent behaviour.
 

@@ -11,7 +11,9 @@ the `AST_VERDICT` and triage-hint columns in `peer_review_kit/AUDIT_80.xlsx`,
 and `analysis/aggregate.py` reads it for every RQ1 number. Overwriting it in
 place would silently change the machine labels underneath raters who are
 mid-rating, and would destroy the ability to diff old against new. So this
-writes to `corpus/reports_v0.3/` and leaves the frozen set byte-identical.
+writes to `corpus/reports_v0.5/` by default and leaves the frozen set byte-identical.
+(The directory `corpus/reports_v0.4/` is an older pass internally labelled
+schema 0.2 / extractor 0.2.1; see `corpus/VERSION_LABELS.md`.)
 
 Why re-run at all
 -----------------
@@ -22,17 +24,17 @@ Three things are true of the code today that are not true of the frozen reports:
    `annotated_depends_total` was inflated ~46% (23,241 vs 12,478). Fixed, with
    regression tests in `tests/extractor/test_visitor_annotated.py`.
 
-2. **The extractor is now schema 0.3 / 0.3.0** (`extractor/config.py:3-4`),
-   while the frozen reports are 0.2 / 0.2.1. Schema 0.3 wires in
-   `scan_manual_di` (`extract.py:78-80`) and the ambient-state liveness gate
-   (`extract.py:117-124`), so it emits `manual_di_sites`,
-   `ambient_state_providers`, `manual_di_site_total` and
+2. **The extractor is now schema 0.5 / 0.5.0** (`extractor/config.py:4-5`),
+   while the frozen reports are 0.2 / 0.2.1. Schema 0.5 includes
+   `scan_manual_di` / `scan_fowler_forms` and the ambient-state liveness gate,
+   so it emits `manual_di_sites`, `ambient_state_providers`,
+   `container_wiring_sites`, `manual_di_site_total` and
    `ambient_state_provider_total` -- **none of which exist in the frozen
    reports**.
 
 3. That is the whole point of the exercise. S3 and S4 are not derivable from
    schema 0.2 because the evidence fields were never persisted, which is why
-   `analysis/derive_strategy_distribution.py` can only bound them. A 0.3 pass
+   `analysis/derive_strategy_distribution.py` can only bound them. A 0.5 pass
    makes the §10.10 S3/S4 cells reproducible for the first time.
 
 Determinism
@@ -52,7 +54,7 @@ Safety
 
 Usage
 -----
-    uv run python analysis/reextract_corpus.py --out corpus/reports_v0.3
+    uv run python analysis/reextract_corpus.py --out corpus/reports_v0.5
     uv run python analysis/reextract_corpus.py --verify-only
 """
 
@@ -141,8 +143,8 @@ def extract_one(task: tuple[str, str, str]) -> tuple[str, str, str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--out", default="corpus/reports_v0.3",
-                    help="output directory (default: corpus/reports_v0.3)")
+    ap.add_argument("--out", default="corpus/reports_v0.5",
+                    help="output directory (default: corpus/reports_v0.5)")
     ap.add_argument("--workers", type=int, default=0,
                     help="0 = one per core")
     ap.add_argument("--verify-only", action="store_true",
@@ -274,7 +276,7 @@ def verify(out_dir: Path) -> int:
         print(f"    {nm}")
 
     if totals:
-        print("\naccepted-set totals (n=%d), frozen 0.2 -> new 0.3:" % compared)
+        print(f"\naccepted-set totals (n={compared}), frozen -> new ({dict(schema)}):")
         print(f"  {'field':<32}{'frozen':>10}{'new':>10}{'delta':>10}  {'chg':>5}")
         for k, (o, n, chg) in sorted(totals.items()):
             pct = f"{100 * (n - o) / o:+.1f}%" if o else ("new" if n else "-")
